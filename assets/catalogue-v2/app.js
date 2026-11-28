@@ -62,7 +62,7 @@ document.querySelectorAll('[data-game-url]').forEach(el=>{if(ce2HorizontalLinks[
 if(document.body.dataset.page!=='catalog')return;
 const initial={niveau:document.body.dataset.level||'CE1',matiere:document.body.dataset.subject||'toutes',domaine:document.body.dataset.group||'tous',competence:'toutes',q:'',collection:'tous',tri:'popularite'};
 const validCollections=['tous','nouveautes','semaine','favoris'];
-const groupNames={numeration:'Numération',mental:'Calcul mental',pose:'Calcul posé',codage:'Codage',geometrie:'Géométrie',problemes:'Problèmes',lecture:'Lecture',orthographe:'Orthographe et dictées',grammaire:'Grammaire',vocabulaire:'Vocabulaire',ecriture:'Production d’écrit'};
+const groupNames={numeration:'Numération',mental:'Calcul mental',pose:'Calcul posé',codage:'Codage',geometrie:'Géométrie',problemes:'Problèmes',lecture:'Lecture',orthographe:'Orthographe et dictées',grammaire:'Grammaire',conjugaison:'Conjugaison',vocabulaire:'Vocabulaire',ecriture:'Production d’écrit'};
 const controls={niveau:$('#level-filter'),matiere:$('#subject-filter'),domaine:$('#group-filter'),competence:$('#skill-filter'),q:$('#game-search'),tri:$('#sort-filter')};
 const cardNodes=$$('[data-game]',$('#game-grid'));const cardMap=new Map(cardNodes.map(n=>[n.dataset.game,n]));
 // Build missing cards from the catalogue so new games also work on older landing pages.
