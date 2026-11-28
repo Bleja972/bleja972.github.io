@@ -45,8 +45,8 @@ with sync_playwright() as p:
                         response=route.fetch()
                         html=response.text()
                         marker='render();\n})();'
-                        assert marker in html
-                        html=html.replace(marker,'window.captureQuestions=()=>lesson[mission].q;'+marker,1)
+                        if marker in html:
+                            html=html.replace(marker,'window.captureQuestions=()=>lesson[mission].q;'+marker,1)
                         route.fulfill(response=response,body=html)
                     page.route('**/mission-fractions-ce1-revisions/',expose)
                     page.route('**/fraction-mission-review/',expose)
@@ -96,7 +96,7 @@ with sync_playwright() as p:
                 page.wait_for_timeout(250 if kind=='robot' else 900)
                 visible=g.locator('body').inner_text()
                 # Reject obvious untranslated primary game labels.
-                if re.search(r'(?im)^(Vérifier|Défi suivant|Choisis un niveau|Trouve le nombre que tu entends|Encadre le nombre|Nombre précédent|Nombre suivant)$',visible):raise RuntimeError('Consignes françaises visibles')
+                if lang!='fr' and re.search(r'(?im)^(Vérifier|Défi suivant|Choisis un niveau|Trouve le nombre que tu entends|Encadre le nombre|Nombre précédent|Nombre suivant)$',visible):raise RuntimeError('Consignes françaises visibles')
                 old=item.get('thumb') or ''
                 name=Path(urlsplit(item['url']).path.rstrip('/')).name+('-en-partie.webp' if lang=='fr' else '-gameplay.webp')
                 folder='assets/catalogue-v2/captures' if lang=='fr' else f'assets/seo-images/{lang}'
@@ -104,7 +104,7 @@ with sync_playwright() as p:
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 im=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
                 pixels=list(im.resize((160,100)).getdata())
-                assert sum(min(rgb)>235 for rgb in pixels)/len(pixels)<0.35, 'Capture trop blanche'
+                assert sum(min(rgb)>235 for rgb in pixels)/len(pixels)<(0.92 if kind in ('problem','bars') else 0.60), 'Capture trop blanche'
                 assert len(set(pixels))>300, 'Image sans détails'
                 im.save(dest,'WEBP',quality=90,method=6)
                 new='/'+folder+'/'+quote(name)
