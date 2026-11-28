@@ -535,8 +535,8 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/mission-fractions-ce1.webp",
-    "imageAlt": "Véritable capture d’écran de Mission Fractions CE1 en cours de jeu : première mission, figures colorées, boutons Oui et Non et menu des dix missions.",
+    "thumb": "/assets/catalogue-v2/captures/mission-fractions-ce1-revisions-en-partie.webp",
+    "imageAlt": "Mission Fractions CE1 — Révisions — Exercice en cours",
     "playClicks": 0,
     "ficheUrl": "/fiches/mission-fractions-ce1-revisions/",
     "pdfUrl": "/mission-fractions-ce1-cahier.pdf",
@@ -547,7 +547,8 @@
         "label": "PDF à imprimer",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-fractions-ce1-revisions-en-partie.webp"
   },
   {
     "id": "jeu-104",
@@ -903,10 +904,11 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/ours-de-la-banquise-neon.svg?v=robot-mobile-20261121",
-    "imageAlt": "Illustration mise à jour du jeu : robot, grille noire bordée de néons, croix rouges interdites, grandes flèches rouges dans le programme et collecte manuelle des cristaux.",
+    "thumb": "/assets/catalogue-v2/captures/ours-de-la-banquise-neon-en-partie.webp",
+    "imageAlt": "Mission Néon — Le robot des cristaux — Exercice en cours",
     "playClicks": 0,
-    "ficheUrl": "/fiches/ours-de-la-banquise-neon/"
+    "ficheUrl": "/fiches/ours-de-la-banquise-neon/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/ours-de-la-banquise-neon-en-partie.webp"
   },
   {
     "id": "chemin-du-kangourou",
@@ -1544,10 +1546,11 @@
     "slug": "problemes-cp-barres-a-completer",
     "objective": "Construire un modèle en barres pour résoudre un problème.",
     "short": "Place les nombres et le point d’interrogation dans les barres.",
-    "thumb": "/assets/catalogue-v2/captures/problemes-cp-periode-2.svg",
-    "imageAlt": "Modèle en barres à compléter pour résoudre un problème.",
+    "thumb": "/assets/catalogue-v2/captures/problemes-cp-barres-a-completer-en-partie.webp",
+    "imageAlt": "Problèmes CP — Barres à compléter — Exercice en cours",
     "playClicks": 5,
-    "ficheUrl": "/fiches/problemes-cp-barres-a-completer/"
+    "ficheUrl": "/fiches/problemes-cp-barres-a-completer/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/problemes-cp-barres-a-completer-en-partie.webp"
   },
   {
     "id": "jeu-87",
@@ -1570,13 +1573,14 @@
     "slug": "problemes-cp-periode-1",
     "objective": "Résoudre des problèmes additifs et soustractifs. Modéliser une situation à l’aide de barres.",
     "short": "42 problèmes à résoudre avec des modèles en barres et une lecture des énoncés.",
-    "thumb": "/assets/catalogue-v2/captures/problemes-cp-periode-1.svg",
-    "imageAlt": "Modèle en barres pour trouver les carottes manquantes.",
+    "thumb": "/assets/catalogue-v2/captures/problemes-cp-periode-1-en-partie.webp",
+    "imageAlt": "Problèmes CP — Période 1 — Exercice en cours",
     "playClicks": 8,
     "accessibility": [
       "audio"
     ],
-    "ficheUrl": "/fiches/problemes-cp-periode-1/"
+    "ficheUrl": "/fiches/problemes-cp-periode-1/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/problemes-cp-periode-1-en-partie.webp"
   },
   {
     "id": "jeu-86",
@@ -1599,10 +1603,11 @@
     "slug": "problemes-cp-periode-2",
     "objective": "Résoudre des problèmes additifs et soustractifs. Choisir les données et modéliser la situation à l’aide de barres.",
     "short": "18 problèmes à résoudre avec des modèles en barres et une aide à la lecture.",
-    "thumb": "/assets/catalogue-v2/captures/problemes-cp-periode-2.svg",
-    "imageAlt": "Modèle en barres pour résoudre un problème de balles.",
+    "thumb": "/assets/catalogue-v2/captures/problemes-cp-periode-2-en-partie.webp",
+    "imageAlt": "Problèmes CP — Période 2 — Exercice en cours",
     "playClicks": 7,
-    "ficheUrl": "/fiches/problemes-cp-periode-2/"
+    "ficheUrl": "/fiches/problemes-cp-periode-2/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/problemes-cp-periode-2-en-partie.webp"
   },
   {
     "id": "jeu-85",
