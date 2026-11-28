@@ -1006,8 +1006,8 @@
     "slug": "popeye-ligne-graduee",
     "objective": "Trouver un nombre sur une ligne graduée de 10 à 100 au CP, de 50 à 1 000 au CE1 ou de 250 à 10 000 au CE2.",
     "short": "Trouve le nombre pointé par la flèche pour aider Popeye à rejoindre Olive.",
-    "thumb": "/assets/images/bannieres/openai/popeye-ligne-graduee.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu Popeye sur la ligne graduée",
+    "thumb": "/assets/catalogue-v2/captures/popeye-ligne-graduee-ce1-en-partie.webp",
+    "imageAlt": "Popeye sur une droite graduée avec un nombre mystère et le score.",
     "playClicks": 12,
     "ficheUrl": "/fiches/popeye-sur-la-ligne-graduee/",
     "pdfResources": [
@@ -1036,7 +1036,8 @@
         "label": "CE2",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/popeye-ligne-graduee-ce1-en-partie.webp"
   },
   {
     "id": "jeu-102",
@@ -1061,8 +1062,8 @@
     "slug": "crabes-des-salines",
     "objective": "Ranger des nombres dans les deux sens : de 5 à 100 au CP, de 50 à 1 000 au CE1 et de 50 à 10 000 au CE2.",
     "short": "Cinq séries de nombres à ranger sur la plage des Salines. Choisis le niveau CP, CE1 ou CE2.",
-    "thumb": "/jeux/crabes-des-salines/plage.webp",
-    "imageAlt": "Les crabes et leurs pancartes sur la plage des Salines.",
+    "thumb": "/assets/catalogue-v2/captures/crabes-des-salines-ce1-en-partie.webp",
+    "imageAlt": "Crabes et pancartes de nombres à ranger sur la plage des Salines.",
     "playClicks": 7,
     "localHeritage": "Martinique",
     "ficheUrl": "/fiches/les-crabes-des-salines/",
@@ -1082,7 +1083,8 @@
         "label": "CE2",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/crabes-des-salines-ce1-en-partie.webp"
   },
   {
     "id": "jeu-101",
@@ -4093,10 +4095,10 @@
       "CE2"
     ],
     "short": "Anime les poissons du récif en résolvant 8 séries de calculs, une après l’autre.",
-    "thumb": "/assets/images/bannieres/les-poissons-des-nombres-ce1-ce2-apercu.webp?v=20261115",
-    "imageAlt": "Bannière des Poissons des nombres : titre 3D entièrement visible au-dessus de six poissons tropicaux et d'un récif corallien.",
+    "thumb": "/assets/catalogue-v2/captures/les-poissons-des-nombres-ce1-ce2-en-partie.webp",
+    "imageAlt": "Chaîne de calculs sur le récif : poissons et réponses en cours.",
     "playClicks": 7,
-    "screenshotUrl": "/assets/catalogue-v2/captures/les-poissons-des-nombres-ce1-ce2-actualise.svg?v=20261114b",
+    "screenshotUrl": "/assets/catalogue-v2/captures/les-poissons-des-nombres-ce1-ce2-en-partie.webp",
     "bannerSource": "approved-generated",
     "pdfUrl": "/pdf/Les_poissons_des_nombres_CE1_exercices_et_corrige_sans_fond.pdf?v=9pages-20261115",
     "pdfLabel": "Exercices CE1 — 5 pages de chaînes de poissons + calculs et corrigés (PDF, 9 pages)",
