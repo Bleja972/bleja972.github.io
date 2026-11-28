@@ -1,0 +1,25 @@
+name: Correction des trois captures +9 et -9
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-missions-9-corrigees.yml'
+      - 'scripts/capture_missions_9_corrigees.py'
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/capture_missions_9_corrigees.py
+      - name: Publier les trois captures validées
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures assets/catalogue-v2/catalogue.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Remplacer les trois captures blanches"
+          git push
