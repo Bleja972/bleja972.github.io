@@ -1,5 +1,30 @@
 [
   {
+    "id": "mission-dictee-nombres-cp",
+    "slug": "mission-dictee-nombres-cp",
+    "title": "Mission Dictée des nombres — CP",
+    "url": "/jeux/mission-dictee-nombres-cp/",
+    "path": "/jeux/mission-dictee-nombres-cp/",
+    "description": "Écoute 15 nombres de 10 à 100, construis-les avec le matériel de numération, puis écris-les en chiffres.",
+    "short": "Écoute 15 nombres de 10 à 100, construis-les avec le matériel de numération, puis écris-les en chiffres.",
+    "objective": "Écouter, composer et écrire les nombres de 10 à 100.",
+    "skill": "nombres",
+    "skillName": "Composer et écrire les nombres",
+    "category": "numeration",
+    "group": "numeration",
+    "groupName": "Numération",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp.svg",
+    "imageAlt": "Illustration de la dictée interactive avec dizaines et unités"
+  },
+  {
     "id": "mission-dictee-nombres-ce2",
     "slug": "mission-dictee-nombres-ce2",
     "title": "Mission Dictée des nombres — CE2",
