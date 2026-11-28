@@ -76,7 +76,7 @@ function activateCatalogue(source) {
   const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
   const levelLine = game => game.levels.map(levelLabel).join(' · ');
-  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'lecture', 'orthographe', 'grammaire', 'vocabulaire', 'ecriture'];
+  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];
   const groups = new Map(catalogue.map(game => [
     game.group, isEnglish && game.group === 'numeration' ? 'Number skills' : game.groupName,
   ]));
