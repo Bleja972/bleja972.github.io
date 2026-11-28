@@ -30,7 +30,13 @@ with sync_playwright() as p:
                 def route(r):
                     url=r.request.url
                     if url.startswith(base+'/'):r.continue_()
-                    elif url.startswith('https://bleja972.github.io/'):r.continue_(url=base+urlsplit(url).path+('?' + urlsplit(url).query if urlsplit(url).query else ''))
+                    elif url.startswith('https://bleja972.github.io/'):
+                        from urllib.request import urlopen
+                        try:
+                            with urlopen(base+urlsplit(url).path,timeout=10) as response:
+                                r.fulfill(status=response.status,content_type=response.headers.get('Content-Type','application/octet-stream'),body=response.read())
+                        except Exception:
+                            r.abort()
                     else:r.abort()
                 page.route('**/*',route)
                 page.goto(base+urlsplit(item['url']).path,wait_until='load',timeout=30000)
