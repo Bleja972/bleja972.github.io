@@ -198,8 +198,9 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1.svg",
-    "imageAlt": "Illustration de la dictée interactive avec centaines, dizaines et unités"
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1-mission-dictee-nombres-ce1-en-partie.webp",
+    "imageAlt": "Mission Dictée des nombres — CE1 — Exercice en cours",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1-mission-dictee-nombres-ce1-en-partie.webp"
   },
   {
     "id": "mission-tables-multiplication-ce1",
@@ -2980,14 +2981,15 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net.svg",
-    "imageAlt": "Vue nette de Mission Calcul mental CP, version Arcade : mission 8, tableau des exercices et calculs avec boutons néon.",
+    "thumb": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net-calcul-mental-cp-pygame-en-partie.webp",
+    "imageAlt": "Mission Calcul mental CP — Version Arcade — Exercice en cours",
     "playClicks": 1,
     "image": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net.svg",
     "accessibility": [
       "audio"
     ],
-    "ficheUrl": "/fiches/calcul-mental-cp-pygame/"
+    "ficheUrl": "/fiches/calcul-mental-cp-pygame/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net-calcul-mental-cp-pygame-en-partie.webp"
   },
   {
     "title": "Chronomaths CE2 — 20 défis",
