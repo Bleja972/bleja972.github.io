@@ -570,10 +570,11 @@
     "subject": "Français",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/mission-negation-ce1.svg",
-    "imageAlt": "Aperçu du jeu Mission Négation : 8 phrases et trois boutons néon ne, n’ et pas.",
+    "thumb": "/assets/catalogue-v2/captures/mission-negation-ce1-en-partie.webp",
+    "imageAlt": "Phrase à transformer avec les mots de la négation.",
     "playClicks": 0,
-    "ficheUrl": "/fiches/mission-negation-ce1/"
+    "ficheUrl": "/fiches/mission-negation-ce1/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-negation-ce1-en-partie.webp"
   },
   {
     "id": "mission-calcul-cm1-livret-1",
@@ -832,8 +833,8 @@
     "subject": "Français",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/images/bannieres/openai/genre-des-noms-ce1.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu Le genre des noms — Masculin ou féminin ?",
+    "thumb": "/assets/catalogue-v2/captures/genre-des-noms-ce1-en-partie.webp",
+    "imageAlt": "Nom illustré et choix masculin ou féminin.",
     "pdfUrl": "/pdf/Le_genre_des_noms_CE1_exercices_et_correction.pdf",
     "pdfLabel": "Fiche à imprimer + correction (PDF)",
     "playClicks": 5,
@@ -847,7 +848,8 @@
         "label": "Fiche à imprimer + correction (PDF)",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/genre-des-noms-ce1-en-partie.webp"
   },
   {
     "id": "ours-de-la-banquise",
@@ -948,8 +950,8 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/jeux/crabes-du-tombolo/apercu.svg",
-    "imageAlt": "Langue de sable du tombolo entre la mer et les îlets.",
+    "thumb": "/assets/catalogue-v2/captures/crabes-du-tombolo-en-partie.webp",
+    "imageAlt": "Crabes portant des nombres pairs et impairs.",
     "pdfUrl": "/pdf/Les_crabes_du_tombolo_CE1_pairs_impairs_exercices_et_correction.pdf",
     "pdfLabel": "Pairs et impairs : 3 fiches élèves + corrigé (PDF)",
     "playClicks": 3,
@@ -961,7 +963,8 @@
         "label": "Pairs et impairs : 3 fiches élèves + corrigé (PDF)",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/crabes-du-tombolo-en-partie.webp"
   },
   {
     "id": "hexaflash-ce1",
@@ -2624,11 +2627,12 @@
     "subject": "Français",
     "weekly": false,
     "new": true,
-    "thumb": "/jeux/crabes-des-salines-alphabet/capture-originale-haute-qualite.webp?v=jeu-reel-20261115",
-    "imageAlt": "Capture du jeu Les crabes des Salines en vocabulaire : les crabes portent des mots à ranger dans l’ordre alphabétique.",
+    "thumb": "/assets/catalogue-v2/captures/crabes-des-salines-alphabet-en-partie.webp",
+    "imageAlt": "Crabes portant les mots à ranger dans l’ordre alphabétique.",
     "playClicks": 0,
     "localHeritage": "Martinique",
-    "ficheUrl": "/fiches/crabes-des-salines-alphabet/"
+    "ficheUrl": "/fiches/crabes-des-salines-alphabet/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/crabes-des-salines-alphabet-en-partie.webp"
   },
   {
     "title": "Vocabulaire — Période 1",
