@@ -12,12 +12,12 @@ body{display:flex;flex-direction:column;color:white;font:14px system-ui,sans-ser
 nav{padding:.4rem .75rem;display:flex;justify-content:space-between;gap:1rem}
 a{color:#c3efff}iframe{flex:1;width:100%;border:0;min-height:0;background:#080e1d}
 #translation-status:empty{display:none}
-</style>
+.print-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;margin:6px auto 10px;border:2px solid #fff29b;border-radius:12px;background:linear-gradient(#fff384 0%,#ffc83c 49%,#ffa824 51%,#f48a15 100%);color:#241200;font-weight:900;text-decoration:none;text-shadow:0 1px #fff8;box-shadow:inset 0 2px 0 #fff9,0 5px 0 #8c4307,0 0 14px #ffbd527d}.print-pdf:hover{filter:brightness(1.12)}.print-pdf:active{transform:translateY(3px)}nav{align-items:center;flex-wrap:wrap}</style>
 <script defer src="/assets/traductions/math-chinois.js?v=2"></script>
 </head>
 <body>
-<nav aria-label="游戏导航"><a href="/zh/#catalogue">← 返回数学游戏</a><a lang="fr" href="/jeux/mission-fractions-ce1-revisions/">Français</a></nav>
+<nav aria-label="游戏导航"><a href="/zh/#catalogue">← 返回数学游戏</a><a lang="fr" href="/jeux/mission-fractions-ce1-revisions/">Français</a><a class="print-pdf" href="/mission-fractions-ce1-cahier-zh.pdf" target="_blank" rel="noopener">🖨 打印练习 PDF · 12页</a></nav>
 <p id="translation-status" role="status"></p>
 <iframe id="math-game" src="/jeux/mission-fractions-ce1-revisions/" title="分数任务：复习" aria-busy="true" allow="fullscreen; autoplay"></iframe>
-</body>
+<script>document.getElementById('math-game').addEventListener('load',function(){try{const a=this.contentDocument.querySelector('.print-pdf');if(a){a.href='/mission-fractions-ce1-cahier-zh.pdf';a.textContent='🖨 打印练习 PDF · 12页';}}catch(e){}});</script></body>
 </html>
