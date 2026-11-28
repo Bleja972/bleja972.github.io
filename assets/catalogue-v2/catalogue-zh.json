@@ -1,5 +1,30 @@
 [
   {
+    "id": "mission-tables-multiplication-ce1",
+    "sourceId": "mission-tables-multiplication-ce1",
+    "slug": "mission-multiplication",
+    "title": "乘法任务",
+    "url": "/zh/games/mission-multiplication/",
+    "path": "/zh/games/mission-multiplication/",
+    "description": "通过10×10方格或口算练习2、3、4、5和10的乘法表。",
+    "short": "通过10×10方格或口算练习2、3、4、5和10的乘法表。",
+    "objective": "乘法任务",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "mental",
+    "groupName": "口算",
+    "skillName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce1.svg",
+    "imageAlt": "乘法任务"
+  },
+  {
     "id": "mission-soustraire-a-100",
     "sourceId": "mission-soustraire-a-100",
     "slug": "mission-subtract-from-100",
