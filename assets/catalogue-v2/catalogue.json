@@ -221,8 +221,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce1.svg",
-    "imageAlt": "Aperçu illustré de trois groupes de cinq boules",
+    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce1-en-partie.webp",
+    "imageAlt": "Tables CE1 : groupes de boules dans un quadrillage de 100 cases.",
     "pdfUrl": "/pdf/mission-tables-multiplication-ce1-exercices.pdf",
     "pdfLabel": "Fiche d’exercices · 15 pages",
     "pdfResources": [
@@ -231,7 +231,8 @@
         "label": "Fiche d’exercices · 15 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce1-en-partie.webp"
   },
   {
     "id": "mission-tables-multiplication-ce2",
@@ -255,8 +256,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce1.svg",
-    "imageAlt": "Aperçu illustré de trois groupes de cinq boules",
+    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce2-en-partie.webp",
+    "imageAlt": "Tables CE2 : multiplication représentée par des groupes de boules.",
     "pdfUrl": "/mission-tables-multiplication-ce2-exercices%20%281%29.pdf",
     "pdfLabel": "PDF à imprimer · 23 pages",
     "pdfResources": [
@@ -265,7 +266,8 @@
         "label": "PDF à imprimer · 23 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce2-en-partie.webp"
   },
   {
     "id": "mission-soustraire-a-100",
@@ -360,8 +362,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-complements-100.svg",
-    "imageAlt": "Aperçu illustré de Mission 100",
+    "thumb": "/assets/catalogue-v2/captures/mission-complements-100-deux-niveaux-en-partie.webp",
+    "imageAlt": "Complément à 100 : manipulation des boules dans le quadrillage.",
     "pdfUrl": "/pdf/mission-complements-100-exercices-modifie.pdf",
     "pdfLabel": "Fiche d’exercices · 3 pages",
     "pdfResources": [
@@ -370,7 +372,8 @@
         "label": "Fiche d’exercices · 3 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-complements-100-deux-niveaux-en-partie.webp"
   },
   {
     "id": "mission-ajouter-9-19-29-ce1",
@@ -1648,8 +1651,8 @@
     "slug": "vallee-des-moities",
     "objective": "Calculer les moitiés des nombres pairs de 4 à 50 et de 100 à 200.",
     "short": "Quatre niveaux de moitiés, uniquement des nombres pairs, des bulles qui accélèrent et une musique féerique.",
-    "thumb": "/assets/images/bannieres/openai/vallee-des-moities.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu La vallée des moitiés — Moitiés",
+    "thumb": "/assets/catalogue-v2/captures/vallee-des-moities-en-partie.webp",
+    "imageAlt": "La vallée des moitiés : calcul et score en cours de partie.",
     "playClicks": 6,
     "ficheUrl": "/fiches/la-vallee-des-moities/",
     "pdfUrl": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
@@ -1660,7 +1663,8 @@
         "label": "Calcul mental CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/vallee-des-moities-en-partie.webp"
   },
   {
     "id": "jeu-83",
@@ -1684,8 +1688,8 @@
     "slug": "temple-des-doubles",
     "objective": "Calculer rapidement les doubles des nombres de 3 à 50 et de 100 à 200.",
     "short": "Quatre niveaux de doubles, un chaudron fluorescent, des bulles qui accélèrent et une musique d’aventure.",
-    "thumb": "/assets/images/bannieres/openai/temple-des-doubles.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu Le temple des doubles — Doubles",
+    "thumb": "/assets/catalogue-v2/captures/temple-des-doubles-en-partie.webp",
+    "imageAlt": "Le temple des doubles : calcul et score en cours de partie.",
     "playClicks": 6,
     "ficheUrl": "/fiches/le-temple-des-doubles/",
     "pdfUrl": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
@@ -1696,7 +1700,8 @@
         "label": "Calcul mental CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/temple-des-doubles-en-partie.webp"
   },
   {
     "id": "jeu-82",
@@ -2019,7 +2024,7 @@
     "description": "Saisis les compléments à 1 000 avec des nombres terminés par zéro. Un défi de 90 secondes pour accompagner Phileas Fogg et Passepartout à travers huit décors de leur voyage.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/monde80/capture.webp",
-    "imageAlt": "Aperçu de Le tour du monde en 80 jours — Compléments à 1 000 : trouver le nombre manquant pour atteindre 10, 100 ou 1 000.",
+    "imageAlt": "Complément à 1000 en cours de partie.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2037,7 +2042,7 @@
       "CE2"
     ],
     "short": "Trouver le nombre manquant pour atteindre 10, 100 ou 1 000.",
-    "thumb": "/assets/catalogue-v2/captures/le-tour-du-monde-en-80-jours-complements-a-1-000-ce1-ce2.webp",
+    "thumb": "/assets/catalogue-v2/captures/tour-du-monde-complements-1000-en-partie.webp",
     "playClicks": 5,
     "ficheUrl": "/fiches/le-tour-du-monde-en-80-jours-complements-a-1-000/",
     "pdfUrl": "/pdf/dominos-complements-1000-couleurs-ce1.pdf",
@@ -2048,7 +2053,8 @@
         "label": "Dominos · Compléments à 1 000",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/tour-du-monde-complements-1000-en-partie.webp"
   },
   {
     "title": "Mission Nautilus — Compléments à 100",
@@ -2094,7 +2100,7 @@
     "description": "90 secondes pour réussir les presque doubles dans une caverne spectaculaire peuplée de créatures animées. La descente accélère et les réponses rapides rapportent plus de points.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/terre/capture.webp",
-    "imageAlt": "Aperçu de Voyage au centre de la Terre — Les presque doubles : utiliser les doubles pour calculer plus facilement.",
+    "imageAlt": "Voyage au centre de la Terre : presque doubles et chronomètre.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2113,7 +2119,7 @@
       "CE2"
     ],
     "short": "Utiliser les doubles pour calculer plus facilement.",
-    "thumb": "/assets/catalogue-v2/captures/voyage-au-centre-de-la-terre-les-presque-doubles-cp-ce1-ce2.webp",
+    "thumb": "/assets/catalogue-v2/captures/presque-doubles-terre-en-partie.webp",
     "playClicks": 6,
     "ficheUrl": "/fiches/voyage-au-centre-de-la-terre-les-presque-doubles/",
     "pdfUrl": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
@@ -2124,7 +2130,8 @@
         "label": "Calcul mental CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/presque-doubles-terre-en-partie.webp"
   },
   {
     "title": "Mission Mars — Additions de 11 à 19",
@@ -2170,7 +2177,7 @@
     "description": "90 secondes pour réussir des additions dans les abysses. La descente accélère, les réponses rapides rapportent plus de points et les parties sans faute accèdent au classement.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/abysses/capture.webp",
-    "imageAlt": "Aperçu de Mission Abysses — Additions de 11 à 19 : utiliser des résultats connus pour calculer une addition mentalement.",
+    "imageAlt": "Mission Abysses : addition et chronomètre.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2189,7 +2196,7 @@
       "CE2"
     ],
     "short": "Utiliser des résultats connus pour calculer une addition mentalement.",
-    "thumb": "/assets/catalogue-v2/captures/mission-abysses-additions-de-11-a-19-cp-ce1-ce2.webp",
+    "thumb": "/assets/catalogue-v2/captures/additions-abysses-11-19-en-partie.webp",
     "playClicks": 1,
     "ficheUrl": "/fiches/mission-abysses-additions-de-11-a-19/",
     "pdfUrl": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
@@ -2200,7 +2207,8 @@
         "label": "Calcul mental CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/additions-abysses-11-19-en-partie.webp"
   },
   {
     "title": "Happy Halloween — Compléments à 10",
