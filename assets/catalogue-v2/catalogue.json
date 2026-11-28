@@ -878,10 +878,11 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/images/bannieres/openai/ours-de-la-banquise.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu L’ours de la banquise",
+    "thumb": "/assets/catalogue-v2/captures/ours-de-la-banquise-en-partie.webp",
+    "imageAlt": "L’ours de la banquise — Jeu en cours",
     "playClicks": 0,
-    "ficheUrl": "/fiches/l-ours-de-la-banquise/"
+    "ficheUrl": "/fiches/l-ours-de-la-banquise/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/ours-de-la-banquise-en-partie.webp"
   },
   {
     "id": "ours-de-la-banquise-neon",
@@ -1840,10 +1841,11 @@
     "slug": "solides-autour-de-nous",
     "objective": "Reconnaître les solides dans les objets du quotidien.",
     "short": "54 objets à observer pour reconnaître cube, pavé droit, pyramide, boule, cylindre et cône.",
-    "thumb": "/assets/catalogue-v2/captures/solides-autour-de-nous-cp-ce1.webp",
-    "imageAlt": "Jeu de reconnaissance des solides avec un objet du quotidien et six réponses.",
+    "thumb": "/assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp",
+    "imageAlt": "Les solides autour de nous — Jeu en cours",
     "playClicks": 3,
-    "ficheUrl": "/fiches/les-solides-autour-de-nous/"
+    "ficheUrl": "/fiches/les-solides-autour-de-nous/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp"
   },
   {
     "id": "jeu-78",
@@ -1893,9 +1895,11 @@
       "CE1"
     ],
     "short": "Colorie les figures selon leur forme et évite les figures pièges.",
-    "imageAlt": "Figures géométriques à colorier.",
+    "imageAlt": "Géométrie CE1 — Colorier les figures — Jeu en cours",
     "playClicks": 2,
-    "ficheUrl": "/fiches/geometrie-ce1-colorier-les-figures/"
+    "ficheUrl": "/fiches/geometrie-ce1-colorier-les-figures/",
+    "thumb": "/assets/catalogue-v2/captures/geometrie-ce1-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/geometrie-ce1-en-partie.webp"
   },
   {
     "title": "Mission Calcul CE2 — Laboratoire orbital",
