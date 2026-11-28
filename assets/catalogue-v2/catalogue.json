@@ -1107,8 +1107,8 @@
     "slug": "chateau-nombres-exterieur-cp",
     "objective": "Identifier les familles des unités aux 90 et reconnaître à l’écoute les nombres de 0 à 99.",
     "short": "Deux missions audio, de 0 à 99, devant un château médiéval réaliste.",
-    "thumb": "/jeux/chateau-nombres-exterieur-cp/assets/apercu.webp",
-    "imageAlt": "Tableau de 0 à 99 devant les tours et les remparts d’un château médiéval vu de l’extérieur.",
+    "thumb": "/assets/catalogue-v2/captures/chateau-nombres-exterieur-cp-en-partie.webp",
+    "imageAlt": "Vue extérieure du château des nombres, défi en cours.",
     "playClicks": 10,
     "accessibility": [
       "audio"
@@ -1122,7 +1122,8 @@
         "label": "Représentations des nombres CP",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/chateau-nombres-exterieur-cp-en-partie.webp"
   },
   {
     "id": "jeu-100",
@@ -1145,8 +1146,8 @@
     "slug": "chateau-nombres-cp",
     "objective": "Identifier les familles des unités aux 90 et reconnaître à l’écoute les nombres de 0 à 99.",
     "short": "Deux missions audio pour découvrir les familles et les nombres de 0 à 99.",
-    "thumb": "/jeux/chateau-nombres-cp/assets/apercu.webp",
-    "imageAlt": "Aperçu du tableau de 0 à 99 dans un château médiéval, avec des familles colorées.",
+    "thumb": "/assets/catalogue-v2/captures/chateau-nombres-cp-en-partie.webp",
+    "imageAlt": "Tableau des nombres dans le château, défi du nombre mystère.",
     "playClicks": 7,
     "accessibility": [
       "audio"
@@ -1160,7 +1161,8 @@
         "label": "Représentations des nombres CP",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/chateau-nombres-cp-en-partie.webp"
   },
   {
     "id": "jeu-99",
@@ -1183,10 +1185,11 @@
     "slug": "fritz-encadrements-ce2",
     "objective": "Trouver les bornes d’un nombre à l’unité, à la dizaine, à la centaine ou au millier.",
     "short": "Quatre niveaux pour encadrer les nombres de 501 à 10 000 avec Fritz.",
-    "thumb": "/assets/fritz-encadrements/apercu.webp",
-    "imageAlt": "Illustration de Fritz détouré sur sa planète extraterrestre.",
+    "thumb": "/assets/catalogue-v2/captures/fritz-encadrements-ce2-en-partie.webp",
+    "imageAlt": "Fritz : encadrer un nombre entre deux milliers.",
     "playClicks": 2,
-    "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/"
+    "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-ce2-en-partie.webp"
   },
   {
     "id": "jeu-98",
@@ -1209,10 +1212,11 @@
     "slug": "fritz-encadrements-cp",
     "objective": "Trouver le nombre précédent et le nombre suivant, ou les deux dizaines entières qui encadrent un nombre.",
     "short": "Deux niveaux pour encadrer les nombres de 1 à 99 avec Fritz.",
-    "thumb": "/assets/fritz-encadrements/apercu.webp",
-    "imageAlt": "Illustration de Fritz détouré sur sa planète extraterrestre.",
+    "thumb": "/assets/catalogue-v2/captures/fritz-encadrements-cp-en-partie.webp",
+    "imageAlt": "Fritz : encadrer un nombre entre deux dizaines.",
     "playClicks": 3,
-    "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/"
+    "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-cp-en-partie.webp"
   },
   {
     "id": "jeu-97",
@@ -1235,8 +1239,8 @@
     "slug": "fritz-encadrements-ce1",
     "objective": "Trouver les deux bornes d’un nombre à l’unité, à la dizaine ou à la centaine.",
     "short": "Trois niveaux pour encadrer les nombres de 71 à 999 sur la planète de Fritz.",
-    "thumb": "/assets/images/bannieres/openai/fritz-encadrements-ce1.webp?v=bannieres-20261115",
-    "imageAlt": "Bannière du jeu La planète de Fritz — Encadrer les nombres",
+    "thumb": "/assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp",
+    "imageAlt": "Fritz : encadrer un nombre entre deux centaines.",
     "pdfUrl": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
     "pdfLabel": "Encadrements : 30 exercices + corrigé (PDF)",
     "playClicks": 4,
@@ -1247,7 +1251,8 @@
         "label": "Encadrements : 30 exercices + corrigé (PDF)",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp"
   },
   {
     "id": "jeu-96",
@@ -2051,7 +2056,7 @@
     "description": "Saisis rapidement les compléments à 100 avec des unités différentes de zéro. Un défi de 90 secondes dans le Nautilus, avec des créatures animées au hublot.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/nautilus/capture.webp",
-    "imageAlt": "Bannière du jeu Mission Nautilus — Compléments à 100",
+    "imageAlt": "À bord du Nautilus : complément à 100 et chronomètre.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2069,7 +2074,7 @@
       "CE2"
     ],
     "short": "Trouver le nombre manquant pour atteindre 10, 100 ou 1 000.",
-    "thumb": "/assets/images/bannieres/openai/mission-nautilus.webp?v=bannieres-20261115",
+    "thumb": "/assets/catalogue-v2/captures/mission-nautilus-complements-100-en-partie.webp",
     "playClicks": 1,
     "ficheUrl": "/fiches/mission-nautilus-complements-a-100/",
     "pdfUrl": "/pdf/dominos-complements-100-ballons-cp-ce1.pdf",
@@ -2080,7 +2085,8 @@
         "label": "Dominos · Compléments à 100",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-nautilus-complements-100-en-partie.webp"
   },
   {
     "title": "Voyage au centre de la Terre — Les presque doubles",
