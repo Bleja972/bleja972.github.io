@@ -197,7 +197,10 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "thumb": "/assets/seo-images/es/mision-sumar-9-19-29-hasta-999-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/es/mision-sumar-9-19-29-hasta-999-gameplay.webp",
+    "imageAlt": "Misión +9, +19, +29 — Hasta 999 — Juego de cálculo mental en curso"
   },
   {
     "id": "mission-enlever-9-19-29-ce1",
@@ -222,9 +225,9 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-9-19-29-hasta-999-segundo-primaria-tercero-primaria.svg",
+    "thumb": "/assets/seo-images/es/mision-9-19-29-hasta-999-segundo-primaria-tercero-primaria-gameplay.webp",
     "image": "https://bleja972.github.io/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1-es.svg",
-    "imageAlt": "Juego educativo: Misión −9, −19, −29 — Hasta 999 — Resta 9, 19 o 29 a números de dos y tres cifras: quita decenas y añade una unidad.",
+    "imageAlt": "Misión −9, −19, −29 — Hasta 999 — Juego de cálculo mental en curso",
     "pdfUrl": "/pdf/mission-enlever-9-19-29-exercices-es.pdf",
     "pdfLabel": "PDF para imprimir",
     "pdfResources": [
@@ -233,7 +236,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-9-19-29-hasta-999-segundo-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "id": "mission-ajouter-9-19-29",
@@ -258,8 +262,8 @@
     "new": true,
     "pdfUrl": "/pdf/adding-9-19-29-worksheets-es.pdf",
     "pdfLabel": "PDF para imprimir",
-    "thumb": "/assets/seo-images/es/mision-9-19-29-primero-primaria-segundo-primaria.webp",
-    "imageAlt": "Juego educativo: Misión +9, +19, +29 — Suma 9, 19 o 29 con decenas y tacha una unidad.",
+    "thumb": "/assets/seo-images/es/mision-9-19-29-primero-primaria-segundo-primaria-gameplay.webp",
+    "imageAlt": "Misión +9, +19, +29 — Juego de cálculo mental en curso",
     "short": "Suma 9, 19 o 29 con decenas y tacha una unidad.",
     "contentLanguage": "es",
     "pdfResources": [
@@ -268,7 +272,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-9-19-29-primero-primaria-segundo-primaria-gameplay.webp"
   },
   {
     "id": "mission-fractions-ce1-revisions",
@@ -1215,11 +1220,12 @@
     "slug": "temple-des-doubles",
     "objective": "Calcular rápidamente los números duplicados de 3 a 50 y de 100 a 200.",
     "short": "Calcula el doble de distintos números y libera burbujas en un templo de la selva.",
-    "thumb": "/assets/seo-images/es/el-templo-de-los-dobles-segundo-primaria-tercero-primaria.webp",
-    "imageAlt": "Juego educativo: El templo de los dobles — Calcula el doble de distintos números y libera burbujas en un templo de la selva.",
+    "thumb": "/assets/seo-images/es/el-templo-de-los-dobles-segundo-primaria-tercero-primaria-gameplay.webp",
+    "imageAlt": "El templo de los dobles — Juego de cálculo mental en curso",
     "sourceId": "jeu-83",
     "playClicks": 5,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/el-templo-de-los-dobles-segundo-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "id": "jeu-82",
@@ -1507,7 +1513,7 @@
     "description": "Encuentra los complementos a 1 000 en 90 segundos mientras acompañas a Phileas Fogg en su viaje.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/monde80/capture.webp",
-    "imageAlt": "Juego educativo: La vuelta al mundo en 80 días — Complementos a 1 000 — Encuentra los complementos a 1 000 en 90 segundos mientras acompañas a Phileas Fogg en su viaje.",
+    "imageAlt": "La vuelta al mundo en 80 días — Complementos a 1 000 — Juego de cálculo mental en curso",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -1525,10 +1531,11 @@
       "CE2"
     ],
     "short": "Encuentra los complementos a 1 000 en 90 segundos mientras acompañas a Phileas Fogg en su viaje.",
-    "thumb": "/assets/seo-images/es/la-vuelta-al-mundo-en-80-dias-complementos-a-1-000-segundo-primaria-tercero-primaria.webp",
+    "thumb": "/assets/seo-images/es/la-vuelta-al-mundo-en-80-dias-complementos-a-1-000-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-4",
     "playClicks": 2,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/la-vuelta-al-mundo-en-80-dias-complementos-a-1-000-segundo-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "title": "Misión Nautilus — Complementos a 100",
@@ -1572,7 +1579,7 @@
     "description": "Calcula los casi dobles durante 90 segundos y explora una cueva de criaturas animadas.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/terre/capture.webp",
-    "imageAlt": "Juego educativo: Viaje al centro de la Tierra — Casi dobles — Calcula los casi dobles durante 90 segundos y explora una cueva de criaturas animadas.",
+    "imageAlt": "Viaje al centro de la Tierra — Casi dobles — Juego de cálculo mental en curso",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -1591,10 +1598,11 @@
       "CE2"
     ],
     "short": "Calcula los casi dobles durante 90 segundos y explora una cueva de criaturas animadas.",
-    "thumb": "/assets/seo-images/es/viaje-al-centro-de-la-tierra-casi-dobles-primero-primaria-segundo-primaria-tercero-primaria.webp",
+    "thumb": "/assets/seo-images/es/viaje-al-centro-de-la-tierra-casi-dobles-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-6",
     "playClicks": 2,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/viaje-al-centro-de-la-tierra-casi-dobles-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "title": "Misión Marte — Sumas de 11 a 19",
@@ -1632,7 +1640,7 @@
     "description": "Resuelve sumas con resultados del 11 al 19 durante una aventura submarina de 90 segundos.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/abysses/capture.webp",
-    "imageAlt": "Juego educativo: Misión Abismos — Sumas de 11 a 19 — Resuelve sumas con resultados del 11 al 19 durante una aventura submarina de 90 segundos.",
+    "imageAlt": "Misión Abismos — Sumas de 11 a 19 — Juego de cálculo mental en curso",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -1651,10 +1659,11 @@
       "CE2"
     ],
     "short": "Resuelve sumas con resultados del 11 al 19 durante una aventura submarina de 90 segundos.",
-    "thumb": "/assets/seo-images/es/mision-abismos-sumas-de-11-a-19-primero-primaria-segundo-primaria-tercero-primaria.webp",
+    "thumb": "/assets/seo-images/es/mision-abismos-sumas-de-11-a-19-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-8",
     "playClicks": 1,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-abismos-sumas-de-11-a-19-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "title": "Halloween — Complementos a 10",
