@@ -1,0 +1,26 @@
+name: Captures en pleine partie - T-Rex
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-trex.yml'
+      - 'scripts/capture_trex.py'
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/capture_trex.py
+      - name: Publier les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures
+          git add -u
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publier trois captures T-Rex en pleine partie"
+          git push
