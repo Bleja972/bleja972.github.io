@@ -408,9 +408,10 @@
         "language": "fr"
       }
     ],
-    "thumb": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29-ce1.svg",
+    "thumb": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29-ce1-en-partie.webp",
     "image": "https://bleja972.github.io/assets/catalogue-v2/captures/mission-ajouter-9-19-29-ce1.svg",
-    "imageAlt": "Aperçu illustré de Mission +9, +19, +29 : addition 134 + 29 avec centaines, dizaines et unités"
+    "imageAlt": "Addition CE1 de 19 : dizaines ajoutées et unité barrée.",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29-ce1-en-partie.webp"
   },
   {
     "id": "mission-enlever-9-19-29-ce1",
@@ -435,9 +436,9 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1.svg",
+    "thumb": "/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1-en-partie.webp",
     "image": "https://bleja972.github.io/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1.svg",
-    "imageAlt": "Aperçu illustré : 184 − 19 = 165, avec une centaine, six dizaines et cinq unités",
+    "imageAlt": "Soustraction CE1 de 19 : dizaines retirées et unité ajoutée.",
     "ficheUrl": "/fiches/mission-enlever-9-19-29-ce1/",
     "pdfUrl": "/pdf/mission-enlever-9-19-29-exercices.pdf.pdf",
     "pdfLabel": "Fiche d’exercices · 4 pages",
@@ -447,7 +448,8 @@
         "label": "Fiche d’exercices · 4 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1-en-partie.webp"
   },
   {
     "id": "mission-ajouter-9-19-29",
@@ -472,8 +474,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29.webp",
-    "imageAlt": "Mission +9, +19, +29 en pleine partie, avec les dizaines, une unité barrée et le pavé numérique",
+    "thumb": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29-en-partie.webp",
+    "imageAlt": "Ajouter 19 avec le matériel de numération.",
     "pdfUrl": "/pdf/ajouter-9-19-29-exercices.pdf",
     "pdfLabel": "Fiche d’exercices · 4 pages",
     "ficheUrl": "/fiches/mission-ajouter-9-19-29/",
@@ -483,7 +485,8 @@
         "label": "Fiche d’exercices · 4 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-ajouter-9-19-29-en-partie.webp"
   },
   {
     "id": "mission-problemes-ce2-periode-2",
@@ -1950,7 +1953,7 @@
     "description": "Éclate les bulles de nombres pairs au niveau 1, puis impairs au niveau 2, avant qu’elles atteignent la surface. La vitesse augmente progressivement.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/bulles-corail/capture.webp",
-    "imageAlt": "Bannière du jeu Bulles de corail — Pairs et impairs",
+    "imageAlt": "Bulles de corail : nombres pairs à sélectionner.",
     "category": "numeration",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -1968,7 +1971,7 @@
       "CE1"
     ],
     "short": "Reconnaître les nombres pairs et les nombres impairs.",
-    "thumb": "/assets/images/bannieres/openai/bulles-de-corail-pairs-impairs.webp?v=bannieres-20261115",
+    "thumb": "/assets/catalogue-v2/captures/bulles-de-corail-pairs-impairs-en-partie.webp",
     "playClicks": 4,
     "ficheUrl": "/fiches/bulles-de-corail-pairs-et-impairs/",
     "pdfUrl": "/pdf/Les_crabes_du_tombolo_CE1_pairs_impairs_exercices_et_correction.pdf",
@@ -1979,7 +1982,8 @@
         "label": "Pairs et impairs CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/bulles-de-corail-pairs-impairs-en-partie.webp"
   },
   {
     "title": "L’Île mystérieuse — Soustractions",
@@ -1987,7 +1991,7 @@
     "description": "Retire de 1 à 9 à une dizaine entière, puis saisis le résultat. Explore huit paysages en 90 secondes avec Top, Jup et un agouti. L’explorateur lève le pouce à chaque bonne réponse.",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/ile-mysterieuse/capture.webp",
-    "imageAlt": "Aperçu de L’Île mystérieuse — Soustractions : trouver un résultat en retirant une quantité.",
+    "imageAlt": "Soustraction de dizaines en cours avec chronomètre.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2005,7 +2009,7 @@
       "CE2"
     ],
     "short": "Trouver un résultat en retirant une quantité.",
-    "thumb": "/assets/catalogue-v2/captures/lile-mysterieuse-soustractions-ce1-ce2.webp",
+    "thumb": "/assets/catalogue-v2/captures/ile-mysterieuse-soustractions-en-partie.webp",
     "playClicks": 11,
     "ficheUrl": "/fiches/lile-mysterieuse-soustractions/",
     "pdfUrl": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
@@ -2016,7 +2020,8 @@
         "label": "Calcul mental CE1",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/ile-mysterieuse-soustractions-en-partie.webp"
   },
   {
     "title": "Le tour du monde en 80 jours — Compléments à 1 000",
@@ -2430,7 +2435,7 @@
     "description": "Trouve les compléments à 10 sur une toile d’araignée photoréaliste, avec 20 calculs, une araignée animée et des points de rapidité.",
     "weekly": true,
     "image": "/assets/catalogue-v2/captures/complements-a-10-le-defi-de-laraignee-cp-ce1-toile-realiste.svg?v=20261116",
-    "imageAlt": "Nouvelle capture réaliste du défi de l’araignée, avec une toile de rosée et le calcul 6 + ? = 10.",
+    "imageAlt": "Complément à 10 : araignée sur la toile et réponses proposées.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2448,11 +2453,12 @@
       "CE1"
     ],
     "short": "20 calculs de compléments à 10, sur une toile d’araignée réaliste.",
-    "thumb": "/assets/catalogue-v2/captures/complements-a-10-le-defi-de-laraignee-cp-ce1-toile-realiste.svg?v=20261116",
+    "thumb": "/assets/catalogue-v2/captures/complements-10-toile-realiste-en-partie.webp",
     "playClicks": 16,
     "family": "araignee",
     "variantLabel": "Compléments à 10",
-    "ficheUrl": "/fiches/complements-a-10-le-defi-de-laraignee/"
+    "ficheUrl": "/fiches/complements-a-10-le-defi-de-laraignee/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/complements-10-toile-realiste-en-partie.webp"
   },
   {
     "title": "Compléments à 100 — le défi de l’araignée",
@@ -2498,7 +2504,7 @@
     "description": "Complète 1 000 avec des centaines entières dans une toile photoréaliste. 20 calculs, araignée animée et score.",
     "weekly": true,
     "image": "/assets/catalogue-v2/captures/complements-a-1-000-le-defi-de-laraignee-ce1-toile-realiste.svg?v=20261116",
-    "imageAlt": "Nouvelle toile d’araignée réaliste dans une forêt nocturne avec l’opération 600 + ? = 1 000 et des boutons de réponses.",
+    "imageAlt": "Complément à 1000 : araignée et progression sur la toile.",
     "category": "calculs",
     "level": "CE1",
     "subject": "Mathématiques",
@@ -2515,7 +2521,7 @@
       "CE1"
     ],
     "short": "20 calculs de compléments à 1 000, sur une toile d’araignée réaliste.",
-    "thumb": "/assets/catalogue-v2/captures/complements-a-1-000-le-defi-de-laraignee-ce1-toile-realiste.svg?v=20261116",
+    "thumb": "/assets/catalogue-v2/captures/complements-1000-toile-realiste-en-partie.webp",
     "playClicks": 0,
     "family": "araignee",
     "variantLabel": "Compléments à 1 000",
@@ -2528,7 +2534,8 @@
         "label": "Dominos · Compléments à 1 000",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/complements-1000-toile-realiste-en-partie.webp"
   },
   {
     "title": "Je revois les nombres jusqu’à 1000",
