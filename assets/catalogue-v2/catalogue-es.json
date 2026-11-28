@@ -237,14 +237,14 @@
     "id": "mission-fractions-ce1-revisions",
     "sourceId": "mission-fractions-ce1-revisions",
     "title": "Misión Fracciones — Repaso",
-    "url": "/jeux/mission-fractions-ce1-revisions/",
-    "path": "/jeux/mission-fractions-ce1-revisions/",
+    "url": "/es/games/mission-fractions-ce1-revisions/",
+    "path": "/es/games/mission-fractions-ce1-revisions/",
     "description": "Reconoce, lee y compara fracciones sencillas.",
     "group": "numeration",
     "skill": "fractions-ce1",
     "skillName": "Numeración",
     "subject": "Mathématiques",
-    "contentLanguage": "fr",
+    "contentLanguage": "es",
     "levels": [
       "CE1"
     ],
@@ -255,7 +255,16 @@
     "thumb": "/assets/catalogue-v2/captures/mission-fractions-ce1.webp",
     "imageAlt": "Imagen de Misión Fracciones — Repaso",
     "playClicks": 0,
-    "short": "Reconoce, lee y compara fracciones sencillas."
+    "short": "Reconoce, lee y compara fracciones sencillas.",
+    "pdfUrl": "/mission-fractions-ce1-cahier-es.pdf",
+    "pdfLabel": "PDF para imprimir",
+    "pdfResources": [
+      {
+        "url": "/mission-fractions-ce1-cahier-es.pdf",
+        "label": "PDF para imprimir",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "mission-calcul-cm1-livret-1",
