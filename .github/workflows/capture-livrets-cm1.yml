@@ -1,0 +1,26 @@
+name: Captures en pleine partie - livrets CM1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-livrets-cm1.yml'
+      - 'scripts/capture_livrets_cm1.py'
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/capture_livrets_cm1.py
+      - name: Publier les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures
+          git add -u
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publier les captures des cinq livrets CM1"
+          git push
