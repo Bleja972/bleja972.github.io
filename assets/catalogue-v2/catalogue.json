@@ -1,5 +1,30 @@
 [
   {
+    "id": "mission-conjugaison-etre-avoir-aller",
+    "slug": "mission-conjugaison-etre-avoir-aller",
+    "title": "Mission Conjugaison — Être, avoir et aller",
+    "url": "/jeux/mission-conjugaison-etre-avoir-aller/",
+    "path": "/jeux/mission-conjugaison-etre-avoir-aller/",
+    "description": "Conjugue être, avoir et aller au présent : pronoms dans l’ordre, dans le désordre, verbes mélangés, puis écriture autonome sans aide.",
+    "short": "Conjugue être, avoir et aller au présent : pronoms dans l’ordre, dans le désordre, verbes mélangés, puis écriture autonome sans aide.",
+    "objective": "Conjuguer être, avoir et aller au présent de l’indicatif.",
+    "skill": "present-etre-avoir-aller",
+    "skillName": "Être, avoir et aller au présent",
+    "category": "conjugaison",
+    "group": "conjugaison",
+    "groupName": "Conjugaison",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Français",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/mission-conjugaison-etre-avoir-aller.svg",
+    "imageAlt": "Illustration de Mission Conjugaison avec quatre niveaux et boutons multicolores"
+  },
+  {
     "id": "mission-dictee-nombres-cp",
     "slug": "mission-dictee-nombres-cp",
     "title": "Mission Dictée des nombres — CP",
