@@ -11,13 +11,7 @@ root=Path(__file__).resolve().parents[1]
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
-jobs={}
-for lang in ['fr','en','es','zh']:
-    prefix='en-' if lang=='en' else ''
-    jobs[lang]={prefix+'mission-soustraire-a-100':'subtract',prefix+'mission-franchir-la-dizaine':'cross'}
-    if lang!='fr':jobs[lang]['en-3' if lang=='en' else 'jeu-76']='arcade'
-jobs['fr'].update({'mission-dictee-nombres-cp':'dictation','mission-dictee-nombres-ce2':'dictation','cartons-montessori-cp':'montessori','hexaflash-ce1':'hexa','calcul-mental-cp-neon-un-calcul':'single'})
-jobs['es']['cartons-montessori-cp']='montessori'
+jobs={'fr':{'mission-dictee-nombres-ce1':'dictation','calcul-mental-cp-pygame':'cp-arcade'},'en':{'en-3':'arcade'},'es':{'jeu-76':'arcade','crabes-du-tombolo':'crab'},'zh':{'jeu-76':'arcade'}}
 alts={'fr':'Exercice en cours','en':'Game in progress','es':'Ejercicio en curso','zh':'游戏进行中'}
 success=[]
 with sync_playwright() as p:
@@ -43,7 +37,16 @@ with sync_playwright() as p:
                             r.continue_()
                     else:r.abort()
                 page.route('**/*',route)
-                page.goto(base+urlsplit(item['url']).path,wait_until='load',timeout=30000)
+                if kind=='arcade':
+                    def expose(route):
+                        response=route.fetch()
+                        html=response.text()
+                        marker='render();\n})();'
+                        if marker in html:html=html.replace(marker,'window.captureAnswers=()=>getGroup().map(q=>q.answer);'+marker,1)
+                        route.fulfill(response=response,body=html)
+                    page.route('**/arcade-*.html',expose)
+                gamepath='/jeux/mission-dictee-nombres-ce1/' if kind=='dictation' else urlsplit(item['url']).path
+                page.goto(base+gamepath,wait_until='load',timeout=30000)
                 g=page.main_frame
                 iframe=page.locator('#translated-game, #math-game')
                 if iframe.count():
@@ -65,8 +68,21 @@ with sync_playwright() as p:
                 elif kind=='arcade':
                     fields=g.locator('#questions input')
                     assert fields.count()>=3
-                    for i in range(3):fields.nth(i).fill(str(g.evaluate(f'getGroup()[{i}].answer')))
+                    for i in range(3):fields.nth(i).fill(str(g.evaluate(f'window.captureAnswers()[{i}]')))
                     assert g.locator('#counter').inner_text().startswith('3 /')
+                elif kind=='cp-arcade':
+                    for i in range(3):g.locator('#questions input').nth(i).fill(str(g.evaluate(f'fields[{i}].question.answer')))
+                    assert g.locator('#counter').inner_text().startswith('3 /')
+                elif kind=='crab':
+                    g.locator('[data-mode="0"]').click()
+                    for i in range(2):
+                        for button in g.locator('#crew button:not(:disabled)').all():
+                            raw=button.locator('.sign').inner_text() if button.locator('.sign').count() else button.inner_text()
+                            nums=re.findall(r'\d+',raw)
+                            if nums and int(nums[0])%2==0:
+                                button.click()
+                                break
+                    assert g.evaluate('found===2')
                 elif kind=='dictation':
                     g.locator('#listen').click()
                     n=g.evaluate('pool[position]')
