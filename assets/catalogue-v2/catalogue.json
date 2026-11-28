@@ -1,5 +1,30 @@
 [
   {
+    "id": "mission-dictee-nombres-ce1",
+    "slug": "mission-dictee-nombres-ce1",
+    "title": "Mission Dictée des nombres — CE1",
+    "url": "/jouer/numeration-ce1/?jeu=mission-dictee-nombres-ce1",
+    "path": "/jeux/mission-dictee-nombres-ce1/",
+    "description": "Écoute 15 nombres à trois chiffres, construis-les avec les centaines, dizaines et unités, puis écris-les en chiffres.",
+    "short": "Écoute 15 nombres à trois chiffres, construis-les avec les centaines, dizaines et unités, puis écris-les en chiffres.",
+    "objective": "Écouter, composer et écrire les nombres de 100 à 999.",
+    "skill": "nombres",
+    "skillName": "Composer et écrire les nombres",
+    "category": "numeration",
+    "group": "numeration",
+    "groupName": "Numération",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1.svg",
+    "imageAlt": "Illustration de la dictée interactive avec centaines, dizaines et unités"
+  },
+  {
     "id": "mission-tables-multiplication-ce1",
     "slug": "mission-tables-multiplication-ce1",
     "title": "Mission Multiplications — Les tables du CE1",
