@@ -146,8 +146,9 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp.svg",
-    "imageAlt": "Illustration de la dictée interactive avec dizaines et unités"
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp",
+    "imageAlt": "Mission Dictée des nombres — CP — Exercice en cours",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp"
   },
   {
     "id": "mission-dictee-nombres-ce2",
@@ -171,8 +172,9 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2.svg",
-    "imageAlt": "Illustration de la dictée interactive avec cubes de mille, centaines, dizaines et unités"
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp",
+    "imageAlt": "Mission Dictée des nombres — CE2 — Exercice en cours",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp"
   },
   {
     "id": "mission-dictee-nombres-ce1",
@@ -292,8 +294,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-soustraire-a-100.svg",
-    "imageAlt": "Aperçu illustré de la soustraction 100 − 34",
+    "thumb": "/assets/catalogue-v2/captures/mission-soustraire-a-100-mission-soustraire-a-100-en-partie.webp",
+    "imageAlt": "Mission 100 — Soustraire à 100 — Exercice en cours",
     "pdfUrl": "/pdf/mission-soustraire-a-100-exercices-corrige.pdf",
     "pdfLabel": "Fiche d’exercices · 3 pages",
     "pdfResources": [
@@ -302,7 +304,8 @@
         "label": "Fiche d’exercices · 3 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-soustraire-a-100-mission-soustraire-a-100-en-partie.webp"
   },
   {
     "id": "mission-franchir-la-dizaine",
@@ -327,8 +330,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-franchir-la-dizaine.svg",
-    "imageAlt": "Aperçu illustré : 38 + 5 = 43 avec les boules vertes et violettes",
+    "thumb": "/assets/catalogue-v2/captures/mission-franchir-la-dizaine-mission-franchir-la-dizaine-en-partie.webp",
+    "imageAlt": "Mission Dizaine — Franchir la dizaine supérieure — Exercice en cours",
     "pdfUrl": "/pdf/mission-franchir-la-dizaine-exercices.pdf",
     "pdfLabel": "Fiche d’exercices · 3 pages",
     "pdfResources": [
@@ -337,7 +340,8 @@
         "label": "Fiche d’exercices · 3 pages",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-franchir-la-dizaine-mission-franchir-la-dizaine-en-partie.webp"
   },
   {
     "id": "mission-complements-100",
@@ -778,10 +782,11 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/jeux/cartons-montessori-cp/apercu.svg",
-    "imageAlt": "Cartons Montessori lumineux 50 et 4 pour former 54.",
+    "thumb": "/assets/catalogue-v2/captures/apercu-cartons-montessori-cp-en-partie.webp",
+    "imageAlt": "La magie des nombres · CP — Exercice en cours",
     "playClicks": 9,
-    "ficheUrl": "/fiches/la-magie-des-nombres-cp/"
+    "ficheUrl": "/fiches/la-magie-des-nombres-cp/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/apercu-cartons-montessori-cp-en-partie.webp"
   },
   {
     "id": "cartons-montessori-ce1",
@@ -995,10 +1000,11 @@
     "slug": "hexaflash-ce1",
     "objective": "Identifier le masculin, le féminin, le singulier et le pluriel d’un groupe de mots.",
     "short": "Allume les hexagones en trouvant le genre et le nombre des groupes de mots.",
-    "thumb": "/jeux/hexaflash-ce1/apercu.svg",
-    "imageAlt": "Hexa Flash dans une station spatiale, avec quatre catégories de grammaire aux couleurs néon.",
+    "thumb": "/assets/catalogue-v2/captures/apercu-hexaflash-ce1-en-partie.webp",
+    "imageAlt": "Hexa Flash — Genre et nombre — Exercice en cours",
     "playClicks": 4,
-    "ficheUrl": "/fiches/hexa-flash-genre-et-nombre/"
+    "ficheUrl": "/fiches/hexa-flash-genre-et-nombre/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/apercu-hexaflash-ce1-en-partie.webp"
   },
   {
     "id": "jeu-103",
@@ -2947,10 +2953,11 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net.svg",
-    "imageAlt": "Jeu de calcul mental CP sur fond sombre et aux boutons néon.",
+    "thumb": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net-calcul-mental-cp-neon-un-calcul-en-partie.webp",
+    "imageAlt": "Calcul mental CP — Arcade néon (1 calcul) — Exercice en cours",
     "playClicks": 0,
-    "ficheUrl": "/fiches/calcul-mental-cp-neon/"
+    "ficheUrl": "/fiches/calcul-mental-cp-neon/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/calcul-mental-cp-pygame-net-calcul-mental-cp-neon-un-calcul-en-partie.webp"
   },
   {
     "id": "calcul-mental-cp-pygame",

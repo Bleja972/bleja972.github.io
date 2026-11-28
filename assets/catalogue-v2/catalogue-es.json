@@ -83,8 +83,8 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-100-restar-de-100-primero-primaria-segundo-primaria.svg",
-    "imageAlt": "Juego educativo: Misión 100 — Restar de 100 — Tacha las decenas y unidades que elijas y calcula lo que queda. Dos niveles y 15 restas aleatorias.",
+    "thumb": "/assets/seo-images/es/mision-100-restar-de-100-primero-primaria-segundo-primaria-mission-soustraire-a-100-gameplay.webp",
+    "imageAlt": "Misión 100 — Restar de 100 — Ejercicio en curso",
     "pdfUrl": "/pdf/mission-soustraire-a-100-exercices-es.pdf",
     "pdfLabel": "PDF para imprimir",
     "pdfResources": [
@@ -93,7 +93,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-100-restar-de-100-primero-primaria-segundo-primaria-mission-soustraire-a-100-gameplay.webp"
   },
   {
     "id": "mission-franchir-la-dizaine",
@@ -118,8 +119,8 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-decena-pasar-a-la-decena-siguiente-primero-primaria-segundo-primaria.svg",
-    "imageAlt": "Juego educativo: Misión Decena — Pasar a la decena siguiente — Completa la decena marcada en amarillo y añade las bolas violetas restantes. Dos niveles y 15 sumas aleatorias.",
+    "thumb": "/assets/seo-images/es/mision-decena-pasar-a-la-decena-siguiente-primero-primaria-segundo-primaria-mission-franchir-la-dizaine-gameplay.webp",
+    "imageAlt": "Misión Decena — Pasar a la decena siguiente — Ejercicio en curso",
     "pdfUrl": "/pdf/mission-franchir-la-dizaine-exercices-es.pdf",
     "pdfLabel": "PDF para imprimir",
     "pdfResources": [
@@ -128,7 +129,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-decena-pasar-a-la-decena-siguiente-primero-primaria-segundo-primaria-mission-franchir-la-dizaine-gameplay.webp"
   },
   {
     "id": "mission-complements-100",
@@ -483,11 +485,12 @@
     "groupName": "Numeración",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/la-magia-de-los-numeros-primero-primaria.svg",
-    "imageAlt": "Juego educativo: La magia de los números — CP — Forma números de dos cifras combinando tarjetas de decenas y unidades.",
+    "thumb": "/assets/seo-images/es/la-magia-de-los-numeros-primero-primaria-cartons-montessori-cp-gameplay.webp",
+    "imageAlt": "La magia de los números — CP — Ejercicio en curso",
     "playClicks": 0,
     "short": "Forma números de dos cifras combinando tarjetas de decenas y unidades.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/la-magia-de-los-numeros-primero-primaria-cartons-montessori-cp-gameplay.webp"
   },
   {
     "id": "cartons-montessori-ce1",
