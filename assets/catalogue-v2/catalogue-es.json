@@ -21,8 +21,8 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-multiplicaciones-3-%C2%BA-de-primaria-tercero-primaria.png",
-    "imageAlt": "Juego educativo: Misión Multiplicaciones — 3.º de primaria — Practica todas las tablas del 1 al 10, con una cuadrícula de 10 × 10 o cálculo mental.",
+    "thumb": "/assets/seo-images/es/mision-multiplicaciones-3-%C2%BA-de-primaria-tercero-primaria-gameplay.webp",
+    "imageAlt": "Multiplicación con grupos de bolas en una cuadrícula de 100 casillas",
     "pdfUrl": "/mission-tables-multiplication-ce2-exercices-es.pdf",
     "pdfLabel": "PDF para imprimir · 23 páginas",
     "pdfResources": [
@@ -31,7 +31,8 @@
         "label": "PDF para imprimir · 23 páginas",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-3-%C2%BA-de-primaria-tercero-primaria-gameplay.webp"
   },
   {
     "id": "mission-tables-multiplication-ce1",
@@ -55,8 +56,9 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria.svg",
-    "imageAlt": "Juego educativo: Misión Multiplicaciones — Practica las tablas del 2, 3, 4, 5 y 10 con una cuadrícula de 10 × 10 o cálculo mental."
+    "thumb": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp",
+    "imageAlt": "Multiplicación con grupos de bolas en una cuadrícula de 100 casillas",
+    "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp"
   },
   {
     "id": "mission-soustraire-a-100",
@@ -151,8 +153,8 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-100-complementos-a-100-primero-primaria-segundo-primaria.svg",
-    "imageAlt": "Juego educativo: Misión 100 — Complementos a 100 — Completa la decena siguiente y después las decenas enteras hasta 100. Dos niveles y 15 operaciones aleatorias.",
+    "thumb": "/assets/seo-images/es/mision-100-complementos-a-100-primero-primaria-segundo-primaria-gameplay.webp",
+    "imageAlt": "Complementos a 100 con bolas en una cuadrícula",
     "pdfUrl": "/pdf/mission-complements-100-exercices-es.pdf",
     "pdfLabel": "PDF para imprimir",
     "pdfResources": [
@@ -161,7 +163,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/es/mision-100-complementos-a-100-primero-primaria-segundo-primaria-gameplay.webp"
   },
   {
     "id": "mission-ajouter-9-19-29-ce1",
@@ -318,11 +321,12 @@
     "groupName": "Cálculo mental",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-1-cuarto-primaria.webp",
-    "imageAlt": "Juego educativo: Misión de cálculo — Cuaderno 1 — Resuelve siete misiones de cálculo mental con tablas de multiplicar, sumas, restas y complementos.",
+    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-1-cuarto-primaria-gameplay.webp",
+    "imageAlt": "Ejercicio de cálculo en curso con tres respuestas escritas",
     "playClicks": 0,
     "short": "Resuelve siete misiones de cálculo mental con tablas de multiplicar, sumas, restas y complementos.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-de-calculo-cuaderno-1-cuarto-primaria-gameplay.webp"
   },
   {
     "id": "mission-calcul-cm1-livret-5",
@@ -342,11 +346,12 @@
     "groupName": "Cálculo mental",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-5-cuarto-primaria.webp",
-    "imageAlt": "Juego educativo: Misión de cálculo — Cuaderno 5 — Practica fracciones, fracciones decimales, tablas de multiplicar y estrategias de cálculo mental.",
+    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-5-cuarto-primaria-gameplay.webp",
+    "imageAlt": "Ejercicio de cálculo en curso con tres respuestas escritas",
     "playClicks": 0,
     "short": "Practica fracciones, fracciones decimales, tablas de multiplicar y estrategias de cálculo mental.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-de-calculo-cuaderno-5-cuarto-primaria-gameplay.webp"
   },
   {
     "id": "mission-calcul-cm1-livret-4",
@@ -366,11 +371,12 @@
     "groupName": "Cálculo mental",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-4-cuarto-primaria.webp",
-    "imageAlt": "Juego educativo: Misión de cálculo — Cuaderno 4 — Resuelve retos de sumas y restas de 8, 18, 28 y 38, multiplicaciones y divisiones.",
+    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-4-cuarto-primaria-gameplay.webp",
+    "imageAlt": "Ejercicio de cálculo en curso con tres respuestas escritas",
     "playClicks": 0,
     "short": "Resuelve retos de sumas y restas de 8, 18, 28 y 38, multiplicaciones y divisiones.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-de-calculo-cuaderno-4-cuarto-primaria-gameplay.webp"
   },
   {
     "id": "mission-calcul-cm1-livret-3",
@@ -390,11 +396,12 @@
     "groupName": "Cálculo mental",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-3-cuarto-primaria.webp",
-    "imageAlt": "Juego educativo: Misión de cálculo — Cuaderno 3 — Entrena el cálculo con números decimales, multiplicaciones por 4 y 8 y múltiplos de 25.",
+    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-3-cuarto-primaria-gameplay.webp",
+    "imageAlt": "Ejercicio de cálculo en curso con tres respuestas escritas",
     "playClicks": 0,
     "short": "Entrena el cálculo con números decimales, multiplicaciones por 4 y 8 y múltiplos de 25.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-de-calculo-cuaderno-3-cuarto-primaria-gameplay.webp"
   },
   {
     "id": "mission-calcul-cm1-livret-2",
@@ -414,11 +421,12 @@
     "groupName": "Cálculo mental",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-2-cuarto-primaria.webp",
-    "imageAlt": "Juego educativo: Misión de cálculo — Cuaderno 2 — Practica las tablas, las sumas, las restas y la multiplicación por potencias de diez en siete misiones.",
+    "thumb": "/assets/seo-images/es/mision-de-calculo-cuaderno-2-cuarto-primaria-gameplay.webp",
+    "imageAlt": "Ejercicio de cálculo en curso con tres respuestas escritas",
     "playClicks": 0,
     "short": "Practica las tablas, las sumas, las restas y la multiplicación por potencias de diez en siete misiones.",
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "screenshotUrl": "/assets/seo-images/es/mision-de-calculo-cuaderno-2-cuarto-primaria-gameplay.webp"
   },
   {
     "id": "cartons-montessori-ce2",
