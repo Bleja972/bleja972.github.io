@@ -1,0 +1,20 @@
+name: SEO - audit des descriptions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_meta_seo.py'
+      - '.github/workflows/audit-meta-seo.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/audit_meta_seo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit
+          path: seo-audit.csv
