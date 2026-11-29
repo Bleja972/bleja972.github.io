@@ -1,0 +1,28 @@
+name: Audit des jeux de calcul mental
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/mental-arcade-audit.mjs'
+      - '.github/workflows/mental-arcade-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Tester les 224 versions sur deux formats
+        run: node tests/mental-arcade-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-calcul-mental
+          path: test-results/
+          if-no-files-found: warn
