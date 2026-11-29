@@ -7,8 +7,8 @@ const results=[];
 for(const l of lang){
  const file='assets/catalogue-v2/catalogue'+(l==='fr'?'':'-'+l)+'.json';
  const games=JSON.parse(await fs.readFile(file,'utf8')).filter(g=>g.group==='mental');
- for(const device of ['desktop','mobile']){
-  const context=await browser.newContext(device==='mobile'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}:{viewport:{width:1366,height:768}});
+ for(const device of ['desktop','mobile','landscape']){
+  const context=await browser.newContext(device==='desktop'?{viewport:{width:1366,height:768}}:{viewport:device==='landscape'?{width:844,height:390}:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   let cursor=0;
   await Promise.all(Array.from({length:4},async()=>{
    const page=await context.newPage();
@@ -25,15 +25,53 @@ for(const l of lang){
      row.gameUrl=frame.url();row.loaded=frame!==page.mainFrame();
      if(!row.loaded){row.playerMessage=await page.locator('#missing').textContent({timeout:1000}).catch(()=>null);}
      row.initial=await frame.evaluate(()=>({title:document.title,arcade:!!document.getElementById('mental-arcade-shared'),overflow:document.documentElement.scrollWidth>innerWidth+5,pads:document.querySelectorAll('bleja-number-pad,#keypad,#mobileKeypad,.numeric-pad,.keypad,.numpad,[data-keypad]').length}));
-     // Only operate on an already visible, explicitly numeric answer field.
-     const field=frame.locator('input[inputmode="numeric"],input[inputmode="none"],input[type="number"],input[data-answer],input[data-keypad-number]').filter({visible:true}).first();
+     // Select only explicit start/level controls, never submit a score or change settings.
+     const fields='input[inputmode="numeric"],input[inputmode="none"],input[type="number"],input[data-answer],input[data-keypad-number],input#answer';
+     const keys='bleja-number-pad button, #keypad button, #mobileKeypad button,.numeric-pad button,.keypad button,.numpad button,.number-pad button,.numeric-keyboard button,[data-digit],[data-num]';
+     const findField=()=>frame.locator(fields).filter({visible:true}).and(frame.locator('input:not(:disabled):not([readonly])')).first();
+     const findKey=()=>frame.locator(keys).filter({hasText:/^1$/}).filter({visible:true}).first();
+     const clickSafe=async loc=>{if(!await loc.count()||!await loc.isEnabled())return false;try{await loc.click({timeout:1800});return true}catch{return false}};
+     const enablePad=async()=>{if(await findKey().count())return;await clickSafe(frame.locator('#keypadToggle,[aria-controls="keypad"][aria-expanded="false"],[data-toggle-keypad]').filter({visible:true}).first())};
+     row.startActions=[];
+     for(let step=0;step<3;step++){
+      await enablePad();
+      const f=findField(),k=findKey();
+      if(await f.count()&&(!await k.count()||await k.isEnabled())){
+       try{await f.click({trial:true,timeout:600});break}catch{}
+      }
+      const controls=[
+        '#level2,[data-level="2"],[data-mode="mental"]',
+        '[data-start],[data-play],#startBtn,#startButton,#startGame,#btnStart,#start,#startCover button',
+        'button'
+      ];
+      let started=false;
+      for(const selector of controls){
+       let options=frame.locator(selector).filter({visible:true});
+       if(selector==='button')options=options.filter({hasText:/^(?:▶\s*)?(?:jouer|commencer|démarrer|lancer la partie|start(?: game)?|play(?: now)?|begin|empezar|comenzar|jugar|开始(?:游戏)?|进入游戏|niveau\s*[1-4]|level\s*[1-4]|nivel\s*[1-4]|第[一二三四1-4]关)(?:\s|$)/i});
+       const first=options.first();
+       if(await first.count()){
+        const label=(await first.innerText().catch(()=>selector)).trim().slice(0,120);
+        if(await clickSafe(first)){row.startActions.push(label);started=true;await page.waitForTimeout(250);break}
+       }
+      }
+      if(!started)break;
+     }
+     await enablePad();
+     const field=findField();
      if(await field.count()){
-      await field.click({timeout:2000});
-      const key=frame.locator('bleja-number-pad button, #keypad button, #mobileKeypad button,.numeric-pad button,.keypad button,.numpad button').filter({hasText:/^1$/}).filter({visible:true}).first();
-      row.keypadVisible=await key.count()>0;
-      if(row.keypadVisible){const before=await field.inputValue();await key.click({timeout:2000});row.digitChanged=(await field.inputValue().catch(()=>before))!==before;}
+      let focused=false;
+      try{await field.click({timeout:2500});focused=true}catch(e){row.interactionBlocked=String(e.message).split('\n')[0];}
+      if(focused){
+       await enablePad();
+       const key=findKey();
+       row.keypadVisible=await key.count()>0;
+       if(row.keypadVisible){
+        if(!await key.isEnabled())row.interactionBlocked='Visible keypad disabled by game rules';
+        else{const before=await field.inputValue();if(await clickSafe(key)){const after=await field.inputValue().catch(()=>null);row.digitChanged=after!==null&&after!==before;row.saisie={before,after};}else row.interactionBlocked='Digit button could not be clicked';}
+       }
+      }else row.keypadVisible=null;
       row.validation='not tested: no known answer';
-     }else{row.keypadVisible=null;row.validation='not tested: answer not visible on initial screen';}
+     }else{row.keypadVisible=null;row.validation='not tested: no accessible numeric field after start attempts';}
      row.overflow=await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth+5);
     }catch(e){row.failure=String(e.message||e)}
     finally{page.off('pageerror',onError);page.off('response',onResponse);results.push(row);console.log(JSON.stringify(row));}
@@ -46,7 +84,7 @@ for(const l of lang){
 await browser.close();
 await fs.mkdir('test-results',{recursive:true});
 await fs.writeFile('test-results/mental-arcade.json',JSON.stringify(results,null,2));
-const issues=results.filter(r=>r.failure||r.http>=400||!r.loaded||r.errors.length||r.bad.length||r.overflow||r.keypadVisible===false||r.digitChanged===false);
-const summary=['# Audit calcul mental','',results.length+' visites (ordinateur et mobile)',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged})), '', 'Les menus initiaux sans champ de réponse ne constituent pas un échec. La validation mathématique n’est pas testée automatiquement.'];
+const issues=results.filter(r=>r.failure||r.http>=400||!r.loaded||r.errors.length||r.bad.length||r.overflow||r.keypadVisible===false||r.digitChanged===false||r.interactionBlocked);
+const summary=['# Audit calcul mental','',results.length+' visites (ordinateur, mobile portrait et paysage)',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique n’est pas testée automatiquement.'];
 await fs.writeFile('test-results/summary.md',summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary.join('\n'));
