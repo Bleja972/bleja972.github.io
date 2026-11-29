@@ -3,6 +3,7 @@
 if(window.__blejaLandscapeLoaded)return;
 window.__blejaLandscapeLoaded=true;
 const landscapeAsset = new URL(document.currentScript.src);
+const mentalArcade = document.createElement('script');mentalArcade.src = new URL('mental-arcade.js?v=1', landscapeAsset).href;document.head.append(mentalArcade);
 // Game pages and the older math launchers share this entry point.
 if (!document.querySelector('script[data-numeric-pad]') && matchMedia('(pointer: coarse)').matches && /^\/(?:jeux|activites|jouer|(?:en|es|zh)\/games)\//.test(location.pathname)) {
  const keypad = document.createElement('script');
