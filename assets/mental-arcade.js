@@ -26,11 +26,11 @@ function install(doc,paths){
  const control=!key&&(b.matches('.primary,.secondary,.small,.mode,.btn,.tab,.level-btn,.control,[data-start],[data-check],[data-clear],[data-pause],[data-menu],[data-replay],[data-sound]')&&!b.matches('.choice,.option,.answer-option,[data-choice]')&&!b.closest('.choices,.options'));
  if(!key&&!control)continue;
  if(b.classList.contains('mental-arcade-key')||b.classList.contains('mental-arcade-control'))continue;
- b.classList.add(key?'mental-arcade-key':'mental-arcade-control');b.style.setProperty('--arcade-edge',palette[i++%palette.length]);
+ b.classList.add(key?'mental-arcade-key':'mental-arcade-control');b.style.setProperty('--arcade-edge',palette[(key&&/^\d$/.test(t)?Number(t):i++)%palette.length]);
  }};
  scan();let pending=false;new view.MutationObserver(()=>{if(pending)return;pending=true;view.requestAnimationFrame(()=>{pending=false;scan()})}).observe(doc.body,{childList:true,subtree:true});
  const native=doc.querySelector('#keypad,#mobileKeypad,.numeric-pad,.keypad,[data-keypad],[data-digit],[data-num],.number-pad,.numpad,.keyboard,.numeric-keyboard,bleja-number-pad');
- if(!native&&!doc.querySelector('script[data-numeric-pad]')){const js=doc.createElement('script');js.src='/assets/pave-numerique.js?v=mental-arcade-1';js.dataset.numericPad='';js.dataset.gameNumericPad='';js.dataset.mentalArcade='';doc.head.append(js)}
+ if(!native&&!doc.querySelector('script[data-numeric-pad]')){const js=doc.createElement('script');js.src='/assets/pave-numerique.js?v=mental-arcade-3';js.dataset.numericPad='';js.dataset.gameNumericPad='';js.dataset.mentalArcade='';doc.head.append(js)}
 }
 function main(paths){install(document,paths);const seen=new WeakSet();function attach(){for(const f of document.querySelectorAll('iframe')){if(seen.has(f))continue;seen.add(f);const run=()=>{try{install(f.contentDocument,paths)}catch{}};f.addEventListener('load',run);run()}}attach();new MutationObserver(attach).observe(document.body,{subtree:true,childList:true});}
 list.then(paths=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>main(paths),{once:true});else main(paths)});
