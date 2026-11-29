@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synchronise uniquement les aperçus des fiches, sans réécrire leur contenu."""
 import json,re,html
+from generate_seo import render, local_path
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit,unquote
 from bs4 import BeautifulSoup
@@ -28,6 +29,11 @@ tree=ET.parse(ROOT/"sitemap-images.xml")
 root=tree.getroot()
 entries={e.findtext(f"{{{NS}}}loc"):e for e in root.findall(f"{{{NS}}}url")}
 changed=0
+created=0
+pages_tree=ET.parse(ROOT/'sitemap.xml')
+pages_root=pages_tree.getroot()
+pages_seen={e.findtext(f'{{{NS}}}loc') for e in pages_root}
+pages_added=0
 added=0
 skipped=[]
 def register(page,image):
@@ -51,7 +57,19 @@ for lang in ("fr","en","es","zh"):
         if not route.startswith("/fiches/"):continue
         file=ROOT/route.strip("/")/"index.html"
         if not file.is_file():
-            skipped.append((lang,g["id"],"fiche absente"));continue
+            play=local_path(g["url"])
+            if not play or not play.is_file():
+                skipped.append((lang,g["id"],"jeu absent"));continue
+            pdf=g.get("pdfUrl")
+            if pdf and (not local_path(pdf) or not local_path(pdf).is_file()):pdf=None
+            file.parent.mkdir(parents=True,exist_ok=True)
+            file.write_text(render(g,route,pdf),encoding="utf-8")
+            created+=1
+        canonical=urljoin(BASE,route)
+        if canonical not in pages_seen:
+            ET.SubElement(ET.SubElement(pages_root,f"{{{NS}}}url"),f"{{{NS}}}loc").text=canonical
+            pages_seen.add(canonical)
+            pages_added+=1
         source=file.read_text(encoding="utf-8")
         soup=BeautifulSoup(source,"html.parser")
         article=soup.find("article") or soup.find("main")
@@ -88,5 +106,9 @@ for lang in ("fr","en","es","zh"):
 if added:
     ET.indent(tree,space="  ")
     tree.write(ROOT/"sitemap-images.xml",encoding="utf-8",xml_declaration=True)
+if pages_added:
+    ET.indent(pages_tree,space="  ")
+    pages_tree.write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
+print(f"Fiches créées: {created}; pages ajoutées au sitemap: {pages_added}")
 print(f"Fiches synchronisées: {changed}; références ajoutées: {added}; cas à examiner: {len(skipped)}")
 for row in skipped:print("À EXAMINER:",*row)
