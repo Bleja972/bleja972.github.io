@@ -3,6 +3,8 @@
 
   const loader = document.currentScript;
   const asset = new URL(loader.src);
+  const arcade = loader.hasAttribute('data-mental-arcade');
+  if (document.querySelector('bleja-number-pad')) return;
 
   const pagePath = url => new URL(url).pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
   const path = pagePath(location.href);
@@ -208,11 +210,11 @@
   if (!numericGames.has(path) && !numberTemplates.has(path) && !spacedNumberFields.has(path)
     && !loader.hasAttribute('data-game-numeric-pad')) return;
 
-  const device = matchMedia('(pointer: coarse) and (max-width: 1024px), (pointer: coarse) and (max-height: 600px)');
+  const device = matchMedia(arcade ? 'all' : '(pointer: coarse) and (max-width: 1024px), (pointer: coarse) and (max-height: 600px)');
   const fieldSelector = 'input[inputmode="numeric"], input[type="number"], input[data-keypad-number]'
     + (loader.hasAttribute('data-number-template') || numberTemplates.has(path) ? ', input#a.answer' : '')
     + (spacedNumberFields.has(path) ? ', input#answer' : '');
-  const nativePad = document.querySelector('#keypad, #mobileKeypad');
+  const nativePad = document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num]');
   if (nativePad) return;
 
   const labels = {
@@ -233,6 +235,7 @@
   host.hidden = true;
   host.translate = false;
   if (loader.dataset.numericPadTheme) host.dataset.theme = loader.dataset.numericPadTheme;
+  if (arcade) host.dataset.theme = 'mental-arcade';
   const shadow = host.attachShadow({mode: 'open'});
   shadow.innerHTML = `
     <style>
@@ -258,6 +261,15 @@
       }
       :host([data-theme="orbite"]) button:active { background: #263f68; }
       :host([data-theme="orbite"]) button:focus-visible { outline-color: #fff47a; }
+      :host([data-theme="mental-arcade"]) { width:min(100%, 520px); }
+      :host([data-theme="mental-arcade"]) .pad { background:#090e1ddd; border-color:#536892; gap:7px; padding:7px; }
+      :host([data-theme="mental-arcade"]) button { --neon:#65baff; color:#fff06e; background:linear-gradient(155deg,#223452,#081126); border:2px solid var(--neon); border-radius:8px; box-shadow:0 3px 0 #02040b,0 0 8px color-mix(in srgb,var(--neon) 55%,transparent),inset 0 1px 1px #fff5; min-height:40px; }
+      :host([data-theme="mental-arcade"]) button:nth-child(5n+2){--neon:#d092ff}
+      :host([data-theme="mental-arcade"]) button:nth-child(5n+3){--neon:#ffba65}
+      :host([data-theme="mental-arcade"]) button:nth-child(5n+4){--neon:#ff83ac}
+      :host([data-theme="mental-arcade"]) button:nth-child(5n+5){--neon:#ffdb72}
+      :host([data-theme="mental-arcade"]) button:active { transform:translateY(2px); box-shadow:0 0 10px var(--neon); }
+      :host([data-theme="mental-arcade"]) .actions button { color:#fff; min-height:32px; }
       @media (orientation: landscape) and (min-width: 620px) {
         :host { width: min(100%, 490px); }
         .pad { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -471,6 +483,7 @@
       attributeFilter: ['inputmode', 'disabled', 'readonly', 'hidden']
     });
     show(document.activeElement);
+    if (arcade && !activeField) { const candidates=[...document.querySelectorAll(fieldSelector)].filter(available); if(candidates.length===1) show(candidates[0]); }
   }
 
   function init() {
