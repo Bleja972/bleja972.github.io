@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Notify IndexNow after Pages deployment
@@ -69,11 +69,18 @@ jobs:
               if r.read().decode().strip()!=key:
                   raise SystemExit('Public key mismatch')
           urls=sorted(urls)
+          print('Public key verified; URLs to submit:',len(urls))
+          if not urls:
+              raise SystemExit('No URLs found in sitemap.')
           for i in range(0,len(urls),1000):
               batch=urls[i:i+1000]
               payload=json.dumps({'host':host,'key':key,'keyLocation':key_url,'urlList':batch}).encode()
-              req=urllib.request.Request('https://api.indexnow.org/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
-              with urllib.request.urlopen(req,timeout=60) as r:
-                  print('IndexNow HTTP',r.status,'URLs:',len(batch))
+              req=urllib.request.Request('https://www.bing.com/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      print('IndexNow HTTP',r.status,'URLs:',len(batch))
+              except urllib.error.HTTPError as e:
+                  print('Bing IndexNow HTTP',e.code, 'response:',e.read().decode(errors='replace')[:1500])
+                  raise SystemExit(1)
           print('Total URLs submitted:',len(urls))
           PY
