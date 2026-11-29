@@ -371,14 +371,21 @@
     if (arcade && document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num], .number-pad, .numpad, .keyboard, .numeric-keyboard')) return;
     selectionVersion += 1;
     activeField = field;
-    const block = answerBlock(field);
-    if (block.nextElementSibling !== host) block.after(host);
+    const raceDock = arcade && field.id === 'answer' && field.closest('.dock') && document.getElementById('startCover') ? field.closest('.dock') : null;
+    if (raceDock) {
+      host.style.cssText='flex:0 0 100%;width:min(100%,520px);margin:4px auto;position:relative;z-index:2';
+      raceDock.style.flexWrap='wrap';
+      if (host.parentElement !== raceDock) raceDock.append(host);
+    } else {
+      const block = answerBlock(field);
+      if (block.nextElementSibling !== host) block.after(host);
+    }
     host.hidden = false;
     updatePad();
 
     if (reveal) requestAnimationFrame(() => {
       if (activeField !== field || host.hidden) return;
-      host.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      if (!raceDock) host.scrollIntoView({block: 'nearest', inline: 'nearest'});
       if (!numberLine) return;
 
       // If the exercise and keypad fit together, keep the whole line in view.
