@@ -3,8 +3,10 @@
 
   const loader = document.currentScript;
   const asset = new URL(loader.src);
-  const arcade = loader.hasAttribute('data-mental-arcade');
-  if (document.querySelector('bleja-number-pad')) return;
+  const pathKey=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
+  const start = arcade => {
+  if (window.__blejaPadActive || document.querySelector('bleja-number-pad')) return;
+  if (arcade) loader.dataset.gameNumericPad='';
 
   const pagePath = url => new URL(url).pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
   const path = pagePath(location.href);
@@ -211,11 +213,12 @@
     && !loader.hasAttribute('data-game-numeric-pad')) return;
 
   const device = matchMedia(arcade ? 'all' : '(pointer: coarse) and (max-width: 1024px), (pointer: coarse) and (max-height: 600px)');
-  const fieldSelector = 'input[inputmode="numeric"], input[type="number"], input[data-keypad-number]'
+  const fieldSelector = 'input[inputmode="numeric"], input[type="number"], input[data-keypad-number]' + (arcade ? ', input[data-answer], input#answer, input#potion-answer' : '')
     + (loader.hasAttribute('data-number-template') || numberTemplates.has(path) ? ', input#a.answer' : '')
     + (spacedNumberFields.has(path) ? ', input#answer' : '');
-  const nativePad = document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num]');
+  const nativePad = document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num], .number-pad, .numpad, .keyboard, .numeric-keyboard');
   if (nativePad) return;
+  window.__blejaPadActive=true;
 
   const labels = {
     fr: ['Clavier de chiffres', 'Tout effacer', 'Effacer le dernier chiffre', 'Masquer le clavier', 'Valider'],
@@ -307,6 +310,7 @@
 
   function prepare(field) {
     if (!device.matches || !isNumberField(field) || field.readOnly || field.disabled) return;
+    if (arcade && document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num], .number-pad, .numpad, .keyboard, .numeric-keyboard')) return;
     if (!modifiedFields.has(field)) modifiedFields.set(field, field.getAttribute('inputmode'));
     if (field.inputMode !== 'none') field.inputMode = 'none';
   }
@@ -364,6 +368,7 @@
   function show(field, reveal = false) {
     prepare(field);
     if (!device.matches || !isNumberField(field) || !available(field)) return;
+    if (arcade && document.querySelector('#keypad, #mobileKeypad, .numeric-pad, .keypad, [data-keypad], [data-digit], [data-num], .number-pad, .numpad, .keyboard, .numeric-keyboard')) return;
     selectionVersion += 1;
     activeField = field;
     const block = answerBlock(field);
@@ -507,4 +512,7 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
   else init();
+  };
+  if(loader.hasAttribute('data-mental-arcade')) start(true);
+  else fetch('/assets/mental-arcade-paths.json?v=1').then(r=>r.ok?r.json():[]).then(a=>start(a.includes(pathKey))).catch(()=>start(false));
 })();
