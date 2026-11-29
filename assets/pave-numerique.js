@@ -446,7 +446,7 @@
       const version = selectionVersion;
       // Let the original button handle the click before removing the row.
       requestAnimationFrame(() => {
-        if (version === selectionVersion) dismiss();
+        if (version === selectionVersion && (!arcade || !available(activeField))) dismiss();
       });
     }
     scheduleUpdate();
@@ -467,6 +467,10 @@
     }
     for (const field of modifiedFields.keys()) {
       if (!field.isConnected) modifiedFields.delete(field);
+    }
+    if (arcade && !activeField && !host.isConnected) {
+      const field=document.activeElement;
+      if(isNumberField(field)&&available(field)) show(field);
     }
     scheduleUpdate();
   });
