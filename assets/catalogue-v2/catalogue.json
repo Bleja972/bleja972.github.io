@@ -57,7 +57,17 @@
     "new": true,
     "playClicks": 0,
     "thumb": "/assets/catalogue-v2/captures/mission-conjugaison-huit-verbes-present.webp",
-    "imageAlt": "Illustration de Mission Conjugaison avec huit verbes au présent"
+    "imageAlt": "Illustration de Mission Conjugaison avec huit verbes au présent",
+    "pdfUrl": "/Mission_Conjugaison_huit_verbes_present_CE1_sans_fond.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/Mission_Conjugaison_huit_verbes_present_CE1_sans_fond.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ],
+    "ficheUrl": "/fiches/mission-conjugaison-huit-verbes-present/"
   },
   {
     "id": "mission-conjugaison-imparfait",
@@ -82,7 +92,17 @@
     "new": true,
     "playClicks": 0,
     "thumb": "/assets/catalogue-v2/captures/mission-conjugaison-imparfait.webp",
-    "imageAlt": "Illustration du jeu de conjugaison à l’imparfait"
+    "imageAlt": "Illustration du jeu de conjugaison à l’imparfait",
+    "pdfUrl": "/Mission_Conjugaison_imparfait_CE1_sans_fond.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/Mission_Conjugaison_imparfait_CE1_sans_fond.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ],
+    "ficheUrl": "/fiches/mission-conjugaison-imparfait/"
   },
   {
     "id": "mission-conjugaison-futur",
@@ -107,7 +127,17 @@
     "new": true,
     "playClicks": 0,
     "thumb": "/assets/catalogue-v2/captures/mission-conjugaison-futur.webp",
-    "imageAlt": "Illustration du jeu de conjugaison au futur simple"
+    "imageAlt": "Illustration du jeu de conjugaison au futur simple",
+    "pdfUrl": "/Mission_Conjugaison_futur_CE1_sans_fond.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/Mission_Conjugaison_futur_CE1_sans_fond.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ],
+    "ficheUrl": "/fiches/mission-conjugaison-futur/"
   },
   {
     "id": "mission-conjugaison-passe-compose",
@@ -132,7 +162,17 @@
     "new": true,
     "playClicks": 0,
     "thumb": "/assets/catalogue-v2/captures/mission-conjugaison-passe-compose.webp",
-    "imageAlt": "Illustration du jeu de conjugaison au passé composé"
+    "imageAlt": "Illustration du jeu de conjugaison au passé composé",
+    "pdfUrl": "/Mission_Conjugaison_passe_compose_CE1_sans_fond.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/Mission_Conjugaison_passe_compose_CE1_sans_fond.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ],
+    "ficheUrl": "/fiches/mission-conjugaison-passe-compose/"
   },
   {
     "id": "mission-dictee-nombres-cp",
