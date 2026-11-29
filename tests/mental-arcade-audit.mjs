@@ -67,7 +67,26 @@ for(const l of lang){
        row.keypadVisible=await key.count()>0;
        if(row.keypadVisible){
         if(!await key.isEnabled())row.interactionBlocked='Visible keypad disabled by game rules';
-        else{const before=await field.inputValue();if(await clickSafe(key)){const after=await field.inputValue().catch(()=>null);row.digitChanged=after!==null&&after!==before;row.saisie={before,after};}else row.interactionBlocked='Digit button could not be clicked';}
+        else{
+         const before=await field.inputValue();
+         const score=frame.locator('#score');
+         const scoreBefore=await score.count()?await score.textContent():null;
+         await field.evaluate(el=>{
+          window.__auditInput=null;
+          const record=e=>{if(e.target===el){window.__auditInput=el.value;document.removeEventListener('input',record,true)}};
+          document.addEventListener('input',record,true);
+         });
+         if(await clickSafe(key)){
+          const after=await field.inputValue().catch(()=>null);
+          const inputEvent=await frame.evaluate(()=>window.__auditInput??null);
+          const scoreAfter=await score.count()?await score.textContent():null;
+          const changed=after!==null&&after!==before;
+          const emitted=inputEvent!==null&&inputEvent!==before&&inputEvent.endsWith('1');
+          row.digitChanged=changed||emitted;
+          row.saisie={before,after,inputEvent,scoreBefore,scoreAfter};
+          if(emitted&&!changed&&scoreBefore!==null&&scoreAfter!==scoreBefore)row.autoAccepted=true;
+         }else row.interactionBlocked='Digit button could not be clicked';
+        }
        }
       }else row.keypadVisible=null;
       row.validation='not tested: no known answer';
@@ -85,6 +104,6 @@ await browser.close();
 await fs.mkdir('test-results',{recursive:true});
 await fs.writeFile('test-results/mental-arcade.json',JSON.stringify(results,null,2));
 const issues=results.filter(r=>r.failure||r.http>=400||!r.loaded||r.errors.length||r.bad.length||r.overflow||r.keypadVisible===false||r.digitChanged===false||r.interactionBlocked);
-const summary=['# Audit calcul mental','',results.length+' visites (ordinateur, mobile portrait et paysage)',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique n’est pas testée automatiquement.'];
+const summary=['# Audit calcul mental','',results.length+' visites (ordinateur, mobile portrait et paysage)',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique générale n’est pas testée automatiquement ; les réponses immédiatement acceptées sont distinguées lorsque le score change.'];
 await fs.writeFile('test-results/summary.md',summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary.join('\n'));
