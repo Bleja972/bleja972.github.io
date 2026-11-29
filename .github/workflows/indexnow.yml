@@ -1,0 +1,79 @@
+name: IndexNow - Bing
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Notify IndexNow after Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, json, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
+          from pathlib import Path
+          host = 'bleja972.github.io'
+          origin = 'https://' + host
+          key = 'a83f920b7c4e46d19f2a865b3e710cd4'
+          repo = os.environ['GITHUB_REPOSITORY']
+          sha = os.environ['GITHUB_SHA']
+          def api(path):
+              req = urllib.request.Request('https://api.github.com/repos/'+repo+path, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          if os.environ['EVENT'] == 'push':
+              before = os.environ.get('BEFORE','')
+              if not before or set(before)=={'0'}:
+                  raise SystemExit('Missing previous revision; use manual dispatch for initial submission.')
+              changed = subprocess.check_output(['git','diff','--name-only','-z',before,sha]).decode().split('\0')
+              urls = set()
+              for p in changed:
+                  if p.startswith(('.', 'jouer/','jeux/','scripts/','tools/','assets/')) or '/jouer/' in p or '/jeux/' in p:
+                      continue
+                  if p.endswith('.pdf'):
+                      urls.add(origin+'/'+urllib.parse.quote(p))
+                  elif p.endswith('.html'):
+                      local=Path(p)
+                      if local.exists():
+                          import re
+                          html=local.read_text(errors='replace')
+                          if re.search(r'<meta\b[^>]*\bnoindex\b',html,re.I):
+                              continue
+                      route=p[:-10] if p.endswith('index.html') else p
+                      urls.add(origin+'/'+urllib.parse.quote(route))
+              if not urls:
+                  print('No changed indexable HTML or PDF URLs.')
+                  raise SystemExit(0)
+              for attempt in range(36):
+                  deployments=api('/deployments?environment=github-pages&sha='+sha+'&per_page=20')
+                  if any(any(s['state']=='success' for s in api('/deployments/'+str(d['id'])+'/statuses?per_page=20')) for d in deployments):
+                      break
+                  time.sleep(15)
+              else:
+                  raise SystemExit('Pages deployment not confirmed for this revision; no submission made.')
+          else:
+              urls={e.text.strip() for e in ET.parse('sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and urllib.parse.urlsplit(e.text.strip()).netloc==host}
+          key_url=origin+'/'+key+'.txt'
+          with urllib.request.urlopen(key_url,timeout=30) as r:
+              if r.read().decode().strip()!=key:
+                  raise SystemExit('Public key mismatch')
+          urls=sorted(urls)
+          for i in range(0,len(urls),1000):
+              batch=urls[i:i+1000]
+              payload=json.dumps({'host':host,'key':key,'keyLocation':key_url,'urlList':batch}).encode()
+              req=urllib.request.Request('https://api.indexnow.org/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  print('IndexNow HTTP',r.status,'URLs:',len(batch))
+          print('Total URLs submitted:',len(urls))
+          PY
