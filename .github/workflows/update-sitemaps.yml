@@ -1,0 +1,30 @@
+name: SEO - actualiser les sitemaps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.pdf'
+      - 'sitemap.xml'
+      - 'sitemap-images.xml'
+      - 'scripts/update_sitemaps.py'
+permissions:
+  contents: read
+concurrency:
+  group: sitemap-maintenance
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/update_sitemaps.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitemaps-updated
+          path: |
+            sitemap.xml
+            sitemap-images.xml
