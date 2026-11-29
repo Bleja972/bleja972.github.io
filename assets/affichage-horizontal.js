@@ -3,11 +3,11 @@
 if(window.__blejaLandscapeLoaded)return;
 window.__blejaLandscapeLoaded=true;
 const landscapeAsset = new URL(document.currentScript.src);
-const mentalArcade = document.createElement('script');mentalArcade.src = new URL('mental-arcade.js?v=1', landscapeAsset).href;document.head.append(mentalArcade);
+const mentalArcade = document.createElement('script');mentalArcade.src = new URL('mental-arcade.js?v=3', landscapeAsset).href;document.head.append(mentalArcade);
 // Game pages and the older math launchers share this entry point.
 if (!document.querySelector('script[data-numeric-pad]') && matchMedia('(pointer: coarse)').matches && /^\/(?:jeux|activites|jouer|(?:en|es|zh)\/games)\//.test(location.pathname)) {
  const keypad = document.createElement('script');
- keypad.src = new URL('pave-numerique.js?v=20261111-inline', landscapeAsset).href;
+ keypad.src = new URL('pave-numerique.js?v=mental-arcade-3', landscapeAsset).href;
  keypad.dataset.numericPad = '';
  document.head.append(keypad);
 }
