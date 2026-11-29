@@ -527,14 +527,14 @@
     "id": "ours-de-la-banquise",
     "sourceId": "ours-de-la-banquise",
     "title": "El oso del hielo",
-    "url": "https://bleja972.github.io/jeux/ours-de-la-banquise/",
-    "path": "https://bleja972.github.io/jeux/ours-de-la-banquise/",
+    "url": "/es/games/ours-de-la-banquise/",
+    "path": "/es/games/ours-de-la-banquise/",
     "description": "Programa los movimientos del oso para recoger los peces.",
     "group": "codage",
     "skill": "programmer-deplacements",
     "skillName": "Programación",
     "subject": "Mathématiques",
-    "contentLanguage": "fr",
+    "contentLanguage": "es",
     "levels": [
       "CE1"
     ],
@@ -545,7 +545,16 @@
     "thumb": "/assets/seo-images/es/el-oso-del-hielo-segundo-primaria.webp",
     "imageAlt": "Juego educativo: El oso del hielo — Programa los movimientos del oso para recoger los peces.",
     "playClicks": 0,
-    "short": "Programa los movimientos del oso para recoger los peces."
+    "short": "Programa los movimientos del oso para recoger los peces.",
+    "pdfUrl": "/L_ours_de_la_banquise_CE1_es.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/L_ours_de_la_banquise_CE1_es.pdf",
+        "label": "PDF",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "ours-de-la-banquise-neon",
