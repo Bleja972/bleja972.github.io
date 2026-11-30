@@ -1,0 +1,97 @@
+name: Capture et SEO Mission Division CE1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-mission-division-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester et capturer le jeu
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io,json,re
+          slug='mission-division-ce1'
+          img='/assets/catalogue-v2/captures/'+slug+'-en-partie.webp'
+          base='https://bleja972.github.io'
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1200,'height':900})
+              page.goto((Path.cwd()/('jeux/'+slug+'.html')).as_uri())
+              assert page.locator('.group img').count()==30
+              assert page.locator('.group').count()==6
+              page.wait_for_function("Array.from(document.querySelectorAll('.group img')).every(i=>i.complete && i.naturalWidth>0)")
+              for i in range(3): page.locator('.group').nth(i).click()
+              assert page.locator('.group.marked').count()==3
+              page.evaluate('document.activeElement.blur()')
+              shot=Image.open(io.BytesIO(page.locator('main').screenshot(animations='disabled'))).convert('RGB')
+              pixels=list(shot.resize((100,100)).getdata())
+              assert sum(max(v)<100 for v in pixels)>3500
+              shot.save(img.lstrip('/'),'WEBP',quality=90)
+              for i in range(3,6): page.locator('.group').nth(i).click()
+              page.keyboard.press('6')
+              page.locator('#validate').click()
+              assert page.locator('#message').get_attribute('class')=='good'
+              page.locator('[data-level=share]').click()
+              assert page.locator('.group.marked').count()==5
+              assert page.locator('.group img').count()==30
+              page.keyboard.press('6')
+              page.locator('#validate').click()
+              assert page.locator('#message').get_attribute('class')=='good'
+              browser.close()
+          PY
+      - name: Intégrer la capture et les métadonnées
+        run: |
+          python - <<'PY'
+          import json,re,html
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          slug='mission-division-ce1'
+          img='/assets/catalogue-v2/captures/'+slug+'-en-partie.webp'
+          base='https://bleja972.github.io'
+          url=base+'/fiches/'+slug+'/'
+          alt='Division CE1 : 30 : 5, six lignes de cinq boules vertes sur un quadrillage bleu, avec des groupes entourés en orange.'
+          p=Path('assets/catalogue-v2/catalogue.json')
+          data=json.loads(p.read_text())
+          item=next(x for x in data if x['id']==slug)
+          item.update(thumb=img,screenshotUrl=img,imageAlt=alt)
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          p=Path('fiches/'+slug+'/index.html')
+          s=p.read_text()
+          if img not in s:
+              s=s.replace('</head>',f'<meta property="og:image" content="{base+img}"></head>')
+              s=s.replace('<h2>Divisions par groupement</h2>',f'<figure><img src="{img}" alt="{html.escape(alt,quote=True)}" loading="lazy"><figcaption>Mission Division CE1 en pleine partie.</figcaption></figure><h2>Divisions par groupement</h2>')
+              def enrich(m):
+                  d=json.loads(m[1])
+                  for node in d['@graph']:
+                      if node['@type'] in ('LearningResource','VideoGame'): node['image']=base+img
+                  return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+              s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',enrich,s,flags=re.S)
+              p.write_text(s)
+          p=Path('sitemap-images.xml')
+          s=p.read_text()
+          if base+img not in s:
+              assert '</urlset>' in s and 'xmlns:image=' in s
+              s=s.replace('</urlset>',f'  <url><loc>{url}</loc><image:image><image:loc>{base+img}</image:loc></image:image></url>\n</urlset>')
+              ET.fromstring(s)
+              p.write_text(s)
+          PY
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/mission-division-ce1-en-partie.webp assets/catalogue-v2/catalogue.json fiches/mission-division-ce1/index.html sitemap-images.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Capture réelle et SEO images Mission Division CE1"
+          git pull --rebase
+          git push
