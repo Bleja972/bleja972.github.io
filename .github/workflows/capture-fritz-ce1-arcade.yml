@@ -52,6 +52,16 @@ jobs:
                   page.locator('#levels').click()
               page.locator('[data-level="100"]').click()
               page.wait_for_function("Array.from(document.querySelectorAll('.monster')).every(i=>i.complete && i.naturalWidth>0)")
+              assert page.locator('#fritz-keypad button').count()==11
+              assert page.locator('#fritz-keypad').is_visible()
+              page.locator('#lower').click()
+              page.locator('#fritz-keypad [data-digit="1"]').click()
+              assert page.locator('#lower').input_value()=='1'
+              page.locator('#fritz-keypad [data-digit="⌫"]').click()
+              assert page.locator('#lower').input_value()==''
+              page.locator('#upper').click()
+              page.locator('#fritz-keypad [data-digit="2"]').click()
+              assert page.locator('#upper').input_value()=='2'
               a,b=page.evaluate('bounds(current().n,current().step)')
               page.locator('#lower').fill(str(a))
               page.locator('#upper').fill(str(b))
@@ -61,16 +71,31 @@ jobs:
               page.wait_for_timeout(350)
               im=Image.open(io.BytesIO(page.locator('.shell').screenshot(animations='disabled'))).convert('RGB')
               assert sum(max(v)<100 for v in im.resize((100,100)).getdata())>3500
-              im.save('assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp','WEBP',quality=90)
+              im.save('assets/catalogue-v2/captures/fritz-encadrements-ce1-arcade-clavier.webp','WEBP',quality=90)
               page.set_viewport_size({'width':390,'height':844})
               assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+              assert page.locator('#fritz-keypad').is_visible()
               browser.close()
           server.shutdown()
+          image='/assets/catalogue-v2/captures/fritz-encadrements-ce1-arcade-clavier.webp'
+          old='/assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp'
+          alt='Fritz CE1 : encadrer un nombre entre deux centaines, avec le monstre original et le clavier numérique multicolore sur fond noir.'
+          cat=Path('assets/catalogue-v2/catalogue.json')
+          data=json.loads(cat.read_text())
+          item=next(x for x in data if x.get('id')=='jeu-97')
+          item.update(thumb=image,screenshotUrl=image,imageAlt=alt)
+          cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          fiche=Path('fiches/la-planete-de-fritz-encadrer-les-nombres/index.html')
+          text=fiche.read_text().replace(old,image).replace('Fritz : encadrer un nombre entre deux centaines.',alt)
+          fiche.write_text(text)
+          sm=Path('sitemap-images.xml')
+          text=sm.read_text().replace(old,image)
+          sm.write_text(text)
           PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp
+          git add assets/catalogue-v2/captures/fritz-encadrements-ce1-arcade-clavier.webp assets/catalogue-v2/catalogue.json fiches/la-planete-de-fritz-encadrer-les-nombres/index.html sitemap-images.xml
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Capture arcade réelle Fritz CE1"
           git pull --rebase
