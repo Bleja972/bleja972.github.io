@@ -292,6 +292,30 @@
     "ficheUrl": "/fiches/mission-tables-multiplication-ce1/"
   },
   {
+    "id": "mission-division-ce1",
+    "slug": "mission-division-ce1",
+    "title": "Mission Division CE1 — Groupement et partage",
+    "url": "/jeux/mission-division-ce1.html",
+    "path": "/jeux/mission-division-ce1.html",
+    "description": "Comprendre la division par groupement et par partage avec des boules dans un quadrillage 10 × 10. Divisions par 2, 3, 4, 5 et 10 et multiplications à trou.",
+    "short": "Divisions par groupement et partage.",
+    "objective": "Relier la division à la multiplication à trou.",
+    "skill": "division-groupement-partage",
+    "skillName": "Comprendre la division",
+    "category": "mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-division-ce1/"
+  },
+  {
     "id": "mission-tables-multiplication-ce2",
     "slug": "mission-tables-multiplication-ce2",
     "title": "Mission Multiplications — Toutes les tables du CE2",
