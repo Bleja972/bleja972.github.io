@@ -1,0 +1,77 @@
+name: Fritz CE1 - test et capture arcade
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-fritz-ce1-arcade.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          import io,json
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          base=f'http://127.0.0.1:{server.server_port}'
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1200,'height':900})
+              page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+              page.goto(base+'/jeux/fritz-encadrements-ce1/')
+              assert page.locator('.level').count()==4
+              assert page.locator('.mascot').get_attribute('src')=='/assets/fritz-encadrements/fritz-detoure.webp'
+              page.locator('#sound').click()
+              for mode in [1,10,100,0]:
+                  page.locator(f'[data-level="{mode}"]').click()
+                  qs=page.evaluate('questions')
+                  assert len(qs)==10 and len(set(q['n'] for q in qs))==10
+                  assert all(10<=q['n']<=999 for q in qs)
+                  assert set(q['step'] for q in qs)==({mode} if mode else {1,10,100})
+                  for q in qs:
+                      step=q['step'];n=q['n']
+                      a=(n-1)//step*step;b=(n//step+1)*step
+                      assert page.locator('#target').inner_text()==str(n)
+                      page.locator('#lower').fill(str(a))
+                      page.locator('#upper').fill(str(b))
+                      page.locator('#verify').click()
+                      assert 'good' in page.locator('#feedback').get_attribute('class')
+                      page.locator('#next').click()
+                  assert page.locator('#percentage').inner_text()=='100 %'
+                  page.locator('#levels').click()
+              page.locator('[data-level="100"]').click()
+              page.wait_for_function("Array.from(document.querySelectorAll('.monster')).every(i=>i.complete && i.naturalWidth>0)")
+              a,b=page.evaluate('bounds(current().n,current().step)')
+              page.locator('#lower').fill(str(a))
+              page.locator('#upper').fill(str(b))
+              page.locator('#verify').click()
+              page.locator('#next').click()
+              page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
+              page.wait_for_timeout(350)
+              im=Image.open(io.BytesIO(page.locator('.shell').screenshot(animations='disabled'))).convert('RGB')
+              assert sum(max(v)<100 for v in im.resize((100,100)).getdata())>3500
+              im.save('assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp','WEBP',quality=90)
+              page.set_viewport_size({'width':390,'height':844})
+              assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+              browser.close()
+          server.shutdown()
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/fritz-encadrements-ce1-en-partie.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Capture arcade réelle Fritz CE1"
+          git pull --rebase
+          git push
