@@ -1,0 +1,113 @@
+name: Fritz CE2 - captures internationales
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-fritz-ce2-international.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          sudo apt-get install -y fonts-noto-cjk
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          import io,json,re
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          base=f'http://127.0.0.1:{server.server_port}'
+          jobs={
+            'en':('fritz-number-bounds-ce2','fritz-number-bounds-grade-3-arcade-keypad','Fritz’s Planet: number bounds with a colourful keypad and the original monster.','Fritz’s Planet'),
+            'es':('fritz-encadrements-ce2','fritz-encuadrar-numeros-tercero-primaria-teclado','El planeta de Fritz: encuadrar números con un teclado multicolor y el monstruo original.','El planeta de Fritz'),
+            'zh':('fritz-encadrements-ce2','fritz-number-bounds-grade-3-arcade-keypad-zh','弗里茨的星球：黑色游戏界面、原版小怪兽和彩色数字键盘。','弗里茨的星球')
+          }
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for lang,(game,name,alt,heading) in jobs.items():
+                  page=browser.new_page(viewport={'width':1200,'height':900})
+                  page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+                  page.goto(base+'/'+lang+'/games/'+game+'/')
+                  assert heading in page.locator('header b').inner_text()
+                  assert page.locator('.level').count()==5
+                  assert page.locator('.mascot').get_attribute('src')=='/assets/fritz-encadrements/fritz-detoure.webp'
+                  page.locator('#sound').click()
+                  for mode in [1,10,100,1000,0]:
+                      page.locator(f'[data-level="{mode}"]').click()
+                      qs=page.evaluate('questions')
+                      assert len(qs)==10 and len(set(q['n'] for q in qs))==10
+                      assert all(501<=q['n']<=9999 for q in qs)
+                      assert set(q['step'] for q in qs)==({mode} if mode else {1,10,100,1000})
+                      for q in qs:
+                          step=q['step'];n=q['n']
+                          a=(n-1)//step*step;b=(n//step+1)*step
+                          page.locator('#lower').fill(f'{a:,}'.replace(',',' '))
+                          page.locator('#upper').fill(str(b))
+                          page.locator('#verify').click()
+                          assert 'good' in page.locator('#feedback').get_attribute('class')
+                          page.locator('#next').click()
+                      assert page.locator('#percentage').inner_text()=='100 %'
+                      page.locator('#levels').click()
+                  page.locator('[data-level="1000"]').click()
+                  page.wait_for_function("Array.from(document.querySelectorAll('.monster')).every(i=>i.complete && i.naturalWidth>0)")
+                  assert page.locator('#fritz-keypad button').count()==11
+                  page.locator('#lower').click()
+                  page.locator('#fritz-keypad [data-digit="1"]').click()
+                  assert page.locator('#lower').input_value()=='1'
+                  page.locator('#fritz-keypad [data-digit="⌫"]').click()
+                  assert page.locator('#lower').input_value()==''
+                  page.locator('#upper').click()
+                  page.locator('#fritz-keypad [data-digit="2"]').click()
+                  assert page.locator('#upper').input_value()=='2'
+                  a,b=page.evaluate('bounds(current().n,current().step)')
+                  page.locator('#lower').fill(str(a))
+                  page.locator('#upper').fill(str(b))
+                  page.locator('#verify').click()
+                  page.locator('#next').click()
+                  page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
+                  page.wait_for_timeout(350)
+                  img='/assets/seo-images/'+lang+'/'+name+'.webp'
+                  path=Path(img.lstrip('/'));path.parent.mkdir(parents=True,exist_ok=True)
+                  im=Image.open(io.BytesIO(page.locator('.shell').screenshot(animations='disabled'))).convert('RGB')
+                  assert sum(max(v)<100 for v in im.resize((100,100)).getdata())>3500
+                  im.save(path,'WEBP',quality=90)
+                  page.set_viewport_size({'width':390,'height':844})
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  assert page.locator('#fritz-keypad').is_visible()
+                  page.close()
+                  cat=Path('assets/catalogue-v2/catalogue-'+lang+'.json')
+                  data=json.loads(cat.read_text())
+                  item=next(x for x in data if x.get('sourceId')=='jeu-99')
+                  old=item.get('thumb','')
+                  item.update(thumb=img,screenshotUrl=img,imageAlt=alt)
+                  cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+                  fiche=Path(lang+'/fiches/la-planete-de-fritz-encadrer-les-nombres/index.html')
+                  s=fiche.read_text().replace(old,img)
+                  s=re.sub(r'(<img src="'+re.escape(img)+r'" alt=")[^"]*',lambda m:m[1]+alt,s)
+                  fiche.write_text(s)
+                  sm=Path('sitemap-images.xml')
+                  s=sm.read_text()
+                  if old and old in s: s=s.replace(old,img)
+                  elif img not in s:
+                      s=s.replace('</urlset>',f'  <url><loc>https://bleja972.github.io/{lang}/fiches/la-planete-de-fritz-encadrer-les-nombres/</loc><image:image><image:loc>https://bleja972.github.io{img}</image:loc></image:image></url>\n</urlset>')
+                  sm.write_text(s)
+              browser.close()
+          server.shutdown()
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/seo-images/en/fritz-number-bounds-grade-3-arcade-keypad.webp assets/seo-images/es/fritz-encuadrar-numeros-tercero-primaria-teclado.webp assets/seo-images/zh/fritz-number-bounds-grade-3-arcade-keypad-zh.webp assets/catalogue-v2/catalogue-{en,es,zh}.json {en,es,zh}/fiches/la-planete-de-fritz-encadrer-les-nombres/index.html sitemap-images.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Captures réelles localisées Fritz CE2 arcade"
+          git pull --rebase
+          git push
