@@ -1,0 +1,66 @@
+name: Capture WebP Chronomaths CE1 Arcade
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-chronomaths-ce1-arcade.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture réelle en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import pathlib, json, io
+          root=pathlib.Path('.').resolve()
+          name='chronomaths-ce1-20-defis-arcade-en-partie.webp'
+          url='/assets/catalogue-v2/captures/'+name
+          with sync_playwright() as p:
+            b=p.chromium.launch()
+            page=b.new_page(viewport={'width':1366,'height':1150},device_scale_factor=1)
+            page.goto((root/'jeux/chronomaths-ce1-arcade/index.html').as_uri())
+            page.locator('.seq-btn').nth(1).click()
+            fields=page.locator('#questions input')
+            assert fields.count()==15
+            for i,val in enumerate(['14','37','58']):
+              fields.nth(i).fill(val)
+            page.wait_for_timeout(600)
+            assert '3 / 15' in page.locator('#counter').inner_text()
+            page.evaluate('window.scrollTo(0,0)')
+            Image.open(io.BytesIO(page.screenshot(full_page=True,animations='disabled'))).convert('RGB').save(root/url.lstrip('/'),'WEBP',quality=88,method=6)
+            b.close()
+          cat=root/'assets/catalogue-v2/catalogue.json'
+          data=json.loads(cat.read_text())
+          g=next(g for g in data if g['id']=='jeu-47')
+          old={g.get(k) for k in ('thumb','image','screenshotUrl') if g.get(k)}
+          old.add('/assets/catalogue-v2/captures/jeu-47.webp')
+          for k in ('thumb','image','screenshotUrl'): g[k]=url
+          g['imageAlt']='Chronomaths CE1 : calcul mental chronométré en pleine partie, fond noir et boutons néon multicolores.'
+          cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          for file in [root/'index.html',root/'fiches/chronomaths-ce1-20-defis/index.html',root/'sitemap.xml']:
+            if not file.exists(): continue
+            s=file.read_text()
+            for a in old: s=s.replace(a,url)
+            if 'fiches' in str(file.relative_to(root)):
+              s=s.replace('https://bleja972.github.io/assets/bulles-duo/capture.webp','https://bleja972.github.io'+url)
+            file.write_text(s)
+          PY
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/chronomaths-ce1-20-defis-arcade-en-partie.webp assets/catalogue-v2/catalogue.json index.html fiches/chronomaths-ce1-20-defis/index.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser la capture WebP de Chronomaths CE1 Arcade"
+          git pull --rebase origin main
+          git push origin HEAD:main
