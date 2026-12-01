@@ -885,7 +885,16 @@
     "contentLanguage": "en",
     "screenshotUrl": "/assets/seo-images/en/fritz-number-bounds-grade-3-arcade-keypad.webp",
     "short": "Five levels: ones, tens, hundreds, thousands and mixed practice.",
-    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/"
+    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/",
+    "pdfUrl": "/pdf/Fritz_CE2_exercices_en%20%282%29.pdf",
+    "pdfLabel": "Printable PDF — worksheets and answers",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CE2_exercices_en%20%282%29.pdf",
+        "label": "Printable PDF — worksheets and answers",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-jeu-98",
@@ -910,7 +919,16 @@
     "contentLanguage": "en",
     "screenshotUrl": "/assets/seo-images/en/fritz-number-bounds-grade-1-arcade-keypad.webp",
     "short": "Three levels: ones, tens and mixed practice.",
-    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/"
+    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/",
+    "pdfUrl": "/pdf/Fritz_CP_exercices_en%20%281%29.pdf",
+    "pdfLabel": "Printable PDF — worksheets and answers",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CP_exercices_en%20%281%29.pdf",
+        "label": "Printable PDF — worksheets and answers",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-fritz-number-bounds",
@@ -939,13 +957,15 @@
     "contentLanguage": "en",
     "pdfResources": [
       {
-        "url": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
-        "label": "Encadrements : 30 exercices + corrigé (PDF)",
-        "language": "fr"
+        "url": "/pdf/Fritz_CE1_exercices_en%20%283%29.pdf",
+        "label": "Printable PDF — worksheets and answers",
+        "language": "en"
       }
     ],
     "screenshotUrl": "/assets/seo-images/en/fritz-number-bounds-grade-2-arcade-keypad.webp",
-    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres/"
+    "ficheUrl": "/en/fiches/la-planete-de-fritz-encadrer-les-nombres/",
+    "pdfUrl": "/pdf/Fritz_CE1_exercices_en%20%283%29.pdf",
+    "pdfLabel": "Printable PDF — worksheets and answers"
   },
   {
     "id": "en-jeu-96",
