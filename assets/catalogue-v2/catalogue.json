@@ -1361,7 +1361,16 @@
     "imageAlt": "Fritz : encadrer un nombre entre deux milliers.",
     "playClicks": 2,
     "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-ce2-en-partie.webp"
+    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-ce2-en-partie.webp",
+    "pdfUrl": "/pdf/Fritz_CE2_exercices_fr%20%281%29.pdf",
+    "pdfLabel": "PDF à imprimer — exercices et corrigé",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CE2_exercices_fr%20%281%29.pdf",
+        "label": "PDF à imprimer — exercices et corrigé",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "jeu-98",
@@ -1388,7 +1397,16 @@
     "imageAlt": "Fritz CP : encadrer un nombre entre deux dizaines, avec le monstre original et le clavier numérique multicolore sur fond noir.",
     "playClicks": 3,
     "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-cp-arcade-clavier.webp"
+    "screenshotUrl": "/assets/catalogue-v2/captures/fritz-encadrements-cp-arcade-clavier.webp",
+    "pdfUrl": "/pdf/Fritz_CP_exercices_fr%20%282%29.pdf",
+    "pdfLabel": "PDF à imprimer — exercices et corrigé",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CP_exercices_fr%20%282%29.pdf",
+        "label": "PDF à imprimer — exercices et corrigé",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "jeu-97",
@@ -1413,14 +1431,14 @@
     "short": "Quatre niveaux pour encadrer les nombres de 10 à 999 avec Fritz.",
     "thumb": "/assets/catalogue-v2/captures/fritz-encadrements-ce1-arcade-clavier.webp",
     "imageAlt": "Fritz CE1 : encadrer un nombre entre deux centaines, avec le monstre original et le clavier numérique multicolore sur fond noir.",
-    "pdfUrl": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
-    "pdfLabel": "Encadrements : 30 exercices + corrigé (PDF)",
+    "pdfUrl": "/pdf/Fritz_CE1_exercices_fr%20%281%29.pdf",
+    "pdfLabel": "PDF à imprimer — exercices et corrigé",
     "playClicks": 4,
     "ficheUrl": "/fiches/la-planete-de-fritz-encadrer-les-nombres/",
     "pdfResources": [
       {
-        "url": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
-        "label": "Encadrements : 30 exercices + corrigé (PDF)",
+        "url": "/pdf/Fritz_CE1_exercices_fr%20%281%29.pdf",
+        "label": "PDF à imprimer — exercices et corrigé",
         "language": "fr"
       }
     ],
