@@ -881,7 +881,16 @@
     "short": "Cinco niveles: unidades, decenas, centenas, millares y mezcla.",
     "contentLanguage": "es",
     "screenshotUrl": "/assets/seo-images/es/fritz-encuadrar-numeros-tercero-primaria-teclado.webp",
-    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/"
+    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/",
+    "pdfUrl": "/pdf/Fritz_CE2_exercices_es.pdf",
+    "pdfLabel": "PDF para imprimir — ejercicios y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CE2_exercices_es.pdf",
+        "label": "PDF para imprimir — ejercicios y soluciones",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "jeu-98",
@@ -907,7 +916,16 @@
     "short": "Tres niveles: unidades, decenas y mezcla.",
     "contentLanguage": "es",
     "screenshotUrl": "/assets/seo-images/es/fritz-encuadrar-numeros-primero-primaria-teclado.webp",
-    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/"
+    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/",
+    "pdfUrl": "/pdf/Fritz_CP_exercices_es.pdf",
+    "pdfLabel": "PDF para imprimir — ejercicios y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CP_exercices_es.pdf",
+        "label": "PDF para imprimir — ejercicios y soluciones",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "jeu-97",
@@ -934,13 +952,15 @@
     "contentLanguage": "es",
     "pdfResources": [
       {
-        "url": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
-        "label": "Encadrements : 30 exercices + corrigé (PDF)",
-        "language": "fr"
+        "url": "/pdf/Fritz_CE1_exercices_es.pdf",
+        "label": "PDF para imprimir — ejercicios y soluciones",
+        "language": "es"
       }
     ],
     "screenshotUrl": "/assets/seo-images/es/fritz-encuadrar-numeros-segundo-primaria-teclado.webp",
-    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres/"
+    "ficheUrl": "/es/fiches/la-planete-de-fritz-encadrer-les-nombres/",
+    "pdfUrl": "/pdf/Fritz_CE1_exercices_es.pdf",
+    "pdfLabel": "PDF para imprimir — ejercicios y soluciones"
   },
   {
     "id": "jeu-96",
