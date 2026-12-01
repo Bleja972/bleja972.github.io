@@ -58,7 +58,16 @@
     "contentLanguage": "es",
     "thumb": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp",
     "imageAlt": "Multiplicación con grupos de bolas en una cuadrícula de 100 casillas",
-    "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp",
+    "pdfResources": [
+      {
+        "url": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-es.pdf",
+        "label": "Tarjetas autocorrectivas",
+        "language": "es"
+      }
+    ],
+    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-es.pdf",
+    "pdfLabel": "Tarjetas autocorrectivas"
   },
   {
     "id": "mission-division-ce1",
