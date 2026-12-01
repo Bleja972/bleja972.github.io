@@ -58,7 +58,16 @@
     "contentLanguage": "en",
     "thumb": "/assets/seo-images/en/multiplication-mission-grade-2-gameplay.webp",
     "imageAlt": "Multiplication with groups of balls in a 100-square grid",
-    "screenshotUrl": "/assets/seo-images/en/multiplication-mission-grade-2-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/en/multiplication-mission-grade-2-gameplay.webp",
+    "pdfResources": [
+      {
+        "url": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-en.pdf",
+        "label": "Self-checking cards",
+        "language": "en"
+      }
+    ],
+    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-en.pdf",
+    "pdfLabel": "Self-checking cards"
   },
   {
     "id": "en-mission-division-ce1",
