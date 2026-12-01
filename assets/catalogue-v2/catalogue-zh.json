@@ -879,7 +879,16 @@
     "short": "五个关卡：相邻整数、整十数、整百数、整千数和混合练习。",
     "contentLanguage": "zh",
     "screenshotUrl": "/assets/seo-images/zh/fritz-number-bounds-grade-3-arcade-keypad-zh.webp",
-    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/"
+    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres-ce2/",
+    "pdfUrl": "/pdf/Fritz_CE2_exercices_zh.pdf",
+    "pdfLabel": "可打印PDF — 练习与答案",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CE2_exercices_zh.pdf",
+        "label": "可打印PDF — 练习与答案",
+        "language": "zh"
+      }
+    ]
   },
   {
     "id": "jeu-98",
@@ -905,7 +914,16 @@
     "short": "三个关卡：相邻整数、整十数和混合练习。",
     "contentLanguage": "zh",
     "screenshotUrl": "/assets/seo-images/zh/fritz-number-bounds-grade-1-arcade-keypad-zh.webp",
-    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/"
+    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres-cp/",
+    "pdfUrl": "/pdf/Fritz_CP_exercices_zh.pdf",
+    "pdfLabel": "可打印PDF — 练习与答案",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fritz_CP_exercices_zh.pdf",
+        "label": "可打印PDF — 练习与答案",
+        "language": "zh"
+      }
+    ]
   },
   {
     "id": "jeu-97",
@@ -932,13 +950,15 @@
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf",
-        "label": "Encadrements : 30 exercices + corrigé (PDF)",
-        "language": "fr"
+        "url": "/pdf/Fritz_CE1_exercices_zh%20%281%29.pdf",
+        "label": "可打印PDF — 练习与答案",
+        "language": "zh"
       }
     ],
     "screenshotUrl": "/assets/seo-images/zh/fritz-number-bounds-grade-2-arcade-keypad-zh.webp",
-    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres/"
+    "ficheUrl": "/zh/fiches/la-planete-de-fritz-encadrer-les-nombres/",
+    "pdfUrl": "/pdf/Fritz_CE1_exercices_zh%20%281%29.pdf",
+    "pdfLabel": "可打印PDF — 练习与答案"
   },
   {
     "id": "jeu-96",
