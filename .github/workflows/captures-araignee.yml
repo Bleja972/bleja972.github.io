@@ -1,0 +1,75 @@
+name: Captures WebP des défis de l’araignée
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/captures-araignee.yml'
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Captures en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io, json, pathlib, re
+          root=pathlib.Path('.').resolve()
+          entries=[
+            ('jeu-15','jeux/complements-10-toile-realiste/index.html','defi-araignee-complements-10-cp-ce1.webp',10),
+            ('jeu-16','jeux/defi-araignee-100-arcade/index.html','defi-araignee-complements-100-ce1.webp',100),
+            ('jeu-17','jeux/complements-1000-toile-realiste/index.html','defi-araignee-complements-1000-ce1.webp',1000),
+          ]
+          cat=root/'assets/catalogue-v2/catalogue.json'
+          data=json.loads(cat.read_text())
+          replacements={}
+          with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for id,game,name,target in entries:
+              page=browser.new_page(viewport={'width':1366,'height':900},device_scale_factor=1)
+              page.goto((root/game).as_uri())
+              page.locator('#start').click()
+              page.locator('#answers .number').first.wait_for()
+              assert page.locator('#answers .number').count()==11
+              for _ in range(3):
+                n=int(page.locator('#given').inner_text())
+                page.locator('#answers .number').filter(has_text=re.compile(r'^'+str(target-n)+r'$')).click()
+                page.wait_for_timeout(1000)
+              assert page.locator('#round').inner_text().startswith('4')
+              page.locator('#answers').scroll_into_view_if_needed()
+              out=root/'assets/catalogue-v2/captures'/name
+              Image.open(io.BytesIO(page.screenshot(full_page=True,animations='disabled'))).convert('RGB').save(out,'WEBP',quality=88,method=6)
+              g=next(g for g in data if g['id']==id)
+              url='/assets/catalogue-v2/captures/'+name
+              for key in ('image','thumb','screenshotUrl'):
+                old=g.get(key)
+                if old: replacements[old]=url
+                g[key]=url
+              g['imageAlt']=f'Défi de l’araignée : compléments à {target:,} en cours de partie, boutons multicolores et fond noir.'.replace(',',' ')
+              page.close()
+            browser.close()
+          cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          for file in [root/'index.html', *[root/g['ficheUrl'].lstrip('/')/'index.html' for g in data if g['id'] in [e[0] for e in entries]],root/'sitemap.xml']:
+            if not file.exists(): continue
+            s=file.read_text()
+            for old,new in replacements.items():
+              s=s.replace(old,new).replace(old.split('?')[0],new)
+            file.write_text(s)
+          PY
+      - name: Enregistrer les captures et liens
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/defi-araignee-*.webp assets/catalogue-v2/catalogue.json index.html fiches sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Captures WebP réelles des trois défis de l’araignée"
+          git pull --rebase origin main
+          git push origin HEAD:main
