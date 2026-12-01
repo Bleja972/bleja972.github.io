@@ -82,7 +82,7 @@
     const game = await findGame();
     if (!game) throw Error('Jeu introuvable');
     const url = new URL(game.url, location.origin);
-    if (lang === 'fr' && id === 'jeu-16') { url.href = new URL('/complement-a-100/?v=spider-pygame-20261201', location.origin).href; }
+    if (lang === 'fr' && id === 'jeu-16') { url.href = new URL('/jeux/defi-araignee-100-arcade/', location.origin).href; }
     if (lang === 'fr' && id === 'jeu-84') { url.href = new URL('/jeux/vallee-des-moities/?v=arcade-no-green-20261129', location.origin).href; document.documentElement.style.setProperty('background','#000','important'); document.body.style.setProperty('background','#000','important'); get('game-container').style.setProperty('background','#000','important'); }
     if (lang === 'en' && id === 'en-ours-de-la-banquise-neon') {
       url.href = new URL('/jeux/ours-de-la-banquise-neon-en/?v=20261126', location.origin).href;
