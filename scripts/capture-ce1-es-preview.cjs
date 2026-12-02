@@ -19,7 +19,13 @@ for(const [slug,start,ready] of games){
 const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1,locale:'es-ES'});
 const errors=[];page.on('pageerror',e=>errors.push(String(e)));
 try{
-await page.route('https://bleja972.github.io/**',route=>route.continue({url:route.request().url().replace('https://bleja972.github.io','http://127.0.0.1:8765')}));
+await page.route('https://bleja972.github.io/**',async route=>{
+  try {
+    const url=route.request().url().replace('https://bleja972.github.io','http://127.0.0.1:8765');
+    const response=await page.request.get(url);
+    await route.fulfill({response});
+  } catch(e) { await route.abort(); }
+});
 await page.goto('http://127.0.0.1:8765/es/games/'+slug+'/',{waitUntil:'domcontentloaded'});
 if(start)await page.locator(start).first().click({timeout:15000});
 await page.locator(ready).first().waitFor({state:'visible',timeout:15000});
