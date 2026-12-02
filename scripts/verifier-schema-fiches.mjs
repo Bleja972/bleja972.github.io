@@ -37,7 +37,11 @@ for (const url of uniqueUrls) {
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (!/\btype\s*=\s*["']application\/ld\+json["']/i.test(match[1])) continue;
     try {
-      nodes.push(...asArray(JSON.parse(match[2])));
+      const parsed = JSON.parse(match[2]);
+      for (const node of asArray(parsed)) {
+        if (node && Array.isArray(node['@graph'])) nodes.push(...node['@graph']);
+        else nodes.push(node);
+      }
     } catch (error) {
       report(pathname, 'JSON-LD invalide : ' + error.message);
     }
