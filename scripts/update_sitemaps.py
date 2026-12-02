@@ -60,5 +60,13 @@ def main():
         for v in sorted(vs):
             ET.SubElement(ET.SubElement(e,f"{{{IMG}}}image"),f"{{{IMG}}}loc").text=v
     write(st,sitemap);write(it,images)
+    from copy import deepcopy
+    for filename, pdf_only in (("sitemap-pdf.xml", True), ("sitemap-pages.xml", False)):
+        subset = ET.Element(f"{{{NS}}}urlset")
+        for entry in sr.findall(f"{{{NS}}}url"):
+            url = entry.findtext(f"{{{NS}}}loc") or ""
+            if urlsplit(url).path.lower().endswith(".pdf") == pdf_only:
+                subset.append(deepcopy(entry))
+        write(ET.ElementTree(subset), ROOT / filename)
     print(f"{len(seen)} verified sitemap URLs; {len(ir)} image pages")
 if __name__=="__main__": main()
