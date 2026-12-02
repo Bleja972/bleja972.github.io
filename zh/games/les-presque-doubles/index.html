@@ -228,5 +228,7 @@ function endRound(fromTimer=false){
 function openSkill(skill){currentSkill=Number(skill);menuPage.classList.add('hidden');gamePage.classList.remove('hidden');renderGame();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.skill').forEach(btn=>btn.addEventListener('click',()=>openSkill(btn.dataset.skill)));document.getElementById('checkBtn').addEventListener('click',()=>endRound(false));document.getElementById('newBtn').addEventListener('click',renderGame);document.getElementById('menuBtn').addEventListener('click',()=>{resetTimer();gamePage.classList.add('hidden');menuPage.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
 </script>
-<script src="/assets/catalogue-v2/runtime-zh.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-zh.js?v=1" defer></script>
+<div class="translated-worksheet" style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/voyage-centre-terre-presque-doubles-exercices-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">打印练习 PDF</a></div>
+</body>
 </html>
