@@ -1,0 +1,88 @@
+name: Publish validated English CE1 gameplay previews — Lot 4
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Validated capture run ID (blank = latest successful capture run)'
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-english-ce1-previews-lot4
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve exact validated capture archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          run_id="$SOURCE_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow capture-english-ce1-lot4.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq 'select(.conclusion == "success" and .path == ".github/workflows/capture-english-ce1-lot4.yml" and .head_branch == "main") | .id' | grep -Fx "$run_id"
+          gh run download "$run_id" --name english-ce1-gameplay-previews-lot4 --dir "$RUNNER_TEMP/english-ce1-previews"
+          echo "Source capture run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and replace the ten English images
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/english-ce1-previews
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageStat
+          source = Path(os.environ["PREVIEW_DIR"])
+          destination = Path("assets/seo-images/en")
+          names = {
+              "doubles": "doubles-grade-1-grade-2-grade-3.webp",
+              "simple-addition": "simple-addition-grade-1-grade-2-grade-3.webp",
+              "addition-by-bridging-10": "addition-by-bridging-10-grade-1-grade-2-grade-3.webp",
+              "subtract-from-10": "subtract-from-10-grade-1-grade-2-grade-3.webp",
+              "number-bonds-to-10": "number-bonds-to-10-grade-1-grade-2-grade-3.webp",
+              "number-bonds-to-10-100-and-1-000": "number-bonds-to-10-100-and-1-000-grade-2-grade-3.webp",
+              "add-and-subtract-tens": "add-and-subtract-tens-grade-2-grade-3.webp",
+              "mental-maths-term-1": "mental-maths-term-1-grade-2-grade-3.webp",
+              "mental-maths-term-2": "mental-maths-term-2-grade-2-grade-3.webp",
+              "dino-calculs": "dino-maths-multiplication-and-division-grade-2-grade-3.webp"
+          }
+          report = json.loads((source / "report.json").read_text())
+          assert len(report) == len(names)
+          assert {r["slug"] for r in report if r["status"] == "captured"} == set(names)
+          catalogue = Path("en/index.html").read_text()
+          for slug, name in names.items():
+              src = source / (slug + "-english-gameplay.webp")
+              dst = destination / name
+              assert dst.is_file() and ("/assets/seo-images/en/" + name) in catalogue, dst
+              with Image.open(src) as im:
+                  assert im.format == "WEBP" and im.size == (1280,720), src
+                  im.load()
+                  assert max(ImageStat.Stat(im.convert("RGB")).stddev) >= 8, src
+          for slug, name in names.items():
+              shutil.copyfile(source / (slug + "-english-gameplay.webp"), destination / name)
+              print("Validated and replaced:", name)
+          PY
+      - name: Commit only the ten validated English images
+        run: |
+          set -euo pipefail
+          git add -- assets/seo-images/en/doubles-grade-1-grade-2-grade-3.webp assets/seo-images/en/simple-addition-grade-1-grade-2-grade-3.webp assets/seo-images/en/addition-by-bridging-10-grade-1-grade-2-grade-3.webp assets/seo-images/en/subtract-from-10-grade-1-grade-2-grade-3.webp assets/seo-images/en/number-bonds-to-10-grade-1-grade-2-grade-3.webp assets/seo-images/en/number-bonds-to-10-100-and-1-000-grade-2-grade-3.webp assets/seo-images/en/add-and-subtract-tens-grade-2-grade-3.webp assets/seo-images/en/mental-maths-term-1-grade-2-grade-3.webp assets/seo-images/en/mental-maths-term-2-grade-2-grade-3.webp assets/seo-images/en/dino-maths-multiplication-and-division-grade-2-grade-3.webp
+          if git diff --cached --quiet; then
+            echo "All ten images already published." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish ten validated English CE1 gameplay WebP previews lot 4"
+          git push origin HEAD:main
+          echo "Published ten validated English gameplay images." >> "$GITHUB_STEP_SUMMARY"
