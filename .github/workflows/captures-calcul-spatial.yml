@@ -1,0 +1,98 @@
+name: Captures WebP des calculs spatiaux
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/captures-calcul-spatial.yml'
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capturer les deux jeux en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import pathlib, json, io, re
+          root=pathlib.Path('.').resolve()
+          entries=[
+            ('jeu-54','jeux/soustraire-10-arcade/index.html','soustraire-un-nombre-a-10-ce1-arcade-en-partie.webp','soustraire-un-nombre-a-10','Soustraire un nombre à 10'),
+            ('jeu-57','jeux/complements-10-arcade/index.html','complements-a-10-ce1-arcade-en-partie.webp','les-complements-a-10','Les compléments à 10')
+          ]
+          cat=root/'assets/catalogue-v2/catalogue.json'
+          data=json.loads(cat.read_text())
+          replacements={}
+          with sync_playwright() as p:
+            b=p.chromium.launch()
+            for id,game,name,slug,title in entries:
+              page=b.new_page(viewport={'width':1366,'height':1000},device_scale_factor=1)
+              page.goto((root/game).as_uri())
+              page.locator('#start').click()
+              fields=page.locator('#questions input')
+              assert fields.count()==5
+              for i in range(3):
+                inp=fields.nth(i)
+                expr=inp.locator('..').inner_text()
+                nums=list(map(int,re.findall(r'\d+',expr)))
+                assert len(nums)==2,expr
+                ans=10-next(n for n in nums if n!=10) if any(n!=10 for n in nums) else 0
+                inp.fill(str(ans))
+              assert page.locator('#counter').inner_text()=='3 / 15'
+              assert page.locator('#questions .live-good').count()==3
+              page.wait_for_timeout(350)
+              page.evaluate('window.scrollTo(0,0)')
+              out=root/'assets/catalogue-v2/captures'/name
+              Image.open(io.BytesIO(page.screenshot(full_page=True,animations='disabled'))).convert('RGB').save(out,'WEBP',quality=88,method=6)
+              g=next(x for x in data if x['id']==id)
+              url='/assets/catalogue-v2/captures/'+name
+              olds={g.get(k) for k in ('thumb','image','screenshotUrl') if g.get(k)}
+              olds.add('/assets/catalogue-v2/captures/'+id+'.webp')
+              for old in olds:
+                replacements[old]=url
+              for k in ('thumb','image','screenshotUrl'): g[k]=url
+              g['imageAlt']=title+' : jeu de calcul mental CE1 en pleine partie, clavier multicolore et interface spatiale.'
+              fiche=root/'fiches'/slug/'index.html'
+              s=fiche.read_text()
+              for old in olds: s=s.replace(old,url)
+              s=re.sub(r'(<meta property="og:image" content=")[^"]+(")',lambda m:m[1]+'https://bleja972.github.io'+url+m[2],s)
+              fiche.write_text(s)
+              page.close()
+            b.close()
+          cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          for file in [root/'index.html',root/'sitemap-images.xml',root/'ressources-a-imprimer/index.html']:
+            if not file.exists(): continue
+            s=file.read_text()
+            for old,new in replacements.items(): s=s.replace(old,new)
+            if file.name=='sitemap-images.xml':
+              import xml.etree.ElementTree as ET
+              ns='http://www.sitemaps.org/schemas/sitemap/0.9'; im='http://www.google.com/schemas/sitemap-image/1.1'
+              ET.register_namespace('',ns); ET.register_namespace('image',im)
+              tree=ET.ElementTree(ET.fromstring(s)); rt=tree.getroot()
+              for id,game,name,slug,title in entries:
+                image='https://bleja972.github.io/assets/catalogue-v2/captures/'+name
+                for loc in ['https://bleja972.github.io/','https://bleja972.github.io/fiches/'+slug+'/']:
+                  e=next((x for x in rt.findall('{'+ns+'}url') if x.findtext('{'+ns+'}loc')==loc),None)
+                  if e is None:
+                    e=ET.SubElement(rt,'{'+ns+'}url');ET.SubElement(e,'{'+ns+'}loc').text=loc
+                  if image not in [x.text for x in e.findall('{'+im+'}image/{'+im+'}loc')]:
+                    ET.SubElement(ET.SubElement(e,'{'+im+'}image'),'{'+im+'}loc').text=image
+              ET.indent(tree,space='  ');tree.write(file,encoding='utf-8',xml_declaration=True)
+            else: file.write_text(s)
+          PY
+      - name: Publier les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/soustraire-un-nombre-a-10-ce1-arcade-en-partie.webp assets/catalogue-v2/captures/complements-a-10-ce1-arcade-en-partie.webp assets/catalogue-v2/catalogue.json index.html fiches/soustraire-un-nombre-a-10/index.html fiches/les-complements-a-10/index.html sitemap-images.xml ressources-a-imprimer/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Publier les captures réelles WebP des deux jeux spatiaux"
+          git pull --rebase origin main
+          git push origin HEAD:main
