@@ -89,13 +89,18 @@
     "screenshotUrl": "/assets/seo-images/en/multiplication-mission-grade-2-gameplay.webp",
     "pdfResources": [
       {
+        "url": "/pdf/mission-tables-multiplication-ce1-exercices-en.pdf",
+        "label": "Printable exercises · 13 pages",
+        "language": "en"
+      },
+      {
         "url": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-en.pdf",
         "label": "Self-checking cards",
         "language": "en"
       }
     ],
-    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-en.pdf",
-    "pdfLabel": "Self-checking cards"
+    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-exercices-en.pdf",
+    "pdfLabel": "Printable exercises · 13 pages"
   },
   {
     "id": "en-mission-division-ce1",
@@ -330,11 +335,11 @@
     "image": "https://bleja972.github.io/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1-en.svg",
     "imageAlt": "Mission −9, −19, −29 — Up to 999 — Mental maths game in progress",
     "pdfUrl": "/pdf/mission-enlever-9-19-29-exercices-en.pdf",
-    "pdfLabel": "Printable PDF",
+    "pdfLabel": "Printable PDF · 8 pages",
     "pdfResources": [
       {
         "url": "/pdf/mission-enlever-9-19-29-exercices-en.pdf",
-        "label": "Printable PDF",
+        "label": "Printable PDF · 8 pages",
         "language": "en"
       }
     ],
