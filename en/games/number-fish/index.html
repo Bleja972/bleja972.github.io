@@ -20,7 +20,7 @@
 <button id="verify" class="action" type="button">Check</button>
 <button id="next" class="action" type="button" hidden>Next set</button>
 <button id="newGame" class="action" type="button">New game</button>
-<a class="action" href="/en/">English blog</a>
+<a id="fish-pdf-link" class="fish-pdf-3d" href="/pdf/fish-number-challenge-add-subtract-ce1-en.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open printable Number Fish worksheets">📄 Printable worksheets PDF</a>
 </div>
 </section>
 <section class="end" id="done" hidden>
@@ -95,7 +95,7 @@ function verify(){
   }else{
    errors++;
    card.classList.add('corrected');
-   correction.textContent='Correct answer : '+answers[i];
+   correction.textContent='Correct answer: '+answers[i];
    correction.hidden=false;
   }
 
