@@ -754,11 +754,18 @@
     "contentLanguage": "en",
     "pdfResources": [
       {
+        "url": "/pdf/crabes-tombolo-pairs-impairs-en.pdf",
+        "label": "Printable PDF",
+        "language": "en"
+      },
+      {
         "url": "/pdf/Les_crabes_du_tombolo_CE1_pairs_impairs_exercices_et_correction.pdf",
         "label": "Pairs et impairs : 3 fiches élèves + corrigé (PDF)",
         "language": "fr"
       }
-    ]
+    ],
+    "pdfUrl": "/pdf/crabes-tombolo-pairs-impairs-en.pdf",
+    "pdfLabel": "Printable PDF"
   },
   {
     "id": "en-popeye-number-line",
@@ -2978,11 +2985,18 @@
     "contentLanguage": "en",
     "pdfResources": [
       {
+        "url": "/pdf/calcul-mental-ce1-periode-1-en.pdf",
+        "label": "Printable PDF",
+        "language": "en"
+      },
+      {
         "url": "/pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf",
         "label": "7 compétences : exercices et corrigés (PDF)",
         "language": "fr"
       }
-    ]
+    ],
+    "pdfUrl": "/pdf/calcul-mental-ce1-periode-1-en.pdf",
+    "pdfLabel": "Printable PDF"
   },
   {
     "id": "en-58",
@@ -3087,7 +3101,16 @@
     "imageAlt": "Educational game: Mental maths — Term 2 — Practise seven mental maths skills in the Orbital Lab, with two timed sets per skill.",
     "sourceId": "jeu-64",
     "short": "14 timed exercises · 10 soft neon colours · Arcade effects.",
-    "contentLanguage": "en"
+    "contentLanguage": "en",
+    "pdfUrl": "/pdf/calcul-mental-ce1-periode-2-en.pdf",
+    "pdfLabel": "Printable PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/calcul-mental-ce1-periode-2-en.pdf",
+        "label": "Printable PDF",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-62",
