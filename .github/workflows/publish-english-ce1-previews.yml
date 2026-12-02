@@ -1,0 +1,87 @@
+name: Publish validated English CE1 gameplay previews
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Validated capture run ID (blank = latest successful capture run)'
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-english-ce1-previews
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve exact validated capture archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          run_id="$SOURCE_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow capture-english-ce1.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq 'select(.conclusion == "success" and .path == ".github/workflows/capture-english-ce1.yml" and .head_branch == "main") | .id' | grep -Fx "$run_id"
+          gh run download "$run_id" --name english-ce1-gameplay-previews --dir "$RUNNER_TEMP/english-ce1-previews"
+          echo "Source capture run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and replace the nine English images
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/english-ce1-previews
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageStat
+          source = Path(os.environ["PREVIEW_DIR"])
+          destination = Path("assets/seo-images/en")
+          names = {
+              "complements1_a_10": "number-bonds-to-10-spider-challenge-grade-1-grade-2.webp",
+              "complements_a_100": "number-bonds-to-100-spider-challenge-grade-2.webp",
+              "complements_a_1000": "number-bonds-to-1-000-spider-challenge-grade-2.webp",
+              "divisions-galactiques": "galactic-division-grade-2-grade-3.webp",
+              "maths-lab": "the-maths-lab-grade-2-grade-3.webp",
+              "vallee-des-moities": "the-valley-of-halves-grade-2-grade-3.webp",
+              "temple-des-doubles": "the-temple-of-doubles-grade-2-grade-3.webp",
+              "number-fish": "number-fish-grade-2-grade-3.webp",
+              "mission-multiplication": "multiplication-mission-grade-2-gameplay.webp",
+          }
+          report = json.loads((source / "report.json").read_text())
+          assert len(report) == len(names)
+          assert {r["slug"] for r in report if r["status"] == "captured"} == set(names)
+          catalogue = Path("en/index.html").read_text()
+          for slug, name in names.items():
+              src = source / (slug + "-english-gameplay.webp")
+              dst = destination / name
+              assert dst.is_file() and ("/assets/seo-images/en/" + name) in catalogue, dst
+              with Image.open(src) as im:
+                  assert im.format == "WEBP" and im.size == (1280,720), src
+                  im.load()
+                  assert max(ImageStat.Stat(im.convert("RGB")).stddev) >= 8, src
+          for slug, name in names.items():
+              shutil.copyfile(source / (slug + "-english-gameplay.webp"), destination / name)
+              print("Validated and replaced:", name)
+          PY
+      - name: Commit only the nine validated English images
+        run: |
+          set -euo pipefail
+          git add -- assets/seo-images/en/number-bonds-to-10-spider-challenge-grade-1-grade-2.webp assets/seo-images/en/number-bonds-to-100-spider-challenge-grade-2.webp assets/seo-images/en/number-bonds-to-1-000-spider-challenge-grade-2.webp assets/seo-images/en/galactic-division-grade-2-grade-3.webp assets/seo-images/en/the-maths-lab-grade-2-grade-3.webp assets/seo-images/en/the-valley-of-halves-grade-2-grade-3.webp assets/seo-images/en/the-temple-of-doubles-grade-2-grade-3.webp assets/seo-images/en/number-fish-grade-2-grade-3.webp assets/seo-images/en/multiplication-mission-grade-2-gameplay.webp
+          if git diff --cached --quiet; then
+            echo "All nine images already published." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish nine validated English CE1 gameplay WebP previews"
+          git push origin HEAD:main
+          echo "Published nine validated English gameplay images." >> "$GITHUB_STEP_SUMMARY"
