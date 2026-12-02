@@ -1,0 +1,21 @@
+name: English number fish PDF — translation preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf
+      - run: |
+          set -o pipefail
+          python scripts/translate-fish-ce1-pdf-preview.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fish-english-pdf-preview
+          path: fish-english-preview/
