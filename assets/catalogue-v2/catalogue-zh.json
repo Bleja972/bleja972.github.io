@@ -851,22 +851,24 @@
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/Les_crabes_des_Salines_CP.pdf",
-        "label": "CP",
-        "language": "fr"
+        "url": "/pdf/crabes-salines-cp-zh.pdf",
+        "label": "一年级 · CP · 2页",
+        "language": "zh"
       },
       {
-        "url": "/pdf/Les_crabes_des_Salines_CE1.pdf",
-        "label": "CE1",
-        "language": "fr"
+        "url": "/pdf/crabes-salines-ce1-zh.pdf",
+        "label": "二年级 · CE1 · 2页",
+        "language": "zh"
       },
       {
-        "url": "/pdf/Les_crabes_des_Salines_CE2.pdf",
-        "label": "CE2",
-        "language": "fr"
+        "url": "/pdf/crabes-salines-ce2-zh.pdf",
+        "label": "三年级 · CE2 · 2页",
+        "language": "zh"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/zh/%E7%9B%90%E6%BB%A9%E4%B8%8A%E7%9A%84%E8%9E%83%E8%9F%B9-%E4%B8%80%E5%B9%B4%E7%BA%A7-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/zh/%E7%9B%90%E6%BB%A9%E4%B8%8A%E7%9A%84%E8%9E%83%E8%9F%B9-%E4%B8%80%E5%B9%B4%E7%BA%A7-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp",
+    "pdfUrl": "/pdf/crabes-salines-cp-zh.pdf",
+    "pdfLabel": "一年级 · CP · 2页"
   },
   {
     "id": "jeu-101",
@@ -3470,12 +3472,14 @@
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/Les_poissons_des_nombres_CE1_exercices_et_corrige_sans_fond.pdf?v=9pages-20261115",
-        "label": "Exercices CE1 — 5 pages de chaînes de poissons + calculs et corrigés (PDF, 9 pages)",
-        "language": "fr"
+        "url": "/pdf/fish-number-challenge-add-subtract-ce1-zh.pdf",
+        "label": "二年级打印练习与答案 · 9页",
+        "language": "zh"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/zh/%E6%95%B0%E5%AD%97%E5%B0%8F%E9%B1%BC-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/zh/%E6%95%B0%E5%AD%97%E5%B0%8F%E9%B1%BC-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp",
+    "pdfUrl": "/pdf/fish-number-challenge-add-subtract-ce1-zh.pdf",
+    "pdfLabel": "二年级打印练习与答案 · 9页"
   },
   {
     "title": "计算赛跑",
