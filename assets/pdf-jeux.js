@@ -6,6 +6,8 @@ const assetBase=new URL('.',own&&own.src||'https://bleja972.github.io/assets/pdf
 const origin=assetBase.origin;
 const route=value=>{const p=new URL(value,location.href).pathname.replace(/\/index\.html$/i,'/').replace(/\/+$/,'');return (p||'/').toLowerCase()};
 const here=route(location.href);
+const english=/^\/en(?:\/|$)/.test(here);
+const tr=(fr,en)=>english?en:fr;
 if(here==='/'||/^\/(?:fiches|imprimer|parents|parcours|matieres|competences|assets|pdf)(?:\/|$)/.test(here)||/^\/(?:en|es|zh)$/.test(here))return;
 function pdfURL(value){try{const u=new URL(value,origin);return u.origin===origin&&u.pathname.startsWith('/pdf/')&&/\.pdf$/i.test(u.pathname)?u.href:null}catch(_){return null}}
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el}
@@ -14,7 +16,7 @@ async function start(){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
  let configured=[];
  try{const r=await fetch(new URL('pdf-par-jeu.json',assetBase),{cache:'no-cache',signal:ctrl.signal});if(r.ok){const map=await r.json();for(const [path,items]of Object.entries(map))if(route(path)===here&&Array.isArray(items))configured.push(...items)}}catch(_){}
- const unique=new Map();for(const item of [...configured,...existing]){const url=pdfURL(item.url);if(url&&!unique.has(url))unique.set(url,{url,label:String(item.label||'Exercices et fiche à imprimer').slice(0,150)})}
+ const unique=new Map();for(const item of [...configured,...existing]){const url=pdfURL(item.url);if(url&&!unique.has(url))unique.set(url,{url,label:String(item.label||tr('Exercices et fiche à imprimer','Printable worksheets')).slice(0,150)})}
  if(!unique.size){clearTimeout(timer);return}
  const verified=await Promise.all([...unique.values()].map(async item=>{try{const r=await fetch(item.url,{method:'HEAD',cache:'no-cache',signal:ctrl.signal});const type=r.headers.get('content-type')||'';return r.ok&&/application\/pdf/i.test(type)?item:null}catch(_){return null}}));clearTimeout(timer);
  const files=verified.filter(Boolean);if(!files.length||!document.body||document.getElementById('bleja-pdf-dock'))return;
@@ -48,13 +50,13 @@ function show(files,existing){
 @media print{#bleja-pdf-dock{display:none!important}}
 `;
  document.head.append(style);
- const dock=node('aside');dock.id='bleja-pdf-dock';dock.setAttribute('aria-label','Exercices PDF du jeu');
+ const dock=node('aside');dock.id='bleja-pdf-dock';dock.setAttribute('aria-label',tr('Exercices PDF du jeu','Printable practice worksheets'));
  const action=node(files.length===1?'a':'button','bp-action');if(files.length>1)action.type='button';
- const icon=node('span','bp-paper','PDF');icon.setAttribute('aria-hidden','true');const words=node('span','bp-words','PDF à imprimer');words.append(node('span','bp-sub',files.length===1?'Exercices du jeu':files.length+' fiches au choix'));action.append(icon,words);
- if(files.length===1){action.href=files[0].url;action.target='_blank';action.rel='noopener';action.type='application/pdf';action.setAttribute('aria-label','PDF à imprimer — exercices du jeu, nouvel onglet');action.title=files[0].label;action.dataset.goatcounterClick='pdf-jeu-'+here.replace(/[^a-z0-9]+/g,'-');}
+ const icon=node('span','bp-paper','PDF');icon.setAttribute('aria-hidden','true');const words=node('span','bp-words',tr('PDF à imprimer','Printable PDF'));words.append(node('span','bp-sub',files.length===1?tr('Exercices du jeu','Practice worksheets'):files.length+tr(' fiches au choix',' worksheets to choose from')));action.append(icon,words);
+ if(files.length===1){action.href=files[0].url;action.target='_blank';action.rel='noopener';action.type='application/pdf';action.setAttribute('aria-label',tr('PDF à imprimer — exercices du jeu, nouvel onglet','Printable PDF — practice worksheets, new tab'));action.title=files[0].label;action.dataset.goatcounterClick='pdf-jeu-'+here.replace(/[^a-z0-9]+/g,'-');}
  else{
-  const panel=node('section','bp-panel');panel.id='bleja-pdf-panel';panel.hidden=true;panel.setAttribute('aria-label','Choisir la fiche PDF');const head=node('div','bp-panel-head');head.append(node('h2','', 'Choisis ta fiche PDF'));const close=node('button','bp-close','×');close.type='button';close.setAttribute('aria-label','Fermer le choix des PDF');head.append(close);panel.append(head);const list=node('ul');
-  for(const file of files){const li=node('li'),a=node('a','bp-file',file.label+' ↗');a.href=file.url;a.target='_blank';a.rel='noopener';a.type='application/pdf';a.dataset.goatcounterClick='pdf-jeu-'+here.replace(/[^a-z0-9]+/g,'-');a.addEventListener('click',()=>setOpen(false));li.append(a);list.append(li)}panel.append(list,node('p','bp-hint','Chaque PDF s’ouvre dans un nouvel onglet pour être imprimé.'));dock.append(panel);
+  const panel=node('section','bp-panel');panel.id='bleja-pdf-panel';panel.hidden=true;panel.setAttribute('aria-label',tr('Choisir la fiche PDF','Choose a printable PDF'));const head=node('div','bp-panel-head');head.append(node('h2','', tr('Choisis ta fiche PDF','Choose your worksheet')));const close=node('button','bp-close','×');close.type='button';close.setAttribute('aria-label',tr('Fermer le choix des PDF','Close worksheet selection'));head.append(close);panel.append(head);const list=node('ul');
+  for(const file of files){const li=node('li'),a=node('a','bp-file',file.label+' ↗');a.href=file.url;a.target='_blank';a.rel='noopener';a.type='application/pdf';a.dataset.goatcounterClick='pdf-jeu-'+here.replace(/[^a-z0-9]+/g,'-');a.addEventListener('click',()=>setOpen(false));li.append(a);list.append(li)}panel.append(list,node('p','bp-hint',tr('Chaque PDF s’ouvre dans un nouvel onglet pour être imprimé.','Each PDF opens in a new tab for printing.')));dock.append(panel);
   action.setAttribute('aria-controls',panel.id);action.setAttribute('aria-expanded','false');
   function setOpen(open){panel.hidden=!open;action.setAttribute('aria-expanded',String(open))}
   action.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>{setOpen(false);action.focus()});document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))setOpen(false)});dock.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);action.focus();e.stopPropagation()}});
