@@ -82,6 +82,7 @@
     const game = await findGame();
     if (!game) throw Error('Jeu introuvable');
     const url = new URL(game.url, location.origin);
+    if (lang === 'fr' && id === 'jeu-56') { url.href = new URL('/jeux/presque-doubles-arcade/?v=space-arcade', location.origin).href; }
     if (lang === 'fr' && id === 'jeu-63') { url.href = new URL('/jeux/complements-10-100-1000-arcade/?v=space-arcade', location.origin).href; }
     if (lang === 'fr' && id === 'jeu-62') { url.href = new URL('/jeux/course-calculs-arcade/?v=space-arcade', location.origin).href; }
     if (lang === 'fr' && id === 'jeu-58') { url.href = new URL('/jeux/dizaines-entieres-arcade/?v=space-arcade', location.origin).href; }
