@@ -1,0 +1,99 @@
+name: Publish validated English CE1 gameplay previews — Lot 5
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Validated capture run ID (blank = latest successful capture run)'
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-english-ce1-previews-lot5
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve exact validated capture archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          run_id="$SOURCE_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow capture-english-ce1-lot5.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq 'select(.conclusion == "success" and .path == ".github/workflows/capture-english-ce1-lot5.yml" and .head_branch == "main") | .id' | grep -Fx "$run_id"
+          gh run download "$run_id" --name english-ce1-gameplay-previews-lot5 --dir "$RUNNER_TEMP/english-ce1-previews"
+          echo "Source capture run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and replace the six English images
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/english-ce1-previews
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageStat
+          source = Path(os.environ["PREVIEW_DIR"])
+          destination = Path("assets/seo-images/en")
+          names = {
+              "mission-subtract-from-100": "mission-100-subtract-from-100-grade-1-grade-2-en-mission-soustraire-a-100-gameplay.webp",
+              "mission-crossing-ten": "mission-ten-crossing-the-next-ten-grade-1-grade-2-en-mission-franchir-la-dizaine-gameplay.webp",
+              "mission-complements-100": "mission-100-number-bonds-to-100-grade-1-grade-2-gameplay.webp",
+              "addition-mission-9-19-29-up-to-999": "mission-add-9-19-29-up-to-999-grade-2-gameplay.webp",
+              "subtraction-mission-9-19-29-up-to-999": "mission-subtract-9-19-29-up-to-999-grade-2-gameplay.webp",
+              "addition-mission-9-19-29": "mission-9-19-29-grade-1-grade-2.webp"
+          }
+          report = json.loads((source / "report.json").read_text())
+          assert len(report) == len(names)
+          assert {r["slug"] for r in report if r["status"] == "captured"} == set(names)
+          catalogue = Path("en/index.html").read_text()
+          new_cards = {"addition-mission-9-19-29-up-to-999", "subtraction-mission-9-19-29-up-to-999"}
+          import re
+          for slug in new_cards:
+              name = names[slug]
+              url = "/assets/seo-images/en/" + name
+              def enrich(match):
+                  card = match.group(0)
+                  if ('href="/en/games/' + slug + '/"') not in card or '<div class="game-image">' in card:
+                      return card
+                  title = "Addition mission up to 999" if slug.startswith("addition") else "Subtraction mission up to 999"
+                  markup = '<div class="game-image"><a href="' + url + '" class="image-button" target="_blank" rel="noopener"><img src="' + url + '" alt="' + title + ' in play" loading="lazy" decoding="async"></a></div>'
+                  return card.replace('<div class="card-body">', markup + '<div class="card-body">', 1)
+              catalogue = re.sub(r'<article\b[\s\S]*?</article>', enrich, catalogue)
+              assert url in catalogue, slug
+          for slug, name in names.items():
+              src = source / (slug + "-english-gameplay.webp")
+              dst = destination / name
+              assert (slug in new_cards or dst.is_file()) and ("/assets/seo-images/en/" + name) in catalogue, dst
+              with Image.open(src) as im:
+                  assert im.format == "WEBP" and im.size == (1280,720), src
+                  im.load()
+                  assert max(ImageStat.Stat(im.convert("RGB")).stddev) >= 8, src
+          for slug, name in names.items():
+              shutil.copyfile(source / (slug + "-english-gameplay.webp"), destination / name)
+              print("Validated and replaced:", name)
+          Path("en/index.html").write_text(catalogue)
+          PY
+      - name: Commit only the six validated English images
+        run: |
+          set -euo pipefail
+          git add -- en/index.html assets/seo-images/en/mission-100-subtract-from-100-grade-1-grade-2-en-mission-soustraire-a-100-gameplay.webp assets/seo-images/en/mission-ten-crossing-the-next-ten-grade-1-grade-2-en-mission-franchir-la-dizaine-gameplay.webp assets/seo-images/en/mission-100-number-bonds-to-100-grade-1-grade-2-gameplay.webp assets/seo-images/en/mission-add-9-19-29-up-to-999-grade-2-gameplay.webp assets/seo-images/en/mission-subtract-9-19-29-up-to-999-grade-2-gameplay.webp assets/seo-images/en/mission-9-19-29-grade-1-grade-2.webp
+          if git diff --cached --quiet; then
+            echo "All six images already published." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish six validated English CE1 gameplay WebP previews lot 5"
+          git push origin HEAD:main
+          echo "Published six validated English gameplay images." >> "$GITHUB_STEP_SUMMARY"
