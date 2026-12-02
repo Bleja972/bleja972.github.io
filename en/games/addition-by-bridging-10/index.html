@@ -14,14 +14,14 @@
 body{background:#f3f6fa}.app{max-width:1040px}.header{border:0;border-top:7px solid var(--accent);padding:clamp(20px,4vw,38px);border-radius:22px}.brand{color:var(--accent)}h1{max-width:820px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.15;margin:12px 0}.intro{font-size:1.1rem;line-height:1.6;color:#45566a}.home-tags{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.home-tags span{background:#edf2f7;padding:9px 13px;border-radius:30px;font-weight:700}.example{margin:22px 0;padding:20px;background:#f4f7fc;border-left:5px solid var(--accent);border-radius:12px}.example-label{font-size:.85rem;font-weight:800;color:var(--accent);text-transform:uppercase}.example-math{display:block;font-size:clamp(1.35rem,4vw,2rem);font-weight:800;margin:12px 0;overflow-wrap:anywhere}.example p{margin:0;line-height:1.5}.steps{line-height:1.65;padding-left:24px}.steps li{padding:4px 0}.menu{display:block}.skill{display:block;width:100%;min-height:60px;text-align:center;background:var(--accent);border:0;color:#fff}.skill strong,.skill span{color:#fff}.skill:hover{transform:none;filter:brightness(.95)}.note{background:#fffbea;font-size:.95rem}.percentage{background:#e8f7ed;color:#166534}.result:not(:empty){background:#fff;border:2px solid var(--accent);border-radius:18px;padding:24px 16px;line-height:1.6}.result-values{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px}.result-values span{display:block;background:#edf2f7;border-radius:14px;padding:12px 20px}.result-values strong{display:block;font-size:2rem;color:var(--accent)}
 button:disabled{cursor:default;opacity:.6}</style>
 <script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="canonical" href="https://bleja972.github.io/en/games/addition-by-bridging-10/">
-</head>
+<link rel="canonical" href="https://bleja972.github.io/en/games/addition-by-bridging-10/"><script defer src="/assets/mental-arcade.js?v=3"></script></head>
 <body>
 <nav id="ce1-blog-navigation" aria-label="All games" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="/en/" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">🏠 See all games</a></nav>
 
 <div class="app">
 <section id="menuPage">
 <div class="header">
-<div class="brand">MENTAL MATHS · CE1 · TERM 1</div>
+<div class="brand">MENTAL MATHS · YEAR 3 · TERM 1</div>
 <h1>I bridge 10 to add</h1>
 <p class="intro">Use 10 as a stepping stone to add two numbers.</p>
 <div class="home-tags"><span>15 calculations</span><span>3 sets of 5</span><span>3 minutes</span></div>
@@ -224,7 +224,7 @@ function endRound(fromTimer=false){
 function openSkill(skill){currentSkill=Number(skill);menuPage.classList.add('hidden');gamePage.classList.remove('hidden');renderGame();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.skill').forEach(btn=>btn.addEventListener('click',()=>openSkill(btn.dataset.skill)));document.getElementById('checkBtn').addEventListener('click',()=>endRound(false));document.getElementById('newBtn').addEventListener('click',renderGame);document.getElementById('menuBtn').addEventListener('click',()=>{resetTimer();gamePage.classList.add('hidden');menuPage.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
 </script>
-</body>
+<div style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/calcul-mental-ce1-periode-1-en.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">Printable PDF</a></div></body>
 </html>
 
 
