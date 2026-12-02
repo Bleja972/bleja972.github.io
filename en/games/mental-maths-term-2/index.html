@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="en-GB" translate="no">
 <head>
-<meta charset="UTF-8"><meta name="google" content="notranslate">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mental Maths Review – Term 2 Interactive Challenges</title>
-<meta name="description" content="Review mental maths skills from the second term with interactive challenges. Practise calculations, recall familiar results and build number confidence.">
+<title>Year 3 Mental Maths · Term 2</title>
 <link rel="stylesheet" href="/jeux/calcul-mental-periode-2/jouer/orbite.css?v=4">
-<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="canonical" href="https://bleja972.github.io/en/games/mental-maths-term-2/">
-</head>
+<script defer data-numeric-pad data-game-numeric-pad data-numeric-pad-theme="orbite" src="/assets/pave-numerique.js?v=20261111-tactile"></script>
+<style>
+.pdf-download-3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;max-width:100%;padding:12px 19px;margin:10px 0 6px;border-radius:14px;border:2px solid #b7faff;background:linear-gradient(155deg,#7bf4ff 0%,#13b7e6 58%,#0875bc 100%);color:#03192d!important;font:900 15px/1.25 Arial,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 5px 0 #064970,0 8px 18px #01ceff55,inset 0 2px 1px #ffffff9e;text-shadow:0 1px #ffffff66;transition:transform .14s,box-shadow .14s}
+.pdf-download-3d:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 7px 0 #064970,0 11px 22px #01ceff77,inset 0 2px 1px #ffffff9e}
+.pdf-download-3d:active{transform:translateY(4px);box-shadow:0 1px 0 #064970,0 2px 6px #01ceff66}
+.pdf-download-3d:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:520px){.pdf-download-3d{width:100%;font-size:14px;padding:13px 12px}}
+</style>
+<meta name="google" content="notranslate"><link rel="canonical" href="https://bleja972.github.io/en/games/mental-maths-term-2/"></head>
 <body>
 <div class="app"><div class="shell">
 <header>
-  <div class="brand">Orbital Lab</div>
+  <div class="brand">Orbital Lab · Year 3</div>
   <h1>Mental maths <span>· Term 2</span></h1>
-  <div class="sub">3 minutes per exercise • the timer starts with the first answer entered</div>
-  <a class="sound" href="/en/">English blog</a>
+  <p class="sub">3 minutes per set. The timer starts with your first answer.</p>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="true">♫ Sound on</button>
+  <a class="pdf-download-3d" href="/pdf/calcul-mental-ce1-periode-2-en.pdf" download="mental-maths-term-2-en.pdf" type="application/pdf" aria-label="Download Term 2 mental maths worksheets, one page per skill">📄 Download 7 printable worksheets · Year 3</a>
 </header>
 
 <section id="menuView" class="menuview">
@@ -35,13 +42,13 @@
       <div class="skill" id="skill"></div>
     </div>
     <div class="notice">Complete as many calculations as you can.</div>
-    <div class="startnote" id="startNote">The timer will start when you type your first answer.</div>
+    <div class="startnote" id="startNote">The timer starts when you enter your first answer.</div>
     <div class="grid" id="grid"></div>
     <div class="feedback" id="feedback" role="status"></div>
     <div class="actions">
       <button class="check" id="checkBtn" type="button">Check now</button>
       <button class="restart" id="restartBtn" type="button">Restart</button>
-      <button class="menu" id="menuBtn" type="button">Choose an exercise</button>
+      <button class="menu" id="menuBtn" type="button">Choose a skill</button>
       <button class="next" id="nextBtn" type="button">Next exercise</button>
     </div>
   </div>
@@ -86,28 +93,28 @@ const exercises = [
   E("528 + 3 =","",531),E("876 + 5 =","",881),E("6 + 328 =","",334),E("2 + 849 =","",851)
  ]},
 {
- title:"Add or subtract tens", skill:"Add or subtract a whole number of tens",
+ title:"Add or subtract tens", skill:"Add or subtract whole tens",
  items:[
   E("33 + 40 =","",73),E("67 - 20 =","",47),E("16 + 80 =","",96),E("79 - 30 =","",49),
   E("157 + 10 =","",167),E("567 - 40 =","",527),E("438 + 50 =","",488),E("670 - 60 =","",610),
   E("54 + 70 =","",124),E("352 - 10 =","",342),E("389 + 30 =","",419),E("873 - 50 =","",823)
  ]},
 {
- title:"Add or subtract tens", skill:"Add or subtract a whole number of tens",
+ title:"Add or subtract tens", skill:"Add or subtract whole tens",
  items:[
   E("83 + 20 =","",103),E("75 - 40 =","",35),E("73 + 30 =","",103),E("99 - 50 =","",49),
   E("324 + 30 =","",354),E("628 - 10 =","",618),E("369 + 40 =","",409),E("751 - 30 =","",721),
   E("92 + 90 =","",182),E("471 - 60 =","",411),E("873 + 20 =","",893),E("251 - 40 =","",211)
  ]},
 {
- title:"Add or subtract hundreds", skill:"Add or subtract a whole number of hundreds",
+ title:"Add or subtract hundreds", skill:"Add or subtract whole hundreds",
  items:[
   E("433 + 400 =","",833),E("367 - 200 =","",167),E("600 + 300 =","",900),E("790 - 500 =","",290),
   E("100 + 425 =","",525),E("251 + 600 =","",851),E("638 + 200 =","",838),E("700 + 160 =","",860),
   E("400 + 600 =","",1000),E("753 - 200 =","",553),E("389 + 300 =","",689),E("1000 - 500 =","",500)
  ]},
 {
- title:"Add or subtract hundreds", skill:"Add or subtract a whole number of hundreds",
+ title:"Add or subtract hundreds", skill:"Add or subtract whole hundreds",
  items:[
   E("851 + 200 =","",1051),E("432 - 300 =","",132),E("600 + 200 =","",800),E("780 - 400 =","",380),
   E("500 + 152 =","",652),E("269 + 700 =","",969),E("571 + 300 =","",871),E("300 + 443 =","",743),
@@ -162,6 +169,64 @@ let seconds=180;
 let timerId=null;
 let started=false;
 let locked=false;
+let audio;
+let soundEnabled = true;
+try { soundEnabled = localStorage.getItem("calcul-p2-sound") !== "off"; } catch {}
+const soundBtn = document.getElementById("soundBtn");
+const menuTitle = document.getElementById("menuTitle");
+
+function updateSoundButton(){
+  soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+  soundBtn.textContent = soundEnabled ? "♫ Sound on" : "♫ Sound off";
+}
+
+function armAudio(){
+  if(!soundEnabled) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if(!Audio) return;
+  try{
+    if(!audio) audio = new Audio();
+    if(audio.state === "suspended") audio.resume().catch(()=>{});
+  }catch{}
+}
+
+function playCorrection(hasCorrect, hasError){
+  if(!soundEnabled || !audio) return;
+  function play(){
+    if(!soundEnabled || audio.state !== "running") return;
+    const start = audio.currentTime + .015;
+    function note(frequency, offset, duration, shape){
+      const when = start + offset;
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.type = shape;
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, when);
+      gain.gain.exponentialRampToValueAtTime(.045, when + .018);
+      gain.gain.exponentialRampToValueAtTime(.0001, when + duration);
+      tone.connect(gain);
+      gain.connect(audio.destination);
+      tone.start(when);
+      tone.stop(when + duration + .02);
+    }
+    if(hasCorrect) [523.25, 659.25, 783.99].forEach((pitch,i)=>note(pitch,i*.075,.18,"sine"));
+    if(hasError){
+      const offset = hasCorrect ? .38 : 0;
+      note(293.66,offset,.13,"triangle");
+      note(196,offset+.13,.20,"triangle");
+    }
+  }
+  if(audio.state === "suspended") audio.resume().then(play).catch(()=>{});
+  else play();
+}
+
+updateSoundButton();
+soundBtn.addEventListener("click",()=>{
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem("calcul-p2-sound", soundEnabled ? "on" : "off"); } catch {}
+  updateSoundButton();
+  armAudio();
+});
 
 const menuView=document.getElementById("menuView");
 const gameView=document.getElementById("gameView");
@@ -182,7 +247,7 @@ function menu(){
   gameView.classList.add("hidden");
   endView.style.display="none";
   menuView.classList.remove("hidden");
-  document.getElementById("menuTitle").focus();
+  menuTitle.focus();
 }
 function buildMenu(){
   const accents = ["cyan","mint","violet","amber","cyan","violet","mint"];
@@ -200,8 +265,8 @@ function buildMenu(){
       const count = document.createElement("span");
       button.className = "exbtn";
       button.type = "button";
-      button.textContent = `Series ${series+1}`;
-      button.setAttribute("aria-label",`${first.title}, series ${series+1}, ${exercise.items.length} calculations`);
+      button.textContent = `Set ${series+1}`;
+      button.setAttribute("aria-label",`${first.title}, set ${series+1}, ${exercise.items.length} calculations`);
       count.className = "series-count";
       count.textContent = `${exercise.items.length} calculations`;
       button.append(count);
@@ -213,6 +278,7 @@ function buildMenu(){
   }
 }
 function startExercise(i){
+  armAudio();
   exIndex=i;
   menuView.classList.add("hidden");
   endView.style.display="none";
@@ -225,13 +291,13 @@ function renderExercise(){
   updateTimer();
   const ex=exercises[exIndex];
   num.textContent=`${exIndex+1} / ${exercises.length}`;
-  exerciseTitle.textContent=`${ex.title} · Series ${exIndex%2+1}`;
+  exerciseTitle.textContent=`${ex.title} · Set ${exIndex%2+1}`;
   skill.textContent=ex.skill;
   score.textContent=`0 / ${ex.items.length}`;
   progressBar.style.width=`${(exIndex/exercises.length)*100}%`;
   feedback.textContent="";
   delete feedback.dataset.result;
-  startNote.textContent="The timer will start when you type your first answer.";
+  startNote.textContent="The timer starts when you enter your first answer.";
   grid.innerHTML="";
   ex.items.forEach((item,idx)=>{
     const card=document.createElement("div");
@@ -319,30 +385,33 @@ function finishExercise(timeUp=false){
       good++;inp.classList.add("good");
     }else if(inp.value!==""){
       inp.classList.add("bad");
+      inp.setAttribute("aria-invalid","true");
     }
   });
   score.textContent=`${good} / ${ex.items.length}`;
-  feedback.dataset.result=good===ex.items.length?"correct":"error";
+  feedback.dataset.result=good===ex.items.length?"correct":answered>good?"error":"partial";
+  playCorrection(good>0,answered>good);
   feedback.textContent=(timeUp?"Time is up! ":"")+`${good} correct answer${good===1?"":"s"} out of ${ex.items.length}. ${answered} calculation${answered===1?"":"s"} answered.`;
   startNote.textContent="Exercise complete.";
   progressBar.style.width=`${((exIndex+1)/exercises.length)*100}%`;
 }
-document.getElementById("checkBtn").addEventListener("click",()=>finishExercise(false));
+document.getElementById("checkBtn").addEventListener("click",()=>{
+  armAudio();
+  finishExercise(false);
+});
 document.getElementById("restartBtn").addEventListener("click",renderExercise);
 document.getElementById("menuBtn").addEventListener("click",menu);
 document.getElementById("nextBtn").addEventListener("click",()=>{
   if(exIndex<exercises.length-1)startExercise(exIndex+1);
   else{
+    stopTimer();
     gameView.classList.add("hidden");
     endView.style.display="block";
-    document.getElementById("endText").textContent="You have completed all 14 review exercises for Term 2.";
+    document.getElementById("endText").textContent="You completed all 14 Term 2 review exercises.";
   }
 });
 document.getElementById("endMenuBtn").addEventListener("click",menu);
 buildMenu();
 </script>
-
-<div class="translated-worksheet" style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/calcul-mental-ce1-periode-2-en.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">Printable PDF</a></div>
 </body>
 </html>
-
