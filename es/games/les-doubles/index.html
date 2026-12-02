@@ -24,20 +24,20 @@ button:disabled{cursor:default;opacity:.6}</style>
 <div class="app">
 <section id="menuPage">
 <div class="header">
-<div class="brand">MATALLAS MENTALES · CE1 · TÉRMICO 1</div>
+<div class="brand">CÁLCULO MENTAL · 2.º DE PRIMARIA · PERIODO 1</div>
 <h1>Los dobles</h1>
 <p class="intro">Añadir el mismo número dos veces.</p>
-<div class="home-tags"><span>15 cálculos</span><span>3 juegos de 5</span><span>3 minutos</span></div>
-<div class="example"><span class="example-label">Un ejemplo para ayudarte a entender</span><span class="example-math">6 + 6 = 12</span><p>Un doble es el doble de la misma cantidad.</p></div>
-<h2>¿Cómo se juega</h2>
-<ol class="steps"><li>Escribe las respuestas a los cinco cálculos mostrados.</li><li>Los siguientes conjuntos aparecen automáticamente. También puede pulsar Intro para comprobar la quinta respuesta.</li><li>Haga clic en "Verificar" para terminar el juego y ver su puntuación de 15 y su porcentaje de éxito inmediatamente.</li></ol>
-<div class="note">El temporizador comienza con tu primera respuesta. Los cálculos no contestados cuentan en total 15.</div>
-<div class="menu" id="skillsMenu"><button class="skill" data-skill="1"><strong>Empezar</strong></button></div>
+<div class="home-tags"><span>15 cálculos</span><span>3 series de 5</span><span>3 minutos</span></div>
+<div class="example"><span class="example-label">Un ejemplo para ayudarte a entender</span><span class="example-math">6 + 6 = 12</span><p>Para calcular un doble, suma dos veces el mismo número.</p></div>
+<h2>¿Cómo se juega?</h2>
+<ol class="steps"><li>Escribe las respuestas a los cinco cálculos mostrados.</li><li>Las series siguientes aparecen automáticamente. También puedes pulsar Intro para comprobar la quinta respuesta.</li><li>Pulsa "Comprobar" para terminar la partida y ver tu puntuación sobre 15 y tu porcentaje de aciertos.</li></ol>
+<div class="note">El cronómetro empieza con tu primera respuesta. Los cálculos sin contestar cuentan como errores.</div>
+<p style="text-align:center"><a href="/pdf/calcul-mental-ce1-periode-1-es.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #78caff;border-radius:8px;background:linear-gradient(#3489df,#124b9c);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092e68">📄 PDF para imprimir</a></p><div class="menu" id="skillsMenu"><button class="skill" data-skill="1"><strong>Empezar</strong></button></div>
 </div>
 </section>
 <section id="gamePage" class="game hidden">
-<div class="game-top"><div><div class="small">Habilidad</div><div class="game-title" id="gameTitle"></div></div><div class="badges"><div class="badge">15 cálculos</div><div class="badge timer" id="timer">3:00</div><div class="badge" id="scoreBadge">¿ Por qué? — 15</div><div class="badge percentage" id="percentageBadge">Éxito: — %</div></div></div>
-<div class="instructions" id="batchInfo">Conjunto 1 de 3 — completar los 5 cálculos. El temporizador comienza cuando escribes por primera vez.</div>
+<div class="game-top"><div><div class="small">Habilidad</div><div class="game-title" id="gameTitle"></div></div><div class="badges"><div class="badge">15 cálculos</div><div class="badge timer" id="timer">3:00</div><div class="badge" id="scoreBadge">Puntuación: — / 15</div><div class="badge percentage" id="percentageBadge">Aciertos: — %</div></div></div>
+<div class="instructions" id="batchInfo">Serie 1 de 3 — Completa los cinco cálculos. El cronómetro empieza con tu primera respuesta.</div>
 <div class="grid" id="calcGrid"></div>
 <div class="bottom-actions"><button class="action primary" id="checkBtn">Comprobar</button><button class="action green" id="newBtn">Nueva serie</button><button class="action secondary" id="menuBtn">Inicio del juego</button></div>
 <div class="result" id="result" aria-live="polite"></div>
@@ -70,8 +70,8 @@ function startTimer(){if(started||ended)return;started=true;timerEl.classList.ad
 function renderGame(){
   resetTimer();
   document.getElementById('checkBtn').disabled=false;
-  scoreBadge.textContent="¿ Por qué? — 15";
-  document.getElementById('percentageBadge').textContent="Éxito: — %";
+  scoreBadge.textContent="Puntuación: — / 15";
+  document.getElementById('percentageBadge').textContent="Aciertos: — %";
   result.textContent='';
   exercises=generateExercises(currentSkill);
   answers=Array(15).fill('');
@@ -89,7 +89,7 @@ function renderBatch(){
   grid.innerHTML='';
   const startIndex=currentBatch*5;
   const batchInfo=document.getElementById('batchInfo');
-  batchInfo.textContent=`Establecer ${currentBatch+1} de 3 — completar los 5 cálculos.`;
+  batchInfo.textContent=`Serie ${currentBatch+1} de 3 — Completa los cinco cálculos.`;
 
   exercises.slice(startIndex,startIndex+5).forEach((ex,localIndex)=>{
     const i=startIndex+localIndex;
@@ -98,9 +98,9 @@ function renderBatch(){
 
     if(ex.text.includes('□')){
       const parts=ex.text.split('□');
-      card.innerHTML=`<span class="expr">${parts[0]}</span><input class="answer inline-answer" data-index="${i}" data-local="${localIndex}" inputmode="numeric" autocomplete="off" aria-label="Answer to calculation ${i+1}" value="${answers[i]}"><span class="expr">${parts[1]||''}</span>`;
+      card.innerHTML=`<span class="expr">${parts[0]}</span><input class="answer inline-answer" data-index="${i}" data-local="${localIndex}" inputmode="numeric" autocomplete="off" aria-label="Respuesta al cálculo ${i+1}" value="${answers[i]}"><span class="expr">${parts[1]||''}</span>`;
     }else{
-      card.innerHTML=`<span class="expr">${ex.text} =</span><input class="answer" data-index="${i}" data-local="${localIndex}" inputmode="numeric" autocomplete="off" aria-label="Answer to calculation ${i+1}" value="${answers[i]}">`;
+      card.innerHTML=`<span class="expr">${ex.text} =</span><input class="answer" data-index="${i}" data-local="${localIndex}" inputmode="numeric" autocomplete="off" aria-label="Respuesta al cálculo ${i+1}" value="${answers[i]}">`;
     }
 
     grid.appendChild(card);
@@ -126,16 +126,16 @@ function renderBatch(){
     if(fifthAnswerTimer || ended) return;
 
     fifthSecondsLeft=15;
-    batchInfo.textContent=`5a respuesta: otra ${fifthSecondsLeft} s para terminar de escribir.`;
+    batchInfo.textContent=`Quinta respuesta: te quedan ${fifthSecondsLeft} s para terminar.`;
 
     fifthAnswerTimer=setInterval(()=>{
       fifthSecondsLeft--;
       if(fifthSecondsLeft>0){
-        batchInfo.textContent=`5a respuesta: otra ${fifthSecondsLeft} s para terminar de escribir.`;
+        batchInfo.textContent=`Quinta respuesta: te quedan ${fifthSecondsLeft} s para terminar.`;
       }else{
         clearInterval(fifthAnswerTimer);
         fifthAnswerTimer=null;
-        batchInfo.textContent="Pasando al siguiente set...";
+        batchInfo.textContent="Pasando a la siguiente serie…";
         advanceBatch();
       }
     },1000);
@@ -218,11 +218,11 @@ function endRound(fromTimer=false){
   const percentage = Math.round(score / exercises.length * 1000) / 10;
   const formatted = percentage.toLocaleString('es-ES', {maximumFractionDigits: 1});
   scoreBadge.textContent=`Puntuación ${score} / 15`;
-  document.getElementById('percentageBadge').textContent=`Éxito: ${formatted} %`;
-  result.innerHTML=`<div>${fromTimer ? "¡Se acabó el tiempo!" : "¡Juego completo!"}</div><div class="result-values"><span>Puntuación<strong>${score} / 15</strong></span><span>Éxito<strong>${formatted} %</strong></span></div>`;
+  document.getElementById('percentageBadge').textContent=`Aciertos: ${formatted} %`;
+  result.innerHTML=`<div>${fromTimer ? "¡Se acabó el tiempo!" : "¡Partida terminada!"}</div><div class="result-values"><span>Puntuación<strong>${score} / 15</strong></span><span>Aciertos<strong>${formatted} %</strong></span></div>`;
 
   const batchInfo=document.getElementById('batchInfo');
-  batchInfo.textContent=fromTimer ? "Se acabó el tiempo. Su resultado cubre los 15 cálculos." : "Juego completo. La puntuación abarca los 15 cálculos, incluidos unidades no han recibido respuesta.";
+  batchInfo.textContent=fromTimer ? "Se acabó el tiempo. Tu puntuación se calcula sobre los 15 ejercicios." : "Partida terminada. La puntuación incluye los 15 cálculos, incluso los que no has contestado.";
 }
 function openSkill(skill){currentSkill=Number(skill);menuPage.classList.add('hidden');gamePage.classList.remove('hidden');renderGame();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.skill').forEach(btn=>btn.addEventListener('click',()=>openSkill(btn.dataset.skill)));document.getElementById('checkBtn').addEventListener('click',()=>endRound(false));document.getElementById('newBtn').addEventListener('click',renderGame);document.getElementById('menuBtn').addEventListener('click',()=>{resetTimer();gamePage.classList.add('hidden');menuPage.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
