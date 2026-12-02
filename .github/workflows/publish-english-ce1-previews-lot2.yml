@@ -1,0 +1,86 @@
+name: Publish validated English CE1 gameplay previews — Lot 2
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Validated capture run ID (blank = latest successful capture run)'
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-english-ce1-previews-lot2
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve exact validated capture archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          run_id="$SOURCE_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow capture-english-ce1-lot2.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq 'select(.conclusion == "success" and .path == ".github/workflows/capture-english-ce1-lot2.yml" and .head_branch == "main") | .id' | grep -Fx "$run_id"
+          gh run download "$run_id" --name english-ce1-gameplay-previews-lot2 --dir "$RUNNER_TEMP/english-ce1-previews"
+          echo "Source capture run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and replace the eight English images
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/english-ce1-previews
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageStat
+          source = Path(os.environ["PREVIEW_DIR"])
+          destination = Path("assets/seo-images/en")
+          names = {
+              "tables-enchantees": "the-enchanted-times-tables-grade-2-grade-3.webp",
+              "bulles-de-sorcellerie": "wizard-bubbles-grade-2-grade-3.webp",
+              "ile-mysterieuse-soustractions": "the-mysterious-island-subtraction-grade-2-grade-3.webp",
+              "tour-du-monde-complements-1000": "around-the-world-number-bonds-to-1-000-grade-2-grade-3.webp",
+              "mission-nautilus": "mission-nautilus-number-bonds-to-100-grade-2-grade-3.webp",
+              "presque-doubles-terre": "journey-to-the-centre-of-the-earth-near-doubles-grade-1-grade-2-grade-3.webp",
+              "mission-mars": "mars-mission-addition-grade-1-grade-2-grade-3.webp",
+              "additions-abysses-11-19": "deep-sea-mission-addition-grade-1-grade-2-grade-3.webp"
+          }
+          report = json.loads((source / "report.json").read_text())
+          assert len(report) == len(names)
+          assert {r["slug"] for r in report if r["status"] == "captured"} == set(names)
+          catalogue = Path("en/index.html").read_text()
+          for slug, name in names.items():
+              src = source / (slug + "-english-gameplay.webp")
+              dst = destination / name
+              assert dst.is_file() and ("/assets/seo-images/en/" + name) in catalogue, dst
+              with Image.open(src) as im:
+                  assert im.format == "WEBP" and im.size == (1280,720), src
+                  im.load()
+                  assert max(ImageStat.Stat(im.convert("RGB")).stddev) >= 8, src
+          for slug, name in names.items():
+              shutil.copyfile(source / (slug + "-english-gameplay.webp"), destination / name)
+              print("Validated and replaced:", name)
+          PY
+      - name: Commit only the eight validated English images
+        run: |
+          set -euo pipefail
+          git add -- assets/seo-images/en/the-enchanted-times-tables-grade-2-grade-3.webp assets/seo-images/en/wizard-bubbles-grade-2-grade-3.webp assets/seo-images/en/the-mysterious-island-subtraction-grade-2-grade-3.webp assets/seo-images/en/around-the-world-number-bonds-to-1-000-grade-2-grade-3.webp assets/seo-images/en/mission-nautilus-number-bonds-to-100-grade-2-grade-3.webp assets/seo-images/en/journey-to-the-centre-of-the-earth-near-doubles-grade-1-grade-2-grade-3.webp assets/seo-images/en/mars-mission-addition-grade-1-grade-2-grade-3.webp assets/seo-images/en/deep-sea-mission-addition-grade-1-grade-2-grade-3.webp
+          if git diff --cached --quiet; then
+            echo "All eight images already published." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish eight validated English CE1 gameplay WebP previews"
+          git push origin HEAD:main
+          echo "Published eight validated English gameplay images." >> "$GITHUB_STEP_SUMMARY"
