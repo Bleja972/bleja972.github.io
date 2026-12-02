@@ -1,0 +1,19 @@
+name: English multiplication PDF — translation preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf
+      - run: python scripts/preview-multiplication-english-pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multiplication-english-pdf-preview
+          path: multiplication-english-preview/
