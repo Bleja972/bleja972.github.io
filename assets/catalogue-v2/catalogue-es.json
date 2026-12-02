@@ -89,13 +89,18 @@
     "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-segundo-primaria-gameplay.webp",
     "pdfResources": [
       {
+        "url": "/pdf/mission-tables-multiplication-ce1-exercices-es.pdf",
+        "label": "Ejercicios para imprimir · 13 páginas",
+        "language": "es"
+      },
+      {
         "url": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-es.pdf",
         "label": "Tarjetas autocorrectivas",
         "language": "es"
       }
     ],
-    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-cartes-autonomes-es.pdf",
-    "pdfLabel": "Tarjetas autocorrectivas"
+    "pdfUrl": "/pdf/mission-tables-multiplication-ce1-exercices-es.pdf",
+    "pdfLabel": "Ejercicios para imprimir · 13 páginas"
   },
   {
     "id": "mission-division-ce1",
@@ -331,11 +336,11 @@
     "image": "https://bleja972.github.io/assets/catalogue-v2/captures/mission-enlever-9-19-29-ce1-es.svg",
     "imageAlt": "Misión −9, −19, −29 — Hasta 999 — Juego de cálculo mental en curso",
     "pdfUrl": "/pdf/mission-enlever-9-19-29-exercices-es.pdf",
-    "pdfLabel": "PDF para imprimir",
+    "pdfLabel": "PDF para imprimir · 8 páginas",
     "pdfResources": [
       {
         "url": "/pdf/mission-enlever-9-19-29-exercices-es.pdf",
-        "label": "PDF para imprimir",
+        "label": "PDF para imprimir · 8 páginas",
         "language": "es"
       }
     ],
