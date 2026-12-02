@@ -49,8 +49,8 @@ button{border:none;border-radius:12px;padding:12px 16px;font-weight:700;cursor:p
 <div class="wrap">
 <div class="hero">
 <h1>Los peces de los números</h1>
-<p class="subtitle">Completa el pescado siguiendo las flechas. Hay <strong>8 juegos</strong>Utilice los números sugeridos para ayudar.</p>
-<div class="toolbar">
+<p class="subtitle">Completa los peces siguiendo las flechas. Hay <strong>8 series</strong>. Utiliza los números propuestos como ayuda.</p>
+<div class="toolbar"><a href="/pdf/peces-numeros-sumar-restar-ce1-es.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font-weight:bold;text-decoration:none;box-shadow:0 4px 0 #092b59">PDF para imprimir</a>
 <button class="btn-primary" onclick="checkAll()">Comprobar</button>
 <button class="btn-secondary" onclick="showAnswers()">Mostrar las respuestas</button>
 <button class="btn-ghost" onclick="newGame()">Nueva partida</button>
@@ -131,8 +131,8 @@ function buildGame(){
    seriesData.push(serie);
    const card=document.createElement('section');
    card.className='serie';
-   const h=document.createElement('h2'); h.textContent="Establecer "+(i+1);
-   const p=document.createElement('p'); p.className='consigne'; p.textContent="Completar el pescado siguiendo las operaciones.";
+   const h=document.createElement('h2'); h.textContent="Serie "+(i+1);
+   const p=document.createElement('p'); p.className='consigne'; p.textContent="Completa los peces siguiendo las operaciones.";
    const row=document.createElement('div'); row.className='fish-row';
    row.appendChild(makeFish(serie.start,true));
    for(let j=0;j<serie.ops.length;j++){
@@ -149,7 +149,7 @@ function buildGame(){
    const checkBtn=document.createElement('button');
    checkBtn.type='button';
    checkBtn.className='series-check';
-   checkBtn.textContent="Compruebe este conjunto";
+   checkBtn.textContent="Comprueba esta serie";
    checkBtn.addEventListener('click',()=>checkSeries(i));
    const fb=document.createElement('div');
    fb.className='feedback';
@@ -350,9 +350,9 @@ function checkSeries(i){
     else if(raw!==''){ fish.classList.add('bad'); }
   });
   const fb=document.getElementById('feedback-'+i);
-  if(filled<5){ fb.innerHTML="<span class=\"bad\">Completar los 5 peces antes de comprobar.</span>"; playRealisticErrorBeep(); return false; }
-  if(good===5){ fb.innerHTML="<span class=\"ok\">¡Bien hecho! Conjunto completo : 5 / 5  ⁇ </span>"; playRealisticApplause(); return true; }
-  fb.innerHTML='<span class="bad">'+good+" / 5 correct answers. Fix your answers and try again.</span>"; playRealisticErrorBeep(); return false;
+  if(filled<5){ fb.innerHTML="<span class=\"bad\">Completa los 5 peces antes de comprobar.</span>"; playRealisticErrorBeep(); return false; }
+  if(good===5){ fb.innerHTML="<span class=\"ok\">¡Muy bien! Serie completa: 5 / 5 </span>"; playRealisticApplause(); return true; }
+  fb.innerHTML='<span class="bad">'+good+" / 5 respuestas correctas. Corrige tus respuestas e inténtalo de nuevo.</span>"; playRealisticErrorBeep(); return false;
 }
 function checkAll(show=false){
  let totalGood=0;
@@ -364,11 +364,11 @@ function checkAll(show=false){
      const input=fish.querySelector('input');
      const val=Number(input.value.trim());
      const expected=serie.answers[idx];
-     if(val===expected){fish.classList.add('good'); good++; totalGood++;}
+     if(input.value.trim()!=='' && val===expected){fish.classList.add('good'); good++; totalGood++;}
      else{ fish.classList.add('bad'); if(show) input.value=expected; }
    });
    const fb=document.getElementById('feedback-'+i);
-   fb.innerHTML=(good===5) ? "<span class=\"ok\">¡Bien hecho! ¿ Cuál es el significado de la Biblia?</span>" : '<span class="bad">'+good+" / 5 correct answers</span>";
+   fb.innerHTML=(good===5) ? "<span class=\"ok\">¡Muy bien! Serie completa: 5 / 5</span>" : '<span class="bad">'+good+" / 5 respuestas correctas</span>";
  });
  document.getElementById('scoreBox').textContent="Puntuación "+totalGood+' / 40';
 }
