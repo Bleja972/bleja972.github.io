@@ -32,7 +32,8 @@ await page.locator(ready).first().waitFor({state:'visible',timeout:15000});
 await page.evaluate(()=>document.fonts.ready);
 await page.waitForTimeout(500);
 if(errors.length)throw Error(errors.join('; '));
-const png=await page.screenshot({fullPage:true});
+const crop=slug==='chronomaths-enchantes-ce1'?'.shell':slug==='soustraire-un-nombre-a-10'?'#gamePage':null;
+const png=crop?await page.locator(crop).screenshot():await page.screenshot({fullPage:true});
 await sharp(png).webp({quality:88}).toFile('capture-preview/'+slug+'.webp');
 report.push({slug,status:'captured'});
 }catch(e){report.push({slug,status:'failed',error:String(e),errors});}
