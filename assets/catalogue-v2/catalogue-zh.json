@@ -2344,7 +2344,8 @@
     "imageAlt": "学习游戏：心算 CP — 选择加减法、两倍、一半或凑十等技能，进行3分钟口算练习。",
     "sourceId": "jeu-28",
     "playClicks": 20,
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/calcul-mental-cp/"
   },
   {
     "id": "calcul-mental-cp-neon-un-calcul",
@@ -2368,7 +2369,8 @@
     "imageAlt": "学习游戏：霓虹口算：每次一道题 — 在霓虹街机中逐题练习口算，提高计算准确率。",
     "playClicks": 0,
     "short": "在霓虹街机中逐题练习口算，提高计算准确率。",
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/calcul-mental-cp-neon/"
   },
   {
     "id": "calcul-mental-cp-pygame",
@@ -2392,7 +2394,8 @@
     "imageAlt": "学习游戏：口算任务：街机版 — 通过34项限时挑战练习口算，提高计算速度。",
     "playClicks": 0,
     "short": "通过34项限时挑战练习口算，提高计算速度。",
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/calcul-mental-cp-pygame/"
   },
   {
     "title": "限时计算 CE2 — 20个挑战",
@@ -2940,7 +2943,8 @@
     "imageAlt": "学习游戏：限时计算 CE1 — 20个挑战 — 完成20组口算挑战，每组15题，查看得分和正确率。",
     "sourceId": "jeu-47",
     "playClicks": 11,
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/chronomaths-ce1-20-defis/"
   },
   {
     "title": "分解退位减法",
@@ -3235,7 +3239,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/additions-avec-passage-par-10/"
   },
   {
     "title": "从10中减去一个数",
@@ -3274,7 +3279,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/soustraire-un-nombre-a-10/"
   },
   {
     "title": "两倍",
@@ -3313,7 +3319,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/les-doubles/"
   },
   {
     "title": "接近两倍的加法",
@@ -3352,7 +3359,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/les-presque-doubles/"
   },
   {
     "title": "凑满10",
@@ -3391,7 +3399,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/les-complements-a-10/"
   },
   {
     "title": "整十数加减法",
@@ -3429,7 +3438,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/ajouter-et-soustraire-des-dizaines/"
   },
   {
     "title": "简单加法",
@@ -3468,7 +3478,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/les-petites-additions/"
   },
   {
     "title": "心算 — 第1阶段",
@@ -3506,7 +3517,8 @@
       }
     ],
     "pdfUrl": "/pdf/calcul-mental-ce1-periode-1-zh.pdf",
-    "pdfLabel": "打印练习 PDF"
+    "pdfLabel": "打印练习 PDF",
+    "ficheUrl": "/zh/fiches/calcul-mental-periode-1/"
   },
   {
     "title": "数字小鱼",
@@ -3576,7 +3588,8 @@
     "imageAlt": "学习游戏：计算赛跑 — 在计算赛跑中提高口算的速度和准确率。",
     "sourceId": "jeu-62",
     "playClicks": 4,
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/la-course-des-calculs/"
   },
   {
     "title": "凑满10、100和1000",
@@ -3605,7 +3618,8 @@
     "imageAlt": "学习游戏：凑满10、100和1000 — 找出凑满10、100或1000所缺的数。",
     "sourceId": "jeu-63",
     "playClicks": 2,
-    "contentLanguage": "zh"
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/complements-a-10-100-et-1-000/"
   },
   {
     "title": "心算 — 第2阶段",
@@ -3643,7 +3657,8 @@
         "label": "打印练习 PDF",
         "language": "zh"
       }
-    ]
+    ],
+    "ficheUrl": "/zh/fiches/calcul-mental-periode-2/"
   },
   {
     "title": "求总数",
