@@ -3079,7 +3079,8 @@
     "imageAlt": "Juego educativo: Restas descomponiendo — Desagrupa una decena o una centena y tacha los bloques necesarios para resolver ocho restas.",
     "sourceId": "jeu-48",
     "playClicks": 11,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "ficheUrl": "/es/fiches/soustractions-par-cassage/"
   },
   {
     "title": "Restas con bloques de numeración",
@@ -3107,7 +3108,8 @@
     "imageAlt": "Juego educativo: Restas con bloques de numeración — Usa bloques de numeración para resolver ocho restas sin reagrupación.",
     "sourceId": "jeu-49",
     "playClicks": 5,
-    "contentLanguage": "es"
+    "contentLanguage": "es",
+    "ficheUrl": "/es/fiches/soustractions-avec-le-materiel-de-numeration/"
   },
   {
     "id": "soustractions-sans-echange-en-orbite",
@@ -3138,7 +3140,8 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "ficheUrl": "/es/fiches/soustractions-en-orbite-sans-echange/"
   },
   {
     "title": "Sumas en columna sin llevadas",
@@ -3175,7 +3178,8 @@
         "language": "es"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/es/sumas-en-columna-sin-llevadas-segundo-primaria-tercero-primaria-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/es/sumas-en-columna-sin-llevadas-segundo-primaria-tercero-primaria-gameplay.webp",
+    "ficheUrl": "/es/fiches/additions-posees-sans-echange/"
   },
   {
     "title": "Sumas en columna con llevadas",
@@ -3205,7 +3209,8 @@
     "sourceId": "jeu-51",
     "playClicks": 16,
     "contentLanguage": "es",
-    "screenshotUrl": "/assets/seo-images/es/sumas-en-columna-con-llevadas-segundo-primaria-tercero-primaria-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/es/sumas-en-columna-con-llevadas-segundo-primaria-tercero-primaria-gameplay.webp",
+    "ficheUrl": "/es/fiches/additions-posees-avec-echanges/"
   },
   {
     "title": "Sumas con cambios — Fichas 3D",
@@ -3234,7 +3239,8 @@
     "sourceId": "jeu-52",
     "playClicks": 5,
     "contentLanguage": "es",
-    "screenshotUrl": "/assets/seo-images/es/sumas-con-cambios-fichas-3d-segundo-primaria-tercero-primaria-gameplay.webp"
+    "screenshotUrl": "/assets/seo-images/es/sumas-con-cambios-fichas-3d-segundo-primaria-tercero-primaria-gameplay.webp",
+    "ficheUrl": "/es/fiches/additions-avec-echanges-jetons-3d/"
   },
   {
     "id": "jeu-106",
@@ -3258,7 +3264,8 @@
     "thumb": "/assets/seo-images/es/sumas-con-reagrupacion-bloques-3d-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Sumas con reagrupación — Bloques 3D — Suma y reagrupa con bloques de valor posicional.",
     "playClicks": 0,
-    "short": "Suma y reagrupa con bloques de valor posicional."
+    "short": "Suma y reagrupa con bloques de valor posicional.",
+    "ficheUrl": "/es/fiches/additions-avec-echanges-blocs-3d/"
   },
   {
     "id": "jeu-108",
@@ -3282,7 +3289,8 @@
     "thumb": "/assets/seo-images/es/sumas-con-reagrupacion-bloques-3d-tercero-primaria.webp",
     "imageAlt": "Juego educativo: Sumas con reagrupación — Bloques 3D — Suma y reagrupa con bloques de valor posicional.",
     "playClicks": 0,
-    "short": "Suma y reagrupa con bloques de valor posicional."
+    "short": "Suma y reagrupa con bloques de valor posicional.",
+    "ficheUrl": "/es/fiches/additions-avec-echanges-blocs-3d-ce2/"
   },
   {
     "id": "jeu-107",
@@ -3306,7 +3314,8 @@
     "thumb": "/assets/seo-images/es/sumas-con-reagrupacion-bloques-3d-primero-primaria.webp",
     "imageAlt": "Juego educativo: Sumas con reagrupación — Bloques 3D — Suma y reagrupa con bloques de valor posicional.",
     "playClicks": 0,
-    "short": "Suma y reagrupa con bloques de valor posicional."
+    "short": "Suma y reagrupa con bloques de valor posicional.",
+    "ficheUrl": "/es/fiches/additions-avec-echanges-blocs-3d-cp/"
   },
   {
     "title": "Sumar pasando por 10",
@@ -4041,6 +4050,7 @@
         "label": "PDF para imprimir",
         "language": "es"
       }
-    ]
+    ],
+    "ficheUrl": "/es/fiches/soustractions-sans-echange-vaisseau-spatial/"
   }
 ]
