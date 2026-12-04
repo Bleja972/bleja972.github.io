@@ -105,7 +105,7 @@
 @media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
 .mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 </style>
-</head>
+<script src="/assets/export-calcul-ce1.js?v=2"></script></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -256,6 +256,7 @@ function renderTens(animate=false) {
   pieces('tens','block10',tens%10,animate&&!exchanged?'arriving':'');
   return exchanged;
 }
+let pdfRows=[];
 function newExercise() {
   const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
   number=candidates[Math.floor(Math.random()*candidates.length)];
@@ -263,6 +264,7 @@ function newExercise() {
   crossed=false;
   complete=false;
   get('operation').textContent=number+' + '+addend+' =';
+  pdfRows.push(number+' + '+addend+' = _');
   answer.value='';
   answer.readOnly=false;
   get('keypad').hidden=false;
@@ -313,16 +315,19 @@ get('exercise').onsubmit=event=>{
   get('next').focus();
 };
 buttons.forEach(button=>{button.onclick=()=>{
+  pdfRows=[];
   addend=Number(button.dataset.add);
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   newExercise();
 };});
 levels.forEach(button=>{button.onclick=()=>{
+  pdfRows=[];
   digits=Number(button.dataset.size);
   levels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   newExercise();
 };});
 get('next').onclick=()=>{newExercise();get('add').focus();};
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=get('sound').className;pdfExport.textContent='Exporter les calculs en PDF';pdfExport.onclick=()=>window.exportCalculCE1("Mission — Ajouter 9, 19 ou 29",pdfRows);get('sound').after(pdfExport);
 get('sound').onclick=()=>{
   muted=!muted;
   get('sound').textContent=muted?'♫ Sons : OFF':'♫ Sons : ON';
