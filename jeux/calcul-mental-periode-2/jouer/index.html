@@ -13,7 +13,7 @@
 .pdf-download-3d:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:520px){.pdf-download-3d{width:100%;font-size:14px;padding:13px 12px}}
 </style>
-</head>
+<script src="/assets/export-calcul-ce1.js?v=2"></script></head>
 <body>
 <div class="app"><div class="shell">
 <header>
@@ -411,6 +411,7 @@ document.getElementById("nextBtn").addEventListener("click",()=>{
   }
 });
 document.getElementById("endMenuBtn").addEventListener("click",menu);
+const pdfExport=document.createElement("button");pdfExport.type="button";pdfExport.textContent="Exporter les calculs en PDF";pdfExport.className=document.getElementById("checkBtn").className;pdfExport.onclick=()=>window.exportCalculCE1(exercises[exIndex].title,exercises[exIndex].items.map(q=>q.left+" _ "+q.right));document.getElementById("restartBtn").after(pdfExport);
 buildMenu();
 </script>
 </body>
