@@ -4,6 +4,9 @@
  */
 (()=>{'use strict';
 const T={
+  "Exporter les calculs en PDF":"Exportar los cálculos en PDF",
+  "Les petites additions":"Pequeñas sumas",
+  "Je calcule des sommes inférieures à 10":"Calculo sumas menores que 10",
   "← Tous les jeux du blog":"← Todos los juegos del blog",
   "↓ 7 fiches et corrigés (PDF)":"↓ 7 fichas y soluciones (PDF)",
   "↻ Jouer en paysage":"↻ Jugar en horizontal",
@@ -375,6 +378,18 @@ function start(){
  try{d=iframe.contentDocument;w=iframe.contentWindow;if(!d?.body)throw Error('body unavailable');}
  catch(e){document.getElementById('translation-status').textContent='No se pudo traducir este juego. Abre la versión francesa mediante el enlace superior.';return}
  d.documentElement.lang='es';
+ if(/\/petites_additions\//.test(iframe.getAttribute('src')||'')){
+  const attachExport=()=>{
+   if(typeof w.exportCalculCE1!=='function')return;
+   const original=w.exportCalculCE1;
+   w.exportCalculCE1=function(title,items,options){return original('Pequeñas sumas',items,Object.assign({},options,{lang:'es'}));};
+  };
+  if(typeof w.exportCalculCE1==='function')attachExport();
+  else{
+   const script=d.createElement('script');script.src='/assets/export-calcul-ce1.js?v=4';script.onload=attachExport;d.head.appendChild(script);
+  }
+ }
+
  // El castillo utiliza grabaciones francesas. En la versión española
  // se sustituyen únicamente esos audios por lectura en español.
  if(/\/chateau-nombres-(?:exterieur-)?cp\//.test(iframe.getAttribute('src')||'')){
