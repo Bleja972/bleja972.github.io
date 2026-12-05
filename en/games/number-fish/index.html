@@ -1,16 +1,16 @@
-<!doctype html><html lang="en" translate="no"><head>
+<!doctype html><html lang="en" translate="no"><head><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i] instanceof Node?arguments[i]:document.createTextNode(String(arguments[i])));};}if(!String.prototype.replaceAll){String.prototype.replaceAll=function(a,b){if(a instanceof RegExp){if(!a.global)throw new TypeError('Expected global RegExp');return this.replace(a,b);}return this.split(String(a)).join(b);};}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06536c">
 <title>Number Fish – Interactive Primary Maths Game</title>
 <meta name="description" content="Explore Number Fish in a coral reef setting. Practise number relationships in an interactive primary maths challenge and develop confidence with number skills.">
-<link rel="stylesheet" href="/jeux/poissons-des-nombres-corail/recif.css"><link rel="canonical" href="https://bleja972.github.io/en/games/number-fish/">
+<link rel="stylesheet" href="/jeux/poissons-des-nombres-corail/recif.css?v=20261205-corail"><link rel="canonical" href="https://bleja972.github.io/en/games/number-fish/">
 <link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/number-fish/">
 <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/les-poissons-des-nombres/">
 </head><body>
 <main class="game">
-<header class="game-banner"><h1>Number Fish</h1></header>
+<header class="game-banner"><img src="/assets/images/bannieres/jeu-61-titre-3d-en.svg?v=20261205" alt="Number Fish" width="1600" height="550" fetchpriority="high"></header>
 <div class="fizz" aria-hidden="true"><i style="--x:10%;--s:19px;--t:8s;--d:-4s"></i><i style="--x:30%;--s:13px;--t:6s;--d:-2s"></i><i style="--x:61%;--s:25px;--t:10s;--d:-6s"></i><i style="--x:87%;--s:16px;--t:7s;--d:-3s"></i></div>
 <section id="exercise" aria-label="Number fish calculations">
 <div class="fish-grid" id="fishGrid"></div>
