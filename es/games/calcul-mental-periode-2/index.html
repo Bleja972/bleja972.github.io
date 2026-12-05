@@ -13,7 +13,7 @@
 .pdf-download-3d:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:520px){.pdf-download-3d{width:100%;font-size:14px;padding:13px 12px}}
 </style>
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script></head>
 <body class="mission-unified mission-period">
 <div class="app"><div class="shell">
 <header>
@@ -400,6 +400,8 @@ document.getElementById("checkBtn").addEventListener("click",()=>{
   finishExercise(false);
 });
 document.getElementById("restartBtn").addEventListener("click",renderExercise);
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById("restartBtn").className;pdfExport.textContent="Exportar los cálculos en PDF";pdfExport.onclick=()=>window.exportCalculCE1(exercises[exIndex].title,exercises[exIndex].items.map(x=>[x.left,'_',x.right].join(' ').trim().replace(/-/g,'−')),{lang:"es"});document.getElementById("restartBtn").after(pdfExport);
+
 document.getElementById("menuBtn").addEventListener("click",menu);
 document.getElementById("nextBtn").addEventListener("click",()=>{
   if(exIndex<exercises.length-1)startExercise(exIndex+1);
