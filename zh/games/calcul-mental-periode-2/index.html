@@ -54,7 +54,7 @@ button{border:none;padding:13px 18px;font-size:18px;font-weight:900;cursor:point
 @media(max-width:760px){.topbar{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.exercise-menu{grid-template-columns:1fr}}
 @media(max-width:500px){.grid{grid-template-columns:1fr}.calc{font-size:22px}}
 </style>
-<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script></head>
 <body class="mission-unified mission-period"><nav aria-label="博客浏览导航" style="text-align:center;padding:12px"><a href="/zh/?lang=zh" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">英文博客</a></nav>
 <div class="app"><div class="shell">
 <header>
@@ -342,6 +342,8 @@ function finishExercise(timeUp=false){
 }
 document.getElementById("checkBtn").addEventListener("click",()=>finishExercise(false));
 document.getElementById("restartBtn").addEventListener("click",renderExercise);
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById("restartBtn").className;pdfExport.textContent="导出心算练习 PDF";pdfExport.onclick=()=>window.exportCalculCE1(exercises[exIndex].title,exercises[exIndex].items.map(x=>[x.left,'_',x.right].join(' ').trim().replace(/-/g,'−')),{lang:"zh"});document.getElementById("restartBtn").after(pdfExport);
+
 document.getElementById("menuBtn").addEventListener("click",menu);
 document.getElementById("nextBtn").addEventListener("click",()=>{
   if(exIndex<exercises.length-1)startExercise(exIndex+1);
