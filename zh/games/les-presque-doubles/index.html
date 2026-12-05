@@ -18,7 +18,7 @@ button:disabled{cursor:default;opacity:.6}</style>
 <link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/near-doubles/">
 <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/les-presque-doubles/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/les-presque-doubles/">
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script></head>
 <body class="mission-unified mission-legacy mission-legacy-sheet">
 <nav id="ce1-blog-navigation" aria-label="所有游戏" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="/zh/?lang=zh" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">查看所有游戏</a></nav>
 
@@ -226,7 +226,7 @@ function endRound(fromTimer=false){
   batchInfo.textContent=fromTimer ? "时间到了你的结果覆盖了所有15个计算。" : "游戏完成 。得分涵盖所有15项计算,包括未答复的计算。";
 }
 function openSkill(skill){currentSkill=Number(skill);menuPage.classList.add('hidden');gamePage.classList.remove('hidden');renderGame();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.skill').forEach(btn=>btn.addEventListener('click',()=>openSkill(btn.dataset.skill)));document.getElementById('checkBtn').addEventListener('click',()=>endRound(false));document.getElementById('newBtn').addEventListener('click',renderGame);document.getElementById('menuBtn').addEventListener('click',()=>{resetTimer();gamePage.classList.add('hidden');menuPage.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('.skill').forEach(btn=>btn.addEventListener('click',()=>openSkill(btn.dataset.skill)));document.getElementById('checkBtn').addEventListener('click',()=>endRound(false));document.getElementById('newBtn').addEventListener('click',renderGame);const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById('newBtn').className;pdfExport.textContent="导出心算练习 PDF";pdfExport.onclick=()=>window.exportCalculCE1(SKILLS[currentSkill].title,exercises.map(x=>x.text.includes('□')?x.text.replace(/□/g,'_'):x.text+' = _'),{lang:"zh"});document.getElementById('newBtn').after(pdfExport);document.getElementById('menuBtn').addEventListener('click',()=>{resetTimer();gamePage.classList.add('hidden');menuPage.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
 </script>
 <script src="/assets/catalogue-v2/runtime-zh.js?v=1" defer></script>
 <div class="translated-worksheet" style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/voyage-centre-terre-presque-doubles-exercices-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">打印练习 PDF</a></div>
