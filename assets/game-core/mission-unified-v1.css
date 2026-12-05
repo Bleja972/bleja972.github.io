@@ -76,3 +76,18 @@ html:has(body.mission-unified){background:#000}
 .mission-unified .formula input{color:#ffe66a;background:#050b14}
 .mission-unified .problem.good input{color:#a3ffd1;background:#09231a}
 .mission-unified .problem.bad input{color:#ffacbb;background:#281018}
+
+/* Jeux thématiques : conserver le panneau unique, les univers et les mécanismes. */
+.mission-unified.mission-single .layout{grid-template-columns:minmax(0,1fr)}
+.mission-unified .level-select>button,.mission-unified .keys>button{--theme-neon:#24eaff}
+.mission-unified .level-select>button:nth-child(7n+2),.mission-unified .keys>button:nth-child(7n+2){--theme-neon:#ff72cf}
+.mission-unified .level-select>button:nth-child(7n+3),.mission-unified .keys>button:nth-child(7n+3){--theme-neon:#c68aff}
+.mission-unified .level-select>button:nth-child(7n+4),.mission-unified .keys>button:nth-child(7n+4){--theme-neon:#ffb44d}
+.mission-unified .level-select>button:nth-child(7n+5),.mission-unified .keys>button:nth-child(7n+5){--theme-neon:#8cff54}
+.mission-unified .level-select>button:nth-child(7n+6),.mission-unified .keys>button:nth-child(7n+6){--theme-neon:#ff687e}
+.mission-unified .level-select>button:nth-child(7n+7),.mission-unified .keys>button:nth-child(7n+7){--theme-neon:#ffe15c}
+.mission-unified .level-select>button,.mission-unified .keys>button{background:linear-gradient(155deg,#101827,#05070d);border:2px solid var(--theme-neon);color:#fff;border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--theme-neon)}
+.mission-unified .keys>button{color:#ffe66a}
+.mission-unified .level-select>button.selected,.mission-unified .level-select>button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px}
+.mission-unified .big-op,.mission-unified .answer-field,.mission-unified .dock input{color:#ffe66a}
+.mission-unified .keys>button:disabled,.mission-unified .level-select>button:disabled{opacity:.5;box-shadow:none}
