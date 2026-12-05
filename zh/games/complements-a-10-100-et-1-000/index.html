@@ -264,7 +264,7 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(27px,7vw,43px)}
 <link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/number-bonds-to-10-100-and-1-000/">
 <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/complements-a-10-100-et-1-000/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/complements-a-10-100-et-1-000/">
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script></head>
 <body class="mission-unified mission-legacy mission-legacy-bonds"><nav aria-label="博客浏览导航" style="text-align:center;padding:12px"><a href="/zh/?lang=zh" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">英文博客</a></nav>
 <div class="app">
 <header>
@@ -373,6 +373,7 @@ function numberForLevel(){
   return {target:1000, a, label:"至1000的保证金"};
 }
 
+let pdfQuestions=[];
 function makeQuestion(){
   let q,signature,tries=0;
   do{
@@ -390,7 +391,7 @@ function makeQuestion(){
   }while(used.has(signature) && tries<300);
 
   used.add(signature);
-  current=q;
+  current=q;pdfQuestions.push(q.form==='add'?q.a+' + _ = '+q.target:q.target+' − '+q.a+' = _');
 }
 
 function renderOperation(){
@@ -440,7 +441,7 @@ function newQuestion(){
 
 function startGame(){
   player=$("name").value.trim()||player;
-  score=0;streak=0;qIndex=0;used.clear();
+  score=0;streak=0;qIndex=0;used.clear();pdfQuestions=[];
   $("score").textContent=0;
   $("streak").textContent=0;
   show("game");
@@ -536,7 +537,7 @@ function beep(freq,dur){
 }
 
 $("startBtn").addEventListener("click",startGame);
-$("replayBtn").addEventListener("click",startGame);
+$("replayBtn").addEventListener("click",startGame);const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=$("replayBtn").className;pdfExport.textContent="导出本次练习 PDF";pdfExport.onclick=()=>window.exportCalculCE1("凑满10、100和1000",pdfQuestions,{lang:"zh"});$("replayBtn").after(pdfExport);
 $("homeBtn").addEventListener("click",()=>show("首页"));
 $("answer").addEventListener("keydown",e=>{
   if(e.key==="Enter"){
