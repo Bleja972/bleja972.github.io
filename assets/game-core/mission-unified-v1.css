@@ -197,3 +197,47 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-spider button.number.wrong{--spider-neon:#ff687e;background:#281018;border-color:var(--spider-neon)}
 .mission-spider button.number:hover:not(:disabled):not(.right):not(.wrong){background:#101827;box-shadow:0 4px #020409,0 0 16px var(--spider-neon)}
 .mission-spider button:disabled:not(.right){opacity:.55}
+
+/* Adaptateurs des interfaces historiques : Chronomaths, fiches et défis chinois.
+   Conserver les règles de jeu, les scènes, les états et les tailles de grille. */
+.mission-unified.mission-legacy{--ink:#f1f9ff;--muted:#bad0e0;--good:#8cff54;--bad:#ff687e}
+.mission-legacy :is(.header,.game-top,.topbar,.panel,.card,.challenge,.final,.metric,.calc,.task,.result:not(:empty),.example,.home-tags span,.badge,.stat,.targetBadge,.note,.hintBox,.racePanel){background:#080d16;border-color:#297c9e;color:#f1f9ff;box-shadow:0 0 12px #24eaff20}
+.mission-legacy :is(.header,.game-top,.topbar){border:1px solid #40dfff;border-radius:20px;padding:16px}
+.mission-legacy :is(h1,h2,.title,.game-title,.example-math,.expression,.expr,.operation,.metric strong,.result-values strong,.brand,.example-label){color:#ffe66a;text-shadow:none}
+.mission-legacy :is(.intro,.instructions,.subtitle,.small,.note,label,.final h3){color:#bad0e0}
+.mission-legacy a{color:#a6eaff}
+.mission-legacy #ce1-blog-navigation,.mission-legacy>nav{background:#000!important}
+.mission-legacy>nav a{background:#080d16!important;color:#fff!important;border:1px solid #24eaff}
+.mission-legacy :is(.primary,.secondary,.tertiary,.action,.skill,.levelBtn,.startBtn,.actionBtn,.btnIcon){--legacy-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);color:#fff;border:2px solid var(--legacy-neon);border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--legacy-neon)}
+.mission-legacy :is(#start,#startBtn,#newBtn,#againBtn,#replayBtn,#nextBtn,#retry){--legacy-neon:#8cff54}
+.mission-legacy :is(#finish,#checkBtn){--legacy-neon:#ffe15c}
+.mission-legacy :is(#back,#menuBtn,#homeBtn,#quitBtn){--legacy-neon:#ff72cf}
+.mission-legacy :is(#choose,#hintBtn,#pauseBtn){--legacy-neon:#ffb44d}
+.mission-legacy .levelBtn:nth-child(5n+2){--legacy-neon:#ff72cf}
+.mission-legacy .levelBtn:nth-child(5n+3){--legacy-neon:#c68aff}
+.mission-legacy .levelBtn:nth-child(5n+4){--legacy-neon:#ffb44d}
+.mission-legacy .levelBtn:nth-child(5n+5){--legacy-neon:#8cff54}
+.mission-legacy .levelBtn.selected{outline:2px solid white;outline-offset:3px}
+.mission-legacy .skill strong,.mission-legacy .skill span{color:white}
+.mission-legacy button:disabled{opacity:.55;box-shadow:none}
+.mission-legacy :is(input,select,.questionMark){background:#050b14;color:#ffe66a;border-color:#40dfff}
+.mission-legacy .answerInput{-webkit-text-fill-color:#ffe66a}
+.mission-legacy .task:nth-child(4n+2),.mission-legacy .calc:nth-child(4n+2){border-color:#ff72cf}
+.mission-legacy .task:nth-child(4n+3),.mission-legacy .calc:nth-child(4n+3){border-color:#c68aff}
+.mission-legacy .task:nth-child(4n+4),.mission-legacy .calc:nth-child(4n+4){border-color:#ffb44d}
+.mission-legacy .task.correct,.mission-legacy .calc.correct,.mission-legacy .answerInput.correct{background:#09231a!important;border-color:#8cff54!important}
+.mission-legacy .task.incorrect,.mission-legacy .calc.wrong,.mission-legacy .answerInput.wrong{background:#281018!important;border-color:#ff687e!important}
+.mission-legacy :is(.clock,.timer,.timer.running,.clock.waiting){background:#080d16;border-color:#ffb44d;color:#ffe66a;box-shadow:0 0 10px #ffb44d55}
+.mission-legacy :is(.clock.urgent,.timer.done){background:#281018;color:#ffacbb;border-color:#ff687e}
+.mission-legacy .result-values span{background:#101827;color:#fff}
+.mission-legacy .task .result{background:#281018;color:#ffacbb}
+.mission-legacy.mission-legacy-race .operation{background:#080d16;color:#ffe66a;border-color:#24eaff;box-shadow:0 0 12px #24eaff}
+.mission-legacy.mission-legacy-race .operation.danger{background:#281018;color:#ffacbb;border-color:#ff687e}
+.mission-legacy.mission-legacy-race .dock-label{background:#080d16;color:white}
+.mission-legacy.mission-legacy-bonds{display:block}
+.mission-legacy.mission-legacy-bonds .app{background:#000;margin:auto}
+.mission-legacy.mission-legacy-bonds .app>header{background:#080b12;border-color:#40dfff}
+.mission-legacy.mission-legacy-bonds .stat span{color:#ffe66a}
+.mission-legacy.mission-legacy-chrono .task.correct{--good:#09231a;--good-border:#8cff54}
+.mission-legacy.mission-legacy-chrono .task.incorrect{--bad:#281018;--bad-border:#ff687e}
+@media(max-width:520px){.mission-legacy.mission-legacy-chrono .tasks{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:none;gap:7px}.mission-legacy.mission-legacy-chrono .task{padding:7px;gap:4px}.mission-legacy.mission-legacy-chrono .expression{font-size:clamp(14px,4vw,20px);gap:4px}.mission-legacy.mission-legacy-chrono .answer{width:clamp(42px,12vw,70px);font-size:18px;padding:5px 3px}}
