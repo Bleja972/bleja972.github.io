@@ -177,3 +177,23 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-dino .stage button[data-table]:nth-child(7n+5){--dino-neon:#8cff54}
 .mission-dino .stage button[data-table]:nth-child(7n+6){--dino-neon:#ff687e}
 .mission-dino .stage button[data-table]:nth-child(7n+7){--dino-neon:#ffe15c}
+
+/* Défi de l'araignée : commandes communes, y compris la structure chinoise historique. */
+.mission-unified.mission-spider>header{background:#080b12;border-bottom:1px solid #40dfff;color:#f1f9ff}
+.mission-spider .brand strong,.mission-spider .intro-copy h1,.mission-spider .equation{color:#ffe66a}
+.mission-spider button:is(.number,.ghost,.arcade,.primary,.sound){--spider-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);color:#fff;border:2px solid var(--spider-neon);border-radius:12px;box-shadow:0 4px #020409,0 0 10px var(--spider-neon);min-height:44px}
+.mission-spider button#sound{--spider-neon:#ffb44d}
+.mission-spider button:is(#start,#restart){--spider-neon:#8cff54}
+.mission-spider button:is(#home,#quit){--spider-neon:#ff72cf}
+.mission-spider button.number{color:#ffe66a}
+.mission-spider button.number:nth-child(7n+1){--spider-neon:#24eaff}
+.mission-spider button.number:nth-child(7n+2){--spider-neon:#ff72cf}
+.mission-spider button.number:nth-child(7n+3){--spider-neon:#c68aff}
+.mission-spider button.number:nth-child(7n+4){--spider-neon:#ffb44d}
+.mission-spider button.number:nth-child(7n+5){--spider-neon:#8cff54}
+.mission-spider button.number:nth-child(7n+6){--spider-neon:#ff687e}
+.mission-spider button.number:nth-child(7n+7){--spider-neon:#ffe15c}
+.mission-spider button.number.right{--spider-neon:#8cff54;background:#09231a;border-color:var(--spider-neon);opacity:1}
+.mission-spider button.number.wrong{--spider-neon:#ff687e;background:#281018;border-color:var(--spider-neon)}
+.mission-spider button.number:hover:not(:disabled):not(.right):not(.wrong){background:#101827;box-shadow:0 4px #020409,0 0 16px var(--spider-neon)}
+.mission-spider button:disabled:not(.right){opacity:.55}
