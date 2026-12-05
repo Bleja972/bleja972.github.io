@@ -1,0 +1,31 @@
+name: Hreflang des domaines PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/link_printable_languages.py'
+      - '.github/workflows/link-printable-languages.yml'
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python scripts/link_printable_languages.py
+      - name: Publier les correspondances
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ressources-a-imprimer en/printables es/printables zh/printables
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Relier les domaines PDF multilingues"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || exit 1
+          done
+          exit 1
