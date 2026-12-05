@@ -105,7 +105,7 @@
 @media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
 .mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 </style>
-<script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script></head>
+<script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script><script src="/assets/game-core/session-v1.js"></script><meta name="description" content="Jeu gratuit de calcul mental CE1 : ajouter 9, 19 et 29 par compensation, avec manipulation, entraînement et évaluation."><link rel="canonical" href="https://bleja972.github.io/jeux/mission-ajouter-9-19-29-ce1/"><style>#pilot-settings{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}#pilot-settings select,#pilot-settings button,#pilot-result button{font:inherit;color:#ffe675;background:#101b29;border:1px solid #65d9ff;border-radius:8px;padding:10px;min-height:44px}#pilot-hud{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;color:#ffe675;font-weight:bold}#pilot-hud progress{width:100%;accent-color:#58d4ed}#pilot-result{border:1px solid #65d9ff;padding:18px;border-radius:12px;background:#101b29}#pilot-result li{margin:8px 0}#pilot-links{display:flex;flex-wrap:wrap;gap:16px;padding:18px}#pilot-links a{color:#a6eaff}#game :focus-visible{outline:3px solid #ffe675;outline-offset:3px}@media(prefers-reduced-motion:reduce){#game *,#game *:before,#game *:after{animation:none!important;transition:none!important}}@media print{body{background:white!important;color:black!important}#stars,.mast,#pilot-settings,#pilot-hud,#exercise,#pilot-links,.arena-head{display:none!important}#pilot-result{background:white!important;color:black!important;border:0}#pilot-result button{display:none!important}}</style></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -129,7 +129,7 @@
 </div></div>
 <div class="panel">
 
-<form id="exercise">
+<section id="pilot-settings" aria-label="Paramètres pédagogiques"><label>Mode <select id="pilot-mode"><option value="learn">Apprentissage guidé</option><option value="practice">Entraînement</option><option value="test">Évaluation</option></select></label><label>Questions <select id="pilot-total"><option>10</option><option>20</option></select></label><button type="button" id="pilot-restart">Nouvelle série</button></section><div id="pilot-hud"><span id="pilot-count"></span><span id="pilot-score"></span><progress id="pilot-progress" max="10" value="0" aria-label="Progression"></progress></div><section id="pilot-result" hidden aria-labelledby="pilot-title"><h2 id="pilot-title" tabindex="-1">Bilan de la série</h2><p id="pilot-summary"></p><ul id="pilot-errors"></ul><button type="button" id="pilot-print">Imprimer le bilan</button> <button type="button" id="pilot-again">Recommencer</button></section><form id="exercise">
 <div class="equation"><span id="operation"></span><input id="answer" aria-label="Résultat de l’addition" type="text" inputmode="none" autocomplete="off" maxlength="3"></div>
 <div class="keypad" id="keypad" role="group" aria-label="Pavé numérique">
 <button type="button" data-digit="1" style="--key-neon:#24eaff">1</button>
@@ -158,7 +158,7 @@
 </div>
 <p class="feedback" id="feedback" role="status"></p>
 </form>
-</div></main></div></div>
+</div><nav id="pilot-links" aria-label="Ressources pédagogiques"><a href="/fiches/mission-ajouter-9-19-29-ce1/">Fiche pédagogique : ajouter 9, 19 et 29</a><a href="/ressources-a-imprimer/ce1/calcul-mental/">Fiches de calcul mental CE1 à imprimer</a></nav></main></div></div>
 <script data-numeric-pad>
 'use strict';
 const get = id => document.getElementById(id);
@@ -257,11 +257,20 @@ function renderTens(animate=false) {
   return exchanged;
 }
 let pdfRows=[];
+let mode='learn',session=new window.BlejaSession(10),firstCorrect=true,firstGiven=null;
+function hud(){get('pilot-count').textContent='Question '+Math.min(session.items.length+1,session.total)+' / '+session.total;get('pilot-score').textContent=mode==='test'&&!session.done()?'Évaluation en cours':'Réussites au premier essai : '+session.score();get('pilot-progress').max=session.total;get('pilot-progress').value=session.items.length;}
+function startSeries(){mode=get('pilot-mode').value;session=new window.BlejaSession(Number(get('pilot-total').value));pdfRows=[];get('pilot-result').hidden=true;get('exercise').hidden=false;newExercise();}
+function finishSeries(){get('exercise').hidden=true;get('pilot-result').hidden=false;const pct=Math.round(100*session.score()/session.total);get('pilot-summary').textContent=session.score()+' / '+session.total+' au premier essai — '+pct+' % — '+Math.floor(session.elapsed()/60)+' min '+session.elapsed()%60+' s. '+(pct>=90?'A — Acquis':pct>=75?'PA — Presque acquis':pct>=50?'ECA — En cours d’acquisition':'NA — Non acquis');const ul=get('pilot-errors');ul.replaceChildren();session.items.filter(x=>!x.correct).forEach(x=>{const li=document.createElement('li');li.textContent=x.question+' '+x.expected+' (première réponse : '+x.given+')';ul.append(li);});get('pilot-title').focus();hud();}
+get('pilot-mode').onchange=startSeries;get('pilot-total').onchange=startSeries;get('pilot-restart').onclick=startSeries;get('pilot-again').onclick=startSeries;get('pilot-print').onclick=()=>window.print();
 function newExercise() {
   const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
   number=candidates[Math.floor(Math.random()*candidates.length)];
   added=0;
   crossed=false;
+  firstCorrect=true;firstGiven=null;
+  get('game').querySelector('.grouped-material').hidden=mode!=='learn';
+  get('add').hidden=mode!=='learn';get('remove').hidden=mode!=='learn';
+  hud();
   complete=false;
   get('operation').textContent=number+' + '+addend+' =';
   pdfRows.push(number+' + '+addend+' = _');
@@ -274,6 +283,7 @@ function newExercise() {
   pieces('ones','block1',number%10);
   showFeedback();
   updateButtons();
+  if(mode!=='learn')get('instruction').textContent=mode==='test'?'Calcule sans aide.':'Calcule mentalement : ajoute les dizaines puis retire une unité.';
 }
 get('add').onclick=()=>{
   if(get('add').disabled)return;
@@ -296,9 +306,14 @@ get('remove').onclick=()=>{
 get('exercise').onsubmit=event=>{
   event.preventDefault();
   if(complete)return;
-  if(!crossed){showFeedback('Manipule d’abord les dizaines et les unités.');return;}
+  if(mode==='learn'&&!crossed){showFeedback('Manipule d’abord les dizaines et les unités.');return;}
   if(!answer.value.trim()){showFeedback('Écris le résultat dans la case en haut.');answer.focus();return;}
-  if(!/^\d{1,3}$/.test(answer.value.trim())||Number(answer.value)!==number+addend){
+  if(!/^\d{1,3}$/.test(answer.value.trim())){showFeedback('Écris un nombre entier.');return;}
+  const correct=Number(answer.value)===number+addend;
+  if(firstGiven===null)firstGiven=answer.value;
+  if(!correct)firstCorrect=false;
+  if(!correct&&mode!=='test'){
+    if(mode==='practice'){showFeedback('La réponse est '+(number+addend)+'. Passe au calcul suivant.','bad');sound('bad');complete=true;answer.readOnly=true;session.record(number+' + '+addend+' =',firstGiven,number+addend,false);hud();get('check').hidden=true;get('keypad').hidden=true;get('next').hidden=false;get('next').focus();return;}
     showFeedback('Essaie encore. Ne compte pas l’unité barrée.','bad');
     sound('bad');
     answer.select();
@@ -307,9 +322,9 @@ get('exercise').onsubmit=event=>{
   complete=true;
   answer.readOnly=true;
   get('keypad').hidden=true;
-  showFeedback('Bravo ! '+number+' + '+addend+' = '+(number+addend)+'.','good');
-  sound('good');
-  updateButtons();
+  session.record(number+' + '+addend+' =',firstGiven,number+addend,firstCorrect);hud();
+  if(mode==='test'){showFeedback('Réponse enregistrée.');}else{showFeedback('Bravo ! '+number+' + '+addend+' = '+(number+addend)+'.','good');sound('good');}
+  if(mode==='learn')updateButtons();
   get('check').hidden=true;
   get('next').hidden=false;
   get('next').focus();
@@ -318,15 +333,15 @@ buttons.forEach(button=>{button.onclick=()=>{
   pdfRows=[];
   addend=Number(button.dataset.add);
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
+  startSeries();
 };});
 levels.forEach(button=>{button.onclick=()=>{
   pdfRows=[];
   digits=Number(button.dataset.size);
   levels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
+  startSeries();
 };});
-get('next').onclick=()=>{newExercise();get('add').focus();};
+get('next').onclick=()=>{if(session.done()){finishSeries();return;}newExercise();if(mode==='learn')get('add').focus();else answer.focus();};
 const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=get('sound').className;pdfExport.textContent='Exporter les calculs en PDF';pdfExport.onclick=()=>window.exportCalculCE1("Mission — Ajouter 9, 19 ou 29",pdfRows);get('sound').after(pdfExport);
 get('sound').onclick=()=>{
   muted=!muted;
@@ -357,7 +372,7 @@ if(ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   addEventListener('resize',resize);
   requestAnimationFrame(draw);
 }
-newExercise();
+startSeries();
 </script>
 <script defer src="/assets/affichage-horizontal.js?v=arcade-player-1"></script>
 </body></html>
