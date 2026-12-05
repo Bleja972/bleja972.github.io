@@ -75,6 +75,7 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 .tabs .tab:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
 </style>
+<script>/* Compatibility with older iPadOS Safari. */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}if(!String.prototype.replaceAll){String.prototype.replaceAll=function(a,b){return this.split(a).join(b);};}</script>
 </head><body translate="no" class="notranslate">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
