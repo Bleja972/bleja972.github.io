@@ -4,15 +4,29 @@ const base='https://bleja972.github.io';
 const lang=['fr','en','es','zh'];
 const browser=await chromium.launch({headless:true});
 const safari=await webkit.launch({headless:true});
+async function waitGameFrame(page){
+ await page.locator('#game-container iframe').first().waitFor({state:'attached',timeout:15000});
+ const deadline=Date.now()+15000;
+ while(Date.now()<deadline){
+  const element=await page.locator('#game-container iframe').first().elementHandle().catch(()=>null);
+  const frame=element?await element.contentFrame().catch(()=>null):null;
+  if(frame&&frame.url().startsWith(base)){
+   await frame.waitForLoadState('domcontentloaded',{timeout:10000});
+   return frame;
+  }
+  await page.waitForTimeout(100);
+ }
+ throw Error('Cadre du jeu non chargé');
+}
 const results=[];
 for(const l of lang){
  const file='assets/catalogue-v2/catalogue'+(l==='fr'?'':'-'+l)+'.json';
  const games=JSON.parse(await fs.readFile(file,'utf8')).filter(g=>g.group==='mental');
  for(const device of ['desktop','mobile','landscape','ipad-portrait','ipad-landscape']){
   const ipad=device.startsWith('ipad-');
-  const context=await (ipad?safari:browser).newContext(ipad?{...devices['iPad (gen 7)'],viewport:device==='ipad-landscape'?{width:1080,height:810}:{width:810,height:1080}}:device==='desktop'?{viewport:{width:1366,height:768}}:{viewport:device==='landscape'?{width:844,height:390}:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const context=await (ipad?safari:browser).newContext(ipad?{...devices['iPad (gen 7)'],viewport:device==='ipad-landscape'?{width:1080,height:810}:{width:810,height:1080},reducedMotion:'reduce'}:device==='desktop'?{viewport:{width:1366,height:768}}:{viewport:device==='landscape'?{width:844,height:390}:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   let cursor=0;
-  await Promise.all(Array.from({length:4},async()=>{
+  await Promise.all(Array.from({length:ipad?1:4},async()=>{
    const page=await context.newPage();
    while(cursor<games.length){
     const g=games[cursor++], errors=[],bad=[];
@@ -23,7 +37,7 @@ for(const l of lang){
     try{
      const response=await page.goto(row.url,{waitUntil:'domcontentloaded',timeout:30000});
      row.http=response?.status();await page.waitForTimeout(1200);
-     const frame=page.frames().find(f=>f!==page.mainFrame()&&f.url().startsWith(base))||page.mainFrame();
+     const frame=await waitGameFrame(page).catch(()=>page.mainFrame());
      row.gameUrl=frame.url();row.loaded=frame!==page.mainFrame();
      if(!row.loaded){row.playerMessage=await page.locator('#missing').textContent({timeout:1000}).catch(()=>null);}
      row.initial=await frame.evaluate(()=>({title:document.title,arcade:!!document.getElementById('mental-arcade-shared'),overflow:document.documentElement.scrollWidth>innerWidth+5,pads:document.querySelectorAll('bleja-number-pad,#keypad,#mobileKeypad,.numeric-pad,.keypad,.numpad,[data-keypad]').length}));
@@ -39,7 +53,7 @@ for(const l of lang){
       await enablePad();
       const f=findField(),k=findKey();
       if(await f.count()&&(!await k.count()||await k.isEnabled())){
-       try{await f.scrollIntoViewIfNeeded({timeout:2000});await f.click({trial:true,timeout:1500});break}catch{}
+       try{if(ipad){await f.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));break;}await f.scrollIntoViewIfNeeded({timeout:2000});await f.click({trial:true,timeout:1500});break}catch{}
       }
       const controls=[
         '#level2,[data-level="2"],[data-mode="mental"]',
@@ -62,7 +76,7 @@ for(const l of lang){
      const field=findField();
      if(await field.count()){
       let focused=false;
-      try{await field.scrollIntoViewIfNeeded({timeout:3500});if(ipad)await field.tap({timeout:5000});else await field.click({timeout:3500});focused=true}catch(e){row.interactionBlocked=String(e.message).split('\n')[0];row.interactionDetails=String(e.message).slice(0,1600);row.hitTest=await field.evaluate(el=>{const r=el.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {rect:{x:r.x,y:r.y,w:r.width,h:r.height},viewport:{w:innerWidth,h:innerHeight},hit:hit?hit.tagName+'#'+hit.id+'.'+String(hit.className).slice(0,120):null}}).catch(()=>null);}
+      try{if(ipad){await field.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await field.tap({timeout:5000});}else{await field.scrollIntoViewIfNeeded({timeout:3500});await field.click({timeout:3500});}focused=true}catch(e){row.interactionBlocked=String(e.message).split('\n')[0];row.interactionDetails=String(e.message).slice(0,1600);row.hitTest=await field.evaluate(el=>{const r=el.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {rect:{x:r.x,y:r.y,w:r.width,h:r.height},viewport:{w:innerWidth,h:innerHeight},hit:hit?hit.tagName+'#'+hit.id+'.'+String(hit.className).slice(0,120):null}}).catch(()=>null);}
       if(focused){
        await enablePad();
        const key=findKey();
@@ -115,8 +129,7 @@ for(const l of lang){
     try{
      await page.bringToFront();
      await page.goto(base+(mode==='embedded'?'/jouer/?lang=fr&jeu='+id:path),{waitUntil:'domcontentloaded',timeout:30000});
-     if(mode==='embedded')await page.locator('#game-container iframe').waitFor({state:'visible',timeout:15000});
-     const f=mode==='embedded'?page.frames().find(x=>x!==page.mainFrame()&&x.url().startsWith(base)):page.mainFrame();
+     const f=mode==='embedded'?await waitGameFrame(page):page.mainFrame();
      if(!f)throw Error('Cadre absent');
      await f.waitForLoadState('domcontentloaded');
      await page.waitForTimeout(600);
