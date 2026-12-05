@@ -32,14 +32,14 @@ for(const l of lang){
      const keys='bleja-number-pad button, #keypad button, #mobileKeypad button,.numeric-pad button,.keypad button,.numpad button,.number-pad button,.numeric-keyboard button,.keys button,[data-digit],[data-num]';
      const findField=()=>frame.locator(fields).filter({visible:true}).and(frame.locator('input:not(:disabled):not([readonly])')).first();
      const findKey=()=>frame.locator(keys).filter({hasText:/^1$/}).filter({visible:true}).first();
-     const clickSafe=async loc=>{if(!await loc.count()||!await loc.isEnabled())return false;try{await loc.click({timeout:1800});return true}catch{return false}};
+     const clickSafe=async loc=>{if(!await loc.count()||!await loc.isEnabled())return false;try{if(ipad)await loc.tap({timeout:3500});else await loc.click({timeout:3500});return true}catch{return false}};
      const enablePad=async()=>{if(await findKey().count())return;await clickSafe(frame.locator('#keypadToggle,[aria-controls="keypad"][aria-expanded="false"],[data-toggle-keypad]').filter({visible:true}).first())};
      row.startActions=[];
      for(let step=0;step<3;step++){
       await enablePad();
       const f=findField(),k=findKey();
       if(await f.count()&&(!await k.count()||await k.isEnabled())){
-       try{await f.click({trial:true,timeout:600});break}catch{}
+       try{await f.scrollIntoViewIfNeeded({timeout:2000});await f.click({trial:true,timeout:1500});break}catch{}
       }
       const controls=[
         '#level2,[data-level="2"],[data-mode="mental"]',
@@ -62,7 +62,7 @@ for(const l of lang){
      const field=findField();
      if(await field.count()){
       let focused=false;
-      try{await field.click({timeout:2500});focused=true}catch(e){row.interactionBlocked=String(e.message).split('\n')[0];}
+      try{await field.scrollIntoViewIfNeeded({timeout:3500});if(ipad)await field.tap({timeout:5000});else await field.click({timeout:3500});focused=true}catch(e){row.interactionBlocked=String(e.message).split('\n')[0];row.interactionDetails=String(e.message).slice(0,1600);row.hitTest=await field.evaluate(el=>{const r=el.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {rect:{x:r.x,y:r.y,w:r.width,h:r.height},viewport:{w:innerWidth,h:innerHeight},hit:hit?hit.tagName+'#'+hit.id+'.'+String(hit.className).slice(0,120):null}}).catch(()=>null);}
       if(focused){
        await enablePad();
        const key=findKey();
@@ -108,6 +108,6 @@ await fs.mkdir('test-results',{recursive:true});
 await fs.writeFile('test-results/mental-arcade.json',JSON.stringify(results,null,2));
 const testedGames=new Set(results.map(r=>r.language+'/'+r.id));
 const issues=results.filter(r=>r.failure||r.http>=400||!r.loaded||r.errors.length||r.bad.length||r.overflow||r.keypadVisible===false||r.digitChanged===false||r.interactionBlocked);
-const summary=['# Audit calcul mental','',testedGames.size+' entrées distinctes du catalogue',results.length+' visites (ordinateur, mobile portrait et paysage, iPad portrait et paysage (WebKit simulé))',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique générale n’est pas testée automatiquement ; les réponses immédiatement acceptées sont distinguées lorsque le score change.'];
+const summary=['# Audit calcul mental','',testedGames.size+' entrées distinctes du catalogue',results.length+' visites (ordinateur, mobile portrait et paysage, iPad portrait et paysage (WebKit simulé))',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,interactionDetails:r.interactionDetails,hitTest:r.hitTest,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique générale n’est pas testée automatiquement ; les réponses immédiatement acceptées sont distinguées lorsque le score change.'];
 await fs.writeFile('test-results/summary.md',summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary.join('\n'));
