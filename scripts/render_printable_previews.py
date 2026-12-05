@@ -9,6 +9,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/pdf-previews"
 MANIFEST = OUT / "manifest.json"
+ALT_REGISTRY = ROOT / "assets/print-library/pdf-preview-alt.json"
+# Curated descriptions survive every preview regeneration.
+curated_alt = json.loads(ALT_REGISTRY.read_text(encoding="utf-8"))
 try:
     cache = json.loads(MANIFEST.read_text(encoding="utf-8"))
 except (OSError, ValueError):
@@ -131,7 +134,18 @@ for path in pages:
             return card
         match = heading.search(card)
         title = unescape(re.sub(r"<[^>]*>","",match.group(1))).strip() if match else pdf.stem
-        alt = escape(caption + " — " + title, quote=True)
+        previous_alt = None
+        existing = old_figure.search(card)
+        if existing:
+            img = re.search(r'<img\b[^>]*>', existing.group(), re.I)
+            if img:
+                old_src = re.search(r'\bsrc\s*=\s*(["\'])(.*?)\1', img.group(), re.I)
+                old_alt = re.search(r'\balt\s*=\s*(["\'])(.*?)\1', img.group(), re.I)
+                if old_src and old_alt and urlsplit(unescape(old_src.group(2))).path == info["src"]:
+                    candidate = unescape(old_alt.group(2)).strip()
+                    if candidate and not candidate.startswith(caption + " — "):
+                        previous_alt = candidate
+        alt = escape(curated_alt.get(info["src"]) or previous_alt or (caption + " — " + title), quote=True)
         page_label = (pg+str(info["page"])+"页") if lang == "zh" else (pg+" "+str(info["page"]))
         figure = (f'<figure class="real-pdf-preview"><a href="{escape(unescape(href),quote=True)}" target="_blank" rel="noopener">'
                   f'<img src="{info["src"]}" alt="{alt}" width="{info["width"]}" height="{info["height"]}" loading="lazy" decoding="async"></a>'
