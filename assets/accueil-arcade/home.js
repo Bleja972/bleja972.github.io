@@ -10,7 +10,7 @@ const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href) {
   const target = new URL(href, location.href);
-  if (target.origin === location.origin && /^\/jeux\/mission-calcul-ce2-periode-[12345]\/$/.test(target.pathname)) return href;
+  if (target.origin === location.origin && /^\/jeux\/mission-calcul-(?:ce2-periode|cm1-livret)-[1-5]\/?$/.test(target.pathname)) return target.pathname + target.search + target.hash;
   if (target.pathname.startsWith('/jouer/') || ((isEnglish || isSpanish || isChinese) && target.origin !== location.origin)) return href;
   return '/jouer/?' + new URLSearchParams({ lang: language, jeu: id });
 }
@@ -272,7 +272,7 @@ function activateCatalogue(source) {
         ${language === 'fr' && game.localHeritage === 'Martinique' ? '<p style="margin:5px 0"><span style="display:inline-block;font-size:.78rem;border:1px solid #e8b15b;border-radius:6px;padding:3px 8px;color:#ffd18c">🌴 Création Martinique</span></p>' : ''}
         ${language === 'fr' && game.accessibility?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${game.accessibility.map(a => `<span style="font-size:.78rem;border:1px solid #769bdd;border-radius:6px;padding:3px 7px">${a === 'audio' ? '🔊 Audio' : 'Aide DYS'}</span>`).join('')}</div>` : ''}
         <div class="card-actions">
-          <a class="control control-outline play" href="${escape(playHref(game.id, game.url))}" target="_blank" rel="noopener" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
+          <a class="control control-outline play" href="${escape(playHref(game.id, game.url))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
           ${game.extras.filter(link=>!game.pdfResources?.some(r=>r.url===link.getAttribute('href'))).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
           ${game.pdfResources?.length ? game.pdfResources.map(r=>`<a class="control control-primary arcade-player-sheet" style="border:1px solid #78baff;border-radius:8px;box-shadow:0 3px #162854,0 0 8px #3874c955;background:linear-gradient(145deg,#2856a0,#172d57);color:#fff" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape(r.label+' — '+game.title)}">PDF${game.pdfResources.length>1?' · '+escape(r.label):''}${r.language!==language?' · '+r.language.toUpperCase():''}</a>`).join('') : game.pdf && !game.extras.some(link => link.getAttribute('href') === game.pdf) ? `<a class="quiet-link card-pdf" href="${escape(game.pdf)}" target="_blank" rel="noopener" aria-label="${escape(localise('PDF à imprimer : ', 'Printable PDF: ', '可打印PDF：', 'PDF imprimible: ') + game.title)}">PDF</a>` : ''}
@@ -433,6 +433,7 @@ function activateCatalogue(source) {
     preview.alt = game.alt || game.title;
     const play = $('#preview-play');
     play.href = playHref(game.id, game.url);
+    play.removeAttribute('target');
     play.lastChild.textContent = ' ' + playLabel(game);
     const tracking = game.tracking;
     if (tracking?.goatcounterClick) {
