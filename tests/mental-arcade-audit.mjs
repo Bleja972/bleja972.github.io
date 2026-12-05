@@ -102,6 +102,46 @@ for(const l of lang){
   await context.close();
  }
 }
+
+ // Diagnostic WebKit isolé : chaque page est au premier plan et comparée à son URL directe.
+ const diagnostic=[];
+ for(const device of ['ipad-portrait','ipad-landscape']){
+  const context=await safari.newContext({...devices['iPad (gen 7)'],viewport:device==='ipad-landscape'?{width:1080,height:810}:{width:810,height:1080},reducedMotion:'reduce'});
+  const page=await context.newPage();
+  for(const [id,path] of [['mission-calcul-ce2-periode-1','/jeux/mission-calcul-ce2-periode-1/'],['jeu-47','/jeux/chronomaths-ce1-arcade/'],['jeu-62','/jeux/course-calculs-arcade/']]){
+   for(const mode of ['embedded','direct']){
+    const row={device,id,mode,errors:[]};
+    const err=e=>row.errors.push(String(e.message||e));page.on('pageerror',err);
+    try{
+     await page.bringToFront();
+     await page.goto(base+(mode==='embedded'?'/jouer/?lang=fr&jeu='+id:path),{waitUntil:'domcontentloaded',timeout:30000});
+     if(mode==='embedded')await page.locator('#game-container iframe').waitFor({state:'visible',timeout:15000});
+     const f=mode==='embedded'?page.frames().find(x=>x!==page.mainFrame()&&x.url().startsWith(base)):page.mainFrame();
+     if(!f)throw Error('Cadre absent');
+     await f.waitForLoadState('domcontentloaded');
+     await page.waitForTimeout(600);
+     if(id==='jeu-62')await f.locator('#startBtn').tap({timeout:5000});
+     const field=f.locator('input[inputmode="numeric"],input[inputmode="none"],input#answer').filter({visible:true}).and(f.locator('input:not(:disabled):not([readonly])')).first();
+     await field.waitFor({state:'visible',timeout:5000});
+     await field.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+     const hit=await field.evaluate(el=>{let b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===el});
+     row.hit=hit;
+     await field.tap({timeout:6000});row.tap=true;
+     const key=f.locator('bleja-number-pad button,#keys button,.keys button,#keypad button,.numeric-pad button').filter({hasText:/^1$/}).filter({visible:true}).first();
+     await key.waitFor({state:'visible',timeout:5000});
+     const before=await field.inputValue();
+     await field.evaluate(el=>{window.__auditDigit=null;el.addEventListener('input',()=>window.__auditDigit=el.value,{once:true})});
+     await key.tap({timeout:6000});
+     row.digit=(await field.inputValue())!==before||(await f.evaluate(()=>window.__auditDigit))!==null;
+    }catch(e){row.failure=String(e.message).slice(0,2000)}
+    finally{page.off('pageerror',err);diagnostic.push(row);console.log('IPAD_DIAGNOSTIC '+JSON.stringify(row));}
+   }
+  }
+  await context.close();
+ }
+ await fs.mkdir('test-results',{recursive:true});
+ await fs.writeFile('test-results/ipad-diagnostic.json',JSON.stringify(diagnostic,null,2));
+
 await browser.close();
 await safari.close();
 await fs.mkdir('test-results',{recursive:true});
