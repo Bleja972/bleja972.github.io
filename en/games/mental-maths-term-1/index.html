@@ -44,7 +44,7 @@
 </style>
 <script defer src="/assets/affichage-horizontal.js?v=term1-orbit"></script>
 <link rel="canonical" href="https://bleja972.github.io/en/games/mental-maths-term-1/">
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script></head>
 <body class="mission-unified mission-period">
 <nav class="blog-nav" aria-label="All games"><a href="/en/" target="_top">See all games</a></nav>
 
@@ -253,6 +253,8 @@ document.getElementById('newBtn').addEventListener('click',()=>{
   renderGame();
   window.scrollTo({top:0,behavior:'smooth'});
 });
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById('newBtn').className;pdfExport.textContent="Export calculations as PDF";pdfExport.onclick=()=>window.exportCalculCE1(SKILLS[currentSkill].title,exercises.map(x=>x.text.includes('□')?x.text.replace(/□/g,'_'):x.text.includes('_')?x.text:x.text+' = _'),{lang:"en"});document.getElementById('newBtn').after(pdfExport);
+
 document.getElementById('menuBtn').addEventListener('click',()=>{
   stopTimer();
   gamePage.classList.add('hidden');
