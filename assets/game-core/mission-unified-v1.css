@@ -288,3 +288,17 @@ html body.mission-unified.mission-frame{margin:0;min-height:100vh;min-height:100
 .mission-frame .translated-worksheet{order:0}
 .mission-frame>main{order:1}
 @media(max-width:600px){.mission-frame nav{padding:6px 8px}.mission-frame nav a{font-size:13px;padding:7px 10px}.mission-frame>iframe,.mission-frame>main>iframe{min-height:420px}}
+
+/* Boutons PDF : même rectangle bleu pour les ressources des missions. */
+.mission-unified a:is(.print-pdf,.mission-pdf,.pdf-link,.pdf-download-3d,.multiplication-cards-pdf,.division-print-pdf,.kangaroo-print-pdf),
+.mission-unified a[type="application/pdf"],
+.mission-unified .es-print-resource>a,
+.mission-unified .translated-worksheet>a{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+ min-height:44px;max-width:100%;padding:10px 16px!important;
+ background:#174d91!important;border:2px solid #65d9ff!important;border-radius:6px!important;
+ color:#fff!important;font-weight:800;text-decoration:none!important;text-align:center;
+ box-shadow:0 4px #071b40!important;text-shadow:none!important;
+}
+.mission-unified a:is(.print-pdf,.mission-pdf,.pdf-link,.pdf-download-3d,.multiplication-cards-pdf,.division-print-pdf,.kangaroo-print-pdf):hover,
+.mission-unified a[type="application/pdf"]:hover{background:#2165b4!important}
