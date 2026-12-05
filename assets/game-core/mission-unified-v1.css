@@ -91,3 +91,29 @@ html:has(body.mission-unified){background:#000}
 .mission-unified .level-select>button.selected,.mission-unified .level-select>button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px}
 .mission-unified .big-op,.mission-unified .answer-field,.mission-unified .dock input{color:#ffe66a}
 .mission-unified .keys>button:disabled,.mission-unified .level-select>button:disabled{opacity:.5;box-shadow:none}
+
+/* Adaptation des univers illustrés : décor préservé, commandes CM1. */
+html body.mission-unified.mission-themed{background:#000!important}
+.mission-themed .mission-scene{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.mission-themed .mission-scene button{--theme-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d)!important;color:#fff!important;border:2px solid var(--theme-neon)!important;border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--theme-neon)!important}
+.mission-themed .mission-scene button[data-check],.mission-themed .mission-scene button[data-save]{--theme-neon:#ffe15c}
+.mission-themed .mission-scene button[data-clear],.mission-themed .mission-scene button[data-ranks]{--theme-neon:#c68aff}
+.mission-themed .mission-scene button[data-sound],.mission-themed .mission-scene button[data-pause]{--theme-neon:#ffb44d}
+.mission-themed .mission-scene button[data-replay],.mission-themed .mission-scene button[data-resume]{--theme-neon:#8cff54}
+.mission-themed .mission-scene button[data-menu],.mission-themed .mission-scene button[data-back]{--theme-neon:#ff72cf}
+.mission-themed .mission-scene button[data-start="0"],.mission-themed .mission-scene button[data-tab="0"],.mission-themed .mission-scene button[data-digits="2"]{--theme-neon:#24eaff}
+.mission-themed .mission-scene button[data-start="1"],.mission-themed .mission-scene button[data-tab="1"],.mission-themed .mission-scene button[data-digits="3"]{--theme-neon:#ff72cf}
+.mission-themed .mission-scene button[data-start="2"],.mission-themed .mission-scene button[data-tab="2"]{--theme-neon:#c68aff}
+.mission-themed .mission-scene button[data-start="3"],.mission-themed .mission-scene button[data-tab="3"]{--theme-neon:#ffb44d}
+.mission-themed .mission-scene button[data-tab="4"]{--theme-neon:#8cff54}
+.mission-themed .mission-scene button[data-tab="5"]{--theme-neon:#ff687e}
+.mission-themed .mission-scene button.num-key{--theme-neon:var(--key-neon,#24eaff);color:#ffe66a!important}
+.mission-themed .mission-scene .orb,.mission-themed .mission-scene input[data-answer]{color:#ffe66a!important;text-shadow:0 2px 4px #000}
+.mission-themed .mission-scene input[data-answer]{background:#07121f!important;border:2px solid #40dfff!important}
+.mission-themed .mission-scene button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+.mission-themed .mission-scene button:disabled{opacity:.5;box-shadow:none!important}
+.mission-unified.mission-tables .wrap>header{border:1px solid #40dfff;border-radius:22px;background:#080b12;padding:19px clamp(17px,4vw,33px);box-shadow:0 0 22px #26dfff38}
+.mission-unified.mission-tables .wrap>header h1,.mission-unified.mission-tables .wrap>header h1 em{color:#ffe66a}
+.mission-unified.mission-tables .btn{--mission-neon:var(--neon,#24eaff)}
+.mission-unified.mission-tables .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){.mission-unified.mission-tables .layout{grid-template-columns:1fr}}
