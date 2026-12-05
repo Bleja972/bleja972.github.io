@@ -378,11 +378,11 @@ function start(){
  try{d=iframe.contentDocument;w=iframe.contentWindow;if(!d?.body)throw Error('body unavailable');}
  catch(e){document.getElementById('translation-status').textContent='No se pudo traducir este juego. Abre la versión francesa mediante el enlace superior.';return}
  d.documentElement.lang='es';
- if(/\/petites_additions\//.test(iframe.getAttribute('src')||'')){
+ if(/\/(?:petites_additions|calcul_mental_P1_)\//.test(iframe.getAttribute('src')||'')){
   const attachExport=()=>{
    if(typeof w.exportCalculCE1!=='function')return;
    const original=w.exportCalculCE1;
-   w.exportCalculCE1=function(title,items,options){return original('Pequeñas sumas',items,Object.assign({},options,{lang:'es'}));};
+   w.exportCalculCE1=function(title,items,options){return original(/\/petites_additions\//.test(iframe.getAttribute('src')||'')?'Pequeñas sumas':translate(title),items,Object.assign({},options,{lang:'es'}));};
   };
   if(typeof w.exportCalculCE1==='function')attachExport();
   else{
