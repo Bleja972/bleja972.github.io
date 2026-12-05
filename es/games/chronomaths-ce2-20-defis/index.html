@@ -256,7 +256,7 @@ button,select,.answer{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
-<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
+<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=5"></script></head>
 <body class="mission-unified mission-legacy mission-legacy-chrono"><nav style="padding:12px;text-align:center"><a href="/es/?lang=es">← Todos los juegos de matemáticas</a></nav>
 <main>
   <header>
@@ -462,6 +462,8 @@ $('tasks').addEventListener('input', beginTimerOnFirstDigit);
 $('finish').addEventListener('click', ()=>finish(false));
 $('back').addEventListener('click', menu);
 $('retry').addEventListener('click', start);
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=$('finish').className;pdfExport.textContent="Exportar este reto en PDF";pdfExport.onclick=()=>window.exportCalculCE1("Cronomates "+(current+1),source[current].map(q=>{const x=parse(q);return x.type==='hole'?x.before+' _ '+x.after:x.type==='half'?"La mitad de "+q.slice(5)+' = _':x.parts[0]+' '+x.middle+' = _';}),{lang:"es",grade:3,compact:true});$('finish').after(pdfExport);
+
 $('choose').addEventListener('click', menu);
 
 document.addEventListener('keydown', e => {
