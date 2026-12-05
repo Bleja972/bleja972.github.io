@@ -1,0 +1,23 @@
+/* Mission design system v1: shared shell, preserves exercise-specific layouts. */
+html body.mission-unified{background:#000;color:#f1f9ff;font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:has(body.mission-unified){background:#000}
+.mission-unified{--gold:#ffe66a;--yellow:#ffe66a;--cyan:#32eaff;--pink:#ff72cf}
+.mission-unified #stars{opacity:.37}
+.mission-unified .wrap,.mission-unified>main{max-width:1180px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 32px}
+.mission-unified .mast,.mission-unified>main>header{border:1px solid #40dfff;border-radius:22px;background:linear-gradient(120deg,#08080e,#030307 60%,#0e0818);padding:19px clamp(17px,4vw,33px);box-shadow:0 0 22px #26dfff38;text-align:left}
+.mission-unified .mast h1,.mission-unified>main>header h1{font-family:inherit;font-weight:900;font-size:clamp(27px,4.8vw,48px);line-height:1.08;letter-spacing:.03em;color:#ffe66a;-webkit-text-stroke:0;text-shadow:0 0 12px #ffc95755;margin:5px 0}
+.mission-unified .mast h1 em{color:inherit;text-shadow:inherit}
+.mission-unified .layout{gap:17px;margin-top:18px;grid-template-columns:254px minmax(0,1fr)}
+.mission-unified .menu,.mission-unified .arena,.mission-unified .sidebar,.mission-unified .play{border:1px solid #297c9e;border-radius:22px;background:linear-gradient(155deg,#07070a,#010104);box-shadow:0 0 24px #08d3ff29;min-width:0}
+.mission-unified .hud-box,.mission-unified .score{background:#05070b;border:1px solid #277f9c;border-radius:11px;color:#ffe66a}
+.mission-unified .hud-box strong,.mission-unified .formula,.mission-unified .equation{color:#ffe66a}
+.mission-unified .btn{--mission-neon:#66dbff;min-height:44px;background:linear-gradient(155deg,#101827,#05070d);border:2px solid var(--mission-neon);color:#fff;border-radius:12px;box-shadow:0 4px #020409,0 0 10px var(--mission-neon);text-shadow:none;font-family:inherit}
+.mission-unified .btn.primary,.mission-unified #verify,.mission-unified #check{--mission-neon:#ffe66a}
+.mission-unified .btn.pink{--mission-neon:#ff72cf}
+.mission-unified #next{--mission-neon:#8cff54}
+.mission-unified .btn:disabled{opacity:.5;box-shadow:none}
+.mission-unified a.print-pdf,.mission-unified a.mission-pdf{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid #65d9ff;border-radius:6px;background:#174d91;color:white;font-weight:800;text-decoration:none;text-shadow:none;box-shadow:0 4px #071b40}
+.mission-unified :focus-visible{outline:3px solid #ffe66a;outline-offset:3px}
+@media(max-width:910px){.mission-unified .layout{grid-template-columns:1fr}}
+@media(max-width:520px){.mission-unified .wrap,.mission-unified>main{padding:9px}.mission-unified .mast,.mission-unified>main>header,.mission-unified .menu,.mission-unified .arena,.mission-unified .sidebar,.mission-unified .play{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.mission-unified #stars{display:none}.mission-unified *, .mission-unified *::before,.mission-unified *::after{animation:none!important;transition:none!important}}
