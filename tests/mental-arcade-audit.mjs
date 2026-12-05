@@ -1,14 +1,16 @@
-import { chromium } from 'playwright';
+import { chromium, webkit, devices } from 'playwright';
 import fs from 'node:fs/promises';
 const base='https://bleja972.github.io';
 const lang=['fr','en','es','zh'];
 const browser=await chromium.launch({headless:true});
+const safari=await webkit.launch({headless:true});
 const results=[];
 for(const l of lang){
  const file='assets/catalogue-v2/catalogue'+(l==='fr'?'':'-'+l)+'.json';
  const games=JSON.parse(await fs.readFile(file,'utf8')).filter(g=>g.group==='mental');
- for(const device of ['desktop','mobile','landscape']){
-  const context=await browser.newContext(device==='desktop'?{viewport:{width:1366,height:768}}:{viewport:device==='landscape'?{width:844,height:390}:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ for(const device of ['desktop','mobile','landscape','ipad-portrait','ipad-landscape']){
+  const ipad=device.startsWith('ipad-');
+  const context=await (ipad?safari:browser).newContext(ipad?{...devices['iPad (gen 7)'],viewport:device==='ipad-landscape'?{width:1080,height:810}:{width:810,height:1080}}:device==='desktop'?{viewport:{width:1366,height:768}}:{viewport:device==='landscape'?{width:844,height:390}:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   let cursor=0;
   await Promise.all(Array.from({length:4},async()=>{
    const page=await context.newPage();
@@ -17,7 +19,7 @@ for(const l of lang){
     const onError=e=>errors.push(String(e.message||e));
     const onResponse=r=>{if(r.status()>=400&&r.url().startsWith(base)&&r.request().resourceType()==='document')bad.push(r.status()+' '+r.url())};
     page.on('pageerror',onError);page.on('response',onResponse);
-    const row={language:l,device,id:g.id,title:g.title,url:base+'/jouer/?lang='+l+'&jeu='+encodeURIComponent(g.id),errors,bad};
+    const row={language:l,device,engine:ipad?'webkit':'chromium',id:g.id,title:g.title,url:base+'/jouer/?lang='+l+'&jeu='+encodeURIComponent(g.id),errors,bad};
     try{
      const response=await page.goto(row.url,{waitUntil:'domcontentloaded',timeout:30000});
      row.http=response?.status();await page.waitForTimeout(1200);
@@ -27,7 +29,7 @@ for(const l of lang){
      row.initial=await frame.evaluate(()=>({title:document.title,arcade:!!document.getElementById('mental-arcade-shared'),overflow:document.documentElement.scrollWidth>innerWidth+5,pads:document.querySelectorAll('bleja-number-pad,#keypad,#mobileKeypad,.numeric-pad,.keypad,.numpad,[data-keypad]').length}));
      // Select only explicit start/level controls, never submit a score or change settings.
      const fields='input[inputmode="numeric"],input[inputmode="none"],input[type="number"],input[data-answer],input[data-keypad-number],input#answer';
-     const keys='bleja-number-pad button, #keypad button, #mobileKeypad button,.numeric-pad button,.keypad button,.numpad button,.number-pad button,.numeric-keyboard button,[data-digit],[data-num]';
+     const keys='bleja-number-pad button, #keypad button, #mobileKeypad button,.numeric-pad button,.keypad button,.numpad button,.number-pad button,.numeric-keyboard button,.keys button,[data-digit],[data-num]';
      const findField=()=>frame.locator(fields).filter({visible:true}).and(frame.locator('input:not(:disabled):not([readonly])')).first();
      const findKey=()=>frame.locator(keys).filter({hasText:/^1$/}).filter({visible:true}).first();
      const clickSafe=async loc=>{if(!await loc.count()||!await loc.isEnabled())return false;try{await loc.click({timeout:1800});return true}catch{return false}};
@@ -101,9 +103,11 @@ for(const l of lang){
  }
 }
 await browser.close();
+await safari.close();
 await fs.mkdir('test-results',{recursive:true});
 await fs.writeFile('test-results/mental-arcade.json',JSON.stringify(results,null,2));
+const testedGames=new Set(results.map(r=>r.language+'/'+r.id));
 const issues=results.filter(r=>r.failure||r.http>=400||!r.loaded||r.errors.length||r.bad.length||r.overflow||r.keypadVisible===false||r.digitChanged===false||r.interactionBlocked);
-const summary=['# Audit calcul mental','',results.length+' visites (ordinateur, mobile portrait et paysage)',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique générale n’est pas testée automatiquement ; les réponses immédiatement acceptées sont distinguées lorsque le score change.'];
+const summary=['# Audit calcul mental','',testedGames.size+' entrées distinctes du catalogue',results.length+' visites (ordinateur, mobile portrait et paysage, iPad portrait et paysage (WebKit simulé))',issues.length+' visites avec anomalie potentielle','',...issues.map(r=>'- '+r.language+' / '+r.device+' / '+r.id+': '+JSON.stringify({failure:r.failure,http:r.http,loaded:r.loaded,errors:r.errors,bad:r.bad,overflow:r.overflow,keypadVisible:r.keypadVisible,digitChanged:r.digitChanged,interactionBlocked:r.interactionBlocked,startActions:r.startActions})), '', 'Les menus sans champ de réponse après les tentatives de démarrage restent non testés. Les contrôles bloqués sont signalés séparément. La validation mathématique générale n’est pas testée automatiquement ; les réponses immédiatement acceptées sont distinguées lorsque le score change.'];
 await fs.writeFile('test-results/summary.md',summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary.join('\n'));
