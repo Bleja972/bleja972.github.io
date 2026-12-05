@@ -46,7 +46,7 @@ def main():
             m=e.find(f"{{{NS}}}lastmod")
             if m is None: m=ET.SubElement(e,f"{{{NS}}}lastmod")
             m.text=d
-        if p.suffix.lower()==".html" and "/fiches/" in u:
+        if p.suffix.lower()==".html" and any(part in urlsplit(u).path for part in ("/fiches/", "/ressources-a-imprimer/", "/printables/")):
             parser=Page();parser.feed(p.read_text(encoding="utf-8",errors="replace"))
             if parser.noindex or (parser.canonical and urljoin(u,parser.canonical)!=u): continue
             for src in parser.images:
