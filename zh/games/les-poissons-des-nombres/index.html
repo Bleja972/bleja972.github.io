@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/number-fish/">
 <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/les-poissons-des-nombres/">
-</head><body>
+<script src="/assets/export-calcul-ce1.js?v=4"></script></head><body>
 <main class="game">
 <header class="game-banner"><img src="/assets/images/bannieres/jeu-61-titre-3d-zh.svg?v=20261205" alt="数字小鱼" width="1600" height="550" fetchpriority="high"></header>
 <div class="fizz" aria-hidden="true"><i style="--x:10%;--s:19px;--t:8s;--d:-4s"></i><i style="--x:30%;--s:13px;--t:6s;--d:-2s"></i><i style="--x:61%;--s:25px;--t:10s;--d:-6s"></i><i style="--x:87%;--s:16px;--t:7s;--d:-3s"></i></div>
@@ -125,6 +125,8 @@ $('verify').addEventListener('click',verify);
 $('next').addEventListener('click',()=>{if(!locked)return;if(index===7)finish();else{index++;render()}});
 $('newGame').addEventListener('click',newGame);
 $('restart').addEventListener('click',newGame);
+const exportFish=(all)=>{const selected=all?series:[series[index]];window.exportCalculCE1("数字小鱼",selected.map(s=>String(s.start)+s.ops.map(op=>' '+op.replace('-', '−')+' → _').join('')),{chain:true,lang:"zh"});};for(const [id,all] of [['newGame',false],['restart',true]]){const b=document.createElement('button');b.type='button';b.className='action';b.textContent=all?"导出全部计算链 PDF":"导出本组计算链 PDF";b.onclick=()=>exportFish(all);$(id).after(b);}
+
 newGame();
 </script>
 </body></html>
