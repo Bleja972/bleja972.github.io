@@ -21,3 +21,23 @@ html:has(body.mission-unified){background:#000}
 @media(max-width:910px){.mission-unified .layout{grid-template-columns:1fr}}
 @media(max-width:520px){.mission-unified .wrap,.mission-unified>main{padding:9px}.mission-unified .mast,.mission-unified>main>header,.mission-unified .menu,.mission-unified .arena,.mission-unified .sidebar,.mission-unified .play{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.mission-unified #stars{display:none}.mission-unified *, .mission-unified *::before,.mission-unified *::after{animation:none!important;transition:none!important}}
+
+/* CP legacy adapter and single-panel missions. */
+.mission-unified.mission-single .layout{grid-template-columns:1fr}
+.mission-unified.mission-cp>header{max-width:1116px;margin:18px auto 0;border:1px solid #40dfff;border-radius:22px;background:linear-gradient(120deg,#08080e,#030307 60%,#0e0818);padding:19px clamp(17px,4vw,33px);box-shadow:0 0 22px #26dfff38;text-align:left;color:#f1f9ff}
+.mission-unified.mission-cp>header h1{font-size:clamp(27px,4.8vw,48px);font-weight:900;color:#ffe66a;letter-spacing:.03em;text-shadow:0 0 12px #ffc95755}
+.mission-unified.mission-cp .panel{background:#070b12;border:1px solid #297c9e;border-radius:22px;color:#f1f9ff;box-shadow:0 0 24px #08d3ff29}
+.mission-unified.mission-cp button,.mission-unified.mission-cp select{background:#080d16;color:#fff;border:2px solid #66dbff;box-shadow:0 4px #020409,0 0 9px #66dbff66;min-height:44px}
+.mission-unified.mission-cp .card:nth-child(4n+2),.mission-unified.mission-cp .keys button:nth-child(3n+2){border-color:#ff72cf}
+.mission-unified.mission-cp .card:nth-child(4n+3),.mission-unified.mission-cp .keys button:nth-child(3n){border-color:#c68aff}
+.mission-unified.mission-cp .card:nth-child(4n+4){border-color:#8cff54}
+.mission-unified.mission-cp .card small,.mission-unified.mission-cp footer{color:#b4d7e8}
+.mission-unified.mission-cp .equation,.mission-unified.mission-cp .answer{background:#07121f;color:#ffe66a;border-color:#40dfff}
+.mission-unified.mission-cp .keys button{color:#ffe66a}
+.mission-unified.mission-cp .hint,.mission-unified.mission-cp #clock{background:#12140d;color:#ffe66a}
+.mission-unified.mission-cp .feedback.success{background:#09231a;color:#a3ffd1}
+.mission-unified.mission-cp .feedback.error{background:#281018;color:#ffacbb}
+.mission-unified.mission-cp progress{accent-color:#40dfff}
+.mission-unified.mission-cp a{color:#a6eaff}
+.mission-unified a.pdf-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid #65d9ff;border-radius:6px;background:#174d91;color:white;font-weight:800;text-decoration:none;box-shadow:0 4px #071b40}
+@media(max-width:1180px){.mission-unified.mission-cp>header{margin:12px}}
