@@ -58,3 +58,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff0a4;outline-offse
 .step:nth-child(2n) .fish::before{animation-delay:-1.3s;animation-duration:4s}.step:nth-child(3n) .fish::before{animation-delay:-2.5s;animation-duration:3s}
 .step.corrected .fish::before{filter:drop-shadow(0 9px 12px #803e2780)}
 @media(prefers-reduced-motion:reduce){.fish::before{animation:none!important}}
+
+/* Charte Missions Calcul CM1 — préserver le récif et les poissons réalistes. */
+.action{--fish-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);border:2px solid var(--fish-neon);color:#fff;box-shadow:0 4px #020409,0 0 10px var(--fish-neon);text-shadow:none}
+#clear{--fish-neon:#c68aff}#verify{--fish-neon:#ffe15c}#next,#restart{--fish-neon:#8cff54}#newGame{--fish-neon:#ff72cf}
+.action:hover:not(:disabled){background:#172035;filter:brightness(1.1)}
+.action:disabled{box-shadow:none}
+.fish-pdf-3d{background:linear-gradient(#2484db,#12488e);border:2px solid #78caff;color:#fff;text-shadow:none;box-shadow:0 4px #092b59,0 6px 12px #0006}
