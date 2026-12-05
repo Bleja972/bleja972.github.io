@@ -80,6 +80,23 @@ def preview(pdf, lang):
     if "pages" not in info:
         with fitz.open(pdf) as doc:
             info["pages"] = len(doc)
+    if info.get("answer_audit_version") != 1:
+        evidence = []
+        pattern = re.compile(r"^(?:(?:les |des )?(?:corrig[ée]s?|corrections?|solutions?|answer key|answers|solutions|respuestas|soluciones|correcci[oó]n)(?:\s*[:–—-]\s*.*|\s+(?:des exercices|de l.évaluation|livret|booklet|page|página|\d+).*)?|(?:参考答案|练习答案|答案|解答)\s*[:：]?)$", re.I)
+        with fitz.open(pdf) as doc:
+            for n, p in enumerate(doc):
+                if n == 0:
+                    continue
+                lines = [line.strip() for line in p.get_text().splitlines() if line.strip()]
+                for line in lines[:20]:
+                    if pattern.fullmatch(line):
+                        evidence.append(n+1)
+                        break
+        # The five CM1 evaluation booklets were verified as 7 exercises + 7 answer pages.
+        if re.fullmatch(r"evaluations-calcul-mental-cm1-livret-[1-5](?:-en|-es|-zh)?\.pdf", pdf.name, re.I) and info["pages"] == 14:
+            evidence = list(range(8,15))
+        info["answer_pages"] = evidence
+        info["answer_audit_version"] = 1
     cache[key] = info
     done[key] = info
     return info
@@ -122,6 +139,11 @@ for path in pages:
         count_text = (str(info["pages"])+"页") if lang == "zh" else (str(info["pages"]) + (" página" if info["pages"] == 1 else " páginas") if lang == "es" else str(info["pages"]) + (" page" if info["pages"] == 1 else " pages"))
         zoom_label = {"fr":"Agrandir l’aperçu","en":"Enlarge preview","es":"Ampliar vista previa","zh":"放大预览"}[lang]
         meta = f'<div class="pdf-verified-meta"><span>{escape(count_text)}</span><button type="button" class="pdf-zoom" aria-label="{escape(zoom_label,quote=True)}">{escape(zoom_label)}</button></div>'
+        if info.get("answer_pages"):
+            answer_label = {"fr":"Corrigé inclus","en":"Answer key included","es":"Soluciones incluidas","zh":"附答案"}[lang]
+            meta = meta.replace("</span>", '</span><span class="pdf-answer-confirmed">'+answer_label+'</span>', 1)
+        card = re.sub(r' data-answer-key="[^"]*"', "", card, count=1)
+        card = re.sub(r'<article\b', '<article data-answer-key="'+("confirmed" if info.get("answer_pages") else "unverified")+'"', card, count=1)
         card = re.sub(r'<div class="pdf-verified-meta">[\s\S]*?</div>', "", card)
         card = old_figure.sub("", card)
         card = re.sub(r'(<article\b[^>]*>)',lambda m:m.group(1)+figure+meta,card,count=1,flags=re.I)
