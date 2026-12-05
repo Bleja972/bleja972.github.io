@@ -158,3 +158,22 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-kangaroo>nav a{color:#a6eaff!important}
 .mission-unified a.kangaroo-print-pdf,.mission-unified a.division-print-pdf{background:#174d91!important;border:2px solid #65d9ff!important;border-radius:6px!important;color:white!important}
 @media(max-width:680px){.mission-unified.mission-division .layout{display:block}}
+
+/* CE2 : commandes multicolores du Dino et niveaux galactiques supplémentaires. */
+.mission-themed .mission-scene button[data-start="4"]{--theme-neon:#8cff54}
+.mission-themed .mission-scene button[data-start="5"]{--theme-neon:#ff687e}
+.mission-themed .mission-scene button[data-start="6"]{--theme-neon:#ffe15c}
+.mission-themed .mission-scene button[data-help]{--theme-neon:#ffb44d}
+.mission-dino .stage button:is(.glass,.primary){--dino-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);color:#fff;border:2px solid var(--dino-neon);border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--dino-neon)}
+.mission-dino .stage button:is(#verify,#mix){--dino-neon:#ffe15c}
+.mission-dino .stage button:is(#clear,#demo){--dino-neon:#c68aff}
+.mission-dino .stage button:is(#resume,#replay){--dino-neon:#8cff54}
+.mission-dino .stage button:is(.sound,#pause){--dino-neon:#ffb44d}
+.mission-dino .stage button.menu{--dino-neon:#ff72cf}
+.mission-dino .stage button[data-table]:nth-child(7n+1){--dino-neon:#24eaff}
+.mission-dino .stage button[data-table]:nth-child(7n+2){--dino-neon:#ff72cf}
+.mission-dino .stage button[data-table]:nth-child(7n+3){--dino-neon:#c68aff}
+.mission-dino .stage button[data-table]:nth-child(7n+4){--dino-neon:#ffb44d}
+.mission-dino .stage button[data-table]:nth-child(7n+5){--dino-neon:#8cff54}
+.mission-dino .stage button[data-table]:nth-child(7n+6){--dino-neon:#ff687e}
+.mission-dino .stage button[data-table]:nth-child(7n+7){--dino-neon:#ffe15c}
