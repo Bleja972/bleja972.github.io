@@ -129,7 +129,7 @@
 </div></div>
 <div class="panel">
 
-<section id="pilot-settings" aria-label="Paramètres pédagogiques"><label>Mode <select id="pilot-mode"><option value="learn">Apprentissage guidé</option><option value="practice">Entraînement</option><option value="test">Évaluation</option></select></label><label>Questions <select id="pilot-total"><option>10</option><option>20</option></select></label><button type="button" id="pilot-restart">Nouvelle série</button></section><div id="pilot-hud"><span id="pilot-count"></span><span id="pilot-score"></span><progress id="pilot-progress" max="10" value="0" aria-label="Progression"></progress></div><section id="pilot-result" hidden aria-labelledby="pilot-title"><h2 id="pilot-title" tabindex="-1">Bilan de la série</h2><p id="pilot-summary"></p><ul id="pilot-errors"></ul><button type="button" id="pilot-print">Imprimer le bilan</button> <button type="button" id="pilot-again">Recommencer</button></section><form id="exercise">
+<section id="pilot-settings" aria-label="Paramètres pédagogiques"><label>Mode <select id="pilot-mode"><option value="learn">Apprentissage guidé</option><option value="practice">Entraînement</option><option value="test">Évaluation</option></select></label><label>Questions <select id="pilot-total"><option>10</option><option>20</option></select></label><button type="button" id="pilot-restart">Nouvelle série</button><button type="button" id="pilot-share">Lien pour les élèves</button><label id="pilot-share-label" hidden>Lien à copier dans l’ENT <input id="pilot-share-url" type="url" readonly style="max-width:100%;width:32em;color:#eefaff;background:#101b29;border:1px solid #65d9ff;padding:8px"></label><p id="pilot-share-status" role="status"></p></section><div id="pilot-hud"><span id="pilot-count"></span><span id="pilot-score"></span><progress id="pilot-progress" max="10" value="0" aria-label="Progression"></progress></div><section id="pilot-result" hidden aria-labelledby="pilot-title"><h2 id="pilot-title" tabindex="-1">Bilan de la série</h2><p id="pilot-summary"></p><ul id="pilot-errors"></ul><button type="button" id="pilot-print">Imprimer le bilan</button> <button type="button" id="pilot-again">Recommencer</button></section><form id="exercise">
 <div class="equation"><span id="operation"></span><input id="answer" aria-label="Résultat de l’addition" type="text" inputmode="none" autocomplete="off" maxlength="3"></div>
 <div class="keypad" id="keypad" role="group" aria-label="Pavé numérique">
 <button type="button" data-digit="1" style="--key-neon:#24eaff">1</button>
@@ -257,17 +257,20 @@ function renderTens(animate=false) {
   return exchanged;
 }
 let pdfRows=[];
-let mode='learn',session=new window.BlejaSession(10),firstCorrect=true,firstGiven=null;
+let mode='learn',session=new window.BlejaSession(10),firstCorrect=true,firstGiven=null,attempts=0,usedNumbers=new Set();
+function readSettings(){const p=new URLSearchParams(location.search);if(['learn','practice','test'].includes(p.get('mode')))get('pilot-mode').value=p.get('mode');if(['10','20'].includes(p.get('questions')))get('pilot-total').value=p.get('questions');if(['2','3'].includes(p.get('digits')))digits=Number(p.get('digits'));if(['9','19','29'].includes(p.get('add')))addend=Number(p.get('add'));buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.add)===addend)));levels.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===digits)));}
+get('pilot-share').onclick=function(){const u=new URL(location.pathname,location.origin);u.searchParams.set('mode',get('pilot-mode').value);u.searchParams.set('questions',get('pilot-total').value);u.searchParams.set('digits',digits);u.searchParams.set('add',addend);const input=get('pilot-share-url');get('pilot-share-label').hidden=false;input.value=u.href;input.focus();input.select();input.setSelectionRange(0,input.value.length);get('pilot-share-status').textContent='Copie ce lien dans l’ENT Colibri.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.href).then(()=>{get('pilot-share-status').textContent='Lien copié. Tu peux le coller dans l’ENT.';}).catch(()=>{});};
 function hud(){get('pilot-count').textContent='Question '+Math.min(session.items.length+1,session.total)+' / '+session.total;get('pilot-score').textContent=mode==='test'&&!session.done()?'Évaluation en cours':'Réussites au premier essai : '+session.score();get('pilot-progress').max=session.total;get('pilot-progress').value=session.items.length;}
-function startSeries(){mode=get('pilot-mode').value;session=new window.BlejaSession(Number(get('pilot-total').value));pdfRows=[];get('pilot-result').hidden=true;get('exercise').hidden=false;newExercise();}
+function startSeries(){mode=get('pilot-mode').value;session=new window.BlejaSession(Number(get('pilot-total').value));pdfRows=[];usedNumbers.clear();get('pilot-share-label').hidden=true;get('pilot-share-status').textContent='';get('pilot-result').hidden=true;get('exercise').hidden=false;newExercise();}
 function finishSeries(){get('exercise').hidden=true;get('pilot-result').hidden=false;const pct=Math.round(100*session.score()/session.total);get('pilot-summary').textContent=session.score()+' / '+session.total+' au premier essai — '+pct+' % — '+Math.floor(session.elapsed()/60)+' min '+session.elapsed()%60+' s. '+(pct>=90?'A — Acquis':pct>=75?'PA — Presque acquis':pct>=50?'ECA — En cours d’acquisition':'NA — Non acquis');const ul=get('pilot-errors');ul.replaceChildren();session.items.filter(x=>!x.correct).forEach(x=>{const li=document.createElement('li');li.textContent=x.question+' '+x.expected+' (première réponse : '+x.given+')';ul.append(li);});get('pilot-title').focus();hud();}
 get('pilot-mode').onchange=startSeries;get('pilot-total').onchange=startSeries;get('pilot-restart').onclick=startSeries;get('pilot-again').onclick=startSeries;get('pilot-print').onclick=()=>window.print();
 function newExercise() {
-  const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
-  number=candidates[Math.floor(Math.random()*candidates.length)];
+  let candidates=eligibleNumbers(digits,addend).filter(n=>!usedNumbers.has(n));
+  if(!candidates.length){usedNumbers.clear();candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);}
+  number=candidates[Math.floor(Math.random()*candidates.length)];usedNumbers.add(number);
   added=0;
   crossed=false;
-  firstCorrect=true;firstGiven=null;
+  firstCorrect=true;firstGiven=null;attempts=0;
   get('game').querySelector('.grouped-material').hidden=mode!=='learn';
   get('add').hidden=mode!=='learn';get('remove').hidden=mode!=='learn';
   hud();
@@ -311,9 +314,10 @@ get('exercise').onsubmit=event=>{
   if(!/^\d{1,3}$/.test(answer.value.trim())){showFeedback('Écris un nombre entier.');return;}
   const correct=Number(answer.value)===number+addend;
   if(firstGiven===null)firstGiven=answer.value;
-  if(!correct)firstCorrect=false;
+  if(!correct){firstCorrect=false;attempts++;}
   if(!correct&&mode!=='test'){
     if(mode==='practice'){showFeedback('La réponse est '+(number+addend)+'. Passe au calcul suivant.','bad');sound('bad');complete=true;answer.readOnly=true;session.record(number+' + '+addend+' =',firstGiven,number+addend,false);hud();get('check').hidden=true;get('keypad').hidden=true;get('next').hidden=false;get('next').focus();return;}
+    if(attempts>=2){complete=true;answer.readOnly=true;session.record(number+' + '+addend+' =',firstGiven,number+addend,false);hud();showFeedback('La bonne réponse est '+(number+addend)+'. On continue !','bad');get('check').hidden=true;get('keypad').hidden=true;get('next').hidden=false;get('next').focus();return;}
     showFeedback('Essaie encore. Ne compte pas l’unité barrée.','bad');
     sound('bad');
     answer.select();
@@ -372,7 +376,7 @@ if(ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   addEventListener('resize',resize);
   requestAnimationFrame(draw);
 }
-startSeries();
+readSettings();startSeries();
 </script>
 <script defer src="/assets/affichage-horizontal.js?v=arcade-player-1"></script>
 </body></html>
