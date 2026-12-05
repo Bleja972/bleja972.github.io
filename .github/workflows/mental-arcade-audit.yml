@@ -10,15 +10,15 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
-      - name: Tester les 224 versions sur deux formats
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Tester le catalogue sur cinq formats, dont iPad WebKit
         run: node tests/mental-arcade-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
