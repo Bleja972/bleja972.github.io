@@ -10,6 +10,7 @@ const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href) {
   const target = new URL(href, location.href);
+  if (target.origin === location.origin && /^\/jeux\/mission-calcul-ce2-periode-[45]\/$/.test(target.pathname)) return href;
   if (target.pathname.startsWith('/jouer/') || ((isEnglish || isSpanish || isChinese) && target.origin !== location.origin)) return href;
   return '/jouer/?' + new URLSearchParams({ lang: language, jeu: id });
 }
