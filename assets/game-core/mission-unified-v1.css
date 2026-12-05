@@ -274,3 +274,17 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+6){--legacy-neon:#ff687e}
 .mission-period .skill-card:nth-child(7n+7),.mission-period .exbtn:nth-child(7n+7){--period-neon:#ffe15c}
 .mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+7){--legacy-neon:#ffe15c}
+
+/* Encadrements des jeux traduits dans un iframe : ne pas modifier la traduction dynamique. */
+html body.mission-unified.mission-frame{margin:0;min-height:100vh;min-height:100dvh;height:auto;display:flex;flex-direction:column;background:#000;color:#f1f9ff}
+.mission-unified.mission-frame>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#080b12;border-bottom:1px solid #40dfff}
+.mission-frame>header h1{color:#ffe66a;font-size:clamp(16px,2.4vw,23px)}
+.mission-frame nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#000}
+.mission-frame nav a{--frame-neon:#24eaff;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:linear-gradient(155deg,#101827,#05070d);border:2px solid var(--frame-neon);color:white;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:0 3px #020409,0 0 8px var(--frame-neon)}
+.mission-frame nav a[lang="fr"]{--frame-neon:#ff72cf}
+.mission-unified.mission-frame>main{flex:1;display:flex;flex-direction:column;width:100%;max-width:none;min-height:460px;margin:0;padding:0;height:auto}
+.mission-frame>iframe,.mission-frame>main>iframe{display:block;flex:1;width:100%;min-height:460px;height:auto;border:0;background:#000}
+.mission-frame>a.kangaroo-print-pdf,.mission-frame .translated-worksheet>a{align-self:center;display:inline-flex!important;align-items:center;min-height:44px;padding:8px 16px!important;background:#174d91!important;border:2px solid #65d9ff!important;border-radius:6px!important;color:white!important;box-shadow:0 4px #071b40!important}
+.mission-frame .translated-worksheet{order:0}
+.mission-frame>main{order:1}
+@media(max-width:600px){.mission-frame nav{padding:6px 8px}.mission-frame nav a{font-size:13px;padding:7px 10px}.mission-frame>iframe,.mission-frame>main>iframe{min-height:420px}}
