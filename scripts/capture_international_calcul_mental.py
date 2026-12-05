@@ -178,17 +178,25 @@ with sync_playwright() as p:
                 assert page.locator('#steps').inner_text().startswith('2 /')
                 assert page.locator('.play-scene').evaluate("e=>getComputedStyle(e).backgroundImage.includes('url(')")
             else:
-                # Ne pas publier une capture du menu si le jeu ne démarre pas.
-                candidates=page.locator('#newGame, #start, #startBtn')
-                if candidates.count() and candidates.first.is_visible(): candidates.first.click()
-                assert page.locator('#restart').is_visible()
-                assert page.locator('body').inner_text().strip()
+                # Le récif commence directement en pleine partie.
+                page.locator('#fishGrid .fish').first.wait_for(state='visible')
+                assert page.locator('#fishGrid .fish').count()==6
+                fields=page.locator('#fishGrid input')
+                assert fields.count()==5 and page.locator('#verify').is_visible()
+                assert page.locator('#done').is_hidden()
+                assert page.locator('.game-banner img').evaluate("e=>e.complete && e.naturalWidth>0")
+                assert page.locator('body').evaluate("e=>getComputedStyle(e).backgroundImage.includes('recif.webp')")
+                assert page.locator('.fish').first.evaluate("e=>getComputedStyle(e,'::before').backgroundImage.includes('poissons-realistes.webp')")
+                for asset in ('/assets/bulles-corail/recif.webp','/jeux/poissons-des-nombres-corail/poissons-realistes.webp'):
+                    assert page.evaluate("""async path=>{const img=new Image();img.src=path;try{await img.decode();return img.naturalWidth>0}catch(e){return false}}""",asset),asset
+                n=int(page.locator('#fishGrid .start').inner_text())
+                ops=page.locator('#fishGrid .op').all_text_contents()[1:]
+                for i,op in enumerate(ops[:3]):
+                    n+=int(op.replace('−','-'))
+                    fields.nth(i).fill(str(n))
+                assert fields.nth(2).input_value()==str(n) and fields.nth(3).input_value()==''
             page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
             page.wait_for_timeout(400)
-            if kind=='fish':
-                # Vérification spécifique à compléter avant publication de ce jeu.
-                print('POISSONS : contrôle visuel manuel requis',flush=True)
-                continue
             fiche=root/'zh'/'fiches'/slug/'index.html'
             m=re.search(r'<img\b[^>]*\bsrc="([^"]+\.webp)"',fiche.read_text(encoding='utf-8'))
             assert m,'Capture WebP introuvable dans la fiche'
@@ -196,7 +204,10 @@ with sync_playwright() as p:
             assert dest.is_file() and dest.suffix.lower()=='.webp'
             im=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
             pixels=list(im.resize((160,100)).getdata())
-            assert sum(max(rgb)<100 for rgb in pixels)/len(pixels)>0.25,'Fond sombre absent'
+            if kind!='fish':
+                assert sum(max(rgb)<100 for rgb in pixels)/len(pixels)>0.25,'Fond sombre absent'
+            else:
+                assert sum(max(rgb)-min(rgb)>45 for rgb in pixels)/len(pixels)>0.30,'Récif coloré absent'
             im.save(dest,'WEBP',quality=90,method=6)
             success.append(('zh',slug))
             print('CAPTURE ACTUALISÉE:',slug,flush=True)
