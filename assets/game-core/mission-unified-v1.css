@@ -117,3 +117,25 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-unified.mission-tables .btn{--mission-neon:var(--neon,#24eaff)}
 .mission-unified.mission-tables .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:680px){.mission-unified.mission-tables .layout{grid-template-columns:1fr}}
+
+/* Adaptateurs des missions à décor animé : ne pas modifier la géométrie des scènes. */
+.mission-unified.mission-adventure .shell,.mission-unified.mission-adventure .app{max-width:1180px}
+.mission-adventure .heading,.mission-adventure .app>header{border:1px solid #40dfff;border-radius:22px;background:#080b12;padding:16px;box-shadow:0 0 22px #26dfff38}
+.mission-adventure .heading h1,.mission-adventure .brand,.mission-adventure .intro-blurb h1{color:#ffe66a}
+.mission-adventure button:is(.ghost,.primary,.arcade,.number){--adventure-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);color:#fff;border:2px solid var(--adventure-neon);border-radius:12px;box-shadow:0 4px #020409,0 0 10px var(--adventure-neon);min-height:44px}
+.mission-adventure button#sound{--adventure-neon:#ffb44d}
+.mission-adventure button#start,.mission-adventure button#restart{--adventure-neon:#8cff54}
+.mission-adventure button#home,.mission-adventure button#quit{--adventure-neon:#ff72cf}
+.mission-adventure button#rank-save{--adventure-neon:#ffe15c}
+.mission-adventure .answers>button:nth-child(7n+1){--adventure-neon:#24eaff}
+.mission-adventure .answers>button:nth-child(7n+2){--adventure-neon:#ff72cf}
+.mission-adventure .answers>button:nth-child(7n+3){--adventure-neon:#c68aff}
+.mission-adventure .answers>button:nth-child(7n+4){--adventure-neon:#ffb44d}
+.mission-adventure .answers>button:nth-child(7n+5){--adventure-neon:#8cff54}
+.mission-adventure .answers>button:nth-child(7n+6){--adventure-neon:#ff687e}
+.mission-adventure .answers>button:nth-child(7n+7){--adventure-neon:#ffe15c}
+.mission-adventure .answers>button.number{color:#ffe66a}
+.mission-adventure .answers>button.wrong{border-color:#ff687e;background:#281018;box-shadow:0 0 12px #ff687e}
+.mission-adventure .answers>button.correct{border-color:#8cff54;background:#09231a;box-shadow:0 0 12px #8cff54}
+.mission-adventure button:disabled{opacity:.55;box-shadow:none}
+.mission-adventure .falling,.mission-adventure .example,.mission-adventure .equation{color:#ffe66a}
