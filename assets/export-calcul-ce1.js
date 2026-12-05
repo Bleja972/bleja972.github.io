@@ -9,7 +9,7 @@ window.exportCalculCE1=function(title,items,options={}){
  zh:["请先开始一组练习，再导出。","请允许弹出窗口以导出练习。","二年级","打印 / 保存为 PDF","数学 • 二年级 • 心算","姓名：__________________    日期：______________","请计算并填写答案。","二年级心算"]
  };
  const t=(labels[locale]||labels.fr).slice();
- if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7])t[i]=t[i].replace(new RegExp(t[2].replace(/[.*+?^${}()|[\]\\]/g,'\\if(options.grade===3){const g={fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}[locale]||'CE2';for(const i of [4,7])t[i]=t[i].replace(new RegExp(t[2],'gi'),g);t[2]=g;}'),'gi'),g);t[2]=g;}
+ if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
 
  const perPage=options.chain?5:options.compact?20:16;
  const rows=items.map(x=>typeof x==="string"?x:x.text).filter(x=>typeof x==="string"&&x.includes("_"));
