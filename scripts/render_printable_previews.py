@@ -77,6 +77,9 @@ def preview(pdf, lang):
             with Image.open(dest) as check:
                 check.verify()
             info = {"sha256":digest,"version":1,"page":page_number+1,"width":pix.width,"height":pix.height,"src":"/"+dest.relative_to(ROOT).as_posix()}
+    if "pages" not in info:
+        with fitz.open(pdf) as doc:
+            info["pages"] = len(doc)
     cache[key] = info
     done[key] = info
     return info
@@ -116,13 +119,19 @@ for path in pages:
         figure = (f'<figure class="real-pdf-preview"><a href="{escape(unescape(href),quote=True)}" target="_blank" rel="noopener">'
                   f'<img src="{info["src"]}" alt="{alt}" width="{info["width"]}" height="{info["height"]}" loading="lazy" decoding="async"></a>'
                   f'<figcaption>{escape(caption)} · {escape(page_label)}</figcaption></figure>')
+        count_text = (str(info["pages"])+"页") if lang == "zh" else (str(info["pages"]) + (" página" if info["pages"] == 1 else " páginas") if lang == "es" else str(info["pages"]) + (" page" if info["pages"] == 1 else " pages"))
+        zoom_label = {"fr":"Agrandir l’aperçu","en":"Enlarge preview","es":"Ampliar vista previa","zh":"放大预览"}[lang]
+        meta = f'<div class="pdf-verified-meta"><span>{escape(count_text)}</span><button type="button" class="pdf-zoom" aria-label="{escape(zoom_label,quote=True)}">{escape(zoom_label)}</button></div>'
+        card = re.sub(r'<div class="pdf-verified-meta">[\s\S]*?</div>', "", card)
         card = old_figure.sub("", card)
-        card = re.sub(r'(<article\b[^>]*>)',lambda m:m.group(1)+figure,card,count=1,flags=re.I)
+        card = re.sub(r'(<article\b[^>]*>)',lambda m:m.group(1)+figure+meta,card,count=1,flags=re.I)
         page_cards[0] += 1
         return card
     updated = article.sub(replace,original)
     if page_cards[0] and 'id="real-pdf-previews-style"' not in updated:
         updated = updated.replace("</head>",css+"\n</head>",1)
+    if page_cards[0] and 'id="pdf-preview-enhancements"' not in updated:
+        updated = updated.replace("</head>", '<link id="pdf-preview-enhancements" rel="stylesheet" href="/assets/print-library/preview-enhancements.css"><script defer src="/assets/print-library/preview-enhancements.js"></script>\n</head>', 1)
     if updated != original:
         path.write_text(updated,encoding="utf-8")
         changed += 1
