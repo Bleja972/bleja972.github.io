@@ -302,3 +302,10 @@ html body.mission-unified.mission-frame{margin:0;min-height:100vh;min-height:100
 }
 .mission-unified a:is(.print-pdf,.mission-pdf,.pdf-link,.pdf-download-3d,.multiplication-cards-pdf,.division-print-pdf,.kangaroo-print-pdf):hover,
 .mission-unified a[type="application/pdf"]:hover{background:#2165b4!important}
+
+/* Courses de la sorcière et Halloween : préserver le décor et les états des réponses. */
+.mission-adventure.mission-witch button.sound{--adventure-neon:#ffb44d;background:linear-gradient(155deg,#101827,#05070d);color:white;border:2px solid var(--adventure-neon);border-radius:12px;box-shadow:0 4px #020409,0 0 10px var(--adventure-neon);min-height:44px}
+.mission-adventure.mission-witch button#music{--adventure-neon:#c68aff}
+.mission-adventure.mission-witch .answers>button.right{border-color:#8cff54;background:#09231a;box-shadow:0 0 12px #8cff54}
+.mission-adventure.mission-witch .answers>button.wrong{border-color:#ff687e;background:#281018;box-shadow:0 0 12px #ff687e}
+.mission-adventure.mission-witch .panel{background:#080b12;color:#f1f9ff;border-color:#297c9e}
