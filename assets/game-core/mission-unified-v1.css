@@ -241,3 +241,36 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-legacy.mission-legacy-chrono .task.correct{--good:#09231a;--good-border:#8cff54}
 .mission-legacy.mission-legacy-chrono .task.incorrect{--bad:#281018;--bad-border:#ff687e}
 @media(max-width:520px){.mission-legacy.mission-legacy-chrono .tasks{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:none;gap:7px}.mission-legacy.mission-legacy-chrono .task{padding:7px;gap:4px}.mission-legacy.mission-legacy-chrono .expression{font-size:clamp(14px,4vw,20px);gap:4px}.mission-legacy.mission-legacy-chrono .answer{width:clamp(42px,12vw,70px);font-size:18px;padding:5px 3px}}
+
+/* Périodes CE1 : conserver les menus et les séries propres à chaque version. */
+.mission-unified.mission-period .shell{background:#080b12;color:#f1f9ff;border:1px solid #297c9e;border-radius:20px;box-shadow:0 0 24px #08d3ff29}
+.mission-period .shell>header{background:#080b12;border-bottom:1px solid #40dfff;color:#f1f9ff}
+.mission-period :is(h1,h1 span,.exercise-title,.box strong,.operand,.expr,.equation-row){color:#ffe66a}
+.mission-period :is(.sub,.notice,.startnote,.brand){color:#bad0e0}
+.mission-period :is(.box,.calc,.series,.notice,.startnote){background:#080d16;color:#f1f9ff;border-color:#297c9e}
+.mission-period :is(.skill-card,.exbtn,.actions button,.end button,.sound){--period-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);color:white;border:2px solid var(--period-neon);border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--period-neon)}
+.mission-period :is(.skill-card strong,.skill-card span){color:#fff}
+.mission-period :is(#checkBtn){--period-neon:#ffe15c}
+.mission-period :is(#restartBtn,#newBtn){--period-neon:#c68aff}
+.mission-period :is(#menuBtn,#endMenuBtn){--period-neon:#ff72cf}
+.mission-period :is(#nextBtn){--period-neon:#8cff54}
+.mission-period .sound{--period-neon:#ffb44d}
+.mission-period input{background:#050b14;color:#ffe66a;border-color:#40dfff}
+.mission-period :is(.calc.correct,.calc.good){background:#09231a;border-color:#8cff54}
+.mission-period :is(.calc.wrong,.calc.bad,.calc.incorrect){background:#281018;border-color:#ff687e}
+.mission-period .timer.running{color:#ffe66a}.mission-period .timer.done{color:#ffacbb}
+.mission-period a.pdf-download-3d{background:#174d91;border-color:#65d9ff;color:white!important;border-radius:6px;text-shadow:none}
+.mission-period .skill-card:nth-child(7n+1),.mission-period .exbtn:nth-child(7n+1){--period-neon:#24eaff}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+1){--legacy-neon:#24eaff}
+.mission-period .skill-card:nth-child(7n+2),.mission-period .exbtn:nth-child(7n+2){--period-neon:#ff72cf}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+2){--legacy-neon:#ff72cf}
+.mission-period .skill-card:nth-child(7n+3),.mission-period .exbtn:nth-child(7n+3){--period-neon:#c68aff}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+3){--legacy-neon:#c68aff}
+.mission-period .skill-card:nth-child(7n+4),.mission-period .exbtn:nth-child(7n+4){--period-neon:#ffb44d}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+4){--legacy-neon:#ffb44d}
+.mission-period .skill-card:nth-child(7n+5),.mission-period .exbtn:nth-child(7n+5){--period-neon:#8cff54}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+5){--legacy-neon:#8cff54}
+.mission-period .skill-card:nth-child(7n+6),.mission-period .exbtn:nth-child(7n+6){--period-neon:#ff687e}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+6){--legacy-neon:#ff687e}
+.mission-period .skill-card:nth-child(7n+7),.mission-period .exbtn:nth-child(7n+7){--period-neon:#ffe15c}
+.mission-legacy-sheet #skillsMenu button.skill:nth-child(7n+7){--legacy-neon:#ffe15c}
