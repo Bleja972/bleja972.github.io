@@ -1,0 +1,137 @@
+"""Render genuine printable PDF previews and insert crawlable HTML images."""
+from pathlib import Path
+from urllib.parse import urlsplit, unquote, quote
+from html import escape, unescape
+import hashlib, json, re, unicodedata
+import fitz
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets/pdf-previews"
+MANIFEST = OUT / "manifest.json"
+try:
+    cache = json.loads(MANIFEST.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    cache = {}
+labels = {
+    "fr": ("Aperçu du PDF", "Page"),
+    "en": ("PDF preview", "Page"),
+    "es": ("Vista previa del PDF", "Página"),
+    "zh": ("PDF预览", "第"),
+}
+article = re.compile(r'<article\b[^>]*>[\s\S]*?</article>', re.I)
+anchor = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\'][^>]*>', re.I)
+old_figure = re.compile(r'<figure\b[^>]*class=["\'][^"\']*\b(?:pdf-thumbnail|pdf-preview|real-pdf-preview)\b[^"\']*["\'][^>]*>[\s\S]*?</figure>', re.I)
+heading = re.compile(r'<h[234]\b[^>]*>([\s\S]*?)</h[234]>', re.I)
+css = """<style id="real-pdf-previews-style">
+article.resource figure.real-pdf-preview{display:block!important;position:relative;width:100%;margin:0 0 12px;aspect-ratio:3/4;max-height:340px;overflow:hidden;background:#fff;border:1px solid #536e94;border-radius:10px;box-shadow:0 3px 12px #0005}
+article.resource figure.real-pdf-preview>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center;text-decoration:none}
+article.resource figure.real-pdf-preview img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
+article.resource figure.real-pdf-preview figcaption{position:absolute;bottom:0;left:0;right:0;background:#101b2be8;color:#fff;text-align:center;padding:4px 8px;font-size:.75rem;pointer-events:none}
+article.resource .download{margin-top:auto}
+@media(max-width:600px){article.resource figure.real-pdf-preview{max-height:320px}}
+</style>"""
+done = {}
+failures = set()
+def resolve(href):
+    parsed = urlsplit(unescape(href))
+    if parsed.netloc and parsed.netloc != "bleja972.github.io":
+        return None
+    if not parsed.path.startswith("/") or not parsed.path.lower().endswith(".pdf"):
+        return None
+    p = (ROOT / unquote(parsed.path).lstrip("/")).resolve()
+    if not p.is_relative_to(ROOT) or not p.is_file():
+        return None
+    return p
+
+def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii","ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+","-",s).strip("-")[:105] or "document"
+
+def preview(pdf, lang):
+    rel = pdf.relative_to(ROOT).as_posix()
+    key = lang + ":" + rel
+    if key in done:
+        return done[key]
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    filename = slugify(pdf.stem) + "-" + hashlib.sha256(rel.encode()).hexdigest()[:10] + ".webp"
+    dest = OUT / lang / filename
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    prev = cache.get(key, {})
+    if prev.get("sha256") == digest and prev.get("version") == 1 and dest.is_file():
+        info = prev
+    else:
+        with fitz.open(pdf) as doc:
+            if len(doc) == 0:
+                raise ValueError("Empty PDF")
+            page_number = 0
+            first = doc[0].get_text().lower()
+            # Skip a cover only when it explicitly identifies itself as one.
+            if len(doc) > 1 and len(first.strip()) < 220 and re.search(r"\b(?:page de garde|page de couverture|cover page|portada)\b", first):
+                page_number = 1
+            page = doc[page_number]
+            scale = min(560 / page.rect.width, 760 / page.rect.height)
+            pix = page.get_pixmap(matrix=fitz.Matrix(scale,scale), colorspace=fitz.csRGB, alpha=False)
+            im = Image.frombytes("RGB", (pix.width,pix.height), pix.samples)
+            im.save(dest, format="WEBP", quality=82, method=5)
+            with Image.open(dest) as check:
+                check.verify()
+            info = {"sha256":digest,"version":1,"page":page_number+1,"width":pix.width,"height":pix.height,"src":"/"+dest.relative_to(ROOT).as_posix()}
+    cache[key] = info
+    done[key] = info
+    return info
+
+pages = sorted((ROOT/"ressources-a-imprimer").rglob("index.html"))
+pages += sorted(p for lang in ("en","es","zh") for p in (ROOT/lang/"printables").rglob("index.html"))
+cards = 0
+changed = 0
+for path in pages:
+    lang = path.relative_to(ROOT).parts[0]
+    if lang not in labels:
+        lang = "fr"
+    caption, pg = labels[lang]
+    original = path.read_text(encoding="utf-8")
+    page_cards = [0]
+    def replace(m):
+        card = m.group()
+        if not re.search(r'<article\b[^>]*class=["\'][^"\']*\bresource\b',card,re.I):
+            return card
+        pdf, href = None, None
+        for a in anchor.finditer(card):
+            candidate = resolve(a.group(1))
+            if candidate:
+                pdf, href = candidate, a.group(1)
+                break
+        if pdf is None:
+            return card
+        try:
+            info = preview(pdf,lang)
+        except Exception as exc:
+            failures.add(str(pdf.relative_to(ROOT)) + ": " + str(exc))
+            return card
+        match = heading.search(card)
+        title = unescape(re.sub(r"<[^>]*>","",match.group(1))).strip() if match else pdf.stem
+        alt = escape(caption + " — " + title, quote=True)
+        page_label = (pg+str(info["page"])+"页") if lang == "zh" else (pg+" "+str(info["page"]))
+        figure = (f'<figure class="real-pdf-preview"><a href="{escape(unescape(href),quote=True)}" target="_blank" rel="noopener">'
+                  f'<img src="{info["src"]}" alt="{alt}" width="{info["width"]}" height="{info["height"]}" loading="lazy" decoding="async"></a>'
+                  f'<figcaption>{escape(caption)} · {escape(page_label)}</figcaption></figure>')
+        card = old_figure.sub("", card)
+        card = re.sub(r'(<article\b[^>]*>)',lambda m:m.group(1)+figure,card,count=1,flags=re.I)
+        page_cards[0] += 1
+        return card
+    updated = article.sub(replace,original)
+    if page_cards[0] and 'id="real-pdf-previews-style"' not in updated:
+        updated = updated.replace("</head>",css+"\n</head>",1)
+    if updated != original:
+        path.write_text(updated,encoding="utf-8")
+        changed += 1
+    cards += page_cards[0]
+    print(f"{path.relative_to(ROOT)}: {page_cards[0]} cards")
+OUT.mkdir(parents=True,exist_ok=True)
+MANIFEST.write_text(json.dumps(cache,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+print(f"{len(done)} previews; {cards} cards; {changed} pages changed")
+if failures:
+    print("Rendering failures:\n" + "\n".join(sorted(failures)))
+if not done:
+    raise SystemExit("No PDF previews generated")
