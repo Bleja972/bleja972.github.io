@@ -18,6 +18,7 @@ function playHref(id, href) {
 document.querySelectorAll('article[data-game] a.play, article[data-ranked-game] a[data-goatcounter-click^="jouer-top10-"]').forEach(link => {
   const card = link.closest('article');
   link.href = playHref(card.dataset.game || card.dataset.rankedGame, link.getAttribute('href'));
+  link.removeAttribute('target');
 });
 try {
   localStorage.setItem('bleja-blog-language', language);
@@ -107,7 +108,7 @@ function activateCatalogue(source) {
     ? ` data-goatcounter-click="${escape(data.goatcounterClick)}" data-goatcounter-title="${escape(data.goatcounterTitle)}"`
     : '';
   const normalize = value => String(value).toLocaleLowerCase(language).normalize('NFD')
-    .replace(/\p{M}/gu, '').replaceAll('œ', 'oe').replace(/[^a-z0-9\p{Script=Han}]+/gu, ' ').trim();
+    .replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/[^a-z0-9\p{Script=Han}]+/gu, ' ').trim();
   const searchIndex = new Map(catalogue.map(game => {
     const content = [game.title, game.subject, subjects[subjectOf(game)], game.groupName, game.skillName, game.short, game.description, game.objective, game.levels.join(' '), levelLine(game), ...(game.accessibility || []), game.localHeritage].join(' ');
     return [game.id, normalize(content)];
@@ -168,7 +169,7 @@ function activateCatalogue(source) {
     for (const [key, value] of Object.entries(next)) {
       if (value !== defaults[key]) params.set(key, key === 'matiere' ? legacySubjects[value] || value : value);
     }
-    return location.pathname + (params.size ? '?' + params : '') + fragment;
+    return location.pathname + (params.toString() ? '?' + params : '') + fragment;
   }
 
   function setState(patch, { jump = false, replace = false, focus = '' } = {}) {
@@ -378,7 +379,7 @@ function activateCatalogue(source) {
     if (list.length === 1) return card(list[0]);
     const sorted = [...list].sort((a,b) => a.variantLabel.localeCompare(b.variantLabel,'fr',{numeric:true}));
     const first = sorted[0];
-    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url))+'" target="_blank" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>'+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
+    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>'+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
   }
   function renderResults(results = visibleGames()) {
     const entries = groupResults(results);
@@ -446,7 +447,8 @@ function activateCatalogue(source) {
     setOptionalLink($('#preview-pdf'), game.pdf);
     setOptionalLink($('#preview-original'), game.capture && game.capture !== game.image ? game.capture : '');
     window.goatcounter?.bind_events?.();
-    dialog.showModal();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else location.href = play.href;
   }
 
   function intercept(event) {
