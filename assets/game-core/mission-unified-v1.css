@@ -139,3 +139,22 @@ html body.mission-unified.mission-themed{background:#000!important}
 .mission-adventure .answers>button.correct{border-color:#8cff54;background:#09231a;box-shadow:0 0 12px #8cff54}
 .mission-adventure button:disabled{opacity:.55;box-shadow:none}
 .mission-adventure .falling,.mission-adventure .example,.mission-adventure .equation{color:#ffe66a}
+
+/* Division : préserver le quadrillage et sa disposition, et Kangourou : préserver le labyrinthe. */
+.mission-unified.mission-division>main{max-width:1180px}
+.mission-division h1{color:#ffe66a}
+.mission-unified.mission-division .layout{display:flex;gap:24px;align-items:center;justify-content:center}
+.mission-division #tables button,.mission-division #levels button,.mission-division .actions button{background:linear-gradient(155deg,#101827,#05070d);color:#fff;border:2px solid var(--c,#24eaff);border-radius:12px;min-height:44px;box-shadow:0 4px #020409,0 0 10px var(--c,#24eaff)}
+.mission-division #validate,.mission-adventure #validate{--c:#ffe15c;--adventure-neon:#ffe15c}
+.mission-division #next{--c:#8cff54}
+.mission-division button[aria-pressed="true"],.mission-kangaroo button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px}
+.mission-division button:disabled{opacity:.5;box-shadow:none}
+.mission-kangaroo .mission-scene button[data-step="10"]{--theme-neon:#24eaff}
+.mission-kangaroo .mission-scene button[data-step="20"]{--theme-neon:#ff72cf}
+.mission-kangaroo .mission-scene button[data-step="25"]{--theme-neon:#c68aff}
+.mission-kangaroo .mission-scene button[data-step="50"]{--theme-neon:#ffb44d}
+.mission-kangaroo .mission-scene button[data-undo]{--theme-neon:#c68aff}
+.mission-kangaroo .mission-scene button[data-new]{--theme-neon:#8cff54}
+.mission-kangaroo>nav a{color:#a6eaff!important}
+.mission-unified a.kangaroo-print-pdf,.mission-unified a.division-print-pdf{background:#174d91!important;border:2px solid #65d9ff!important;border-radius:6px!important;color:white!important}
+@media(max-width:680px){.mission-unified.mission-division .layout{display:block}}
