@@ -71,6 +71,28 @@
     "version": 1,
     "width": 538
   },
+  "en:pdf/Bulles_en_duo_CE1_en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "87ee821cf0615503ed141eb200d8f3dd9a0a4b668ffe31f67c6ec35e5ce7f032",
+    "src": "/assets/pdf-previews/en/bulles-en-duo-ce1-en-ca357526d0.webp",
+    "version": 1,
+    "width": 538
+  },
+  "en:pdf/Le_chemin_du_kangourou_CE1_en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "ad5dd41532db51737863ff74d2d31b3faa85df5287e3667aa71a653941d528dc",
+    "src": "/assets/pdf-previews/en/le-chemin-du-kangourou-ce1-en-be8406a55c.webp",
+    "version": 1,
+    "width": 538
+  },
   "en:pdf/Mission_Division_CE1_exercices_et_corrige_en.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [],
@@ -195,6 +217,45 @@
     "pages": 4,
     "sha256": "0fa7a5e84a939e0f5b7f984688ee7f3a8a6a9ccb1367ccf3546791800b245789",
     "src": "/assets/pdf-previews/en/crabes-tombolo-pairs-impairs-en-7ed7c3cef8.webp",
+    "version": 1,
+    "width": 538
+  },
+  "en:pdf/crabs-les-salines-ordering-numbers-ce1-en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      3
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "67a8b53838d53d68d75cbb3bbccb03f394c7df03d43fb26863e0fcc1a6e4f034",
+    "src": "/assets/pdf-previews/en/crabs-les-salines-ordering-numbers-ce1-en-51a0899215.webp",
+    "version": 1,
+    "width": 538
+  },
+  "en:pdf/crabs-les-salines-ordering-numbers-ce2-en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      3
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "3aa831bc03e4f3423c7c9619ead81110ae98ea20f0a7a9ac50351ba7d9c11cde",
+    "src": "/assets/pdf-previews/en/crabs-les-salines-ordering-numbers-ce2-en-b675b807f3.webp",
+    "version": 1,
+    "width": 538
+  },
+  "en:pdf/crabs-les-salines-ordering-numbers-cp-en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      3
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "7f9f8650890740e6f94fbcba8767aea3274b3a80083b89db4b37a23845efad00",
+    "src": "/assets/pdf-previews/en/crabs-les-salines-ordering-numbers-cp-en-db55574a17.webp",
     "version": 1,
     "width": 538
   },
@@ -624,6 +685,17 @@
     "version": 1,
     "width": 538
   },
+  "en:pdf/mission-tables-multiplication-ce1-cartes-autonomes-en.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 14,
+    "sha256": "24c261ba2390954752eca1eb20fb5e4fb19dacc43dbdd45906a1a16060d4723b",
+    "src": "/assets/pdf-previews/en/mission-tables-multiplication-ce1-cartes-autonomes-en-28bb67d63f.webp",
+    "version": 1,
+    "width": 538
+  },
   "en:pdf/mission-tables-multiplication-ce1-exercices-en.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [],
@@ -863,6 +935,67 @@
     "version": 1,
     "width": 538
   },
+  "es:pdf/Bulles_en_duo_CE1_es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "313c6ce9c2b5d40b269dd7c910354eb9054db4df8d0db12abe100d007074469c",
+    "src": "/assets/pdf-previews/es/bulles-en-duo-ce1-es-560106eac2.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/Fritz_CE1_exercices_es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      4
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "e40f27cc77a8bce7dc2931416ee03e230acd795d1c3bf9bd79a19cdc358f83e7",
+    "src": "/assets/pdf-previews/es/fritz-ce1-exercices-es-a1169b8110.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/Fritz_CE2_exercices_es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      5
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 5,
+    "sha256": "6ac12f7f0ebc6d915cee4add78103afce45c99659aa71d3a58a461d9fac66320",
+    "src": "/assets/pdf-previews/es/fritz-ce2-exercices-es-9d10df68c2.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/Fritz_CP_exercices_es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      3
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "17ac27f4fdba0a0ba1cd5d0f803428f106a3e04752ea760bb64b44e38e3bc398",
+    "src": "/assets/pdf-previews/es/fritz-cp-exercices-es-2fba92f2ca.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/Le_chemin_du_kangourou_CE1_es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "e748192366381bd33fd42e56ab509b23801d0a1d724109723316debf132ac178",
+    "src": "/assets/pdf-previews/es/le-chemin-du-kangourou-ce1-es-65893915d1.webp",
+    "version": 1,
+    "width": 538
+  },
   "es:pdf/Mission_Division_CE1_exercices_et_corrige_es.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [],
@@ -904,6 +1037,39 @@
     "pages": 7,
     "sha256": "6a5f1a850508dbb109286581eb5f9073a9294225a684cef136dc23c7fda3bf21",
     "src": "/assets/pdf-previews/es/calcul-mental-ce1-periode-2-es-e0b95ac04a.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/cangrejos-salinas-ordenar-numeros-ce1-es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "ad23a4316040fc599217b66789711b3668c402e5060b674c30fca449d71e684a",
+    "src": "/assets/pdf-previews/es/cangrejos-salinas-ordenar-numeros-ce1-es-343b298a3b.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/cangrejos-salinas-ordenar-numeros-ce2-es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "9c9842b62abd0f153a8fdf968efac17435efdfc7827fce2b3a3b3e89c8ac8019",
+    "src": "/assets/pdf-previews/es/cangrejos-salinas-ordenar-numeros-ce2-es-e879639d29.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/cangrejos-salinas-ordenar-numeros-cp-es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "a89abef56ce5af1e97249fe924f47e3d8da38606de49844bd89f524a2986e449",
+    "src": "/assets/pdf-previews/es/cangrejos-salinas-ordenar-numeros-cp-es-80b93c8495.webp",
     "version": 1,
     "width": 538
   },
@@ -1381,6 +1547,17 @@
     "pages": 3,
     "sha256": "fbf9cbeef9ad780f89860fbfe30d00f7eb3771e1b12f2dbcdcd877f11eb4e524",
     "src": "/assets/pdf-previews/es/mission-soustraire-a-100-exercices-es-7f6807d7e9.webp",
+    "version": 1,
+    "width": 538
+  },
+  "es:pdf/mission-tables-multiplication-ce1-cartes-autonomes-es.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 14,
+    "sha256": "10dbcd885f2ffdb56ca4b9e892b3d0688735c9558048ee1f0f5e1c5bc025b4cb",
+    "src": "/assets/pdf-previews/es/mission-tables-multiplication-ce1-cartes-autonomes-es-ce26bbf8fa.webp",
     "version": 1,
     "width": 538
   },
@@ -1927,6 +2104,17 @@
     "version": 1,
     "width": 538
   },
+  "fr:pdf/Calcul_mental_CE1_Periode_2_fond_blanc.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 7,
+    "sha256": "a9811babc86516607b3956fef16b437016610ff95e18da41f8b14ed57d5d7b62",
+    "src": "/assets/pdf-previews/fr/calcul-mental-ce1-periode-2-fond-blanc-852f4d37a2.webp",
+    "version": 1,
+    "width": 538
+  },
   "fr:pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [],
@@ -2415,6 +2603,19 @@
     "pages": 8,
     "sha256": "1be8cbc945ab229990feccf004d0972ee77318ad77f4e84d710a6120945471ee",
     "src": "/assets/pdf-previews/fr/dominos-complements-100-ballons-cp-ce1-1d400f1e70.webp",
+    "version": 1,
+    "width": 560
+  },
+  "fr:pdf/dominos-complements-1000-couleurs-ce1.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      8
+    ],
+    "height": 396,
+    "page": 1,
+    "pages": 8,
+    "sha256": "3bcb13700afe6b6bdbf77f5d4d901075b1ca7a853a6126b20ba1ccd7a547c043",
+    "src": "/assets/pdf-previews/fr/dominos-complements-1000-couleurs-ce1-386566643b.webp",
     "version": 1,
     "width": 560
   },
@@ -2983,6 +3184,17 @@
     "version": 1,
     "width": 538
   },
+  "zh:pdf/Bulles_en_duo_CE1_zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "516953f45484a7ea7693dbca66edabf0d0129068b816f07e3863328953a9955d",
+    "src": "/assets/pdf-previews/zh/bulles-en-duo-ce1-zh-144b2a1864.webp",
+    "version": 1,
+    "width": 538
+  },
   "zh:pdf/Calcul_mental_CE1_Periode_1_une_competence_par_page.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [
@@ -3035,6 +3247,45 @@
     "version": 1,
     "width": 538
   },
+  "zh:pdf/Fritz_CE1_exercices_zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      4
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "0912e8ff84d4bdf57f2558f4fe0b755de635d60662aa9342702351e125cdcbeb",
+    "src": "/assets/pdf-previews/zh/fritz-ce1-exercices-zh-c19bcf74d7.webp",
+    "version": 1,
+    "width": 538
+  },
+  "zh:pdf/Fritz_CE2_exercices_zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      5
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 5,
+    "sha256": "8529633da01d70107e0a0188c1056ea98d06ca6b8db6f0389272dd74ddc1e9ff",
+    "src": "/assets/pdf-previews/zh/fritz-ce2-exercices-zh-a3015c3590.webp",
+    "version": 1,
+    "width": 538
+  },
+  "zh:pdf/Fritz_CP_exercices_zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [
+      3
+    ],
+    "height": 760,
+    "page": 1,
+    "pages": 3,
+    "sha256": "1035a4feb537da7dc546ad9e7e0eac34cc7f430601225096028b1d3a7089057d",
+    "src": "/assets/pdf-previews/zh/fritz-cp-exercices-zh-445312c68a.webp",
+    "version": 1,
+    "width": 538
+  },
   "zh:pdf/Fritz_encadrements_CE1_exercices_et_correction.pdf": {
     "answer_audit_version": 1,
     "answer_pages": [],
@@ -3054,6 +3305,17 @@
     "pages": 26,
     "sha256": "4a859918a4cbacd9c37a9434bf83336d55e70ab9144b240c5631409a43a87d12",
     "src": "/assets/pdf-previews/zh/jeux-maths-ce1-a-imprimer-321d0dccc7.webp",
+    "version": 1,
+    "width": 538
+  },
+  "zh:pdf/Le_chemin_du_kangourou_CE1_zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 4,
+    "sha256": "215c7beda048ad8979f2dae6592b8f6549b86e3633185043d0433b5deed0e58a",
+    "src": "/assets/pdf-previews/zh/le-chemin-du-kangourou-ce1-zh-ea722999b5.webp",
     "version": 1,
     "width": 538
   },
@@ -3608,6 +3870,17 @@
     "pages": 3,
     "sha256": "9a1b65fdace8c71291cab5113d991924e18f00ddcfbb4ed7843d71d051620f85",
     "src": "/assets/pdf-previews/zh/mission-soustraire-a-100-exercices-zh-a7d6b4ae8f.webp",
+    "version": 1,
+    "width": 538
+  },
+  "zh:pdf/mission-tables-multiplication-ce1-cartes-autonomes-zh.pdf": {
+    "answer_audit_version": 1,
+    "answer_pages": [],
+    "height": 760,
+    "page": 1,
+    "pages": 14,
+    "sha256": "92ecc6f50138f3010fdfc530ebd2bef1216a6d61e8df3bb4af88921fee7078ec",
+    "src": "/assets/pdf-previews/zh/mission-tables-multiplication-ce1-cartes-autonomes-zh-da6f0625cd.webp",
     "version": 1,
     "width": 538
   },
