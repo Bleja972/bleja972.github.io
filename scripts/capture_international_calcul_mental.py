@@ -130,6 +130,81 @@ with sync_playwright() as p:
                 for a,b in replacements.items():new=new.replace(a,b)
                 if new!=old:f.write_text(new,encoding='utf-8')
     browser.close()
+
+# Actualiser les captures chinoises sur leurs URL existantes.
+# Aucun remplacement si la partie ou le rendu sombre ne sont pas validés.
+from html import unescape
+targets={
+ 'chronomaths-ce1-20-defis':'chrono',
+ 'chronomaths-ce2-20-defis':'chrono',
+ 'les-presque-doubles':'batch',
+ 'ajouter-et-soustraire-des-dizaines':'batch',
+ 'les-complements-a-10':'batch',
+ 'complements-a-10-100-et-1-000':'single',
+ 'complements-a-100-le-defi-de-laraignee':'spider',
+ 'les-poissons-des-nombres':'fish',
+}
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for slug,kind in targets.items():
+        page=browser.new_page(viewport={'width':1440,'height':1000},locale='zh-CN',device_scale_factor=1)
+        page.set_default_timeout(6000)
+        try:
+            page.goto(base+'/zh/games/'+slug+'/',wait_until='domcontentloaded',timeout=30000)
+            assert page.locator('html').get_attribute('lang').startswith('zh')
+            if kind=='chrono':
+                page.locator('.seq-btn').nth(1).click()
+                fields=page.locator('#questions input')
+                assert fields.count() in (15,20)
+                for i in range(3): fields.nth(i).fill(str(i+2))
+                assert page.locator('#counter').inner_text().startswith('3 /')
+            elif kind=='batch':
+                page.locator('#start').click()
+                fields=page.locator('#questions input')
+                assert fields.count()==5
+                for i in range(2): fields.nth(i).fill(str(i+2))
+                assert page.locator('#counter').inner_text().startswith('2 /')
+            elif kind=='single':
+                page.locator('[data-level="3"]').click()
+                page.locator('#startBtn').click()
+                assert page.locator('#operation').is_visible()
+                assert '?' in page.locator('#operation').inner_text()
+            elif kind=='spider':
+                page.locator('#start').click()
+                for i in range(2):
+                    n=100-int(page.locator('#given').inner_text())
+                    page.locator('#answers button').filter(has_text=re.compile(r'^'+str(n)+r'$')).click()
+                    page.wait_for_timeout(1000)
+                assert page.locator('#steps').inner_text().startswith('2 /')
+                assert page.locator('.play-scene').evaluate("e=>getComputedStyle(e).backgroundImage.includes('url(')")
+            else:
+                # Ne pas publier une capture du menu si le jeu ne démarre pas.
+                candidates=page.locator('#newGame, #start, #startBtn')
+                if candidates.count() and candidates.first.is_visible(): candidates.first.click()
+                assert page.locator('#restart').is_visible()
+                assert page.locator('body').inner_text().strip()
+            page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
+            page.wait_for_timeout(400)
+            if kind=='fish':
+                # Vérification spécifique à compléter avant publication de ce jeu.
+                print('POISSONS : contrôle visuel manuel requis',flush=True)
+                continue
+            fiche=root/'zh'/'fiches'/slug/'index.html'
+            m=re.search(r'<img\b[^>]*\bsrc="([^"]+\.webp)"',fiche.read_text(encoding='utf-8'))
+            assert m,'Capture WebP introuvable dans la fiche'
+            dest=root/unquote(urlsplit(unescape(m.group(1))).path).lstrip('/')
+            assert dest.is_file() and dest.suffix.lower()=='.webp'
+            im=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+            pixels=list(im.resize((160,100)).getdata())
+            assert sum(max(rgb)<100 for rgb in pixels)/len(pixels)>0.25,'Fond sombre absent'
+            im.save(dest,'WEBP',quality=90,method=6)
+            success.append(('zh',slug))
+            print('CAPTURE ACTUALISÉE:',slug,flush=True)
+        except Exception as e:
+            print('CAPTURE CONSERVÉE:',slug,str(e),flush=True)
+        finally: page.close()
+    browser.close()
+
 server.shutdown()
 assert success,'Aucune capture valide'
 print('Captures réussies:',len(success),success)
