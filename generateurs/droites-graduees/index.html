@@ -49,7 +49,7 @@ button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5
   <div><label for="max">Valeur max.</label><input id="max" type="number" min="10" value="1000"></div>
 </div>
 <div class="pair">
-  <div><label for="count">Droites / page</label><select id="count"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+  <div><label for="count">Droites / page</label><select id="count"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>8</option></select></div>
   <div><label for="pages">Pages</label><input id="pages" type="number" min="1" max="20" value="1"></div>
 </div>
 <label for="palette">Couleurs</label>
@@ -124,7 +124,7 @@ function scene(s){
   function drawLineBlock(ex,idx,x,y,w,h){
     const base=ex.baseColor==='bw'?'#222222':palettes.multi[[0,2,3,4,1,5][idx%6]];
     circle(x+3.5,y+5,4.4,base,.4); centered(x+3.5,y+6.6,idx+1,4.2,false);
-    const yLine=y+(ex.mode==='complete'?25:17), x1=x+12, x2=x+w-12, tickCount=ex.values.length, gap=(x2-x1)/(tickCount-1);
+    const compact=h<40, yLine=y+(ex.mode==='complete'?(compact?18:25):17), x1=x+12, x2=x+w-12, tickCount=ex.values.length, gap=(x2-x1)/(tickCount-1);
     const bw=Math.min(25,gap*(ex.boxes.some((v,i)=>i>0&&v-ex.boxes[i-1]<2)?0.9:1.48)-1), size=Math.min(5.5,(gap-1.5)/(Math.max(...ex.values.map(v=>fmt(v).length))*.56));
     line(x1,yLine,x2+10,yLine,base,.7);line(x2+6,yLine-2.6,x2+10,yLine,base,.7);line(x2+6,yLine+2.6,x2+10,yLine,base,.7);
     if(ex.mode==='place') text(x+11,y+4,'À placer : '+ex.targets.map(fmt).join(' ; '),3.7,true);
@@ -136,7 +136,7 @@ function scene(s){
       if(ex.show.includes(i)) centered(xx,yLine+9,fmt(val),size,true);
       if(ex.mode==='complete'&&ex.boxes.includes(i)){
         const col=ex.baseColor==='multi'?palettes.multi[(idx+i)%6]:base;
-        rect(xx-bw/2,yLine-23,bw,13,col,.65); line(xx,yLine-10,xx,yLine-tickH/2,base,.5); if(s.answer)centered(xx,yLine-14,fmt(val),size,true,'#17633a');
+        rect(xx-bw/2,yLine-(compact?17:23),bw,compact?9:13,col,.65); line(xx,yLine-(compact?8:10),xx,yLine-tickH/2,base,.5); if(s.answer)centered(xx,yLine-(compact?10:14),fmt(val),Math.min(size,compact?4.5:5.5),true,'#17633a');
       }
       if(ex.mode==='place'&&s.answer&&ex.targets.includes(val)){
         circle(xx,yLine,1.15,base,.25,base); centered(xx,yLine+9,fmt(val),size,true,'#17633a');
