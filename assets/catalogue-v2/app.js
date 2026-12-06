@@ -66,6 +66,18 @@ const groupNames={numeration:'Numération',mental:'Calcul mental',pose:'Calcul p
 const controls={niveau:$('#level-filter'),matiere:$('#subject-filter'),domaine:$('#group-filter'),competence:$('#skill-filter'),q:$('#game-search'),tri:$('#sort-filter')};
 const cardNodes=$$('[data-game]',$('#game-grid'));const cardMap=new Map(cardNodes.map(n=>[n.dataset.game,n]));
 // Build missing cards from the catalogue so new games also work on older landing pages.
+function placeMontessoriTeacherPdf(game,card){
+ if(game.id!=='cartons-montessori-ce1'||!game.pdfUrl||!card)return;
+ const actions=card.querySelector('.card-actions'),play=actions&&actions.querySelector('.play');
+ if(!play)return;
+ const path=new URL(game.pdfUrl,location.href).pathname;
+ let pdf=[...card.querySelectorAll('a[href]')].find(a=>new URL(a.href,location.href).pathname===path);
+ if(!pdf){pdf=document.createElement('a');pdf.href=game.pdfUrl;}
+ pdf.className='card-detail montessori-teacher-pdf';pdf.textContent='PDF à imprimer – Enseignants';pdf.target='_blank';pdf.rel='noopener';pdf.removeAttribute('download');
+ Object.assign(pdf.style,{background:'#1768c4',color:'#ffffff',border:'1px solid #65b5ff',borderRadius:'8px',padding:'8px 10px',fontWeight:'700',textAlign:'center',textDecoration:'none',display:'flex',alignItems:'center',justifyContent:'center',flex:'1 1 90px'});
+ const row=document.createElement('div');Object.assign(row.style,{display:'flex',flexWrap:'wrap',gap:'6px',alignItems:'stretch',width:'100%'});
+ play.before(row);row.append(play,pdf);Object.assign(play.style,{flex:'1 1 90px',display:'flex',alignItems:'center',justifyContent:'center'});
+}
 function addOriginalScreenshotLink(game,card){
  if(!game.screenshotUrl || !card)return;
  const actions=card.querySelector('.card-actions');
@@ -82,11 +94,11 @@ function addOriginalScreenshotLink(game,card){
 function ensureCatalogCards(){
  const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  for(const g of catalog){
-  if(cardMap.has(g.id)){const existing=cardMap.get(g.id),play=$('.play',existing),preview=$('[data-game-url]',existing);if(play)play.href=g.url;if(preview)preview.dataset.gameUrl=g.url;const img=$('.game-cover img',cardMap.get(g.id));if(img){if(g.imageAlt)img.alt=g.imageAlt;if(g.thumb)img.src=g.thumb;}if(preview&&g.thumb)preview.dataset.src=g.thumb;const meta=$('.card-meta',cardMap.get(g.id));if(meta)meta.textContent=g.levels.join(' · ')+' · '+g.groupName;if(g.pdfUrl){const card=cardMap.get(g.id),actions=$('.card-actions',card);if(actions&&![...actions.querySelectorAll('a')].some(a=>new URL(a.href,location.href).pathname===new URL(g.pdfUrl,location.href).pathname)){const pdf=document.createElement('a');pdf.className='card-detail';pdf.href=g.pdfUrl;pdf.download='';pdf.textContent='↓ '+(g.pdfLabel||'Fiche à imprimer (PDF)');actions.append(pdf);}}addOriginalScreenshotLink(g,existing);continue;}
+  if(cardMap.has(g.id)){const existing=cardMap.get(g.id),play=$('.play',existing),preview=$('[data-game-url]',existing);if(play)play.href=g.url;if(preview)preview.dataset.gameUrl=g.url;const img=$('.game-cover img',cardMap.get(g.id));if(img){if(g.imageAlt)img.alt=g.imageAlt;if(g.thumb)img.src=g.thumb;}if(preview&&g.thumb)preview.dataset.src=g.thumb;const meta=$('.card-meta',cardMap.get(g.id));if(meta)meta.textContent=g.levels.join(' · ')+' · '+g.groupName;if(g.pdfUrl){const card=cardMap.get(g.id),actions=$('.card-actions',card);if(actions&&![...actions.querySelectorAll('a')].some(a=>new URL(a.href,location.href).pathname===new URL(g.pdfUrl,location.href).pathname)){const pdf=document.createElement('a');pdf.className='card-detail';pdf.href=g.pdfUrl;pdf.download='';pdf.textContent='↓ '+(g.pdfLabel||'Fiche à imprimer (PDF)');actions.append(pdf);}}placeMontessoriTeacherPdf(g,existing);addOriginalScreenshotLink(g,existing);continue;}
   const card=document.createElement('article');card.className='game-card';card.dataset.game=g.id;
   card.innerHTML=`<div class="game-cover"><button class="capture-button" type="button" data-preview data-src="${escape(g.thumb)}" data-title="${escape(g.title)}" data-game-url="${escape(g.url)}" aria-label="Agrandir l’aperçu du jeu ${escape(g.title)}"><img src="${escape(g.thumb)}" alt="${escape(g.imageAlt||g.title)}" width="1000" height="650" loading="lazy"><span class="capture-zoom" aria-hidden="true">Agrandir ⛶</span></button><div class="cover-badges">${g.new?'<span class="badge new">Nouveau</span>':''}</div><button class="game-fav" data-favorite="${escape(g.id)}" aria-label="Ajouter ${escape(g.title)} aux favoris" aria-pressed="false">♡</button></div><div class="game-info"><div class="card-meta">${escape(g.levels.join(' · '))} · ${escape(g.groupName)}</div><h3><a href="${escape(g.path||g.url)}">${escape(g.title)}</a></h3><p>${escape(g.short||g.description)}</p><div class="card-actions"><a class="play" href="${escape(g.url)}" target="_blank" rel="noopener">Jouer à ${escape(g.title)} <span aria-hidden="true">↗</span></a></div></div>`;
   if(g.pdfUrl){const pdf=document.createElement('a');pdf.className='card-detail';pdf.href=g.pdfUrl;pdf.download='';pdf.textContent='↓ '+(g.pdfLabel||'Fiche à imprimer (PDF)');$('.card-actions',card).append(pdf);}
-  addOriginalScreenshotLink(g,card);
+  placeMontessoriTeacherPdf(g,card);addOriginalScreenshotLink(g,card);
   const tracked=previousTracking[g.url];if(tracked)for(const [key,value] of Object.entries(tracked))$('.play',card).setAttribute(key,value);
   cardNodes.push(card);cardMap.set(g.id,card);$('#game-grid').append(card);
  }
