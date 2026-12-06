@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rectas numéricas – PDF A4</title><meta name="description" content="Rectas numéricas • PDF A4"><link rel="canonical" href="https://bleja972.github.io/es/generators/droites-graduees/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/generateurs/droites-graduees/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/generators/droites-graduees/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/generators/droites-graduees/"><link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/generators/droites-graduees/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b12;color:#e9edf7;font:16px system-ui,sans-serif}
+header{padding:24px max(20px,4vw);border-bottom:1px solid #293247}
+h1{font-size:clamp(24px,3vw,38px);margin:4px 0;color:#ffe66c}header p{margin:6px 0;color:#aab8cf}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:24px;padding:24px;max-width:1500px;margin:auto}
+aside{background:#101622;border:1px solid #303e55;border-radius:16px;padding:20px;align-self:start;position:sticky;top:16px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 5px}input,select,button{font:inherit}
+input:not([type=checkbox]),select{width:100%;padding:10px;background:#080c15;color:white;border:2px solid var(--field,#5db2ff);border-radius:10px;box-shadow:0 0 9px color-mix(in srgb,var(--field) 35%,transparent),inset 0 0 7px color-mix(in srgb,var(--field) 12%,transparent)}
+#level{--field:#28e5ff}#mode{--field:#ffad33}#step{--field:#d78aff}#ticks{--field:#ff62c8}#max{--field:#50f59a}#count{--field:#ffe04d}#pages{--field:#629cff}#palette{--field:#ff7777}#title{--field:#46d3ff}
+label[for=level]{color:#28e5ff}label[for=mode]{color:#ffad33}label[for=step]{color:#d78aff}label[for=ticks]{color:#ff62c8}label[for=max]{color:#50f59a}label[for=count]{color:#ffe04d}label[for=pages]{color:#629cff}label[for=palette]{color:#ff7777}label[for=title]{color:#46d3ff}
+button{width:100%;padding:12px;margin-top:10px;border:2px solid var(--neon,#5ae9ac);border-radius:12px;background:linear-gradient(180deg,#111b28,#09111c);color:var(--text,#f4fbff);cursor:pointer;font-weight:700;letter-spacing:.2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 35%,transparent),0 0 10px color-mix(in srgb,var(--neon) 50%,transparent),0 0 20px color-mix(in srgb,var(--neon) 30%,transparent),inset 0 0 10px color-mix(in srgb,var(--neon) 18%,transparent),0 4px 0 color-mix(in srgb,var(--neon) 30%,#12202e);text-shadow:0 0 8px color-mix(in srgb,var(--neon) 55%,transparent);transition:transform .12s ease, box-shadow .2s ease, filter .2s ease}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5ebff}button.purple{--neon:#bc83ff;--text:#ead5ff}button.orange{--neon:#ffad33;--text:#ffe3b0}button.pink{--neon:#ff5cd7;--text:#ffd4f5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;padding:9px;border:1.5px solid #42e7bd;border-radius:8px;box-shadow:0 0 7px #42e7bd44}.check input{accent-color:#58dca5}
+#status{font-size:13px;color:#aab8cf;line-height:1.5;margin-top:10px}.error{color:#ff9797}.note{font-size:13px;color:#aab8cf;line-height:1.5}
+.preview{min-width:0}.toolbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}.toolbar button{width:auto;margin:0;padding:7px 12px;min-width:54px}.paper{width:100%;max-width:794px;margin:auto;background:white;box-shadow:0 8px 35px #0008;display:block}
+.help{font-size:13px;color:#aab8cf;margin-top:6px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;padding:12px}aside{position:static}.toolbar{flex-wrap:wrap}}
+@media print{@page{size:A4;margin:0}body{background:white}header,aside,.toolbar,.note{display:none!important}.layout{display:block;padding:0;margin:0}.paper{width:210mm;height:297mm;max-width:none;box-shadow:none;break-after:page}.paper:last-child{break-after:auto}}
+</style>
+<script type="application/ld+json" id="generator-seo">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://bleja972.github.io/generateurs/droites-graduees/#resource","url":"https://bleja972.github.io/generateurs/droites-graduees/","name":"Générateur de droites graduées","description":"Créer des droites graduées à compléter, des exercices de placement, des pas mystères ou des supports vierges. Les repères et les graduations permettent de travailler la distance entre deux nombres.","inLanguage":"fr","isAccessibleForFree":true,"learningResourceType":"Générateur de fiches pédagogiques","educationalLevel":["CP","CE1","CE2","CM1","CM2"],"teaches":["Identifier le pas d’une graduation","Placer et lire des nombres","Utiliser les repères pour raisonner"],"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},"image":"https://bleja972.github.io/generateurs/captures/droites-graduees.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bleja972.github.io/"},{"@type":"ListItem","position":2,"name":"Générateurs","item":"https://bleja972.github.io/generateurs/"},{"@type":"ListItem","position":3,"name":"Générateur de droites graduées","item":"https://bleja972.github.io/generateurs/droites-graduees/"}]}]}</script><style>.generator-related{max-width:1050px;margin:22px auto;padding:20px 24px;border-top:1px solid #39465f;color:#c5d3e6}.generator-related h2{color:#ffe66c;font-size:21px}.generator-related a{color:#7ed7ff}.generator-related ul{display:flex;flex-wrap:wrap;gap:12px 24px;padding-left:20px}@media print{.generator-related{display:none!important}}</style></head>
+<body>
+<header><a style="color:#7ed7ff" href="/es/generators/">← Todos los generadores</a>
+<small>GENERADORES DIDÁCTICOS • MATEMÁTICAS</small>
+<h1>Rectas numéricas</h1>
+<p>Primaria • PDF A4 • Colores variados • Fondo blanco para ahorrar tinta</p>
+</header>
+<main class="layout">
+<aside>
+<label for="level">Curso</label>
+<select id="level"><option value="CP">1.º</option><option value="CE1" selected>2.º</option><option value="CE2">3.º</option><option value="CM1">4.º</option><option value="CM2">5.º</option></select>
+<label for="mode">Tipo de ejercicio</label>
+<select id="mode">
+  <option value="complete">Completar números que faltan</option>
+  <option value="place">Colocar números en la recta</option>
+  <option value="stepmystery">Descubrir el intervalo</option>
+  <option value="blank">Rectas numéricas en blanco</option>
+</select>
+<div class="triple">
+  <div><label for="step">Intervalo</label><select id="step"></select></div>
+  <div><label for="ticks">Marcas</label><select id="ticks"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option selected>11</option></select></div>
+  <div><label for="max">Valor máximo</label><input id="max" type="number" min="10" value="1000"></div>
+</div>
+<div id="mixedSteps" hidden><label>Intervalos para mezclar</label><div id="stepChoices" style="display:flex;flex-wrap:wrap;gap:6px"></div><p class="help">Marca varios intervalos. Los compatibles se alternan en orden aleatorio.</p></div>
+<div class="pair">
+  <div><label for="count">Rectas por página</label><select id="count"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>8</option></select></div>
+  <div><label for="pages">Páginas</label><input id="pages" type="number" min="1" max="20" value="1"></div>
+</div>
+<label for="palette">Colores</label>
+<select id="palette">
+  <option value="multi" selected>Multicolor</option>
+  <option value="match">Armonizado</option>
+  <option value="bw">Blanco y negro</option>
+</select>
+<label for="title">Título</label>
+<input id="title" value="Rectas numéricas" maxlength="60">
+<label class="check"><input type="checkbox" id="answer" checked> Soluciones separadas</label>
+<div class="help">Marca larga si termina en 0, mediana si termina en 5 y corta en los demás casos.</div>
+<button class="green" id="generate">↻ Generar nueva ficha</button>
+<button class="blue" id="pdf">↓ Descargar PDF</button>
+<button class="purple" id="print">Imprimir ficha</button>
+<p id="status" role="status"></p>
+<p class="note">El PDF tiene fondo blanco; solo se colorean contornos y rectas.</p>
+</aside>
+<section class="preview">
+<div class="toolbar"><button class="orange" id="prev">←</button><span id="pageLabel"></span><button class="pink" id="next">→</button></div>
+<div id="preview"></div>
+<p class="note">Números enteros para Primaria.</p>
+</section>
+</main><section class="generator-related"><h2>Rectas numéricas</h2><p>Selecciona los ajustes, genera una ficha y descarga el PDF con soluciones opcionales.</p><a href="/es/generators/">Todos los generadores</a></section>
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', mm=72/25.4;
+const palettes={multi:['#008ebd','#d32e96','#198d48','#d47811','#8251c8','#b38b00'],bw:['#222222','#222222','#222222','#222222','#222222','#222222']};
+const levelCfg={CP:{max:100,steps:[1,2,5,10]},CE1:{max:1000,steps:[1,2,3,5,10,20,50,100]},CE2:{max:10000,steps:[1,2,5,10,25,50,100,500,1000]},CM1:{max:999999,steps:[1,2,5,10,25,50,100,500,1000,10000]},CM2:{max:999999999,steps:[1,2,5,10,25,50,100,500,1000,10000]}};
+let sheets=[], current=0;
+const rand=n=>Math.floor(Math.random()*n);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function colorAt(i, base){ if(base==='bw') return '#222222'; if(base==='match') return null; return palettes.multi[i%palettes.multi.length]; }
+function setStepOptions(){ const cfg=levelCfg[$('level').value]; $('max').value=cfg.max; $('max').max=cfg.max; const prev=$('step').value; $('step').replaceChildren(...cfg.steps.map(v=>new Option(v,v)),new Option('Intervalos mezclados','mixed')); $('step').value=prev==='mixed'?'mixed':cfg.steps.includes(+prev)?String(prev):String(cfg.steps.includes(10)&&$('level').value!=='CP'?10:1); $('stepChoices').replaceChildren(...cfg.steps.map(v=>{const label=document.createElement('label'),input=document.createElement('input'); input.type='checkbox';input.value=v;input.checked=true;input.onchange=generate;label.className='check';label.style.margin='0';label.append(input,' '+v);return label;})); }
+function instruction(mode){ return mode==='complete'?'Completa los números que faltan.': mode==='place'?'Coloca los números en la recta.': mode==='stepmystery'?'Encuentra el intervalo.':'Completa libremente la recta.'; }
+function pickStart(step,tickCount,max){ const span=step*(tickCount-1); return rand(Math.floor((max-span)/step)+1)*step; }
+function choose(arr,k){ let a=arr.slice(); let out=[]; while(out.length<k&&a.length){ out.push(a.splice(rand(a.length),1)[0]); } return out.sort((x,y)=>x-y); }
+function buildExercise(cfg){ const tickCount=+$('ticks').value, step=cfg.step, max=cfg.max; const start=cfg.mode==='blank'?0:pickStart(step,tickCount,max); const values=Array.from({length:tickCount},(_,i)=>start+i*step); const indices=values.map((_,i)=>i);
+ if(cfg.mode==='blank') return {mode:'blank',step,start,values,show:[],boxes:[],targets:[],baseColor:cfg.baseColor};
+ if(cfg.mode==='complete'){
+   const visible=[0,Math.floor((tickCount-1)/2),tickCount-1];
+   const eligible=indices.filter(i=>!visible.includes(i));
+   let boxes=choose(eligible,3);for(let tries=0;tries<100;tries++){let candidate=choose(eligible,3);if(candidate.every((v,j)=>j===0||v-candidate[j-1]>=2)){boxes=candidate;break;}}
+   return {mode:'complete',step,start,values,show:visible,boxes,targets:[],baseColor:cfg.baseColor};
+ }
+ if(cfg.mode==='stepmystery'){
+   const visible=Array.from(new Set([0,1,tickCount-1].concat(choose(indices.slice(2,-1),2)))).sort((a,b)=>a-b);
+   return {mode:'stepmystery',step,start,values,show:visible,boxes:[],targets:[],baseColor:cfg.baseColor};
+ }
+ const targets=choose(indices.slice(1,-1), Math.min(3,Math.max(2,Math.floor(tickCount/4)))).map(i=>values[i]);
+ const show=[0,tickCount-1].concat(choose(indices.slice(1,-1).filter(i=>!targets.includes(values[i])),Math.max(2,Math.floor(tickCount/4)))).sort((a,b)=>a-b);
+ return {mode:'place',step,start,values,show:[...new Set(show)],boxes:[],targets,baseColor:cfg.baseColor};
+}
+function generate(){
+  const cfg={level:$('level').value,mode:$('mode').value,step:+$('step').value,palette:$('palette').value,title:$('title').value||'Rectas numéricas'};
+  const p=Math.max(1,Math.min(20,Math.floor(+$('pages').value||1))), n=+$('count').value; $('pages').value=p;
+  cfg.max=Math.max(1,Math.min(levelCfg[cfg.level].max,Math.floor(+$('max').value||levelCfg[cfg.level].max))); $('max').value=cfg.max;
+  const mixed=$('step').value==='mixed'; $('mixedSteps').hidden=!mixed; const selected=mixed?Array.from($('stepChoices').querySelectorAll('input:checked'),el=>+el.value):[cfg.step]; const steps=selected.filter(v=>v>0&&v*(+$('ticks').value-1)<=cfg.max); const excluded=selected.filter(v=>!steps.includes(v));
+  if(!steps.length){sheets=[]; $('preview').replaceChildren(); $('pageLabel').textContent='Ajustes incompatibles'; for(let id of ['pdf','print','prev','next']) $(id).disabled=true; status('Selecciona al menos un intervalo compatible con el máximo y las marcas.',true);return;}
+  let all=[];
+  let bag=[]; for(let i=0;i<p*n;i++){if(!bag.length)bag=choose(steps,steps.length).slice(); const step=bag.splice(rand(bag.length),1)[0]; all.push(buildExercise({mode:cfg.mode,baseColor:cfg.palette,max:cfg.max,step}));}
+  sheets=Array.from({length:p},(_,i)=>({title:cfg.title,level:cfg.level,mode:cfg.mode,palette:cfg.palette,items:all.slice(i*n,(i+1)*n),page:i+1,total:p,answer:false}));
+  if($('answer').checked && cfg.mode!=='blank') sheets.push(...sheets.map(s=>({...s,answer:true,page:s.page,total:s.total})));
+  current=0; $('pdf').disabled=$('print').disabled=false; render(); status(n*p+' ejercicio(s) generado(s)'+($('answer').checked&&cfg.mode!=='blank'?' + soluciones':'')+(mixed?' • Intervalos: '+steps.join(', '):'')+(excluded.length?' • Intervalos incompatibles omitidos: '+excluded.join(', '):''));
+}
+function status(msg,err=false){ $('status').textContent=msg; $('status').className=err?'error':''; }
+function scene(s){
+  let a=[];
+  const text=(x,y,v,size=4,bold=false,color='#222222',align='left')=>a.push({t:'t',x,y,v:String(v),size,bold,color,align});
+  const line=(x,y,X,Y,color='#222222',w=.25)=>a.push({t:'l',x,y,X,Y,color,w});
+  const rect=(x,y,w,h,color='#222222',sw=.35,fill='none')=>a.push({t:'r',x,y,w,h,color,sw,fill});
+  const circle=(x,y,r,color='#243850',w=.3,fill='none')=>a.push({t:'c',x,y,r,color,w,fill});
+  const centered=(x,y,v,size,bold=false,color='#222222')=>text(x,y,v,size,bold,color,'center');
+  function drawLineBlock(ex,idx,x,y,w,h){
+    const base=ex.baseColor==='bw'?'#222222':palettes.multi[[0,2,3,4,1,5][idx%6]];
+    circle(x+3.5,y+5,4.4,base,.4); centered(x+3.5,y+6.6,idx+1,4.2,false);
+    const compact=h<40, yLine=y+(ex.mode==='complete'?(compact?18:25):17), x1=x+12, x2=x+w-12, tickCount=ex.values.length, gap=(x2-x1)/(tickCount-1);
+    const bw=Math.min(25,gap*(ex.boxes.some((v,i)=>i>0&&v-ex.boxes[i-1]<2)?0.9:1.48)-1), size=Math.min(5.5,(gap-1.5)/(Math.max(...ex.values.map(v=>fmt(v).length))*.56));
+    line(x1,yLine,x2+10,yLine,base,.7);line(x2+6,yLine-2.6,x2+10,yLine,base,.7);line(x2+6,yLine+2.6,x2+10,yLine,base,.7);
+    if(ex.mode==='place') text(x+11,y+4,'Coloca: '+ex.targets.map(fmt).join(' ; '),3.7,true);
+    if(ex.mode==='stepmystery') text(x+11,y+4,s.answer?'Intervalo = '+fmt(ex.step):'Intervalo = ................',3.7,true);
+    for(let i=0;i<tickCount;i++){
+      const xx=x1+gap*i,val=ex.values[i],unit=val%10,tickH=unit===0?8:unit===5?5.8:3.6;
+      line(xx,yLine-tickH/2,xx,yLine+tickH/2,base,unit===0?.46:unit===5?.35:.23);
+      if(ex.mode==='blank')continue;
+      if(ex.show.includes(i)) centered(xx,yLine+9,fmt(val),size,true);
+      if(ex.mode==='complete'&&ex.boxes.includes(i)){
+        const col=ex.baseColor==='multi'?palettes.multi[(idx+i)%6]:base;
+        rect(xx-bw/2,yLine-(compact?17:23),bw,compact?9:13,col,.65); line(xx,yLine-(compact?8:10),xx,yLine-tickH/2,base,.5); if(s.answer)centered(xx,yLine-(compact?10:14),fmt(val),Math.min(size,compact?4.5:5.5),true,'#17633a');
+      }
+      if(ex.mode==='place'&&s.answer&&ex.targets.includes(val)){
+        circle(xx,yLine,1.15,base,.25,base); centered(xx,yLine+9,fmt(val),size,true,'#17633a');
+      }
+    }
+  }
+  text(11,15,s.title+(s.answer?' - Soluciones':''),6,true,'#17243c');
+  text(11,23,({CP:"1.º",CE1:"2.º",CE2:"3.º",CM1:"4.º",CM2:"5.º"}[s.level]||s.level)+' | '+instruction(s.mode),3.9,false,'#243850');
+  if(!s.answer){ text(11,32,'Nombre: ...................................',3.5); text(133,32,'Fecha: ...................',3.5); }
+  line(11,36,199,36,'#74829b',.3);
+  const h=244/s.items.length;
+  s.items.forEach((ex,i)=>drawLineBlock(ex,i,11,40+i*h,188,h));
+  text(11,293,'Rectas numéricas',2.8,false,'#697588');
+  text(181,293,s.page+' / '+s.total,2.8,false,'#697588');
+  return a;
+}
+function svg(page){
+  let root=document.createElementNS(NS,'svg'); root.setAttribute('viewBox','0 0 210 297'); root.setAttribute('class','paper');
+  for(let c of scene(page)){
+    let tag = c.t==='t'?'text':c.t==='l'?'line':c.t==='r'?'rect':'circle';
+    let e=document.createElementNS(NS,tag), attrs={};
+    if(c.t==='t'){ attrs={x:c.x,y:c.y,fill:c.color,'font-family':'Arial, sans-serif','font-size':c.size,'font-weight':c.bold?'bold':'normal'}; if(c.align==='center') attrs['text-anchor']='middle'; }
+    else if(c.t==='l'){ attrs={x1:c.x,y1:c.y,x2:c.X,y2:c.Y,stroke:c.color,'stroke-width':c.w}; }
+    else if(c.t==='r'){ attrs={x:c.x,y:c.y,width:c.w,height:c.h,stroke:c.color,rx:1.5,'stroke-width':c.sw,fill:c.fill}; }
+    else { attrs={cx:c.x,cy:c.y,r:c.r,stroke:c.color,'stroke-width':c.w,fill:c.fill}; }
+    for(let k in attrs) e.setAttribute(k,attrs[k]); if(c.t==='t') e.textContent=c.v; root.append(e);
+  }
+  return root;
+}
+function render(){ $('preview').replaceChildren(svg(sheets[current])); $('pageLabel').textContent=(sheets[current].answer?'Soluciones':'Ejercicios')+' • '+(current+1)+' / '+sheets.length; $('prev').disabled=current===0; $('next').disabled=current===sheets.length-1; }
+function pdfBytes(){
+  let objs=[null,'<< /Type /Catalog /Páginas 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids=[];
+  const f=n=>+n.toFixed(4), X=x=>f(x*mm), Y=y=>f((297-y)*mm), rgb=h=>h==='none'?'':h.slice(1).match(/../g).map(a=>f(parseInt(a,16)/255)).join(' '), enc=s=>Array.from(String(s).replace(/[’]/g,"'")).map(c=>{let n=c.charCodeAt(0); return n<256?n.toString(16).padStart(2,'0'):'3f'}).join('');
+  function circlePDF(c,fill=false){ let x=c.x,y=c.y,r=c.r,k=r*.5522847498,P=(a,b)=>X(a)+' '+Y(b); let path=P(x+r,y)+' m '+P(x+r,y+k)+' '+P(x+k,y+r)+' '+P(x,y+r)+' c '+P(x-k,y+r)+' '+P(x-r,y+k)+' '+P(x-r,y)+' c '+P(x-r,y-k)+' '+P(x-k,y-r)+' '+P(x,y-r)+' c '+P(x+k,y-r)+' '+P(x+r,y-k)+' '+P(x+r,y)+' c'; return (fill?rgb(c.fill)+' rg ':'')+rgb(c.color)+' RG '+X(c.w)+' w '+path+' '+(fill?'B':'S'); }
+  for(let page of sheets){
+    let stream=scene(page).map(c=>{
+      if(c.t==='l') return `${rgb(c.color)} RG ${X(c.w)} w ${X(c.x)} ${Y(c.y)} m ${X(c.X)} ${Y(c.Y)} l S`;
+      if(c.t==='r'){ let fill=c.fill!=='none'?`${rgb(c.fill)} rg `:''; let x=c.x,y=c.y,w=c.w,h=c.h,r=1.5,k=.55228475*r,P=(a,b)=>X(a)+' '+Y(b);let path=P(x+r,y)+' m '+P(x+w-r,y)+' l '+P(x+w-r+k,y)+' '+P(x+w,y+r-k)+' '+P(x+w,y+r)+' c '+P(x+w,y+h-r)+' l '+P(x+w,y+h-r+k)+' '+P(x+w-r+k,y+h)+' '+P(x+w-r,y+h)+' c '+P(x+r,y+h)+' l '+P(x+r-k,y+h)+' '+P(x,y+h-r+k)+' '+P(x,y+h-r)+' c '+P(x,y+r)+' l '+P(x,y+r-k)+' '+P(x+r-k,y)+' '+P(x+r,y)+' c h';return `${fill}${rgb(c.color)} RG ${X(c.sw)} w ${path} ${c.fill!=='none'?'B':'S'}`; }
+      if(c.t==='c') return circlePDF(c,c.fill!=='none');
+      let anchorAdj=c.align==='center' ? -(Array.from(String(c.v)).reduce((sum,ch)=>sum+(ch===' '?.278:.556),0)*c.size/2) : 0;
+      return `BT /F${c.bold?2:1} ${X(c.size)} Tf ${rgb(c.color)} rg 1 0 0 1 ${X(c.x+anchorAdj)} ${Y(c.y)} Tm <${enc(c.v)}> Tj ET`;
+    }).join('\n');
+    let id=objs.length; objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${X(210)} ${X(297)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id+1} 0 R >>`); objs.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`); kids.push(id+' 0 R');
+  }
+  objs[2]=`<< /Type /Páginas /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;
+  let out='%PDF-1.4\n', offset=[0]; for(let i=1;i<objs.length;i++){ offset.push(out.length); out+=`${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xr=out.length; out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+offset.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+  return new TextEncoder().encode(out);
+}
+$('level').onchange=()=>{ setStepOptions(); generate(); };
+for(let id of ['mode','step','ticks','max','count','pages','palette','title','answer']) $(id).onchange=generate;
+$('generate').onclick=generate; $('prev').onclick=()=>{ if(current>0){ current--; render(); } }; $('next').onclick=()=>{ if(current<sheets.length-1){ current++; render(); } };
+$('pdf').onclick=()=>{ let url=URL.createObjectURL(new Blob([pdfBytes()],{type:'application/pdf'})); let a=document.createElement('a'); a.href=url; a.download='mission-droites-graduees-'+$('level').value.toLowerCase()+'.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000); };
+$('print').onclick=()=>{ $('preview').replaceChildren(...sheets.map(svg)); window.print(); render(); };
+setStepOptions(); generate();
+</script>
+</body>
+</html>
