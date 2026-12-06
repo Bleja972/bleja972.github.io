@@ -244,7 +244,7 @@ function activateCatalogue(source) {
   function renderLevelLinks() {
     $('#level-grid').innerHTML = levels.map(level => {
       const count = catalogue.filter(game => game.levels.includes(level)).length;
-      return `<a class="level-button" href="?niveau=${level}#catalogue" data-level-link="${level}">
+      return `<a class="level-button" href="${language === 'fr' && ['CP', 'CE1', 'CE2', 'CM1'].includes(level) ? '/niveau/' + level.toLowerCase() + '/' : '?niveau=' + level + '#catalogue'}" data-level-link="${level}">
         <span class="level-mark" aria-hidden="true"></span><strong class="level-name">${levelLabel(level)}</strong>
         <span class="level-count">${gameCount(count)}</span>
       </a>`;
@@ -455,6 +455,7 @@ function activateCatalogue(source) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('[data-level-link], [data-all-classes], [data-favorites-link], [data-weekly-link], [data-new-link], [data-popular-link]');
     if (link) {
+      if (language === 'fr' && link.hasAttribute('data-level-link') && link.getAttribute('href')?.startsWith('/niveau/')) return;
       event.preventDefault();
       const patch = { ...defaults, niveau: link.dataset.levelLink || 'tous' };
       if ('favoritesLink' in link.dataset) patch.collection = 'favoris';
