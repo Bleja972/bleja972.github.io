@@ -15,7 +15,7 @@ header a{color:#7ed7ff}#kind{--field:#ffad33}#mode{--field:#d78aff}#difficulty{-
 <label for="style">Présentation</label><select id="style"><option value="real">Métal et billets pédagogiques détaillés</option><option value="gray">Niveaux de gris</option></select>
 <div class="pair"><div><label for="count">Exercices / page</label><select id="count"><option>2</option><option selected>4</option><option>6</option></select></div><div><label for="pages">Pages</label><input id="pages" type="number" min="1" max="20" value="1"></div></div>
 <label for="title">Titre</label><input id="title" value="La monnaie" maxlength="60"><label class="check"><input id="answer" type="checkbox" checked> Corrigé séparé</label>
-<button class="green" id="generate">↻ Générer une nouvelle fiche</button><button class="blue" id="pdf">↓ Télécharger le PDF</button><button class="purple" id="print">Imprimer la fiche</button><p id="status" role="status"></p><p class="note">Illustrations originales : pièces pédagogiques métalliques et billets fictifs portant la mention SPECIMEN. Ils ne reproduisent pas les motifs officiels. <a style="color:#7ed7ff" href="https://www.ecb.europa.eu/euro/banknotes/images/html/index.fr.html">Règles de reproduction de la BCE</a>.</p></aside><section class="preview"><div class="toolbar"><button class="orange" id="prev">←</button><span id="pageLabel"></span><button class="pink" id="next">→</button></div><div id="preview"></div></section></main>
+<button class="green" id="generate">↻ Générer une nouvelle fiche</button><button class="blue" id="pdf">↓ Télécharger le PDF</button><button class="purple" id="print">Imprimer la fiche</button><p id="status" role="status"></p><p class="note">Illustrations originales : pièces pédagogiques métalliques et billets détaillés en effet papier, portant les mentions SPECIMEN et SANS VALEUR. Ils ne reproduisent pas les motifs officiels. <a style="color:#7ed7ff" href="https://www.ecb.europa.eu/euro/banknotes/images/html/index.fr.html">Règles de reproduction de la BCE</a>.</p></aside><section class="preview"><div class="toolbar"><button class="orange" id="prev">←</button><span id="pageLabel"></span><button class="pink" id="next">→</button></div><div id="preview"></div></section></main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',mm=72/25.4,rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)];
 const vals=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];
@@ -33,7 +33,30 @@ function shade(hex,k){return '#'+hex.slice(1).match(/../g).map(h=>{let v=parseIn
 function scene(s){let a=[];const text=(x,y,v,size=4,bold=false,color='#222222',align='left')=>a.push({t:'t',x,y,v:String(v),size,bold,color,align});const line=(x,y,X,Y,color='#222222',w=.23)=>a.push({t:'l',x,y,X,Y,color,w});const poly=(points,fill,stroke='#444444',w=.15)=>a.push({t:'p',points,fill,stroke,w});const ellipse=(x,y,rx,ry,fill,stroke='#555555',w=.15)=>a.push({t:'e',x,y,rx,ry,fill,stroke,w});const rect=(x,y,w,h,fill,stroke='#444444',sw=.18)=>poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,sw);const center=(x,y,v,size,bold=false,color='#222222')=>text(x,y,v,size,bold,color,'center');
 const diam={1:16.25,2:18.75,5:21.25,10:19.75,20:22.25,50:24.25,100:23.25,200:25.75},notes={500:'#a8a9a4',1000:'#d67371',2000:'#6298c9',5000:'#d99b58',10000:'#70ad82',20000:'#b8a05b'};
 function coin(v,x,y,w,h){let r=Math.min(w*.43,h*.43)*diam[v]/25.75,cx=x+w/2,cy=y+h/2,outer=s.gray?'#b8b8b8':v<=5?'#b9764b':v===200?'#c6cacf':'#d6b458',inner=s.gray?'#c4c4c4':v===100?'#c6cacf':v===200?'#d6b458':outer;ellipse(cx+.25,cy+.6,r,r,'#e1e1e1','#e1e1e1',0);ellipse(cx,cy+.25,r,r,shade(outer,-.28),shade(outer,-.55),.18);ellipse(cx,cy,r,r,outer,shade(outer,-.5),.2);for(let i=0;i<14;i++){let f=i/14;ellipse(cx,cy,r*(.96-f*.19),r*(.96-f*.19),shade(outer,.05+Math.sin(f*Math.PI)*.38),shade(outer,.05+Math.sin(f*Math.PI)*.38),0)}ellipse(cx,cy,r*.76,r*.76,inner,shade(outer,-.3),.19);for(let i=0;i<12;i++){let t=i*Math.PI/6,xx=cx+r*.86*Math.sin(t),yy=cy+r*.86*Math.cos(t);ellipse(xx,yy,r*.025,r*.025,shade(outer,-.35),shade(outer,-.35),0)}center(cx,cy+r*.10,v<100?v:v/100,r*.88,true,'#292929');center(cx,cy+r*.51,v<100?'CENT':'EURO',r*.27,true,'#292929')}
-function note(v,x,y,w,h){let W=Math.min(w*.92,h*2.15),H=W*.48,xx=x+(w-W)/2,yy=y+(h-H)/2,col=s.gray?'#bcbcbc':notes[v],edge=shade(col,-.35);rect(xx+.3,yy+.4,W,H,'#e7e7e7','#e7e7e7',0);rect(xx,yy,W,H,shade(col,.65),edge,.22);rect(xx+W*.04,yy+H*.08,W*.92,H*.84,shade(col,.37),edge,.13);for(let k=0;k<8;k++){let yy2=yy+H*(.13+k*.105);line(xx+W*.05,yy2,xx+W*.95,yy2,shade(col,.18),.1)}rect(xx+W*.38,yy+H*.12,W*.55,H*.75,shade(col,.56),edge,.18);center(xx+W*.23,yy+H*.55,v/100,H*.44,true,shade(col,-.65));center(xx+W*.23,yy+H*.78,'EUROS',H*.15,true,'#333333');center(xx+W*.66,yy+H*.38,'SPECIMEN',H*.17,true,'#222222');center(xx+W*.66,yy+H*.66,'JEU SCOLAIRE',H*.10,true,'#333333')}
+function note(v,x,y,w,h){
+let ratio=2.15,W=Math.min(w*.93,h*ratio),H=W/ratio,xx=x+(w-W)/2,yy=y+(h-H)/2,col=s.gray?'#bcbcbc':notes[v],edge=shade(col,-.52),dark=shade(col,-.68);
+const R=(u,t,ww,hh,fill,stroke=fill,sw=.08)=>rect(xx+W*u,yy+H*t,W*ww,H*hh,fill,stroke,sw);
+const L=(u,t,U,T,color=dark,sw=.10)=>line(xx+W*u,yy+H*t,xx+W*U,yy+H*T,color,sw);
+const C=(u,t,val,size,bold=true,color=dark)=>center(xx+W*u,yy+H*t,val,H*size,bold,color);
+R(.006,.016,1,1,'#e4e4e4');R(0,0,1,1,shade(col,.63),edge,.22);
+for(let i=0;i<24;i++){let f=i/24;R(.025+f*.95,.055,.95/24+.0004,.89,shade(col,.43+.25*Math.sin(f*Math.PI)))}
+R(.025,.055,.95,.89,shade(col,.65),edge,.16);
+for(let i=0;i<20;i++){let t=.10+i*.041;L(.045,t,.955,t,shade(col,.29),.065)}
+for(let i=0;i<8;i++){let f=i/8;R(.045+f*.022,.095+f*.035,.91-f*.044,.81-f*.07,shade(col,.67+f*.05),shade(col,.05+f*.1),.085)}
+// Original school-themed architectural engraving: open book and classroom arch.
+let archX=.69,archY=.59;
+R(.54,.24,.31,.43,shade(col,.54),edge,.13);
+for(let k=0;k<8;k++){let u=.55+k*.04;L(u,.26,u,.64,shade(col,.18),.10)}
+for(let k=0;k<5;k++){let rr=.125-k*.018;let pts=[];for(let j=0;j<=24;j++){let t=Math.PI+j*Math.PI/24;pts.push([xx+W*(archX+rr*Math.cos(t)),yy+H*(archY+rr*2*Math.sin(t))])}for(let j=1;j<pts.length;j++)line(...pts[j-1],...pts[j],edge,.13)}
+for(let side of [-1,1]){let u=archX+side*.008;poly([[xx+W*u,yy+H*.55],[xx+W*(u+side*.11),yy+H*.50],[xx+W*(u+side*.11),yy+H*.66],[xx+W*u,yy+H*.70]],shade(col,.80),edge,.16);for(let k=0;k<3;k++)L(u+side*.02,.565+k*.035,u+side*.09,.535+k*.035,edge,.09)}
+for(let k=0;k<12;k++){let z=k*Math.PI/6;let cx=xx+W*(.18+.10*Math.cos(z)),cy=yy+H*(.49+.30*Math.sin(z));ellipse(cx,cy,H*.012,H*.012,shade(col,.05),shade(col,.05),0)}
+C(.22,.55,v/100,.43,true,dark);C(.22,.73,'EUROS',.14,true,dark);
+C(.72,.18,'MONNAIE SCOLAIRE',.105,true,dark);
+R(.38,.735,.57,.17,shade(col,.91),edge,.14);
+C(.665,.855,'SPECIMEN',.16,true,'#303030');
+C(.22,.91,'SANS VALEUR',.085,true,dark);
+L(.035,.035,.965,.035,shade(col,.88),.17);L(.035,.965,.965,.965,edge,.16)
+}
 function piece(v,x,y,w,h){if(v<500)coin(v,x,y,w,h);else note(v,x,y,w,h)}
 function wallet(parts,x,y,w,h){let n=parts.length;if(!n)return;let best=null;for(let rows=1;rows<=Math.min(n,4);rows++){let cols=Math.ceil(n/rows),cw=w/cols,ch=h/rows,score=Math.min(cw,ch*1.7);if(!best||score>best.score)best={rows,cols,cw,ch,score}}parts.forEach((v,i)=>{let r=Math.floor(i/best.cols),col=i%best.cols,count=Math.min(best.cols,n-r*best.cols),left=x+(w-count*best.cw)/2;piece(v,left+col*best.cw,y+r*best.ch,best.cw,best.ch)})}
 function box(x,y,w,h,label,show){rect(x,y,w,h,'#ffffff','#318bc2',.4);if(show)center(x+w/2,y+h*.68,label,Math.min(4.5,w/(String(label).length*.57+2)),true,'#08713b')}
