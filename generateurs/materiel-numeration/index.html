@@ -21,7 +21,7 @@ header a{color:#7ed7ff}#kind{--field:#ffad33}#mode{--field:#d78aff}#difficulty{-
 <label for="title">Titre</label><input id="title" value="Le matériel de numération" maxlength="60">
 <label class="check"><input id="legend" type="checkbox" checked> Légende des valeurs sur la fiche</label>
 <label class="check"><input id="answer" type="checkbox" checked> Corrigé séparé</label>
-<button class="green" id="generate">↻ Générer une nouvelle fiche</button><button class="blue" id="pdf">↓ Télécharger le PDF</button><button class="purple" id="print">Imprimer la fiche</button><p id="status" role="status"></p><p class="note">Blocs de base dix en perspective : unités, barres de dix, plaques de cent et cubes de mille. À partir de dix mille, jetons portant la valeur du rang. Les objets sont agrandis ou réduits pour rester lisibles : ils ne sont pas à l’échelle réelle.</p></aside>
+<button class="green" id="generate">↻ Générer une nouvelle fiche</button><button class="blue" id="pdf">↓ Télécharger le PDF</button><button class="purple" id="print">Imprimer la fiche</button><p id="status" role="status"></p><p class="note">Blocs de base dix en perspective : unités, barres de dix, plaques de cent et cubes de mille. À partir de dix mille, jetons portant la valeur du rang. Les quatre blocs de base dix partagent la même échelle dans chaque exercice : une barre contient 10 unités, une plaque 100 et un grand cube 1 000. Les jetons des grands rangs sont symboliques.</p></aside>
 <section class="preview"><div class="toolbar"><button class="orange" id="prev">←</button><span id="pageLabel"></span><button class="pink" id="next">→</button></div><div id="preview"></div></section></main>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', mm=72/25.4;
@@ -55,7 +55,11 @@ for(let i=1;i<nz;i++){let u=i/nz;line(x+dx*u,y-dy*u,x+w+dx*u,y-dy*u,edge,.12);li
 line(x+.13,y+.16,x+w-.14,y+.16,shade(col,.58),.24);line(x+.12,y+.16,x+.12,y+h-.17,shade(col,.4),.15);line(x+.1,y+h-.1,x+w-.1,y+h-.1,edge,.25)
 }
 function token(x,y,w,h,value,col){let cx=x+w/2,cy=y+h/2,rx=w*.44,ry=h*.38;ellipse(cx+.25,cy+ry*.35,rx*1.04,ry,'#e3e3e3','#e3e3e3',0);ellipse(cx,cy+ry*.23,rx,ry,shade(col,-.3),shade(col,-.55),.2);ellipse(cx,cy,rx,ry,col,shade(col,-.5),.22);ellipse(cx,cy-.12,rx*.83,ry*.82,shade(col,.15),shade(col,.45),.23);center(cx,cy+.65,fmt(value),Math.min(h*.29,w*.72/(fmt(value).length*.55)),true,'#17243c')}
-function object(r,x,y,w,h){let col=s.colors[r];if(r>=4||s.material==='tokens'){token(x,y,w,h,10**r,col);return}let k=Math.min(w,h);if(r===0){let z=k*.35;block(x+(w-z*1.66)/2,y+(h-z*.58)/2,z,z,z,1,1,1,col)}else if(r===1){let H=h*.73,z=H/10;block(x+(w-z*1.66)/2,y+(h-H+z*.42)/2,z,H,z,1,10,1,col)}else if(r===2){let z=Math.min(w/1.1,h*.7);block(x+(w-z*1.066)/2,y+(h-z*.958)/2,z,z,z/10,10,10,1,col)}else{let z=Math.min(w/1.78,h/1.55)*.91;block(x+(w-z*1.66)/2,y+(h-z*.58)/2,z,z,z,10,10,10,col)}}
+function object(r,x,y,w,h){let col=s.colors[r];if(r>=4||s.material==='tokens'){token(x,y,w,h,10**r,col);return}
+let u=Math.min(w/18.5,h/16.2),W=r<2?u:10*u,H=r===0?u:10*u,D=r===3?10*u:u;
+let dx=D*.66,dy=D*.42;
+block(x+(w-W-dx)/2,y+(h-H+dy)/2,W,H,D,r<2?1:10,r===0?1:10,r===3?10:1,col)
+}
 text(11,14,s.title+(s.solution?' - Corrigé':''),6,true,'#17243c');text(11,22,s.level+' | '+(s.manual?'Représentation du nombre':s.activity==='decompose'?'Décompose les nombres à l’aide du matériel.':s.activity==='mix'?'Observe, dénombre et décompose.':'Écris le nombre représenté par le matériel.'),3.7);
 if(!s.solution&&!s.manual){text(11,30,'Prénom : ...................................',3.5);text(133,30,'Date : ...................',3.5)}line(11,34,199,34,'#8390a3',.25);
 let top=39;if(s.legend){let used=Math.max(...s.items.map(q=>digits(q.n).length)),cols=Math.min(5,used),ww=188/cols;for(let i=0;i<used;i++){let x=11+(i%cols)*ww,y=39+Math.floor(i/cols)*6;rect(x,y-2.8,3.8,3.1,s.colors[i],shade(s.colors[i],-.4),.18);text(x+5,y,fmt(10**i)+'',3.3,true)}top+=Math.ceil(used/cols)*6+2}
