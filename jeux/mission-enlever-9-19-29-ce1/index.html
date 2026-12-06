@@ -249,6 +249,7 @@ get('keypad').addEventListener('click',event=>{
   answer.dispatchEvent(new Event('input',{bubbles:true}));
   if(!touchDevice())answer.focus({preventScroll:true});
 });
+let pdfRows=[];
 function newExercise() {
   const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
   number=candidates[Math.floor(Math.random()*candidates.length)];
