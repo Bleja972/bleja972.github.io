@@ -77,3 +77,6 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Shared game home navigation; the helper filters game routes. */
+(function(){if(document.querySelector('script[data-mental-home-loader],script[src*="/assets/mental-home.js"]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206-all';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
