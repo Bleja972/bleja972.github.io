@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Misión +9, +19, +29</title>
-<link rel="stylesheet" href="/evaluation_periode1_numeration/arcade.css?v=mission-orbitale-1">
+<link rel="stylesheet" href="/jeux/calcul-mental-cp/arcade.css?v=mission-material-20261205">
 <style>
 .wrap .layout{grid-template-columns:1fr}
 #game .arena-top{flex-wrap:wrap;gap:16px}
@@ -87,7 +87,11 @@
 @media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
 .mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 </style>
-<style>@media(pointer:coarse){#game #answer,#game .keypad button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game #answer{scroll-margin-block:20px}#game .keypad button{min-height:44px}}</style></head>
+<style>@media(pointer:coarse){#game #answer,#game .keypad button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game #answer{scroll-margin-block:20px}#game .keypad button{min-height:44px}}</style><style id="material-visibility">
+#game .pieces .block1{display:inline-block;flex:0 0 auto;width:clamp(18px,4vw,27px);height:clamp(18px,4vw,27px);border:1px solid #ffe6a0;border-radius:4px;background:linear-gradient(145deg,#fff1ad,#e4a126 65%,#a56b13);box-shadow:inset 2px 2px #fff5,2px 3px #8b591a}
+#game .pieces .block10{display:inline-block;flex:0 0 auto;width:clamp(12px,2.4vw,22px);height:clamp(75px,15vw,120px);border:1px solid #78eaff;border-radius:3px;background:repeating-linear-gradient(to bottom,#0b6076 0 1px,transparent 1px 10%),linear-gradient(90deg,#1597c8,#78eaff 40%,#126b98);box-shadow:2px 3px #06445c}
+@media(pointer:coarse) and (orientation:landscape){#game .keypad{grid-template-columns:repeat(12,minmax(0,1fr));width:min(100%,42rem);gap:6px}#game .equation{font-size:clamp(1.5rem,5vw,2.45rem);margin-bottom:9px}#game .keypad button{min-height:44px;touch-action:manipulation;transition:none}#game .keypad button:active{transform:none}}
+</style></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
