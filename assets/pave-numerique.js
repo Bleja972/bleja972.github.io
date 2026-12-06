@@ -527,3 +527,6 @@
   if(loader.hasAttribute('data-mental-arcade')) start(true);
   else fetch('/assets/mental-arcade-paths.json?v=1').then(r=>r.ok?r.json():[]).then(a=>start(a.includes(pathKey))).catch(()=>start(false));
 })();
+
+/* Shared mental maths home navigation. */
+(function(){if(document.querySelector('script[data-mental-home-loader]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
