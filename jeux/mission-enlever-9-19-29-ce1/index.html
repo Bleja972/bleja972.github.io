@@ -105,7 +105,7 @@
 @media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
 .mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 </style>
-<script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script></head>
+<script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script><style>@media(pointer:coarse){#game #answer,#game .keypad button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game #answer{scroll-margin-block:20px}#game .keypad button{min-height:44px}}</style></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -229,34 +229,26 @@ function updateButtons() {
     ? 'Enlève '+remaining+(remaining===1?' dizaine.':' dizaines, une à une.')
     : crossed?'Compte les centaines, les dizaines et les unités.':'Ajoute une unité.';
 }
+const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+let savedStart=null,savedEnd=null;
+answer.addEventListener('select',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
+answer.addEventListener('click',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
+answer.addEventListener('input',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
 get('keypad').addEventListener('click',event=>{
   const key=event.target.closest('[data-digit]')?.dataset.digit;
   if(!key||answer.readOnly)return;
-  let start=answer.selectionStart??answer.value.length;
-  const end=answer.selectionEnd??start;
-  if(key==='erase'){
-    if(start===end)start=Math.max(0,start-1);
-    answer.setRangeText('',start,end,'end');
-  }else if(answer.value.length-(end-start)<answer.maxLength){
-    answer.setRangeText(key,start,end,'end');
-  }
-  answer.focus({preventScroll:true});
+  const old=answer.value;
+  let start=Math.min(old.length,savedStart??answer.selectionStart??old.length);
+  const end=Math.min(old.length,savedEnd??answer.selectionEnd??start);
+  let insert=key;
+  if(key==='erase'){insert='';if(start===end)start=Math.max(0,start-1);}
+  else if(old.length-(end-start)>=answer.maxLength)return;
+  answer.value=old.slice(0,start)+insert+old.slice(end);
+  savedStart=savedEnd=start+insert.length;
+  try{answer.setSelectionRange(savedStart,savedEnd)}catch(e){}
+  answer.dispatchEvent(new Event('input',{bubbles:true}));
+  if(!touchDevice())answer.focus({preventScroll:true});
 });
-function renderTens(animate=false) {
-  const tens=Math.floor(number/10)-added;
-  const hundreds=Math.floor(tens/10);
-  const exchanged=animate&&tens%10===9;
-  const holder=get('hundreds');
-  get('hundredsTray').hidden=hundreds===0;
-  holder.innerHTML=Array.from({length:hundreds},(_,i)=>{
-    const arrival='';
-    const rods=rodColors.map(color=>'<span class="hundred-ten" style="--rod:'+color+'"></span>').join('');
-    return '<span class="hundred'+arrival+'" role="img" aria-label="Une centaine composée de dix dizaines">'+rods+'</span>';
-  }).join('');
-  pieces('tens','block10',tens%10,exchanged?'arriving':'');
-  return exchanged;
-}
-let pdfRows=[];
 function newExercise() {
   const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
   number=candidates[Math.floor(Math.random()*candidates.length)];
@@ -266,6 +258,7 @@ function newExercise() {
   get('operation').textContent=number+' − '+addend+' =';
   pdfRows.push(number+' − '+addend+' = _');
   answer.value='';
+  savedStart=savedEnd=null;
   answer.readOnly=false;
   get('keypad').hidden=false;
   get('check').hidden=false;
@@ -282,7 +275,7 @@ get('add').onclick=()=>{
   showFeedback(exchanged?'Une centaine est échangée contre 10 dizaines ; une dizaine est enlevée.':'');
   sound('tap');
   updateButtons();
-  if(get('add').disabled)get('remove').focus();
+  if(get('add').disabled){if(!touchDevice())get('remove').focus();}
 };
 get('remove').onclick=()=>{
   if(get('remove').disabled)return;
@@ -291,13 +284,13 @@ get('remove').onclick=()=>{
   showFeedback();
   sound('tap');
   updateButtons();
-  answer.focus();
+  if(!touchDevice())answer.focus();
 };
 get('exercise').onsubmit=event=>{
   event.preventDefault();
   if(complete)return;
   if(!crossed){showFeedback('Manipule d’abord les dizaines et les unités.');return;}
-  if(!answer.value.trim()){showFeedback('Écris le résultat dans la case en haut.');answer.focus();return;}
+  if(!answer.value.trim()){showFeedback('Écris le résultat dans la case en haut.');if(!touchDevice())answer.focus();return;}
   if(!/^\d{1,3}$/.test(answer.value.trim())||Number(answer.value)!==number-addend){
     showFeedback('Essaie encore. Compte toutes les unités, y compris celle ajoutée.','bad');
     sound('bad');
@@ -312,7 +305,7 @@ get('exercise').onsubmit=event=>{
   updateButtons();
   get('check').hidden=true;
   get('next').hidden=false;
-  get('next').focus();
+  if(!touchDevice())get('next').focus();
 };
 buttons.forEach(button=>{button.onclick=()=>{
   pdfRows=[];
@@ -326,7 +319,7 @@ levels.forEach(button=>{button.onclick=()=>{
   levels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   newExercise();
 };});
-get('next').onclick=()=>{newExercise();get('add').focus();};
+get('next').onclick=()=>{newExercise();if(!touchDevice())get('add').focus();};
 const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=get('sound').className;pdfExport.textContent='Exporter les calculs en PDF';pdfExport.onclick=()=>window.exportCalculCE1("Mission — Enlever 9, 19 ou 29",pdfRows);get('sound').after(pdfExport);
 get('sound').onclick=()=>{
   muted=!muted;
