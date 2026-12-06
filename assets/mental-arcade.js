@@ -35,3 +35,5 @@ function install(doc,paths){
 function main(paths){install(document,paths);const seen=new WeakSet();function attach(){for(const f of document.querySelectorAll('iframe')){if(seen.has(f))continue;seen.add(f);const run=()=>{try{install(f.contentDocument,paths)}catch{}};f.addEventListener('load',run);run()}}attach();new MutationObserver(attach).observe(document.body,{subtree:true,childList:true});}
 list.then(paths=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>main(paths),{once:true});else main(paths)});
 })();
+/* Shared mental maths home navigation. */
+(function(){if(document.querySelector('script[data-mental-home-loader]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
