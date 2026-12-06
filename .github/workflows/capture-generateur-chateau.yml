@@ -1,0 +1,47 @@
+name: Capture WebP - Château des nombres
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-generateur-chateau.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture réelle du générateur
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io
+          from pathlib import Path
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
+              page.goto(Path('generateurs/chateau-nombres/index.html').resolve().as_uri())
+              page.locator('#preview svg').wait_for()
+              for n in [3,8,12,17,24,29,31,36,43,48,52,57,65,69,71,76,82,87,94,98]:
+                  page.locator('#preview svg [aria-label="Masquer ou réafficher '+str(n)+'"]').click()
+              assert page.locator('#preview svg [aria-pressed="true"]').count()==20
+              page.evaluate("document.querySelector('.paper').style.maxWidth='540px'")
+              page.evaluate("window.scrollTo(0,0)")
+              page.evaluate("document.fonts.ready")
+              raw=page.screenshot(animations='disabled')
+              Image.open(io.BytesIO(raw)).convert('RGB').save('generateurs/captures/chateau-nombres.webp','WEBP',quality=90,method=6)
+              browser.close()
+          PY
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generateurs/captures/chateau-nombres.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Actualiser la capture du château des nombres"
+          git pull --rebase origin main
+          git push origin HEAD:main
