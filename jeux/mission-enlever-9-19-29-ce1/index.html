@@ -249,6 +249,20 @@ get('keypad').addEventListener('click',event=>{
   answer.dispatchEvent(new Event('input',{bubbles:true}));
   if(!touchDevice())answer.focus({preventScroll:true});
 });
+function renderTens(animate=false) {
+  const tens=Math.floor(number/10)-added;
+  const hundreds=Math.floor(tens/10);
+  const exchanged=animate&&tens%10===9;
+  const holder=get('hundreds');
+  get('hundredsTray').hidden=hundreds===0;
+  holder.innerHTML=Array.from({length:hundreds},(_,i)=>{
+    const arrival='';
+    const rods=rodColors.map(color=>'<span class="hundred-ten" style="--rod:'+color+'"></span>').join('');
+    return '<span class="hundred'+arrival+'" role="img" aria-label="Une centaine composée de dix dizaines">'+rods+'</span>';
+  }).join('');
+  pieces('tens','block10',tens%10,exchanged?'arriving':'');
+  return exchanged;
+}
 let pdfRows=[];
 function newExercise() {
   const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
