@@ -87,7 +87,7 @@
 @media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
 .mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 </style>
-</head>
+<style>@media(pointer:coarse){#game #answer,#game .keypad button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game #answer{scroll-margin-block:20px}#game .keypad button{min-height:44px}}</style></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -198,18 +198,25 @@ function updateButtons() {
     ? 'Añade '+remaining+(remaining===1?' decena.':' decenas, una a una.')
     : crossed?'Cuenta las decenas y las unidades que quedan.':'Quitar una unidad to cross it out.';
 }
+const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+let savedStart=null,savedEnd=null;
+answer.addEventListener('select',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
+answer.addEventListener('click',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
+answer.addEventListener('input',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
 get('keypad').addEventListener('click',event=>{
   const key=event.target.closest('[data-digit]')?.dataset.digit;
   if(!key||answer.readOnly)return;
-  let start=answer.selectionStart??answer.value.length;
-  const end=answer.selectionEnd??start;
-  if(key==='erase'){
-    if(start===end)start=Math.max(0,start-1);
-    answer.setRangeText('',start,end,'end');
-  }else if(answer.value.length-(end-start)<answer.maxLength){
-    answer.setRangeText(key,start,end,'end');
-  }
-  answer.focus({preventScroll:true});
+  const old=answer.value;
+  let start=Math.min(old.length,savedStart??answer.selectionStart??old.length);
+  const end=Math.min(old.length,savedEnd??answer.selectionEnd??start);
+  let insert=key;
+  if(key==='erase'){insert='';if(start===end)start=Math.max(0,start-1);}
+  else if(old.length-(end-start)>=answer.maxLength)return;
+  answer.value=old.slice(0,start)+insert+old.slice(end);
+  savedStart=savedEnd=start+insert.length;
+  try{answer.setSelectionRange(savedStart,savedEnd)}catch(e){}
+  answer.dispatchEvent(new Event('input',{bubbles:true}));
+  if(!touchDevice())answer.focus({preventScroll:true});
 });
 function newExercise() {
   const candidates=startingNumbers.filter(n=>n!==number);
@@ -219,6 +226,7 @@ function newExercise() {
   complete=false;
   get('operation').textContent=number+' + '+addend+' =';
   answer.value='';
+  savedStart=savedEnd=null;
   answer.readOnly=false;
   get('keypad').hidden=false;
   get('check').hidden=false;
@@ -235,7 +243,7 @@ get('add').onclick=()=>{
   showFeedback();
   sound('tap');
   updateButtons();
-  if(get('add').disabled)get('remove').focus();
+  if(get('add').disabled){if(!touchDevice())get('remove').focus();}
 };
 get('remove').onclick=()=>{
   if(get('remove').disabled)return;
@@ -244,13 +252,13 @@ get('remove').onclick=()=>{
   showFeedback();
   sound('tap');
   updateButtons();
-  answer.focus();
+  if(!touchDevice())answer.focus();
 };
 get('exercise').onsubmit=event=>{
   event.preventDefault();
   if(complete)return;
   if(!crossed){showFeedback('Usa primero las decenas y las unidades.');return;}
-  if(!answer.value.trim()){showFeedback('Escribe el resultado en la casilla de arriba.');answer.focus();return;}
+  if(!answer.value.trim()){showFeedback('Escribe el resultado en la casilla de arriba.');if(!touchDevice())answer.focus();return;}
   if(!/^\d{1,2}$/.test(answer.value.trim())||Number(answer.value)!==number+addend){
     showFeedback('Inténtalo otra vez. No cuentes la unidad tachada.','bad');
     sound('bad');
@@ -265,14 +273,14 @@ get('exercise').onsubmit=event=>{
   updateButtons();
   get('check').hidden=true;
   get('next').hidden=false;
-  get('next').focus();
+  if(!touchDevice())get('next').focus();
 };
 buttons.forEach(button=>{button.onclick=()=>{
   addend=Number(button.dataset.add);
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   newExercise();
 };});
-get('next').onclick=()=>{newExercise();get('add').focus();};
+get('next').onclick=()=>{newExercise();if(!touchDevice())get('add').focus();};
 get('sound').onclick=()=>{
   muted=!muted;
   get('sound').textContent=muted?'♫ Sonido: desactivado':'♫ Sonido: activado';
