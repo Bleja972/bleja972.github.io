@@ -22,3 +22,5 @@ window.exportCalculCE1=function(title,items,options={}){
  w.focus();
 };
 })();
+/* Shared mental maths home navigation. */
+(function(){if(document.querySelector('script[data-mental-home-loader]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
