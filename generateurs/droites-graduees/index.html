@@ -48,6 +48,7 @@ button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5
   <div><label for="ticks">Graduations</label><select id="ticks"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option selected>11</option></select></div>
   <div><label for="max">Valeur max.</label><input id="max" type="number" min="10" value="1000"></div>
 </div>
+<div id="mixedSteps" hidden><label>Pas à mélanger sur la fiche</label><div id="stepChoices" style="display:flex;flex-wrap:wrap;gap:6px"></div><p class="help">Cochez plusieurs pas. Chaque pas compatible sera utilisé à tour de rôle dans un ordre aléatoire.</p></div>
 <div class="pair">
   <div><label for="count">Droites / page</label><select id="count"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>8</option></select></div>
   <div><label for="pages">Pages</label><input id="pages" type="number" min="1" max="20" value="1"></div>
@@ -82,11 +83,11 @@ let sheets=[], current=0;
 const rand=n=>Math.floor(Math.random()*n);
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
 function colorAt(i, base){ if(base==='bw') return '#222222'; if(base==='match') return null; return palettes.multi[i%palettes.multi.length]; }
-function setStepOptions(){ const cfg=levelCfg[$('level').value]; $('max').value=cfg.max; $('max').max=cfg.max; const prev=$('step').value; $('step').replaceChildren(...cfg.steps.map(v=>new Option(v,v))); $('step').value=cfg.steps.includes(+prev)?String(prev):String(cfg.steps.includes(10)&&$('level').value!=='CP'?10:1); }
+function setStepOptions(){ const cfg=levelCfg[$('level').value]; $('max').value=cfg.max; $('max').max=cfg.max; const prev=$('step').value; $('step').replaceChildren(...cfg.steps.map(v=>new Option(v,v)),new Option('Pas mélangés','mixed')); $('step').value=prev==='mixed'?'mixed':cfg.steps.includes(+prev)?String(prev):String(cfg.steps.includes(10)&&$('level').value!=='CP'?10:1); $('stepChoices').replaceChildren(...cfg.steps.map(v=>{const label=document.createElement('label'),input=document.createElement('input'); input.type='checkbox';input.value=v;input.checked=true;input.onchange=generate;label.className='check';label.style.margin='0';label.append(input,' '+v);return label;})); }
 function instruction(mode){ return mode==='complete'?'Complète les nombres manquants.': mode==='place'?'Place les nombres sur la droite graduée.': mode==='stepmystery'?'Trouve le pas de graduation.':'Complète librement la droite graduée.'; }
 function pickStart(step,tickCount,max){ const span=step*(tickCount-1); return rand(Math.floor((max-span)/step)+1)*step; }
 function choose(arr,k){ let a=arr.slice(); let out=[]; while(out.length<k&&a.length){ out.push(a.splice(rand(a.length),1)[0]); } return out.sort((x,y)=>x-y); }
-function buildExercise(cfg){ const tickCount=+$('ticks').value, step=+$('step').value, max=cfg.max; const start=cfg.mode==='blank'?0:pickStart(step,tickCount,max); const values=Array.from({length:tickCount},(_,i)=>start+i*step); const indices=values.map((_,i)=>i);
+function buildExercise(cfg){ const tickCount=+$('ticks').value, step=cfg.step, max=cfg.max; const start=cfg.mode==='blank'?0:pickStart(step,tickCount,max); const values=Array.from({length:tickCount},(_,i)=>start+i*step); const indices=values.map((_,i)=>i);
  if(cfg.mode==='blank') return {mode:'blank',step,start,values,show:[],boxes:[],targets:[],baseColor:cfg.baseColor};
  if(cfg.mode==='complete'){
    const visible=[0,Math.floor((tickCount-1)/2),tickCount-1];
@@ -106,12 +107,13 @@ function generate(){
   const cfg={level:$('level').value,mode:$('mode').value,step:+$('step').value,palette:$('palette').value,title:$('title').value||'Les droites graduées'};
   const p=Math.max(1,Math.min(20,Math.floor(+$('pages').value||1))), n=+$('count').value; $('pages').value=p;
   cfg.max=Math.max(1,Math.min(levelCfg[cfg.level].max,Math.floor(+$('max').value||levelCfg[cfg.level].max))); $('max').value=cfg.max;
-  if(cfg.step*(+$('ticks').value-1)>cfg.max){sheets=[]; $('preview').replaceChildren(); $('pageLabel').textContent='Réglages incompatibles'; for(let id of ['pdf','print','prev','next']) $(id).disabled=true; status('Le pas et le nombre de graduations dépassent la valeur maximale. Réduis le pas ou le nombre de graduations.',true);return;}
+  const mixed=$('step').value==='mixed'; $('mixedSteps').hidden=!mixed; const selected=mixed?Array.from($('stepChoices').querySelectorAll('input:checked'),el=>+el.value):[cfg.step]; const steps=selected.filter(v=>v>0&&v*(+$('ticks').value-1)<=cfg.max); const excluded=selected.filter(v=>!steps.includes(v));
+  if(!steps.length){sheets=[]; $('preview').replaceChildren(); $('pageLabel').textContent='Réglages incompatibles'; for(let id of ['pdf','print','prev','next']) $(id).disabled=true; status('Choisissez au moins un pas compatible avec la valeur maximale et le nombre de graduations.',true);return;}
   let all=[];
-  for(let i=0;i<p*n;i++) all.push(buildExercise({mode:cfg.mode,baseColor:cfg.palette,max:cfg.max}));
+  let bag=[]; for(let i=0;i<p*n;i++){if(!bag.length)bag=choose(steps,steps.length).slice(); const step=bag.splice(rand(bag.length),1)[0]; all.push(buildExercise({mode:cfg.mode,baseColor:cfg.palette,max:cfg.max,step}));}
   sheets=Array.from({length:p},(_,i)=>({title:cfg.title,level:cfg.level,mode:cfg.mode,palette:cfg.palette,items:all.slice(i*n,(i+1)*n),page:i+1,total:p,answer:false}));
   if($('answer').checked && cfg.mode!=='blank') sheets.push(...sheets.map(s=>({...s,answer:true,page:s.page,total:s.total})));
-  current=0; $('pdf').disabled=$('print').disabled=false; render(); status(n*p+' exercice(s) généré(s)'+($('answer').checked&&cfg.mode!=='blank'?' + corrigés':''));
+  current=0; $('pdf').disabled=$('print').disabled=false; render(); status(n*p+' exercice(s) généré(s)'+($('answer').checked&&cfg.mode!=='blank'?' + corrigés':'')+(mixed?' • Pas : '+steps.join(', '):'')+(excluded.length?' • Pas incompatibles écartés : '+excluded.join(', '):''));
 }
 function status(msg,err=false){ $('status').textContent=msg; $('status').className=err?'error':''; }
 function scene(s){
