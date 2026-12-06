@@ -1,0 +1,94 @@
+name: Captures WebP des générateurs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/generator-webp-previews.yml'
+permissions:
+  contents: write
+concurrency:
+  group: generator-webp-previews
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capturer les trois générateurs prioritaires
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import subprocess, sys, re, io
+          root=Path.cwd()
+          slugs=['calculs-poses-seyes','droites-graduees','conversions-mesures']
+          target=root/'generateurs'/'captures'
+          target.mkdir(exist_ok=True)
+          server=subprocess.Popen([sys.executable,'-m','http.server','8765','--bind','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+          try:
+            with sync_playwright() as p:
+              browser=p.chromium.launch(args=['--no-sandbox'])
+              for slug in slugs:
+                page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
+                errors=[]
+                page.on('pageerror',lambda e: errors.append(str(e)))
+                page.goto('http://127.0.0.1:8765/generateurs/'+slug+'/',wait_until='load')
+                page.locator('#preview svg').first.wait_for(state='visible',timeout=15000)
+                page.evaluate('document.fonts.ready')
+                if errors:
+                  raise RuntimeError(slug+': '+str(errors))
+                raw=page.screenshot(animations='disabled')
+                im=Image.open(io.BytesIO(raw)).convert('RGB')
+                im.save(target/(slug+'.webp'),'WEBP',quality=86,method=6)
+                with Image.open(target/(slug+'.webp')) as check:
+                  assert check.format=='WEBP' and check.size==(1440,1000)
+                print(slug, (target/(slug+'.webp')).stat().st_size)
+                page.close()
+              browser.close()
+          finally:
+            server.terminate()
+            server.wait()
+          PY
+      - name: Ajouter les captures au catalogue
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, html
+          p=Path('generateurs/index.html')
+          s=p.read_text()
+          for slug,title in [('calculs-poses-seyes','Calculs posés sur quadrillage Seyès'),('droites-graduees','Droites graduées'),('conversions-mesures','Conversions de mesures')]:
+            url='/generateurs/'+slug+'/'
+            image='/generateurs/captures/'+slug+'.webp'
+            def insert(m):
+              c=m.group(0)
+              if 'href="'+url+'"' not in c or image in c: return c
+              img='<a class="capture-link" href="'+url+'"><img class="generator-capture" src="'+image+'" alt="'+html.escape('Capture du générateur '+title+' avec aperçu de la fiche')+'" width="1440" height="1000" loading="lazy" decoding="async"></a>'
+              return re.sub(r'^(<[^>]+>)',lambda x:x[1]+img,c,count=1)
+            s=re.sub(r'<article data-levels="[^"]+">.*?</article>',insert,s,flags=re.S)
+            s=re.sub(r'<div class="featured-card"[^>]*>.*?</div>',insert,s,flags=re.S)
+            assert s.count('src="'+image+'"')==2,slug
+          if '/* generator-webp */' not in s:
+            s=s.replace('</style>','/* generator-webp */ .capture-link{display:block;margin:0 0 12px}.generator-capture{display:block;width:100%;height:auto;aspect-ratio:1440/1000;object-fit:contain;background:#080b12;border-radius:8px;border:1px solid #39465f}</style>',1)
+          assert len(re.findall(r'<article data-levels=',s))==100
+          p.write_text(s)
+          PY
+      - name: Publier les captures
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generateurs/captures/calculs-poses-seyes.webp generateurs/captures/droites-graduees.webp generateurs/captures/conversions-mesures.webp generateurs/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Ajouter les véritables captures WebP des générateurs prioritaires"
+          git pull --rebase origin main
+          git push origin HEAD:main
