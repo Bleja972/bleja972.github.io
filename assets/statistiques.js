@@ -73,3 +73,6 @@ document.querySelectorAll("[data-counter-path]").forEach(async function(el) {
 
 /* Boutons de partage des jeux. */
 (()=>{if(document.querySelector('script[data-bleja-share]'))return;const s=document.createElement('script');s.src='/assets/partager-jeu.js?v=share-v1';s.dataset.blejaShare='';s.defer=true;document.head.append(s)})();
+
+/* Shared game home navigation; the helper filters game routes. */
+(function(){if(document.querySelector('script[data-mental-home-loader],script[src*="/assets/mental-home.js"]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206-all';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
