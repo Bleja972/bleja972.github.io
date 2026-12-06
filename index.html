@@ -49,7 +49,20 @@
     #hero-title{font-size:clamp(2rem,4.15vw,3.85rem);line-height:1.06;letter-spacing:-.045em;max-width:23ch;text-wrap:balance}
     @media(max-width:600px){#hero-title{font-size:clamp(1.9rem,7.2vw,2.8rem)}}
   </style>
-<style>.home-domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 24px}.home-domain{background:#080b13;border:2px solid var(--domain-color);border-radius:14px;padding:16px;min-width:0}.home-domain h3{color:var(--domain-color);font-size:1.05rem;margin:0 0 12px}.home-domain-levels{display:flex;flex-wrap:wrap;gap:8px}.home-domain-levels a{border:1px solid var(--domain-color);border-radius:7px;padding:7px 10px;color:#fff;text-decoration:none;font-weight:700}.home-domain-levels a:hover,.home-domain-levels a:focus-visible{background:var(--domain-color);color:#080b13}</style><script>(function(){var p=new URLSearchParams(location.search);var keys=['niveau','matiere','domaine','competence','q','tri','collection','aide','patrimoine'];if(!p.has('lang')&&(location.hash==='#catalogue'||keys.some(function(k){return p.has(k)}))){location.replace('/catalogue/'+location.search+'#catalogue');}}());</script></head>
+<style>.home-domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 24px}.home-domain{background:#080b13;border:2px solid var(--domain-color);border-radius:14px;padding:16px;min-width:0}.home-domain h3{color:var(--domain-color);font-size:1.05rem;margin:0 0 12px}.home-domain-levels{display:flex;flex-wrap:wrap;gap:8px}.home-domain-levels a{border:1px solid var(--domain-color);border-radius:7px;padding:7px 10px;color:#fff;text-decoration:none;font-weight:700}.home-domain-levels a:hover,.home-domain-levels a:focus-visible{background:var(--domain-color);color:#080b13}</style><script>(function(){var p=new URLSearchParams(location.search);var keys=['niveau','matiere','domaine','competence','q','tri','collection','aide','patrimoine'];if(!p.has('lang')&&(location.hash==='#catalogue'||keys.some(function(k){return p.has(k)}))){location.replace('/catalogue/'+location.search+'#catalogue');}}());</script><style>
+#home-generators{margin:24px 0;padding:clamp(16px,2.4vw,25px);border:1px solid #4d94cf;border-radius:20px;background:linear-gradient(120deg,#10233b,#11192e);color:#f5f8ff;box-shadow:0 10px 24px #0003}
+#home-generators .gen-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#home-generators h2{margin:4px 0 7px;font-size:clamp(1.3rem,2.1vw,1.8rem);color:#fff}
+#home-generators .gen-kicker{margin:0;color:#83d9ff;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+#home-generators p{margin:0;color:#d2e3fa;line-height:1.55}
+#home-generators .gen-all{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;background:#1768c4;border:1px solid #83c6ff;color:#fff;text-decoration:none;font-weight:800}
+#home-generators .gen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#home-generators .gen-item{display:flex;align-items:center;gap:10px;min-width:0;padding:8px;border:1px solid #395d83;border-radius:12px;background:#0a1427;color:#fff;text-decoration:none;font-size:.9rem;font-weight:750}
+#home-generators .gen-item img{width:clamp(64px,8vw,108px);height:auto;aspect-ratio:1440/1000;object-fit:cover;border-radius:7px;flex-shrink:0}
+#home-generators a:hover{filter:brightness(1.15)}#home-generators a:focus-visible{outline:3px solid #f9d56d;outline-offset:3px}
+@media(max-width:700px){#home-generators .gen-grid{grid-template-columns:1fr}#home-generators .gen-item img{width:86px}#home-generators .gen-all{width:100%}}
+</style>
+</head>
 <body class="site-home">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5L12 21l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
@@ -113,6 +126,14 @@
           </a>
         </div>
       </section>
+
+      <section id="home-generators" aria-labelledby="home-generators-title">
+<div class="gen-head"><div><p class="gen-kicker">Espace enseignants</p><h2 id="home-generators-title">Générateurs gratuits de fiches à imprimer</h2><p>Créez vos exercices personnalisés du CP au CM2, sans inscription. PDF A4 et corrigés selon l’activité.</p></div><a class="gen-all" href="/generateurs/" data-goatcounter-click="accueil-generateurs" data-goatcounter-title="Accueil : tous les générateurs">Voir tous les générateurs →</a></div>
+<div class="gen-grid" aria-label="Générateurs incontournables">
+<a class="gen-item" href="/generateurs/calculs-poses-seyes/" data-goatcounter-click="accueil-generateur-calculs-poses-seyes"><img src="/generateurs/captures/calculs-poses-seyes.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Calculs posés sur Seyès</span></a>
+<a class="gen-item" href="/generateurs/droites-graduees/" data-goatcounter-click="accueil-generateur-droites-graduees"><img src="/generateurs/captures/droites-graduees.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Droites graduées</span></a>
+<a class="gen-item" href="/generateurs/conversions-mesures/" data-goatcounter-click="accueil-generateur-conversions-mesures"><img src="/generateurs/captures/conversions-mesures.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Conversions de mesures</span></a>
+</div></section>
 
       <section class="level-section" aria-labelledby="level-title">
         <div class="level-heading">
