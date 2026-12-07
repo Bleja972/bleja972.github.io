@@ -1,0 +1,71 @@
+name: Captures WebP comparaison et rangement CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-comparer-ranger-ordonner-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester et capturer les trois missions
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, pathlib, io
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          jobs=[
+              ('arcade-comparer-nombres-ce1','comparer-deux-nombres-ce1','jeu-32',2),
+              ('arcade-ranger-nombres-ce1','ranger-des-nombres-ce1','jeu-33',3),
+              ('arcade-ordonner-nombres-ce1','ordonner-les-nombres-ce1','jeu-46',1)
+          ]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug,filename,legacy,mission in jobs:
+                  page=browser.new_page(viewport={'width':1366,'height':900},device_scale_factor=1)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8765/jeux/'+slug+'/',wait_until='domcontentloaded')
+                  assert page.locator('#seqList button').count()==6
+                  page.locator('#seqList button').nth(mission).click()
+                  for q in range(2):
+                      indices=page.evaluate('expected.map(v=>options.indexOf(v))')
+                      assert all(i>=0 for i in indices)
+                      for i in indices:
+                          page.locator('#fields .choice').nth(i).click()
+                      page.locator('#verify').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text()
+                      if q==0:
+                          page.locator('#next').click()
+                  assert page.locator('#problem.good').is_visible()
+                  assert not errors,errors
+                  page.wait_for_timeout(750)
+                  page.evaluate('window.scrollTo(0,0)')
+                  img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                  dest=root/(filename+'.webp')
+                  img.save(dest,'WEBP',quality=90,method=6)
+                  (root/(legacy+'.webp')).write_bytes(dest.read_bytes())
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les six fichiers WebP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/{jeu-32,jeu-33,jeu-46,comparer-deux-nombres-ce1,ranger-des-nombres-ce1,ordonner-les-nombres-ce1}.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les captures des trois missions CE1 en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
