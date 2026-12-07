@@ -1,0 +1,61 @@
+name: Capture WebP multiplications cachées CE2 CM1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-multiplications-cachees.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture réelle en cours de partie
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io
+          target = Path('assets/catalogue-v2/captures/multiplications-cachees-ce2-cm1.webp')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 960, "height": 1050}, device_scale_factor=1)
+              page.route('https://**/*', lambda route: route.abort())
+              page.goto(Path('jeux/mission-cm23-ce2/index.html').resolve().as_uri())
+              page.wait_for_selector('#grid button:nth-child(81)')
+              for i in [2,1,0]:
+                  page.locator('#grid button').nth(i).click()
+              assert page.locator('#grid button.good').count() == 3
+              assert '/20' in page.locator('#score').inner_text()
+              png = page.locator('main').screenshot()
+              browser.close()
+          Image.open(io.BytesIO(png)).convert('RGB').save(target, 'WEBP', quality=88, method=6)
+          PY
+      - name: Publier la capture et les deux cartes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          src='/assets/catalogue-v2/captures/multiplications-cachees-ce2-cm1.webp'
+          for level in ('ce2','cm1'):
+              p=Path(f'parcours/calcul-mental-{level}/index.html')
+              s=p.read_text()
+              if src not in s:
+                  old='<article class="parcours-card"><div class="parcours-card-body"><h3><a href="/jeux/mission-cm23-ce2/">' if level=='ce2' else '<article><div class="body"><h3><a href="/jeux/mission-cm23-ce2/">'
+                  assert old in s, level
+                  img=f'<img src="{src}" alt="Grille de multiplications cachées en pleine partie, contours néon multicolores et égalité validée en vert." loading="lazy">'
+                  anchor='<div class="parcours-card-body">' if level=='ce2' else '<div class="body">'
+                  s=s.replace(old,old.replace(anchor,img+anchor),1)
+                  p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/multiplications-cachees-ce2-cm1.webp parcours/calcul-mental-ce2/index.html parcours/calcul-mental-cm1/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publier la capture WebP réelle des multiplications cachées CE2 CM1"
+          git pull --rebase origin main
+          git push origin HEAD:main
