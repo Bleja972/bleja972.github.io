@@ -52,6 +52,10 @@ jobs:
               bbox=cut.getbbox()
               assert bbox and np.count_nonzero(alpha)>0.02*alpha.size,item['name']
               cut=cut.crop(bbox)
+              # Retain transparent padding even for rectangular objects.
+              padded=Image.new('RGBA',(cut.width+8,cut.height+8),(0,0,0,0))
+              padded.paste(cut,(4,4))
+              cut=padded
               out=io.BytesIO()
               cut.save(out,'WEBP',lossless=True)
               item['image']='data:image/webp;base64,'+base64.b64encode(out.getvalue()).decode()
@@ -78,6 +82,8 @@ jobs:
               for src in imgs:
                   im=Image.open(io.BytesIO(base64.b64decode(src.split(',',1)[1])))
                   assert im.mode=='RGBA',im.mode
+                  assert im.getchannel('A').getextrema()[0]==0
+                  assert im.getchannel('A').getextrema()[1]>0
               page.locator('#seqList button').nth(5).click()
               for i in range(36):
                   page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
