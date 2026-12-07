@@ -1,0 +1,59 @@
+name: Capture réelle WebP du calcul mental CP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-calcul-mental-cp-reel.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capturer le jeu en cours
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import pathlib, io, threading, functools
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          root=pathlib.Path('.').resolve()
+          server=ThreadingHTTPServer(('127.0.0.1',8765),functools.partial(SimpleHTTPRequestHandler,directory=str(root)))
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':1000},device_scale_factor=1)
+              page.goto('http://127.0.0.1:8765/jeux/calcul-mental-cp/',wait_until='domcontentloaded')
+              page.locator('#levels button').first.click()
+              for i in range(2):
+                  answer=page.evaluate('questions[current].answer')
+                  page.locator('#answer').fill(str(answer))
+                  page.locator('#validate').click()
+              assert page.locator('#play').is_visible()
+              assert not page.locator('#home').is_visible()
+              assert page.locator('#count').inner_text().startswith('3 /')
+              assert page.locator('#equation').inner_text().strip()
+              page.wait_for_timeout(350)
+              page.evaluate('window.scrollTo(0,0)')
+              out=root/'assets/catalogue-v2/captures'
+              im=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+              im.save(out/'calcul-mental-cp.webp','WEBP',quality=90,method=6)
+              (out/'jeu-28.webp').write_bytes((out/'calcul-mental-cp.webp').read_bytes())
+              browser.close()
+          server.shutdown()
+          PY
+      - name: Publier les miniatures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/calcul-mental-cp.webp assets/catalogue-v2/captures/jeu-28.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser la capture réelle du calcul mental CP en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
