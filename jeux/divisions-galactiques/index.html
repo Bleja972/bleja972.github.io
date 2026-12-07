@@ -1,7 +1,9 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Divisions CE1 par 2, 3, 4, 5 et 10 – Jeu interactif</title><meta name="description" content="Révise les divisions par 2, 3, 4, 5 et 10 dans un vaisseau spatial. Entraîne-toi avec ou sans chrono et utilise l’aide par la multiplication."><link rel="canonical" href="https://bleja972.github.io/jeux/divisions-galactiques/"><style id="decouvrir-autre-jeu-style">.decouvrir-autre-jeu{margin:20px 0 8px;padding:16px;border:2px solid #cde9dc;border-radius:16px;background:#f0faf3;color:#163f31;text-align:center;font-family:Arial,sans-serif}.decouvrir-autre-jeu strong{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}.decouvrir-autre-jeu span{display:block;font-size:15px;margin-bottom:11px}.decouvrir-autre-jeu a{display:inline-block;background:#f9bb3d!important;color:#332300!important;border:2px solid #b97b10;border-radius:11px;padding:10px 15px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #ac750f}.decouvrir-autre-jeu a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}[data-end]>.panel{max-height:95%;overflow-y:auto}</style><script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><style id="galactic-earth-original">
-#divisions-galactiques-v1 .earth-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;z-index:0}
+#divisions-galactiques-v1 .scene{isolation:isolate}
+#divisions-galactiques-v1 .earth-motion{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:center;pointer-events:none;z-index:1!important;display:block}
+#divisions-galactiques-v1 .shade{z-index:2}
 @media(max-width:600px){#divisions-galactiques-v1 .earth-motion{object-position:left center}}
-@media(prefers-reduced-motion:reduce){#divisions-galactiques-v1 .earth-motion{display:none}}
+@media(prefers-reduced-motion:reduce){#divisions-galactiques-v1 .earth-motion{display:none!important}}
 </style></head><body style="margin:0;background:#173d31" class="mission-unified mission-themed"><div class="horizontal-tools"><button id="horizontal-toggle" type="button" aria-pressed="false">↻ Affichage horizontal</button><p id="horizontal-status" role="status" aria-live="polite" hidden></p></div><div id="divisions-galactiques-v1" class="mission-scene">
 <style>
 @scope (#divisions-galactiques-v1){
@@ -58,29 +60,30 @@ input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').sl
 </script></div>
 <p style="text-align:center;font:16px Arial,sans-serif"><a href="/" style="color:#fff0bd">← Tous les jeux du blog</a></p><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/jeux-conseilles.js?v=parcours-20261104" data-recommendations="{&quot;selector&quot;: &quot;[data-end] .panel&quot;, &quot;games&quot;: [{&quot;url&quot;: &quot;https://bleja972.github.io/jeux/dino-calculs/&quot;, &quot;title&quot;: &quot;Dino Calculs — Multiplications et divisions&quot;}, {&quot;url&quot;: &quot;https://bleja972.github.io/jeux/chronomaths-enchantes-ce1/&quot;, &quot;title&quot;: &quot;Chronomaths enchantés CE1&quot;}, {&quot;url&quot;: &quot;/competences/mental/?niveau=CE1#catalogue&quot;, &quot;title&quot;: &quot;Tous les jeux de Calcul mental · CE1&quot;}]}"></script><script id="galactic-earth-original-animation">
 (function(){
-const canvas=document.querySelector('#divisions-galactiques-v1 .earth-motion');
-if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const ctx=canvas.getContext('2d'),img=new Image();if(!ctx)return;
-img.onload=function(){
+ const canvas=document.querySelector('#divisions-galactiques-v1 .earth-motion');if(!canvas)return;
+ const ctx=canvas.getContext('2d'),img=new Image();if(!ctx)return;
+ img.onload=function(){
  const w=img.naturalWidth,h=img.naturalHeight;canvas.width=w;canvas.height=h;
  const mask=document.createElement('canvas'),layer=document.createElement('canvas');mask.width=layer.width=w;mask.height=layer.height=h;
  const mc=mask.getContext('2d'),lc=layer.getContext('2d');if(!mc||!lc)return;
- // Keep the alien, cockpit, horizon glow and stars completely stationary.
- mc.save();mc.scale(w/1280,h/854);mc.filter='blur(12px)';mc.fillStyle='#fff';mc.beginPath();
- mc.moveTo(350,327);mc.bezierCurveTo(590,352,835,420,1080,505);mc.lineTo(1080,539);mc.lineTo(350,542);mc.closePath();mc.fill();mc.restore();
- let last=0;
+ mc.save();mc.scale(w/1280,h/854);mc.filter='blur(8px)';mc.fillStyle='#fff';mc.beginPath();
+ mc.moveTo(350,338);mc.bezierCurveTo(600,365,850,435,1090,515);mc.lineTo(1090,543);mc.lineTo(350,543);mc.closePath();mc.fill();mc.restore();
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');let last=-100,start=null;
  function frame(now){
-  if(!document.hidden&&now-last>70){
-   last=now;const p=(now/42000)%1,shift=55*w/1280;
-   lc.clearRect(0,0,w,h);lc.globalCompositeOperation='source-over';lc.globalAlpha=1;
-   lc.drawImage(img,-p*shift,0,w,h);
-   lc.globalAlpha=p;lc.drawImage(img,(1-p)*shift,0,w,h);lc.globalAlpha=1;
-   lc.globalCompositeOperation='destination-in';lc.drawImage(mask,0,0);lc.globalCompositeOperation='source-over';
-   ctx.clearRect(0,0,w,h);ctx.drawImage(layer,0,0);
-  }
-  requestAnimationFrame(frame);
+ if(start===null)start=now;
+ if(!document.hidden&&!motion.matches&&now-last>45){
+ last=now;const p=((now-start)/10000)%1,shift=150*w/1280;
+ lc.clearRect(0,0,w,h);lc.globalCompositeOperation='source-over';lc.globalAlpha=1;
+ // Stretch the source vertically toward the horizon so that stars and cockpit never enter the moving surface.
+ const sx=w*0.27,sy=h*0.45,sw=w*0.62,sh=h*0.18;
+ lc.drawImage(img,sx,sy,sw,sh,w*0.22-p*shift,h*0.37,w*0.72,h*0.29);
+ lc.globalAlpha=p;lc.drawImage(img,sx,sy,sw,sh,w*0.22+(1-p)*shift,h*0.37,w*0.72,h*0.29);lc.globalAlpha=1;
+ lc.globalCompositeOperation='destination-in';lc.drawImage(mask,0,0);lc.globalCompositeOperation='source-over';
+ ctx.clearRect(0,0,w,h);ctx.drawImage(layer,0,0);canvas.dataset.animation='active';
  }
  requestAnimationFrame(frame);
-};img.src='/assets/divisions-galactiques/espace.webp';
+ }
+ requestAnimationFrame(frame);
+ };img.src='/assets/divisions-galactiques/espace.webp';
 })();
 </script></body></html>
