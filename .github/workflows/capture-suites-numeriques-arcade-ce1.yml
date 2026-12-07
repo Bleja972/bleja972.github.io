@@ -1,0 +1,76 @@
+name: Captures WebP des suites numériques CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-suites-numeriques-arcade-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester les six missions de chaque jeu et capturer
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, pathlib, io
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          jobs=[('arcade-compter-plusieurs-facons-ce1','compter-de-plusieurs-facons-ce1','jeu-36',3),('arcade-completer-suites-ce1','completer-des-suites-ce1','jeu-39',5),('arcade-suites-nombres-ce1','suites-de-nombres-ce1','jeu-44',2)]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug,filename,legacy,capture_mission in jobs:
+                  page=browser.new_page(viewport={'width':1366,'height':900})
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8765/jeux/'+slug+'/',wait_until='domcontentloaded')
+                  assert page.locator('#seqList button').count()==6
+                  for mission in range(6):
+                      page.locator('#seqList button').nth(mission).click()
+                      for q in range(2):
+                          expected=page.evaluate('expected.slice()')
+                          assert len(expected)>0
+                          assert page.locator('.response').count()==len(expected)
+                          assert all(0<=v<=1000 for v in expected)
+                          for i,v in enumerate(expected):
+                              page.locator('.response').nth(i).fill(str(v))
+                          page.locator('#verify').click()
+                          assert 'Bravo' in page.locator('#feedback').inner_text(),(slug,mission,q,errors)
+                          if q==0:
+                              page.locator('#next').click()
+                      assert not errors,errors
+                  page.locator('#seqList button').nth(capture_mission).click()
+                  for q in range(2):
+                      for i,v in enumerate(page.evaluate('expected.slice()')):
+                          page.locator('.response').nth(i).fill(str(v))
+                      page.locator('#verify').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text()
+                      if q==0: page.locator('#next').click()
+                  page.wait_for_timeout(750)
+                  page.evaluate('window.scrollTo(0,0)')
+                  img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                  dest=root/(filename+'.webp')
+                  img.save(dest,'WEBP',quality=90,method=6)
+                  (root/(legacy+'.webp')).write_bytes(dest.read_bytes())
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les six captures WebP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/{jeu-36,jeu-39,jeu-44,compter-de-plusieurs-facons-ce1,completer-des-suites-ce1,suites-de-nombres-ce1}.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les captures des trois missions de suites numériques CE1"
+          git pull --rebase origin main
+          git push origin HEAD:main
