@@ -1,0 +1,83 @@
+name: Captures WebP des quatre missions de numération CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-quatre-missions-numeration-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester et capturer les vrais jeux en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, pathlib, io
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          jobs=[
+              ('arcade-representations-nombres-ce1','les-representations-des-nombres-ce1','jeu-45',2),
+              ('arcade-composer-decomposer-ce1','composer-et-decomposer-ce1','jeu-37',2),
+              ('arcade-decomposer-nombre-ce1','decomposer-un-nombre-ce1','jeu-42',3),
+              ('arcade-recomposer-nombre-ce1','recomposer-un-nombre-ce1','jeu-43',2)
+          ]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug,filename,legacy,mission in jobs:
+                  page=browser.new_page(viewport={'width':1366,'height':900},device_scale_factor=1)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8765/jeux/'+slug+'/',wait_until='domcontentloaded')
+                  assert page.locator('#seqList button').count()==6
+                  if legacy in ('jeu-37','jeu-42'):
+                      page.locator('#seqList button').nth(0).click()
+                      if legacy=='jeu-37':
+                          page.locator('#answer').fill(page.evaluate('expected[0]'))
+                          page.locator('#verify').click()
+                          page.locator('#next').click()
+                      assert page.locator('.response').count()==2
+                      assert 'Centaines' not in page.locator('#fields').inner_text()
+                  page.locator('#seqList button').nth(mission).click()
+                  for q in range(2):
+                      if page.locator('.choice').count():
+                          i=page.evaluate('options.indexOf(Number(expected[0]))')
+                          assert i>=0
+                          page.locator('.choice').nth(i).click()
+                      else:
+                          for i,v in enumerate(page.evaluate('expected')):
+                              page.locator('.response').nth(i).fill(v)
+                      page.locator('#verify').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text()
+                      if q==0:
+                          page.locator('#next').click()
+                  assert page.locator('#problem.good').is_visible()
+                  assert not errors,errors
+                  page.wait_for_timeout(750)
+                  page.evaluate('window.scrollTo(0,0)')
+                  img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                  dest=root/(filename+'.webp')
+                  img.save(dest,'WEBP',quality=90,method=6)
+                  (root/(legacy+'.webp')).write_bytes(dest.read_bytes())
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les huit fichiers WebP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/{jeu-37,jeu-42,jeu-43,jeu-45,les-representations-des-nombres-ce1,composer-et-decomposer-ce1,decomposer-un-nombre-ce1,recomposer-un-nombre-ce1}.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les captures réelles des quatre missions CE1"
+          git pull --rebase origin main
+          git push origin HEAD:main
