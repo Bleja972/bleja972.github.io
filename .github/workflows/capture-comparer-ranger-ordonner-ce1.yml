@@ -40,6 +40,7 @@ jobs:
                   page.goto('http://127.0.0.1:8765/jeux/'+slug+'/',wait_until='domcontentloaded')
                   assert page.locator('#seqList button').count()==6
                   page.locator('#seqList button').nth(mission).click()
+                  page.wait_for_function("document.querySelector('#seqHud').textContent.startsWith('"+str(mission+1)+" /') && [...document.querySelectorAll('#fields .choice')].map(b=>b.textContent).join('|')===options.join('|')",timeout=5000)
                   for q in range(2):
                       indices=page.evaluate('expected.map(v=>options.indexOf(v))')
                       assert all(i>=0 for i in indices)
