@@ -1,0 +1,61 @@
+name: Capture WebP des doubles CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-doubles-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capturer le vrai jeu en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io, pathlib, re
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':768},device_scale_factor=1)
+              page.goto('https://bleja972.github.io/doubles2/',wait_until='domcontentloaded',timeout=60000)
+              page.locator('#skillsMenu button').click(timeout=30000)
+              fields=page.locator('#calcGrid input.answer')
+              assert fields.count()==5
+              for i in range(3):
+                  field=fields.nth(i)
+                  expr=field.locator('..').locator('.expr').inner_text()
+                  nums=list(map(int,re.findall(r'\d+',expr)))
+                  assert len(nums)==2 and nums[0]==nums[1],expr
+                  field.fill(str(sum(nums)))
+              assert page.locator('#gamePage').is_visible()
+              assert not page.locator('#menuPage').is_visible()
+              page.wait_for_timeout(1200)
+              page.evaluate('window.scrollTo(0,0)')
+              # Crop the genuine gameplay area to avoid excessive blank space.
+              box=page.locator('.app').bounding_box()
+              game=page.locator('#gamePage').bounding_box()
+              clip={'x':max(0,box['x']),'y':max(0,game['y']-12),'width':box['width'],'height':min(game['height']+24,768-game['y']+12)}
+              shot=page.screenshot(clip=clip,animations='disabled')
+              im=Image.open(io.BytesIO(shot)).convert('RGB')
+              im.save(root/'jeu-55.webp','WEBP',quality=90,method=6)
+              (root/'les-doubles-cp-ce1-ce2.webp').write_bytes((root/'jeu-55.webp').read_bytes())
+              browser.close()
+          PY
+      - name: Publier les deux références
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/jeu-55.webp assets/catalogue-v2/captures/les-doubles-cp-ce1-ce2.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les miniatures des doubles en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
