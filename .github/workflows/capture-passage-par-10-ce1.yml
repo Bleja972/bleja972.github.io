@@ -1,0 +1,56 @@
+name: Capture WebP des additions avec passage par 10 CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-passage-par-10-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture réelle en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io, pathlib
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':768},device_scale_factor=1)
+              page.goto('https://bleja972.github.io/passage_par_10/',wait_until='load',timeout=60000)
+              page.locator('#skillsMenu button').click(timeout=30000)
+              fields=page.locator('#calcGrid input.answer')
+              assert fields.count()==5
+              for i in range(3):
+                  answer=page.evaluate('(i) => exercises[i].answer',i)
+                  fields.nth(i).fill(str(answer))
+              assert page.locator('#gamePage').is_visible()
+              assert not page.locator('#menuPage').is_visible()
+              page.wait_for_timeout(1200)
+              page.evaluate('window.scrollTo(0,0)')
+              box=page.locator('#gamePage').bounding_box()
+              assert box and box['height']>100
+              shot=page.locator('#gamePage').screenshot(animations='disabled')
+              im=Image.open(io.BytesIO(shot)).convert('RGB')
+              im.save(root/'jeu-53.webp','WEBP',quality=90,method=6)
+              (root/'additions-avec-passage-par-10-cp-ce1-ce2.webp').write_bytes((root/'jeu-53.webp').read_bytes())
+              browser.close()
+          PY
+      - name: Publier les miniatures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/jeu-53.webp assets/catalogue-v2/captures/additions-avec-passage-par-10-cp-ce1-ce2.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les additions avec passage par 10 en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
