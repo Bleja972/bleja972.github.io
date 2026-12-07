@@ -1,0 +1,62 @@
+name: Captures WebP des missions lire et dictée CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-missions-lire-dictee-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Captures réelles des nouvelles missions
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io, pathlib, threading, functools
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for folder, slug, legacy in [('lire_nombres','lire-et-ecrire-les-nombres-ce1','jeu-34'),('dictee_nombres','dictee-de-nombres-ce1','jeu-35')]:
+                  page=browser.new_page(viewport={'width':1366,'height':900},device_scale_factor=1)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8765/'+folder+'/',wait_until='domcontentloaded')
+                  page.locator('#seqList button').nth(2).click()
+                  page.locator('#answer').fill(page.evaluate('String(questions[idx].n)'))
+                  page.locator('#verify').click()
+                  assert 'Bravo' in page.locator('#feedback').inner_text()
+                  page.locator('#next').click()
+                  page.locator('#answer').fill(page.evaluate('questions[idx].letters ? words(questions[idx].n) : String(questions[idx].n)'))
+                  page.locator('#verify').click()
+                  assert 'Bravo' in page.locator('#feedback').inner_text()
+                  assert not errors,errors
+                  page.wait_for_timeout(350)
+                  page.evaluate('window.scrollTo(0,0)')
+                  shot=page.screenshot(animations='disabled')
+                  dest=root/(slug+'.webp')
+                  Image.open(io.BytesIO(shot)).convert('RGB').save(dest,'WEBP',quality=90,method=6)
+                  (root/(legacy+'.webp')).write_bytes(dest.read_bytes())
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/{lire-et-ecrire-les-nombres-ce1,dictee-de-nombres-ce1,jeu-34,jeu-35}.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les captures en pleine mission de numération CE1"
+          git pull --rebase origin main
+          git push origin HEAD:main
