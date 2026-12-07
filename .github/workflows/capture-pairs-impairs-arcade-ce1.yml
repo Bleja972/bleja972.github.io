@@ -1,0 +1,76 @@
+name: Capture WebP pairs et impairs CE1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-pairs-impairs-arcade-ce1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester les six missions et capturer une partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, pathlib, io
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=pathlib.Path('assets/catalogue-v2/captures')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':900})
+              errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto('http://127.0.0.1:8765/jeux/arcade-pairs-impairs-ce1/',wait_until='domcontentloaded')
+              assert page.locator('#seqList button').count()==6
+              for mission in range(6):
+                  page.locator('#seqList button').nth(mission).click()
+                  for q in range(8):
+                      data=page.evaluate('questions[idx]')
+                      opts=page.evaluate('options.slice()')
+                      correct=[i for i,n in enumerate(opts) if n%2==(mission-4)] if data['multi'] else [0 if data['n']%2==0 else 1]
+                      assert page.locator('#fields .choice').count()==len(opts)
+                      if mission==0:
+                          assert page.locator('.pair-ball').count()==data['n']
+                      for i in correct:
+                          page.locator('#fields .choice').nth(i).click()
+                      page.locator('#verify').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text(),(mission,q,errors)
+                      if q<7: page.locator('#next').click()
+                  page.locator('#next').click()
+                  assert '8 / 8' in page.locator('#results').inner_text()
+              assert not errors,errors
+              page.locator('#seqList button').nth(0).click()
+              for q in range(2):
+                  page.locator('#fields .choice').nth(page.evaluate('questions[idx].n%2')).click()
+                  page.locator('#verify').click()
+                  assert 'Bravo' in page.locator('#feedback').inner_text()
+                  if q==0: page.locator('#next').click()
+              page.wait_for_timeout(750)
+              page.evaluate('window.scrollTo(0,0)')
+              img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+              root.mkdir(parents=True,exist_ok=True)
+              dest=root/'reconnaitre-les-nombres-pairs-et-impairs-ce1.webp'
+              img.save(dest,'WEBP',quality=90,method=6)
+              (root/'jeu-38.webp').write_bytes(dest.read_bytes())
+              browser.close()
+          PY
+      - name: Publier les deux fichiers WebP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/{jeu-38,reconnaitre-les-nombres-pairs-et-impairs-ce1}.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser la capture de la mission pairs et impairs CE1"
+          git pull --rebase origin main
+          git push origin HEAD:main
