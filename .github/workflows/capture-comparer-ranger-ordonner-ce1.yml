@@ -43,8 +43,9 @@ jobs:
                   for q in range(2):
                       indices=page.evaluate('expected.map(v=>options.indexOf(v))')
                       assert all(i>=0 for i in indices)
+                      assert page.locator('#fields .choice').count()==page.evaluate('options.length'), (slug, page.evaluate('options'), page.locator('#fields').inner_html())
                       for i in indices:
-                          page.locator('#fields .choice').nth(i).click()
+                          page.locator('#fields .choice').nth(i).click(timeout=10000)
                       page.locator('#verify').click()
                       assert 'Bravo' in page.locator('#feedback').inner_text()
                       if q==0:
