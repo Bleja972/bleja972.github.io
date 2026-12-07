@@ -42,6 +42,7 @@ jobs:
                       assert page.locator('#fields .choice').count()==len(opts)
                       if mission==0:
                           assert page.locator('.pair-ball').count()==data['n']
+                          page.wait_for_function("[...document.querySelectorAll('.pair-ball')].every(im=>im.complete && im.naturalWidth>0)")
                       for i in correct:
                           page.locator('#fields .choice').nth(i).click()
                       page.locator('#verify').click()
