@@ -1,9 +1,8 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Divisions CE1 par 2, 3, 4, 5 et 10 – Jeu interactif</title><meta name="description" content="Révise les divisions par 2, 3, 4, 5 et 10 dans un vaisseau spatial. Entraîne-toi avec ou sans chrono et utilise l’aide par la multiplication."><link rel="canonical" href="https://bleja972.github.io/jeux/divisions-galactiques/"><style id="decouvrir-autre-jeu-style">.decouvrir-autre-jeu{margin:20px 0 8px;padding:16px;border:2px solid #cde9dc;border-radius:16px;background:#f0faf3;color:#163f31;text-align:center;font-family:Arial,sans-serif}.decouvrir-autre-jeu strong{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}.decouvrir-autre-jeu span{display:block;font-size:15px;margin-bottom:11px}.decouvrir-autre-jeu a{display:inline-block;background:#f9bb3d!important;color:#332300!important;border:2px solid #b97b10;border-radius:11px;padding:10px 15px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #ac750f}.decouvrir-autre-jeu a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}[data-end]>.panel{max-height:95%;overflow-y:auto}</style><script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><script src="/assets/export-calcul-ce1.js?v=2"></script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><style id="galactic-earth-original">
 #divisions-galactiques-v1 .scene{isolation:isolate}
-#divisions-galactiques-v1 .earth-motion{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:center;pointer-events:none;z-index:1!important;display:block}
+#divisions-galactiques-v1 .earth-motion{position:absolute!important;top:15%;left:46%;width:clamp(115px,23%,240px)!important;height:auto!important;aspect-ratio:1;pointer-events:none;z-index:1!important;filter:drop-shadow(0 0 12px #399ce9aa)}
 #divisions-galactiques-v1 .shade{z-index:2}
-@media(max-width:600px){#divisions-galactiques-v1 .earth-motion{object-position:left center}}
-@media(prefers-reduced-motion:reduce){#divisions-galactiques-v1 .earth-motion{display:none!important}}
+@media(max-width:600px){#divisions-galactiques-v1 .earth-motion{top:12%;left:45%;width:30%!important}}
 </style></head><body style="margin:0;background:#173d31" class="mission-unified mission-themed"><div class="horizontal-tools"><button id="horizontal-toggle" type="button" aria-pressed="false">↻ Affichage horizontal</button><p id="horizontal-status" role="status" aria-live="polite" hidden></p></div><div id="divisions-galactiques-v1" class="mission-scene">
 <style>
 @scope (#divisions-galactiques-v1){
@@ -61,29 +60,22 @@ input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').sl
 <p style="text-align:center;font:16px Arial,sans-serif"><a href="/" style="color:#fff0bd">← Tous les jeux du blog</a></p><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/jeux-conseilles.js?v=parcours-20261104" data-recommendations="{&quot;selector&quot;: &quot;[data-end] .panel&quot;, &quot;games&quot;: [{&quot;url&quot;: &quot;https://bleja972.github.io/jeux/dino-calculs/&quot;, &quot;title&quot;: &quot;Dino Calculs — Multiplications et divisions&quot;}, {&quot;url&quot;: &quot;https://bleja972.github.io/jeux/chronomaths-enchantes-ce1/&quot;, &quot;title&quot;: &quot;Chronomaths enchantés CE1&quot;}, {&quot;url&quot;: &quot;/competences/mental/?niveau=CE1#catalogue&quot;, &quot;title&quot;: &quot;Tous les jeux de Calcul mental · CE1&quot;}]}"></script><script id="galactic-earth-original-animation">
 (function(){
  const canvas=document.querySelector('#divisions-galactiques-v1 .earth-motion');if(!canvas)return;
- const ctx=canvas.getContext('2d'),img=new Image();if(!ctx)return;
- img.onload=function(){
- const w=img.naturalWidth,h=img.naturalHeight;canvas.width=w;canvas.height=h;
- const mask=document.createElement('canvas'),layer=document.createElement('canvas');mask.width=layer.width=w;mask.height=layer.height=h;
- const mc=mask.getContext('2d'),lc=layer.getContext('2d');if(!mc||!lc)return;
- mc.save();mc.scale(w/1280,h/854);mc.filter='blur(8px)';mc.fillStyle='#fff';mc.beginPath();
- mc.moveTo(350,338);mc.bezierCurveTo(600,365,850,435,1090,515);mc.lineTo(1090,543);mc.lineTo(350,543);mc.closePath();mc.fill();mc.restore();
- const motion=matchMedia('(prefers-reduced-motion: reduce)');let last=-100,start=null;
- function frame(now){
- if(start===null)start=now;
- if(!document.hidden&&!motion.matches&&now-last>45){
- last=now;const p=((now-start)/10000)%1,shift=150*w/1280;
- lc.clearRect(0,0,w,h);lc.globalCompositeOperation='source-over';lc.globalAlpha=1;
- // Stretch the source vertically toward the horizon so that stars and cockpit never enter the moving surface.
- const sx=w*0.27,sy=h*0.45,sw=w*0.62,sh=h*0.18;
- lc.drawImage(img,sx,sy,sw,sh,w*0.22-p*shift,h*0.37,w*0.72,h*0.29);
- lc.globalAlpha=p;lc.drawImage(img,sx,sy,sw,sh,w*0.22+(1-p)*shift,h*0.37,w*0.72,h*0.29);lc.globalAlpha=1;
- lc.globalCompositeOperation='destination-in';lc.drawImage(mask,0,0);lc.globalCompositeOperation='source-over';
- ctx.clearRect(0,0,w,h);ctx.drawImage(layer,0,0);canvas.dataset.animation='active';
- }
- requestAnimationFrame(frame);
- }
- requestAnimationFrame(frame);
- };img.src='/assets/divisions-galactiques/espace.webp';
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const N=280,W=720,H=360;canvas.width=canvas.height=N;
+ const map=document.createElement('canvas');map.width=W;map.height=H;
+ const m=map.getContext('2d');if(!m)return;
+ // Local fallback texture, so the globe works even offline.
+ const sea=m.createLinearGradient(0,0,0,H);sea.addColorStop(0,'#487e9f');sea.addColorStop(.3,'#104e8a');sea.addColorStop(.6,'#12568c');sea.addColorStop(1,'#5586a5');m.fillStyle=sea;m.fillRect(0,0,W,H);
+ const polys=[[[-168,70],[-140,72],[-112,75],[-82,64],[-58,52],[-76,44],[-82,25],[-98,18],[-115,30],[-125,49],[-150,58]],[[-82,12],[-63,11],[-48,1],[-35,-7],[-42,-23],[-57,-38],[-68,-55],[-75,-40],[-80,-14]],[[-54,83],[-20,79],[-22,64],[-44,59],[-60,72]],[[-17,36],[0,38],[12,32],[32,31],[43,12],[51,9],[39,-12],[31,-29],[18,-35],[8,-24],[-3,1],[-15,12]],[[-10,36],[-10,48],[8,58],[27,71],[52,70],[65,76],[94,72],[125,73],[167,63],[178,52],[145,43],[127,31],[121,17],[103,8],[91,22],[78,8],[69,22],[58,27],[45,39],[35,43],[24,35],[14,45],[3,43]],[[112,-11],[131,-12],[145,-20],[153,-28],[145,-39],[126,-35],[114,-25]],[[46,-13],[50,-17],[47,-26],[44,-22]],[[130,32],[142,45],[145,42],[138,34]],[[95,5],[120,2],[140,-8],[117,-8],[102,-4]]];
+ for(const poly of polys){m.beginPath();poly.forEach(([lon,lat],i)=>{const x=(lon+180)*2,y=(90-lat)*2;i?m.lineTo(x,y):m.moveTo(x,y)});m.closePath();m.fillStyle='#648358';m.fill();m.strokeStyle='#9caa85';m.stroke()}
+ m.fillStyle='#c9e2e8';m.fillRect(0,0,W,13);m.fillRect(0,H-22,W,22);
+ let texture=m.getImageData(0,0,W,H).data;
+ // Use the original local fallback if an optional real geographic texture is not available.
+ const satellite=new Image();satellite.onload=()=>{try{m.drawImage(satellite,0,0,W,H);texture=m.getImageData(0,0,W,H).data}catch(e){}};satellite.src='/assets/divisions-galactiques/earth-texture.jpg';
+ const frame=ctx.createImageData(N,N),d=frame.data,pts=[],radius=N/2-3,tilt=.20;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(x-N/2)/radius,v=(N/2-y)/radius,q=u*u+v*v;if(q>1)continue;const z=Math.sqrt(1-q),a=u*Math.cos(tilt)-v*Math.sin(tilt),b=u*Math.sin(tilt)+v*Math.cos(tilt);pts.push([4*(y*N+x),Math.atan2(a,z)/(2*Math.PI),Math.asin(b)/Math.PI,Math.max(.09,Math.min(1,.17+.94*(z*.69-u*.60+v*.39))),Math.pow(1-z,3)])}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');let last=-100,start=null;
+ function render(t){for(const [i,lon,lat,light,rim] of pts){const xx=Math.floor(((lon+.5+t)%1+1)%1*W),yy=Math.max(0,Math.min(H-1,Math.floor((.5-lat)*H))),k=4*(yy*W+xx);d[i]=Math.min(255,texture[k]*light+rim*30);d[i+1]=Math.min(255,texture[k+1]*light+rim*80);d[i+2]=Math.min(255,texture[k+2]*light+rim*125);d[i+3]=255}ctx.putImageData(frame,0,0)}
+ render(.1);function loop(now){if(start===null)start=now;if(!document.hidden&&!reduced.matches&&now-last>45){render(.1+(now-start)/22000);last=now}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 })();
 </script></body></html>
