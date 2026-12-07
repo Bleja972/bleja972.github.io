@@ -1,0 +1,65 @@
+name: Capture WebP formes autour de nous
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-formes-autour-de-nous-arcade.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester les six missions et capturer
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, pathlib, io
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':1000})
+              errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto('http://127.0.0.1:8765/jeux/formes-autour-de-nous/',wait_until='domcontentloaded')
+              assert page.locator('#seqList button').count()==6
+              for mission in range(6):
+                  page.locator('#seqList button').nth(mission).click()
+                  count=36 if mission==5 else 8
+                  assert page.evaluate('questions.length')==count
+                  for i in range(count):
+                      page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
+                      kind=page.evaluate('questions[idx].kind')
+                      page.locator('[data-kind="'+kind+'"]').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text()
+                      page.locator('#next').click()
+                  assert str(count)+' / '+str(count) in page.locator('#results').inner_text()
+              assert not errors,errors
+              page.locator('#seqList button').nth(1).click()
+              for i in range(2):
+                  page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
+                  if i==0: page.locator('#next').click()
+              page.wait_for_timeout(750)
+              page.evaluate('window.scrollTo(0,0)')
+              img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+              img.save('assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp','WEBP',quality=90,method=6)
+              browser.close()
+          PY
+      - name: Publier la capture WebP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser la capture des formes autour de nous"
+          git pull --rebase origin main
+          git push origin HEAD:main
