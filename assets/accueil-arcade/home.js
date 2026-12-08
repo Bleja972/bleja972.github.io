@@ -73,15 +73,16 @@ function activateCatalogue(source) {
     tous: localise('Toutes les matières', 'All subjects', '所有科目', 'Todas las asignaturas'),
     maths: localise(legacySubjects.maths, 'Maths', '数学', 'Matemáticas'),
     ...(!hasMathsOnly && { francais: localise(legacySubjects.francais, 'French') }),
+    ...(isEnglish && { english: 'English' }),
   };
-  const subjectIcons = { tous: 'grid', maths: 'math', francais: 'book' };
+  const subjectIcons = { tous: 'grid', maths: 'math', francais: 'book', english: 'book' };
   const levels = ['CP', 'CE1', 'CE2', 'CM1'];
   const yearLabels = { CP: 'Year 2', CE1: 'Year 3', CE2: 'Year 4', CM1: 'Year 5' };
   const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级' };
   const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
   const levelLine = game => game.levels.map(levelLabel).join(' · ');
-  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];
+  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture', 'english-grammar', 'english-vocabulary', 'english-verbs'];
   const groups = new Map(catalogue.map(game => [
     game.group, isEnglish && game.group === 'numeration' ? 'Number skills' : game.groupName,
   ]));
@@ -104,7 +105,11 @@ function activateCatalogue(source) {
   const gameCount = count => isChinese ? count + ' 个游戏' : count + ' ' + (count === 1 ? localise('jeu', 'game', '', 'juego') : localise('jeux', 'games', '', 'juegos'));
   const shownLabel = (shown, total) => isChinese ? `已显示 ${shown} / ${total} 个游戏` : shown + localise(' sur ', ' of ', '', ' de ') + gameCount(total);
   const previewLabel = localise('Agrandir la capture de ', 'Enlarge screenshot of ', '放大截图：', 'Ampliar la captura de ');
-  const subjectOf = game => game.subject === legacySubjects.maths ? 'maths' : 'francais';
+  function subjectOf(game) {
+    if (game.subject === legacySubjects.maths) return 'maths';
+    if (isEnglish && game.subject === 'English') return 'english';
+    return 'francais';
+  }
   const subjectValues = new Map([...Object.entries(subjects), ...Object.entries(legacySubjects)].map(([key, label]) => [label, key]));
   const trackingAttributes = data => data?.goatcounterClick
     ? ` data-goatcounter-click="${escape(data.goatcounterClick)}" data-goatcounter-title="${escape(data.goatcounterTitle)}"`

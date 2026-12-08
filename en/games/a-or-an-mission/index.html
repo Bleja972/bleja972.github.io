@@ -1,0 +1,1159 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A or An Mission — Year 3</title><meta name="description" content="Choose a or an by identifying the first sound in a noun."><link rel="canonical" href="https://bleja972.github.io/en/games/a-or-an-mission/"><style>
+*{box-sizing:border-box}body{margin:0;background:#030508;color:#f5f7ff;font:600 19px system-ui,sans-serif;min-height:100vh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;max-width:1000px;margin:auto;padding:22px;text-align:center}h1{color:#fff17a;text-shadow:0 0 17px #e6b90080;font-size:clamp(25px,5vw,43px);margin:14px 0 6px}p{line-height:1.55}.sub{color:#9eafbf;font-size:16px}.panel{background:#080c13ef;border:1px solid #26364a;border-radius:20px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 0 30px #00bfff12}button{font:inherit;color:#fff;background:linear-gradient(#11151d,#030407);border:2px solid var(--c,#43dfff);border-radius:13px;padding:14px 22px;box-shadow:0 0 12px color-mix(in srgb,var(--c,#43dfff) 50%,transparent),inset 0 0 9px #ffffff12,0 5px 0 #111827;cursor:pointer;transition:transform .12s,background .15s;min-height:50px}button:hover,button:focus-visible{background:#182333;transform:translateY(-2px);outline:2px solid white;outline-offset:3px}button:active{transform:translateY(3px)}button:disabled{cursor:default;transform:none} .levels,.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.levels button{min-height:90px}.levels small{display:block;color:#bbc6d5;font-size:14px;margin-top:8px}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#ffef70}.hud button{font-size:14px;padding:8px 13px}.track{height:9px;background:#1a2532;border-radius:9px;overflow:hidden;margin:18px 0}.fill{height:100%;background:#48e9ff;box-shadow:0 0 12px #48e9ff;transition:width .25s}.sentence{font-size:clamp(23px,4.7vw,39px);line-height:1.65;margin:24px 0;color:#f5f7ff}.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.words button{font-size:clamp(20px,4vw,30px);--c:#73849b;padding:9px 13px}.blank{display:inline-block;min-width:100px;border-bottom:3px solid #fff17a;color:#fff17a}.feedback{min-height:56px;margin:20px 0 4px;font-size:20px}.good{color:#7dffa1}.bad{color:#ff8490}button.correct{border-color:#65f795!important;box-shadow:0 0 20px #65f79580;background:#68f59a;color:#092615}button.wrong{border-color:#ff6578!important;background:#b91c3c;color:#fff;animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.hidden{display:none!important}.example{color:#a7bacb;font-size:18px}.bottom{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.tag{font-size:14px;letter-spacing:3px;color:#62e8ff}#result{font-size:36px;color:#fff17a}@media(max-width:500px){main{padding:12px}.options,.levels{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:12px 9px}.panel{padding:16px}.hud{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+.pdf-link{display:inline-block;margin-top:18px;padding:12px 23px;border:2px solid #65caff;border-radius:10px;background:linear-gradient(#1764b3,#07366d);color:white;text-decoration:none;font-size:17px;box-shadow:0 0 15px #329dff66,0 4px 0 #05264b}.pdf-link:hover{background:#1764b3;outline:2px solid white;outline-offset:3px}body{background:#000}.options button{font-size:clamp(19px,3vw,26px)}.entry{font:inherit;font-size:30px;text-align:center;width:min(100%,340px);background:#080b10;color:#fff17a;border:2px solid #45dfff;border-radius:12px;padding:12px;outline-offset:4px}button.selected{background:#ffe04b!important;color:#111827!important;border-color:#fff39a!important;outline:3px solid #fff39a;outline-offset:3px;box-shadow:0 0 18px #ffe04b99,0 5px 0 #9c7500}button.selected.correct{background:#68f59a!important;color:#092615!important;border-color:#baffd0!important;outline-color:#baffd0;box-shadow:0 0 20px #65f79580}.prompt{color:#fff17a} .options{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}@media(max-width:500px){.options{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}#write:not(.hidden){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.entry{min-width:0;pointer-events:auto;position:relative;z-index:1}button.wrong{background:#b91c3c!important;color:white!important}#confirm{grid-column:1/-1;justify-self:center}#confirm:disabled{opacity:.5}.panel{background:#06090d}button.correct.selected{outline:none}</style></head><body><canvas id="fx"></canvas><main><div class="tag">◆ GRAMMAR · YEAR 3 ◆</div><h1>A or An Mission</h1><div class="sub">Choose a or an by identifying the first sound in a noun.</div><section id="menu" class="panel"><h2>Choose a mission</h2><div class="levels" id="levels"></div><p class="sub">10 questions per mission · No timer</p><p><a style="display:inline-block;background:linear-gradient(#287bc5,#104d99);border:2px solid #65caff;border-radius:10px;padding:12px 20px;color:white;text-decoration:none;box-shadow:0 4px 0 #092c60" href="/mission-genre-du-nom-ce1-exercices.pdf">Original worksheet (French PDF)</a></p></section><section id="game" class="panel hidden"><div class="hud"><button id="home">← Missions</button><span id="count"></span><span id="score"></span><button id="sound" aria-pressed="true">♪ Sound on</button></div><div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="fill" id="bar"></div></div><h2 id="levelName"></h2><p id="instruction"></p><div id="sentence" class="sentence"></div><div id="options" class="options"></div><form id="write" class="hidden"><input type="text" inputmode="text" enterkeyhint="done" id="entry" class="entry" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="validateWrite" type="button" style="--c:#59e8ff">Check</button></form><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="hidden" style="--c:#68ffad">Next question →</button></section><section id="end" class="panel hidden"><h2>Mission complete!</h2><div id="result"></div><p id="message"></p><div class="bottom"><button id="retry">Play again</button><button id="back" style="--c:#ff82e8">Other missions</button></div></section></main><script>
+const $=id=>document.getElementById(id), colors=['#27dfff','#ffce45','#ff5ad8','#a48aff','#ff9255','#67ef9e'];
+const names=["Choose a or an", "Find the first sound", "Write the article", "Write the noun", "Match the article and noun", "Mixed review"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const banks = [
+  [
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… ball",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… bear",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… car",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… chair",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… dog",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… fish",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… goat",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… house",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… uniform",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… unicorn",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… wallet",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… zebra",
+      "answer": "a",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “a”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… apple",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… ant",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… egg",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… elephant",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… igloo",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… insect",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… orange",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… owl",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… umbrella",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… uncle",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… hour",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    },
+    {
+      "instruction": "Choose the article that fits.",
+      "sentence": "…… heir",
+      "answer": "an",
+      "opts": [
+        "a",
+        "an"
+      ],
+      "explain": "The answer is “an”."
+    }
+  ],
+  [
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "ball",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "bear",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "car",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "chair",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "dog",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "fish",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "goat",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "house",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "uniform",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "unicorn",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "wallet",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "zebra",
+      "answer": "Consonant sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Consonant sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "apple",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "ant",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "egg",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "elephant",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "igloo",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "insect",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "orange",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "owl",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "umbrella",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "uncle",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "hour",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    },
+    {
+      "instruction": "Which sound begins this word?",
+      "sentence": "heir",
+      "answer": "Vowel sound",
+      "opts": [
+        "Consonant sound",
+        "Vowel sound"
+      ],
+      "explain": "The answer is “Vowel sound”."
+    }
+  ],
+  [
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… ball",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… bear",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… car",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… chair",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… dog",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… fish",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… goat",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… house",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… uniform",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… unicorn",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… wallet",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… zebra",
+      "answer": "a",
+      "opts": [],
+      "explain": "The answer is “a”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… apple",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… ant",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… egg",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… elephant",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… igloo",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… insect",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… orange",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… owl",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… umbrella",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… uncle",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… hour",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the missing article.",
+      "sentence": "…… heir",
+      "answer": "an",
+      "opts": [],
+      "explain": "The answer is “an”.",
+      "type": "write"
+    }
+  ],
+  [
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "ball → a ……",
+      "answer": "ball",
+      "opts": [],
+      "explain": "The answer is “ball”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "bear → a ……",
+      "answer": "bear",
+      "opts": [],
+      "explain": "The answer is “bear”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "car → a ……",
+      "answer": "car",
+      "opts": [],
+      "explain": "The answer is “car”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "chair → a ……",
+      "answer": "chair",
+      "opts": [],
+      "explain": "The answer is “chair”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "dog → a ……",
+      "answer": "dog",
+      "opts": [],
+      "explain": "The answer is “dog”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "fish → a ……",
+      "answer": "fish",
+      "opts": [],
+      "explain": "The answer is “fish”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "goat → a ……",
+      "answer": "goat",
+      "opts": [],
+      "explain": "The answer is “goat”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "house → a ……",
+      "answer": "house",
+      "opts": [],
+      "explain": "The answer is “house”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "uniform → a ……",
+      "answer": "uniform",
+      "opts": [],
+      "explain": "The answer is “uniform”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "unicorn → a ……",
+      "answer": "unicorn",
+      "opts": [],
+      "explain": "The answer is “unicorn”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "wallet → a ……",
+      "answer": "wallet",
+      "opts": [],
+      "explain": "The answer is “wallet”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "zebra → a ……",
+      "answer": "zebra",
+      "opts": [],
+      "explain": "The answer is “zebra”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "apple → an ……",
+      "answer": "apple",
+      "opts": [],
+      "explain": "The answer is “apple”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "ant → an ……",
+      "answer": "ant",
+      "opts": [],
+      "explain": "The answer is “ant”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "egg → an ……",
+      "answer": "egg",
+      "opts": [],
+      "explain": "The answer is “egg”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "elephant → an ……",
+      "answer": "elephant",
+      "opts": [],
+      "explain": "The answer is “elephant”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "igloo → an ……",
+      "answer": "igloo",
+      "opts": [],
+      "explain": "The answer is “igloo”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "insect → an ……",
+      "answer": "insect",
+      "opts": [],
+      "explain": "The answer is “insect”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "orange → an ……",
+      "answer": "orange",
+      "opts": [],
+      "explain": "The answer is “orange”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "owl → an ……",
+      "answer": "owl",
+      "opts": [],
+      "explain": "The answer is “owl”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "umbrella → an ……",
+      "answer": "umbrella",
+      "opts": [],
+      "explain": "The answer is “umbrella”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "uncle → an ……",
+      "answer": "uncle",
+      "opts": [],
+      "explain": "The answer is “uncle”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "hour → an ……",
+      "answer": "hour",
+      "opts": [],
+      "explain": "The answer is “hour”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the noun again after its article.",
+      "sentence": "heir → an ……",
+      "answer": "heir",
+      "opts": [],
+      "explain": "The answer is “heir”.",
+      "type": "write"
+    }
+  ],
+  [
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "ball",
+      "answer": "a ball",
+      "opts": [
+        "a ball",
+        "an ball",
+        "many ball"
+      ],
+      "explain": "The answer is “a ball”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "bear",
+      "answer": "a bear",
+      "opts": [
+        "a bear",
+        "an bear",
+        "many bear"
+      ],
+      "explain": "The answer is “a bear”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "car",
+      "answer": "a car",
+      "opts": [
+        "a car",
+        "an car",
+        "many car"
+      ],
+      "explain": "The answer is “a car”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "chair",
+      "answer": "a chair",
+      "opts": [
+        "a chair",
+        "an chair",
+        "many chair"
+      ],
+      "explain": "The answer is “a chair”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "dog",
+      "answer": "a dog",
+      "opts": [
+        "a dog",
+        "an dog",
+        "many dog"
+      ],
+      "explain": "The answer is “a dog”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "fish",
+      "answer": "a fish",
+      "opts": [
+        "a fish",
+        "an fish",
+        "many fish"
+      ],
+      "explain": "The answer is “a fish”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "goat",
+      "answer": "a goat",
+      "opts": [
+        "a goat",
+        "an goat",
+        "many goat"
+      ],
+      "explain": "The answer is “a goat”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "house",
+      "answer": "a house",
+      "opts": [
+        "a house",
+        "an house",
+        "many house"
+      ],
+      "explain": "The answer is “a house”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "uniform",
+      "answer": "a uniform",
+      "opts": [
+        "a uniform",
+        "an uniform",
+        "many uniform"
+      ],
+      "explain": "The answer is “a uniform”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "unicorn",
+      "answer": "a unicorn",
+      "opts": [
+        "a unicorn",
+        "an unicorn",
+        "many unicorn"
+      ],
+      "explain": "The answer is “a unicorn”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "wallet",
+      "answer": "a wallet",
+      "opts": [
+        "a wallet",
+        "an wallet",
+        "many wallet"
+      ],
+      "explain": "The answer is “a wallet”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "zebra",
+      "answer": "a zebra",
+      "opts": [
+        "a zebra",
+        "an zebra",
+        "many zebra"
+      ],
+      "explain": "The answer is “a zebra”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "apple",
+      "answer": "an apple",
+      "opts": [
+        "a apple",
+        "an apple",
+        "many apple"
+      ],
+      "explain": "The answer is “an apple”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "ant",
+      "answer": "an ant",
+      "opts": [
+        "a ant",
+        "an ant",
+        "many ant"
+      ],
+      "explain": "The answer is “an ant”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "egg",
+      "answer": "an egg",
+      "opts": [
+        "a egg",
+        "an egg",
+        "many egg"
+      ],
+      "explain": "The answer is “an egg”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "elephant",
+      "answer": "an elephant",
+      "opts": [
+        "a elephant",
+        "an elephant",
+        "many elephant"
+      ],
+      "explain": "The answer is “an elephant”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "igloo",
+      "answer": "an igloo",
+      "opts": [
+        "a igloo",
+        "an igloo",
+        "many igloo"
+      ],
+      "explain": "The answer is “an igloo”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "insect",
+      "answer": "an insect",
+      "opts": [
+        "a insect",
+        "an insect",
+        "many insect"
+      ],
+      "explain": "The answer is “an insect”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "orange",
+      "answer": "an orange",
+      "opts": [
+        "a orange",
+        "an orange",
+        "many orange"
+      ],
+      "explain": "The answer is “an orange”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "owl",
+      "answer": "an owl",
+      "opts": [
+        "a owl",
+        "an owl",
+        "many owl"
+      ],
+      "explain": "The answer is “an owl”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "umbrella",
+      "answer": "an umbrella",
+      "opts": [
+        "a umbrella",
+        "an umbrella",
+        "many umbrella"
+      ],
+      "explain": "The answer is “an umbrella”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "uncle",
+      "answer": "an uncle",
+      "opts": [
+        "a uncle",
+        "an uncle",
+        "many uncle"
+      ],
+      "explain": "The answer is “an uncle”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "hour",
+      "answer": "an hour",
+      "opts": [
+        "a hour",
+        "an hour",
+        "many hour"
+      ],
+      "explain": "The answer is “an hour”."
+    },
+    {
+      "instruction": "Choose the correctly written noun group.",
+      "sentence": "heir",
+      "answer": "an heir",
+      "opts": [
+        "a heir",
+        "an heir",
+        "many heir"
+      ],
+      "explain": "The answer is “an heir”."
+    }
+  ]
+];
+let level=0,questions=[],pos=0,score=0,failed=false,done=false,selected=new Set(),sound=true,ac;
+function button(t,fn,c){let b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',c);b.onclick=fn;return b}
+function show(id){for(let x of ['menu','game','end'])$(x).classList.toggle('hidden',x!==id)}
+names.forEach((n,i)=>{let b=button('Level '+(i+1),()=>start(i),colors[i]);let small=document.createElement('small');small.textContent=n;b.append(small);$('levels').append(b)});
+function buildQuestions(l){let items;if(l===5){let ix=shuffle(banks[2].map((_,i)=>i));items=shuffle([...shuffle(banks[0]).slice(0,2),...shuffle(banks[1]).slice(0,2),...ix.slice(0,2).map(i=>banks[2][i]),...ix.slice(2,4).map(i=>banks[3][i]),...ix.slice(4,6).map(i=>banks[4][i])]);}else if(l<2){items=shuffle([...shuffle(banks[l].filter(q=>q.answer===(l===0?'a':'Consonant sound'))).slice(0,5),...shuffle(banks[l].filter(q=>q.answer===(l===0?'an':'Vowel sound'))).slice(0,5)]);}else items=shuffle(banks[l]).slice(0,10);return items.map(q=>({...q,opts:q.type==='multi'?[...q.opts]:shuffle(q.opts)}))}
+function start(l){level=l;pos=score=0;questions=buildQuestions(l);show('game');render()}
+function render(){let q=questions[pos];failed=done=false;selected.clear();$('count').textContent=`Question ${pos+1}/10`;$('score').textContent=`Score: ${score}/10`;$('bar').style.width=pos*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos);$('levelName').textContent=names[level];$('instruction').textContent=q.instruction;$('sentence').textContent=q.type==='multi'?'':q.sentence;$('options').className=q.type==='multi'?'words':'options';$('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');$('options').replaceChildren();$('write').classList.toggle('hidden',q.type!=='write');$('entry').value='';$('entry').disabled=false;$('write').querySelector('button').disabled=false;if(q.type==='write'){$('entry').focus();return}q.opts.forEach((v,i)=>{let b=button(v+(q.type==='multi'&&i===q.opts.length-1?'.':''),()=>{if(done)return;if(q.type==='multi'){if(selected.has(v)){selected.delete(v);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}else{selected.add(v);b.classList.add('selected');b.setAttribute('aria-pressed','true')}}else { $('options').querySelectorAll('button').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); selected.clear(); selected.add(v); $('confirm').disabled=false; }},q.type==='multi'?'#43dfff':colors[i%colors.length]);b.dataset.word=v;if(q.type==='multi')b.setAttribute('aria-pressed','false');$('options').append(b)});if(q.type!=='multi'){let confirm=button('Check my answer',()=>{let b=[...$('options').children].find(x=>x.classList.contains('selected'));if(b)check(b.dataset.word===q.answer,b)},'#f0f3ff');confirm.id='confirm';confirm.disabled=true;$('options').append(confirm)}if(q.type==='multi')$('options').append(button('Check my choices',()=>{if(!selected.size){$('feedback').textContent='Choose at least one word.';return}check(selected.size===q.answers.length&&q.answers.every(v=>selected.has(v)))},'#f0f3ff'))}
+function check(ok,b){if(done)return;let q=questions[pos];if(!ok){failed=true;if(b){b.classList.remove('selected');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400)}$('feedback').className='feedback bad';$('feedback').textContent='Try again!';tone(false);return}done=true;if(!failed)score++;if(b)b.classList.add('correct');if(q.type==='multi')Array.from($('options').children).forEach(b=>{if(q.answers.includes(b.dataset.word))b.classList.add('correct')});$('options').querySelectorAll('button').forEach(b=>b.disabled=true);if(q.sentence.includes('……')){$('sentence').textContent=q.sentence.replace('……',q.answer)}$('entry').disabled=true;$('write').querySelector('button').disabled=true;$('score').textContent=`Score: ${score}/10`;$('feedback').className='feedback good';$('feedback').textContent='Well done! '+(q.explain||'Correct!');$('bar').style.width=(pos+1)*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos+1);$('next').classList.remove('hidden');tone(true);burst();$('next').focus()}
+function validateWrite(){if(done||questions[pos]?.type!=='write')return;let v=$('entry').value.trim().normalize('NFC').toLocaleLowerCase('en-GB').replace(/^(an?|the)\s+/, '');if(!v){$('feedback').textContent='Type an answer before checking.';$('entry').focus();return}check(v===questions[pos].answer);if(!done){$('entry').focus();$('entry').select()}}$('validateWrite').onclick=validateWrite;$('write').onsubmit=e=>{e.preventDefault();validateWrite()};$('entry').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();validateWrite()}});$('next').onclick=()=>{if(!done)return;if(++pos===10){show('end');$('result').textContent=score+'/10';$('message').textContent=score===10?'Perfect score!': 'Good work! Your score counts answers you got right on the first try.'}else render()};$('home').onclick=$('back').onclick=()=>show('menu');$('retry').onclick=()=>start(level);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',sound)};
+function tone(ok){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;[ok?440:160,ok?660:110,ok?880:90].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.055,t+i*.075);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.15);o.connect(g).connect(ac.destination);o.start(t+i*.075);o.stop(t+i*.075+.16)})}catch(e){}}
+const canvas=$('fx'),ctx=canvas.getContext('2d');let W,H,stars=[],particles=[];function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,s:Math.random()*.4+.1}))}addEventListener('resize',resize);resize();function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<80;i++){let a=Math.random()*Math.PI*2,s=Math.random()*7+2;particles.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,c:pick(colors)})}}function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#182a3c';for(let s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y+=s.s;if(s.y>H)s.y=0}particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/65;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+</script></body></html>

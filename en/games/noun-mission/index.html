@@ -1,0 +1,1085 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noun Mission — Year 3</title><meta name="description" content="Find nouns, distinguish common and proper nouns, and spot words used as verbs."><link rel="canonical" href="https://bleja972.github.io/en/games/noun-mission/"><style>
+*{box-sizing:border-box}body{margin:0;background:#030508;color:#f5f7ff;font:600 19px system-ui,sans-serif;min-height:100vh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;max-width:1000px;margin:auto;padding:22px;text-align:center}h1{color:#fff17a;text-shadow:0 0 17px #e6b90080;font-size:clamp(25px,5vw,43px);margin:14px 0 6px}p{line-height:1.55}.sub{color:#9eafbf;font-size:16px}.panel{background:#080c13ef;border:1px solid #26364a;border-radius:20px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 0 30px #00bfff12}button{font:inherit;color:#fff;background:linear-gradient(#11151d,#030407);border:2px solid var(--c,#43dfff);border-radius:13px;padding:14px 22px;box-shadow:0 0 12px color-mix(in srgb,var(--c,#43dfff) 50%,transparent),inset 0 0 9px #ffffff12,0 5px 0 #111827;cursor:pointer;transition:transform .12s,background .15s;min-height:50px}button:hover,button:focus-visible{background:#182333;transform:translateY(-2px);outline:2px solid white;outline-offset:3px}button:active{transform:translateY(3px)}button:disabled{cursor:default;transform:none} .levels,.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.levels button{min-height:90px}.levels small{display:block;color:#bbc6d5;font-size:14px;margin-top:8px}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#ffef70}.hud button{font-size:14px;padding:8px 13px}.track{height:9px;background:#1a2532;border-radius:9px;overflow:hidden;margin:18px 0}.fill{height:100%;background:#48e9ff;box-shadow:0 0 12px #48e9ff;transition:width .25s}.sentence{font-size:clamp(23px,4.7vw,39px);line-height:1.65;margin:24px 0;color:#f5f7ff}.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.words button{font-size:clamp(20px,4vw,30px);--c:#73849b;padding:9px 13px}.blank{display:inline-block;min-width:100px;border-bottom:3px solid #fff17a;color:#fff17a}.feedback{min-height:56px;margin:20px 0 4px;font-size:20px}.good{color:#7dffa1}.bad{color:#ff8490}button.correct{border-color:#65f795!important;box-shadow:0 0 20px #65f79580;background:#68f59a;color:#092615}button.wrong{border-color:#ff6578!important;background:#b91c3c;color:#fff;animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.hidden{display:none!important}.example{color:#a7bacb;font-size:18px}.bottom{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.tag{font-size:14px;letter-spacing:3px;color:#62e8ff}#result{font-size:36px;color:#fff17a}@media(max-width:500px){main{padding:12px}.options,.levels{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:12px 9px}.panel{padding:16px}.hud{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+.pdf-link{display:inline-block;margin-top:18px;padding:12px 23px;border:2px solid #65caff;border-radius:10px;background:linear-gradient(#1764b3,#07366d);color:white;text-decoration:none;font-size:17px;box-shadow:0 0 15px #329dff66,0 4px 0 #05264b}.pdf-link:hover{background:#1764b3;outline:2px solid white;outline-offset:3px}body{background:#000}.options button{font-size:clamp(19px,3vw,26px)}.entry{font:inherit;font-size:30px;text-align:center;width:min(100%,340px);background:#080b10;color:#fff17a;border:2px solid #45dfff;border-radius:12px;padding:12px;outline-offset:4px}button.selected{background:#ffe04b!important;color:#111827!important;border-color:#fff39a!important;outline:3px solid #fff39a;outline-offset:3px;box-shadow:0 0 18px #ffe04b99,0 5px 0 #9c7500}button.selected.correct{background:#68f59a!important;color:#092615!important;border-color:#baffd0!important;outline-color:#baffd0;box-shadow:0 0 20px #65f79580}.prompt{color:#fff17a} .options{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}@media(max-width:500px){.options{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}#write:not(.hidden){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.entry{min-width:0;pointer-events:auto;position:relative;z-index:1}button.wrong{background:#b91c3c!important;color:white!important}#confirm{grid-column:1/-1;justify-self:center}#confirm:disabled{opacity:.5}.panel{background:#06090d}button.correct.selected{outline:none} .words button:last-child{flex-basis:auto} .words button:not([data-word]){margin:12px auto 0;flex-basis:100%;max-width:380px} @media(max-width:500px){.words{gap:9px}.words button{padding:10px;font-size:21px}} </style></head><body><canvas id="fx"></canvas><main><div class="tag">◆ GRAMMAR · YEAR 3 ◆</div><h1>Noun Mission</h1><div class="sub">Find nouns, distinguish common and proper nouns, and spot words used as verbs.</div><section id="menu" class="panel"><h2>Choose a mission</h2><div class="levels" id="levels"></div><p class="sub">10 questions per mission · No timer</p></section><section id="game" class="panel hidden"><div class="hud"><button id="home">← Missions</button><span id="count"></span><span id="score"></span><button id="sound" aria-pressed="true">♪ Sound on</button></div><div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="fill" id="bar"></div></div><h2 id="levelName"></h2><p id="instruction"></p><div id="sentence" class="sentence"></div><div id="options" class="options"></div><form id="write" class="hidden"><input type="text" inputmode="text" enterkeyhint="done" id="entry" class="entry" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="validateWrite" type="button" style="--c:#59e8ff">Check</button></form><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="hidden" style="--c:#68ffad">Next question →</button></section><section id="end" class="panel hidden"><h2>Mission complete!</h2><div id="result"></div><p id="message"></p><div class="bottom"><button id="retry">Play again</button><button id="back" style="--c:#ff82e8">Other missions</button></div></section></main><script>
+const $=id=>document.getElementById(id), colors=['#27dfff','#ffce45','#ff5ad8','#a48aff','#ff9255','#67ef9e'];
+const names=["Complete the sentences", "Find the noun", "Common or proper noun", "Match the nouns", "Noun or verb", "Mixed review"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const banks = [
+  [
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Write your name with a …",
+      "answer": "pencil",
+      "opts": [
+        "pencil",
+        "rabbit",
+        "cup",
+        "leaf"
+      ],
+      "explain": "The answer is “pencil”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Open the … to let in some fresh air.",
+      "answer": "window",
+      "opts": [
+        "window",
+        "teacher",
+        "computer",
+        "biscuit"
+      ],
+      "explain": "The answer is “window”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Plant seeds in the ….",
+      "answer": "garden",
+      "opts": [
+        "garden",
+        "planet",
+        "station",
+        "cupboard"
+      ],
+      "explain": "The answer is “garden”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "The … hopped into its burrow.",
+      "answer": "rabbit",
+      "opts": [
+        "rabbit",
+        "village",
+        "hedgehog",
+        "jumper"
+      ],
+      "explain": "The answer is “rabbit”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Our … marked the class work.",
+      "answer": "teacher",
+      "opts": [
+        "teacher",
+        "cup",
+        "leaf",
+        "plate"
+      ],
+      "explain": "The answer is “teacher”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Mars is a … that orbits the Sun.",
+      "answer": "planet",
+      "opts": [
+        "planet",
+        "computer",
+        "biscuit",
+        "river"
+      ],
+      "explain": "The answer is “planet”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "The small … has a church and a few cottages.",
+      "answer": "village",
+      "opts": [
+        "village",
+        "station",
+        "cupboard",
+        "library"
+      ],
+      "explain": "The answer is “village”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Pour your tea into the ….",
+      "answer": "cup",
+      "opts": [
+        "cup",
+        "hedgehog",
+        "jumper",
+        "balloon"
+      ],
+      "explain": "The answer is “cup”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Type your work on the ….",
+      "answer": "computer",
+      "opts": [
+        "computer",
+        "leaf",
+        "plate",
+        "classroom"
+      ],
+      "explain": "The answer is “computer”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Catch the train at the ….",
+      "answer": "station",
+      "opts": [
+        "station",
+        "biscuit",
+        "river",
+        "pencil"
+      ],
+      "explain": "The answer is “station”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "The … curled into a spiky ball.",
+      "answer": "hedgehog",
+      "opts": [
+        "hedgehog",
+        "cupboard",
+        "library",
+        "window"
+      ],
+      "explain": "The answer is “hedgehog”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "One … fell from the tree.",
+      "answer": "leaf",
+      "opts": [
+        "leaf",
+        "jumper",
+        "balloon",
+        "garden"
+      ],
+      "explain": "The answer is “leaf”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "I dunked my … in tea.",
+      "answer": "biscuit",
+      "opts": [
+        "biscuit",
+        "plate",
+        "classroom",
+        "rabbit"
+      ],
+      "explain": "The answer is “biscuit”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Put the tins away in the ….",
+      "answer": "cupboard",
+      "opts": [
+        "cupboard",
+        "river",
+        "pencil",
+        "teacher"
+      ],
+      "explain": "The answer is “cupboard”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Wear your woolly … to stay warm.",
+      "answer": "jumper",
+      "opts": [
+        "jumper",
+        "library",
+        "window",
+        "planet"
+      ],
+      "explain": "The answer is “jumper”."
+    },
+    {
+      "instruction": "Choose the noun that completes the sentence.",
+      "sentence": "Put your dinner on the ….",
+      "answer": "plate",
+      "opts": [
+        "plate",
+        "balloon",
+        "garden",
+        "village"
+      ],
+      "explain": "The answer is “plate”."
+    }
+  ],
+  [
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "small",
+        "pencil"
+      ],
+      "explain": "The correct choice is pencil.",
+      "type": "multi",
+      "answers": [
+        "pencil"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "cold",
+        "window"
+      ],
+      "explain": "The correct choice is window.",
+      "type": "multi",
+      "answers": [
+        "window"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "round",
+        "garden"
+      ],
+      "explain": "The correct choice is garden.",
+      "type": "multi",
+      "answers": [
+        "garden"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "sweet",
+        "rabbit"
+      ],
+      "explain": "The correct choice is rabbit.",
+      "type": "multi",
+      "answers": [
+        "rabbit"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "old",
+        "teacher"
+      ],
+      "explain": "The correct choice is teacher.",
+      "type": "multi",
+      "answers": [
+        "teacher"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "shiny",
+        "planet"
+      ],
+      "explain": "The correct choice is planet.",
+      "type": "multi",
+      "answers": [
+        "planet"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "tiny",
+        "village"
+      ],
+      "explain": "The correct choice is village.",
+      "type": "multi",
+      "answers": [
+        "village"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "blue",
+        "cup"
+      ],
+      "explain": "The correct choice is cup.",
+      "type": "multi",
+      "answers": [
+        "cup"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "soft",
+        "computer"
+      ],
+      "explain": "The correct choice is computer.",
+      "type": "multi",
+      "answers": [
+        "computer"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "brave",
+        "station"
+      ],
+      "explain": "The correct choice is station.",
+      "type": "multi",
+      "answers": [
+        "station"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "empty",
+        "hedgehog"
+      ],
+      "explain": "The correct choice is hedgehog.",
+      "type": "multi",
+      "answers": [
+        "hedgehog"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "quiet",
+        "leaf"
+      ],
+      "explain": "The correct choice is leaf.",
+      "type": "multi",
+      "answers": [
+        "leaf"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "small",
+        "biscuit"
+      ],
+      "explain": "The correct choice is biscuit.",
+      "type": "multi",
+      "answers": [
+        "biscuit"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "cold",
+        "cupboard"
+      ],
+      "explain": "The correct choice is cupboard.",
+      "type": "multi",
+      "answers": [
+        "cupboard"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "round",
+        "jumper"
+      ],
+      "explain": "The correct choice is jumper.",
+      "type": "multi",
+      "answers": [
+        "jumper"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "sweet",
+        "plate"
+      ],
+      "explain": "The correct choice is plate.",
+      "type": "multi",
+      "answers": [
+        "plate"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "old",
+        "river"
+      ],
+      "explain": "The correct choice is river.",
+      "type": "multi",
+      "answers": [
+        "river"
+      ]
+    },
+    {
+      "instruction": "Select the noun in this group of words.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "the",
+        "shiny",
+        "library"
+      ],
+      "explain": "The correct choice is library.",
+      "type": "multi",
+      "answers": [
+        "library"
+      ]
+    }
+  ],
+  [
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "Cardiff",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "pencil",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "London",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "window",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "Glasgow",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "garden",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "Belfast",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "rabbit",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "England",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "teacher",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "Wales",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "planet",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "Scotland",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "village",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "France",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "cup",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "the Thames",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "computer",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "the Severn",
+      "answer": "Proper noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Proper noun”."
+    },
+    {
+      "instruction": "Is this a common noun or a proper noun?",
+      "sentence": "station",
+      "answer": "Common noun",
+      "opts": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "explain": "The answer is “Common noun”."
+    }
+  ],
+  [
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Cardiff",
+      "answer": "city",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “city”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "London",
+      "answer": "city",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “city”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Glasgow",
+      "answer": "city",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “city”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Belfast",
+      "answer": "city",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “city”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "England",
+      "answer": "country",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “country”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Wales",
+      "answer": "country",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “country”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Scotland",
+      "answer": "country",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “country”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "France",
+      "answer": "country",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “country”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "the Thames",
+      "answer": "river",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “river”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "the Severn",
+      "answer": "river",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “river”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "the Clyde",
+      "answer": "river",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “river”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "the Trent",
+      "answer": "river",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “river”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Mars",
+      "answer": "planet",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “planet”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Venus",
+      "answer": "planet",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “planet”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Saturn",
+      "answer": "planet",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “planet”."
+    },
+    {
+      "instruction": "Choose the common noun that matches this proper noun.",
+      "sentence": "Neptune",
+      "answer": "planet",
+      "opts": [
+        "city",
+        "country",
+        "river",
+        "planet"
+      ],
+      "explain": "The answer is “planet”."
+    }
+  ],
+  [
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We saw a [duck].",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "[Duck] under the branch.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "The [paint] is wet.",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "Please [paint] the wall.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "The [book] is on the shelf.",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We will [book] tickets.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "The [watch] tells the time.",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "[Watch] the birds.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "The [fly] landed.",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "The birds [fly] south.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We fed the [fish].",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We might [fish] in the river.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "That is a big [jump].",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "Please [jump] over the puddle.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We heard the [ring].",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "[Ring] the bell.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "We need more [water].",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "[Water] the plants.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "A [wave] hit the shore.",
+      "answer": "Noun",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Noun”."
+    },
+    {
+      "instruction": "Is the underlined word a noun or a verb?",
+      "sentence": "[Wave] goodbye.",
+      "answer": "Verb",
+      "opts": [
+        "Noun",
+        "Verb"
+      ],
+      "explain": "The answer is “Verb”."
+    }
+  ]
+];
+let level=0,questions=[],pos=0,score=0,failed=false,done=false,selected=new Set(),sound=true,ac;
+function button(t,fn,c){let b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',c);b.onclick=fn;return b}
+function show(id){for(let x of ['menu','game','end'])$(x).classList.toggle('hidden',x!==id)}
+names.forEach((n,i)=>{let b=button('Level '+(i+1),()=>start(i),colors[i]);let small=document.createElement('small');small.textContent=n;b.append(small);$('levels').append(b)});
+function buildQuestions(l){let items=l===5?shuffle(banks.flatMap(bank=>shuffle(bank).slice(0,2))):shuffle(banks[l]).slice(0,10);return items.map(q=>({...q,opts:q.type==='multi'?[...q.opts]:shuffle(q.opts)}))}
+function start(l){level=l;pos=score=0;questions=buildQuestions(l);show('game');render()}
+function render(){let q=questions[pos];failed=done=false;selected.clear();$('count').textContent=`Question ${pos+1}/10`;$('score').textContent=`Score: ${score}/10`;$('bar').style.width=pos*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos);$('levelName').textContent=names[level];$('instruction').textContent=q.instruction;$('sentence').textContent=q.type==='multi'?'':q.sentence;if(q.sentence.includes('[')){let parts=q.sentence.split(/\[|\]/);let mark=document.createElement('span');mark.textContent=parts[1];mark.style.textDecoration='underline';mark.style.textUnderlineOffset='5px';mark.style.fontWeight='900';$('sentence').replaceChildren(document.createTextNode(parts[0]),mark,document.createTextNode(parts[2]));}$('options').className=q.type==='multi'?'words':'options';$('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');$('options').replaceChildren();$('write').classList.toggle('hidden',q.type!=='write');$('entry').value='';$('entry').disabled=false;$('write').querySelector('button').disabled=false;if(q.type==='write'){$('entry').focus();return}q.opts.forEach((v,i)=>{let b=button(v,()=>{if(done)return;if(q.type==='multi'){if(selected.has(v)){selected.delete(v);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}else{selected.add(v);b.classList.add('selected');b.setAttribute('aria-pressed','true')}}else { $('options').querySelectorAll('button').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); selected.clear(); selected.add(v); $('confirm').disabled=false; }},q.type==='multi'?'#43dfff':colors[i%colors.length]);b.dataset.word=v;if(q.type==='multi')b.setAttribute('aria-pressed','false');$('options').append(b)});if(q.type!=='multi'){let confirm=button('Check my answer',()=>{let b=[...$('options').children].find(x=>x.classList.contains('selected'));if(b)check(b.dataset.word===q.answer,b)},'#f0f3ff');confirm.id='confirm';confirm.disabled=true;$('options').append(confirm)}if(q.type==='multi')$('options').append(button('Check my choices',()=>{if(!selected.size){$('feedback').textContent='Choose at least one word.';return}check(selected.size===q.answers.length&&q.answers.every(v=>selected.has(v)))},'#f0f3ff'))}
+function check(ok,b){if(done)return;let q=questions[pos];if(!ok){failed=true;if(b){b.classList.remove('selected');selected.clear();if($('confirm'))$('confirm').disabled=true;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400)}$('feedback').className='feedback bad';$('feedback').textContent='Try again!';tone(false);return}done=true;if(!failed)score++;if(b)b.classList.add('correct');if(q.type==='multi')Array.from($('options').children).forEach(b=>{if(q.answers.includes(b.dataset.word))b.classList.add('correct')});$('options').querySelectorAll('button').forEach(b=>b.disabled=true);if(q.sentence.includes('…')){$('sentence').textContent=q.sentence.replace('…',q.answer)}if(q.sentence.includes('……')){$('sentence').textContent=q.sentence.replace('……',q.answer)}$('entry').disabled=true;$('write').querySelector('button').disabled=true;$('score').textContent=`Score: ${score}/10`;$('feedback').className='feedback good';$('feedback').textContent='Well done! '+(q.explain||'Correct!');$('bar').style.width=(pos+1)*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos+1);$('next').classList.remove('hidden');tone(true);burst();$('next').focus()}
+function validateWrite(){if(done||questions[pos]?.type!=='write')return;let v=$('entry').value.trim().normalize('NFC').toLocaleLowerCase('en-GB').replace(/^(an?|the)\s+/, '');if(!v){$('feedback').textContent='Type an answer before checking.';$('entry').focus();return}check(v===questions[pos].answer);if(!done){$('entry').focus();$('entry').select()}}$('validateWrite').onclick=validateWrite;$('write').onsubmit=e=>{e.preventDefault();validateWrite()};$('entry').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();validateWrite()}});$('next').onclick=()=>{if(!done)return;if(++pos===10){show('end');$('result').textContent=score+'/10';$('message').textContent=score===10?'Perfect score!': 'Good work! Your score counts answers you got right on the first try.'}else render()};$('home').onclick=$('back').onclick=()=>show('menu');$('retry').onclick=()=>start(level);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',sound)};
+function tone(ok){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;[ok?440:160,ok?660:110,ok?880:90].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.055,t+i*.075);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.15);o.connect(g).connect(ac.destination);o.start(t+i*.075);o.stop(t+i*.075+.16)})}catch(e){}}
+const canvas=$('fx'),ctx=canvas.getContext('2d');let W,H,stars=[],particles=[];function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,s:Math.random()*.4+.1}))}addEventListener('resize',resize);resize();function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<80;i++){let a=Math.random()*Math.PI*2,s=Math.random()*7+2;particles.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,c:pick(colors)})}}function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#182a3c';for(let s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y+=s.s;if(s.y>H)s.y=0}particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/65;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+</script></body></html>

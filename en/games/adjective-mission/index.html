@@ -1,0 +1,842 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adjective Mission — Year 3</title><meta name="description" content="Describe nouns and find adjectives with opposite meanings."><link rel="canonical" href="https://bleja972.github.io/en/games/adjective-mission/"><style>
+*{box-sizing:border-box}body{margin:0;background:#030508;color:#f5f7ff;font:600 19px system-ui,sans-serif;min-height:100vh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;max-width:1000px;margin:auto;padding:22px;text-align:center}h1{color:#fff17a;text-shadow:0 0 17px #e6b90080;font-size:clamp(25px,5vw,43px);margin:14px 0 6px}p{line-height:1.55}.sub{color:#9eafbf;font-size:16px}.panel{background:#080c13ef;border:1px solid #26364a;border-radius:20px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 0 30px #00bfff12}button{font:inherit;color:#fff;background:linear-gradient(#11151d,#030407);border:2px solid var(--c,#43dfff);border-radius:13px;padding:14px 22px;box-shadow:0 0 12px color-mix(in srgb,var(--c,#43dfff) 50%,transparent),inset 0 0 9px #ffffff12,0 5px 0 #111827;cursor:pointer;transition:transform .12s,background .15s;min-height:50px}button:hover,button:focus-visible{background:#182333;transform:translateY(-2px);outline:2px solid white;outline-offset:3px}button:active{transform:translateY(3px)}button:disabled{cursor:default;transform:none} .levels,.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.levels button{min-height:90px}.levels small{display:block;color:#bbc6d5;font-size:14px;margin-top:8px}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#ffef70}.hud button{font-size:14px;padding:8px 13px}.track{height:9px;background:#1a2532;border-radius:9px;overflow:hidden;margin:18px 0}.fill{height:100%;background:#48e9ff;box-shadow:0 0 12px #48e9ff;transition:width .25s}.sentence{font-size:clamp(23px,4.7vw,39px);line-height:1.65;margin:24px 0;color:#f5f7ff}.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.words button{font-size:clamp(20px,4vw,30px);--c:#73849b;padding:9px 13px}.blank{display:inline-block;min-width:100px;border-bottom:3px solid #fff17a;color:#fff17a}.feedback{min-height:56px;margin:20px 0 4px;font-size:20px}.good{color:#7dffa1}.bad{color:#ff8490}button.correct{border-color:#65f795!important;box-shadow:0 0 20px #65f79580;background:#68f59a;color:#092615}button.wrong{border-color:#ff6578!important;background:#b91c3c;color:#fff;animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.hidden{display:none!important}.example{color:#a7bacb;font-size:18px}.bottom{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.tag{font-size:14px;letter-spacing:3px;color:#62e8ff}#result{font-size:36px;color:#fff17a}@media(max-width:500px){main{padding:12px}.options,.levels{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:12px 9px}.panel{padding:16px}.hud{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+.pdf-link{display:inline-block;margin-top:18px;padding:12px 23px;border:2px solid #65caff;border-radius:10px;background:linear-gradient(#1764b3,#07366d);color:white;text-decoration:none;font-size:17px;box-shadow:0 0 15px #329dff66,0 4px 0 #05264b}.pdf-link:hover{background:#1764b3;outline:2px solid white;outline-offset:3px}body{background:#000}.options button{font-size:clamp(19px,3vw,26px)}.entry{font:inherit;font-size:30px;text-align:center;width:min(100%,340px);background:#080b10;color:#fff17a;border:2px solid #45dfff;border-radius:12px;padding:12px;outline-offset:4px}button.selected{background:#ffe04b!important;color:#111827!important;border-color:#fff39a!important;outline:3px solid #fff39a;outline-offset:3px;box-shadow:0 0 18px #ffe04b99,0 5px 0 #9c7500}button.selected.correct{background:#68f59a!important;color:#092615!important;border-color:#baffd0!important;outline-color:#baffd0;box-shadow:0 0 20px #65f79580}.prompt{color:#fff17a} .options{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}@media(max-width:500px){.options{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}#write:not(.hidden){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.entry{min-width:0;pointer-events:auto;position:relative;z-index:1}</style></head><body><canvas id="fx"></canvas><main><div class="tag">◆ GRAMMAR · YEAR 3 ◆</div><h1>Adjective Mission</h1><div class="sub">Describe nouns and find adjectives with opposite meanings.</div><section id="menu" class="panel"><h2>Choose a mission</h2><div class="levels" id="levels"></div><p class="sub">10 questions per mission · No timer</p><a class="pdf-link" href="/mission-adjectifs-ce1-exercices.pdf" target="_blank" rel="noopener">📄 Original worksheet (French PDF)</a></section><section id="game" class="panel hidden"><div class="hud"><button id="home">← Missions</button><span id="count"></span><span id="score"></span><button id="sound" aria-pressed="true">♪ Sound on</button></div><div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="fill" id="bar"></div></div><h2 id="levelName"></h2><p id="instruction"></p><div id="sentence" class="sentence"></div><div id="options" class="options"></div><form id="write" class="hidden"><input type="text" inputmode="text" enterkeyhint="done" id="entry" class="entry" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="validateWrite" type="button" style="--c:#59e8ff">Check</button></form><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="hidden" style="--c:#68ffad">Next question →</button></section><section id="end" class="panel hidden"><h2>Mission complete!</h2><div id="result"></div><p id="message"></p><div class="bottom"><button id="retry">Play again</button><button id="back" style="--c:#ff82e8">Other missions</button></div></section></main><script>
+const $=id=>document.getElementById(id), colors=['#27dfff','#ffce45','#ff5ad8','#a48aff','#ff9255','#67ef9e'];
+const names=["Complete the noun group", "Find the adjectives", "Find the opposites", "Recognise an adjective", "Use an opposite", "Mixed review"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const banks = [
+  [
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "I put ice into the …… drink.",
+      "answer": "cold",
+      "opts": [
+        "cold",
+        "hot",
+        "warm",
+        "triangular"
+      ],
+      "explain": "The answer is “cold”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The feather is …… enough to float on the breeze.",
+      "answer": "light",
+      "opts": [
+        "light",
+        "heavy",
+        "wooden",
+        "square"
+      ],
+      "explain": "The answer is “light”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "I washed my …… hands with soap.",
+      "answer": "dirty",
+      "opts": [
+        "dirty",
+        "clean",
+        "spotted",
+        "striped"
+      ],
+      "explain": "The answer is “dirty”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The sandpaper feels …… against my fingers.",
+      "answer": "rough",
+      "opts": [
+        "rough",
+        "smooth",
+        "silent",
+        "cheerful"
+      ],
+      "explain": "The answer is “rough”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The pillow is …… enough to sink into.",
+      "answer": "soft",
+      "opts": [
+        "soft",
+        "hard",
+        "spicy",
+        "narrow"
+      ],
+      "explain": "The answer is “soft”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The …… puppy was born last week.",
+      "answer": "young",
+      "opts": [
+        "young",
+        "old",
+        "square",
+        "striped"
+      ],
+      "explain": "The answer is “young”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "Only one person can fit through the …… gap.",
+      "answer": "narrow",
+      "opts": [
+        "narrow",
+        "wide",
+        "sweet",
+        "sleepy"
+      ],
+      "explain": "The answer is “narrow”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "Please stay …… while the baby sleeps.",
+      "answer": "quiet",
+      "opts": [
+        "quiet",
+        "noisy",
+        "salty",
+        "round"
+      ],
+      "explain": "The answer is “quiet”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The …… lamp lights up the whole room.",
+      "answer": "bright",
+      "opts": [
+        "bright",
+        "dim",
+        "sticky",
+        "shy"
+      ],
+      "explain": "The answer is “bright”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "The tortoise was …… and finished last.",
+      "answer": "slow",
+      "opts": [
+        "slow",
+        "fast",
+        "tall",
+        "curly"
+      ],
+      "explain": "The answer is “slow”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "Hang out the …… towel so it can dry.",
+      "answer": "wet",
+      "opts": [
+        "wet",
+        "dry",
+        "funny",
+        "tasty"
+      ],
+      "explain": "The answer is “wet”."
+    },
+    {
+      "instruction": "Choose the adjective that fits the sentence.",
+      "sentence": "There is nothing inside the …… box.",
+      "answer": "empty",
+      "opts": [
+        "empty",
+        "full",
+        "striped",
+        "spicy"
+      ],
+      "explain": "The answer is “empty”."
+    }
+  ],
+  [
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "small",
+        "dog",
+        "chased",
+        "a",
+        "red",
+        "ball"
+      ],
+      "explain": "The correct choices are small, red.",
+      "type": "multi",
+      "answers": [
+        "small",
+        "red"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "A",
+        "cold",
+        "wind",
+        "shook",
+        "the",
+        "tall",
+        "tree"
+      ],
+      "explain": "The correct choices are cold, tall.",
+      "type": "multi",
+      "answers": [
+        "cold",
+        "tall"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "round",
+        "moon",
+        "lit",
+        "the",
+        "dark",
+        "path"
+      ],
+      "explain": "The correct choices are round, dark.",
+      "type": "multi",
+      "answers": [
+        "round",
+        "dark"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "We",
+        "ate",
+        "sweet",
+        "apples",
+        "at",
+        "lunch"
+      ],
+      "explain": "The correct choice is sweet.",
+      "type": "multi",
+      "answers": [
+        "sweet"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "old",
+        "bus",
+        "carried",
+        "noisy",
+        "pupils"
+      ],
+      "explain": "The correct choices are old, noisy.",
+      "type": "multi",
+      "answers": [
+        "old",
+        "noisy"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "Mia",
+        "wore",
+        "shiny",
+        "boots"
+      ],
+      "explain": "The correct choice is shiny.",
+      "type": "multi",
+      "answers": [
+        "shiny"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "A",
+        "tiny",
+        "snail",
+        "crossed",
+        "the",
+        "wet",
+        "pavement"
+      ],
+      "explain": "The correct choices are tiny, wet.",
+      "type": "multi",
+      "answers": [
+        "tiny",
+        "wet"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "blue",
+        "kite",
+        "rose",
+        "above",
+        "the",
+        "wide",
+        "field"
+      ],
+      "explain": "The correct choices are blue, wide.",
+      "type": "multi",
+      "answers": [
+        "blue",
+        "wide"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "soft",
+        "pillow",
+        "fell",
+        "off",
+        "the",
+        "bed"
+      ],
+      "explain": "The correct choice is soft.",
+      "type": "multi",
+      "answers": [
+        "soft"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "A",
+        "brave",
+        "child",
+        "helped",
+        "the",
+        "lost",
+        "kitten"
+      ],
+      "explain": "The correct choices are brave, lost.",
+      "type": "multi",
+      "answers": [
+        "brave",
+        "lost"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "The",
+        "empty",
+        "cup",
+        "sat",
+        "on",
+        "the",
+        "wooden",
+        "table"
+      ],
+      "explain": "The correct choices are empty, wooden.",
+      "type": "multi",
+      "answers": [
+        "empty",
+        "wooden"
+      ]
+    },
+    {
+      "instruction": "Select every adjective in the sentence, then check.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "Two",
+        "quiet",
+        "foxes",
+        "hid",
+        "behind",
+        "a",
+        "thick",
+        "hedge"
+      ],
+      "explain": "The correct choices are quiet, thick.",
+      "type": "multi",
+      "answers": [
+        "quiet",
+        "thick"
+      ]
+    }
+  ],
+  [
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "hot",
+      "answer": "cold",
+      "opts": [
+        "cold",
+        "clean",
+        "hard",
+        "quiet"
+      ],
+      "explain": "The answer is “cold”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "light",
+      "answer": "heavy",
+      "opts": [
+        "heavy",
+        "rough",
+        "old",
+        "bright"
+      ],
+      "explain": "The answer is “heavy”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "clean",
+      "answer": "dirty",
+      "opts": [
+        "dirty",
+        "soft",
+        "wide",
+        "slow"
+      ],
+      "explain": "The answer is “dirty”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "rough",
+      "answer": "smooth",
+      "opts": [
+        "smooth",
+        "young",
+        "noisy",
+        "dry"
+      ],
+      "explain": "The answer is “smooth”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "soft",
+      "answer": "hard",
+      "opts": [
+        "hard",
+        "narrow",
+        "dim",
+        "empty"
+      ],
+      "explain": "The answer is “hard”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "young",
+      "answer": "old",
+      "opts": [
+        "old",
+        "quiet",
+        "fast",
+        "hot"
+      ],
+      "explain": "The answer is “old”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "narrow",
+      "answer": "wide",
+      "opts": [
+        "wide",
+        "bright",
+        "wet",
+        "light"
+      ],
+      "explain": "The answer is “wide”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "quiet",
+      "answer": "noisy",
+      "opts": [
+        "noisy",
+        "slow",
+        "full",
+        "clean"
+      ],
+      "explain": "The answer is “noisy”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "bright",
+      "answer": "dim",
+      "opts": [
+        "dim",
+        "dry",
+        "cold",
+        "rough"
+      ],
+      "explain": "The answer is “dim”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "slow",
+      "answer": "fast",
+      "opts": [
+        "fast",
+        "empty",
+        "heavy",
+        "soft"
+      ],
+      "explain": "The answer is “fast”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "dry",
+      "answer": "wet",
+      "opts": [
+        "wet",
+        "hot",
+        "dirty",
+        "young"
+      ],
+      "explain": "The answer is “wet”."
+    },
+    {
+      "instruction": "Choose the opposite adjective.",
+      "sentence": "empty",
+      "answer": "full",
+      "opts": [
+        "full",
+        "light",
+        "smooth",
+        "narrow"
+      ],
+      "explain": "The answer is “full”."
+    }
+  ],
+  [
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "hot",
+      "opts": [
+        "hot",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “hot”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "light",
+      "opts": [
+        "light",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “light”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "clean",
+      "opts": [
+        "clean",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “clean”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "rough",
+      "opts": [
+        "rough",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “rough”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "soft",
+      "opts": [
+        "soft",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “soft”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "young",
+      "opts": [
+        "young",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “young”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "narrow",
+      "opts": [
+        "narrow",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “narrow”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "quiet",
+      "opts": [
+        "quiet",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “quiet”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "bright",
+      "opts": [
+        "bright",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “bright”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "slow",
+      "opts": [
+        "slow",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “slow”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "dry",
+      "opts": [
+        "dry",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “dry”."
+    },
+    {
+      "instruction": "Which word is an adjective?",
+      "sentence": "Find the word that describes a noun.",
+      "answer": "empty",
+      "opts": [
+        "empty",
+        "garden",
+        "pencil",
+        "cloud",
+        "school"
+      ],
+      "explain": "The answer is “empty”."
+    }
+  ],
+  [
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is hot. The other is …….",
+      "answer": "cold",
+      "opts": [
+        "cold",
+        "rough",
+        "old"
+      ],
+      "explain": "The answer is “cold”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is light. The other is …….",
+      "answer": "heavy",
+      "opts": [
+        "heavy",
+        "soft",
+        "wide"
+      ],
+      "explain": "The answer is “heavy”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is clean. The other is …….",
+      "answer": "dirty",
+      "opts": [
+        "dirty",
+        "young",
+        "noisy"
+      ],
+      "explain": "The answer is “dirty”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is rough. The other is …….",
+      "answer": "smooth",
+      "opts": [
+        "smooth",
+        "narrow",
+        "dim"
+      ],
+      "explain": "The answer is “smooth”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is soft. The other is …….",
+      "answer": "hard",
+      "opts": [
+        "hard",
+        "quiet",
+        "fast"
+      ],
+      "explain": "The answer is “hard”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is young. The other is …….",
+      "answer": "old",
+      "opts": [
+        "old",
+        "bright",
+        "wet"
+      ],
+      "explain": "The answer is “old”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is narrow. The other is …….",
+      "answer": "wide",
+      "opts": [
+        "wide",
+        "slow",
+        "full"
+      ],
+      "explain": "The answer is “wide”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is quiet. The other is …….",
+      "answer": "noisy",
+      "opts": [
+        "noisy",
+        "dry",
+        "cold"
+      ],
+      "explain": "The answer is “noisy”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is bright. The other is …….",
+      "answer": "dim",
+      "opts": [
+        "dim",
+        "empty",
+        "heavy"
+      ],
+      "explain": "The answer is “dim”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is slow. The other is …….",
+      "answer": "fast",
+      "opts": [
+        "fast",
+        "hot",
+        "dirty"
+      ],
+      "explain": "The answer is “fast”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is dry. The other is …….",
+      "answer": "wet",
+      "opts": [
+        "wet",
+        "light",
+        "smooth"
+      ],
+      "explain": "The answer is “wet”."
+    },
+    {
+      "instruction": "Complete the second sentence with the opposite adjective.",
+      "sentence": "One thing is empty. The other is …….",
+      "answer": "full",
+      "opts": [
+        "full",
+        "clean",
+        "hard"
+      ],
+      "explain": "The answer is “full”."
+    }
+  ]
+];
+let level=0,questions=[],pos=0,score=0,failed=false,done=false,selected=new Set(),sound=true,ac;
+function button(t,fn,c){let b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',c);b.onclick=fn;return b}
+function show(id){for(let x of ['menu','game','end'])$(x).classList.toggle('hidden',x!==id)}
+names.forEach((n,i)=>{let b=button('Level '+(i+1),()=>start(i),colors[i]);let small=document.createElement('small');small.textContent=n;b.append(small);$('levels').append(b)});
+function buildQuestions(l){let items=l===5?shuffle(banks.flatMap(b=>shuffle(b).slice(0,2))):shuffle(banks[l]).slice(0,10);return items.map(q=>({...q,opts:q.type==='multi'?[...q.opts]:shuffle(q.opts)}))}
+function start(l){level=l;pos=score=0;questions=buildQuestions(l);show('game');render()}
+function render(){let q=questions[pos];failed=done=false;selected.clear();$('count').textContent=`Question ${pos+1}/10`;$('score').textContent=`Score: ${score}/10`;$('bar').style.width=pos*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos);$('levelName').textContent=names[level];$('instruction').textContent=q.instruction;$('sentence').textContent=q.type==='multi'?'':q.sentence;$('options').className=q.type==='multi'?'words':'options';$('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');$('options').replaceChildren();$('write').classList.toggle('hidden',q.type!=='write');$('entry').value='';$('entry').disabled=false;$('write').querySelector('button').disabled=false;if(q.type==='write'){$('entry').focus();return}q.opts.forEach((v,i)=>{let b=button(v+(q.type==='multi'&&i===q.opts.length-1?'.':''),()=>{if(done)return;if(q.type==='multi'){if(selected.has(v)){selected.delete(v);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}else{selected.add(v);b.classList.add('selected');b.setAttribute('aria-pressed','true')}}else check(v===q.answer,b)},q.type==='multi'?'#43dfff':colors[i%colors.length]);b.dataset.word=v;if(q.type==='multi')b.setAttribute('aria-pressed','false');$('options').append(b)});if(q.type==='multi')$('options').append(button('Check my choices',()=>{if(!selected.size){$('feedback').textContent='Choose at least one word.';return}check(selected.size===q.answers.length&&q.answers.every(v=>selected.has(v)))},'#f0f3ff'))}
+function check(ok,b){if(done)return;let q=questions[pos];if(!ok){failed=true;if(b){b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400)}$('feedback').className='feedback bad';$('feedback').textContent='Try again!';tone(false);return}done=true;if(!failed)score++;if(b)b.classList.add('correct');if(q.type==='multi')Array.from($('options').children).forEach(b=>{if(q.answers.includes(b.dataset.word))b.classList.add('correct')});$('options').querySelectorAll('button').forEach(b=>b.disabled=true);if(q.sentence.includes('……')){$('sentence').textContent=q.sentence.replace('……',q.answer)}$('entry').disabled=true;$('write').querySelector('button').disabled=true;$('score').textContent=`Score: ${score}/10`;$('feedback').className='feedback good';$('feedback').textContent='Well done! '+(q.explain||'Correct!');$('bar').style.width=(pos+1)*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos+1);$('next').classList.remove('hidden');tone(true);burst();$('next').focus()}
+function validateWrite(){if(done||questions[pos]?.type!=='write')return;let v=$('entry').value.trim().normalize('NFC').toLocaleLowerCase('en-GB');if(!v){$('feedback').textContent='Type an answer before checking.';$('entry').focus();return}check(v===questions[pos].answer);if(!done){$('entry').focus();$('entry').select()}}$('validateWrite').onclick=validateWrite;$('write').onsubmit=e=>{e.preventDefault();validateWrite()};$('entry').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();validateWrite()}});$('next').onclick=()=>{if(!done)return;if(++pos===10){show('end');$('result').textContent=score+'/10';$('message').textContent=score===10?'Perfect score!': 'Good work! Your score counts answers you got right on the first try.'}else render()};$('home').onclick=$('back').onclick=()=>show('menu');$('retry').onclick=()=>start(level);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',sound)};
+function tone(ok){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;[ok?440:160,ok?660:110,ok?880:90].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.055,t+i*.075);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.15);o.connect(g).connect(ac.destination);o.start(t+i*.075);o.stop(t+i*.075+.16)})}catch(e){}}
+const canvas=$('fx'),ctx=canvas.getContext('2d');let W,H,stars=[],particles=[];function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,s:Math.random()*.4+.1}))}addEventListener('resize',resize);resize();function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<80;i++){let a=Math.random()*Math.PI*2,s=Math.random()*7+2;particles.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,c:pick(colors)})}}function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#182a3c';for(let s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y+=s.s;if(s.y>H)s.y=0}particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/65;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+</script></body></html>
