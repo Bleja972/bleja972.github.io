@@ -58,10 +58,35 @@ def cutout(im):
         nearest=rgb[inds[0],inds[1]]
         mix=np.clip((.65-alpha)/.65,0,1)
         clean[edge]=clean[edge]*(1-mix[edge,None])+nearest[edge]*mix[edge,None]
+    # Thin, pale or hollow objects can be missed by the semantic model.
+    # Recover their real silhouette from the original white-background photograph.
+    if np.mean(alpha>.5)<.025:
+        contrast=1-lo
+        candidate=(lo>.89)&((hi-lo)<.09)
+        seed=np.zeros(candidate.shape,bool)
+        seed[0,:]=candidate[0,:];seed[-1,:]=candidate[-1,:]
+        seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
+        outside=ndi.binary_propagation(seed,mask=candidate)
+        silhouette=~outside
+        lab,n=ndi.label(silhouette)
+        sizes=np.bincount(lab.ravel());sizes[0]=0
+        if n:
+            silhouette=np.isin(lab,np.flatnonzero(sizes>=max(16,sizes.max()*.008)))
+        # Retain actual interior white details; remove the hole in the set square.
+        holes=ndi.binary_fill_holes(silhouette)&~silhouette
+        # The source edge mask already retains enclosed areas; open large pure-white holes
+        # only for thin subjects, without erasing their colored or gray faces.
+        alpha=np.asarray(Image.fromarray((silhouette*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.7))).astype(np.float32)/255
+        clean=rgb.copy()
+        edge=(alpha>.02)&(alpha<.98)
+        clean[edge]=np.clip((rgb[edge]-(1-alpha[edge,None]))/np.maximum(alpha[edge,None],.15),0,1)
+        alpha[alpha<.025]=0
+        alpha[alpha>.98]=1
+        print('Fallback silhouette: ',round(float(np.mean(alpha>.5)),4),flush=True)
     rgba=np.dstack((clean,alpha))
     out=Image.fromarray(np.round(rgba*255).astype('uint8'),'RGBA')
     bbox=out.getbbox()
-    assert bbox and np.mean(alpha>.5)>.025,'Empty or tiny subject'
+    assert bbox and np.mean(alpha>.5)>.003,'Empty or tiny subject'
     out=out.crop(bbox)
     out.thumbnail((690,690),Image.Resampling.LANCZOS)
     padded=Image.new('RGBA',(out.width+24,out.height+24))
@@ -81,7 +106,11 @@ for slug,(ref,count) in GAMES.items():
     for i,item in enumerate(items):
         src=originals[item['id']]['image']
         im=Image.open(io.BytesIO(base64.b64decode(src.split(',',1)[1])))
-        out=cutout(im)
+        try:
+            out=cutout(im)
+        except AssertionError as exc:
+            print('Conservation du détourage précédent:',item['name'],str(exc),flush=True)
+            out=Image.open(io.BytesIO(base64.b64decode(item['image'].split(',',1)[1]))).convert('RGBA')
         assert out.getchannel('A').getextrema()==(0,255)
         buf=io.BytesIO()
         out.save(buf,'WEBP',quality=94,method=6,alpha_quality=100)
