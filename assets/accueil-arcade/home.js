@@ -45,9 +45,10 @@ function activateCatalogue(source) {
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const staticCards = new Map(all('#catalog-grid [data-game]').map(card => [card.dataset.game, card]));
+  const extraLinks = isEnglish ? '.card-extra, .card-actions a:not(.play)' : '.card-extra';
   const catalogue = source.filter(game => language === 'fr' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
-    const extras = card ? all('.card-extra', card).map(link => {
+    const extras = card ? all(extraLinks, card).map(link => {
       const copy = link.cloneNode(true);
       delete copy.dataset.goatcounterBound;
       return copy;
@@ -59,7 +60,7 @@ function activateCatalogue(source) {
       capture: game.screenshotUrl || game.image,
       alt: game.imageAlt,
       short: (isEnglish || isSpanish || isChinese) ? (game.short || game.description || card?.querySelector('.card-description')?.textContent.trim() || '') : (game.short || card?.querySelector('.card-description')?.textContent.trim() || game.description),
-      pdf: game.pdfUrl || extras.find(link => link.dataset.kind === 'pdf')?.getAttribute('href'),
+      pdf: game.pdfUrl || extras.find(link => link.dataset.kind === 'pdf' || link.classList.contains('pdf'))?.getAttribute('href'),
       plays: game.playClicks,
       tracking: card?.querySelector('a.play')?.dataset,
       extras,
@@ -231,6 +232,7 @@ function activateCatalogue(source) {
 
   function renderFeatured() {
     const holder = $('#hero-display');
+    if (!holder) return;
     const game = games.get(holder.dataset.featuredGame || 'jeu-109');
     if (!game?.image) return;
     holder.innerHTML = `
@@ -274,9 +276,9 @@ function activateCatalogue(source) {
         ${language === 'fr' && game.accessibility?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${game.accessibility.map(a => `<span style="font-size:.78rem;border:1px solid #769bdd;border-radius:6px;padding:3px 7px">${a === 'audio' ? '🔊 Audio' : 'Aide DYS'}</span>`).join('')}</div>` : ''}
         <div class="card-actions">
           <a class="control control-outline play" href="${escape(playHref(game.id, game.url))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
-          ${game.extras.filter(link=>!game.pdfResources?.some(r=>r.url===link.getAttribute('href'))).map(link => link.outerHTML).join('')}
+          ${game.extras.filter(link=>isEnglish || !game.pdfResources?.some(r=>r.url===link.getAttribute('href'))).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
-          ${game.pdfResources?.length ? game.pdfResources.map(r=>`<a class="control control-primary arcade-player-sheet" style="border:1px solid #78baff;border-radius:8px;box-shadow:0 3px #162854,0 0 8px #3874c955;background:linear-gradient(145deg,#2856a0,#172d57);color:#fff" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape(r.label+' — '+game.title)}">PDF${game.pdfResources.length>1?' · '+escape(r.label):''}${r.language!==language?' · '+r.language.toUpperCase():''}</a>`).join('') : game.pdf && !game.extras.some(link => link.getAttribute('href') === game.pdf) ? `<a class="quiet-link card-pdf" href="${escape(game.pdf)}" target="_blank" rel="noopener" aria-label="${escape(localise('PDF à imprimer : ', 'Printable PDF: ', '可打印PDF：', 'PDF imprimible: ') + game.title)}">PDF</a>` : ''}
+          ${game.pdfResources?.length ? game.pdfResources.filter(r=>!isEnglish || !game.extras.some(link=>link.getAttribute('href')===r.url)).map(r=>`<a class="control control-primary arcade-player-sheet" style="border:1px solid #78baff;border-radius:8px;box-shadow:0 3px #162854,0 0 8px #3874c955;background:linear-gradient(145deg,#2856a0,#172d57);color:#fff" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape(r.label+' — '+game.title)}">PDF${game.pdfResources.length>1?' · '+escape(r.label):''}${r.language!==language?' · '+r.language.toUpperCase():''}</a>`).join('') : game.pdf && !game.extras.some(link => link.getAttribute('href') === game.pdf) ? `<a class="quiet-link card-pdf" href="${escape(game.pdf)}" target="_blank" rel="noopener" aria-label="${escape(localise('PDF à imprimer : ', 'Printable PDF: ', '可打印PDF：', 'PDF imprimible: ') + game.title)}">PDF</a>` : ''}
         </div>
       </div>
     </article>`;

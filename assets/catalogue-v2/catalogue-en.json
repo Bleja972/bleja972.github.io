@@ -4050,5 +4050,83 @@
     "sourceId": "jeu-75",
     "short": "Practise French spelling with second-term dictation exercises.",
     "contentLanguage": "fr"
+  },
+  {
+    "id": "en-mission-dictee-nombres-cp",
+    "sourceId": "mission-dictee-nombres-cp",
+    "slug": "mission-dictee-nombres-cp",
+    "title": "Number Dictation Mission — Grade 1",
+    "url": "/en/games/mission-dictee-nombres-cp/",
+    "path": "/en/games/mission-dictee-nombres-cp/",
+    "description": "Listen to 15 numbers. Build each number with place-value blocks, then write it in digits. (10–100)",
+    "short": "Listen to 15 numbers. Build each number with place-value blocks, then write it in digits. (10–100)",
+    "levels": [
+      "CP"
+    ],
+    "level": "CP",
+    "subject": "Mathématiques",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Number and place value",
+    "skillName": "Place value",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "ficheUrl": "/en/fiches/mission-dictee-nombres-cp/",
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp",
+    "imageAlt": "Number Dictation Mission — Grade 1"
+  },
+  {
+    "id": "en-mission-dictee-nombres-ce2",
+    "sourceId": "mission-dictee-nombres-ce2",
+    "slug": "mission-dictee-nombres-ce2",
+    "title": "Number Dictation Mission — Grade 3",
+    "url": "/en/games/mission-dictee-nombres-ce2/",
+    "path": "/en/games/mission-dictee-nombres-ce2/",
+    "description": "Listen to 15 numbers. Build each number with place-value blocks, then write it in digits. (1 000–9 999)",
+    "short": "Listen to 15 numbers. Build each number with place-value blocks, then write it in digits. (1 000–9 999)",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Number and place value",
+    "skillName": "Place value",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "ficheUrl": "/en/fiches/mission-dictee-nombres-ce2/",
+    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp",
+    "imageAlt": "Number Dictation Mission — Grade 3"
+  },
+  {
+    "id": "en-mission-problemes-ce2-periode-2",
+    "sourceId": "mission-problemes-ce2-periode-2",
+    "slug": "mission-problemes-ce2-periode-2",
+    "title": "Year 4 Word Problem Mission — Term 2",
+    "url": "/en/games/mission-problemes-ce2-periode-2/",
+    "path": "/en/games/mission-problemes-ce2-periode-2/",
+    "description": "28 problems in seven workshops using bar models and digit cards.",
+    "short": "28 problems in seven workshops using bar models and digit cards.",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "problemes",
+    "skill": "problemes",
+    "groupName": "Word problems",
+    "skillName": "Solve word problems",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "ficheUrl": "/en/fiches/mission-problemes-ce2-periode-2/",
+    "thumb": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
+    "imageAlt": "Year 4 Word Problem Mission — Term 2"
   }
 ]
