@@ -794,7 +794,7 @@
   {
     "id": "en-cartons-montessori-ce2",
     "title": "Numbers in Orbit — Montessori Cards",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce2/",
+    "url": "/en/games/cartons-montessori-ce2/",
     "description": "Use place-value cards to build and partition numbers.",
     "levels": [
       "CE2"
@@ -809,9 +809,9 @@
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-ce2",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/numbers-in-orbit-montessori-cards-grade-3.webp",
-    "imageAlt": "Educational game: Numbers in Orbit — Montessori Cards — Use place-value cards to build and partition numbers.",
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/cartons-montessori-ce2-parity-gameplay.webp",
+    "imageAlt": "Numbers in Orbit with a four-digit place-value challenge",
     "pdfResources": [
       {
         "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
@@ -819,12 +819,13 @@
         "language": "fr"
       }
     ],
-    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/"
+    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
+    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-ce2-parity-gameplay.webp"
   },
   {
     "id": "en-cartons-montessori-cp",
     "title": "Number Magic — Montessori Cards",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-cp/?v=unites-20261113",
+    "url": "/en/games/cartons-montessori-cp/",
     "description": "Build and partition two-digit numbers with place-value cards.",
     "levels": [
       "CP"
@@ -839,10 +840,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-cp",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/number-magic-montessori-cards-grade-1.webp",
-    "imageAlt": "Educational game: Number Magic — Montessori Cards — Build and partition two-digit numbers with place-value cards.",
-    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/cartons-montessori-cp-parity-gameplay.webp",
+    "imageAlt": "Number Magic with overlapping tens and ones cards",
+    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/",
+    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-cp-parity-gameplay.webp"
   },
   {
     "id": "en-montessori-number-cards",
@@ -1329,7 +1331,7 @@
   {
     "id": "en-jeu-94",
     "title": "42 Animated T-Rex Number Lines",
-    "url": "https://bleja972.github.io/jeux/droite-numerique-t-rex-anime-cp/",
+    "url": "/en/games/droite-numerique-t-rex-anime-cp/",
     "description": "Read the steps on each number line and find the missing number.",
     "levels": [
       "CP"
@@ -1344,15 +1346,16 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-94",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/42-animated-t-rex-number-lines-grade-1.webp",
-    "imageAlt": "Educational game: 42 Animated T-Rex Number Lines — Read the steps on each number line and find the missing number.",
-    "ficheUrl": "/en/fiches/les-42-droites-du-t-rex-anime/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/droite-numerique-t-rex-anime-cp-parity-gameplay.webp",
+    "imageAlt": "Animated T-Rex number line with an arrow and three answer choices",
+    "ficheUrl": "/en/fiches/les-42-droites-du-t-rex-anime/",
+    "screenshotUrl": "/assets/seo-images/en/droite-numerique-t-rex-anime-cp-parity-gameplay.webp"
   },
   {
     "id": "en-jeu-93",
     "title": "T-Rex Number Line",
-    "url": "https://bleja972.github.io/jeux/droite-numerique-t-rex-cp/",
+    "url": "/en/games/droite-numerique-t-rex-cp/",
     "description": "Find numbers on the T-Rex’s number line.",
     "levels": [
       "CP"
@@ -1367,10 +1370,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-93",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/t-rex-number-line-grade-1.webp",
-    "imageAlt": "Educational game: T-Rex Number Line — Find numbers on the T-Rex’s number line.",
-    "ficheUrl": "/en/fiches/la-droite-numerique-du-t-rex/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/droite-numerique-t-rex-cp-parity-gameplay.webp",
+    "imageAlt": "T-Rex number line showing a challenge and answer choices",
+    "ficheUrl": "/en/fiches/la-droite-numerique-du-t-rex/",
+    "screenshotUrl": "/assets/seo-images/en/droite-numerique-t-rex-cp-parity-gameplay.webp"
   },
   {
     "id": "en-dino-calculs",
@@ -1525,10 +1529,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-87",
-    "thumb": "/assets/seo-images/en/year-2-word-problems-term-1-grade-1.webp",
-    "imageAlt": "Educational game: Year 2 Word Problems — Term 1 — Solve first-term word problems.",
+    "thumb": "/assets/seo-images/en/year-2-word-problems-term-1-parity-gameplay.webp",
+    "imageAlt": "A rabbit and carrot word problem with a bar model and an answer box",
     "contentLanguage": "en",
-    "ficheUrl": "/en/fiches/problemes-cp-periode-1/"
+    "ficheUrl": "/en/fiches/problemes-cp-periode-1/",
+    "screenshotUrl": "/assets/seo-images/en/year-2-word-problems-term-1-parity-gameplay.webp"
   },
   {
     "id": "en-jeu-86",
@@ -2910,11 +2915,37 @@
     "objective": "Regroup a ten or a hundred, cross out the base-ten blocks and complete the column subtractions. Eight calculations to practise.",
     "weekly": false,
     "new": false,
-    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-grade-2-grade-3.webp",
-    "imageAlt": "Educational game: Column subtraction with regrouping — Regroup a ten or a hundred, cross out the base-ten blocks and complete the column subtractions. Eight calculations to practise.",
+    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-parity-gameplay.webp",
+    "imageAlt": "A spaceship-themed subtraction challenge with 3D place-value blocks crossed out and the column calculation beside them.",
     "sourceId": "jeu-48",
     "contentLanguage": "en",
-    "ficheUrl": "/en/fiches/soustractions-par-cassage/"
+    "ficheUrl": "/en/fiches/soustractions-par-cassage/",
+    "screenshotUrl": "/assets/seo-images/en/column-subtraction-with-regrouping-parity-gameplay.webp"
+  },
+  {
+    "id": "en-soustractions-par-cassage-ce2-cm1",
+    "sourceId": "soustractions-par-cassage-ce2-cm1",
+    "slug": "column-subtraction-with-regrouping-years-4-5",
+    "title": "Column subtraction with regrouping — Years 4 and 5",
+    "url": "/en/games/column-subtraction-with-regrouping-years-4-5/",
+    "path": "/en/games/column-subtraction-with-regrouping-years-4-5/",
+    "description": "Subtract four-digit numbers. Exchange thousands, hundreds and tens, then cross out the 3D place-value blocks and work from right to left.",
+    "levels": [
+      "CE2",
+      "CM1"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "pose",
+    "groupName": "Column calculations",
+    "skill": "pose",
+    "skillName": "Column calculations",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-years-4-5-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/column-subtraction-with-regrouping-years-4-5-parity-gameplay.webp",
+    "imageAlt": "A four-digit column subtraction challenge with 3D thousands, hundreds, tens and ones."
   },
   {
     "id": "en-46",
@@ -2943,7 +2974,7 @@
   {
     "id": "en-soustractions-sans-echange-en-orbite",
     "title": "Subtraction in Orbit — No Regrouping",
-    "url": "https://bleja972.github.io/jeux/soustractions-sans-echange-en-orbite/",
+    "url": "/en/games/subtraction-in-orbit-no-regrouping/",
     "description": "Subtract column by column using place-value materials.",
     "levels": [
       "CE1"
@@ -2958,9 +2989,9 @@
     "weekly": false,
     "new": true,
     "sourceId": "soustractions-sans-echange-en-orbite",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-grade-2.webp",
-    "imageAlt": "Educational game: Subtraction in Orbit — No Regrouping — Subtract column by column using place-value materials.",
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-parity-gameplay.webp",
+    "imageAlt": "A three-digit column subtraction challenge in the space arcade.",
     "pdfResources": [
       {
         "url": "/pdf/column-subtraction-without-exchanging-ce1-en.pdf",
@@ -2968,7 +2999,8 @@
         "language": "en"
       }
     ],
-    "ficheUrl": "/en/fiches/soustractions-en-orbite-sans-echange/"
+    "ficheUrl": "/en/fiches/soustractions-en-orbite-sans-echange/",
+    "screenshotUrl": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-parity-gameplay.webp"
   },
   {
     "id": "en-47",
