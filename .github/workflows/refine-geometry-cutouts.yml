@@ -1,0 +1,87 @@
+name: Géométrie - détourage IA haute précision
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/refine-geometry-cutouts.yml'
+permissions:
+  contents: write
+concurrency:
+  group: geometry-cutouts-hq
+  cancel-in-progress: false
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'rembg[cpu]' pillow scipy numpy playwright
+      - run: python scripts/refine_geometry_cutouts.py
+        env:
+          OMP_NUM_THREADS: '2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planches-controle-detourage-90-objets
+          path: cutout-previews/
+      - run: python -m playwright install --with-deps chromium
+      - name: Tester les 178 questions et refaire les deux captures
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          import threading,io,base64
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug,counts,total in [('formes-autour-de-nous',[8,8,8,8,8,36],36),('solides-autour-de-nous',[8,8,8,12,12,54],54)]:
+                  page=browser.new_page(viewport={'width':1366,'height':1000})
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8765/jeux/'+slug+'/',wait_until='domcontentloaded')
+                  imgs=page.evaluate('items.map(x=>x.image)')
+                  assert len(imgs)==total
+                  for src in imgs:
+                      im=Image.open(io.BytesIO(base64.b64decode(src.split(',',1)[1])))
+                      assert im.mode=='RGBA'
+                      assert im.getchannel('A').getextrema()==(0,255)
+                  for mission,count in enumerate(counts):
+                      page.locator('#seqList button').nth(mission).click()
+                      assert page.evaluate('questions.length')==count
+                      for i in range(count):
+                          page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
+                          page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
+                          assert 'Bravo' in page.locator('#feedback').inner_text()
+                          page.locator('#next').click()
+                      assert f'{count} / {count}' in page.locator('#results').inner_text()
+                  assert not errors,errors
+                  page.locator('#seqList button').nth(1).click()
+                  page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
+                  page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
+                  page.wait_for_timeout(750)
+                  img=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                  img.save('assets/catalogue-v2/captures/'+slug+'-cp-ce1.webp','WEBP',quality=92,method=6)
+                  if total==54:
+                      img.save('assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp','WEBP',quality=92,method=6)
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les deux jeux et les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jeux/formes-autour-de-nous/index.html jeux/solides-autour-de-nous/index.html assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp assets/catalogue-v2/captures/solides-autour-de-nous-cp-ce1.webp assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Géométrie: détourages IA affinés et captures WebP actualisées"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
