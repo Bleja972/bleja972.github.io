@@ -16,73 +16,24 @@ def split(s):
     return a,b,json.loads(s[a:b])
 
 def cutout(im):
-    # Work at higher resolution to keep smooth edges on the small source photos.
     im=im.convert('RGB')
-    scale=3
-    im=im.resize((im.width*scale,im.height*scale),Image.Resampling.LANCZOS)
-    rgb=np.asarray(im).astype(np.float32)/255
-    mask=remove(im,session=session,only_mask=True).convert('L')
-    m=np.asarray(mask).astype(np.float32)/255
-    lo=rgb.min(2); hi=rgb.max(2)
-    # Detect neutral background from the exterior, never remove enclosed white detail.
-    candidate=(lo>.94)&((hi-lo)<.055)&(m<.65)
-    seed=np.zeros(candidate.shape,bool)
-    seed[0,:]=candidate[0,:];seed[-1,:]=candidate[-1,:]
-    seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
-    exterior=ndi.binary_propagation(seed,mask=candidate)
-    # Preserve holes only when the model also recognises background.
-    core=m>.40
-    labels,n=ndi.label(core)
-    sizes=np.bincount(labels.ravel());sizes[0]=0
-    if n:
-        keep=np.flatnonzero(sizes>=max(12,sizes.max()*.003))
-        core=np.isin(labels,keep)
-    support=ndi.binary_dilation(core,iterations=5)
-    alpha=np.clip((m-.06)/.88,0,1)
-    alpha[~support]=0
-    alpha[exterior]=0
-    # Keep bright internal features, where enclosed by the subject silhouette.
-    interior=ndi.binary_erosion(ndi.binary_fill_holes(core),iterations=4)
-    alpha[interior & (m>.15)]=np.maximum(alpha[interior & (m>.15)],.98)
-    alpha=np.asarray(Image.fromarray((alpha*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.65))).astype(np.float32)/255
+    im=im.resize((im.width*3,im.height*3),Image.Resampling.LANCZOS)
+    rgb=np.asarray(im).astype(np.float64)/255
+    m=np.asarray(remove(im,session=session,only_mask=True).convert('L')).astype(np.float64)/255
+    from pymatting import estimate_alpha_cf, estimate_foreground_ml
+    fg=ndi.binary_erosion(m>.80,iterations=3)
+    bg=~ndi.binary_dilation(m>.18,iterations=9)
+    white=(rgb.min(2)>.96)&(np.ptp(rgb,axis=2)<.04)&(m<.10)
+    bg |= ndi.binary_erosion(white,iterations=2)
+    if not fg.any() or not bg.any():
+        raise AssertionError('No reliable foreground/background seeds')
+    trimap=np.full(m.shape,.5,dtype=np.float64)
+    trimap[bg]=0
+    trimap[fg]=1
+    alpha=np.clip(estimate_alpha_cf(rgb,trimap),0,1)
     alpha[alpha<.025]=0
-    alpha[alpha>.98]=1
-    # Remove white colour contamination on translucent boundary pixels.
-    edge=(alpha>.02)&(alpha<.98)
-    clean=rgb.copy()
-    clean[edge]=np.clip((rgb[edge]-(1-alpha[edge,None]))/np.maximum(alpha[edge,None],.12),0,1)
-    # Avoid black or distorted edges: use nearby foreground colours if needed.
-    strong=alpha>.97
-    if strong.any():
-        inds=ndi.distance_transform_edt(~strong,return_distances=False,return_indices=True)
-        nearest=rgb[inds[0],inds[1]]
-        mix=np.clip((.65-alpha)/.65,0,1)
-        clean[edge]=clean[edge]*(1-mix[edge,None])+nearest[edge]*mix[edge,None]
-    # Thin, pale or hollow objects can be missed by the semantic model.
-    # Recover their real silhouette from the original white-background photograph.
-    if np.mean(alpha>.5)<.025:
-        contrast=1-lo
-        candidate=(lo>.89)&((hi-lo)<.09)
-        seed=np.zeros(candidate.shape,bool)
-        seed[0,:]=candidate[0,:];seed[-1,:]=candidate[-1,:]
-        seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
-        outside=ndi.binary_propagation(seed,mask=candidate)
-        silhouette=~outside
-        lab,n=ndi.label(silhouette)
-        sizes=np.bincount(lab.ravel());sizes[0]=0
-        if n:
-            silhouette=np.isin(lab,np.flatnonzero(sizes>=max(16,sizes.max()*.008)))
-        # Retain actual interior white details; remove the hole in the set square.
-        holes=ndi.binary_fill_holes(silhouette)&~silhouette
-        # The source edge mask already retains enclosed areas; open large pure-white holes
-        # only for thin subjects, without erasing their colored or gray faces.
-        alpha=np.asarray(Image.fromarray((silhouette*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.7))).astype(np.float32)/255
-        clean=rgb.copy()
-        edge=(alpha>.02)&(alpha<.98)
-        clean[edge]=np.clip((rgb[edge]-(1-alpha[edge,None]))/np.maximum(alpha[edge,None],.15),0,1)
-        alpha[alpha<.025]=0
-        alpha[alpha>.98]=1
-        print('Fallback silhouette: ',round(float(np.mean(alpha>.5)),4),flush=True)
+    alpha[alpha>.975]=1
+    clean=np.clip(estimate_foreground_ml(rgb,alpha),0,1)
     rgba=np.dstack((clean,alpha))
     out=Image.fromarray(np.round(rgba*255).astype('uint8'),'RGBA')
     bbox=out.getbbox()
@@ -109,11 +60,10 @@ for slug,(ref,count) in GAMES.items():
         try:
             out=cutout(im)
         except AssertionError as exc:
-            print('Conservation du détourage précédent:',item['name'],str(exc),flush=True)
-            out=Image.open(io.BytesIO(base64.b64decode(item['image'].split(',',1)[1]))).convert('RGBA')
+            raise RuntimeError(f'Détourage à contrôler : {slug} / {item["name"]}') from exc
         assert out.getchannel('A').getextrema()==(0,255)
         buf=io.BytesIO()
-        out.save(buf,'WEBP',quality=94,method=6,alpha_quality=100)
+        out.save(buf,'WEBP',lossless=True,method=6)
         item['image']='data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode()
         thumb=out.copy();thumb.thumbnail((94,94),Image.Resampling.LANCZOS)
         preview.paste(thumb,((i%8)*100+(100-thumb.width)//2,(i//8)*108+(100-thumb.height)//2),thumb)
