@@ -1,0 +1,113 @@
+name: Détourage des 54 solides et capture WebP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/detourer-solides-autour-de-nous.yml'
+permissions:
+  contents: write
+jobs:
+  cutout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy scipy playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Détourer les originaux et préserver les parties blanches internes
+        run: |
+          python - <<'PY'
+          import base64, json, io, pathlib, numpy as np
+          from PIL import Image
+          from scipy import ndimage as ndi
+          p=pathlib.Path('jeux/solides-autour-de-nous/index.html')
+          s=p.read_text()
+          a=s.index('const items=')+len('const items=')
+          b=s.index(',kinds=',a)
+          items=json.loads(s[a:b])
+          assert len(items)==54
+          for item in items:
+              im=Image.open(io.BytesIO(base64.b64decode(item['image'].split(',',1)[1]))).convert('RGBA')
+              ar=np.array(im)
+              rgb=ar[:,:,:3].astype(float)
+              lo=rgb.min(2)
+              hi=rgb.max(2)
+              # Only near-white neutral regions connected to the outside.
+              candidate=(lo>=220)&(hi-lo<=24)
+              seed=np.zeros(candidate.shape,bool)
+              seed[0,:]=candidate[0,:];seed[-1,:]=candidate[-1,:]
+              seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
+              exterior=ndi.binary_propagation(seed,mask=candidate)
+              alpha=ar[:,:,3].copy()
+              alpha[exterior]=0
+              # Soften the immediate silhouette edge, not the interior whites.
+              rim=ndi.binary_dilation(exterior,iterations=1)&~exterior&(lo>170)&(hi-lo<32)
+              opacity=np.clip((255-lo[rim])/85,0,1)
+              alpha[rim]=np.minimum(alpha[rim],(opacity*255).astype('uint8'))
+              # Preserve pixels and internal white regions of the original object.
+              ar[:,:,3]=alpha
+              cut=Image.fromarray(ar,'RGBA')
+              bbox=cut.getbbox()
+              assert bbox and np.count_nonzero(alpha)>0.02*alpha.size,item['name']
+              cut=cut.crop(bbox)
+              # Retain transparent padding even for rectangular objects.
+              padded=Image.new('RGBA',(cut.width+8,cut.height+8),(0,0,0,0))
+              padded.paste(cut,(4,4))
+              cut=padded
+              out=io.BytesIO()
+              cut.save(out,'WEBP',lossless=True)
+              item['image']='data:image/webp;base64,'+base64.b64encode(out.getvalue()).decode()
+              print(item['name'],round(100*np.mean(alpha==0),1),'% transparent')
+          p.write_text(s[:a]+json.dumps(items,ensure_ascii=False,separators=(',',':'))+s[b:])
+          PY
+      - name: Vérifier les images et réaliser une capture de jeu
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          import threading,io,base64
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1366,'height':1000})
+              errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto('http://127.0.0.1:8765/jeux/solides-autour-de-nous/')
+              imgs=page.evaluate('items.map(x=>x.image)')
+              assert len(imgs)==54
+              for src in imgs:
+                  im=Image.open(io.BytesIO(base64.b64decode(src.split(',',1)[1])))
+                  assert im.mode=='RGBA',im.mode
+                  assert im.getchannel('A').getextrema()[0]==0
+                  assert im.getchannel('A').getextrema()[1]>0
+              for mission,count in enumerate([8,8,8,12,12,54]):
+                  page.locator('#seqList button').nth(mission).click()
+                  assert page.evaluate('questions.length')==count
+                  for i in range(count):
+                      page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
+                      page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
+                      assert 'Bravo' in page.locator('#feedback').inner_text()
+                      page.locator('#next').click()
+                  assert f'{count} / {count}' in page.locator('#results').inner_text()
+              assert not errors,errors
+              page.locator('#seqList button').nth(1).click()
+              page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
+              page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
+              page.wait_for_timeout(750)
+              img=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+              img.save('assets/catalogue-v2/captures/solides-autour-de-nous-cp-ce1.webp','WEBP',quality=90,method=6)
+              browser.close()
+          PY
+      - name: Publier le jeu et la capture
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jeux/solides-autour-de-nous/index.html assets/catalogue-v2/captures/solides-autour-de-nous-cp-ce1.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Détourer les 54 solides originaux et actualiser la capture"
+          git pull --rebase origin main
+          git push origin HEAD:main
