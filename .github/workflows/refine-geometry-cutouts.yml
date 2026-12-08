@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/refine-geometry-cutouts.yml'
+      - 'scripts/refine_geometry_cutouts.py'
 permissions:
   contents: write
 concurrency:
@@ -21,6 +22,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'rembg[cpu]' pillow scipy numpy playwright
+      - uses: actions/cache@v4
+        with:
+          path: ~/.rembg
+          key: geometry-isnet-v1
       - run: python scripts/refine_geometry_cutouts.py
         env:
           OMP_NUM_THREADS: '2'
