@@ -1,6 +1,6 @@
 import base64, io, json, pathlib, subprocess
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageEnhance
 from scipy import ndimage as ndi
 from rembg import new_session, remove
 
@@ -57,6 +57,13 @@ def cutout(im):
     assert bbox and np.mean(alpha>.5)>.003,'Empty or tiny subject'
     out=out.crop(bbox)
     out.thumbnail((690,690),Image.Resampling.LANCZOS)
+    # Sharpen only opaque interior pixels, never the antialiased silhouette.
+    a=out.getchannel('A')
+    rgb=out.convert('RGB')
+    sharp=rgb.filter(ImageFilter.UnsharpMask(radius=1.6,percent=125,threshold=3))
+    interior=a.filter(ImageFilter.MinFilter(7)).point(lambda v: 255 if v>245 else 0).filter(ImageFilter.GaussianBlur(1))
+    rgb=Image.composite(sharp,rgb,interior)
+    out=rgb.convert('RGBA');out.putalpha(a)
     padded=Image.new('RGBA',(out.width+24,out.height+24))
     padded.paste(out,(12,12))
     return padded
@@ -85,6 +92,9 @@ for slug,(ref,count) in GAMES.items():
         thumb=out.copy();thumb.thumbnail((94,94),Image.Resampling.LANCZOS)
         preview.paste(thumb,((i%8)*100+(100-thumb.width)//2,(i//8)*108+(100-thumb.height)//2),thumb)
         print(slug,item['name'],out.size,flush=True)
-    p.write_text(current[:a]+json.dumps(items,ensure_ascii=False,separators=(',',':'))+current[b:])
+    updated=current[:a]+json.dumps(items,ensure_ascii=False,separators=(',',':'))+current[b:]
+    # The cyan outline exaggerated residual white edges on black backgrounds.
+    updated=updated.replace('drop-shadow(0 5px 8px #000) drop-shadow(0 0 2px #c5f6ff77)','drop-shadow(0 5px 8px #000)')
+    p.write_text(updated)
     pathlib.Path('cutout-previews').mkdir(exist_ok=True)
     preview.save(f'cutout-previews/{slug}.png')
