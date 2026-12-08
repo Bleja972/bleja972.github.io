@@ -3819,33 +3819,34 @@
   },
   {
     "id": "en-71",
-    "title": "Reading comprehension",
-    "url": "/jouer/?lang=en&jeu=en-71",
-    "description": "Read French texts and answer comprehension questions.",
+    "title": "Animal Reading Missions",
+    "url": "/lecture_comprehension_periode1/en/",
+    "description": "Read four animal stories, find clues and answer questions in English.",
     "levels": [
       "CE1"
     ],
     "level": "CE1",
-    "subject": "Français",
-    "group": "lecture",
+    "subject": "English",
+    "group": "english-reading",
     "groupName": "Reading",
-    "skill": "lecture",
-    "skillName": "Reading",
+    "skill": "english-reading-comprehension",
+    "skillName": "Reading comprehension",
     "objective": "",
     "weekly": true,
     "new": false,
-    "thumb": "/assets/seo-images/en/reading-comprehension-grade-2.webp",
-    "imageAlt": "Educational game: Reading comprehension — Read French texts and answer comprehension questions.",
+    "thumb": "/assets/seo-images/en/animal-reading-missions-parity-gameplay.webp",
+    "imageAlt": "A solved reading mission about the crested hummingbird.",
     "sourceId": "jeu-21",
-    "short": "Read French texts and answer comprehension questions.",
-    "contentLanguage": "fr",
+    "short": "Read four animal stories, find clues and answer questions in English.",
+    "contentLanguage": "en",
     "pdfResources": [
       {
         "url": "/pdf/Lecture_comprehension_CE1_animaux_exercices_et_corriges.pdf",
-        "label": "Lecture CE1 · 4 textes, exercices et corrigés (PDF)",
+        "label": "Original French worksheets and answers",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/en/animal-reading-missions-parity-gameplay.webp"
   },
   {
     "id": "en-81",
