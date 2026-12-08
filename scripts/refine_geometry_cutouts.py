@@ -26,11 +26,28 @@ def cutout(im):
     white=(rgb.min(2)>.96)&(np.ptp(rgb,axis=2)<.04)&(m<.10)
     bg |= ndi.binary_erosion(white,iterations=2)
     if not fg.any() or not bg.any():
-        raise AssertionError('No reliable foreground/background seeds')
+        # Thin or transparent objects: derive seeds from contrast with
+        # the original neutral white background rather than eroding them.
+        contrast=1-rgb.min(2)
+        fg=(contrast>.20)&((m>.12)|(contrast>.38))
+        bg=(contrast<.035)&(m<.35)
+        if not fg.any():
+            fg=contrast>max(.025,float(contrast.max())*.65)
+        if not bg.any():
+            bg=np.zeros(m.shape,dtype=bool)
+            bg[[0,-1],:]=True
+            bg[:,[0,-1]]=True
+        fg &= ~bg
+        if not fg.any():
+            raise AssertionError('No reliable foreground seeds after contrast recovery')
     trimap=np.full(m.shape,.5,dtype=np.float64)
     trimap[bg]=0
     trimap[fg]=1
-    alpha=np.clip(estimate_alpha_cf(rgb,trimap),0,1)
+    try:
+        alpha=np.clip(estimate_alpha_cf(rgb,trimap),0,1)
+    except (ValueError, RuntimeError, np.linalg.LinAlgError):
+        from pymatting import estimate_alpha_knn
+        alpha=np.clip(estimate_alpha_knn(rgb,trimap),0,1)
     alpha[alpha<.025]=0
     alpha[alpha>.975]=1
     clean=np.clip(estimate_foreground_ml(rgb,alpha),0,1)
