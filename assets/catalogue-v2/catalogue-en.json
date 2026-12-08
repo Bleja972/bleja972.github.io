@@ -794,7 +794,7 @@
   {
     "id": "en-cartons-montessori-ce2",
     "title": "Numbers in Orbit — Montessori Cards",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce2/",
+    "url": "/en/games/cartons-montessori-ce2/",
     "description": "Use place-value cards to build and partition numbers.",
     "levels": [
       "CE2"
@@ -809,9 +809,9 @@
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-ce2",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/numbers-in-orbit-montessori-cards-grade-3.webp",
-    "imageAlt": "Educational game: Numbers in Orbit — Montessori Cards — Use place-value cards to build and partition numbers.",
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/cartons-montessori-ce2-parity-gameplay.webp",
+    "imageAlt": "Numbers in Orbit with a four-digit place-value challenge",
     "pdfResources": [
       {
         "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
@@ -819,12 +819,13 @@
         "language": "fr"
       }
     ],
-    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/"
+    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
+    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-ce2-parity-gameplay.webp"
   },
   {
     "id": "en-cartons-montessori-cp",
     "title": "Number Magic — Montessori Cards",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-cp/?v=unites-20261113",
+    "url": "/en/games/cartons-montessori-cp/",
     "description": "Build and partition two-digit numbers with place-value cards.",
     "levels": [
       "CP"
@@ -839,10 +840,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-cp",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/number-magic-montessori-cards-grade-1.webp",
-    "imageAlt": "Educational game: Number Magic — Montessori Cards — Build and partition two-digit numbers with place-value cards.",
-    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/cartons-montessori-cp-parity-gameplay.webp",
+    "imageAlt": "Number Magic with overlapping tens and ones cards",
+    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/",
+    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-cp-parity-gameplay.webp"
   },
   {
     "id": "en-montessori-number-cards",
@@ -1329,7 +1331,7 @@
   {
     "id": "en-jeu-94",
     "title": "42 Animated T-Rex Number Lines",
-    "url": "https://bleja972.github.io/jeux/droite-numerique-t-rex-anime-cp/",
+    "url": "/en/games/droite-numerique-t-rex-anime-cp/",
     "description": "Read the steps on each number line and find the missing number.",
     "levels": [
       "CP"
@@ -1344,15 +1346,16 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-94",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/42-animated-t-rex-number-lines-grade-1.webp",
-    "imageAlt": "Educational game: 42 Animated T-Rex Number Lines — Read the steps on each number line and find the missing number.",
-    "ficheUrl": "/en/fiches/les-42-droites-du-t-rex-anime/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/droite-numerique-t-rex-anime-cp-parity-gameplay.webp",
+    "imageAlt": "Animated T-Rex number line with an arrow and three answer choices",
+    "ficheUrl": "/en/fiches/les-42-droites-du-t-rex-anime/",
+    "screenshotUrl": "/assets/seo-images/en/droite-numerique-t-rex-anime-cp-parity-gameplay.webp"
   },
   {
     "id": "en-jeu-93",
     "title": "T-Rex Number Line",
-    "url": "https://bleja972.github.io/jeux/droite-numerique-t-rex-cp/",
+    "url": "/en/games/droite-numerique-t-rex-cp/",
     "description": "Find numbers on the T-Rex’s number line.",
     "levels": [
       "CP"
@@ -1367,10 +1370,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-93",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/t-rex-number-line-grade-1.webp",
-    "imageAlt": "Educational game: T-Rex Number Line — Find numbers on the T-Rex’s number line.",
-    "ficheUrl": "/en/fiches/la-droite-numerique-du-t-rex/"
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/droite-numerique-t-rex-cp-parity-gameplay.webp",
+    "imageAlt": "T-Rex number line showing a challenge and answer choices",
+    "ficheUrl": "/en/fiches/la-droite-numerique-du-t-rex/",
+    "screenshotUrl": "/assets/seo-images/en/droite-numerique-t-rex-cp-parity-gameplay.webp"
   },
   {
     "id": "en-dino-calculs",
@@ -1525,10 +1529,11 @@
     "weekly": false,
     "new": true,
     "sourceId": "jeu-87",
-    "thumb": "/assets/seo-images/en/year-2-word-problems-term-1-grade-1.webp",
-    "imageAlt": "Educational game: Year 2 Word Problems — Term 1 — Solve first-term word problems.",
+    "thumb": "/assets/seo-images/en/year-2-word-problems-term-1-parity-gameplay.webp",
+    "imageAlt": "A rabbit and carrot word problem with a bar model and an answer box",
     "contentLanguage": "en",
-    "ficheUrl": "/en/fiches/problemes-cp-periode-1/"
+    "ficheUrl": "/en/fiches/problemes-cp-periode-1/",
+    "screenshotUrl": "/assets/seo-images/en/year-2-word-problems-term-1-parity-gameplay.webp"
   },
   {
     "id": "en-jeu-86",
@@ -2910,11 +2915,37 @@
     "objective": "Regroup a ten or a hundred, cross out the base-ten blocks and complete the column subtractions. Eight calculations to practise.",
     "weekly": false,
     "new": false,
-    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-grade-2-grade-3.webp",
-    "imageAlt": "Educational game: Column subtraction with regrouping — Regroup a ten or a hundred, cross out the base-ten blocks and complete the column subtractions. Eight calculations to practise.",
+    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-parity-gameplay.webp",
+    "imageAlt": "A spaceship-themed subtraction challenge with 3D place-value blocks crossed out and the column calculation beside them.",
     "sourceId": "jeu-48",
     "contentLanguage": "en",
-    "ficheUrl": "/en/fiches/soustractions-par-cassage/"
+    "ficheUrl": "/en/fiches/soustractions-par-cassage/",
+    "screenshotUrl": "/assets/seo-images/en/column-subtraction-with-regrouping-parity-gameplay.webp"
+  },
+  {
+    "id": "en-soustractions-par-cassage-ce2-cm1",
+    "sourceId": "soustractions-par-cassage-ce2-cm1",
+    "slug": "column-subtraction-with-regrouping-years-4-5",
+    "title": "Column subtraction with regrouping — Years 4 and 5",
+    "url": "/en/games/column-subtraction-with-regrouping-years-4-5/",
+    "path": "/en/games/column-subtraction-with-regrouping-years-4-5/",
+    "description": "Subtract four-digit numbers. Exchange thousands, hundreds and tens, then cross out the 3D place-value blocks and work from right to left.",
+    "levels": [
+      "CE2",
+      "CM1"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "pose",
+    "groupName": "Column calculations",
+    "skill": "pose",
+    "skillName": "Column calculations",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/column-subtraction-with-regrouping-years-4-5-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/column-subtraction-with-regrouping-years-4-5-parity-gameplay.webp",
+    "imageAlt": "A four-digit column subtraction challenge with 3D thousands, hundreds, tens and ones."
   },
   {
     "id": "en-46",
@@ -2943,7 +2974,7 @@
   {
     "id": "en-soustractions-sans-echange-en-orbite",
     "title": "Subtraction in Orbit — No Regrouping",
-    "url": "https://bleja972.github.io/jeux/soustractions-sans-echange-en-orbite/",
+    "url": "/en/games/subtraction-in-orbit-no-regrouping/",
     "description": "Subtract column by column using place-value materials.",
     "levels": [
       "CE1"
@@ -2958,9 +2989,9 @@
     "weekly": false,
     "new": true,
     "sourceId": "soustractions-sans-echange-en-orbite",
-    "contentLanguage": "fr",
-    "thumb": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-grade-2.webp",
-    "imageAlt": "Educational game: Subtraction in Orbit — No Regrouping — Subtract column by column using place-value materials.",
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-parity-gameplay.webp",
+    "imageAlt": "A three-digit column subtraction challenge in the space arcade.",
     "pdfResources": [
       {
         "url": "/pdf/column-subtraction-without-exchanging-ce1-en.pdf",
@@ -2968,7 +2999,8 @@
         "language": "en"
       }
     ],
-    "ficheUrl": "/en/fiches/soustractions-en-orbite-sans-echange/"
+    "ficheUrl": "/en/fiches/soustractions-en-orbite-sans-echange/",
+    "screenshotUrl": "/assets/seo-images/en/subtraction-in-orbit-no-regrouping-parity-gameplay.webp"
   },
   {
     "id": "en-47",
@@ -3787,33 +3819,34 @@
   },
   {
     "id": "en-71",
-    "title": "Reading comprehension",
-    "url": "/jouer/?lang=en&jeu=en-71",
-    "description": "Read French texts and answer comprehension questions.",
+    "title": "Animal Reading Missions",
+    "url": "/lecture_comprehension_periode1/en/",
+    "description": "Read four animal stories, find clues and answer questions in English.",
     "levels": [
       "CE1"
     ],
     "level": "CE1",
-    "subject": "Français",
-    "group": "lecture",
+    "subject": "English",
+    "group": "english-reading",
     "groupName": "Reading",
-    "skill": "lecture",
-    "skillName": "Reading",
+    "skill": "english-reading-comprehension",
+    "skillName": "Reading comprehension",
     "objective": "",
     "weekly": true,
     "new": false,
-    "thumb": "/assets/seo-images/en/reading-comprehension-grade-2.webp",
-    "imageAlt": "Educational game: Reading comprehension — Read French texts and answer comprehension questions.",
+    "thumb": "/assets/seo-images/en/animal-reading-missions-parity-gameplay.webp",
+    "imageAlt": "A solved reading mission about the crested hummingbird.",
     "sourceId": "jeu-21",
-    "short": "Read French texts and answer comprehension questions.",
-    "contentLanguage": "fr",
+    "short": "Read four animal stories, find clues and answer questions in English.",
+    "contentLanguage": "en",
     "pdfResources": [
       {
         "url": "/pdf/Lecture_comprehension_CE1_animaux_exercices_et_corriges.pdf",
-        "label": "Lecture CE1 · 4 textes, exercices et corrigés (PDF)",
+        "label": "Original French worksheets and answers",
         "language": "fr"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/seo-images/en/animal-reading-missions-parity-gameplay.webp"
   },
   {
     "id": "en-81",
@@ -4113,5 +4146,305 @@
     "thumb": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
     "imageAlt": "Year 4 Word Problem Mission — Term 2"
+  },
+  {
+    "id": "en-adjective-mission",
+    "sourceId": "mission-adjectifs-ce1",
+    "slug": "adjective-mission",
+    "title": "Adjective Mission",
+    "description": "Describe nouns and find adjectives with opposite meanings.",
+    "short": "Describe nouns and find adjectives with opposite meanings.",
+    "url": "/en/games/adjective-mission/",
+    "path": "/en/games/adjective-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-grammar",
+    "groupName": "Grammar",
+    "skill": "adjective-mission",
+    "skillName": "Adjective Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/adjective-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/adjective-mission-parity-gameplay.webp",
+    "imageAlt": "Adjective Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-noun-mission",
+    "sourceId": "mission-le-nom-ce1",
+    "slug": "noun-mission",
+    "title": "Noun Mission",
+    "description": "Find nouns, distinguish common and proper nouns, and spot words used as verbs.",
+    "short": "Find nouns, distinguish common and proper nouns, and spot words used as verbs.",
+    "url": "/en/games/noun-mission/",
+    "path": "/en/games/noun-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-grammar",
+    "groupName": "Grammar",
+    "skill": "noun-mission",
+    "skillName": "Noun Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/noun-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/noun-mission-parity-gameplay.webp",
+    "imageAlt": "Noun Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-singular-and-plural-mission",
+    "sourceId": "mission-singulier-pluriel-ce1",
+    "slug": "singular-and-plural-mission",
+    "title": "Singular and Plural Mission",
+    "description": "Sort singular and plural nouns, and practise common plural spellings.",
+    "short": "Sort singular and plural nouns, and practise common plural spellings.",
+    "url": "/en/games/singular-and-plural-mission/",
+    "path": "/en/games/singular-and-plural-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-grammar",
+    "groupName": "Grammar",
+    "skill": "singular-and-plural-mission",
+    "skillName": "Singular and Plural Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/singular-and-plural-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/singular-and-plural-mission-parity-gameplay.webp",
+    "imageAlt": "Singular and Plural Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-a-or-an-mission",
+    "sourceId": "mission-genre-du-nom-ce1",
+    "slug": "a-or-an-mission",
+    "title": "A or An Mission",
+    "description": "Choose a or an by identifying the first sound in a noun.",
+    "short": "Choose a or an by identifying the first sound in a noun.",
+    "url": "/en/games/a-or-an-mission/",
+    "path": "/en/games/a-or-an-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-grammar",
+    "groupName": "Grammar",
+    "skill": "a-or-an-mission",
+    "skillName": "A or An Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/a-or-an-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/a-or-an-mission-parity-gameplay.webp",
+    "imageAlt": "A or An Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-determiner-mission",
+    "sourceId": "mission-determinants-ce1",
+    "slug": "determiner-mission",
+    "title": "Determiner Mission",
+    "description": "Choose determiners and identify the words in a noun group.",
+    "short": "Choose determiners and identify the words in a noun group.",
+    "url": "/en/games/determiner-mission/",
+    "path": "/en/games/determiner-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-grammar",
+    "groupName": "Grammar",
+    "skill": "determiner-mission",
+    "skillName": "Determiner Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/determiner-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/determiner-mission-parity-gameplay.webp",
+    "imageAlt": "Determiner Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-word-categories-mission",
+    "sourceId": "mission-mot-etiquette-ce1",
+    "slug": "word-categories-mission",
+    "title": "Word Categories Mission",
+    "description": "Group related words, find the odd one out and choose a label for each group.",
+    "short": "Group related words, find the odd one out and choose a label for each group.",
+    "url": "/en/games/word-categories-mission/",
+    "path": "/en/games/word-categories-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-vocabulary",
+    "groupName": "Vocabulary",
+    "skill": "word-categories-mission",
+    "skillName": "Word Categories Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/word-categories-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/word-categories-mission-parity-gameplay.webp",
+    "imageAlt": "Word Categories Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-present-tense-mission",
+    "sourceId": "mission-conjugaison-etre-avoir-aller",
+    "slug": "present-tense-mission",
+    "title": "Present Tense Mission",
+    "description": "Practise be, have and go in the present simple.",
+    "short": "Practise be, have and go in the present simple.",
+    "url": "/en/games/present-tense-mission/",
+    "path": "/en/games/present-tense-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-verbs",
+    "groupName": "Verbs and tenses",
+    "skill": "present-tense-mission",
+    "skillName": "Present Tense Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/present-tense-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/present-tense-mission-parity-gameplay.webp",
+    "imageAlt": "Present Tense Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-eight-verbs-mission",
+    "sourceId": "mission-conjugaison-huit-verbes-present",
+    "slug": "eight-verbs-mission",
+    "title": "Eight Verbs Mission",
+    "description": "Practise eight common verbs and subject–verb agreement in the present simple.",
+    "short": "Practise eight common verbs and subject–verb agreement in the present simple.",
+    "url": "/en/games/eight-verbs-mission/",
+    "path": "/en/games/eight-verbs-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-verbs",
+    "groupName": "Verbs and tenses",
+    "skill": "eight-verbs-mission",
+    "skillName": "Eight Verbs Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/eight-verbs-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/eight-verbs-mission-parity-gameplay.webp",
+    "imageAlt": "Eight Verbs Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-future-tense-mission",
+    "sourceId": "mission-conjugaison-futur",
+    "slug": "future-tense-mission",
+    "title": "Future with Will Mission",
+    "description": "Build future verb phrases with will.",
+    "short": "Build future verb phrases with will.",
+    "url": "/en/games/future-tense-mission/",
+    "path": "/en/games/future-tense-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-verbs",
+    "groupName": "Verbs and tenses",
+    "skill": "future-tense-mission",
+    "skillName": "Future with Will Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/future-tense-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/future-tense-mission-parity-gameplay.webp",
+    "imageAlt": "Future with Will Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-past-continuous-mission",
+    "sourceId": "mission-conjugaison-imparfait",
+    "slug": "past-continuous-mission",
+    "title": "Past Continuous Mission",
+    "description": "Use was or were with an -ing verb to say what was happening.",
+    "short": "Use was or were with an -ing verb to say what was happening.",
+    "url": "/en/games/past-continuous-mission/",
+    "path": "/en/games/past-continuous-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-verbs",
+    "groupName": "Verbs and tenses",
+    "skill": "past-continuous-mission",
+    "skillName": "Past Continuous Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/past-continuous-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/past-continuous-mission-parity-gameplay.webp",
+    "imageAlt": "Past Continuous Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-present-perfect-mission",
+    "sourceId": "mission-conjugaison-passe-compose",
+    "slug": "present-perfect-mission",
+    "title": "Present Perfect Mission",
+    "description": "Use have or has with a past participle to talk about what has happened.",
+    "short": "Use have or has with a past participle to talk about what has happened.",
+    "url": "/en/games/present-perfect-mission/",
+    "path": "/en/games/present-perfect-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-verbs",
+    "groupName": "Verbs and tenses",
+    "skill": "present-perfect-mission",
+    "skillName": "Present Perfect Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/present-perfect-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/present-perfect-mission-parity-gameplay.webp",
+    "imageAlt": "Present Perfect Mission showing a solved question in the space-themed game."
+  },
+  {
+    "id": "en-word-families-mission",
+    "sourceId": "mission-familles-de-mots-ce1",
+    "slug": "word-families-mission",
+    "title": "Word Families Mission",
+    "description": "Find root words and use related words to complete sentences.",
+    "short": "Find root words and use related words to complete sentences.",
+    "url": "/en/games/word-families-mission/",
+    "path": "/en/games/word-families-mission/",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "English",
+    "group": "english-vocabulary",
+    "groupName": "Vocabulary",
+    "skill": "word-families-mission",
+    "skillName": "Word Families Mission",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/seo-images/en/word-families-mission-parity-gameplay.webp",
+    "screenshotUrl": "/assets/seo-images/en/word-families-mission-parity-gameplay.webp",
+    "imageAlt": "Word Families Mission showing a solved question in the space-themed game."
   }
 ]

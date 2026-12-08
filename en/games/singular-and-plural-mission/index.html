@@ -1,0 +1,1433 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singular and Plural Mission — Year 3</title><meta name="description" content="Sort singular and plural nouns, and practise common plural spellings."><link rel="canonical" href="https://bleja972.github.io/en/games/singular-and-plural-mission/"><style>
+*{box-sizing:border-box}body{margin:0;background:#030508;color:#f5f7ff;font:600 19px system-ui,sans-serif;min-height:100vh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;max-width:1000px;margin:auto;padding:22px;text-align:center}h1{color:#fff17a;text-shadow:0 0 17px #e6b90080;font-size:clamp(25px,5vw,43px);margin:14px 0 6px}p{line-height:1.55}.sub{color:#9eafbf;font-size:16px}.panel{background:#080c13ef;border:1px solid #26364a;border-radius:20px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 0 30px #00bfff12}button{font:inherit;color:#fff;background:linear-gradient(#11151d,#030407);border:2px solid var(--c,#43dfff);border-radius:13px;padding:14px 22px;box-shadow:0 0 12px color-mix(in srgb,var(--c,#43dfff) 50%,transparent),inset 0 0 9px #ffffff12,0 5px 0 #111827;cursor:pointer;transition:transform .12s,background .15s;min-height:50px}button:hover,button:focus-visible{background:#182333;transform:translateY(-2px);outline:2px solid white;outline-offset:3px}button:active{transform:translateY(3px)}button:disabled{cursor:default;transform:none} .levels,.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.levels button{min-height:90px}.levels small{display:block;color:#bbc6d5;font-size:14px;margin-top:8px}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#ffef70}.hud button{font-size:14px;padding:8px 13px}.track{height:9px;background:#1a2532;border-radius:9px;overflow:hidden;margin:18px 0}.fill{height:100%;background:#48e9ff;box-shadow:0 0 12px #48e9ff;transition:width .25s}.sentence{font-size:clamp(23px,4.7vw,39px);line-height:1.65;margin:24px 0;color:#f5f7ff}.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.words button{font-size:clamp(20px,4vw,30px);--c:#73849b;padding:9px 13px}.blank{display:inline-block;min-width:100px;border-bottom:3px solid #fff17a;color:#fff17a}.feedback{min-height:56px;margin:20px 0 4px;font-size:20px}.good{color:#7dffa1}.bad{color:#ff8490}button.correct{border-color:#65f795!important;box-shadow:0 0 20px #65f79580;background:#68f59a;color:#092615}button.wrong{border-color:#ff6578!important;background:#b91c3c;color:#fff;animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.hidden{display:none!important}.example{color:#a7bacb;font-size:18px}.bottom{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.tag{font-size:14px;letter-spacing:3px;color:#62e8ff}#result{font-size:36px;color:#fff17a}@media(max-width:500px){main{padding:12px}.options,.levels{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:12px 9px}.panel{padding:16px}.hud{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+.pdf-link{display:inline-block;margin-top:18px;padding:12px 23px;border:2px solid #65caff;border-radius:10px;background:linear-gradient(#1764b3,#07366d);color:white;text-decoration:none;font-size:17px;box-shadow:0 0 15px #329dff66,0 4px 0 #05264b}.pdf-link:hover{background:#1764b3;outline:2px solid white;outline-offset:3px}body{background:#000}.options button{font-size:clamp(19px,3vw,26px)}.entry{font:inherit;font-size:30px;text-align:center;width:min(100%,340px);background:#080b10;color:#fff17a;border:2px solid #45dfff;border-radius:12px;padding:12px;outline-offset:4px}button.selected{background:#ffe04b!important;color:#111827!important;border-color:#fff39a!important;outline:3px solid #fff39a;outline-offset:3px;box-shadow:0 0 18px #ffe04b99,0 5px 0 #9c7500}button.selected.correct{background:#68f59a!important;color:#092615!important;border-color:#baffd0!important;outline-color:#baffd0;box-shadow:0 0 20px #65f79580}.prompt{color:#fff17a} .options{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}@media(max-width:500px){.options{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}#write:not(.hidden){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.entry{min-width:0;pointer-events:auto;position:relative;z-index:1}button.wrong{background:#b91c3c!important;color:white!important}#confirm{grid-column:1/-1;justify-self:center}#confirm:disabled{opacity:.5}.panel{background:#06090d}button.correct.selected{outline:none} .words button:last-child{flex-basis:auto} .words button:not([data-word]){margin:12px auto 0;flex-basis:100%;max-width:380px} @media(max-width:500px){.words{gap:9px}.words button{padding:10px;font-size:21px}} </style></head><body><canvas id="fx"></canvas><main><div class="tag">◆ GRAMMAR · YEAR 3 ◆</div><h1>Singular and Plural Mission</h1><div class="sub">Sort singular and plural nouns, and practise common plural spellings.</div><section id="menu" class="panel"><h2>Choose a mission</h2><div class="levels" id="levels"></div><p class="sub">10 questions per mission · No timer</p><p><a style="display:inline-block;background:linear-gradient(#287bc5,#104d99);border:2px solid #65caff;border-radius:10px;padding:12px 20px;color:white;text-decoration:none;box-shadow:0 4px 0 #092c60" href="/mission-singulier-pluriel-ce1-exercices.pdf">Original worksheet (French PDF)</a></p></section><section id="game" class="panel hidden"><div class="hud"><button id="home">← Missions</button><span id="count"></span><span id="score"></span><button id="sound" aria-pressed="true">♪ Sound on</button></div><div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="fill" id="bar"></div></div><h2 id="levelName"></h2><p id="instruction"></p><div id="sentence" class="sentence"></div><div id="options" class="options"></div><form id="write" class="hidden"><input type="text" inputmode="text" enterkeyhint="done" id="entry" class="entry" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="validateWrite" type="button" style="--c:#59e8ff">Check</button></form><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="hidden" style="--c:#68ffad">Next question →</button></section><section id="end" class="panel hidden"><h2>Mission complete!</h2><div id="result"></div><p id="message"></p><div class="bottom"><button id="retry">Play again</button><button id="back" style="--c:#ff82e8">Other missions</button></div></section></main><script>
+const $=id=>document.getElementById(id), colors=['#27dfff','#ffce45','#ff5ad8','#a48aff','#ff9255','#67ef9e'];
+const names=["Identify singular and plural", "Complete the plural", "Write the singular", "Find the odd one out", "Find nouns in sentences", "Mixed review"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const banks = [
+  [
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one cat",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two cats",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one dog",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two dogs",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one book",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two books",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one pen",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two pens",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one kite",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two kites",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one cup",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two cups",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one tree",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two trees",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one star",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two stars",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one train",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two trains",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one apple",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two apples",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one chair",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two chairs",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one table",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two tables",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one shoe",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two shoes",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one frog",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two frogs",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "one boat",
+      "answer": "Singular",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Singular”."
+    },
+    {
+      "instruction": "Is this noun group singular or plural?",
+      "sentence": "two boats",
+      "answer": "Plural",
+      "opts": [
+        "Singular",
+        "Plural"
+      ],
+      "explain": "The answer is “Plural”."
+    }
+  ],
+  [
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one cat → two …",
+      "answer": "cats",
+      "opts": [
+        "cat",
+        "cats",
+        "cates"
+      ],
+      "explain": "one cat → two cats."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one dog → two …",
+      "answer": "dogs",
+      "opts": [
+        "dog",
+        "dogs",
+        "doges"
+      ],
+      "explain": "one dog → two dogs."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one book → two …",
+      "answer": "books",
+      "opts": [
+        "book",
+        "books",
+        "bookes"
+      ],
+      "explain": "one book → two books."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one pen → two …",
+      "answer": "pens",
+      "opts": [
+        "pen",
+        "pens",
+        "penes"
+      ],
+      "explain": "one pen → two pens."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one kite → two …",
+      "answer": "kites",
+      "opts": [
+        "kite",
+        "kites",
+        "kitees"
+      ],
+      "explain": "one kite → two kites."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one cup → two …",
+      "answer": "cups",
+      "opts": [
+        "cup",
+        "cups",
+        "cupes"
+      ],
+      "explain": "one cup → two cups."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one tree → two …",
+      "answer": "trees",
+      "opts": [
+        "tree",
+        "trees",
+        "treees"
+      ],
+      "explain": "one tree → two trees."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one star → two …",
+      "answer": "stars",
+      "opts": [
+        "star",
+        "stars",
+        "stares"
+      ],
+      "explain": "one star → two stars."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one train → two …",
+      "answer": "trains",
+      "opts": [
+        "train",
+        "trains",
+        "traines"
+      ],
+      "explain": "one train → two trains."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one apple → two …",
+      "answer": "apples",
+      "opts": [
+        "apple",
+        "apples",
+        "applees"
+      ],
+      "explain": "one apple → two apples."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one chair → two …",
+      "answer": "chairs",
+      "opts": [
+        "chair",
+        "chairs",
+        "chaires"
+      ],
+      "explain": "one chair → two chairs."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one table → two …",
+      "answer": "tables",
+      "opts": [
+        "table",
+        "tables",
+        "tablees"
+      ],
+      "explain": "one table → two tables."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one shoe → two …",
+      "answer": "shoes",
+      "opts": [
+        "shoe",
+        "shoes",
+        "shoees"
+      ],
+      "explain": "one shoe → two shoes."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one frog → two …",
+      "answer": "frogs",
+      "opts": [
+        "frog",
+        "frogs",
+        "froges"
+      ],
+      "explain": "one frog → two frogs."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one boat → two …",
+      "answer": "boats",
+      "opts": [
+        "boat",
+        "boats",
+        "boates"
+      ],
+      "explain": "one boat → two boats."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one lamp → two …",
+      "answer": "lamps",
+      "opts": [
+        "lamp",
+        "lamps",
+        "lampes"
+      ],
+      "explain": "one lamp → two lamps."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one hat → two …",
+      "answer": "hats",
+      "opts": [
+        "hat",
+        "hats",
+        "hates"
+      ],
+      "explain": "one hat → two hats."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one pencil → two …",
+      "answer": "pencils",
+      "opts": [
+        "pencil",
+        "pencils",
+        "penciles"
+      ],
+      "explain": "one pencil → two pencils."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one balloon → two …",
+      "answer": "balloons",
+      "opts": [
+        "balloon",
+        "balloons",
+        "balloones"
+      ],
+      "explain": "one balloon → two balloons."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one bus → two …",
+      "answer": "buses",
+      "opts": [
+        "bus",
+        "buses",
+        "buss"
+      ],
+      "explain": "one bus → two buses."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one box → two …",
+      "answer": "boxes",
+      "opts": [
+        "box",
+        "boxes",
+        "boxs"
+      ],
+      "explain": "one box → two boxes."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one brush → two …",
+      "answer": "brushes",
+      "opts": [
+        "brush",
+        "brushes",
+        "brushs"
+      ],
+      "explain": "one brush → two brushes."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one class → two …",
+      "answer": "classes",
+      "opts": [
+        "class",
+        "classes",
+        "classs"
+      ],
+      "explain": "one class → two classes."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one dish → two …",
+      "answer": "dishes",
+      "opts": [
+        "dish",
+        "dishes",
+        "dishs"
+      ],
+      "explain": "one dish → two dishes."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one dress → two …",
+      "answer": "dresses",
+      "opts": [
+        "dress",
+        "dresses",
+        "dresss"
+      ],
+      "explain": "one dress → two dresses."
+    },
+    {
+      "instruction": "Choose the plural form.",
+      "sentence": "one child → two …",
+      "answer": "children",
+      "opts": [
+        "child",
+        "children",
+        "childs"
+      ],
+      "explain": "one child → two children."
+    }
+  ],
+  [
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two cats → one ……",
+      "answer": "cat",
+      "opts": [],
+      "explain": "The answer is “cat”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two dogs → one ……",
+      "answer": "dog",
+      "opts": [],
+      "explain": "The answer is “dog”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two books → one ……",
+      "answer": "book",
+      "opts": [],
+      "explain": "The answer is “book”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two pens → one ……",
+      "answer": "pen",
+      "opts": [],
+      "explain": "The answer is “pen”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two kites → one ……",
+      "answer": "kite",
+      "opts": [],
+      "explain": "The answer is “kite”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two cups → one ……",
+      "answer": "cup",
+      "opts": [],
+      "explain": "The answer is “cup”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two trees → one ……",
+      "answer": "tree",
+      "opts": [],
+      "explain": "The answer is “tree”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two stars → one ……",
+      "answer": "star",
+      "opts": [],
+      "explain": "The answer is “star”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two trains → one ……",
+      "answer": "train",
+      "opts": [],
+      "explain": "The answer is “train”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two apples → one ……",
+      "answer": "apple",
+      "opts": [],
+      "explain": "The answer is “apple”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two chairs → one ……",
+      "answer": "chair",
+      "opts": [],
+      "explain": "The answer is “chair”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two tables → one ……",
+      "answer": "table",
+      "opts": [],
+      "explain": "The answer is “table”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two shoes → one ……",
+      "answer": "shoe",
+      "opts": [],
+      "explain": "The answer is “shoe”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two frogs → one ……",
+      "answer": "frog",
+      "opts": [],
+      "explain": "The answer is “frog”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two boats → one ……",
+      "answer": "boat",
+      "opts": [],
+      "explain": "The answer is “boat”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two lamps → one ……",
+      "answer": "lamp",
+      "opts": [],
+      "explain": "The answer is “lamp”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two hats → one ……",
+      "answer": "hat",
+      "opts": [],
+      "explain": "The answer is “hat”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two pencils → one ……",
+      "answer": "pencil",
+      "opts": [],
+      "explain": "The answer is “pencil”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two balloons → one ……",
+      "answer": "balloon",
+      "opts": [],
+      "explain": "The answer is “balloon”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two buses → one ……",
+      "answer": "bus",
+      "opts": [],
+      "explain": "The answer is “bus”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two boxes → one ……",
+      "answer": "box",
+      "opts": [],
+      "explain": "The answer is “box”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two brushes → one ……",
+      "answer": "brush",
+      "opts": [],
+      "explain": "The answer is “brush”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two classes → one ……",
+      "answer": "class",
+      "opts": [],
+      "explain": "The answer is “class”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two dishes → one ……",
+      "answer": "dish",
+      "opts": [],
+      "explain": "The answer is “dish”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two dresses → one ……",
+      "answer": "dress",
+      "opts": [],
+      "explain": "The answer is “dress”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two children → one ……",
+      "answer": "child",
+      "opts": [],
+      "explain": "The answer is “child”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two mice → one ……",
+      "answer": "mouse",
+      "opts": [],
+      "explain": "The answer is “mouse”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two feet → one ……",
+      "answer": "foot",
+      "opts": [],
+      "explain": "The answer is “foot”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two teeth → one ……",
+      "answer": "tooth",
+      "opts": [],
+      "explain": "The answer is “tooth”.",
+      "type": "write"
+    },
+    {
+      "instruction": "Write the singular noun.",
+      "sentence": "two people → one ……",
+      "answer": "person",
+      "opts": [],
+      "explain": "The answer is “person”.",
+      "type": "write"
+    }
+  ],
+  [
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "cats",
+      "opts": [
+        "cats",
+        "book",
+        "kite",
+        "star"
+      ],
+      "explain": "The answer is “cats”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "dogs",
+      "opts": [
+        "dogs",
+        "pen",
+        "cup",
+        "train"
+      ],
+      "explain": "The answer is “dogs”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "books",
+      "opts": [
+        "books",
+        "kite",
+        "tree",
+        "apple"
+      ],
+      "explain": "The answer is “books”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "pens",
+      "opts": [
+        "pens",
+        "cup",
+        "star",
+        "chair"
+      ],
+      "explain": "The answer is “pens”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "kites",
+      "opts": [
+        "kites",
+        "tree",
+        "train",
+        "table"
+      ],
+      "explain": "The answer is “kites”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "cups",
+      "opts": [
+        "cups",
+        "star",
+        "apple",
+        "shoe"
+      ],
+      "explain": "The answer is “cups”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "trees",
+      "opts": [
+        "trees",
+        "train",
+        "chair",
+        "frog"
+      ],
+      "explain": "The answer is “trees”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "stars",
+      "opts": [
+        "stars",
+        "apple",
+        "table",
+        "boat"
+      ],
+      "explain": "The answer is “stars”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "trains",
+      "opts": [
+        "trains",
+        "chair",
+        "shoe",
+        "lamp"
+      ],
+      "explain": "The answer is “trains”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "apples",
+      "opts": [
+        "apples",
+        "table",
+        "frog",
+        "hat"
+      ],
+      "explain": "The answer is “apples”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "chairs",
+      "opts": [
+        "chairs",
+        "shoe",
+        "boat",
+        "pencil"
+      ],
+      "explain": "The answer is “chairs”."
+    },
+    {
+      "instruction": "Which is the only plural noun?",
+      "sentence": "",
+      "answer": "tables",
+      "opts": [
+        "tables",
+        "frog",
+        "lamp",
+        "balloon"
+      ],
+      "explain": "The answer is “tables”."
+    }
+  ],
+  [
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "cat",
+        "lay",
+        "beside",
+        "two",
+        "dogs"
+      ],
+      "explain": "The correct choice is cat.",
+      "type": "multi",
+      "answers": [
+        "cat"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "dog",
+        "lay",
+        "beside",
+        "two",
+        "books"
+      ],
+      "explain": "The correct choice is books.",
+      "type": "multi",
+      "answers": [
+        "books"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "book",
+        "lay",
+        "beside",
+        "two",
+        "pens"
+      ],
+      "explain": "The correct choice is book.",
+      "type": "multi",
+      "answers": [
+        "book"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "pen",
+        "lay",
+        "beside",
+        "two",
+        "kites"
+      ],
+      "explain": "The correct choice is kites.",
+      "type": "multi",
+      "answers": [
+        "kites"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "kite",
+        "lay",
+        "beside",
+        "two",
+        "cups"
+      ],
+      "explain": "The correct choice is kite.",
+      "type": "multi",
+      "answers": [
+        "kite"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "cup",
+        "lay",
+        "beside",
+        "two",
+        "trees"
+      ],
+      "explain": "The correct choice is trees.",
+      "type": "multi",
+      "answers": [
+        "trees"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "tree",
+        "lay",
+        "beside",
+        "two",
+        "stars"
+      ],
+      "explain": "The correct choice is tree.",
+      "type": "multi",
+      "answers": [
+        "tree"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "star",
+        "lay",
+        "beside",
+        "two",
+        "trains"
+      ],
+      "explain": "The correct choice is trains.",
+      "type": "multi",
+      "answers": [
+        "trains"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "train",
+        "lay",
+        "beside",
+        "two",
+        "apples"
+      ],
+      "explain": "The correct choice is train.",
+      "type": "multi",
+      "answers": [
+        "train"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "apple",
+        "lay",
+        "beside",
+        "two",
+        "chairs"
+      ],
+      "explain": "The correct choice is chairs.",
+      "type": "multi",
+      "answers": [
+        "chairs"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "chair",
+        "lay",
+        "beside",
+        "two",
+        "tables"
+      ],
+      "explain": "The correct choice is chair.",
+      "type": "multi",
+      "answers": [
+        "chair"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "table",
+        "lay",
+        "beside",
+        "two",
+        "shoes"
+      ],
+      "explain": "The correct choice is shoes.",
+      "type": "multi",
+      "answers": [
+        "shoes"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "shoe",
+        "lay",
+        "beside",
+        "two",
+        "frogs"
+      ],
+      "explain": "The correct choice is shoe.",
+      "type": "multi",
+      "answers": [
+        "shoe"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "frog",
+        "lay",
+        "beside",
+        "two",
+        "boats"
+      ],
+      "explain": "The correct choice is boats.",
+      "type": "multi",
+      "answers": [
+        "boats"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "boat",
+        "lay",
+        "beside",
+        "two",
+        "lamps"
+      ],
+      "explain": "The correct choice is boat.",
+      "type": "multi",
+      "answers": [
+        "boat"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "lamp",
+        "lay",
+        "beside",
+        "two",
+        "hats"
+      ],
+      "explain": "The correct choice is hats.",
+      "type": "multi",
+      "answers": [
+        "hats"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "hat",
+        "lay",
+        "beside",
+        "two",
+        "pencils"
+      ],
+      "explain": "The correct choice is hat.",
+      "type": "multi",
+      "answers": [
+        "hat"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "pencil",
+        "lay",
+        "beside",
+        "two",
+        "balloons"
+      ],
+      "explain": "The correct choice is balloons.",
+      "type": "multi",
+      "answers": [
+        "balloons"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "balloon",
+        "lay",
+        "beside",
+        "two",
+        "buses"
+      ],
+      "explain": "The correct choice is balloon.",
+      "type": "multi",
+      "answers": [
+        "balloon"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "bus",
+        "lay",
+        "beside",
+        "two",
+        "boxes"
+      ],
+      "explain": "The correct choice is boxes.",
+      "type": "multi",
+      "answers": [
+        "boxes"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "box",
+        "lay",
+        "beside",
+        "two",
+        "brushes"
+      ],
+      "explain": "The correct choice is box.",
+      "type": "multi",
+      "answers": [
+        "box"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "brush",
+        "lay",
+        "beside",
+        "two",
+        "classes"
+      ],
+      "explain": "The correct choice is classes.",
+      "type": "multi",
+      "answers": [
+        "classes"
+      ]
+    },
+    {
+      "instruction": "Select the singular noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "class",
+        "lay",
+        "beside",
+        "two",
+        "dishes"
+      ],
+      "explain": "The correct choice is class.",
+      "type": "multi",
+      "answers": [
+        "class"
+      ]
+    },
+    {
+      "instruction": "Select the plural noun.",
+      "sentence": "",
+      "answer": "",
+      "opts": [
+        "One",
+        "dish",
+        "lay",
+        "beside",
+        "two",
+        "dresses"
+      ],
+      "explain": "The correct choice is dresses.",
+      "type": "multi",
+      "answers": [
+        "dresses"
+      ]
+    }
+  ]
+];
+let level=0,questions=[],pos=0,score=0,failed=false,done=false,selected=new Set(),sound=true,ac;
+function button(t,fn,c){let b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',c);b.onclick=fn;return b}
+function show(id){for(let x of ['menu','game','end'])$(x).classList.toggle('hidden',x!==id)}
+names.forEach((n,i)=>{let b=button('Level '+(i+1),()=>start(i),colors[i]);let small=document.createElement('small');small.textContent=n;b.append(small);$('levels').append(b)});
+function buildQuestions(l){let items=l===5?shuffle(banks.flatMap(bank=>shuffle(bank).slice(0,2))):l===0?shuffle([...shuffle(banks[0].filter(q=>q.answer==='Singular')).slice(0,5),...shuffle(banks[0].filter(q=>q.answer==='Plural')).slice(0,5)]):shuffle(banks[l]).slice(0,10);return items.map(q=>({...q,opts:q.type==='multi'?[...q.opts]:shuffle(q.opts)}))}
+function start(l){level=l;pos=score=0;questions=buildQuestions(l);show('game');render()}
+function render(){let q=questions[pos];failed=done=false;selected.clear();$('count').textContent=`Question ${pos+1}/10`;$('score').textContent=`Score: ${score}/10`;$('bar').style.width=pos*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos);$('levelName').textContent=names[level];$('instruction').textContent=q.instruction;$('sentence').textContent=q.type==='multi'?'':q.sentence;$('options').className=q.type==='multi'?'words':'options';$('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');$('options').replaceChildren();$('write').classList.toggle('hidden',q.type!=='write');$('entry').value='';$('entry').disabled=false;$('write').querySelector('button').disabled=false;if(q.type==='write'){$('entry').focus();return}q.opts.forEach((v,i)=>{let b=button(v+(q.type==='multi'&&i===q.opts.length-1?'.':''),()=>{if(done)return;if(q.type==='multi'){if(selected.has(v)){selected.delete(v);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}else{selected.add(v);b.classList.add('selected');b.setAttribute('aria-pressed','true')}}else { $('options').querySelectorAll('button').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); selected.clear(); selected.add(v); $('confirm').disabled=false; }},q.type==='multi'?'#43dfff':colors[i%colors.length]);b.dataset.word=v;if(q.type==='multi')b.setAttribute('aria-pressed','false');$('options').append(b)});if(q.type!=='multi'){let confirm=button('Check my answer',()=>{let b=[...$('options').children].find(x=>x.classList.contains('selected'));if(b)check(b.dataset.word===q.answer,b)},'#f0f3ff');confirm.id='confirm';confirm.disabled=true;$('options').append(confirm)}if(q.type==='multi')$('options').append(button('Check my choices',()=>{if(!selected.size){$('feedback').textContent='Choose at least one word.';return}check(selected.size===q.answers.length&&q.answers.every(v=>selected.has(v)))},'#f0f3ff'))}
+function check(ok,b){if(done)return;let q=questions[pos];if(!ok){failed=true;if(b){b.classList.remove('selected');selected.clear();if($('confirm'))$('confirm').disabled=true;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400)}$('feedback').className='feedback bad';$('feedback').textContent='Try again!';tone(false);return}done=true;if(!failed)score++;if(b)b.classList.add('correct');if(q.type==='multi')Array.from($('options').children).forEach(b=>{if(q.answers.includes(b.dataset.word))b.classList.add('correct')});$('options').querySelectorAll('button').forEach(b=>b.disabled=true);if(q.sentence.endsWith(' …')){$('sentence').textContent=q.explain.replace(/\.$/,'')}if(q.sentence.includes('……')){$('sentence').textContent=q.sentence.replace('……',q.answer)}$('entry').disabled=true;$('write').querySelector('button').disabled=true;$('score').textContent=`Score: ${score}/10`;$('feedback').className='feedback good';$('feedback').textContent='Well done! '+(q.explain||'Correct!');$('bar').style.width=(pos+1)*10+'%';document.querySelector('.track').setAttribute('aria-valuenow',pos+1);$('next').classList.remove('hidden');tone(true);burst();$('next').focus()}
+function validateWrite(){if(done||questions[pos]?.type!=='write')return;let v=$('entry').value.trim().normalize('NFC').toLocaleLowerCase('en-GB').replace(/^(an?|the)\s+/, '');if(!v){$('feedback').textContent='Type an answer before checking.';$('entry').focus();return}check(v===questions[pos].answer);if(!done){$('entry').focus();$('entry').select()}}$('validateWrite').onclick=validateWrite;$('write').onsubmit=e=>{e.preventDefault();validateWrite()};$('entry').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();validateWrite()}});$('next').onclick=()=>{if(!done)return;if(++pos===10){show('end');$('result').textContent=score+'/10';$('message').textContent=score===10?'Perfect score!': 'Good work! Your score counts answers you got right on the first try.'}else render()};$('home').onclick=$('back').onclick=()=>show('menu');$('retry').onclick=()=>start(level);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',sound)};
+function tone(ok){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;[ok?440:160,ok?660:110,ok?880:90].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.055,t+i*.075);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.15);o.connect(g).connect(ac.destination);o.start(t+i*.075);o.stop(t+i*.075+.16)})}catch(e){}}
+const canvas=$('fx'),ctx=canvas.getContext('2d');let W,H,stars=[],particles=[];function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,s:Math.random()*.4+.1}))}addEventListener('resize',resize);resize();function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<80;i++){let a=Math.random()*Math.PI*2,s=Math.random()*7+2;particles.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,c:pick(colors)})}}function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#182a3c';for(let s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y+=s.s;if(s.y>H)s.y=0}particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/65;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+</script></body></html>
