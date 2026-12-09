@@ -1,5 +1,38 @@
 [
   {
+    "id": "grille-mystere-ce1",
+    "sourceId": "grille-mystere-ce1",
+    "slug": "grille-mystere-ce1",
+    "title": "神秘乘法方格 — 二年级",
+    "url": "/zh/games/grille-mystere-ce1/",
+    "path": "/zh/games/grille-mystere-ce1/",
+    "description": "练习2、3、4、5和10的乘法口诀。选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
+    "short": "10个方格 · 2、3、4、5和10的乘法口诀 · 不限时",
+    "objective": "练习2、3、4、5和10的乘法口诀。选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "tables",
+    "groupName": "口算",
+    "skillName": "乘法口诀",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce1-zh.webp",
+    "imageAlt": "神秘乘法方格 — 二年级",
+    "pdfUrl": "/pdf/grille-mystere-ce1-zh.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/grille-mystere-ce1-zh.pdf",
+        "label": "PDF – 8份练习",
+        "language": "zh"
+      }
+    ]
+  },
+  {
     "id": "mission-calcul-ce2-periode-1",
     "sourceId": "mission-calcul-ce2-periode-1",
     "slug": "mission-calcul-ce2-periode-1",
