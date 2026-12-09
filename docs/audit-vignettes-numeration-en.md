@@ -2,6 +2,25 @@
 
 Sur les 38 jeux comparés à leur équivalent français, 23 ont reçu une nouvelle capture et 15 conservent leur capture récente. Les nouvelles images WebP de 1280 × 720 proviennent de parties lancées dans Chromium avec Playwright.
 
+## Cadrages revus dans la PR nº 39
+
+Dix captures ont été renouvelées une seconde fois pour rendre le plateau, les consignes et les commandes plus lisibles à la taille des cartes. Le tableau compare le premier cadrage de la PR avec celui proposé pour la fusion. Les 28 autres vignettes restent identiques.
+
+| Jeu | Premier cadrage | Cadrage actuel |
+| --- | --- | --- |
+| Count a collection | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/count-a-collection-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/count-a-collection-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Fraction Mission — Review | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/fraction-mission-review-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/fraction-mission-review-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Fritz’s Planet — Find the Bounds | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/fritz-number-bounds-ce2-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/fritz-number-bounds-ce2-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Fritz’s Planet — Find the Bounds | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/fritz-number-bounds-cp-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/fritz-number-bounds-cp-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Fritz’s Planet — Number bounds | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/fritz-number-bounds-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/fritz-number-bounds-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| The kangaroo’s number path | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/kangaroo-number-path-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/kangaroo-number-path-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Number Dictation Mission — Grade 2 | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/mission-dictee-nombres-ce1-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/mission-dictee-nombres-ce1-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Number Dictation Mission — Grade 3 | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/mission-dictee-nombres-ce2-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/mission-dictee-nombres-ce2-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Number Dictation Mission — Grade 1 | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/mission-dictee-nombres-cp-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/mission-dictee-nombres-cp-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+| Review numbers up to 1,000 | <img src="https://raw.githubusercontent.com/Bleja972/bleja972.github.io/e27f8cf1c2933dd640461908c43fc85fb4c840d8/assets/seo-images/en/review-numbers-up-to-1-000-number-skills-gameplay.webp" width="240" alt="Cadrage précédent"> | <img src="../assets/seo-images/en/review-numbers-up-to-1-000-number-skills-gameplay.webp" width="240" alt="Cadrage actuel"> |
+
+## Audit initial des 38 cartes
+
 La comparaison a porté sur les sources des jeux, leurs exercices, leurs modes et leurs effets. Les mécaniques existantes ont été conservées. Huit pages anglaises ont reçu des corrections de texte, notamment les niveaux scolaires, les noms et les libellés accessibles. Les châteaux continuent d’utiliser la synthèse vocale anglaise, tandis que leurs équivalents français utilisent des enregistrements.
 
 La colonne « Avant » présente la vignette du JSON anglais avant correction. Le HTML de secours avait parfois une image différente, par exemple pour Fraction Mission — Review. Les deux sources utilisent désormais la même vignette pour chacune des 38 cartes.
