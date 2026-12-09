@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/capture-grille-mystere.yml'
   workflow_dispatch:
+concurrency:
+  group: capture-grille-mystere
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -44,5 +47,10 @@ jobs:
           git rm --ignore-unmatch assets/catalogue-v2/captures/grille-mystere-ce2.svg
           if ! git diff --cached --quiet; then
             git commit -m "Capture réelle WebP de La grille mystère CE2"
-            git push
+            for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
           fi
