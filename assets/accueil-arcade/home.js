@@ -390,7 +390,7 @@ function activateCatalogue(source) {
   function renderResults(results = visibleGames()) {
     const entries = state.niveau !== 'tous' && state.domaine !== 'tous' ? results.map(game => [game]) : groupResults(results);
     const total = results.length;
-    const displayed = state.niveau !== 'tous' && state.domaine !== 'tous' ? entries.length : Math.min(entries.length, visibleCount);
+    const displayed = Math.min(entries.length, visibleCount);
     grid.innerHTML = entries.slice(0, displayed).map(familyCard).join('');
     $('#result-count').textContent = gameCount(total) + localise(total === 1 ? ' trouvé' : ' trouvés', ' found', '', total === 1 ? ' encontrado' : ' encontrados');
     $('#clear-filters').hidden = Object.keys(defaults).every(key => state[key] === defaults[key]);
@@ -495,14 +495,9 @@ function activateCatalogue(source) {
   $('#access-filter')?.addEventListener('change', event => setState({ aide: event.target.value }));
   $('#heritage-filter')?.addEventListener('change', event => setState({ patrimoine: event.target.checked ? 'martinique' : '' }));
   $('#load-more').addEventListener('click', () => {
-    const previous = visibleCount;
-    const results = visibleGames();
+    const previous = grid.children.length;
     visibleCount += pageSize;
-    grid.insertAdjacentHTML('beforeend', results.slice(previous, visibleCount).map(game => card(game)).join(''));
-    $('#more-area').hidden = visibleCount >= results.length;
-    $('#shown-count').textContent = shownLabel(Math.min(visibleCount, results.length), results.length);
-    syncFavorites();
-    window.goatcounter?.bind_events?.();
+    renderResults();
     const nextCard = grid.children[previous];
     if (nextCard) $('button, a', nextCard)?.focus({ preventScroll: false });
   });
