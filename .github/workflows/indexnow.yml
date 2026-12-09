@@ -56,8 +56,23 @@ jobs:
                   print('No changed indexable HTML or PDF URLs.')
                   raise SystemExit(0)
               for attempt in range(36):
-                  deployments=api('/deployments?environment=github-pages&sha='+sha+'&per_page=20')
-                  if any(any(s['state']=='success' for s in api('/deployments/'+str(d['id'])+'/statuses?per_page=20')) for d in deployments):
+                  deployments=api('/deployments?environment=github-pages&per_page=30')
+                  confirmed=False
+                  for d in deployments:
+                      deployed=d.get('sha','')
+                      if not deployed:
+                          continue
+                      if deployed != sha:
+                          # A newer deployment is valid only if it contains this commit.
+                          comparison=api('/compare/'+sha+'...'+deployed)
+                          if comparison.get('status') not in ('ahead','identical'):
+                              continue
+                      statuses=api('/deployments/'+str(d['id'])+'/statuses?per_page=20')
+                      if statuses and statuses[0]['state']=='success':
+                          print('Pages deployment confirmed:',deployed)
+                          confirmed=True
+                          break
+                  if confirmed:
                       break
                   time.sleep(15)
               else:
