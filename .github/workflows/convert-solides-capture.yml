@@ -1,0 +1,26 @@
+name: Actualiser la capture des solides
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/convert-solides-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y webp
+      - name: Convertir la capture
+        run: |
+          cd assets/catalogue-v2/captures
+          cwebp -q 88 "Capture d'écran 2026-12-09 181506.png" -o solides-autour-de-nous-cp-ce1.webp
+          cp solides-autour-de-nous-cp-ce1.webp solides-autour-de-nous-en-partie.webp
+      - name: Enregistrer les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/solides-autour-de-nous-cp-ce1.webp assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp
+          git diff --cached --quiet || (git commit -m "Actualiser les captures WebP du jeu des solides" && git push)
