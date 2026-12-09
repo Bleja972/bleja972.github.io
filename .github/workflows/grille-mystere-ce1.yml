@@ -1,0 +1,63 @@
+name: Grille mystère CE1 - PDF et WebP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/grille-mystere-ce1.yml'
+      - 'scripts/generate-grille-mystere-ce1-pdf.py'
+      - 'jeux/grille-mystere-ce1/index.html'
+permissions:
+  contents: write
+concurrency:
+  group: grille-mystere-ce1
+  cancel-in-progress: false
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install reportlab
+      - run: python scripts/generate-grille-mystere-ce1-pdf.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/capture playwright sharp
+          /tmp/capture/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          node <<'JS'
+          const {chromium}=require('/tmp/capture/node_modules/playwright');
+          const sharp=require('/tmp/capture/node_modules/sharp');
+          (async()=>{
+            const browser=await chromium.launch();
+            const page=await browser.newPage({viewport:{width:1472,height:1100}});
+            await page.goto('file://'+process.cwd()+'/jeux/grille-mystere-ce1/index.html');
+            const cells=page.locator('.gridnum');
+            await cells.first().waitFor();
+            const n=(await cells.allTextContents()).map(Number);
+            let triple;
+            for(let i=0;i<81&&!triple;i++)for(const d of [1,-1,9,-9,10,-10,8,-8]){
+              const j=i+d,k=i+2*d;
+              if(j<0||j>=81||k<0||k>=81||Math.abs(i%9-j%9)>1||Math.abs(j%9-k%9)>1)continue;
+              if(n[i]<=10&&n[j]<=10&&([2,3,4,5,10].includes(n[i])||[2,3,4,5,10].includes(n[j]))&&n[i]*n[j]===n[k]){triple=[i,j,k];break}
+            }
+            for(const i of triple)await cells.nth(i).click();
+            if((await page.locator('#score').textContent())!=='1 / 20')throw Error('Score incorrect');
+            await sharp(await page.locator('.board').screenshot()).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce1.webp');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf/grille-mystere-ce1.pdf assets/catalogue-v2/captures/grille-mystere-ce1.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publier PDF et WebP grille mystère CE1"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
