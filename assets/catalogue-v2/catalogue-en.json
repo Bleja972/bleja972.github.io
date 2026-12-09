@@ -4138,5 +4138,38 @@
     "thumb": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-problemes-ce2-periode-2.webp",
     "imageAlt": "Year 4 Word Problem Mission — Term 2"
+  },
+  {
+    "id": "en-grille-mystere-ce2",
+    "sourceId": "grille-mystere-ce2",
+    "slug": "grille-mystere-ce2",
+    "title": "Mystery Grid — Grade 3",
+    "url": "/en/games/grille-mystere-ce2/",
+    "path": "/en/games/grille-mystere-ce2/",
+    "description": "Choose three adjacent cells in a straight line: two factors followed by their product. Horizontally, vertically or diagonally.",
+    "short": "10 grids · 20 equations per grid · No timer",
+    "objective": "Choose three adjacent cells in a straight line: two factors followed by their product. Horizontally, vertically or diagonally.",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "tables",
+    "groupName": "Mental maths",
+    "skillName": "Multiplication tables",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce2-en.webp",
+    "imageAlt": "Mystery Grid — Grade 3",
+    "pdfUrl": "/pdf/grille-mystere-ce2-en.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/grille-mystere-ce2-en.pdf",
+        "label": "PDF – Exercises and answers",
+        "language": "en"
+      }
+    ]
   }
 ]
