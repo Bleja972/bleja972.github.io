@@ -709,3 +709,9 @@ body:has(dialog[open]) { overflow: hidden; }
 :lang(zh) .game-language-badge[data-game-language="zh"] .game-language-flag::after {
   content:"✦";position:absolute;left:9px;top:0;color:#ffde00;font-size:6px;line-height:8px;
 }
+
+/* Le catalogue statique reste utilisable même sans JavaScript. */
+.catalogue-section:not(.catalogue-ready) .catalogue-layout { grid-template-columns: minmax(0,1fr); }
+.catalogue-section:not(.catalogue-ready) .catalogue-content { grid-column: 1 / -1; min-width: 0; width: 100%; }
+.catalogue-section:not(.catalogue-ready) .catalogue-controls { display: none !important; }
+.catalogue-content { min-width: 0; }
