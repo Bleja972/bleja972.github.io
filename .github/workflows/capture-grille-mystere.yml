@@ -1,0 +1,48 @@
+name: Capture WebP Grille mystère CE2
+on:
+  push:
+    paths:
+      - '.github/workflows/capture-grille-mystere.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/capture playwright sharp
+          /tmp/capture/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          node <<'JS'
+          const {chromium}=require('/tmp/capture/node_modules/playwright');
+          const sharp=require('/tmp/capture/node_modules/sharp');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:1100,height:850},deviceScaleFactor:1});
+            await page.goto('file://'+process.cwd()+'/jeux/grille-mystere-ce2/index.html');
+            await page.locator('.tile').first().waitFor();
+            const png=await page.screenshot();
+            await sharp(png).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce2.webp');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in [Path('assets/catalogue-v2/catalogue.json'),Path('niveau/ce2/calcul-mental/index.html')]:
+              s=p.read_text()
+              p.write_text(s.replace('grille-mystere-ce2.svg','grille-mystere-ce2.webp'))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/grille-mystere-ce2.webp assets/catalogue-v2/catalogue.json niveau/ce2/calcul-mental/index.html
+          git rm --ignore-unmatch assets/catalogue-v2/captures/grille-mystere-ce2.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture réelle WebP de La grille mystère CE2"
+            git push
+          fi
