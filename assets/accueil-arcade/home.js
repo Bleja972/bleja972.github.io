@@ -33,7 +33,10 @@ languageLinks?.addEventListener('click', event => {
 });
 
 async function enhanceHome() {
-  const response = await fetch('/assets/catalogue-v2/' + localise('catalogue.json', 'catalogue-en.json', 'catalogue-zh.json', 'catalogue-es.json'), { cache: 'no-cache' });
+  const file = localise('catalogue.json', 'catalogue-en.json', 'catalogue-zh.json', 'catalogue-es.json');
+  const version = document.getElementById('catalogue')?.dataset.catalogueVersion;
+  const query = version ? '?' + new URLSearchParams({ v: version }) : '';
+  const response = await fetch('/assets/catalogue-v2/' + file + query, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Catalogue indisponible');
   const source = await response.json();
   if (!Array.isArray(source) || !source.length) throw new Error('Catalogue vide');
