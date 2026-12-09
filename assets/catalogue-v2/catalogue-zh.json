@@ -4179,5 +4179,38 @@
       }
     ],
     "ficheUrl": "/zh/fiches/soustractions-sans-echange-vaisseau-spatial/"
+  },
+  {
+    "id": "grille-mystere-ce2",
+    "sourceId": "grille-mystere-ce2",
+    "slug": "grille-mystere-ce2",
+    "title": "神秘乘法方格 — 三年级",
+    "url": "/zh/games/grille-mystere-ce2/",
+    "path": "/zh/games/grille-mystere-ce2/",
+    "description": "选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
+    "short": "10个方格 · 每个20个算式 · 不限时",
+    "objective": "选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "tables",
+    "groupName": "口算",
+    "skillName": "乘法口诀",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce2-zh.webp",
+    "imageAlt": "神秘乘法方格 — 三年级",
+    "pdfUrl": "/pdf/grille-mystere-ce2-zh.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/grille-mystere-ce2-zh.pdf",
+        "label": "PDF – 练习与答案",
+        "language": "zh"
+      }
+    ]
   }
 ]
