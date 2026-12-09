@@ -10,7 +10,7 @@ const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href) {
   const target = new URL(href, location.href);
-  if (/^(?:en-)?grille-mystere-ce[12]$/.test(id) && target.origin === location.origin) return target.pathname + target.search + target.hash;
+  if (/^(?:en-)?(?:grille-mystere|le-compte-est-bon)-ce[12]$/.test(id) && target.origin === location.origin) return target.pathname + target.search + target.hash;
   if (target.origin === location.origin && /^\/jeux\/mission-calcul-(?:ce2-periode|cm1-livret)-[1-5]\/?$/.test(target.pathname)) return target.pathname + target.search + target.hash;
   if (target.pathname.startsWith('/jouer/') || ((isEnglish || isSpanish || isChinese) && target.origin !== location.origin)) return href;
   return '/jouer/?' + new URLSearchParams({ lang: language, jeu: id });
