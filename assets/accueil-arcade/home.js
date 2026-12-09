@@ -35,9 +35,9 @@ languageLinks?.addEventListener('click', event => {
 
 async function enhanceHome() {
   const file = localise('catalogue.json', 'catalogue-en.json', 'catalogue-zh.json', 'catalogue-es.json');
-  const version = document.getElementById('catalogue')?.dataset.catalogueVersion;
+  const version = document.getElementById('catalogue')?.dataset.catalogueVersion || document.querySelector('script[src*="/accueil-arcade/home.js"]')?.src.split('?v=')[1];
   const query = version ? '?' + new URLSearchParams({ v: version }) : '';
-  const response = await fetch('/assets/catalogue-v2/' + file + query, { cache: 'no-cache' });
+  const response = await fetch('/assets/catalogue-v2/' + file + query, { cache: 'default' });
   if (!response.ok) throw new Error('Catalogue indisponible');
   const source = await response.json();
   if (!Array.isArray(source) || !source.length) throw new Error('Catalogue vide');
@@ -542,7 +542,8 @@ function activateCatalogue(source) {
     $('#catalogue').scrollIntoView({ block: 'start' });
   }
 }
-enhanceHome().catch(() => {
+enhanceHome().catch(error => {
+  console.error('Catalogue:', error);
   document.querySelector('#catalogue-availability').textContent = localise(
     'Les filtres sont temporairement indisponibles. Tu peux toujours ouvrir les jeux ci-dessous.',
     'Filters are temporarily unavailable. You can still play the games below.', '筛选暂时不可用，你仍然可以打开下方的游戏。', 'Los filtros no están disponibles por el momento. Puedes abrir los juegos de abajo.'
