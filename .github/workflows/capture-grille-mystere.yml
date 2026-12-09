@@ -29,7 +29,10 @@ jobs:
             const page=await browser.newPage({viewport:{width:1472,height:1100},deviceScaleFactor:1});
             await page.goto('file://'+process.cwd()+'/jeux/grille-mystere-ce2/index.html');
             await page.locator('.gridnum').first().waitFor();
-            const png=await page.locator('.gridmath').screenshot();
+            await page.locator('.gridnum').nth(72).click();
+            await page.locator('.gridnum').nth(73).click();
+            await page.locator('.gridnum').nth(74).click();
+            const png=await page.locator('.board').screenshot();
             await sharp(png).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce2.webp');
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
