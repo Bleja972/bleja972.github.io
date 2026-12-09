@@ -389,7 +389,7 @@ function activateCatalogue(source) {
   function renderResults(results = visibleGames()) {
     const entries = groupResults(results);
     const total = results.length;
-    const displayed = Math.min(entries.length, visibleCount);
+    const displayed = state.niveau !== 'tous' && state.domaine !== 'tous' ? entries.length : Math.min(entries.length, visibleCount);
     grid.innerHTML = entries.slice(0, displayed).map(familyCard).join('');
     $('#result-count').textContent = gameCount(total) + localise(total === 1 ? ' trouvé' : ' trouvés', ' found', '', total === 1 ? ' encontrado' : ' encontrados');
     $('#clear-filters').hidden = Object.keys(defaults).every(key => state[key] === defaults[key]);
