@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,13 +29,23 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true});
             const page=await browser.newPage({viewport:{width:1472,height:1100},deviceScaleFactor:1});
-            await page.goto('file://'+process.cwd()+'/jeux/grille-mystere-ce2/index.html');
-            await page.locator('.gridnum').first().waitFor();
-            await page.locator('.gridnum').nth(72).click();
-            await page.locator('.gridnum').nth(73).click();
-            await page.locator('.gridnum').nth(74).click();
-            const png=await page.locator('.board').screenshot();
-            await sharp(png).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce2.webp');
+            for(const lang of ['fr','en','es','zh']){
+              const path=lang==='fr'?'jeux/grille-mystere-ce2':lang+'/games/grille-mystere-ce2';
+              await page.goto('file://'+process.cwd()+'/'+path+'/index.html');
+              await page.locator('.gridnum').first().waitFor();
+              const cells=page.locator('.gridnum');
+              const nums=(await cells.allTextContents()).map(Number);
+              let triple;
+              for(let i=0;i<81&&!triple;i++)for(const d of [1,-1,9,-9,10,-10,8,-8]){
+                const j=i+d,k=i+2*d;
+                if(j<0||j>=81||k<0||k>=81)continue;
+                if(Math.abs(i%9-j%9)>1||Math.abs(j%9-k%9)>1)continue;
+                if(nums[i]*nums[j]===nums[k]){triple=[i,j,k];break}
+              }
+              for(const i of triple)await cells.nth(i).click();
+              const png=await page.locator('.board').screenshot();
+              await sharp(png).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce2'+(lang==='fr'?'':'-'+lang)+'.webp');
+            }
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
@@ -46,7 +58,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/catalogue-v2/captures/grille-mystere-ce2.webp assets/catalogue-v2/catalogue.json niveau/ce2/calcul-mental/index.html
+          git add assets/catalogue-v2/captures/grille-mystere-ce2*.webp assets/catalogue-v2/catalogue.json niveau/ce2/calcul-mental/index.html
           git rm --ignore-unmatch assets/catalogue-v2/captures/grille-mystere-ce2.svg
           if ! git diff --cached --quiet; then
             git commit -m "Capture réelle WebP de La grille mystère CE2"
