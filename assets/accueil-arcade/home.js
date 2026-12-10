@@ -49,7 +49,7 @@ function activateCatalogue(source) {
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const staticCards = new Map(all('#catalog-grid [data-game]').map(card => [card.dataset.game, card]));
-  const extraLinks = isEnglish ? '.card-extra, .card-actions a:not(.play)' : '.card-extra';
+  const extraLinks = '.card-extra, .card-actions a:not(.play)';
   const catalogue = source.filter(game => language === 'fr' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
     const extras = card ? all(extraLinks, card).map(link => {
@@ -70,6 +70,22 @@ function activateCatalogue(source) {
       extras,
     };
   });
+
+  function isPdfLink(link) {
+    return /\.pdf(?:[?#]|$)/i.test(link.getAttribute('href') || '') || link.dataset.kind === 'pdf' || link.classList.contains('pdf');
+  }
+  function cardPdfLinks(game) {
+    const resources = [...(game.pdfResources || []).filter(r => !r.language || r.language === language)];
+    if (game.pdf && !game.pdfResources?.length) resources.push({url:game.pdf});
+    for (const link of game.extras.filter(isPdfLink)) resources.push({url:link.getAttribute('href')});
+    const seen = new Set();
+    return resources.filter(r => {
+      if (!r.url || !/\.pdf(?:[?#]|$)/i.test(r.url)) return false;
+      const key = new URL(r.url, location.href).href;
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    }).map(r => `<a class="control control-primary card-pdf" style="background:#c62828!important;color:#fff!important;border:1px solid #ef7777;border-radius:8px;font-weight:700" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`).join('');
+  }
 
   const legacySubjects = { maths: 'Mathématiques', francais: 'Français' };
   const subjects = {
@@ -280,9 +296,10 @@ function activateCatalogue(source) {
         ${language === 'fr' && game.accessibility?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${game.accessibility.map(a => `<span style="font-size:.78rem;border:1px solid #769bdd;border-radius:6px;padding:3px 7px">${a === 'audio' ? '🔊 Audio' : 'Aide DYS'}</span>`).join('')}</div>` : ''}
         <div class="card-actions">
           <a class="control control-outline play" href="${escape(playHref(game.id, game.url))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
-          ${game.extras.filter(link=>isEnglish || !game.pdfResources?.some(r=>r.url===link.getAttribute('href'))).map(link => link.outerHTML).join('')}
+          ${cardPdfLinks(game)}
+          ${game.extras.filter(link=>!isPdfLink(link)).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
-          ${game.pdfResources?.length ? game.pdfResources.filter(r=>!isEnglish || !game.extras.some(link=>link.getAttribute('href')===r.url)).map(r=>`<a class="control control-primary arcade-player-sheet" style="border:1px solid #78baff;border-radius:8px;box-shadow:0 3px #162854,0 0 8px #3874c955;background:linear-gradient(145deg,#2856a0,#172d57);color:#fff" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape(r.label+' — '+game.title)}">PDF${game.pdfResources.length>1?' · '+escape(r.label):''}${r.language!==language?' · '+r.language.toUpperCase():''}</a>`).join('') : game.pdf && !game.extras.some(link => link.getAttribute('href') === game.pdf) ? `<a class="quiet-link card-pdf" href="${escape(game.pdf)}" target="_blank" rel="noopener" aria-label="${escape(localise('PDF à imprimer : ', 'Printable PDF: ', '可打印PDF：', 'PDF imprimible: ') + game.title)}">PDF</a>` : ''}
+
         </div>
       </div>
     </article>`;
