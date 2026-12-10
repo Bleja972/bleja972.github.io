@@ -1,0 +1,57 @@
+name: Captures WebP des solides multilingues
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-solides-multilingues.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Capturer les jeux en pleine partie
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          import threading, io, pathlib
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          targets={
+            'en':['assets/en-captures/en-solides-autour-de-nous-cp-ce1-live.webp','assets/seo-images/en/3d-shapes-around-us-grade-1-grade-2.webp'],
+            'es':['assets/seo-images/es/los-cuerpos-geometricos-que-nos-rodean-primero-primaria-segundo-primaria.webp'],
+            'zh':['assets/seo-images/zh/solides-autour-de-nous-gameplay.webp','assets/zh-captures/solides-autour-de-nous-cp-ce1-gameplay.webp']}
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for lang, paths in targets.items():
+                  page=browser.new_page(viewport={'width':1366,'height':1000},locale={'en':'en-GB','es':'es-ES','zh':'zh-CN'}[lang])
+                  page.goto('http://127.0.0.1:8765/'+lang+'/games/solides-autour-de-nous/',wait_until='domcontentloaded')
+                  page.locator('#seqList button').nth(1).click()
+                  page.wait_for_function("Array.from(document.querySelectorAll('#visual img')).some(i=>i.complete&&i.naturalWidth>0)")
+                  page.locator('#fields button').first.wait_for()
+                  page.evaluate('document.fonts.ready')
+                  page.wait_for_timeout(500)
+                  image=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                  for path in paths:
+                      image.save(path,'WEBP',quality=90,method=6)
+                  page.close()
+              browser.close()
+          PY
+      - name: Publier les captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/en-captures assets/seo-images assets/zh-captures
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiser les captures WebP des solides EN ES ZH"
+          git pull --rebase origin main
+          git push origin HEAD:main
