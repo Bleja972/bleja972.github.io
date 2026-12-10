@@ -16,6 +16,7 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright pillow
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
       - name: Tester les six missions et capturer
         run: |
           python - <<'PY'
@@ -52,13 +53,35 @@ jobs:
               page.evaluate('window.scrollTo(0,0)')
               img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
               img.save('assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp','WEBP',quality=90,method=6)
+              page.close()
+              for lang in ('en','es','zh'):
+                  page=browser.new_page(viewport={'width':1366,'height':1000},locale={'en':'en-GB','es':'es-ES','zh':'zh-CN'}[lang])
+                  page.goto('http://127.0.0.1:8765/'+lang+'/games/formes-autour-de-nous/',wait_until='domcontentloaded')
+                  page.locator('#seqList button').nth(1).click()
+                  page.wait_for_function("Array.from(document.querySelectorAll('.object-card img')).some(i=>i.complete&&i.naturalWidth>0)")
+                  page.evaluate('document.fonts.ready')
+                  page.wait_for_timeout(750)
+                  image=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                  path=pathlib.Path('assets/catalogue-v2/captures/formes-autour-de-nous-'+lang+'-live-v2.webp')
+                  image.save(path,'WEBP',quality=90,method=6)
+                  page.close()
               browser.close()
+          import json
+          for lang in ('en','es','zh'):
+              path=pathlib.Path('assets/catalogue-v2/catalogue-'+lang+'.json')
+              games=json.loads(path.read_text())
+              for game in games:
+                  if game['id'] in ('jeu-78','en-jeu-78'):
+                      game['thumb']='/assets/catalogue-v2/captures/formes-autour-de-nous-'+lang+'-live-v2.webp'
+                      game['url']='/'+lang+'/games/formes-autour-de-nous/'
+                      game['contentLanguage']=lang
+              path.write_text(json.dumps(games,ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Publier la capture WebP
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp
+          git add assets/catalogue-v2/captures/formes-autour-de-nous*.webp assets/catalogue-v2/catalogue-{en,es,zh}.json
           git diff --cached --quiet && exit 0
           git commit -m "Actualiser la capture des formes autour de nous"
           git pull --rebase origin main
