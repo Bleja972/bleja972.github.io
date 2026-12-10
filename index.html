@@ -62,6 +62,17 @@
 #home-generators a:hover{filter:brightness(1.15)}#home-generators a:focus-visible{outline:3px solid #f9d56d;outline-offset:3px}
 @media(max-width:700px){#home-generators .gen-grid{grid-template-columns:1fr}#home-generators .gen-item img{width:86px}#home-generators .gen-all{width:100%}}
 </style>
+  <style>
+    /* Keep the teacher generators visible independently of the arcade layout. */
+    #home-generators{display:block;visibility:visible;opacity:1;clear:both;min-width:0;height:auto;overflow:visible}
+    #home-generators .gen-head{display:flex;visibility:visible;opacity:1}
+    #home-generators .gen-head>div{display:block;min-width:0;flex:1 1 320px}
+    #home-generators .gen-grid{display:grid;visibility:visible;opacity:1;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;overflow:visible}
+    #home-generators .gen-item{display:flex;visibility:visible;opacity:1;min-height:80px}
+    #home-generators .gen-item span{display:block;overflow-wrap:anywhere}
+    #home-generators .gen-item img{display:block;visibility:visible;opacity:1;max-width:42%;object-fit:contain;background:#fff}
+    @media(max-width:700px){#home-generators .gen-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body class="site-home">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -130,9 +141,9 @@
       <section id="home-generators" aria-labelledby="home-generators-title">
 <div class="gen-head"><div><p class="gen-kicker">Espace enseignants</p><h2 id="home-generators-title"><span style="color:#83d9ff;font-weight:900">101</span> générateurs gratuits de fiches à imprimer</h2><p>Créez vos exercices personnalisés du CP au CM2, sans inscription. PDF A4 et corrigés selon l’activité.</p></div><a class="gen-all" href="/generateurs/" data-goatcounter-click="accueil-generateurs" data-goatcounter-title="Accueil : tous les générateurs">Voir tous les générateurs →</a></div>
 <div class="gen-grid" aria-label="Générateurs incontournables">
-<a class="gen-item" href="/generateurs/calculs-poses-seyes/" data-goatcounter-click="accueil-generateur-calculs-poses-seyes"><img src="/generateurs/captures/calculs-poses-seyes.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Calculs posés sur Seyès</span></a>
-<a class="gen-item" href="/generateurs/droites-graduees/" data-goatcounter-click="accueil-generateur-droites-graduees"><img src="/generateurs/captures/droites-graduees.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Droites graduées</span></a>
-<a class="gen-item" href="/generateurs/conversions-mesures/" data-goatcounter-click="accueil-generateur-conversions-mesures"><img src="/generateurs/captures/conversions-mesures.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Conversions de mesures</span></a>
+<a class="gen-item" href="/generateurs/calculs-poses-seyes/" data-goatcounter-click="accueil-generateur-calculs-poses-seyes"><img src="/generateurs/captures/calculs-poses-seyes.webp" width="1440" height="1000" loading="eager" decoding="async" alt=""><span>Calculs posés sur Seyès</span></a>
+<a class="gen-item" href="/generateurs/droites-graduees/" data-goatcounter-click="accueil-generateur-droites-graduees"><img src="/generateurs/captures/droites-graduees.webp" width="1440" height="1000" loading="eager" decoding="async" alt=""><span>Droites graduées</span></a>
+<a class="gen-item" href="/generateurs/conversions-mesures/" data-goatcounter-click="accueil-generateur-conversions-mesures"><img src="/generateurs/captures/conversions-mesures.webp" width="1440" height="1000" loading="eager" decoding="async" alt=""><span>Conversions de mesures</span></a>
 </div></section>
 
       <section class="level-section" aria-labelledby="level-title">
