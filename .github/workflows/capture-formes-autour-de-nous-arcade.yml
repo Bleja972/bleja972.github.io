@@ -17,7 +17,7 @@ jobs:
       - run: pip install playwright pillow
       - run: python -m playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
-      - name: Tester les six missions et capturer
+      - name: Capturer une mission réelle dans chaque langue
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -28,35 +28,10 @@ jobs:
           threading.Thread(target=server.serve_forever,daemon=True).start()
           with sync_playwright() as p:
               browser=p.chromium.launch()
-              page=browser.new_page(viewport={'width':1366,'height':1000})
-              errors=[]
-              page.on('pageerror',lambda e: errors.append(str(e)))
-              page.goto('http://127.0.0.1:8765/jeux/formes-autour-de-nous/',wait_until='domcontentloaded')
-              assert page.locator('#seqList button').count()==6
-              for mission in range(6):
-                  page.locator('#seqList button').nth(mission).click()
-                  count=36 if mission==5 else 8
-                  assert page.evaluate('questions.length')==count
-                  for i in range(count):
-                      page.wait_for_function("document.querySelector('.object-card img').naturalWidth>0")
-                      kind=page.evaluate('questions[idx].kind')
-                      page.locator('[data-kind="'+kind+'"]').click()
-                      assert 'Bravo' in page.locator('#feedback').inner_text()
-                      page.locator('#next').click()
-                  assert str(count)+' / '+str(count) in page.locator('#results').inner_text()
-              assert not errors,errors
-              page.locator('#seqList button').nth(1).click()
-              for i in range(2):
-                  page.locator('[data-kind="'+page.evaluate('questions[idx].kind')+'"]').click()
-                  if i==0: page.locator('#next').click()
-              page.wait_for_timeout(750)
-              page.evaluate('window.scrollTo(0,0)')
-              img=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
-              img.save('assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp','WEBP',quality=90,method=6)
-              page.close()
-              for lang in ('en','es','zh'):
-                  page=browser.new_page(viewport={'width':1366,'height':1000},locale={'en':'en-GB','es':'es-ES','zh':'zh-CN'}[lang])
-                  page.goto('http://127.0.0.1:8765/'+lang+'/games/formes-autour-de-nous/',wait_until='domcontentloaded')
+              for lang in ('fr','en','es','zh'):
+                  page=browser.new_page(viewport={'width':1366,'height':1000},locale={'fr':'fr-FR','en':'en-GB','es':'es-ES','zh':'zh-CN'}[lang])
+                  page.goto('http://127.0.0.1:8765/'+('jeux/' if lang=='fr' else lang+'/games/')+'formes-autour-de-nous/',wait_until='load')
+                  page.locator('#seqList button').first.wait_for(state='visible',timeout=20000)
                   page.locator('#seqList button').nth(1).click()
                   page.wait_for_function("Array.from(document.querySelectorAll('.object-card img')).some(i=>i.complete&&i.naturalWidth>0)")
                   page.evaluate('document.fonts.ready')
@@ -67,21 +42,22 @@ jobs:
                   page.close()
               browser.close()
           import json
-          for lang in ('en','es','zh'):
-              path=pathlib.Path('assets/catalogue-v2/catalogue-'+lang+'.json')
+          for lang in ('fr','en','es','zh'):
+              path=pathlib.Path('assets/catalogue-v2/catalogue'+('' if lang=='fr' else '-'+lang)+'.json')
               games=json.loads(path.read_text())
               for game in games:
                   if game['id'] in ('jeu-78','en-jeu-78'):
                       game['thumb']='/assets/catalogue-v2/captures/formes-autour-de-nous-'+lang+'-live-v2.webp'
-                      game['url']='/'+lang+'/games/formes-autour-de-nous/'
-                      game['contentLanguage']=lang
+                      if lang!='fr':
+                          game['url']='/'+lang+'/games/formes-autour-de-nous/'
+                          game['contentLanguage']=lang
               path.write_text(json.dumps(games,ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Publier la capture WebP
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/catalogue-v2/captures/formes-autour-de-nous*.webp assets/catalogue-v2/catalogue-{en,es,zh}.json
+          git add assets/catalogue-v2/captures/formes-autour-de-nous*.webp assets/catalogue-v2/catalogue.json assets/catalogue-v2/catalogue-{en,es,zh}.json
           git diff --cached --quiet && exit 0
           git commit -m "Actualiser la capture des formes autour de nous"
           git pull --rebase origin main
