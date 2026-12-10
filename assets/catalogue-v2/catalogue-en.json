@@ -1829,7 +1829,7 @@
   {
     "id": "en-jeu-79",
     "title": "3D Shapes Around Us",
-    "url": "https://bleja972.github.io/jeux/solides-autour-de-nous/",
+    "url": "/en/games/solides-autour-de-nous/",
     "description": "Identify and describe common solid shapes.",
     "levels": [
       "CP",
@@ -1845,10 +1845,18 @@
     "weekly": true,
     "new": true,
     "sourceId": "jeu-79",
-    "contentLanguage": "fr",
+    "contentLanguage": "en",
     "thumb": "/assets/seo-images/en/3d-shapes-around-us-grade-1-grade-2.webp",
     "imageAlt": "Educational game: 3D Shapes Around Us — Identify and describe common solid shapes.",
-    "ficheUrl": "/en/fiches/les-solides-autour-de-nous/"
+    "ficheUrl": "/en/fiches/les-solides-autour-de-nous/",
+    "pdfUrl": "/en/games/solides-autour-de-nous/solides-EN%20%283%29.pdf",
+    "pdfResources": [
+      {
+        "url": "/en/games/solides-autour-de-nous/solides-EN%20%283%29.pdf",
+        "label": "PDF",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-jeu-78",
