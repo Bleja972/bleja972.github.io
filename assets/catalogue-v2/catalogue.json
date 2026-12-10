@@ -2412,7 +2412,15 @@
     "imageAlt": "Les solides autour de nous — Jeu en cours",
     "playClicks": 3,
     "ficheUrl": "/fiches/les-solides-autour-de-nous/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp"
+    "screenshotUrl": "/assets/catalogue-v2/captures/solides-autour-de-nous-en-partie.webp",
+    "pdfUrl": "/jeux/solides-autour-de-nous/exercices-solides-CE1.pdf.pdf",
+    "pdfResources": [
+      {
+        "url": "/jeux/solides-autour-de-nous/exercices-solides-CE1.pdf.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "jeu-78",
@@ -2439,7 +2447,15 @@
     "thumb": "/assets/catalogue-v2/captures/formes-autour-de-nous-cp-ce1.webp",
     "imageAlt": "Jeu de reconnaissance des formes avec un objet du quotidien et quatre réponses.",
     "playClicks": 0,
-    "ficheUrl": "/fiches/les-formes-autour-de-nous/"
+    "ficheUrl": "/fiches/les-formes-autour-de-nous/",
+    "pdfUrl": "/jeux/formes-autour-de-nous/les_formes_exercices_CP_CE1.pdf",
+    "pdfResources": [
+      {
+        "url": "/jeux/formes-autour-de-nous/les_formes_exercices_CP_CE1.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
   },
   {
     "title": "Géométrie CE1 — Colorier les figures",
