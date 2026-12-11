@@ -1,0 +1,77 @@
+name: Maillage géométrie quatre langues
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/maillage-geometrie-4-langues.yml'
+permissions:
+  contents: write
+concurrency:
+  group: maillage-geometrie
+  cancel-in-progress: false
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html import escape
+          import json,re
+          labels={'fr':('Poursuivre en géométrie','Tous les jeux de géométrie','Géométrie'),'en':('Continue learning geometry','All geometry games','Geometry'),'es':('Sigue practicando geometría','Todos los juegos de geometría','Geometría'),'zh':('继续学习几何','全部几何游戏','几何')}
+          roots={'fr':'/niveau/{}/geometrie/','en':'/en/level/{}/geometry/','es':'/es/nivel/{}/geometry/','zh':'/zh/grade/{}/geometry/'}
+          def file(url): return Path(url.strip('/')+'/index.html')
+          for lang,(heading,allgames,geo) in labels.items():
+              suffix='' if lang=='fr' else '-'+lang
+              data=json.loads(Path('assets/catalogue-v2/catalogue'+suffix+'.json').read_text())
+              games=[g for g in data if (g.get('group')=='geometrie' or g.get('category')=='geometrie') and g.get('ficheUrl') and file(g['ficheUrl']).is_file()]
+              for g in games:
+                  f=file(g['ficheUrl'])
+                  html=f.read_text()
+                  html=re.sub(r'<!-- geometry-links-start -->.*?<!-- geometry-links-end -->','',html,flags=re.S)
+                  others=[x for x in games if x['id']!=g['id']]
+                  others.sort(key=lambda x:(not bool(set(x.get('levels',[]))&set(g.get('levels',[]))),not ('solides' in x['ficheUrl'] and 'solides' in g['ficheUrl'])))
+                  links=[]
+                  for x in others:
+                      url=x['ficheUrl']
+                      if not re.search(r'href=["\']'+re.escape(url)+r'["\']',html):
+                          links.append(f'<li><a href="{escape(url)}">{escape(x["title"])}</a></li>')
+                  for level in g.get('levels',[]):
+                      url=roots[lang].format(level.lower())
+                      if file(url).is_file() and not re.search(r'href=["\']'+re.escape(url)+r'["\']',html):
+                          display=level if lang=='fr' else {'CP':{'en':'Grade 1','es':'1.º','zh':'一年级'},'CE1':{'en':'Grade 2','es':'2.º','zh':'二年级'},'CE2':{'en':'Grade 3','es':'3.º','zh':'三年级'}}.get(level,{}).get(lang,level)
+                          links.append(f'<li><a href="{url}">{geo} — {display}</a></li>')
+                  if links:
+                      block='<!-- geometry-links-start --><section aria-label="'+escape(heading)+'" style="margin:24px 0;padding:16px;border:1px solid #4779a8;border-radius:12px"><h2>'+heading+'</h2><ul style="line-height:1.8">'+''.join(links)+'</ul></section><!-- geometry-links-end -->'
+                      end='</main>' if '</main>' in html else '</body>'
+                      html=html.replace(end,block+end,1)
+                  f.write_text(html)
+                  print(lang,f,len(links),'new links')
+              for level in ['cp','ce1','ce2']:
+                  f=file(roots[lang].format(level))
+                  if not f.is_file(): continue
+                  html=f.read_text()
+                  html=re.sub(r'<!-- geometry-level-links-start -->.*?<!-- geometry-level-links-end -->','',html,flags=re.S)
+                  links=[]
+                  for other in ['cp','ce1','ce2']:
+                      if other==level: continue
+                      url=roots[lang].format(other)
+                      if file(url).is_file():
+                          display={'fr':{'cp':'CP','ce1':'CE1','ce2':'CE2'},'en':{'cp':'Grade 1','ce1':'Grade 2','ce2':'Grade 3'},'es':{'cp':'1.º','ce1':'2.º','ce2':'3.º'},'zh':{'cp':'一年级','ce1':'二年级','ce2':'三年级'}}[lang][other]
+                          links.append(f'<a href="{url}" style="color:inherit;text-decoration:underline">{geo} — {display}</a>')
+                  block='<!-- geometry-level-links-start --><nav aria-label="'+allgames+'" style="padding:16px;display:flex;flex-wrap:wrap;gap:18px"><strong>'+allgames+'</strong>'+''.join(links)+'</nav><!-- geometry-level-links-end -->'
+                  end='</main>' if '</main>' in html else '</body>'
+                  f.write_text(html.replace(end,block+end,1))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fiches niveau en/fiches en/level es/fiches es/nivel zh/fiches zh/grade
+          git diff --cached --quiet && exit 0
+          git commit -m "Liens internes géométrie CP CE1 CE2 dans les quatre langues"
+          git pull --rebase origin main
+          git push origin HEAD:main
