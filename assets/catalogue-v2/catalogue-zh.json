@@ -1,5 +1,41 @@
 [
   {
+    "id": "zh-mission-solides-3d-ce1",
+    "sourceId": "jeu-96",
+    "title": "立体图形3D任务",
+    "url": "/mission-solides-3d-ce1-zh.html",
+    "path": "/mission-solides-3d-ce1-zh.html",
+    "description": "旋转七种立体图形，标记顶点、棱和面，然后完成表格。",
+    "skill": "symetrie",
+    "skillName": "几何",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "group": "geometrie",
+    "groupName": "几何",
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "thumb": "/assets/catalogue-v2/captures/mission-solides-3d-ce1-zh.webp",
+    "imageAlt": "立体图形3D任务",
+    "playClicks": 0,
+    "short": "旋转七种立体图形，标记顶点、棱和面，然后完成表格。",
+    "contentLanguage": "zh",
+    "ficheUrl": "/zh/fiches/mission-solides-3d-ce1/",
+    "objective": "旋转七种立体图形，标记顶点、棱和面，然后完成表格。",
+    "slug": "mission-solides-3d-ce1",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-solides-3d-ce1-zh.webp",
+    "pdfUrl": "/mission-solides-3d-ce1-exercices-zh.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-solides-3d-ce1-exercices-zh.pdf",
+        "label": "PDF",
+        "language": "zh"
+      }
+    ]
+  },
+  {
     "id": "le-compte-est-bon-ce2",
     "sourceId": "le-compte-est-bon-ce2",
     "slug": "le-compte-est-bon-ce2",
