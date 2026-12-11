@@ -1,0 +1,52 @@
+name: Compétences détaillées géométrie
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/competences-geometrie.yml'
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import json,re,html
+          from pathlib import Path
+          data=json.loads('''{"fr":[["Nommer le carré, le rectangle, le triangle et le cercle.","Associer un objet du quotidien à sa forme principale.","Reconnaître une famille de figures parmi plusieurs représentations.","Dénombrer les sommets et les lignes droites.","Repérer les figures dans une scène.","Distinguer et compter les lignes droites et courbes du contour.","Réinvestir les compétences dans un défi final."],["Nommer cube, pavé droit, pyramide, boule, cylindre et cône.","Associer les objets du quotidien aux solides.","Identifier plusieurs solides d’une même famille.","Compter les sommets et les arêtes des polyèdres proposés.","Retrouver les objets correspondant à un solide.","Dénombrer faces, surfaces planes et surfaces courbes.","Réinvestir les compétences dans un défi final."],["Faire tourner sept solides pour observer leurs propriétés.","Repérer les sommets en rouge, les arêtes en bleu et les faces en vert.","Dénombrer les éléments et distinguer surfaces planes et courbes.","Compléter le tableau à double entrée."],["Repérer un axe vertical ou horizontal.","Placer les cases symétriques à égale distance de l’axe.","Respecter les couleurs du modèle sur un quadrillage 12 × 12."]],"en":[["Name squares, rectangles, triangles and circles.","Match everyday objects to their main shape.","Identify shapes of the same family.","Count vertices and straight lines.","Find shapes in a scene.","Count straight and curved lines in an outline.","Review all skills in the final challenge."],["Name cubes, cuboids, pyramids, spheres, cylinders and cones.","Match everyday objects to solid shapes.","Identify solids of the same family.","Count vertices and edges of the given polyhedra.","Find objects matching a solid.","Count faces, flat and curved surfaces.","Review all skills in the final challenge."],["Rotate seven solids to observe their properties.","Identify vertices in red, edges in blue and faces in green.","Count features and distinguish flat and curved surfaces.","Complete a two-way table."],["Identify vertical and horizontal symmetry axes.","Place reflected squares at equal distances from the axis.","Match the model colours on a 12 × 12 grid."],["Recognise squares, rectangles, triangles and circles.","Apply the colour key to each shape."]],"es":[["Nombrar cuadrados, rectángulos, triángulos y círculos.","Asociar objetos cotidianos con su forma principal.","Identificar figuras de una misma familia.","Contar vértices y líneas rectas.","Localizar figuras en una escena.","Contar líneas rectas y curvas del contorno.","Repasar las competencias en el reto final."],["Nombrar cubos, prismas rectangulares, pirámides, esferas, cilindros y conos.","Asociar objetos cotidianos con cuerpos geométricos.","Identificar cuerpos de una misma familia.","Contar vértices y aristas de los poliedros propuestos.","Encontrar objetos que correspondan a un cuerpo.","Contar caras y superficies planas y curvas.","Repasar las competencias en el reto final."],["Girar siete cuerpos para observar sus propiedades.","Identificar vértices en rojo, aristas en azul y caras en verde.","Contar elementos y distinguir superficies planas y curvas.","Completar una tabla de doble entrada."],["Identificar ejes de simetría verticales y horizontales.","Situar casillas simétricas a igual distancia del eje.","Respetar los colores del modelo en una cuadrícula de 12 × 12."],["Reconocer cuadrados, rectángulos, triángulos y círculos.","Aplicar el código de colores a cada figura."]],"zh":[["认识正方形、长方形、三角形和圆形。","将日常物品与主要形状配对。","辨认同类平面图形。","数出顶点和直线。","在场景中寻找指定图形。","数出轮廓中的直线和曲线。","在最终挑战中复习各项技能。"],["认识正方体、长方体、棱锥、球、圆柱和圆锥。","将日常物品与立体图形配对。","辨认同类立体图形。","数出指定多面体的顶点和棱。","寻找与立体图形相似的物品。","数出面、平面和曲面。","在最终挑战中复习各项技能。"],["旋转七种立体图形并观察其性质。","用红色标记顶点、蓝色标记棱、绿色标记面。","数出各个元素并区分平面和曲面。","完成双向表格。"],["辨认水平和垂直对称轴。","在距离对称轴相等的位置填写对称方格。","在12×12方格中保持与范例一致的颜色。"],["辨认正方形、长方形、三角形和圆形。","按照颜色规则为图形涂色。"]]}''')
+          slugs=["les-formes-autour-de-nous","les-solides-autour-de-nous","mission-solides-3d-ce1","les-martiens-miroirs-symetrie-ce2","geometrie-ce1-colorier-les-figures"]
+          headings={'fr':'Compétences travaillées','en':'Skills practised','es':'Competencias trabajadas','zh':'训练技能'}
+          for lang,groups in data.items():
+              for slug,goals in zip(slugs,groups):
+                  f=Path(('' if lang=='fr' else lang+'/')+'fiches/'+slug+'/index.html')
+                  s=f.read_text()
+                  s=re.sub(r'<!-- detailed-skills-start -->.*?<!-- detailed-skills-end -->','',s,flags=re.S)
+                  tag='ol' if slug in slugs[:2] else 'ul'
+                  block='<!-- detailed-skills-start --><section><h2>'+headings[lang]+'</h2><'+tag+'>'+''.join('<li>'+html.escape(g)+'</li>' for g in goals)+'</'+tag+'></section><!-- detailed-skills-end -->'
+                  end='</main>' if '</main>' in s else '</body>'
+                  s=s.replace(end,block+end,1)
+                  def update(m):
+                      try:
+                          d=json.loads(m.group(2))
+                          if d.get('@type')=='LearningResource':
+                              d['teaches']=goals
+                              return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
+                      except (ValueError,AttributeError): pass
+                      return m.group(0)
+                  s=re.sub(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)',update,s,flags=re.S)
+                  f.write_text(s)
+                  print(f,len(goals))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fiches en/fiches es/fiches zh/fiches
+          git diff --cached --quiet && exit 0
+          git commit -m "Décrire les compétences des 19 fiches géométrie"
+          git pull --rebase origin main
+          git push origin HEAD:main
