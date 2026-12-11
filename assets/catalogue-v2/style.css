@@ -38,3 +38,23 @@ html[lang="fr"] .week-bottom { flex-wrap:wrap; gap:4px; }
 .game-card:has(.game-cover img[src*="/assets/images/bannieres/openai/"]) .game-cover{height:auto;aspect-ratio:3 / 1;background:#0c5277}
 .game-card .game-cover img[src*="/assets/images/bannieres/openai/"]{width:100%;height:100%;object-fit:contain;object-position:center}
 @media(max-width:740px){.game-card:has(.game-cover img[src*="/assets/images/bannieres/openai/"]) .game-cover{height:auto;aspect-ratio:3 / 1}}
+
+/* Pygame : identité des fiches uniquement, sans modifier le catalogue. */
+@media screen {
+body[data-page="detail"]{background:#050609;color:#eef3ff;color-scheme:dark}
+body[data-page="detail"] :is(.header,.footer,.mobile-nav,.sidebar){background:#10141e;color:#eef3ff;border-color:#34435e}
+body[data-page="detail"] :is(.brand,.header a,.footer a,.sidebar a,.mobile-nav a){color:#eaf2ff}
+body[data-page="detail"] :is(.detail-layout,.detail-columns>*,.related,.page-shell section:not(.detail-layout)){background:linear-gradient(145deg,#151b28,#090d15);border:1px solid #3d6385;border-radius:18px;box-shadow:0 0 13px #36b9ff19;padding:clamp(14px,2.5vw,28px)}
+body[data-page="detail"] :is(h1,h2,h3){color:#ffe45c;text-shadow:0 0 10px #ffdf3833}
+body[data-page="detail"] :is(p,li,.detail-note,.card-meta,.card-detail,.game-info p,.footer){color:#e0e8f4}
+body[data-page="detail"] a{color:#8edbff}
+body[data-page="detail"] :is(.detail-visual,.game-card,.capture-dialog,.capture-dialog-head,.capture-dialog-foot){background:#0b101a;color:#eaf2ff;border-color:#41617f}
+body[data-page="detail"] :is(.game-card,.detail-visual){border:1px solid #4386aa;box-shadow:0 0 12px #42caff22}
+body[data-page="detail"] :is(.button,.play,.detail-buttons .game-fav){background:linear-gradient(#28547d,#142a47);color:#fff;border:1px solid #65caff;border-radius:10px;box-shadow:0 4px 0 #071522,0 0 10px #36b9ff35;font-weight:800;text-shadow:none}
+body[data-page="detail"] :is(.play,.detail-buttons .button:first-child){background:linear-gradient(#ffe97c,#e9b82f);color:#171105;border-color:#fff1a4;box-shadow:0 4px 0 #80601a,0 0 12px #ffe45c40}
+body[data-page="detail"] a[href$=".pdf"]{display:inline-block;background:linear-gradient(#235caa,#14396e);color:#fff!important;border:1px solid #72caff;border-radius:8px;padding:10px 15px;box-shadow:0 3px 0 #071c3c,0 0 9px #35aaff33}
+body[data-page="detail"] :is(a,button):focus-visible{outline:3px solid #ffe45c;outline-offset:4px}
+body[data-page="detail"] .detail-layout h1{overflow-wrap:anywhere}
+body[data-page="detail"] .detail-buttons{gap:14px}
+@media(max-width:740px){body[data-page="detail"] .detail-layout{padding:16px}body[data-page="detail"] .detail-buttons>a{min-height:44px}}
+}
