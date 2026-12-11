@@ -1,0 +1,71 @@
+name: Fritz CP CE1 CE2 - nouvelles captures WebP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-fritz-fr-actualisation.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          import io,json,re
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          base=f'http://127.0.0.1:{server.server_port}'
+          cat=Path('assets/catalogue-v2/catalogue.json')
+          data=json.loads(cat.read_text())
+          replacements={}
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for level,mode in [('cp',10),('ce1',100),('ce2',1000)]:
+                  page=browser.new_page(viewport={'width':1280,'height':900})
+                  page.goto(base+f'/jeux/fritz-encadrements-{level}/')
+                  page.locator(f'[data-level="{mode}"]').click()
+                  page.locator('#fritz-keypad').wait_for(state='visible')
+                  page.locator('#target').wait_for(state='visible')
+                  page.wait_for_function("Array.from(document.querySelectorAll('.monster')).every(i=>i.complete && i.naturalWidth>0)")
+                  page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
+                  page.wait_for_timeout(500)
+                  im=Image.open(io.BytesIO(page.locator('.shell').screenshot(animations='disabled'))).convert('RGB')
+                  dest=f'assets/catalogue-v2/captures/fritz-encadrements-{level}-jeu-20261210.webp'
+                  im.save(dest,'WEBP',quality=90)
+                  item=next(x for x in data if x.get('slug')==f'fritz-encadrements-{level}')
+                  for old in [item.get('thumb'),item.get('screenshotUrl'),f'/assets/catalogue-v2/captures/fritz-encadrements-{level}-en-partie.webp',f'/assets/catalogue-v2/captures/fritz-encadrements-{level}-arcade-clavier.webp']:
+                      if old: replacements[old]='/'+dest
+                  item.update(thumb='/'+dest,screenshotUrl='/'+dest)
+                  page.close()
+              browser.close()
+          server.shutdown()
+          cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          files=[Path('index.html'),Path('catalogue/index.html'),Path('sitemap-images.xml'),Path('sitemap.xml')]
+          for folder in ['niveau','fiches']:
+              files.extend(Path(folder).rglob('*.html'))
+          for f in files:
+              if not f.exists(): continue
+              old=f.read_text()
+              new=old
+              for a,b in replacements.items(): new=new.replace(a,b)
+              if new!=old: f.write_text(new)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2 catalogue niveau fiches index.html sitemap-images.xml sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Actualiser les trois vignettes Fritz en pleine partie"
+          git pull --rebase
+          git push
