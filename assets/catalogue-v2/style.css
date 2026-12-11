@@ -58,3 +58,18 @@ body[data-page="detail"] .detail-layout h1{overflow-wrap:anywhere}
 body[data-page="detail"] .detail-buttons{gap:14px}
 @media(max-width:740px){body[data-page="detail"] .detail-layout{padding:16px}body[data-page="detail"] .detail-buttons>a{min-height:44px}}
 }
+
+/* Fiches pédagogiques — identité arcade Pygame, toutes langues */
+body[data-page="detail"]{background:#05070d;color:#edf4ff}
+body[data-page="detail"] .detail-layout{background:linear-gradient(145deg,#101827,#05070d);border:1px solid #53cfff;box-shadow:0 0 16px #36b9ff26}
+body[data-page="detail"] h1{color:#ffe66a;text-shadow:0 0 12px #ffe66a38}
+body[data-page="detail"] h2{color:#ffe66a}
+body[data-page="detail"] .detail-columns>div{border-color:#5ce6a0;box-shadow:0 0 12px #5ce6a026}
+body[data-page="detail"] .guide-box{border-color:#c49aff;box-shadow:0 0 12px #c49aff26}
+body[data-page="detail"] .guide-box h3{color:#d9bcff}
+body[data-page="detail"] .related{border-color:#ffb65c;box-shadow:0 0 12px #ffb65c26}
+body[data-page="detail"] .detail-visual{border-color:#53cfff;overflow:hidden}
+body[data-page="detail"] .detail-buttons a.button:first-child,body[data-page="detail"] a.play{background:#2563b8!important;color:white!important;border:4px solid #bae6fd!important;border-radius:4px!important;box-shadow:none!important;text-shadow:none!important}
+body[data-page="detail"] a[href$=".pdf"].button,body[data-page="detail"] a.pdf{background:#2563b8!important;color:white!important;border:1px solid #79baf1!important;border-radius:4px!important;box-shadow:none!important;padding:7px 12px!important}
+body[data-page="detail"] a:focus-visible,body[data-page="detail"] button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media print{body[data-page="detail"]{background:white!important;color:black!important}body[data-page="detail"] :is(.detail-layout,.detail-columns>*,.related,.page-shell section){background:white!important;color:black!important;box-shadow:none!important;border-color:#aaa!important}body[data-page="detail"] :is(h1,h2,h3,p,li,a){color:black!important;text-shadow:none!important}}
