@@ -1,5 +1,40 @@
 [
   {
+    "id": "mission-solides-3d-ce1",
+    "title": "Mission Solides 3D – CE1",
+    "url": "/mission-solides-3d-ce1-clavier.html",
+    "path": "/mission-solides-3d-ce1-clavier.html",
+    "description": "Manipule sept solides en 3D, marque les sommets, arêtes et faces puis complète le tableau.",
+    "weekly": false,
+    "new": true,
+    "category": "geometrie",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "group": "geometrie",
+    "groupName": "Géométrie",
+    "skill": "reconnaitre-solides",
+    "skillName": "Reconnaître les solides",
+    "slug": "mission-solides-3d-ce1",
+    "objective": "Dénombrer sommets, arêtes, faces et surfaces.",
+    "short": "Sept solides à manipuler et un tableau à compléter.",
+    "thumb": "/assets/catalogue-v2/captures/mission-solides-3d-ce1.webp",
+    "imageAlt": "Mission Solides 3D en cours",
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-solides-3d-ce1/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-solides-3d-ce1.webp",
+    "pdfUrl": "/mission-solides-3d-ce1-exercices-v2.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-solides-3d-ce1-exercices-v2.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
     "id": "grille-mystere-ce1",
     "slug": "grille-mystere-ce1",
     "title": "La grille mystère — CE1",
