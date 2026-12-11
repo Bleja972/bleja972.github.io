@@ -1,0 +1,38 @@
+name: Captures Mission Solides 3D internationales
+on:
+  push:
+    paths:
+      - '.github/workflows/capture-mission-solides-3d-international.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from pathlib import Path
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for lang in ('en','es','zh'):
+                  page=browser.new_page(viewport={"width":1280,"height":850})
+                  page.goto(Path(f"mission-solides-3d-ce1-{lang}.html").resolve().as_uri())
+                  page.evaluate("document.fonts.ready")
+                  page.wait_for_timeout(1200)
+                  page.screenshot(path="/tmp/solides.png")
+                  dest=Path(f"assets/catalogue-v2/captures/mission-solides-3d-ce1-{lang}.webp")
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  Image.open("/tmp/solides.png").convert("RGB").save(dest,quality=88)
+                  page.close()
+              browser.close()
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/mission-solides-3d-ce1-*.webp
+          git diff --cached --quiet || (git commit -m "Captures WebP internationales Mission Solides 3D" && git push)
