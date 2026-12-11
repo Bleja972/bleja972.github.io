@@ -5798,5 +5798,32 @@
     "new": true,
     "playClicks": 0,
     "ficheUrl": "/fiches/mission-accord-groupe-nom-ce1/"
+  },
+  {
+    "id": "mission-solides-3d-cm1",
+    "title": "Mission Solides 3D – CM1",
+    "url": "/mission-solides-3d-cm1.html",
+    "path": "/mission-solides-3d-cm1.html",
+    "description": "Manipule huit solides en 3D, dont le prisme droit triangulaire, et dénombre leurs sommets, arêtes et faces.",
+    "weekly": false,
+    "new": true,
+    "category": "geometrie",
+    "level": "CM1",
+    "levels": [
+      "CM1"
+    ],
+    "subject": "Mathématiques",
+    "group": "geometrie",
+    "groupName": "Géométrie",
+    "skill": "reconnaitre-solides",
+    "skillName": "Reconnaître les solides",
+    "slug": "mission-solides-3d-cm1",
+    "objective": "Reconnaître le prisme droit et dénombrer sommets, arêtes, faces et surfaces.",
+    "short": "Huit solides à manipuler et un tableau à compléter.",
+    "thumb": "/assets/catalogue-v2/captures/mission-solides-3d-ce1.webp",
+    "imageAlt": "Aperçu de la version CE1-CE2 de Mission Solides 3D",
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-solides-3d-cm1/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-solides-3d-ce1.webp"
   }
 ]
