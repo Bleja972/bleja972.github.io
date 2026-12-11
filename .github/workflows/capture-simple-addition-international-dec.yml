@@ -1,0 +1,67 @@
+name: Petites additions - captures EN ES ZH
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-simple-addition-international-dec.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from urllib.parse import unquote
+          import io,json
+          base='https://bleja972.github.io'
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for lang in ['en','es','zh']:
+                  cat=Path(f'assets/catalogue-v2/catalogue-{lang}.json')
+                  data=json.loads(cat.read_text())
+                  item=next(x for x in data if x['id']==('en-56' if lang=='en' else 'jeu-59'))
+                  page=browser.new_page(viewport={'width':1366,'height':900})
+                  page.goto(base+item['url'],wait_until='load',timeout=60000)
+                  game=page.frame_locator('#translated-game') if lang=='es' else page
+                  if lang=='es':
+                      page.wait_for_function("document.getElementById('translation-status').textContent.includes('activada')",timeout=30000)
+                  game.locator('#skillsMenu button, button.skill').first.click(timeout=30000)
+                  game.locator('#gamePage').wait_for(state='visible')
+                  assert game.locator('#calcGrid input').count()>0
+                  page.wait_for_timeout(1200)
+                  shot=game.locator('#gamePage').screenshot(animations='disabled')
+                  dest=f'assets/seo-images/{lang}/simple-addition-gameplay-20261210.webp'
+                  Image.open(io.BytesIO(shot)).convert('RGB').save(dest,'WEBP',quality=90)
+                  replacements={}
+                  for old in [item.get('thumb'),item.get('screenshotUrl')]:
+                      if old:
+                          replacements[old]='/'+dest
+                          replacements[unquote(old)]='/'+dest
+                  item.update(thumb='/'+dest,screenshotUrl='/'+dest)
+                  cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+                  for f in list(Path(lang).rglob('*.html'))+list(Path('.').glob('sitemap*.xml')):
+                      if '/games/' in str(f): continue
+                      old=f.read_text()
+                      new=old
+                      for a,b in replacements.items(): new=new.replace(a,b)
+                      if new!=old: f.write_text(new)
+                  page.close()
+              browser.close()
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/seo-images assets/catalogue-v2 en es zh sitemap*.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Trois captures WebP petites additions en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
