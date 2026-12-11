@@ -1,0 +1,84 @@
+name: Neuf captures CP et Chronomaths EN ES ZH
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-chronomaths-cp-international-dec.yml'
+permissions:
+  contents: write
+concurrency:
+  group: capture-chronomaths-cp-international
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          from urllib.parse import unquote
+          import io,json
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          base=f'http://127.0.0.1:{server.server_port}'
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for lang in ['en','es','zh']:
+                  cat=Path(f'assets/catalogue-v2/catalogue-{lang}.json')
+                  data=json.loads(cat.read_text())
+                  ids=['en-jeu-28','en-4','en-44'] if lang=='en' else ['jeu-28','jeu-29','jeu-47']
+                  replacements={}
+                  for i,(id,slug) in enumerate(zip(ids,['mental-maths-cp','chronomaths-ce2','chronomaths-ce1'])):
+                      item=next(x for x in data if x['id']==id)
+                      page=browser.new_page(viewport={'width':1366,'height':900})
+                      page.goto(base+item['url'],wait_until='load',timeout=60000)
+                      if i==0:
+                          page.locator('#levels button').first.click()
+                          page.locator('#equation').wait_for(state='visible')
+                      elif i==1 and lang!='zh':
+                          page.locator('#start').click()
+                          page.locator('#tasks input').first.wait_for(state='visible')
+                      else:
+                          page.locator('#seqList button').first.click()
+                          page.locator('#questions input').first.wait_for(state='visible')
+                      page.wait_for_timeout(700)
+                      page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
+                      shot=page.screenshot(animations='disabled')
+                      dest=f'assets/seo-images/{lang}/{slug}-gameplay-20261210.webp'
+                      Image.open(io.BytesIO(shot)).convert('RGB').save(dest,'WEBP',quality=90)
+                      for old in [item.get('thumb'),item.get('screenshotUrl')]:
+                          if old:
+                              replacements[old]='/'+dest
+                              replacements[unquote(old)]='/'+dest
+                      item.update(thumb='/'+dest,screenshotUrl='/'+dest)
+                      page.close()
+                  cat.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+                  for f in list(Path(lang).rglob('*.html'))+list(Path('.').glob('sitemap*.xml')):
+                      if '/games/' in str(f): continue
+                      old=f.read_text()
+                      new=old
+                      for a,b in replacements.items(): new=new.replace(a,b)
+                      if new!=old: f.write_text(new)
+              browser.close()
+          server.shutdown()
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/seo-images assets/catalogue-v2 en es zh sitemap*.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Neuf captures WebP CP et Chronomaths en pleine partie"
+          git pull --rebase origin main
+          git push origin HEAD:main
