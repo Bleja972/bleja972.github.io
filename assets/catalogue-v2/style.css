@@ -73,3 +73,19 @@ body[data-page="detail"] .detail-buttons a.button:first-child,body[data-page="de
 body[data-page="detail"] a[href$=".pdf"].button,body[data-page="detail"] a.pdf{background:#2563b8!important;color:white!important;border:1px solid #79baf1!important;border-radius:4px!important;box-shadow:none!important;padding:7px 12px!important}
 body[data-page="detail"] a:focus-visible,body[data-page="detail"] button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media print{body[data-page="detail"]{background:white!important;color:black!important}body[data-page="detail"] :is(.detail-layout,.detail-columns>*,.related,.page-shell section){background:white!important;color:black!important;box-shadow:none!important;border-color:#aaa!important}body[data-page="detail"] :is(h1,h2,h3,p,li,a){color:black!important;text-shadow:none!important}}
+
+/* Contraste renforcé des fiches Pygame */
+@media screen {
+body[data-page="detail"]{background:#000!important;color:#fff!important}
+body[data-page="detail"] main :is(p,li,dd,dt,figcaption,.detail-note,.game-desc){color:#fff!important}
+body[data-page="detail"] main h1{color:#ffeb3b!important}
+body[data-page="detail"] main h2{color:#69ff94!important}
+body[data-page="detail"] main h2:nth-of-type(even){color:#ffb74d!important}
+body[data-page="detail"] main :is(.eyebrow,.breadcrumbs,.breadcrumbs a){color:#40dcff!important}
+body[data-page="detail"] main .guide-box :is(h2,h3){color:#e2a5ff!important}
+body[data-page="detail"] main .related :is(h2,h3){color:#40dcff!important}
+body[data-page="detail"] main a:not(.button):not(.play):not(.pdf):not([href$=".pdf"]){color:#8cddff!important}
+body[data-page="detail"] main :is(.detail-layout,.detail-columns>*,.related,.page-shell section:not(.detail-layout)){background:#080b12!important}
+body[data-page="detail"] main .game-card{background:#101827!important;color:#fff!important}
+body[data-page="detail"] main .game-card :is(h3,h4){color:#ffeb3b!important}
+}
