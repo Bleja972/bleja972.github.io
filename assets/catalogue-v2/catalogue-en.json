@@ -4369,11 +4369,19 @@
     "objective": "Six interactive missions to identify polyhedra, count vertices, edges and faces, and explore pyramids and right prisms.",
     "weekly": false,
     "new": true,
-    "sourceId": "mission-solides-3d-cm1",
+    "sourceId": "mission-geometrie-expert-cm1",
     "contentLanguage": "en",
     "path": "/mission-geometrie-expert-cm1-en.html",
     "short": "Six interactive missions to identify polyhedra, count vertices, edges and faces, and explore pyramids and right prisms.",
     "slug": "mission-geometrie-expert-cm1",
-    "playClicks": 0
+    "playClicks": 0,
+    "pdfUrl": "/mission-geometrie-expert-cm1-exercices-en.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-geometrie-expert-cm1-exercices-en.pdf",
+        "label": "PDF",
+        "language": "en"
+      }
+    ]
   }
 ]
