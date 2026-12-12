@@ -4351,5 +4351,29 @@
         "language": "en"
       }
     ]
+  },
+  {
+    "id": "mission-geometrie-expert-cm1-en",
+    "title": "3D Geometry Mission – Grade 4 Expert",
+    "url": "/mission-geometrie-expert-cm1-en.html",
+    "description": "Six interactive missions to identify polyhedra, count vertices, edges and faces, and explore pyramids and right prisms.",
+    "levels": [
+      "CM1"
+    ],
+    "level": "CM1",
+    "subject": "Mathématiques",
+    "group": "geometrie",
+    "groupName": "Geometry",
+    "skill": "reconnaitre-solides",
+    "skillName": "Recognise solids",
+    "objective": "Six interactive missions to identify polyhedra, count vertices, edges and faces, and explore pyramids and right prisms.",
+    "weekly": false,
+    "new": true,
+    "sourceId": "mission-solides-3d-cm1",
+    "contentLanguage": "en",
+    "path": "/mission-geometrie-expert-cm1-en.html",
+    "short": "Six interactive missions to identify polyhedra, count vertices, edges and faces, and explore pyramids and right prisms.",
+    "slug": "mission-geometrie-expert-cm1",
+    "playClicks": 0
   }
 ]
