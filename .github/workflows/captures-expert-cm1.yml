@@ -1,0 +1,63 @@
+name: Captures Expert CM1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/captures-expert-cm1.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/expert-capture playwright sharp
+      - run: /tmp/expert-capture/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture actual gameplay
+        run: |
+          cat > /tmp/expert-capture/capture.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const sharp=require('sharp');
+          const fs=require('fs');
+          const {pathToFileURL}=require('url');
+          const path=require('path');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const dir='assets/catalogue-v2/captures';
+            fs.mkdirSync(dir,{recursive:true});
+            for(const l of ['fr','en','es','zh']){
+              const suffix=l==='fr'?'':'-'+l;
+              const id='mission-geometrie-expert-cm1'+suffix;
+              const page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1});
+              await page.goto(pathToFileURL(path.resolve(id+'.html')).href);
+              await page.evaluate(()=>start(0));
+              await page.locator('#solid polygon').first().waitFor({timeout:10000});
+              await page.evaluate(()=>document.fonts.ready);
+              const png=await page.screenshot({animations:'disabled'});
+              const file=dir+'/'+id+'.webp';
+              await sharp(png).webp({quality:88}).toFile(file);
+              const cat='assets/catalogue-v2/catalogue'+suffix+'.json';
+              const entries=JSON.parse(fs.readFileSync(cat,'utf8'));
+              const e=entries.find(x=>x.id===id);
+              if(!e)throw Error('Missing catalogue entry '+id);
+              e.thumb=e.screenshotUrl='/'+file;
+              e.imageAlt=e.title;
+              fs.writeFileSync(cat,JSON.stringify(entries,null,2)+'\n');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/expert-capture/capture.cjs
+      - name: Publish captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue-v2/captures/mission-geometrie-expert-cm1*.webp assets/catalogue-v2/catalogue*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Captures WebP en partie Expert CM1"
+          git pull --rebase origin main
+          git push origin HEAD:main
