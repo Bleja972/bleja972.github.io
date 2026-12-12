@@ -5833,5 +5833,37 @@
         "language": "fr"
       }
     ]
+  },
+  {
+    "id": "mission-geometrie-expert-cm1",
+    "title": "Mission Géométrie 3D – Expert CM1",
+    "url": "/mission-geometrie-expert-cm1.html",
+    "path": "/mission-geometrie-expert-cm1.html",
+    "description": "Six missions de géométrie CM1 pour reconnaître les polyèdres, identifier les faces et arêtes, manipuler les pyramides et les prismes droits en 3D.",
+    "weekly": false,
+    "new": true,
+    "category": "geometrie",
+    "level": "CM1",
+    "levels": [
+      "CM1"
+    ],
+    "subject": "Mathématiques",
+    "group": "geometrie",
+    "groupName": "Géométrie",
+    "skill": "reconnaitre-solides",
+    "skillName": "Reconnaître les solides",
+    "slug": "mission-geometrie-expert-cm1",
+    "objective": "Six missions de géométrie CM1 pour reconnaître les polyèdres, identifier les faces et arêtes, manipuler les pyramides et les prismes droits en 3D.",
+    "short": "Six missions interactives sur les solides, les faces, les arêtes et les prismes.",
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-geometrie-expert-cm1/",
+    "pdfUrl": "/mission-geometrie-expert-cm1-exercices-v4.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-geometrie-expert-cm1-exercices-v4.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
   }
 ]
