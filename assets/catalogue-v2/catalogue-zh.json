@@ -4395,7 +4395,7 @@
   },
   {
     "id": "mission-geometrie-expert-cm1-zh",
-    "sourceId": "mission-solides-3d-cm1",
+    "sourceId": "mission-geometrie-expert-cm1",
     "title": "三维几何任务 — 四年级进阶",
     "url": "/mission-geometrie-expert-cm1-zh.html",
     "path": "/mission-geometrie-expert-cm1-zh.html",
@@ -4415,6 +4415,14 @@
     "short": "六个互动任务：认识多面体，数顶点、棱和面，探索棱锥与直棱柱。",
     "contentLanguage": "zh",
     "objective": "六个互动任务：认识多面体，数顶点、棱和面，探索棱锥与直棱柱。",
-    "slug": "mission-geometrie-expert-cm1"
+    "slug": "mission-geometrie-expert-cm1",
+    "pdfUrl": "/mission-geometrie-expert-cm1-exercices-zh.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-geometrie-expert-cm1-exercices-zh.pdf",
+        "label": "PDF",
+        "language": "zh"
+      }
+    ]
   }
 ]
