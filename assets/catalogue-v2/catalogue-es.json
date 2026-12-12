@@ -4509,7 +4509,7 @@
   },
   {
     "id": "mission-geometrie-expert-cm1-es",
-    "sourceId": "mission-solides-3d-cm1",
+    "sourceId": "mission-geometrie-expert-cm1",
     "title": "Misión Geometría 3D – 4.º de Primaria",
     "url": "/mission-geometrie-expert-cm1-es.html",
     "path": "/mission-geometrie-expert-cm1-es.html",
@@ -4529,6 +4529,14 @@
     "playClicks": 0,
     "short": "Seis misiones interactivas para reconocer poliedros, contar vértices, aristas y caras y explorar pirámides y prismas rectos.",
     "objective": "Seis misiones interactivas para reconocer poliedros, contar vértices, aristas y caras y explorar pirámides y prismas rectos.",
-    "slug": "mission-geometrie-expert-cm1"
+    "slug": "mission-geometrie-expert-cm1",
+    "pdfUrl": "/mission-geometrie-expert-cm1-exercices-es.pdf",
+    "pdfResources": [
+      {
+        "url": "/mission-geometrie-expert-cm1-exercices-es.pdf",
+        "label": "PDF",
+        "language": "es"
+      }
+    ]
   }
 ]
