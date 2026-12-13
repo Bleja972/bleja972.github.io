@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  deployments: read
 jobs:
   notify:
     runs-on: ubuntu-latest
@@ -16,7 +15,6 @@ jobs:
           fetch-depth: 0
       - name: Notify IndexNow after Pages deployment
         env:
-          GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
         run: |
@@ -26,20 +24,18 @@ jobs:
           host = 'bleja972.github.io'
           origin = 'https://' + host
           key = 'a83f920b7c4e46d19f2a865b3e710cd4'
-          repo = os.environ['GITHUB_REPOSITORY']
           sha = os.environ['GITHUB_SHA']
-          def api(path):
-              req = urllib.request.Request('https://api.github.com/repos/'+repo+path, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  return json.load(r)
           if os.environ['EVENT'] == 'push':
               before = os.environ.get('BEFORE','')
               if not before or set(before)=={'0'}:
                   raise SystemExit('Missing previous revision; use manual dispatch for initial submission.')
               changed = subprocess.check_output(['git','diff','--name-only','-z',before,sha]).decode().split('\0')
               urls = set()
+              expected = {}
               for p in changed:
                   if p.startswith(('.', 'jouer/','jeux/','scripts/','tools/','assets/')) or '/jouer/' in p or '/jeux/' in p:
+                      continue
+                  if not Path(p).is_file():
                       continue
                   if p.endswith('.pdf'):
                       urls.add(origin+'/'+urllib.parse.quote(p))
@@ -55,25 +51,25 @@ jobs:
               if not urls:
                   print('No changed indexable HTML or PDF URLs.')
                   raise SystemExit(0)
+              for p in changed:
+                  route=p[:-10] if p.endswith('index.html') else p
+                  url=origin+'/'+urllib.parse.quote(route)
+                  if url in urls and Path(p).is_file():
+                      expected[url]=Path(p).read_bytes()
+              pending=set(expected)
               for attempt in range(36):
-                  deployments=api('/deployments?environment=github-pages&per_page=30')
-                  confirmed=False
-                  for d in deployments:
-                      deployed=d.get('sha','')
-                      if not deployed:
-                          continue
-                      if deployed != sha:
-                          # A newer deployment is valid only if it contains this commit.
-                          comparison=api('/compare/'+sha+'...'+deployed)
-                          if comparison.get('status') not in ('ahead','identical'):
-                              continue
-                      statuses=api('/deployments/'+str(d['id'])+'/statuses?per_page=20')
-                      if statuses and statuses[0]['state']=='success':
-                          print('Pages deployment confirmed:',deployed)
-                          confirmed=True
-                          break
-                  if confirmed:
+                  for url in sorted(pending):
+                      try:
+                          req=urllib.request.Request(url+'?indexnow_revision='+sha,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                          with urllib.request.urlopen(req,timeout=10) as response:
+                              if response.status==200 and response.read()==expected[url]:
+                                  pending.remove(url)
+                      except (OSError, urllib.error.URLError):
+                          pass
+                  if not pending:
+                      print('Published content verified:',len(expected))
                       break
+                  print('Waiting for published content:',len(pending))
                   time.sleep(15)
               else:
                   raise SystemExit('Pages deployment not confirmed for this revision; no submission made.')
