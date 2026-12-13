@@ -1,21 +1,24 @@
 name: IndexNow - Bing
 on:
-  push:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Notify IndexNow after Pages deployment
         env:
-          BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
@@ -24,57 +27,21 @@ jobs:
           host = 'bleja972.github.io'
           origin = 'https://' + host
           key = 'a83f920b7c4e46d19f2a865b3e710cd4'
-          sha = os.environ['GITHUB_SHA']
-          if os.environ['EVENT'] == 'push':
-              before = os.environ.get('BEFORE','')
-              if not before or set(before)=={'0'}:
-                  raise SystemExit('Missing previous revision; use manual dispatch for initial submission.')
-              changed = subprocess.check_output(['git','diff','--name-only','-z',before,sha]).decode().split('\0')
-              urls = set()
-              expected = {}
+          urls={e.text.strip() for e in ET.parse('sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and urllib.parse.urlsplit(e.text.strip()).netloc==host}
+          if os.environ['EVENT'] == 'workflow_run':
+              changed=subprocess.check_output(['git','diff-tree','--root','--no-commit-id','--name-only','-r','HEAD']).decode().splitlines()
+              selected=set()
               for p in changed:
-                  if p.startswith(('.', 'jouer/','jeux/','scripts/','tools/','assets/')) or '/jouer/' in p or '/jeux/' in p:
+                  if p.startswith(('.', 'scripts/', 'tools/', 'assets/')) or not Path(p).is_file():
                       continue
-                  if not Path(p).is_file():
-                      continue
-                  if p.endswith('.pdf'):
-                      urls.add(origin+'/'+urllib.parse.quote(p))
-                  elif p.endswith('.html'):
-                      local=Path(p)
-                      if local.exists():
-                          import re
-                          html=local.read_text(errors='replace')
-                          if re.search(r'<meta\b[^>]*\bnoindex\b',html,re.I):
-                              continue
-                      route=p[:-10] if p.endswith('index.html') else p
-                      urls.add(origin+'/'+urllib.parse.quote(route))
-              if not urls:
-                  print('No changed indexable HTML or PDF URLs.')
-                  raise SystemExit(0)
-              for p in changed:
                   route=p[:-10] if p.endswith('index.html') else p
                   url=origin+'/'+urllib.parse.quote(route)
-                  if url in urls and Path(p).is_file():
-                      expected[url]=Path(p).read_bytes()
-              pending=set(expected)
-              for attempt in range(36):
-                  for url in sorted(pending):
-                      try:
-                          req=urllib.request.Request(url+'?indexnow_revision='+sha,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
-                          with urllib.request.urlopen(req,timeout=10) as response:
-                              if response.status==200 and response.read()==expected[url]:
-                                  pending.remove(url)
-                      except (OSError, urllib.error.URLError):
-                          pass
-                  if not pending:
-                      print('Published content verified:',len(expected))
-                      break
-                  print('Waiting for published content:',len(pending))
-                  time.sleep(15)
-              else:
-                  raise SystemExit('Pages deployment not confirmed for this revision; no submission made.')
-          else:
-              urls={e.text.strip() for e in ET.parse('sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and urllib.parse.urlsplit(e.text.strip()).netloc==host}
+                  if url in urls:
+                      selected.add(url)
+              urls=selected
+              if not urls:
+                  print('No changed sitemap URLs in deployed commit.')
+                  raise SystemExit(0)
           key_url=origin+'/'+key+'.txt'
           with urllib.request.urlopen(key_url,timeout=30) as r:
               if r.read().decode().strip()!=key:
