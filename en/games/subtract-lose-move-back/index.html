@@ -3,8 +3,8 @@
 <head><base href="https://bleja972.github.io/TRANSFORMATION2/">
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subtraction Word Problems – CE1 Maths</title>
-<meta name="description" content="Solve CE1 word problems involving a decrease in quantity. Identify the starting amount and what is removed, then use subtraction to find the result.">
+<title>Subtraction Word Problems – Grade 2 Maths</title>
+<meta name="description" content="Solve Grade 2 word problems involving a decrease in quantity. Identify the starting amount and what is removed, then use subtraction to find the result.">
 <style>
 :root{--navy:#102a43;--green:#2f855a;--orange:#ed8936;--red:#c53030;--purple:#6b46c1;--line:#d9e2ec;--text:#172033}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f8fbff,#fffaf4);color:var(--text)}
@@ -60,7 +60,7 @@ body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:mani
 <nav id="ce1-blog-navigation" aria-label="Tous les jeux" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="https://bleja972.github.io/en/" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">🏠 All games</a></nav>
 
 <div class="app">
-<section id="menuPage"><div class="card home-card"><div class="home-brand">WORD PROBLEMS · CE1 · TERM 1</div><h1>Subtract, lose, move back</h1><p class="home-intro">Find what is left when a quantity decreases.</p><div class="home-tags"><span>6 problems</span><span>Bar models</span><span>At your own pace</span></div><div class="home-layout"><div class="home-example"><h2>An example to help you</h2><p>Lucy has 23 marbles and loses 7: she has 16 marbles left.</p></div><div class="home-steps"><h2>How to play</h2><ol><li>Read the problem and look at the model.</li><li>Work it out, then write or choose your answer.</li><li>Use “Clear” if you want to enter your answer again.</li><li>Select “Check”, then move to the next problem.</li></ol></div></div><p class="home-note">Each checked answer counts once towards your score. You can clear your answer before checking. Your final summary shows your score and success percentage.</p><div class="menu"><button class="cat" data-cat="soustraire"><strong>Start the game</strong></button></div></div></section>
+<section id="menuPage"><div class="card home-card"><div class="home-brand">WORD PROBLEMS · CE1 · TERM 1</div><h1>Subtraction word problems — Decreasing amounts</h1><p class="home-intro">Find what is left when a quantity decreases.</p><div class="home-tags"><span>6 problems</span><span>Bar models</span><span>At your own pace</span></div><div class="home-layout"><div class="home-example"><h2>Worked example</h2><p>Lucy has 23 marbles and loses 7: she has 16 marbles left.</p></div><div class="home-steps"><h2>How to play</h2><ol><li>Read the problem and look at the model.</li><li>Work it out, then write or choose your answer.</li><li>Use “Clear” if you want to enter your answer again.</li><li>Select “Check”, then move to the next problem.</li></ol></div></div><p class="home-note">Each checked answer counts once towards your score. You can clear your answer before checking. Your final summary shows your score and success percentage.</p><div class="menu"><button class="cat" data-cat="soustraire"><strong>Start the game</strong></button></div></div></section>
 
 <section id="gamePage" class="hidden">
 <div class="card">
@@ -77,7 +77,7 @@ body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:mani
 <button class="btn orange" id="checkBtn">Check</button>
 <button class="btn erase" id="clearBtn">Clear</button>
 <button class="btn green hidden" id="nextBtn">Next problem</button>
-<button class="btn navy" id="menuBtn">Game home</button>
+<button class="btn navy" id="menuBtn">Game menu</button>
 </div>
 </div>
 </section>
@@ -374,7 +374,7 @@ document.querySelectorAll('.compare-question input').forEach(inp=>{
   inp.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
 });
 }
-function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="Write or choose an answer.";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">Well done! Correct answer.</span>"}else{feedback.innerHTML=`Expected answer: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`Score: ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
+function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="Write or choose an answer.";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">Well done!</span>"}else{feedback.innerHTML=`Correct answer: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`Score: ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
 function start(cat){list=cat==='all'?[...ALL]:ALL.filter(p=>p.cat===cat);idx=0;score=0;document.getElementById('catTitle').textContent=TITLES[cat];menuPage.classList.add('hidden');gamePage.classList.remove('hidden');render()}
 document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>start(b.dataset.cat)));
 checkBtn.addEventListener('click',check);
