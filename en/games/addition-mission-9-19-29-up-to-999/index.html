@@ -111,7 +111,7 @@
 <header class="mast"><div class="mastbar"><div class="masttext">
 <span class="eyebrow">ORBITAL LAB · MENTAL MATHS</span>
 <h1>MISSION <em>+9, +19, +29</em></h1>
-<p>Two levels · Add tens, then take away one unit.</p>
+<p>Two levels · Add a multiple of 10, then subtract 1.</p>
 </div><div class="mast-actions"><a class="btn print-pdf" href="/pdf/adding-9-19-29-worksheets-en.pdf" target="_blank" rel="noopener">🖨 Printable PDF</a><a href="/en/#catalogue" target="_top" class="status-pill"><i></i> All games</a></div></div></header>
 <div class="layout"><main id="game" class="arena">
 <div class="arena-head"><div class="arena-top">
@@ -150,8 +150,8 @@
 <section class="tray"><h3>Ones</h3><div class="pieces" id="ones"></div></section>
 </div>
 <div class="controls">
-<button class="btn primary" id="add" type="button">Add one ten</button>
-<button class="btn pink" id="remove" type="button">Take away one unit</button>
+<button class="btn primary" id="add" type="button">Add 10</button>
+<button class="btn pink" id="remove" type="button">Take away 1</button>
 <button class="btn orange" id="check" type="submit">Check</button>
 <button class="btn primary" id="next" type="button" hidden>Next →</button>
 </div>
@@ -226,7 +226,7 @@ function updateButtons() {
   const remaining=required-added;
   get('instruction').textContent=remaining
     ? 'Add '+remaining+(remaining===1?' ten.':' tens, one at a time.')
-    : crossed?'Count the tens and ones that are left.':'Take away one unit to cross it out.';
+    : crossed?'Count the tens and ones that are left.':'Take away 1 to cross it out.';
 }
 get('keypad').addEventListener('click',event=>{
   const key=event.target.closest('[data-digit]')?.dataset.digit;

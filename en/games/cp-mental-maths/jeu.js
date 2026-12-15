@@ -14,7 +14,7 @@ const titles = [
   "Double whole tens",
   "Add by crossing 10",
   "Complete the next ten",
-  "Add a number less than 9",
+  "Add a number from 1 to 8",
   "Find half of even numbers from 2 to 20",
   "Add or subtract 10",
   "Add or subtract 20, 30, 40, 50, 60, 70, 80 or 90",
@@ -32,7 +32,7 @@ const titles = [
   "Mixed calculations",
   "Add or subtract tens from 10 to 90",
   "Know addition facts from 1 to 10",
-  "Add a number less than 9",
+  "Add a number from 1 to 8",
   "Mixed calculations",
   "Mixed calculations"
 ];

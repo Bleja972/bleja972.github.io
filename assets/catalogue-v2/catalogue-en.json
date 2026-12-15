@@ -153,9 +153,9 @@
     "title": "Mental Maths Mission — Grade 3 — Term 1",
     "url": "/en/games/mission-calcul-ce2-periode-1/",
     "path": "/en/games/mission-calcul-ce2-periode-1/",
-    "description": "7 missions: addition facts, complements to the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
-    "short": "7 missions: addition facts, complements to the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
-    "objective": "7 missions: addition facts, complements to the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
+    "description": "7 missions: addition facts, making the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
+    "short": "7 missions: addition facts, making the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
+    "objective": "7 missions: addition facts, making the next ten, adding small numbers, doubles and halves. 28 practice sets with achievement belts.",
     "levels": [
       "CE2"
     ],
@@ -443,8 +443,8 @@
     "title": "Division Mission — Grade 2",
     "url": "/en/games/mission-division-ce1/",
     "path": "/en/games/mission-division-ce1/",
-    "description": "Practise division by grouping and sharing, and missing-factor multiplication. Divide by 2, 3, 4, 5 and 10.",
-    "short": "Practise division by grouping and sharing, and missing-factor multiplication. Divide by 2, 3, 4, 5 and 10.",
+    "description": "Practise division by grouping and sharing, and using multiplication to find a missing factor. Divide by 2, 3, 4, 5 and 10.",
+    "short": "Practise division by grouping and sharing, and using multiplication to find a missing factor. Divide by 2, 3, 4, 5 and 10.",
     "objective": "Division Mission — Grade 2",
     "levels": [
       "CE1"
@@ -479,8 +479,8 @@
     "title": "Division Mission — Grade 3",
     "url": "/en/games/mission-division-ce2/",
     "path": "/en/games/mission-division-ce2/",
-    "description": "Practise division by grouping and sharing, and missing-factor multiplication. Divide by 2 to 10.",
-    "short": "Practise division by grouping and sharing, and missing-factor multiplication. Divide by 2 to 10.",
+    "description": "Practise division by grouping and sharing, and using multiplication to find a missing factor. Divide by 2 to 10.",
+    "short": "Practise division by grouping and sharing, and using multiplication to find a missing factor. Divide by 2 to 10.",
     "objective": "Division Mission — Grade 3",
     "levels": [
       "CE2"
@@ -690,8 +690,8 @@
     "title": "Mission +9, +19, +29",
     "url": "/en/games/addition-mission-9-19-29/",
     "path": "/en/games/addition-mission-9-19-29/",
-    "description": "Add tens and cross out one unit to add 9, 19 or 29.",
-    "objective": "Add tens and cross out one unit to add 9, 19 or 29.",
+    "description": "Add tens and cross out one counter to add 9, 19 or 29.",
+    "objective": "Add tens and cross out one counter to add 9, 19 or 29.",
     "levels": [
       "CP",
       "CE1"
@@ -759,7 +759,7 @@
     "title": "Math Mission — Grade 4 · Booklet 1",
     "url": "/en/games/math-mission-grade4-booklet-1/",
     "path": "/en/games/math-mission-grade4-booklet-1/",
-    "description": "Seven arcade math missions with 250 calculations, multiplication tables, adding or subtracting 9, 19 and 29, number complements, timed exercises, correction and scores.",
+    "description": "Seven arcade math missions with 250 calculations, multiplication tables, adding or subtracting 9, 19 and 29, number bonds, timed exercises, correction and scores.",
     "short": "7 missions · 250 calculations · Timed arcade challenges.",
     "objective": "Practice multiplication facts, addition, subtraction and complements to the next hundred.",
     "skill": "calcul-mental",
@@ -2616,7 +2616,7 @@
     "id": "en-4",
     "title": "Year 4 Chronomaths — 20 challenges",
     "url": "/en/games/ce2-chronomaths-20-challenges/",
-    "description": "Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and success percentage appear at the end.",
+    "description": "Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and percentage correct appear at the end.",
     "levels": [
       "CE2"
     ],
@@ -2626,11 +2626,11 @@
     "groupName": "Mental maths",
     "skill": "mental",
     "skillName": "Mental maths",
-    "objective": "Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and success percentage appear at the end.",
+    "objective": "Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and percentage correct appear at the end.",
     "weekly": false,
     "new": false,
     "thumb": "/assets/seo-images/en/chronomaths-ce2-gameplay-20261210.webp",
-    "imageAlt": "Educational game: Year 4 Chronomaths — 20 challenges — Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and success percentage appear at the end.",
+    "imageAlt": "Educational game: Year 4 Chronomaths — 20 challenges — Practise with 20 timed challenges, each with 20 calculations in 3 minutes. The timer starts when you enter the first digit. Your score and percentage correct appear at the end.",
     "sourceId": "jeu-29",
     "contentLanguage": "en",
     "ficheUrl": "/en/fiches/chronomaths-ce2-20-defis/",
@@ -2640,7 +2640,7 @@
     "id": "en-5",
     "title": "Year 4 Word problem workshops",
     "url": "/en/games/ce2-word-problem-workshops/",
-    "description": "Choose a workshop and solve the word problems. Use the hints and bar models, then see your success percentage.",
+    "description": "Choose a workshop and solve the word problems. Use the hints and bar models, then see your percentage correct.",
     "levels": [
       "CE2"
     ],
@@ -2650,11 +2650,11 @@
     "groupName": "Word problems",
     "skill": "problemes",
     "skillName": "Word problems",
-    "objective": "Choose a workshop and solve the word problems. Use the hints and bar models, then see your success percentage.",
+    "objective": "Choose a workshop and solve the word problems. Use the hints and bar models, then see your percentage correct.",
     "weekly": false,
     "new": false,
     "thumb": "/assets/seo-images/en/year-4-word-problem-workshops-grade-3.webp",
-    "imageAlt": "Educational game: Year 4 Word problem workshops — Choose a workshop and solve the word problems. Use the hints and bar models, then see your success percentage.",
+    "imageAlt": "Educational game: Year 4 Word problem workshops — Choose a workshop and solve the word problems. Use the hints and bar models, then see your percentage correct.",
     "sourceId": "jeu-30",
     "contentLanguage": "en",
     "ficheUrl": "/en/fiches/ateliers-problemes-ce2/"
@@ -3063,7 +3063,7 @@
     "id": "en-44",
     "title": "Year 3 Chronomaths — 20 challenges",
     "url": "/en/games/ce1-chronomaths-20-challenges/",
-    "description": "Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and success percentage.",
+    "description": "Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and percentage correct.",
     "levels": [
       "CE1",
       "CE2"
@@ -3074,11 +3074,11 @@
     "groupName": "Mental maths",
     "skill": "mental",
     "skillName": "Mental maths",
-    "objective": "Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and success percentage.",
+    "objective": "Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and percentage correct.",
     "weekly": false,
     "new": false,
     "thumb": "/assets/seo-images/en/chronomaths-ce1-gameplay-20261210.webp",
-    "imageAlt": "Educational game: Year 3 Chronomaths — 20 challenges — Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and success percentage.",
+    "imageAlt": "Educational game: Year 3 Chronomaths — 20 challenges — Practise mental maths with 20 challenges of 15 calculations. The timer starts with your first digit. See your score and percentage correct.",
     "sourceId": "jeu-47",
     "contentLanguage": "en",
     "ficheUrl": "/en/fiches/chronomaths-ce1-20-defis/",

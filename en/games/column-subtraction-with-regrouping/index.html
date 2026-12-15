@@ -209,7 +209,7 @@ input:disabled{background:rgba(229,239,250,.96)!important;color:#133459!importan
       <h1>Subtraction with regrouping</h1>
       <div>With proportional base-ten blocks</div>
     </div>
-    <div class="info"><span id="progress">Subtraction 1 / 8</span><span id="score">Correct answers : 0</span></div>
+    <div class="info"><span id="progress">Subtraction 1 / 8</span><span id="score">Correct answers: 0</span></div>
   </div>
 
   <div class="panel">
@@ -491,7 +491,7 @@ function render(){
   current=buildState(games[index].a,games[index].b);
   locked=false; phase='units';
   $('progress').textContent=`Subtraction ${index+1} / 8`;
-  $('score').textContent=`Correct answers : ${score}`;
+  $('score').textContent=`Correct answers: ${score}`;
   $('operation').innerHTML=posedSubtraction(current.a,current.b);
   views.H=setupColumn($('colH')); views.T=setupColumn($('colT')); views.U=setupColumn($('colU'));
   for(let i=0;i<current.minuend.h;i++) views.H.top.append(make('hundred','first','100'));
@@ -703,7 +703,7 @@ async function verify(){
   locked=true;
   // Aucun second trajet du zéro lors de la vérification finale.
   if(/^0\d/.test(answer)) $('finalAnswer').value=String(val);
-  score++; $('score').textContent=`Correct answers : ${score}`; $('verify').disabled=true; setNotice("🎉 Well done! That is correct!");
+  score++; $('score').textContent=`Correct answers: ${score}`; $('verify').disabled=true; setNotice("🎉 Well done! That is correct!");
   await pause(1200);
   index++;
   if(index<8) render(); else finish();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CE2 Mental Maths – 20 Chronomaths Challenges</title>
-<meta name="description" content="Develop mental calculation skills with 20 CE2 Chronomaths challenges. Practise a variety of calculations and work towards greater fluency and accuracy.">
+<title>Grade 3 Mental Maths – 20 Chronomaths Challenges</title>
+<meta name="description" content="Develop mental calculation skills with 20 Grade 3 Chronomaths challenges. Practise a variety of calculations and work towards greater fluency and accuracy.">
 <style>
 :root{
   --bg1:#eef8ff;
@@ -263,7 +263,7 @@ button,select,.answer{touch-action:manipulation}
 <body class="mission-unified mission-legacy mission-legacy-chrono"><nav style="padding:12px;text-align:center"><a href="/en/">← All maths games</a></nav>
 <main>
   <header>
-    <h1>⏱️ 20 CE2 Chronomaths challenges</h1>
+    <h1>⏱️ 20 Grade 3 Chronomaths challenges</h1>
     <p>20 calculations per sheet · 3 minutes · your score and percentage at the end</p>
   </header>
 
@@ -275,7 +275,7 @@ button,select,.answer{touch-action:manipulation}
       </div>
       <button id="start" class="primary">Show calculations ▶</button>
     </div>
-    <p class="intro">Choose a sheet from 1 to 20. The 3-minute timer only starts when you enter your first digit. For <strong>missing-number additions</strong>, type your answer directly <strong>in the gap</strong>. At the end, you will see your <strong>score out of 20</strong> and your <strong>success percentage</strong>.</p>
+    <p class="intro">Choose a sheet from 1 to 20. The 3-minute timer only starts when you enter your first digit. For <strong>missing-number additions</strong>, type your answer directly <strong>in the gap</strong>. At the end, you will see your <strong>score out of 20</strong> and your <strong>percentage correct</strong>.</p>
   </section>
 
   <section class="panel hide" id="game">
@@ -288,10 +288,10 @@ button,select,.answer{touch-action:manipulation}
 
     <div class="controls">
       <button id="finish" class="primary">Finish and check</button>
-      <button class="secondary" id="back">Back to the sheets</button>
+      <button class="secondary" id="back">Choose a challenge</button>
     </div>
 
-    <p class="note" id="note">Blank answers count as errors. You can change your answers until the time runs out.</p>
+    <p class="note" id="note">Unanswered questions count as incorrect. You can change your answers until the time runs out.</p>
 
     <div class="final hide" id="final" aria-live="polite">
       <h3 id="finishTitle">Result</h3>
@@ -301,7 +301,7 @@ button,select,.answer{touch-action:manipulation}
       </div>
       <p id="finalText"></p>
       <div class="controls">
-        <button id="retry" class="primary">Try this sheet again</button>
+        <button id="retry" class="primary">Try this challenge again</button>
         <button class="tertiary" id="choose">Choose another challenge</button>
       </div>
     </div>
@@ -381,7 +381,7 @@ function start(){
   $('game').classList.remove('hide');
   $('menu').classList.add('hide');
   $('heading').textContent = 'Chronomaths ' + (current + 1);
-  $('note').textContent = 'The timer starts with your first digit. Blank answers count as errors.';
+  $('note').textContent = 'The timer starts with your first digit. Unanswered questions count as incorrect.';
   source[current].forEach((q,i)=>{
     const parsed = parse(q);
     const el = document.createElement('div');
@@ -438,7 +438,7 @@ function finish(timeout){
   $('finalText').textContent = (good === 20 ? 'Well done! All answers are correct.' : good >= 14 ? 'Well done! Keep practising to improve.' : 'Keep practising. Every attempt helps you improve.') + ' The correct answers appear next to calculations that need correcting.';
   $('final').classList.remove('hide');
   $('finish').classList.add('hide');
-  $('note').textContent = 'Your 20 corrected calculations are shown above.';
+  $('note').textContent = 'Review your answers and corrections above.';
   $('final').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
