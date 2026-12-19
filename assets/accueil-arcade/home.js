@@ -10,6 +10,7 @@ const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href) {
   if (id === 'mission-droites-graduees-ce2') return '/jeux/mission-droites-graduees-ce2/';
+  if (id === 'mission-droites-graduees-cp') return '/jeux/mission-droites-graduees-cp/';
   if (id === 'mission-droites-graduees-ce1') return '/jeux/mission-droites-graduees-ce1/';
   if (id === 'mission-listes-ce1') return '/jeux/mission-listes-ce1/';
   if (/^mission-geometrie-expert-cm1(?:-en|-es|-zh)?$/.test(id)) return '/' + id + '.html';
