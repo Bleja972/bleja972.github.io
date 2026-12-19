@@ -46,6 +46,16 @@
 @media(max-width:850px){.seq-btn.random-mode{grid-column:span 2}}
 @media(max-width:570px){.seq-btn.random-mode{grid-column:1/-1}}
 
+
+/* Pavé numérique néon : saisie tactile et clavier physique. */
+.keypad{width:min(100%,276px);margin:14px auto 0}
+.keypad-status{margin:0 0 9px;color:#c5e3ef;text-align:center;font-size:.82rem;font-weight:750}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.keypad-key{min-height:44px;background:linear-gradient(155deg,#11151b,#020306 72%);color:var(--key);border:1.5px solid var(--key);border-radius:11px;box-shadow:0 3px 0 #000,0 0 10px color-mix(in srgb,var(--key) 62%,transparent),inset 0 1px #fff2;font-size:21px;font-weight:900;text-shadow:0 0 7px color-mix(in srgb,var(--key) 64%,transparent);transition:transform .1s,filter .1s;touch-action:manipulation}
+.keypad-key:hover:not(:disabled){filter:brightness(1.25)}.keypad-key:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 5px var(--key)}.keypad-key:disabled{opacity:.4}
+.keypad-key.key-wide{grid-column:1/-1;font-size:13px;min-height:36px}
+.answer.keypad-selected:not(:disabled){outline:2px solid #fff3a0;outline-offset:1px;background:#ffe56c15}
+@media(max-width:570px){.keypad{width:min(100%,290px)}.keypad-key{min-height:46px}}
 </style>
 <link rel="canonical" href="https://bleja972.github.io/jeux/mission-droites-graduees-cp/">
 <script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
@@ -59,6 +69,7 @@
 <div class="panel" id="game"><p class="instruction">Complète les nombres manquants.</p><p class="mobile-tip">Fais défiler la droite horizontalement si nécessaire.</p>
 <div class="line-scroll" id="line-scroll"><div class="numberline" id="numberline"></div></div>
 <p class="hint" id="hint">Clique dans une case pour écrire le nombre.</p>
+<div class="keypad" id="keypad" role="group" aria-label="Pavé numérique"><p class="keypad-status" id="keypad-status" aria-live="polite">Case 1 sur 3</p><div class="keypad-grid"><button type="button" class="keypad-key" data-key="1" style="--key:#00ebff">1</button><button type="button" class="keypad-key" data-key="2" style="--key:#66ff56">2</button><button type="button" class="keypad-key" data-key="3" style="--key:#ff9f22">3</button><button type="button" class="keypad-key" data-key="4" style="--key:#c476ff">4</button><button type="button" class="keypad-key" data-key="5" style="--key:#ff40cf">5</button><button type="button" class="keypad-key" data-key="6" style="--key:#ffec45">6</button><button type="button" class="keypad-key" data-key="7" style="--key:#ff547a">7</button><button type="button" class="keypad-key" data-key="8" style="--key:#4ca5ff">8</button><button type="button" class="keypad-key" data-key="9" style="--key:#55ffd0">9</button><button type="button" class="keypad-key" data-key="back" style="--key:#f9f56a" aria-label="Effacer le dernier chiffre">⌫</button><button type="button" class="keypad-key" data-key="0" style="--key:#ff7186">0</button><button type="button" class="keypad-key" data-key="next" style="--key:#44eaff" aria-label="Case suivante">➜</button></div></div>
 <div class="actions"><button class="btn ghost" id="clear">Effacer</button><button class="btn" id="verify">✓ Vérifier</button><button class="btn green" id="next" hidden>Droite suivante ➜</button></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
 <div class="end" id="end" hidden><h2>Mission réussie !</h2><div class="end-score" id="final-score"></div><p>Tu as complété toutes les droites graduées.</p><button class="btn green" id="again">Nouvelle série</button></div></section>
@@ -118,7 +129,7 @@ function renderLine(ex,idx){
   if(ex.boxes.includes(i)){
    const col=PALETTE[(idx+i)%PALETTE.length],rect=svgElt('rect',{x:xx-bw/2,y:yLine-23,width:bw,height:13,stroke:col,'stroke-width':.65,rx:1.5,fill:'none'});
    svg.append(rect);line(xx,yLine-10,xx,yLine-tickH/2,base,.5);
-   const input=document.createElement('input');input.className='answer';input.type='text';input.inputMode='numeric';input.autocomplete='off';input.maxLength=3;input.setAttribute('aria-label','Case '+(inputs.length+1)+' : nombre à la graduation '+(i+1));input.dataset.expected=String(val);
+   const input=document.createElement('input');input.className='answer';input.type='text';input.inputMode='none';input.autocomplete='off';input.maxLength=3;input.setAttribute('aria-label','Case '+(inputs.length+1)+' : nombre à la graduation '+(i+1));input.dataset.expected=String(val);
    Object.assign(input.style,{left:((xx-bw/2+.5)/210*100)+'%',top:((yLine-23+.5)/47*100)+'%',width:((bw-1)/210*100)+'%',height:(12/47*100)+'%'});
    input.addEventListener('input',()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,3);input.classList.remove('incorrect');rect.setAttribute('stroke',col);if(!ex.solved)feedback('')});
    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const j=inputs.indexOf(input);const n=inputs.slice(j+1).find(x=>!x.value)||inputs.find(x=>!x.value);if(n)n.focus();else verify()}});
@@ -139,10 +150,35 @@ function hud(){
  const unlimited=mode==='random';$('round').textContent=unlimited?String(round+1):(round+1)+' / '+series.length;$('score').textContent=unlimited?String(score):score+' / '+series.length;
  $('progress').hidden=unlimited;if(!unlimited){let n=Math.round(score/series.length*100);$('bar').style.width=n+'%';$('progress').setAttribute('aria-valuenow',n)}
 }
+
+let activeAnswer=null;
+function selectAnswer(input,focus=false){
+ activeAnswer=input&&!input.disabled?input:null;
+ inputs.forEach(i=>i.classList.toggle('keypad-selected',i===activeAnswer));
+ $('keypad-status').textContent=activeAnswer?'Case '+(inputs.indexOf(activeAnswer)+1)+' sur '+inputs.length:'Toutes les cases sont validées.';
+ $('keypad').querySelectorAll('button').forEach(b=>b.disabled=!activeAnswer);
+ if(activeAnswer&&focus)activeAnswer.focus({preventScroll:true});
+}
+function keypadPress(key){
+ const input=activeAnswer&&!activeAnswer.disabled?activeAnswer:inputs.find(i=>!i.disabled);
+ if(!input)return;
+ if(key==='next'){const i=inputs.indexOf(input);const next=[...inputs.slice(i+1),...inputs.slice(0,i+1)].find(x=>!x.disabled);selectAnswer(next,true);return;}
+ const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+ let value=input.value,caret=start;
+ if(key==='back'){const a=start===end?Math.max(0,start-1):start;value=value.slice(0,a)+value.slice(end);caret=a;}
+ else{
+  if(key===','&&/[,.]/.test(value.slice(0,start)+value.slice(end)))return;
+  value=value.slice(0,start)+key+value.slice(end);caret=start+key.length;
+  if(value.length>input.maxLength)return;
+ }
+ input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));selectAnswer(input,true);input.setSelectionRange(caret,caret);
+}
+$('keypad').querySelectorAll('button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>keypadPress(b.dataset.key))});
+
 function render(){
  const ex=currentExercise();$('game').hidden=false;$('end').hidden=true;$('verify').hidden=false;$('next').hidden=true;$('clear').disabled=false;
  $('hint').textContent=(mode==='mixed'||mode==='random')?'Observe les repères pour découvrir le pas de cette droite.':'Avance ou recule de '+fmt(+mode)+' en '+fmt(+mode)+' pour trouver les nombres.';
- inputs=renderLine(ex,round);$('line-scroll').scrollLeft=0;feedback('');hud();
+ inputs=renderLine(ex,round);inputs.forEach(input=>input.addEventListener('focus',()=>selectAnswer(input)));selectAnswer(inputs[0]);$('line-scroll').scrollLeft=0;feedback('');hud();
 }
 function start(m){
  mode=m;series=m==='random'?[randomExercise()]:makeSeries(mode);round=0;score=0;
@@ -159,17 +195,17 @@ function verify(){
   if(ok){correct++;input.disabled=true}else if(entered==='')missing++;
  }
  if(correct===inputs.length){
-  ex.solved=true;score++;hud();$('verify').hidden=true;$('clear').disabled=true;$('next').hidden=false;
+  ex.solved=true;selectAnswer(null);score++;hud();$('verify').hidden=true;$('clear').disabled=true;$('next').hidden=false;
   $('next').textContent=mode!=='random'&&round===series.length-1?'Voir le résultat ➜':'Droite suivante ➜';
   feedback('✓ Bravo ! Les trois nombres sont corrects.'+((mode==='mixed'||mode==='random')?' Le pas était de '+fmt(ex.step)+'.':''),'good');tone(true);
  }else{
   feedback(missing?'Complète les cases restantes.':'Vérifie les cases rouges et essaie encore.',missing?'note':'bad');
   if(!missing)tone(false);
-  inputs.find(x=>!x.disabled)?.focus();
+  selectAnswer(inputs.find(x=>!x.disabled),true);
  }
 }
 $('verify').onclick=verify;
-$('clear').onclick=()=>{inputs.forEach(i=>{i.value='';i.disabled=false;i.classList.remove('correct','incorrect');i._rect.setAttribute('stroke',i._color)});feedback('');inputs[0]?.focus()};
+$('clear').onclick=()=>{inputs.forEach(i=>{i.value='';i.disabled=false;i.classList.remove('correct','incorrect');i._rect.setAttribute('stroke',i._color)});feedback('');selectAnswer(inputs[0],true)};
 $('next').onclick=()=>{if(!currentExercise().solved)return;if(mode==='random'){series=[randomExercise(currentExercise())];round++;render();return}if(round+1<series.length){round++;render()}else{$('game').hidden=true;$('end').hidden=false;$('final-score').textContent=score+' / '+series.length;tone(true)}};
 $('restart').onclick=$('again').onclick=()=>start(mode);
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sons : OUI':'🔇 Sons : NON';$('sound').setAttribute('aria-pressed',String(soundOn))};
