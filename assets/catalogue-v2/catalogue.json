@@ -5911,7 +5911,7 @@
     "title": "Mission Listes – CE1",
     "url": "/jeux/mission-listes-ce1/",
     "path": "/fiches/mission-listes-ce1/",
-    "description": "Production d’écrit CE1 : compose des énumérations avec des étiquettes, place les virgules et le mot « et », puis vérifie la majuscule et le point.",
+    "description": "Production d’écrit CE1 : compose des énumérations, place les virgules et le mot « et », respecte la majuscule et le point. Exercices PDF avec corrigés.",
     "short": "Construire des énumérations avec des étiquettes, des virgules et le mot « et ».",
     "objective": "Construire une phrase cohérente · Ponctuer une énumération · Respecter la majuscule et le point",
     "skill": "ecriture",
@@ -5927,6 +5927,8 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "ficheUrl": "/fiches/mission-listes-ce1/"
+    "ficheUrl": "/fiches/mission-listes-ce1/",
+    "pdfUrl": "/pdf/mission-listes-ce1-exercices.pdf",
+    "pdfResources": [{ "url": "/pdf/mission-listes-ce1-exercices.pdf", "label": "PDF", "language": "fr" }]
   }
 ]
