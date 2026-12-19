@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Mission Droites graduées – CE1 | La Ludothèque</title>
-<meta name="description" content="Complète les nombres manquants sur des droites graduées de pas 1, 2, 3, 5, 10 ou 100. Sept niveaux, dont un mélange de pas, et correction immédiate.">
+<meta name="description" content="Complète des droites graduées jusqu’à 1 000, avec des pas de 1 à 100, un niveau mélangé et un mode aléatoire illimité.">
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Segoe UI",Arial,sans-serif;--gold:#ffdf67;--cyan:#32eaff;--green:#73ffc0;--muted:#a9c5d6}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#f1f9ff}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff3a0;outline-offset:4px}button:disabled{opacity:.42;cursor:default;filter:none;transform:none}[hidden]{display:none!important}
@@ -15,6 +15,14 @@
 @media(max-width:850px){.layout{grid-template-columns:1fr}.menu{padding:12px}.menu h2{margin-bottom:10px}.seq-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seq-btn{justify-content:center;gap:7px;min-height:51px;padding:6px}.seq-num{min-width:32px;height:32px;font-size:15px}.seq-title{font-size:12px}.mix{grid-column:span 2}.panel{padding:18px 13px}.arena-head{padding:14px 14px 12px}}
 @media(max-width:570px){.wrap{padding:10px 9px 22px}.mast{padding:15px}.mast h1{font-size:27px}.seq-list{grid-template-columns:repeat(3,minmax(0,1fr))}.mix{grid-column:span 3}.seq-title{font-size:11px}.arena-top{gap:7px}.hud-box{font-size:.75rem;padding:6px 8px}.hud{gap:5px}.instruction{margin-bottom:14px}.mobile-tip{display:block}.btn{font-size:14px;min-height:44px;padding:10px 13px}.actions{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Mode aléatoire : bouton néon multicolore, sans animation. */
+.seq-btn.random-mode{--neon:#ff85df;background:linear-gradient(#071019,#050609) padding-box,linear-gradient(120deg,#00f7ff,#6aff56,#ffdc3d,#ff48bb,#a375ff) border-box;border:2px solid transparent;box-shadow:0 0 11px #ff5ec45e,0 0 9px #35ecff36}
+.seq-btn.random-mode.active{box-shadow:0 0 16px #fa5cdaad,0 0 14px #2cefff70,inset 0 0 18px #ee83ff26}
+.seq-btn.random-mode .seq-num{color:#fff3a2;border-color:#ff8ad7;text-shadow:0 0 8px #ff91d0}
+@media(max-width:850px){.seq-btn.random-mode{grid-column:span 2}}
+@media(max-width:570px){.seq-btn.random-mode{grid-column:1/-1}}
+
 </style>
 <link rel="canonical" href="https://bleja972.github.io/jeux/mission-droites-graduees-ce1/">
 <script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
@@ -99,19 +107,27 @@ function renderLine(ex,idx){
 let mode='1',series=[],round=0,score=0,inputs=[],soundOn=true,soundContext;
 function tone(ok){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;soundContext ||=new AC();if(soundContext.state==='suspended')soundContext.resume().catch(()=>{});const t=soundContext.currentTime;const notes=ok?[523.25,659.25,783.99]:[200,165];notes.forEach((f,i)=>{const o=soundContext.createOscillator(),g=soundContext.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.05,t+i*.09+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.18);o.connect(g);g.connect(soundContext.destination);o.start(t+i*.09);o.stop(t+i*.09+.2)})}catch{}}
 function feedback(msg,type=''){const e=$('feedback');e.textContent=msg;e.className='feedback'+(type?' '+type:'')}
-function hud(){ $('round').textContent=(round+1)+' / '+series.length;$('score').textContent=score+' / '+series.length;let n=Math.round(score/series.length*100);$('bar').style.width=n+'%';$('progress').setAttribute('aria-valuenow',n)}
+function randomExercise(previous){
+ const key=e=>e&&[e.step,e.start,e.values.length,e.boxes.join(',')].join('|');
+ let ex;for(let attempt=0;attempt<30;attempt++){ex=createExercise(STEPS[rand(STEPS.length)]);if(key(ex)!==key(previous))break}return ex;
+}
+function currentExercise(){return series[mode==='random'?0:round]}
+function hud(){
+ const unlimited=mode==='random';$('round').textContent=unlimited?String(round+1):(round+1)+' / '+series.length;$('score').textContent=unlimited?String(score):score+' / '+series.length;
+ $('progress').hidden=unlimited;if(!unlimited){let n=Math.round(score/series.length*100);$('bar').style.width=n+'%';$('progress').setAttribute('aria-valuenow',n)}
+}
 function render(){
- const ex=series[round];$('game').hidden=false;$('end').hidden=true;$('verify').hidden=false;$('next').hidden=true;$('clear').disabled=false;
- $('hint').textContent=mode==='mixed'?'Observe les repères pour découvrir le pas de cette droite.':'Avance ou recule de '+mode+' en '+mode+' pour trouver les nombres.';
+ const ex=currentExercise();$('game').hidden=false;$('end').hidden=true;$('verify').hidden=false;$('next').hidden=true;$('clear').disabled=false;
+ $('hint').textContent=(mode==='mixed'||mode==='random')?'Observe les repères pour découvrir le pas de cette droite.':'Avance ou recule de '+mode+' en '+mode+' pour trouver les nombres.';
  inputs=renderLine(ex,round);$('line-scroll').scrollLeft=0;feedback('');hud();
 }
 function start(m){
- mode=m;series=makeSeries(mode);round=0;score=0;
- $('level-title').textContent=m==='mixed'?'Pas mélangés':'Pas de '+m;
+ mode=m;series=m==='random'?[randomExercise()]:makeSeries(mode);round=0;score=0;
+ $('level-title').textContent=m==='random'?'Aléatoire · illimité':m==='mixed'?'Pas mélangés':'Pas de '+m;
  document.querySelectorAll('.seq-btn').forEach(b=>{let active=b.dataset.mode===m;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});render();
 }
 function verify(){
- const ex=series[round];if(ex.solved)return;
+ const ex=currentExercise();if(ex.solved)return;
  let correct=0,missing=0;
  for(const input of inputs){
   const entered=input.value.trim(),ok=entered!==''&&Number(entered)===Number(input.dataset.expected);
@@ -121,8 +137,8 @@ function verify(){
  }
  if(correct===inputs.length){
   ex.solved=true;score++;hud();$('verify').hidden=true;$('clear').disabled=true;$('next').hidden=false;
-  $('next').textContent=round===series.length-1?'Voir le résultat ➜':'Droite suivante ➜';
-  feedback('✓ Bravo ! Les trois nombres sont corrects.'+(mode==='mixed'?' Le pas était de '+ex.step+'.':''),'good');tone(true);
+  $('next').textContent=mode!=='random'&&round===series.length-1?'Voir le résultat ➜':'Droite suivante ➜';
+  feedback('✓ Bravo ! Les trois nombres sont corrects.'+((mode==='mixed'||mode==='random')?' Le pas était de '+ex.step+'.':''),'good');tone(true);
  }else{
   feedback(missing?'Complète les cases restantes.':'Vérifie les cases rouges et essaie encore.',missing?'note':'bad');
   if(!missing)tone(false);
@@ -131,14 +147,14 @@ function verify(){
 }
 $('verify').onclick=verify;
 $('clear').onclick=()=>{inputs.forEach(i=>{i.value='';i.disabled=false;i.classList.remove('correct','incorrect');i._rect.setAttribute('stroke',i._color)});feedback('');inputs[0]?.focus()};
-$('next').onclick=()=>{if(!series[round].solved)return;if(round+1<series.length){round++;render()}else{$('game').hidden=true;$('end').hidden=false;$('final-score').textContent=score+' / '+series.length;tone(true)}};
+$('next').onclick=()=>{if(!currentExercise().solved)return;if(mode==='random'){series=[randomExercise(currentExercise())];round++;render();return}if(round+1<series.length){round++;render()}else{$('game').hidden=true;$('end').hidden=false;$('final-score').textContent=score+' / '+series.length;tone(true)}};
 $('restart').onclick=$('again').onclick=()=>start(mode);
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sons : OUI':'🔇 Sons : NON';$('sound').setAttribute('aria-pressed',String(soundOn))};
-for(const [i,m] of [...STEPS.map(String),'mixed'].entries()){
- const b=document.createElement('button');b.type='button';b.className='seq-btn'+(m==='mixed'?' mix':'');b.dataset.mode=m;b.style.setProperty('--neon',m==='mixed'?'#65f2e5':NEON[i]);b.setAttribute('aria-pressed','false');
- const n=document.createElement('span');n.className='seq-num';n.textContent=m==='mixed'?'⇄':m;
- const label=document.createElement('span');label.className='seq-title';label.textContent=m==='mixed'?'Pas mélangés':'Pas de '+m;
- b.append(n,label);b.onclick=()=>{if(mode!==m)start(m)};$('levels').append(b);
+for(const [i,m] of [...STEPS.map(String),'mixed','random'].entries()){
+ const b=document.createElement('button');b.type='button';b.className='seq-btn'+(m==='random'?' random-mode':m==='mixed'?' mix':'');b.dataset.mode=m;b.style.setProperty('--neon',m==='random'?'#ff8bdf':m==='mixed'?'#65f2e5':NEON[i]);b.setAttribute('aria-pressed','false');
+ const n=document.createElement('span');n.className='seq-num';n.textContent=m==='random'?'⚄':m==='mixed'?'⇄':m;
+ const label=document.createElement('span');label.className='seq-title';label.textContent=m==='random'?'Aléatoire':m==='mixed'?'Pas mélangés':'Pas de '+m;
+ b.append(n,label);if(m==='random'){b.setAttribute('aria-label','Aléatoire, exercices illimités');b.title='Pas choisi au hasard · exercices illimités'}b.onclick=()=>{if(mode!==m)start(m)};$('levels').append(b);
 }
 start('1');
 </script>
