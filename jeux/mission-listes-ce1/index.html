@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070f">
+<title>Mission Listes – Production écrite CE1</title>
+<meta name="description" content="Production d’écrit CE1 : compose des énumérations avec des étiquettes, place les virgules et le mot « et », puis vérifie la majuscule et le point.">
+<link rel="canonical" href="https://bleja972.github.io/jeux/mission-listes-ce1/">
+<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#06070f;--cyan:#43e9ff;--pink:#ff78cb;--gold:#ffdf62;--green:#88f5c2;--text:#f4f7ff;--muted:#a9bdd9;--line:#3a547c}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;color:var(--text);font:16px 'Trebuchet MS',Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,#1b2b51 0,transparent 46%),radial-gradient(ellipse at 95% 85%,#311331 0,transparent 45%),#06070f;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(#75d7ff06 1px,transparent 1px),linear-gradient(90deg,#75d7ff06 1px,transparent 1px);background-size:45px 45px}
+button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.42;cursor:default;filter:none}button:not(:disabled):hover{filter:brightness(1.13)}[hidden]{display:none!important}
+.wrap{position:relative;max-width:1180px;margin:auto;padding:20px 20px 30px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:2.5px;font-weight:900;color:var(--cyan);text-shadow:0 0 12px #00bfff}
+h1{font-size:clamp(34px,5.4vw,59px);line-height:1;margin:8px 0;color:var(--gold);text-transform:uppercase;text-shadow:0 0 18px #ffcf4880,0 4px 0 #4c3709}
+.lead{color:#d5e0f6;margin:0;font-size:16px;line-height:1.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.small{background:#151d38;border:1px solid #6b81b6;border-radius:10px;color:white;font-weight:800;padding:10px 12px;box-shadow:0 4px #080c22}
+.panel{margin-top:22px;border:2px solid #3ceaff;border-radius:24px;padding:clamp(14px,2.7vw,30px);background:linear-gradient(150deg,#111b31,#0b0c1a);box-shadow:0 0 24px #21dcff40,inset 0 0 25px #21b7ff0e,0 15px 40px #0008}
+.status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.status label{font-weight:bold;color:#d4e5ff}
+select{max-width:100%;padding:10px;border:1px solid #4d9db3;border-radius:10px;color:#fff;background:#142639;font-weight:bold}
+.score{color:var(--gold);padding:9px 14px;border:1px solid #b39740;border-radius:99px;background:#282315;font-weight:900}
+.track{height:9px;background:#131d33;border:1px solid #354b68;border-radius:99px;margin:17px 0 20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 12px var(--cyan);transition:width .2s}
+h2{font-size:clamp(21px,3vw,27px);text-align:center;margin:0 0 7px;color:var(--gold)}
+.hint{text-align:center;color:#c1d3eb;font-size:15px;line-height:1.45;margin:0 0 18px}
+.label{font-size:12px;letter-spacing:1.3px;font-weight:bold;color:#b9d1e8;margin:0 0 9px;text-transform:uppercase}
+.bank,.assembly,.punctuation,.controls,.edit-tools{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bank{min-height:76px;padding:12px 10px 16px;border:1px solid #304762;border-radius:15px;background:#090f21}
+.tile,.punct{min-height:47px;border:2px solid #5aeaff;border-radius:12px;background:linear-gradient(145deg,#126081,#12324f 64%,#09233c);color:#fff;font-size:clamp(18px,2.7vw,23px);font-weight:900;padding:9px 15px;box-shadow:0 5px #083a53,0 0 11px #2ce3ff42;text-shadow:0 1px #0008}
+.tile.used{visibility:hidden}.bank .tile:disabled{opacity:.35}
+.punctuation{margin:17px 0 21px;gap:15px}.punct{min-width:76px;min-height:53px;padding:8px 17px;font-size:26px}
+.comma{background:linear-gradient(140deg,#89317e,#492048);border-color:#ff92de;box-shadow:0 5px #521b49,0 0 13px #ff60cf50}
+.and{background:linear-gradient(140deg,#9b7019,#573c13);border-color:#ffe582;box-shadow:0 5px #66490f,0 0 13px #ffe26755;color:#fff7c0}
+.dot{background:linear-gradient(140deg,#24745f,#143d38);border-color:#8ef7c6;box-shadow:0 5px #174638,0 0 13px #80f5c34a}
+.editor{border:1px solid #4b6592;border-radius:15px;background:linear-gradient(180deg,#070e1f,#141e36);padding:14px;min-height:143px}
+.assembly{min-height:65px;gap:8px;justify-content:center;align-content:center}
+.assembly .tile,.assembly .punct{font-size:clamp(17px,2.4vw,22px);min-height:40px;padding:6px 11px;min-width:0;box-shadow:0 3px #101c33}
+.assembly [aria-pressed=true]{outline:2px solid #fff;outline-offset:3px;border-color:#ffe86c}
+.assembly .punct.comma,.assembly .punct.dot{min-width:35px}
+.empty{font-size:18px;color:#9eb3ce;text-align:center}
+.edit-tools{justify-content:center;margin:12px 0 0;gap:8px}.edit-tools .small{padding:7px 10px;font-size:14px}
+.preview{margin:14px 0 0;padding:16px 12px;min-height:65px;border:1px solid #395775;border-radius:12px;background:#080e1a;text-align:center;font-size:clamp(21px,3.2vw,29px);font-weight:900;line-height:1.5;color:#f5f8ff;overflow-wrap:anywhere}
+.preview.good{border-color:#80efbc;color:#a6ffd5;box-shadow:0 0 16px #74edb344}
+.controls{margin:17px 0 0;gap:13px}.control{border:2px solid #ad9df6;border-radius:13px;padding:11px 18px;font-size:17px;font-weight:900;min-height:48px;color:white;background:linear-gradient(130deg,#4f3d87,#2d214d);box-shadow:0 5px #261a49}
+.verify{background:linear-gradient(135deg,#fff481,#ffd14e);border-color:#fff7a2;box-shadow:0 5px #8b621c,0 0 14px #ffe46a70;color:#191725}
+.next{background:linear-gradient(140deg,#65eaff,#81f5bf);border-color:#b8fff0;color:#09292c;box-shadow:0 5px #166f68,0 0 13px #52efcd64}
+.feedback{text-align:center;min-height:42px;font-size:17px;font-weight:bold;line-height:1.4;margin:15px 0 0;color:var(--muted)}
+.feedback.error{color:#ff9dab}.feedback.good{color:#a1ffd7}.footer{text-align:center;color:#9cb0c7;font-size:12px;margin:16px 0 0}
+.end{text-align:center;padding:24px 8px}.end strong{display:block;color:var(--green);font-size:72px;margin:12px 0;text-shadow:0 0 28px #43ffb980}.end h2{font-size:32px}
+@media(max-width:600px){.wrap{padding:12px 9px 24px}.panel{padding:13px 10px;border-radius:18px;margin-top:16px}.actions{width:100%;justify-content:flex-end}.tile{padding:8px 10px;min-height:42px;font-size:18px}.bank{gap:8px;padding:10px 5px 13px}.punctuation{margin:13px 0 17px}.editor{padding:10px 6px}.control{font-size:15px;padding:10px 12px}.preview{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div><div class="eyebrow">PRODUCTION ÉCRITE · CE1</div><h1>⚡ Mission Listes</h1><p class="lead">Assemble les étiquettes et écris une phrase avec une énumération.</p></div><div class="actions"><a href="/niveau/ce1/production-ecrits/" class="small" style="color:inherit;text-decoration:none;padding:10px 12px;border:1px solid #3a547c;border-radius:10px">⌂ Accueil</a><button id="sound" class="small" aria-pressed="true">🔊 Sons : OUI</button><button id="restart" class="small">↻ Recommencer</button></div></header>
+<section class="panel">
+<div class="status"><label for="exercise">Phrase <select id="exercise"></select></label><span id="score" class="score">⭐ 0 / 6</span></div>
+<div class="track" role="progressbar" aria-label="Phrases réussies" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress"><div id="bar" class="bar"></div></div>
+<div id="game">
+<h2 id="prompt"></h2>
+<p class="hint">Clique sur les étiquettes pour les assembler. Ajoute les virgules, « et » et le point final.</p>
+<p class="label">Étiquettes disponibles</p><div class="bank" id="bank"></div>
+<div class="punctuation" role="group" aria-label="Signes et mot de coordination">
+<button class="punct comma" data-punct="," aria-label="Ajouter une virgule">,</button>
+<button class="punct and" data-punct="et" aria-label="Ajouter le mot et">ET</button>
+<button class="punct dot" data-punct="." aria-label="Ajouter un point">.</button>
+</div>
+<p class="label">Assemble ta phrase</p>
+<div class="editor">
+<div class="assembly" id="assembly"></div>
+<div class="edit-tools"><button class="small" id="left" aria-label="Déplacer l’étiquette vers la gauche">←</button><button class="small" id="right" aria-label="Déplacer l’étiquette vers la droite">→</button><button class="small" id="remove">Retirer</button><button class="small" id="append">Ajouter à la fin</button></div>
+<p class="hint" style="margin:10px 0 0;font-size:12px">Pour corriger, sélectionne une étiquette : tu peux la déplacer, la retirer ou insérer un élément juste après.</p>
+</div>
+<div class="preview" id="preview" aria-label="Ta phrase" aria-live="polite">Ta phrase apparaîtra ici.</div>
+<div class="controls"><button class="control" id="clear">✕ Effacer</button><button class="control verify" id="verify">✓ Vérifier</button><button class="control next" id="next" hidden>Phrase suivante ➜</button></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+</div>
+<div class="end" id="end" hidden><h2>Mission réussie !</h2><strong id="final-score">6 / 6</strong><p>Tu sais organiser une liste dans une phrase.</p><button class="control next" id="again">↻ Rejouer</button></div>
+</section>
+<p class="footer">CE1 · Les énumérations · Majuscule, virgule, et, point · Fonctionne hors connexion une fois ouvert</p>
+</main>
+<script>
+'use strict';
+const EXERCISES=[
+ {title:'Les fruits',prompt:'Que mange Rosalie ?',subjects:['Rosalie'],verb:'mange',items:['une banane','une goyave','une mangue']},
+ {title:'Les sports',prompt:'À quels sports jouent Ethan et Noah ?',subjects:['Ethan','Noah'],verb:'jouent',items:['au football','au tennis','au handball']},
+ {title:'Les activités',prompt:'Quelles activités aiment Claudia et Julianna ?',subjects:['Claudia','Julianna'],verb:'aiment',items:['le calcul','la géométrie','le dessin','la lecture']},
+ {title:'Le cartable',prompt:'Que contient leur cartable ?',subjects:['Noëlya','Maëlysse'],verb:'ont',items:['trois petits cahiers','un grand cahier','une trousse'],context:'Dans leur cartable'},
+ {title:'Les animaux',prompt:'Quels animaux aiment Rose et Windy ?',subjects:['Rose','Windy'],verb:'aiment',items:['les chiens','les chats','les pélicans','les colibris']},
+ {title:'Le cross',prompt:'Qui a reçu une récompense au cross, et laquelle ?',subjects:['Ethan','Eden','Djayel','Julianna','Claudia','Léa-Tchéna'],verb:'ont reçu',items:['une médaille','un cadeau'],context:'Au cross'}
+];
+const PUNCT=[',','et','.'];
+function tiles(e){return [...e.subjects,e.verb,...e.items,...(e.context?[e.context]:[])]}
+function displayToken(token,i,e){return token===e.context&&i>0?token.charAt(0).toLowerCase()+token.slice(1):token}
+function sentenceText(seq,e){return seq.map((t,i)=>displayToken(t,i,e)).reduce((str,t,i)=>str+(i&&!['.',','].includes(t)?' ':'')+t,'')}
+function validate(seq,e){
+ const fail=message=>({ok:false,message});
+ if(!seq.length)return fail('Assemble d’abord les étiquettes.');
+ if(!/^\p{Lu}/u.test(sentenceText(seq,e)))return fail('La phrase doit commencer par une majuscule.');
+ if(seq.at(-1)!=='.'||seq.filter(t=>t==='.').length!==1)return fail('La phrase doit se terminer par un seul point.');
+ const expected=tiles(e),words=seq.filter(t=>!PUNCT.includes(t));
+ if(words.length!==expected.length||expected.some(t=>words.filter(w=>w===t).length!==1))return fail('Utilise chaque étiquette une seule fois.');
+ let pos=0,limit=seq.length-1;
+ if(e.context){
+  if(seq[0]===e.context){pos++;if(seq[pos]===',')pos++;}
+  else if(seq[limit-1]===e.context){limit--;}
+  else return fail('Place le groupe de lieu au début ou à la fin de la phrase.');
+ }
+ function readList(values){
+  const remaining=new Set(values);
+  for(let i=0;i<values.length;i++){
+   if(!remaining.has(seq[pos]))return 'Place les groupes de mots dans une phrase qui a du sens.';
+   remaining.delete(seq[pos++]);
+   if(i<values.length-1){
+    const separator=i===values.length-2?'et':',';
+    if(seq[pos]!==separator)return separator==='et'?'Place « et » entre les deux derniers éléments de chaque liste.':'Place une virgule entre les éléments de la liste, avant les deux derniers.';
+    pos++;
+   }
+  }
+  return null;
+ }
+ let err=readList(e.subjects);if(err)return fail(err);
+ if(seq[pos++]!==e.verb)return fail('Place le verbe après le sujet.');
+ err=readList(e.items);if(err)return fail(err);
+ if(pos!==limit)return fail('Retire les signes ou mots placés en trop.');
+ return {ok:true,message:'Bravo ! Ta phrase a du sens et l’énumération est bien ponctuée.'};
+}
+const $=id=>document.getElementById(id);
+function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let index=0,selected=-1,states=[],soundOn=true,audio;
+function state(){return states[index]}function current(){return EXERCISES[index]}
+function init(){states=EXERCISES.map(e=>({seq:[],solved:false,order:shuffle(tiles(e))}));index=0;selected=-1;$('end').hidden=true;$('game').hidden=false;render();feedback()}
+function feedback(msg='',kind=''){$('feedback').textContent=msg;$('feedback').className='feedback '+kind}
+function tone(ok){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const freqs=ok?[520,670,900]:[250,170];freqs.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+function insert(token){const s=state();if(s.solved||(!PUNCT.includes(token)&&s.seq.includes(token)))return;const p=selected<0?s.seq.length:selected+1;s.seq.splice(p,0,token);if(selected>=0)selected=p;feedback();render()}
+function makeButton(t,i,assembled){const b=document.createElement('button');const isP=PUNCT.includes(t);b.className=isP?'punct '+(t===','?'comma':t==='et'?'and':'dot'):'tile';b.textContent=assembled?displayToken(t,i,current()):t;
+ if(assembled){b.setAttribute('aria-pressed',String(i===selected));b.disabled=state().solved;b.addEventListener('click',()=>{selected=selected===i?-1:i;render();if(selected>=0)$('assembly').children[selected]?.focus()})}
+ else{b.disabled=state().solved||state().seq.includes(t);if(state().seq.includes(t))b.classList.add('used');b.addEventListener('click',()=>insert(t))}
+ return b}
+function render(){
+ const s=state(),e=current(),count=states.filter(x=>x.solved).length;
+ $('exercise').value=index;$('score').textContent='⭐ '+count+' / '+EXERCISES.length;$('bar').style.width=(count/EXERCISES.length*100)+'%';$('progress').setAttribute('aria-valuenow',count);$('prompt').textContent=e.prompt;
+ $('bank').replaceChildren(...s.order.map((t,i)=>makeButton(t,i,false)));$('assembly').replaceChildren();
+ if(s.seq.length)$('assembly').append(...s.seq.map((t,i)=>makeButton(t,i,true)));else {const el=document.createElement('span');el.className='empty';el.textContent='Clique sur une étiquette pour commencer.';$('assembly').append(el)}
+ $('preview').textContent=s.seq.length?sentenceText(s.seq,e):'Ta phrase apparaîtra ici.';$('preview').classList.toggle('good',s.solved);
+ document.querySelectorAll('[data-punct]').forEach(b=>b.disabled=s.solved);
+ $('left').disabled=s.solved||selected<=0;$('right').disabled=s.solved||selected<0||selected>=s.seq.length-1;$('remove').disabled=s.solved||selected<0;$('append').disabled=s.solved||selected<0;
+ $('clear').disabled=s.solved||!s.seq.length;$('verify').hidden=s.solved;$('next').hidden=!s.solved;$('next').textContent=count===EXERCISES.length?'Voir mon score 🏆':'Phrase suivante ➜';
+}
+function move(dir){const s=state(),p=selected+dir;if(s.solved||selected<0||p<0||p>=s.seq.length)return;[s.seq[p],s.seq[selected]]=[s.seq[selected],s.seq[p]];selected=p;feedback();render();$('assembly').children[selected]?.focus()}
+function go(i){index=i;selected=-1;$('game').hidden=false;$('end').hidden=true;render();feedback(state().solved?'✓ Cette phrase a été réussie.':'',state().solved?'good':'')}
+EXERCISES.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' / '+EXERCISES.length+' – '+e.title;$('exercise').append(o)});
+$('exercise').addEventListener('change',()=>go(Number($('exercise').value)));
+document.querySelectorAll('[data-punct]').forEach(b=>b.addEventListener('click',()=>insert(b.dataset.punct)));
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('append').onclick=()=>{selected=-1;render()};
+$('remove').onclick=()=>{if(selected<0||state().solved)return;state().seq.splice(selected,1);selected=-1;feedback();render()};
+$('clear').onclick=()=>{if(state().solved)return;state().seq=[];selected=-1;feedback();render()};
+$('verify').onclick=()=>{if(state().solved)return;const result=validate(state().seq,current());if(result.ok){state().solved=true;selected=-1;}feedback((result.ok?'✅ ':'❌ ')+result.message,result.ok?'good':'error');tone(result.ok);render()};
+$('next').onclick=()=>{if(states.every(s=>s.solved)){$('game').hidden=true;$('end').hidden=false;$('final-score').textContent=EXERCISES.length+' / '+EXERCISES.length;tone(true);return}for(let step=1;step<=EXERCISES.length;step++){const p=(index+step)%EXERCISES.length;if(!states[p].solved){go(p);return}}};
+$('restart').onclick=$('again').onclick=init;
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sons : OUI':'🔇 Sons : NON';$('sound').setAttribute('aria-pressed',String(soundOn))};
+init();
+</script>
+</body>
+</html>
