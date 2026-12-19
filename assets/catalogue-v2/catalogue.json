@@ -5713,7 +5713,10 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "ficheUrl": "/fiches/mission-groupe-sujet-ce1/"
+    "ficheUrl": "/fiches/mission-groupe-sujet-ce1/",
+    "thumb": "/assets/images/bannieres/mission-groupe-sujet-ce1.webp",
+    "imageAlt": "Illustration de couverture générée pour Mission Groupe Sujet — CE1.",
+    "bannerSource": "auto-generated"
   },
   {
     "id": "mission-imparfait-etre-avoir-ce1",
@@ -5932,6 +5935,12 @@
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-listes-ce1.webp",
     "imageAlt": "Mission Listes CE1 : étiquettes assemblées, virgules et mot « et », phrase validée en vert.",
     "pdfUrl": "/pdf/mission-listes-ce1-exercices.pdf",
-    "pdfResources": [{ "url": "/pdf/mission-listes-ce1-exercices.pdf", "label": "PDF", "language": "fr" }]
+    "pdfResources": [
+      {
+        "url": "/pdf/mission-listes-ce1-exercices.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
   }
 ]
