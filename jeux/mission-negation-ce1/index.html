@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06070f">
-<title>Mission Négation – CE1</title>
+<title>Mission Négation – CE1 : phrases affirmatives et négatives</title>
 <style>
 :root{--bg:#06070f;--text:#f5f7ff;--cyan:#29eaff;--pink:#ff51c8;--gold:#ffde4b;--danger:#ff637f;--ok:#68f5cc}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Trebuchet MS,Arial,sans-serif;color:var(--text)}
@@ -33,21 +33,36 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:li
 .end{display:none;text-align:center;padding:30px 12px}.end h2{font-size:clamp(26px,4vw,46px);margin:8px 0;color:#ffe660;text-shadow:0 0 20px #ffca5266}.final-score{font-size:clamp(46px,8vw,85px);font-weight:1000;color:#86fff4;text-shadow:0 0 30px #22efff}.end p{font-size:19px;color:#d6e4fb}.footer-note{text-align:center;font-size:12px;color:#93aac5;margin:19px auto 0}.muted{opacity:.7}
 @media(max-width:560px){.wrap{padding:14px 9px 32px}.panel-inner{padding:16px 11px}.choices{gap:10px}.word-button{min-width:90px;min-height:60px}.sentence{padding:18px 4px;row-gap:12px}.slot{min-width:25px;width:25px;height:42px}.token{font-size:20px}.control{font-size:16px;padding:11px 14px}.top-actions{width:100%;justify-content:flex-end}.feedback{font-size:15px}.chip{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.level-menu{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.level-choice{flex:1 1 270px;cursor:pointer;border:2px solid #536a9d;border-radius:14px;background:#111b34;color:#dce7ff;padding:13px 15px;text-align:left;font:900 15px Trebuchet MS,Arial,sans-serif;box-shadow:0 4px 0 #080b1c}
+.level-choice[aria-pressed="true"]{border-color:var(--cyan);color:#fff;background:#12334a;box-shadow:0 4px 0 #03466a,0 0 15px #29eaff66}
+.level-choice:focus-visible,.remove-word:focus-visible{outline:3px solid white;outline-offset:3px}
+.level-choice span{display:block;color:#a8cee6;font-size:12px;margin-bottom:4px}
+.sentence.removal{column-gap:9px}
+.word-group{display:inline-flex;align-items:center;gap:0;white-space:nowrap}
+.remove-word{appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(19px,3.5vw,29px);color:var(--text);background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 3px;white-space:nowrap;line-height:1.55}
+.remove-word:hover:not(:disabled){background:#18344d;border-color:#536b8e}
+.remove-word.removed{color:#ff9ba9;background:#44203b;border-color:#ff637f;text-decoration:line-through;text-decoration-thickness:3px}
+.remove-word:disabled{cursor:default}
+.remove-word.elision{padding-right:0;margin-right:0;border-right-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.word-group .remove-word:not(.elision){padding-left:0;border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0}
 </style>
 </head>
 <body>
 <div class="glow one"></div><div class="glow two"></div>
 <div class="wrap">
-<header class="top"><div><div class="eyebrow">MISSION GRAMMAIRE · CE1</div><h1 class="main-title">⚡ La phrase négative</h1><p class="lead">Place <strong>ne</strong> ou <strong>n’</strong> avant le verbe, et <strong>pas</strong> après le verbe.</p></div><div class="top-actions"><button class="sound" type="button" id="sound" aria-pressed="true">🔊 Sons : OUI</button><button class="restart" type="button" id="restart">↻ Recommencer</button></div></header>
+<header class="top"><div><div class="eyebrow">MISSION GRAMMAIRE · CE1</div><h1 class="main-title">⚡ La phrase négative</h1><p class="lead" id="lead">Place <strong>ne</strong> ou <strong>n’</strong> avant le verbe, et <strong>pas</strong> après le verbe.</p></div><div class="top-actions"><button class="sound" type="button" id="sound" aria-pressed="true">🔊 Sons : OUI</button><button class="restart" type="button" id="restart">↻ Recommencer</button></div></header>
+<nav class="level-menu" aria-label="Choisir le niveau"><button type="button" class="level-choice" id="mode1" aria-pressed="true"><span>NIVEAU 1</span>Phrase affirmative → phrase négative</button><button type="button" class="level-choice" id="mode2" aria-pressed="false"><span>NIVEAU 2</span>Phrase négative → phrase affirmative</button></nav>
 <section class="panel" aria-label="Jeu de grammaire"><div class="panel-inner">
 <div id="game"><div class="status"><span class="chip" id="level">PHRASE 1 / 8</span><span class="chip score" id="score">⭐ 0 point</span></div><div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
-<p class="prompt">Transforme cette phrase affirmative en phrase négative.</p><p class="hint">1. Choisis un bouton. &nbsp; 2. Clique sur un <strong>+</strong> entre les mots. &nbsp; 3. Clique sur <strong>Vérifier</strong>.<br>Tu peux cliquer sur un mot ajouté pour l’enlever.</p>
-<p class="button-heading">CHOISIS LE MOT À PLACER</p><div class="choices" role="group" aria-label="Mots de la négation"><button type="button" class="word-button cyan" data-word="ne">ne</button><button type="button" class="word-button pink" data-word="n’">n’</button><button type="button" class="word-button gold" data-word="pas">pas</button></div>
-<p class="sentence-label">Clique dans la phrase pour placer les mots de la négation</p><div class="sentence" id="sentence" aria-live="polite"></div>
+<p class="prompt" id="prompt">Transforme cette phrase affirmative en phrase négative.</p><p class="hint" id="hint">1. Choisis un bouton. &nbsp; 2. Clique sur un <strong>+</strong> entre les mots. &nbsp; 3. Clique sur <strong>Vérifier</strong>.<br>Tu peux cliquer sur un mot ajouté pour l’enlever.</p>
+<p class="button-heading" id="button-heading">CHOISIS LE MOT À PLACER</p><div class="choices" id="choices" role="group" aria-label="Mots de la négation"><button type="button" class="word-button cyan" data-word="ne">ne</button><button type="button" class="word-button pink" data-word="n’">n’</button><button type="button" class="word-button gold" data-word="pas">pas</button></div>
+<p class="sentence-label" id="sentence-label">Clique dans la phrase pour placer les mots de la négation</p><div class="sentence" id="sentence" aria-live="polite"></div>
 <div class="controls"><button class="control clear" type="button" id="clear">✕ Effacer</button><button class="control verify" type="button" id="verify">✓ Vérifier</button><button class="control next" type="button" id="next" hidden>Suivant ➜</button></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
-<div class="end" id="end"><div class="eyebrow">MISSION TERMINÉE</div><h2>Bravo, explorateur des phrases !</h2><div class="final-score" id="final-score">0 / 8</div><p id="final-message"></p><button class="control next" type="button" id="again">↻ Rejouer les 8 phrases</button></div>
-</div></section><p class="footer-note">Jeu CE1 · Présent · Verbes du 1er groupe, être et avoir · Fonctionne sans connexion une fois ouvert</p></div>
+<div class="end" id="end"><div class="eyebrow">MISSION TERMINÉE</div><h2>Bravo, explorateur des phrases !</h2><div class="final-score" id="final-score">0 / 8</div><p id="final-message"></p><button class="control next" type="button" id="again">↻ Rejouer les 8 phrases</button><button class="control verify" type="button" id="next-level" hidden>Passer au niveau 2 ➜</button></div>
+</div></section><p class="footer-note">Jeu CE1 · Présent · Verbes usuels, être et avoir · Fonctionne sans connexion une fois ouvert</p></div>
 <script>
 'use strict';
 // Le sujet et le groupe verbal restent visibles. L’élève place les deux éléments de la négation.
@@ -62,6 +77,19 @@ const EXERCISES=[
  {tokens:['La','chauve-souris','attrape','des','insectes.'],before:2,after:3,first:'n’',answer:'La chauve-souris n’attrape pas des insectes.'},
  {tokens:['Les','mangoustes','ont','faim.'],before:2,after:3,first:'n’',answer:'Les mangoustes n’ont pas faim.'}
 ];
+// Niveau 2 : indices exacts des deux éléments à supprimer. n’ est un élément distinct du verbe.
+const REVERSE=[
+ {tokens:['Le','colibri','ne','chante','pas','dans','le','jardin.'],remove:[2,4],answer:'Le colibri chante dans le jardin.'},
+ {tokens:['La','souris','n’','aime','pas','le','fromage.'],remove:[2,4],answer:'La souris aime le fromage.'},
+ {tokens:['Les','enfants','ne','jouent','pas','dans','la','cour.'],remove:[2,4],answer:'Les enfants jouent dans la cour.'},
+ {tokens:['Le','chat','n’','est','pas','sur','le','tapis.'],remove:[2,4],answer:'Le chat est sur le tapis.'},
+ {tokens:['Les','mangoustes','ne','dorment','pas','sous','l’arbre.'],remove:[2,4],answer:'Les mangoustes dorment sous l’arbre.'},
+ {tokens:['La','chauve-souris','n’','observe','pas','la','lune.'],remove:[2,4],answer:'La chauve-souris observe la lune.'},
+ {tokens:['Les','oiseaux','ne','sont','pas','dans','le','nid.'],remove:[2,4],answer:'Les oiseaux sont dans le nid.'},
+ {tokens:['Les','tortues','n’','ont','pas','faim.'],remove:[2,4],answer:'Les tortues ont faim.'}
+];
+let mode=1,removed=new Set();
+const exercises=()=>mode===1?EXERCISES:REVERSE;
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-word]')];
 let idx=0,score=0,selected=null,placed={},completed=false,soundOn=true,ctx=null;
@@ -70,7 +98,8 @@ function tone(freq=440,duration=.12,type='sine',volume=.07,delay=0){if(!soundOn)
 function fx(type){if(type==='select'){tone(430,.07,'triangle',.045)}else if(type==='place'){tone(600,.09,'sine',.055);tone(810,.11,'sine',.04,.055)}else if(type==='error'){tone(230,.14,'sawtooth',.045);tone(160,.19,'triangle',.04,.12)}else if(type==='good'){tone(500,.12,'triangle',.05);tone(690,.14,'triangle',.055,.12);tone(920,.23,'sine',.06,.24)}else if(type==='finish'){[490,620,740,980].forEach((f,i)=>tone(f,.26,'triangle',.045,i*.13))}}
 function feedback(text='',kind=''){const e=$('feedback');e.textContent=text;e.className='feedback '+kind}
 function clearSelection(){selected=null;buttons.forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})}
-function refresh(){const e=EXERCISES[idx];$('sentence').replaceChildren();
+function refresh(){const e=exercises()[idx];$('sentence').replaceChildren();$('sentence').classList.toggle('removal',mode===2);
+ if(mode===2){renderRemoval(e)}else{
  for(let pos=0;pos<=e.tokens.length;pos++){
   if(pos>0){const space=document.createTextNode(' ');$('sentence').append(space)}
   const slot=document.createElement('button');slot.type='button';slot.className='slot'+(placed[pos]?' filled':'');slot.setAttribute('aria-label',placed[pos]?`Retirer ${placed[pos]} à cet endroit`:`Placer un mot avant ${e.tokens[pos]||'la fin de la phrase'}`);slot.title=placed[pos]?'Clique pour retirer ce mot':'Clique pour insérer le mot choisi';slot.dataset.position=pos;
@@ -79,26 +108,56 @@ function refresh(){const e=EXERCISES[idx];$('sentence').replaceChildren();
   slot.addEventListener('click',()=>onSlot(pos));$('sentence').append(slot);
   if(pos<e.tokens.length){const token=document.createElement('span');token.className='token';token.textContent=e.tokens[pos];$('sentence').append(token)}
  }
- $('level').textContent=`PHRASE ${idx+1} / ${EXERCISES.length}`;$('score').textContent=`⭐ ${score} point${score>1?'s':''}`;
- $('bar').style.width=`${idx/EXERCISES.length*100}%`;$('progress').setAttribute('aria-valuenow',String(idx));
+ }
+ $('level').textContent=`NIVEAU ${mode} · PHRASE ${idx+1} / ${exercises().length}`;$('score').textContent=`⭐ ${score} point${score>1?'s':''}`;
+ $('bar').style.width=`${(idx+(completed?1:0))/exercises().length*100}%`;$('progress').setAttribute('aria-valuenow',String(idx+(completed?1:0)));
  $('verify').disabled=completed;buttons.forEach(b=>b.disabled=completed);
+}
+function renderRemoval(e){
+ const sentence=$('sentence');
+ if(completed){const result=document.createElement('span');result.className='token';result.style.whiteSpace='normal';result.textContent=e.answer;sentence.append(result);return}
+ const makeWord=i=>{
+  const word=document.createElement('button');word.type='button';word.className='remove-word'+(removed.has(i)?' removed':'')+(e.tokens[i]==='n’'?' elision':'');
+  word.textContent=e.tokens[i];word.dataset.removeIndex=i;word.setAttribute('aria-pressed',String(removed.has(i)));word.setAttribute('aria-label',(removed.has(i)?'Rétablir ':'Supprimer ')+e.tokens[i]);
+  word.addEventListener('click',()=>{if(completed)return;if(removed.has(i))removed.delete(i);else removed.add(i);fx('select');feedback();refresh();const updated=sentence.querySelector('[data-remove-index="'+i+'"]');if(updated)updated.focus()});return word;
+ };
+ for(let i=0;i<e.tokens.length;i++){
+  if(e.tokens[i]==='n’'){const group=document.createElement('span');group.className='word-group';group.append(makeWord(i),makeWord(i+1));sentence.append(group);i++}
+  else sentence.append(makeWord(i));
+ }
 }
 function choose(word){if(completed)return;selected=selected===word?null:word;buttons.forEach(b=>{const v=b.dataset.word===selected;b.classList.toggle('selected',v);b.setAttribute('aria-pressed',String(v))});fx('select');if(selected)feedback('Clique maintenant sur un + à l’endroit voulu.','info');else feedback()}
 function onSlot(pos){if(completed)return;if(placed[pos]){delete placed[pos];fx('select');feedback('Mot retiré. Tu peux choisir un autre emplacement.','info');refresh();return}if(!selected){feedback('Choisis d’abord le bouton ne, n’ ou pas.','info');fx('error');return}if(Object.values(placed).includes(selected)){feedback(`Tu as déjà placé « ${selected} ». Clique dessus pour le déplacer.`,'info');fx('error');return}if(Object.keys(placed).length>=2){feedback('Deux mots suffisent. Clique sur un mot déjà placé pour le changer.','info');fx('error');return}placed[pos]=selected;fx('place');clearSelection();feedback();refresh()}
-function verify(){if(completed)return;const e=EXERCISES[idx];const expected={[e.before]:e.first,[e.after]:'pas'};
+function verify(){if(completed)return;if(mode===2){verifyRemoval();return}const e=EXERCISES[idx];const expected={[e.before]:e.first,[e.after]:'pas'};
  const keys=Object.keys(placed);const correct=keys.length===2&&keys.every(k=>placed[k]===expected[k]);
  if(correct){score++;completed=true;fx('good');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-good');feedback('✅ BRAVO ! La négation est bien placée.','good');$('verify').hidden=true;$('clear').hidden=true;$('next').hidden=false;$('next').textContent=idx===EXERCISES.length-1?'Voir mon score 🏆':'Phrase suivante ➜';refresh()}
  else{fx('error');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-error');
   let msg='❌ Regarde bien : ';if(keys.length!==2)msg+='il faut placer deux mots.';else if(placed[e.before]!==e.first)msg+=`place « ${e.first} » juste avant le verbe.`;else msg+='place « pas » juste après le verbe.';feedback(msg+' Essaie encore !','error')}
 }
-function next(){if(!completed)return;if(idx===EXERCISES.length-1){$('game').hidden=true;$('end').style.display='block';$('final-score').textContent=`${score} / ${EXERCISES.length}`;$('final-message').textContent=score===8?'Tu as réussi les 8 phrases ! Tu maîtrises la négation.':'Continue à t’entraîner à placer les mots de la négation.';fx('finish');return}
- idx++;placed={};completed=false;$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
-function reset(){idx=0;score=0;placed={};completed=false;$('game').hidden=false;$('end').style.display='none';$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
+function verifyRemoval(){
+ const e=exercises()[idx],correct=removed.size===2&&e.remove.every(i=>removed.has(i));
+ if(correct){score++;completed=true;fx('good');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-good');feedback('✅ BRAVO ! La phrase est affirmative.','good');$('verify').hidden=true;$('clear').hidden=true;$('next').hidden=false;$('next').textContent=idx===exercises().length-1?'Voir mon score 🏆':'Phrase suivante ➜';refresh()}
+ else{fx('error');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-error');feedback('❌ Supprime seulement « ne » ou « n’ » et « pas ». Garde tous les autres mots. Essaie encore !','error')}
+}
+function next(){if(!completed)return;if(idx===exercises().length-1){$('game').hidden=true;$('end').style.display='block';$('final-score').textContent=`${score} / ${exercises().length}`;$('final-message').textContent=mode===1?'Tu as réussi les 8 phrases ! Tu sais former une phrase négative.':'Tu as réussi les 8 phrases ! Tu sais transformer une phrase négative en phrase affirmative.';$('next-level').hidden=mode!==1;fx('finish');return}
+ idx++;placed={};removed=new Set();completed=false;$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
+function reset(){idx=0;score=0;placed={};removed=new Set();completed=false;$('game').hidden=false;$('end').style.display='none';$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
+function setMode(value){
+ mode=value;
+ $('mode1').setAttribute('aria-pressed',String(mode===1));$('mode2').setAttribute('aria-pressed',String(mode===2));
+ $('lead').innerHTML=mode===1?'Place <strong>ne</strong> ou <strong>n’</strong> avant le verbe, et <strong>pas</strong> après le verbe.':'Supprime <strong>ne</strong> ou <strong>n’</strong> et <strong>pas</strong> pour retrouver la phrase affirmative.';
+ $('prompt').textContent=mode===1?'Transforme cette phrase affirmative en phrase négative.':'Transforme cette phrase négative en phrase affirmative.';
+ $('hint').innerHTML=mode===1?'1. Choisis un bouton. &nbsp; 2. Clique sur un <strong>+</strong> entre les mots. &nbsp; 3. Clique sur <strong>Vérifier</strong>.<br>Tu peux cliquer sur un mot ajouté pour l’enlever.':'Clique directement sur les deux mots de la négation pour les barrer, puis sur <strong>Vérifier</strong>.<br>Clique de nouveau sur un mot barré pour le rétablir.';
+ $('button-heading').hidden=mode===2;$('choices').hidden=mode===2;
+ $('sentence-label').textContent=mode===1?'Clique dans la phrase pour placer les mots de la négation':'Clique sur les mots à supprimer';
+ $('clear').textContent=mode===1?'✕ Effacer':'↺ Rétablir les mots';reset();
+}
+$('mode1').addEventListener('click',()=>setMode(1));$('mode2').addEventListener('click',()=>setMode(2));$('next-level').addEventListener('click',()=>setMode(2));
 buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.word)));
 $('verify').addEventListener('click',verify);$('next').addEventListener('click',next);$('restart').addEventListener('click',reset);$('again').addEventListener('click',reset);
-$('clear').addEventListener('click',()=>{if(completed)return;placed={};clearSelection();fx('select');feedback('Les mots de la négation ont été effacés.','info');refresh()});
+$('clear').addEventListener('click',()=>{if(completed)return;placed={};removed=new Set();clearSelection();fx('select');feedback(mode===1?'Les mots de la négation ont été effacés.':'Tous les mots ont été rétablis.','info');refresh()});
 $('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sons : OUI':'🔇 Sons : NON';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn)fx('select')});
-reset();
+setMode(1);
 </script>
 </body>
 </html>
