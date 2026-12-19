@@ -89,7 +89,7 @@ function activateCatalogue(source) {
       const key = new URL(r.url, location.href).href;
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    }).map(r => `<a class="control control-primary card-pdf" style="background:#c62828!important;color:#fff!important;border:1px solid #ef7777;border-radius:8px;font-weight:700" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`).join('');
+    }).map(r => `<a class="control control-primary card-pdf" style="${new URL(r.url,location.href).pathname==='/pdf/mission-droites-graduees-cm1-exercices.pdf'?'background:#1565c0!important;color:#fff!important;border:1px solid #8bc6ff;border-radius:8px;font-weight:700':'background:#c62828!important;color:#fff!important;border:1px solid #ef7777;border-radius:8px;font-weight:700'}" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`).join('');
   }
 
   const legacySubjects = { maths: 'Mathématiques', francais: 'Français' };
