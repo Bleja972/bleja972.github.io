@@ -1,5 +1,31 @@
 [
   {
+    "id": "mission-numeration-cp",
+    "slug": "mission-numeration-cp",
+    "title": "Mission Numération CP — Parcours complet",
+    "url": "https://bleja972.github.io/jeux/mission-numeration-cp/",
+    "path": "/jeux/mission-numeration-cp/",
+    "description": "Révise les nombres jusqu’à 100 au CP : 8 missions de numération, matériel de base dix, dictée audio, pavé numérique et parcours complet avec score.",
+    "short": "8 missions de numération jusqu’à 100 · Matériel de base dix · Pavé numérique · Parcours complet.",
+    "objective": "Dénombrer, comparer, ranger, lire, écrire, compter, composer et décomposer les nombres jusqu’à 100, et compléter des suites.",
+    "skill": "nombres",
+    "skillName": "Parcours complet de numération",
+    "group": "numeration",
+    "groupName": "Numération",
+    "category": "numeration",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-numeration-cp/",
+    "thumb": "/assets/catalogue-v2/captures/mission-numeration-fr.webp",
+    "imageAlt": "Illustration du parcours original CE1 : matériel de numération et interface orbitale repris dans la version CP."
+  },
+  {
     "id": "le-billard-ce1",
     "slug": "le-billard-ce1",
     "title": "Le Billard – CE1",
