@@ -269,6 +269,7 @@ function activateCatalogue(source) {
   }
 
   function renderLevelLinks() {
+    const allAgesLink = $('#level-grid').querySelector('.level-button--all-ages');
     $('#level-grid').innerHTML = levels.map(level => {
       const count = catalogue.filter(game => game.levels.includes(level)).length;
       return `<a class="level-button" href="${language === 'fr' && ['CP', 'CE1', 'CE2', 'CM1'].includes(level) ? '/niveau/' + level.toLowerCase() + '/' : '?niveau=' + level + '#catalogue'}" data-level-link="${level}">
@@ -276,6 +277,7 @@ function activateCatalogue(source) {
         <span class="level-count">${gameCount(count)}</span>
       </a>`;
     }).join('');
+    if (allAgesLink) $('#level-grid').append(allAgesLink);
   }
 
   const playLabel = game => localise('Jouer', game.contentLanguage === 'fr' ? 'Play in French' : 'Play', game.contentLanguage === 'fr' ? '法语游戏' : '开始游戏', game.contentLanguage === 'fr' ? 'Jugar en francés' : 'Jugar');
