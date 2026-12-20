@@ -1,5 +1,79 @@
 [
   {
+    "id": "en-mission-numeration-ce2",
+    "sourceId": "mission-numeration-ce2",
+    "slug": "mission-numeration-ce2",
+    "title": "Place Value Mission — Grade 3 • Full Course",
+    "url": "/en/games/mission-numeration-ce2/",
+    "path": "/en/games/mission-numeration-ce2/",
+    "description": "Practise numbers up to 10 000 in eight interactive place-value missions, with base-ten blocks, audio dictation, number sequences and a numeric keypad.",
+    "short": "8 place-value missions up to 10 000 · Base-ten blocks · Number dictation · Full course.",
+    "objective": "Count, compare, order, read, write, compose and decompose numbers up to 10 000, and complete number sequences.",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "category": "numeration",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Number and place value",
+    "skillName": "Place value",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "ficheUrl": "/en/fiches/mission-numeration-ce2/",
+    "thumb": "/assets/catalogue-v2/captures/mission-numeration-ce2.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-numeration-ce2.webp",
+    "imageAlt": "Place Value Mission — Grade 3 • Full Course",
+    "pdfUrl": "/pdf/cahier-revision-numeration-CE2-en.pdf",
+    "pdfLabel": "Place value revision workbook – Grade 3 (18 pages)",
+    "pdfResources": [
+      {
+        "url": "/pdf/cahier-revision-numeration-CE2-en.pdf",
+        "label": "Place value revision workbook – Grade 3 (18 pages)",
+        "language": "en"
+      }
+    ]
+  },
+  {
+    "id": "en-mission-numeration-cp",
+    "sourceId": "mission-numeration-cp",
+    "slug": "mission-numeration-cp",
+    "title": "Place Value Mission — Grade 1 • Full Course",
+    "url": "/en/games/mission-numeration-cp/",
+    "path": "/en/games/mission-numeration-cp/",
+    "description": "Practise numbers up to 100 in eight interactive place-value missions, with base-ten blocks, audio dictation, number sequences and a numeric keypad.",
+    "short": "8 place-value missions up to 100 · Base-ten blocks · Number dictation · Full course.",
+    "objective": "Count, compare, order, read, write, compose and decompose numbers up to 100, and complete number sequences.",
+    "levels": [
+      "CP"
+    ],
+    "level": "CP",
+    "subject": "Mathématiques",
+    "category": "numeration",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Number and place value",
+    "skillName": "Place value",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "en",
+    "ficheUrl": "/en/fiches/mission-numeration-cp/",
+    "thumb": "/assets/catalogue-v2/captures/mission-numeration-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-numeration-cp.webp",
+    "imageAlt": "Place Value Mission — Grade 1 • Full Course",
+    "pdfUrl": "/pdf/cahier-revision-numeration-CP-en.pdf",
+    "pdfLabel": "Place value revision workbook – Grade 1 (18 pages)",
+    "pdfResources": [
+      {
+        "url": "/pdf/cahier-revision-numeration-CP-en.pdf",
+        "label": "Place value revision workbook – Grade 1 (18 pages)",
+        "language": "en"
+      }
+    ]
+  },
+  {
     "id": "en-le-billard-ce1",
     "slug": "le-billard-ce1",
     "title": "Billiards – Grade 2",

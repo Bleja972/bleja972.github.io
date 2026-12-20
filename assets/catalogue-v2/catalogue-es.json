@@ -1,5 +1,79 @@
 [
   {
+    "id": "mission-numeration-ce2",
+    "sourceId": "mission-numeration-ce2",
+    "slug": "mission-numeration-ce2",
+    "title": "Misión Numeración — 3.º de primaria • Recorrido completo",
+    "url": "/es/games/mission-numeration-ce2/",
+    "path": "/es/games/mission-numeration-ce2/",
+    "description": "Practica los números hasta 10 000 en ocho misiones de numeración con bloques de base diez, dictado, series numéricas y teclado numérico.",
+    "short": "8 misiones hasta 10 000 · Bloques de base diez · Dictado de números · Recorrido completo.",
+    "objective": "Contar, comparar, ordenar, leer, escribir, componer y descomponer números hasta 10 000, y completar series numéricas.",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "category": "numeration",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Numeración",
+    "skillName": "Valor posicional",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "ficheUrl": "/es/fiches/mission-numeration-ce2/",
+    "thumb": "/assets/catalogue-v2/captures/mission-numeration-ce2.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-numeration-ce2.webp",
+    "imageAlt": "Misión Numeración — 3.º de primaria • Recorrido completo",
+    "pdfUrl": "/pdf/cahier-revision-numeration-CE2-es.pdf",
+    "pdfLabel": "Cuaderno de repaso de numeración – 3.º de primaria (18 páginas)",
+    "pdfResources": [
+      {
+        "url": "/pdf/cahier-revision-numeration-CE2-es.pdf",
+        "label": "Cuaderno de repaso de numeración – 3.º de primaria (18 páginas)",
+        "language": "es"
+      }
+    ]
+  },
+  {
+    "id": "mission-numeration-cp",
+    "sourceId": "mission-numeration-cp",
+    "slug": "mission-numeration-cp",
+    "title": "Misión Numeración — 1.º de primaria • Recorrido completo",
+    "url": "/es/games/mission-numeration-cp/",
+    "path": "/es/games/mission-numeration-cp/",
+    "description": "Practica los números hasta 100 en ocho misiones de numeración con bloques de base diez, dictado, series numéricas y teclado numérico.",
+    "short": "8 misiones hasta 100 · Bloques de base diez · Dictado de números · Recorrido completo.",
+    "objective": "Contar, comparar, ordenar, leer, escribir, componer y descomponer números hasta 100, y completar series numéricas.",
+    "levels": [
+      "CP"
+    ],
+    "level": "CP",
+    "subject": "Mathématiques",
+    "category": "numeration",
+    "group": "numeration",
+    "skill": "nombres",
+    "groupName": "Numeración",
+    "skillName": "Valor posicional",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "ficheUrl": "/es/fiches/mission-numeration-cp/",
+    "thumb": "/assets/catalogue-v2/captures/mission-numeration-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mission-numeration-cp.webp",
+    "imageAlt": "Misión Numeración — 1.º de primaria • Recorrido completo",
+    "pdfUrl": "/pdf/cahier-revision-numeration-CP-es.pdf",
+    "pdfLabel": "Cuaderno de repaso de numeración – 1.º de primaria (18 páginas)",
+    "pdfResources": [
+      {
+        "url": "/pdf/cahier-revision-numeration-CP-es.pdf",
+        "label": "Cuaderno de repaso de numeración – 1.º de primaria (18 páginas)",
+        "language": "es"
+      }
+    ]
+  },
+  {
     "id": "es-le-billard-ce1",
     "slug": "le-billard-ce1",
     "title": "El billar – 2.º de Primaria",
