@@ -6051,5 +6051,30 @@
     "pdfUrl": "/pdf/mission-droites-graduees-cm1-exercices.pdf",
     "pdfLabel": "PDF – 18 pages",
     "pdfResources": [{ "url": "/pdf/mission-droites-graduees-cm1-exercices.pdf", "label": "PDF", "language": "fr" }]
+  },
+  {
+    "title": "Mission Déminage – CM1",
+    "url": "https://bleja972.github.io/jeux/mission-demineur/",
+    "description": "Déduis où se cachent les mines à partir des chiffres voisins. Trois niveaux de difficulté pour exercer le raisonnement logique, la stratégie et l’attention.",
+    "weekly": false,
+    "category": "logique",
+    "level": "CM1",
+    "subject": "Mathématiques",
+    "originalGuide": "https://bleja972.github.io/jeux/mission-demineur/",
+    "id": "mission-demineur",
+    "new": true,
+    "skill": "deduction-logique",
+    "group": "logique",
+    "slug": "mission-demineur",
+    "path": "/fiches/mission-demineur/",
+    "objective": "Analyser les indices numériques, déduire les positions des mines et élaborer une stratégie sans ouvrir les cases dangereuses.",
+    "skillName": "Raisonnement logique et déduction",
+    "groupName": "Logique",
+    "levels": [
+      "CM1"
+    ],
+    "short": "Analyser les indices numériques, déduire les positions des mines et élaborer une stratégie sans ouvrir les cases dangereuses.",
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-demineur/"
   }
 ]
