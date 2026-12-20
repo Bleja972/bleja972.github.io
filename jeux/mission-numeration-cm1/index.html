@@ -601,13 +601,18 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 #game .fritz-flipped{transform:scaleX(-1)}
 #game .fritz-credit{display:block;color:#9bb2bf;font-size:.67rem;text-align:center;margin-top:8px}
 </style>
-<meta name="description" content="Révise les nombres décimaux jusqu’à 100 au CM1 : 8 missions, matériel de numération, dictée audio, pavé numérique avec virgule et parcours complet."><meta name="robots" content="index,follow"><link rel="canonical" href="https://bleja972.github.io/jeux/mission-numeration-cm1/"><link rel="icon" href="/assets/accueil-arcade/logo.svg" type="image/svg+xml"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head><body>
+<meta name="description" content="Révise les nombres décimaux jusqu’à 100 au CM1 : 9 missions, matériel de numération, dictée audio, pavé numérique avec virgule et parcours complet."><meta name="robots" content="index,follow"><link rel="canonical" href="https://bleja972.github.io/jeux/mission-numeration-cm1/"><link rel="icon" href="/assets/accueil-arcade/logo.svg" type="image/svg+xml"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>
+#ex .decimal-line-scroll{width:100%;overflow-x:auto;padding:8px 0;scrollbar-color:#28698f #05080c}
+#ex .decimal-line{position:relative;width:100%;min-width:535px;aspect-ratio:210/42;margin:auto}
+#ex .decimal-line svg{display:block;width:100%;height:auto;overflow:visible}
+#game #ex .decimal-line-input{position:absolute;top:3%;transform:translateX(-50%);width:10%;min-width:0;max-width:none;height:32%;padding:0 2px;font-size:clamp(.8rem,2vw,1.3rem);border:2px solid var(--line-color);background:#050a14;color:#fff4ab;box-shadow:0 0 8px var(--line-color);border-radius:8px}
+</style></head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 <header class="mast"><div class="mastbar"><div class="masttext">
 <span class="eyebrow">LABORATOIRE ORBITAL · CM1 · NUMÉRATION</span>
 <h1>MISSION <em>NUMÉRATION</em></h1>
-<p>Je revois les nombres décimaux jusqu’aux centièmes · 8 compétences · Parcours complet</p>
+<p>Je revois les nombres décimaux jusqu’aux centièmes · 9 compétences · Parcours complet</p>
 </div><a class="status-pill" href="https://bleja972.github.io/" target="_top"><i></i> Tous les jeux</a></div></header>
 <div class="layout">
 <aside id="menu" class="menu" aria-label="Choix de la mission">
@@ -620,7 +625,8 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 <button type="button" class="skill seq-btn" data-s="mn6" aria-pressed="false"><span class="seq-num">06</span><span class="seq-title"><small>Compétence 6</small>Compter</span></button>
 <button type="button" class="skill seq-btn" data-s="mn7" aria-pressed="false"><span class="seq-num">07</span><span class="seq-title"><small>Compétence 7</small>Composer / décomposer</span></button>
 <button type="button" class="skill seq-btn" data-s="mn8" aria-pressed="false"><span class="seq-num">08</span><span class="seq-title"><small>Compétence 8</small>Suites</span></button>
-<button type="button" class="skill seq-btn" data-s="eval" aria-pressed="false"><span class="seq-num">09</span><span class="seq-title"><small>Parcours</small>🏆 Parcours complet</span></button>
+<button type="button" class="skill seq-btn" data-s="mn9" aria-pressed="false"><span class="seq-num">09</span><span class="seq-title"><small>Compétence 9</small>Droites graduées</span></button>
+<button type="button" class="skill seq-btn" data-s="eval" aria-pressed="false"><span class="seq-num">10</span><span class="seq-title"><small>Parcours</small>🏆 Parcours complet</span></button>
 </div></aside>
 <main id="game" class="arena">
 <div class="arena-head"><div class="arena-top"><div>
@@ -648,7 +654,7 @@ const digits=s=>String(s).replace(/\s/g,'').replace(/\./g,',');
 const readNumber=s=>{const raw=digits(s);if(!/^\d+(?:,\d{1,2})?$/.test(raw))return NaN;const [w,f='']=raw.split(',');const n=Number(w)*100+Number(f.padEnd(2,'0'));return Number.isSafeInteger(n)&&n>=0&&n<=10000?n:NaN;};
 const fmtList=(nums,sep=' ; ')=>nums.map(fmt).join(sep);
 let mode='mn1',i=0,score=0,current=null,evalSkills=[];
-const names={mn1:'MN1 • Dénombrer',mn2:'MN2 • Comparer',mn3:'MN3 • Ranger',mn4:'MN4 • Lire / écrire',mn5:'MN5 • Dictée',mn6:'MN6 • Compter',mn7:'MN7 • Composer / décomposer',mn8:'MN8 • Suites'};
+const names={mn1:'MN1 • Dénombrer',mn2:'MN2 • Comparer',mn3:'MN3 • Ranger',mn4:'MN4 • Lire / écrire',mn5:'MN5 • Dictée',mn6:'MN6 • Compter',mn7:'MN7 • Composer / décomposer',mn8:'MN8 • Suites',mn9:'MN9 • Droites graduées'};
 const one=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
 function two(n){
   if(n<17)return one[n];
@@ -697,7 +703,7 @@ function norm(s){
     .trim();
 }
 function total(){
-  if(mode==='eval') return 8;
+  if(mode==='eval') return evalSkills.length;
   if(mode==='mn4') return readingTasks.length;
   if(mode==='mn7') return 18;
   return 8;
@@ -943,7 +949,34 @@ function mn7(){
   };
 }
 function mn8(){let step=[1,2,3,5,10,20,30,50][rnd(0,7)],start=rnd(0,10000-7*step),vals=Array.from({length:8},(_,k)=>start+k*step),bl=[0,3,4,7];return{t:'Observe la suite et complète.',h:`<div class="seq">${vals.map((v,k)=>bl.includes(k)?`<input class="smallin" data-a="${v}" inputmode="decimal">`:`<div class="slot">${fmt(v)}</div>`).join('')}</div>`,c:()=>[...document.querySelectorAll('[data-a]')].every(x=>readNumber(x.value)===+x.dataset.a),a:fmtList(bl.map(k=>vals[k]))}}
-const gen={mn1,mn2,mn3,mn4,mn5,mn6,mn7,mn8};
+const decimalSteps=[1,2,3,5,10,20,30,50];
+let lineSteps=[];
+function shuffleSteps(values){const a=values.slice();for(let j=a.length-1;j>0;j--){const k=rnd(0,j);[a[j],a[k]]=[a[k],a[j]]}return a}
+function createDecimalLine(step){
+  const unit=step>=10?10:1,start=rnd(0,Math.floor((10000-step*10)/unit))*unit;
+  const values=Array.from({length:11},(_,k)=>start+k*step),shown=[0,5,10];
+  const eligible=[1,2,3,4,6,7,8,9],combos=[];
+  for(const a of eligible)for(const b of eligible)for(const c of eligible)if(b-a>=2&&c-b>=2)combos.push([a,b,c]);
+  const blanks=combos[rnd(0,combos.length-1)];
+  return{step,values,shown,blanks};
+}
+function mn9(){
+  const item=createDecimalLine(mode==='eval'?decimalSteps[rnd(0,7)]:lineSteps[i%8]);
+  const {step,values,shown,blanks}=item;
+  const colors=['#00eaff','#40ff45','#ff9e00','#be65ff','#ff28bf','#fff000','#ff405e','#45a7ff'];
+  const color=colors[i%colors.length],x=k=>23+16.4*k,y=25;
+  const line=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}"/>`;
+  let svg=line(23,y,197,y,.7)+line(193,y-2.6,197,y,.7)+line(193,y+2.6,197,y,.7);
+  for(let k=0;k<11;k++){
+    const v=values[k],unit=v%(step>=10?100:10),h=unit===0?8:unit===(step>=10?50:5)?5.8:3.6;
+    svg+=line(x(k),y-h/2,x(k),y+h/2,unit===0?.46:.3);
+    if(shown.includes(k))svg+=`<text x="${x(k)}" y="34" fill="#ffe66c" font-size="5" font-weight="bold" text-anchor="middle">${fmt(v)}</text>`;
+    if(blanks.includes(k))svg+=line(x(k),15,x(k),y-h/2,.5);
+  }
+  const fields=blanks.map((k,j)=>`<input class="smallin decimal-line-input" data-a="${values[k]}" inputmode="decimal" autocomplete="off" aria-label="Nombre à la graduation ${k+1}" style="left:${x(k)/210*100}%;--line-color:${colors[(i+j+1)%colors.length]}">`).join('');
+  return {t:'Observe les repères, trouve le pas et complète les trois cases de la droite graduée.',h:`<div class="decimal-line-scroll"><div class="decimal-line"><svg viewBox="0 0 210 42" role="img" aria-label="Droite graduée : repères ${shown.map(k=>fmt(values[k])).join(', ')}">${svg}</svg>${fields}</div></div>`,c:()=>{const fields=[...document.querySelectorAll('#ex .decimal-line-input')];return fields.length===3&&fields.every(f=>readNumber(f.value)===+f.dataset.a)},a:fmtList(blanks.map(k=>values[k]))};
+}
+const gen={mn1,mn2,mn3,mn4,mn5,mn6,mn7,mn8,mn9};
 const missions = [...document.querySelectorAll('.seq-btn')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const keypad=$('cpKeypad');
@@ -995,14 +1028,14 @@ for(const button of keypad.querySelectorAll('[data-key]')){
   });
 }
 function render(){let s=sk();
-  $('skillCounter').textContent = s.slice(-1).padStart(2,'0') + ' / 08';
+  $('skillCounter').textContent = s.slice(-1).padStart(2,'0') + ' / 09';
   for (const button of missions) {
     const active = button.dataset.s === mode;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   }
 current=gen[s]();$('skillName').textContent=mode==='eval'?'🏆 Parcours complet':names[s].substring(6);$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').classList.remove('arcade-correct','arcade-incorrect');$('fb').textContent='';$('count').textContent=`Exercice ${i+1} / ${total()}`;$('score').textContent=`Score : ${score}`;$('prog').style.width=`${i/total()*100}%`;$('check').classList.remove('hidden');$('next').classList.add('hidden');if(current.s)current.s();setupKeypad();let f=document.querySelector('#ex input');if(f && document.activeElement !== document.body)setTimeout(()=>f.focus({preventScroll:true}),50)}
-function start(s){mode=s;i=0;score=0;evalSkills=['mn1','mn2','mn3','mn4','mn5','mn6','mn7','mn8'].sort(()=>Math.random()-.5);render()}
+function start(s){mode=s;i=0;score=0;evalSkills=shuffleSteps(Object.keys(gen));lineSteps=shuffleSteps(decimalSteps);render()}
 for (const button of missions) button.onclick = () => {
   window.speechSynthesis?.cancel();
   start(button.dataset.s);
