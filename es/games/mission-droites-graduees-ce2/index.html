@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Misión Rectas numéricas – 3.º de primaria | La Ludoteca</title>
+<meta name="description" content="Completa rectas numéricas hasta 10 000 con saltos fijos y variados y práctica aleatoria ilimitada.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Segoe UI",Arial,sans-serif;--gold:#ffdf67;--cyan:#32eaff;--green:#73ffc0;--muted:#a9c5d6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#f1f9ff}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff3a0;outline-offset:4px}button:disabled{opacity:.42;cursor:default;filter:none;transform:none}[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:auto;padding:20px clamp(12px,3vw,34px) 25px}.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 24px;border:1px solid #2986a4;background:linear-gradient(110deg,#071019,#010103 70%);border-radius:23px;box-shadow:0 0 23px #26dfff25,inset 0 0 18px #42c8ee10}.eyebrow{font-size:.77rem;letter-spacing:.16em;color:#83dfef;font-weight:850;margin:0 0 5px}.mast h1{font-size:clamp(26px,4.4vw,43px);line-height:1.04;margin:0;color:var(--gold);text-shadow:0 0 15px #fbc64555,0 3px #55390f}.mast-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.home,.small{border:1px solid #407889;border-radius:10px;padding:10px 13px;background:linear-gradient(#172730,#06090e);box-shadow:0 3px 0 #020406;color:#e5f6ff;font-size:.88rem;font-weight:750;text-decoration:none}.small:hover,.home:hover{filter:brightness(1.2)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:19px;margin-top:20px;align-items:start}.menu,.arena{border:1px solid #23566a;border-radius:21px;background:#030507;box-shadow:0 0 23px #15b9ec15}.menu{padding:15px}.menu h2{color:#8ed8eb;font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin:4px 3px 15px}.seq-list{display:grid;gap:12px}.seq-btn{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:57px;padding:8px 10px;border:1.5px solid var(--neon);border-radius:13px;background:linear-gradient(150deg,#111923,#030508 80%);box-shadow:0 4px #000,0 0 10px color-mix(in srgb,var(--neon) 48%,transparent),inset 0 1px #fff3;color:#e9f8ff;transition:transform .12s,filter .12s}.seq-btn:hover{filter:brightness(1.23);transform:translateY(-1px)}.seq-btn.active{background:linear-gradient(150deg,color-mix(in srgb,var(--neon) 27%,#02060d),#030608 82%);box-shadow:0 4px #000,0 0 14px color-mix(in srgb,var(--neon) 85%,transparent);border-width:2px}.seq-num{display:grid;place-items:center;min-width:42px;height:38px;border:1px solid var(--neon);border-radius:10px;background:#020609;color:var(--neon);font-size:18px;font-weight:900;text-shadow:0 0 8px color-mix(in srgb,var(--neon) 60%,transparent)}.seq-title{font-size:14px;font-weight:850}.mix .seq-num{font-size:21px}
+.arena{min-width:0;overflow:hidden}.arena-head{padding:19px 22px 15px;border-bottom:1px solid #244c5c;background:linear-gradient(100deg,#081019,#030507)}.arena-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.arena h2{font-size:clamp(20px,3vw,27px);margin:0;color:#ffe36e}.hud{display:flex;gap:10px}.hud-box{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#c5e3ef;padding:8px 12px;border:1px solid #2b6174;border-radius:10px;background:#050c12}.hud-box strong{color:#f9e38c;font-size:1.05rem;font-variant-numeric:tabular-nums}.progressrail{height:7px;background:#101b22;border-radius:20px;overflow:hidden;margin-top:17px}.progressbar{height:100%;width:0;background:linear-gradient(90deg,#1eb5f4,#70ffc0);transition:width .25s}.panel{padding:22px 22px 25px}.instruction{margin:0 0 26px;color:#ffe66c;font-size:clamp(17px,2.2vw,22px);font-weight:850;text-align:center}.hint{margin:0;color:var(--muted);font-size:.91rem;text-align:center}.line-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding:7px 0 14px;scrollbar-color:#456a7d #07090c}.numberline{position:relative;min-width:560px;aspect-ratio:210/47;container-type:inline-size}.numberline svg{width:100%;height:100%;display:block;position:absolute;inset:0}.answer{position:absolute;background:transparent;color:var(--gold);font-size:clamp(13px,3cqw,29px);font-weight:850;text-align:center;min-width:0;min-height:0;border:0;border-radius:6px;outline:none;padding:0 2px;box-shadow:none;font-variant-numeric:tabular-nums;caret-color:#fff;appearance:none}.answer:focus{outline:none;background:#ffffff0b;box-shadow:0 0 0 2px #fce16a,inset 0 0 12px #fce16a10}.answer.correct{color:#86ffc8;background:#52ffae12}.answer.incorrect{color:#ff879d;background:#ff435a12}.answer:disabled{opacity:1}.mobile-tip{display:none;margin:0 0 8px;font-size:.78rem;color:#adbec9;text-align:center}.actions{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;margin:15px 0 10px}.btn{min-height:48px;padding:11px 20px;font-size:16px;border:2px solid #b9faff;border-radius:13px;font-weight:900;color:#082633;background:linear-gradient(150deg,#b5ffff,#39e6fd 53%,#148cb2);box-shadow:0 4px 0 #075575,0 0 12px #2deeff86,inset 0 2px #fff9;transition:.13s}.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}.btn:active:not(:disabled){transform:translateY(2px)}.btn.green{border-color:#adffcc;color:#10271d;background:linear-gradient(#c6ffdd,#68f3a5 60%,#26af69);box-shadow:0 4px #1c754a,0 0 13px #47ff9877,inset 0 2px #fff9}.btn.ghost{color:#e9f7ff;border-color:#567a90;background:linear-gradient(#233d4d,#10202d);box-shadow:0 4px #081019,0 0 9px #88d9fe35}.feedback{min-height:48px;margin:12px auto 0;text-align:center;font-size:16px;font-weight:750;line-height:1.5;color:#d4e5ef}.feedback.good{color:#83ffc3}.feedback.bad{color:#ff9daf}.feedback.note{color:#ffe28c}.end{text-align:center;padding:35px 20px 45px}.end h2{font-size:34px}.end-score{font-size:clamp(45px,9vw,76px);margin:15px 0;color:#85ffd0;font-weight:950;text-shadow:0 0 18px #27ffac55}.end p{color:#c6dfeb;font-size:18px}.footer{margin:22px 0 0;text-align:center;font-size:.77rem;color:#8ca8b6}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.menu{padding:12px}.menu h2{margin-bottom:10px}.seq-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seq-btn{justify-content:center;gap:7px;min-height:51px;padding:6px}.seq-num{min-width:32px;height:32px;font-size:15px}.seq-title{font-size:12px}.mix{grid-column:span 2}.panel{padding:18px 13px}.arena-head{padding:14px 14px 12px}}
+@media(max-width:570px){.wrap{padding:10px 9px 22px}.mast{padding:15px}.mast h1{font-size:27px}.seq-list{grid-template-columns:repeat(3,minmax(0,1fr))}.mix{grid-column:span 3}.seq-title{font-size:11px}.arena-top{gap:7px}.hud-box{font-size:.75rem;padding:6px 8px}.hud{gap:5px}.instruction{margin-bottom:14px}.mobile-tip{display:block}.btn{font-size:14px;min-height:44px;padding:10px 13px}.actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 3.º de primaria : couleurs néon plus vives, sans modifier la géométrie des droites. */
+:root{--gold:#ffeb36;--cyan:#00f0ff;--green:#4eff8f}
+.mast{border-color:#00bbed;box-shadow:0 0 26px #00d9ff59,inset 0 0 20px #1ce9ff16}
+.mast h1{color:#fff15b;text-shadow:0 0 7px #ffc928,0 0 22px #ffcf3866,0 3px #55390f}
+.eyebrow,.menu h2{color:#5bf4ff;text-shadow:0 0 8px #00d7ff70}
+.menu,.arena{border-color:#137eae;box-shadow:0 0 20px #00d6ff40,inset 0 0 12px #00c8fa12}
+.seq-btn{box-shadow:0 4px #000,0 0 12px color-mix(in srgb,var(--neon) 72%,transparent),inset 0 0 10px color-mix(in srgb,var(--neon) 12%,transparent)}
+.seq-btn.active{box-shadow:0 4px #000,0 0 17px var(--neon),inset 0 0 15px color-mix(in srgb,var(--neon) 24%,transparent)}
+.seq-num{min-width:49px;font-size:16px;text-shadow:0 0 9px var(--neon)}
+.seq-btn[data-mode="1000"] .seq-num{min-width:53px;font-size:15px;white-space:nowrap}
+.arena h2,.instruction{color:#fff368;text-shadow:0 0 10px #ffe23955}
+.numberline svg line,.numberline svg rect,.numberline svg circle{filter:drop-shadow(0 0 .32px currentColor) drop-shadow(0 0 .55px #04caff30)}
+.answer{font-size:clamp(13px,2.85cqw,29px);color:#fff15e;text-shadow:0 0 6px #ffc73855}
+.answer.correct{color:#72ffae;text-shadow:0 0 8px #2aff8550}
+.btn{box-shadow:0 4px 0 #075575,0 0 18px #00eaffb0,inset 0 2px #fff9}
+.btn.green{box-shadow:0 4px 0 #1c754a,0 0 18px #31ff83a0,inset 0 2px #fff9}
+.progressbar{background:linear-gradient(90deg,#00e7ff,#4bff76)}
+.feedback.good{color:#63ff9c;text-shadow:0 0 10px #00ff6a44}
+@media(max-width:850px){.mix{grid-column:span 1}.seq-num{min-width:32px}.seq-btn[data-mode="1000"] .seq-num{min-width:40px;font-size:12px}}
+@media(max-width:570px){.mix{grid-column:span 2}}
+@media(max-width:365px){.seq-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mix{grid-column:span 1}}
+
+
+/* Mode aléatoire : bouton néon multicolore, sans animation. */
+.seq-btn.random-mode{--neon:#ff85df;background:linear-gradient(#071019,#050609) padding-box,linear-gradient(120deg,#00f7ff,#6aff56,#ffdc3d,#ff48bb,#a375ff) border-box;border:2px solid transparent;box-shadow:0 0 11px #ff5ec45e,0 0 9px #35ecff36}
+.seq-btn.random-mode.active{box-shadow:0 0 16px #fa5cdaad,0 0 14px #2cefff70,inset 0 0 18px #ee83ff26}
+.seq-btn.random-mode .seq-num{color:#fff3a2;border-color:#ff8ad7;text-shadow:0 0 8px #ff91d0}
+@media(max-width:850px){.seq-btn.random-mode{grid-column:span 2}}
+@media(max-width:570px){.seq-btn.random-mode{grid-column:1/-1}}
+
+
+/* Teclado numérico néon : saisie tactile et clavier physique. */
+.keypad{width:min(100%,276px);margin:14px auto 0}
+.keypad-status{margin:0 0 9px;color:#c5e3ef;text-align:center;font-size:.82rem;font-weight:750}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.keypad-key{min-height:44px;background:linear-gradient(155deg,#11151b,#020306 72%);color:var(--key);border:1.5px solid var(--key);border-radius:11px;box-shadow:0 3px 0 #000,0 0 10px color-mix(in srgb,var(--key) 62%,transparent),inset 0 1px #fff2;font-size:21px;font-weight:900;text-shadow:0 0 7px color-mix(in srgb,var(--key) 64%,transparent);transition:transform .1s,filter .1s;touch-action:manipulation}
+.keypad-key:hover:not(:disabled){filter:brightness(1.25)}.keypad-key:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 5px var(--key)}.keypad-key:disabled{opacity:.4}
+.keypad-key.key-wide{grid-column:1/-1;font-size:13px;min-height:36px}
+.answer.keypad-selected:not(:disabled){outline:2px solid #fff3a0;outline-offset:1px;background:#ffe56c15}
+@media(max-width:570px){.keypad{width:min(100%,290px)}.keypad-key{min-height:46px}}
+</style>
+<link rel="canonical" href="https://bleja972.github.io/es/games/mission-droites-graduees-ce2/">
+<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/mission-droites-graduees-ce2/">
+<link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/mission-droites-graduees-ce2/">
+<link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/mission-droites-graduees-ce2/">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><div><p class="eyebrow">MATEMÁTICAS · NUMERACIÓN · 3.º de primaria</p><h1>Misión Rectas numéricas</h1></div><div class="mast-actions"><a class="home" href="/es/catalogue/">⌂ Inicio</a><button class="small" id="sound" aria-pressed="true">🔊 Sonido: SÍ</button><button class="small" id="restart">↻ Reiniciar</button></div></header>
+<main class="layout">
+<aside class="menu"><h2>Elige el salto</h2><div class="seq-list" id="levels"></div></aside>
+<section class="arena" aria-labelledby="level-title"><div class="arena-head"><div class="arena-top"><h2 id="level-title"></h2><div class="hud"><span class="hud-box">Recta <strong id="round"></strong></span><span class="hud-box">Puntos <strong id="score"></strong></span></div></div><div class="progressrail" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progressbar" id="bar"></div></div></div>
+<div class="panel" id="game"><p class="instruction">Completa los números que faltan.</p><p class="mobile-tip">Desplaza la recta horizontalmente si es necesario.</p>
+<div class="line-scroll" id="line-scroll"><div class="numberline" id="numberline"></div></div>
+<p class="hint" id="hint">Selecciona una casilla y escribe el número.</p>
+<div class="keypad" id="keypad" role="group" aria-label="Teclado numérico"><p class="keypad-status" id="keypad-status" aria-live="polite">Casilla 1 de 3</p><div class="keypad-grid"><button type="button" class="keypad-key" data-key="1" style="--key:#00ebff">1</button><button type="button" class="keypad-key" data-key="2" style="--key:#66ff56">2</button><button type="button" class="keypad-key" data-key="3" style="--key:#ff9f22">3</button><button type="button" class="keypad-key" data-key="4" style="--key:#c476ff">4</button><button type="button" class="keypad-key" data-key="5" style="--key:#ff40cf">5</button><button type="button" class="keypad-key" data-key="6" style="--key:#ffec45">6</button><button type="button" class="keypad-key" data-key="7" style="--key:#ff547a">7</button><button type="button" class="keypad-key" data-key="8" style="--key:#4ca5ff">8</button><button type="button" class="keypad-key" data-key="9" style="--key:#55ffd0">9</button><button type="button" class="keypad-key" data-key="back" style="--key:#f9f56a" aria-label="Borrar la última cifra">⌫</button><button type="button" class="keypad-key" data-key="0" style="--key:#ff7186">0</button><button type="button" class="keypad-key" data-key="next" style="--key:#44eaff" aria-label="Casilla siguiente">➜</button></div></div>
+<div class="actions"><button class="btn ghost" id="clear">Borrar</button><button class="btn" id="verify">✓ Comprobar</button><button class="btn green" id="next" hidden>Siguiente recta ➜</button></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
+<div class="end" id="end" hidden><h2>¡Misión cumplida!</h2><div class="end-score" id="final-score"></div><p>Has completado todas las rectas numéricas.</p><button class="btn green" id="again">Nueva serie</button></div></section>
+</main><p class="footer">Rectas numéricas · Leer y situar números · Hasta 10 000</p></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STEPS=[1,2,3,5,10,100,1000];
+const NEON=['#00eaff','#40ff45','#ff9e00','#be65ff','#ff28bf','#fff000','#ff405e'];
+const PALETTE=['#00edff','#ff38d0','#39ff63','#ff9b17','#ba65ff','#fff22a','#ff5168'];
+const LINE_ORDER=[0,2,3,4,1,5,6];
+const NS='http://www.w3.org/2000/svg';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const rand=n=>Math.floor(Math.random()*n);
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function choose(a,k){return shuffled(a).slice(0,k).sort((a,b)=>a-b)}
+function createExercise(step){
+ const ticks=step===1000?8+rand(4):11;
+ const start=rand(Math.floor((10000-step*(ticks-1))/step)+1)*step;
+ const values=Array.from({length:ticks},(_,i)=>start+i*step);
+ const show=[0,Math.floor((ticks-1)/2),ticks-1];
+ const eligible=values.map((_,i)=>i).filter(i=>!show.includes(i));
+ const combos=[];
+ for(let a=0;a<eligible.length;a++)for(let b=a+1;b<eligible.length;b++)for(let c=b+1;c<eligible.length;c++){
+  const t=[eligible[a],eligible[b],eligible[c]];if(t[1]-t[0]>=2&&t[2]-t[1]>=2)combos.push(t);
+ }
+ const boxes=combos.length?combos[rand(combos.length)]:choose(eligible,3);
+ return {step,start,values,show,boxes,solved:false};
+}
+function makeSeries(mode){
+ const steps=mode==='mixed'?[...shuffled(STEPS),...shuffled(STEPS)]:Array(10).fill(+mode);
+ if(mode==='mixed'&&steps[STEPS.length-1]===steps[STEPS.length]){const k=STEPS.length;[steps[k],steps[k+1]]=[steps[k+1],steps[k]]}
+ const seen=new Set();return steps.map(step=>{let ex,key;for(let attempt=0;attempt<150;attempt++){ex=createExercise(step);key=[ex.step,ex.start,ex.values.length,ex.boxes.join(',')].join('|');if(!seen.has(key))break}seen.add(key);return ex});
+}
+// Exactly the same geometry as the generator's non-compact completion mode.
+function geometry(ex){
+ const x1=23,x2=187,yLine=25,gap=(x2-x1)/(ex.values.length-1);
+ const close=ex.boxes.some((v,i)=>i>0&&v-ex.boxes[i-1]<2);
+ const bw=Math.min(25,gap*(close?.9:1.48)-1);
+ const size=Math.min(5.5,(gap-1.5)/(Math.max(...ex.values.map(v=>fmt(v).length))*.56));
+ return {x1,x2,yLine,gap,bw,size};
+}
+function svgElt(tag,attrs={},value){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;return e}
+function renderLine(ex,idx){
+ const {x1,x2,yLine,gap,bw,size}=geometry(ex),root=$('numberline'),base=PALETTE[LINE_ORDER[idx%LINE_ORDER.length]];
+ const svg=svgElt('svg',{viewBox:'0 0 210 47',role:'img','aria-label':'Recta numérica, valores indicados '+ex.show.map(i=>fmt(ex.values[i])).join(', ')});
+ const line=(x,y,X,Y,color,w)=>svg.append(svgElt('line',{x1:x,y1:y,x2:X,y2:Y,stroke:color,'stroke-width':w}));
+ const label=(x,y,v,s,color='#ffe66c',bold=true)=>svg.append(svgElt('text',{x,y,fill:color,'font-size':s,'font-weight':bold?'bold':'normal','font-family':'Arial, sans-serif','text-anchor':'middle'},v));
+ svg.append(svgElt('circle',{cx:14.5,cy:5,r:4.4,stroke:base,'stroke-width':.4,fill:'none'}));label(14.5,6.6,idx+1,4.2,'#d7e8f1',false);
+ line(x1,yLine,x2+10,yLine,base,.7);line(x2+6,yLine-2.6,x2+10,yLine,base,.7);line(x2+6,yLine+2.6,x2+10,yLine,base,.7);
+ root.replaceChildren(svg);
+ let inputs=[];
+ for(let i=0;i<ex.values.length;i++){
+  const xx=x1+gap*i,val=ex.values[i],unit=val%10,tickH=unit===0?8:unit===5?5.8:3.6;
+  line(xx,yLine-tickH/2,xx,yLine+tickH/2,base,unit===0?.46:unit===5?.35:.23);
+  if(ex.show.includes(i))label(xx,yLine+9,fmt(val),size);
+  if(ex.boxes.includes(i)){
+   const col=PALETTE[(idx+i)%PALETTE.length],rect=svgElt('rect',{x:xx-bw/2,y:yLine-23,width:bw,height:13,stroke:col,'stroke-width':.65,rx:1.5,fill:'none'});
+   svg.append(rect);line(xx,yLine-10,xx,yLine-tickH/2,base,.5);
+   const input=document.createElement('input');input.className='answer';input.type='text';input.inputMode='none';input.autocomplete='off';input.maxLength=5;input.setAttribute('aria-label','Casilla '+(inputs.length+1)+': número en la marca '+(i+1));input.dataset.expected=String(val);
+   Object.assign(input.style,{left:((xx-bw/2+.5)/210*100)+'%',top:((yLine-23+.5)/47*100)+'%',width:((bw-1)/210*100)+'%',height:(12/47*100)+'%'});
+   input.addEventListener('input',()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,5);input.classList.remove('incorrect');rect.setAttribute('stroke',col);if(!ex.solved)feedback('')});
+   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const j=inputs.indexOf(input);const n=inputs.slice(j+1).find(x=>!x.value)||inputs.find(x=>!x.value);if(n)n.focus();else verify()}});
+   input._rect=rect;input._color=col;inputs.push(input);root.append(input);
+  }
+ }
+ return inputs;
+}
+let mode='1',series=[],round=0,score=0,inputs=[],soundOn=true,soundContext;
+function tone(ok){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;soundContext ||=new AC();if(soundContext.state==='suspended')soundContext.resume().catch(()=>{});const t=soundContext.currentTime;const notes=ok?[523.25,659.25,783.99]:[200,165];notes.forEach((f,i)=>{const o=soundContext.createOscillator(),g=soundContext.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.05,t+i*.09+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.18);o.connect(g);g.connect(soundContext.destination);o.start(t+i*.09);o.stop(t+i*.09+.2)})}catch{}}
+function feedback(msg,type=''){const e=$('feedback');e.textContent=msg;e.className='feedback'+(type?' '+type:'')}
+function randomExercise(previous){
+ const key=e=>e&&[e.step,e.start,e.values.length,e.boxes.join(',')].join('|');
+ let ex;for(let attempt=0;attempt<30;attempt++){ex=createExercise(STEPS[rand(STEPS.length)]);if(key(ex)!==key(previous))break}return ex;
+}
+function currentExercise(){return series[mode==='random'?0:round]}
+function hud(){
+ const unlimited=mode==='random';$('round').textContent=unlimited?String(round+1):(round+1)+' / '+series.length;$('score').textContent=unlimited?String(score):score+' / '+series.length;
+ $('progress').hidden=unlimited;if(!unlimited){let n=Math.round(score/series.length*100);$('bar').style.width=n+'%';$('progress').setAttribute('aria-valuenow',n)}
+}
+
+let activeAnswer=null;
+function selectAnswer(input,focus=false){
+ activeAnswer=input&&!input.disabled?input:null;
+ inputs.forEach(i=>i.classList.toggle('keypad-selected',i===activeAnswer));
+ $('keypad-status').textContent=activeAnswer?'Casilla '+(inputs.indexOf(activeAnswer)+1)+' de '+inputs.length:'Todas las respuestas son correctas.';
+ $('keypad').querySelectorAll('button').forEach(b=>b.disabled=!activeAnswer);
+ if(activeAnswer&&focus)activeAnswer.focus({preventScroll:true});
+}
+function keypadPress(key){
+ const input=activeAnswer&&!activeAnswer.disabled?activeAnswer:inputs.find(i=>!i.disabled);
+ if(!input)return;
+ if(key==='next'){const i=inputs.indexOf(input);const next=[...inputs.slice(i+1),...inputs.slice(0,i+1)].find(x=>!x.disabled);selectAnswer(next,true);return;}
+ const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+ let value=input.value,caret=start;
+ if(key==='back'){const a=start===end?Math.max(0,start-1):start;value=value.slice(0,a)+value.slice(end);caret=a;}
+ else{
+  if(key===','&&/[,.]/.test(value.slice(0,start)+value.slice(end)))return;
+  value=value.slice(0,start)+key+value.slice(end);caret=start+key.length;
+  if(value.length>input.maxLength)return;
+ }
+ input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));selectAnswer(input,true);input.setSelectionRange(caret,caret);
+}
+$('keypad').querySelectorAll('button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>keypadPress(b.dataset.key))});
+
+function render(){
+ const ex=currentExercise();$('game').hidden=false;$('end').hidden=true;$('verify').hidden=false;$('next').hidden=true;$('clear').disabled=false;
+ $('hint').textContent=(mode==='mixed'||mode==='random')?'Observa los números indicados para descubrir el salto.':'Avanza o retrocede de '+fmt(+mode)+' en '+fmt(+mode)+' para hallar los números.';
+ inputs=renderLine(ex,round);inputs.forEach(input=>input.addEventListener('focus',()=>selectAnswer(input)));selectAnswer(inputs[0]);$('line-scroll').scrollLeft=0;feedback('');hud();
+}
+function start(m){
+ mode=m;series=m==='random'?[randomExercise()]:makeSeries(mode);round=0;score=0;
+ $('level-title').textContent=m==='random'?'Aleatorio · ilimitado':m==='mixed'?'Saltos variados':'Salto de '+fmt(+m);
+ document.querySelectorAll('.seq-btn').forEach(b=>{let active=b.dataset.mode===m;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});render();
+}
+function verify(){
+ const ex=currentExercise();if(ex.solved)return;
+ let correct=0,missing=0;
+ for(const input of inputs){
+  const entered=input.value.trim(),ok=entered!==''&&Number(entered)===Number(input.dataset.expected);
+  input.classList.toggle('correct',ok);input.classList.toggle('incorrect',!ok&&entered!=='');
+  input._rect.setAttribute('stroke',ok?'#73ffc0':entered!==''?'#ff6487':input._color);
+  if(ok){correct++;input.disabled=true}else if(entered==='')missing++;
+ }
+ if(correct===inputs.length){
+  ex.solved=true;selectAnswer(null);score++;hud();$('verify').hidden=true;$('clear').disabled=true;$('next').hidden=false;
+  $('next').textContent=mode!=='random'&&round===series.length-1?'Ver resultado ➜':'Siguiente recta ➜';
+  feedback('✓ ¡Muy bien! Los tres números son correctos.'+((mode==='mixed'||mode==='random')?' El salto era de '+fmt(ex.step)+'.':''),'good');tone(true);
+ }else{
+  feedback(missing?'Completa las casillas restantes.':'Revisa las casillas rojas e inténtalo de nuevo.',missing?'note':'bad');
+  if(!missing)tone(false);
+  selectAnswer(inputs.find(x=>!x.disabled),true);
+ }
+}
+$('verify').onclick=verify;
+$('clear').onclick=()=>{inputs.forEach(i=>{i.value='';i.disabled=false;i.classList.remove('correct','incorrect');i._rect.setAttribute('stroke',i._color)});feedback('');selectAnswer(inputs[0],true)};
+$('next').onclick=()=>{if(!currentExercise().solved)return;if(mode==='random'){series=[randomExercise(currentExercise())];round++;render();return}if(round+1<series.length){round++;render()}else{$('game').hidden=true;$('end').hidden=false;$('final-score').textContent=score+' / '+series.length;tone(true)}};
+$('restart').onclick=$('again').onclick=()=>start(mode);
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sonido: SÍ':'🔇 Sonido: NO';$('sound').setAttribute('aria-pressed',String(soundOn))};
+for(const [i,m] of [...STEPS.map(String),'mixed','random'].entries()){
+ const b=document.createElement('button');b.type='button';b.className='seq-btn'+(m==='random'?' random-mode':m==='mixed'?' mix':'');b.dataset.mode=m;b.style.setProperty('--neon',m==='random'?'#ff8bdf':m==='mixed'?'#48ffec':NEON[i]);b.setAttribute('aria-pressed','false');
+ const n=document.createElement('span');n.className='seq-num';n.textContent=m==='random'?'⚄':m==='mixed'?'⇄':fmt(+m);
+ const label=document.createElement('span');label.className='seq-title';label.textContent=m==='random'?'Aleatorio':m==='mixed'?'Saltos variados':'Salto de '+fmt(+m);
+ b.append(n,label);if(m==='random'){b.setAttribute('aria-label','Aleatorio, ejercicios ilimitados');b.title='Salto al azar · ejercicios ilimitados'}b.onclick=()=>{if(mode!==m)start(m)};$('levels').append(b);
+}
+start('1');
+</script>
+</body>
+</html>
+
+
