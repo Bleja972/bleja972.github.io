@@ -157,12 +157,12 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
 .zero-source-in-flight{color:transparent!important;caret-color:transparent!important}
 </style>
 <script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script></head>
-<body><nav aria-label="Navegación de blogs" style="text-align:center;padding:12px"><a href="/es/?lang=es" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">Blog en inglés</a></nav>
+<body><nav aria-label="Navegación de blogs" style="text-align:center;padding:12px"><a href="/es/?lang=es" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">Blog en español</a></nav>
 <main>
   <div class="top">
     <div>
       <h1>Restas descomponiendo</h1>
-      <div>Con bloques proporcionales de diez bases</div>
+      <div>Con bloques proporcionales de base diez</div>
     </div>
     <div class="info"><span id="progress">Resta 1 / 8</span><span id="score">Respuestas correctas: 0</span></div>
   </div>
@@ -199,7 +199,7 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
 
     <div class="trash-row" aria-live="polite">
       <div class="trash-slot">
-        <div id="zeroTrash" class="hidden" aria-live="polite"><div class="zero-trash-stage"><img id="zeroTrashGif" alt="El cero innecesario se lanza en un cubo realista"></div><div class="zero-trash-caption">El cero principal es innecesario: ¡en la papelera!</div></div>
+        <div id="zeroTrash" class="hidden" aria-live="polite"><div class="zero-trash-stage"><img id="zeroTrashGif" alt="El cero innecesario se lanza en un cubo realista"></div><div class="zero-trash-caption">El cero inicial no es necesario: ¡elimínalo!</div></div>
       </div>
       <div class="spacer"></div>
       <div class="spacer"></div>
@@ -208,7 +208,7 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
     <div class="notice" id="notice"></div>
 
     <div class="controls">
-      <button id="breakTen" class="hidden">Cambio 1 diez por 10 unidades</button>
+      <button id="breakTen" class="hidden">Cambia 1 decena por 10 unidades</button>
       <button id="breakHundred" class="hidden">Cambia 1 centena por 10 decenas</button>
       <button id="restart" class="alt">Nueva partida</button>
     </div>
@@ -470,7 +470,7 @@ function prepareUnits(){
       setNotice("No hay decenas para cambiar. Primero cambia 1 centena por 10 decenas.");
     }else{
       phase='breakTen'; $('breakTen').disabled=false; show('breakTen',true);
-      setNotice("No hay suficientes. Cambio 1 diez antes de calcular.");
+      setNotice("No hay suficientes unidades. Cambia 1 decena antes de calcular.");
     }
   }else{
     phase='units'; show('stepUnits',true);
@@ -665,7 +665,7 @@ async function verify(){
 }
 function finish(){
   $('progress').textContent="Juego completo"; $('operation').textContent="¡Muy bien!"; $('end').classList.remove('hidden');
-  $('end').textContent=`Has resuelto ${score} las sustracciones de 8, o ${Math.round(score/8*100)} % !`;
+  $('end').textContent=`¡Has resuelto ${score} de 8 restas (${Math.round(score/8*100)} %)!`;
   $("answer").classList.add('hidden'); show('stepUnits',false); show('stepTens',false); show('stepHundreds',false); show('breakTen',false); show('breakHundred',false);
   setNotice("Haga clic en Nuevo juego para jugar de nuevo.");
 }
@@ -680,5 +680,5 @@ $('verify').addEventListener('click',verify);
 $("restart").addEventListener('click',restart);
 restart();
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-20261220a" defer></script></body>
 </html>
