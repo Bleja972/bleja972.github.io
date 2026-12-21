@@ -32,7 +32,7 @@ jobs:
               p.goto('http://127.0.0.1:8112/'+('mission-bus-scolaire-v9.html' if l=='fr' else l+'/games/school-bus-mission/'))
               p.evaluate("Math.random=()=>.37;reset(1);exercise=7;newGame();go();void 0")
               p.wait_for_selector('.kid',timeout=7000)
-              p.wait_for_timeout(1140)
+              p.wait_for_timeout(1100)
               p.screenshot(path='/tmp/frame.png')
               subprocess.run(['cwebp','-q','88','/tmp/frame.png','-o','mission-bus-scolaire'+('' if l=='fr' else '-'+l)+'.webp'],check=True)
               p.evaluate("reset(0);window.setTimeout=(fn)=>queueMicrotask(fn);go();void 0")
