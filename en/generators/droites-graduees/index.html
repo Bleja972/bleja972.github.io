@@ -12,7 +12,7 @@ h1{font-size:clamp(24px,3vw,38px);margin:4px 0;color:#ffe66c}header p{margin:6px
 aside{background:#101622;border:1px solid #303e55;border-radius:16px;padding:20px;align-self:start;position:sticky;top:16px}
 label{display:block;font-size:13px;font-weight:700;margin:13px 0 5px}input,select,button{font:inherit}
 input:not([type=checkbox]),select{width:100%;padding:10px;background:#080c15;color:white;border:2px solid var(--field,#5db2ff);border-radius:10px;box-shadow:0 0 9px color-mix(in srgb,var(--field) 35%,transparent),inset 0 0 7px color-mix(in srgb,var(--field) 12%,transparent)}
-#level{--field:#28e5ff}#mode{--field:#ffad33}#step{--field:#d78aff}#ticks{--field:#ff62c8}#max{--field:#50f59a}#count{--field:#ffe04d}#pages{--field:#629cff}#palette{--field:#ff7777}#title{--field:#46d3ff}
+#precision{--field:#f5dc70}label[for=precision]{color:#f5dc70}#level{--field:#28e5ff}#mode{--field:#ffad33}#step{--field:#d78aff}#ticks{--field:#ff62c8}#max{--field:#50f59a}#count{--field:#ffe04d}#pages{--field:#629cff}#palette{--field:#ff7777}#title{--field:#46d3ff}
 label[for=level]{color:#28e5ff}label[for=mode]{color:#ffad33}label[for=step]{color:#d78aff}label[for=ticks]{color:#ff62c8}label[for=max]{color:#50f59a}label[for=count]{color:#ffe04d}label[for=pages]{color:#629cff}label[for=palette]{color:#ff7777}label[for=title]{color:#46d3ff}
 button{width:100%;padding:12px;margin-top:10px;border:2px solid var(--neon,#5ae9ac);border-radius:12px;background:linear-gradient(180deg,#111b28,#09111c);color:var(--text,#f4fbff);cursor:pointer;font-weight:700;letter-spacing:.2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 35%,transparent),0 0 10px color-mix(in srgb,var(--neon) 50%,transparent),0 0 20px color-mix(in srgb,var(--neon) 30%,transparent),inset 0 0 10px color-mix(in srgb,var(--neon) 18%,transparent),0 4px 0 color-mix(in srgb,var(--neon) 30%,#12202e);text-shadow:0 0 8px color-mix(in srgb,var(--neon) 55%,transparent);transition:transform .12s ease, box-shadow .2s ease, filter .2s ease}
 button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:active{transform:translateY(1px)}
@@ -43,10 +43,12 @@ button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5
   <option value="stepmystery">Find the missing step</option>
   <option value="blank">Blank number lines</option>
 </select>
+<label for="precision">Number type</label>
+<select id="precision"><option value="0">Whole numbers</option><option value="1">Tenths</option><option value="2">Hundredths</option><option value="3">Thousandths</option><option value="all">Whole numbers and decimals</option></select>
 <div class="triple">
   <div><label for="step">Step</label><select id="step"></select></div>
   <div><label for="ticks">Tick marks</label><select id="ticks"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option selected>11</option></select></div>
-  <div><label for="max">Maximum value</label><input id="max" type="number" min="10" value="1000"></div>
+  <div><label for="max">Maximum value</label><input id="max" type="text" inputmode="decimal" value="1000"></div>
 </div>
 <div id="mixedSteps" hidden><label>Steps to mix</label><div id="stepChoices" style="display:flex;flex-wrap:wrap;gap:6px"></div><p class="help">Select several steps. Compatible steps are used in random order.</p></div>
 <div class="pair">
@@ -62,7 +64,7 @@ button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5
 <label for="title">Title</label>
 <input id="title" value="Number lines" maxlength="60">
 <label class="check"><input type="checkbox" id="answer" checked> Separate answer key</label>
-<div class="help">Long ticks for numbers ending in 0, medium for 5, short otherwise.</div>
+<div class="help">At the selected precision, a final digit of 0 has a long tick, 5 a medium tick, and other digits a short tick.</div>
 <button class="green" id="generate">↻ Generate new worksheet</button>
 <button class="blue" id="pdf">↓ Download PDF</button>
 <button class="purple" id="print">Print worksheet</button>
@@ -72,7 +74,7 @@ button.green{--neon:#48f0a6;--text:#b9ffd8}button.blue{--neon:#47b8ff;--text:#c5
 <section class="preview">
 <div class="toolbar"><button class="orange" id="prev">←</button><span id="pageLabel"></span><button class="pink" id="next">→</button></div>
 <div id="preview"></div>
-<p class="note">Whole numbers for primary school.</p>
+<p class="note">Whole numbers and decimals to thousandths. Steps can be mixed.</p>
 </section>
 </main><section id="number-line-games" class="generator-related"><h2>Practise with number line games</h2><ul><li><a href="/en/fiches/le-defi-de-la-droite-graduee/">The number line challenge</a></li><li><a href="/en/fiches/la-droite-graduee-mystere/">The mystery number line</a></li><li><a href="/en/fiches/popeye-sur-la-ligne-graduee/">Popeye on the number line</a></li><li><a href="/en/fiches/la-droite-numerique-du-t-rex/">T-Rex number line worksheets (Grade 1)</a></li><li><a href="/en/fiches/les-42-droites-du-t-rex-anime/">42 animated T-Rex number line worksheets (Grade 1)</a></li></ul></section><section class="generator-related"><h2>Number lines</h2><p>Choose the settings, generate a worksheet and download the PDF with an optional answer key.</p><a href="/en/generators/">All generators</a></section>
 <script>
@@ -81,9 +83,26 @@ const palettes={multi:['#008ebd','#d32e96','#198d48','#d47811','#8251c8','#b38b0
 const levelCfg={CP:{max:100,steps:[1,2,5,10]},CE1:{max:1000,steps:[1,2,3,5,10,20,50,100]},CE2:{max:10000,steps:[1,2,5,10,25,50,100,500,1000]},CM1:{max:999999,steps:[1,2,5,10,25,50,100,500,1000,10000]},CM2:{max:999999999,steps:[1,2,5,10,25,50,100,500,1000,10000]}};
 let sheets=[], current=0;
 const rand=n=>Math.floor(Math.random()*n);
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+// All values and steps are exact integer thousandths, including whole numbers.
+const SCALE=1000, decimalSep=".";
+const decimalGroups={1:[100,200,300,400,500],2:[10,20,30,40,50],3:[1,2,3,4,5]};
+function digitsFor(step){return step%1000===0?0:step%100===0?1:step%10===0?2:3;}
+function fmt(n,d=digitsFor(n)){const whole=String(Math.floor(n/SCALE)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');return d?whole+decimalSep+String(n%SCALE).padStart(3,'0').slice(0,d):whole;}
+function maxText(n){return String(n/SCALE).replace('.',decimalSep);}
+function parseMax(s){const v=String(s).trim().replace(/\s/g,'').replace(',','.'); if(!/^(?:\d+(?:\.\d{0,3})?|\.\d{1,3})$/.test(v))return NaN; return Math.round(Number(v)*SCALE);}
 function colorAt(i, base){ if(base==='bw') return '#222222'; if(base==='match') return null; return palettes.multi[i%palettes.multi.length]; }
-function setStepOptions(){ const cfg=levelCfg[$('level').value]; $('max').value=cfg.max; $('max').max=cfg.max; const prev=$('step').value; $('step').replaceChildren(...cfg.steps.map(v=>new Option(v,v)),new Option('Mixed steps','mixed')); $('step').value=prev==='mixed'?'mixed':cfg.steps.includes(+prev)?String(prev):String(cfg.steps.includes(10)&&$('level').value!=='CP'?10:1); $('stepChoices').replaceChildren(...cfg.steps.map(v=>{const label=document.createElement('label'),input=document.createElement('input'); input.type='checkbox';input.value=v;input.checked=true;input.onchange=generate;label.className='check';label.style.margin='0';label.append(input,' '+v);return label;})); }
+function setStepOptions(resetPrecision=false){
+ const cfg=levelCfg[$('level').value], precision=$('precision').value, prev=$('step').value;
+ const whole=cfg.steps.map(v=>v*SCALE);
+ const available=precision==='all'?[...whole,...decimalGroups[1],...decimalGroups[2],...decimalGroups[3]]:precision==='0'?whole:decimalGroups[precision];
+ const defaults={'0':cfg.max,1:10,2:2,3:1,all:100};
+ $('max').value=maxText(Math.min(cfg.max,defaults[precision])*SCALE);
+ const previousChecks=new Map(Array.from($('stepChoices').querySelectorAll('input'),el=>[+el.value,el.checked]));
+ $('step').replaceChildren(...available.map(v=>new Option(fmt(v),String(v))),new Option("Mixed steps",'mixed'));
+ const defaultStep=precision==='0'?(whole.includes(10000)&&$('level').value!=='CP'?10000:1000):available[0];
+ $('step').value=resetPrecision?(precision==='all'?'mixed':String(defaultStep)):prev==='mixed'?'mixed':available.includes(+prev)?prev:String(defaultStep);
+ $('stepChoices').replaceChildren(...available.map(v=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=String(v);input.checked=previousChecks.has(v)?previousChecks.get(v):true;input.onchange=generate;label.className='check';label.style.margin='0';label.append(input,' '+fmt(v));return label;}));
+}
 function instruction(mode){ return mode==='complete'?'Fill in the missing numbers.': mode==='place'?'Place the numbers on the number line.': mode==='stepmystery'?'Find the step size.':'Complete the number line freely.'; }
 function pickStart(step,tickCount,max){ const span=step*(tickCount-1); return rand(Math.floor((max-span)/step)+1)*step; }
 function choose(arr,k){ let a=arr.slice(); let out=[]; while(out.length<k&&a.length){ out.push(a.splice(rand(a.length),1)[0]); } return out.sort((x,y)=>x-y); }
@@ -106,14 +125,16 @@ function buildExercise(cfg){ const tickCount=+$('ticks').value, step=cfg.step, m
 function generate(){
   const cfg={level:$('level').value,mode:$('mode').value,step:+$('step').value,palette:$('palette').value,title:$('title').value||'Number lines'};
   const p=Math.max(1,Math.min(20,Math.floor(+$('pages').value||1))), n=+$('count').value; $('pages').value=p;
-  cfg.max=Math.max(1,Math.min(levelCfg[cfg.level].max,Math.floor(+$('max').value||levelCfg[cfg.level].max))); $('max').value=cfg.max;
+  cfg.max=parseMax($('max').value);
+  if(!Number.isSafeInteger(cfg.max)||cfg.max<=0||cfg.max>levelCfg[cfg.level].max*SCALE){sheets=[];$('preview').replaceChildren();$('pageLabel').textContent='';for(const id of ['pdf','print','prev','next'])$(id).disabled=true;status("Enter a positive maximum with up to three decimal places, within the selected grade’s limit.",true);return;}
+  $('max').value=maxText(cfg.max);
   const mixed=$('step').value==='mixed'; $('mixedSteps').hidden=!mixed; const selected=mixed?Array.from($('stepChoices').querySelectorAll('input:checked'),el=>+el.value):[cfg.step]; const steps=selected.filter(v=>v>0&&v*(+$('ticks').value-1)<=cfg.max); const excluded=selected.filter(v=>!steps.includes(v));
   if(!steps.length){sheets=[]; $('preview').replaceChildren(); $('pageLabel').textContent='Incompatible settings'; for(let id of ['pdf','print','prev','next']) $(id).disabled=true; status('Select at least one step compatible with the maximum value and tick count.',true);return;}
   let all=[];
   let bag=[]; for(let i=0;i<p*n;i++){if(!bag.length)bag=choose(steps,steps.length).slice(); const step=bag.splice(rand(bag.length),1)[0]; all.push(buildExercise({mode:cfg.mode,baseColor:cfg.palette,max:cfg.max,step}));}
   sheets=Array.from({length:p},(_,i)=>({title:cfg.title,level:cfg.level,mode:cfg.mode,palette:cfg.palette,items:all.slice(i*n,(i+1)*n),page:i+1,total:p,answer:false}));
   if($('answer').checked && cfg.mode!=='blank') sheets.push(...sheets.map(s=>({...s,answer:true,page:s.page,total:s.total})));
-  current=0; $('pdf').disabled=$('print').disabled=false; render(); status(n*p+' exercise(s) generated'+($('answer').checked&&cfg.mode!=='blank'?' + answer keys':'')+(mixed?' • Steps: '+steps.join(', '):'')+(excluded.length?' • Incompatible steps omitted: '+excluded.join(', '):''));
+  current=0; $('pdf').disabled=$('print').disabled=false; render(); status(n*p+' exercise(s) generated'+($('answer').checked&&cfg.mode!=='blank'?' + answer keys':'')+(mixed?' • Steps: '+steps.map(v=>fmt(v)).join(' ; '):'')+(excluded.length?' • Incompatible steps omitted: '+excluded.map(v=>fmt(v)).join(' ; '):''));
 }
 function status(msg,err=false){ $('status').textContent=msg; $('status').className=err?'error':''; }
 function scene(s){
@@ -127,21 +148,22 @@ function scene(s){
     const base=ex.baseColor==='bw'?'#222222':palettes.multi[[0,2,3,4,1,5][idx%6]];
     circle(x+3.5,y+5,4.4,base,.4); centered(x+3.5,y+6.6,idx+1,4.2,false);
     const compact=h<40, yLine=y+(ex.mode==='complete'?(compact?18:25):17), x1=x+12, x2=x+w-12, tickCount=ex.values.length, gap=(x2-x1)/(tickCount-1);
-    const bw=Math.min(25,gap*(ex.boxes.some((v,i)=>i>0&&v-ex.boxes[i-1]<2)?0.9:1.48)-1), size=Math.min(5.5,(gap-1.5)/(Math.max(...ex.values.map(v=>fmt(v).length))*.56));
+    const digits=digitsFor(ex.step), tickScale=10**(3-digits), label=v=>fmt(v,digits);
+    const bw=Math.min(25,gap*(ex.boxes.some((v,i)=>i>0&&v-ex.boxes[i-1]<2)?0.9:1.48)-1), size=Math.min(5.5,(gap-1.5)/(Math.max(...ex.values.map(v=>label(v).length))*.56));
     line(x1,yLine,x2+10,yLine,base,.7);line(x2+6,yLine-2.6,x2+10,yLine,base,.7);line(x2+6,yLine+2.6,x2+10,yLine,base,.7);
-    if(ex.mode==='place') text(x+11,y+4,'Place: '+ex.targets.map(fmt).join(' ; '),3.7,true);
-    if(ex.mode==='stepmystery') text(x+11,y+4,s.answer?'Step = '+fmt(ex.step):'Step = ................',3.7,true);
+    if(ex.mode==='place') text(x+11,y+4,'Place: '+ex.targets.map(label).join(' ; '),3.7,true);
+    if(ex.mode==='stepmystery') text(x+11,y+4,s.answer?'Step = '+label(ex.step):'Step = ................',3.7,true);
     for(let i=0;i<tickCount;i++){
-      const xx=x1+gap*i,val=ex.values[i],unit=val%10,tickH=unit===0?8:unit===5?5.8:3.6;
+      const xx=x1+gap*i,val=ex.values[i],unit=(val/tickScale)%10,tickH=unit===0?8:unit===5?5.8:3.6;
       line(xx,yLine-tickH/2,xx,yLine+tickH/2,base,unit===0?.46:unit===5?.35:.23);
       if(ex.mode==='blank')continue;
-      if(ex.show.includes(i)) centered(xx,yLine+9,fmt(val),size,true);
+      if(ex.show.includes(i)) centered(xx,yLine+9,label(val),size,true);
       if(ex.mode==='complete'&&ex.boxes.includes(i)){
         const col=ex.baseColor==='multi'?palettes.multi[(idx+i)%6]:base;
-        rect(xx-bw/2,yLine-(compact?17:23),bw,compact?9:13,col,.65); line(xx,yLine-(compact?8:10),xx,yLine-tickH/2,base,.5); if(s.answer)centered(xx,yLine-(compact?10:14),fmt(val),Math.min(size,compact?4.5:5.5),true,'#17633a');
+        rect(xx-bw/2,yLine-(compact?17:23),bw,compact?9:13,col,.65); line(xx,yLine-(compact?8:10),xx,yLine-tickH/2,base,.5); if(s.answer)centered(xx,yLine-(compact?10:14),label(val),Math.min(size,compact?4.5:5.5,(bw-1.6)/(label(val).length*.56)),true,'#17633a');
       }
       if(ex.mode==='place'&&s.answer&&ex.targets.includes(val)){
-        circle(xx,yLine,1.15,base,.25,base); centered(xx,yLine+9,fmt(val),size,true,'#17633a');
+        circle(xx,yLine,1.15,base,.25,base); centered(xx,yLine+9,label(val),size,true,'#17633a');
       }
     }
   }
@@ -189,6 +211,7 @@ function pdfBytes(){
   return new TextEncoder().encode(out);
 }
 $('level').onchange=()=>{ setStepOptions(); generate(); };
+$('precision').onchange=()=>{ setStepOptions(true); generate(); };
 for(let id of ['mode','step','ticks','max','count','pages','palette','title','answer']) $(id).onchange=generate;
 $('generate').onclick=generate; $('prev').onclick=()=>{ if(current>0){ current--; render(); } }; $('next').onclick=()=>{ if(current<sheets.length-1){ current++; render(); } };
 $('pdf').onclick=()=>{ let url=URL.createObjectURL(new Blob([pdfBytes()],{type:'application/pdf'})); let a=document.createElement('a'); a.href=url; a.download='mission-droites-graduees-'+$('level').value.toLowerCase()+'.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000); };
