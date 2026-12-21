@@ -1,27 +1,269 @@
 <!doctype html>
-<html lang="es" translate="no"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow">
-<title>Cálculo mental — Periodo 1 — Juegos de matemáticas</title>
-<link rel="canonical" href="https://bleja972.github.io/es/games/calcul-mental-periode-1/">
-<meta name="description" content="Juego interactivo de matemáticas en español, con los mismos gráficos, animaciones y efectos de sonido que la versión francesa.">
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculo mental de 2.º de primaria – Periodo 1</title>
+<meta name="description" content="Repasa siete competencias de cálculo mental: dobles, casi dobles, complementos a 10, decenas, sumas menores que 10, paso por 10 y restas de 10.">
+<link rel="stylesheet" href="/jeux/calcul-mental-periode-2/jouer/orbite.css?v=4">
+<script defer data-numeric-pad data-game-numeric-pad data-numeric-pad-theme="orbite" src="/assets/pave-numerique.js?v=20261111-tactile"></script>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font:16px Arial,Helvetica,sans-serif;background:#030817;color:#f1f5ff}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 14px;background:linear-gradient(120deg,#111c36,#1c2d54);border-bottom:1px solid #526da0}
-h1{margin:0;font-size:clamp(15px,2vw,19px);color:#ffe66a}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{padding:7px 12px;background:#20345d;border:1px solid #637fb5;border-radius:11px;color:#ffe66a;font-weight:700;text-decoration:none}
-main{height:calc(100dvh - 58px);min-height:460px}
-iframe{display:block;width:100%;height:100%;border:0;background:#040c1a}
-#translation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){header{padding:6px 10px;gap:5px}h1{font-size:15px}nav a{font-size:12px;padding:6px 9px}main{height:calc(100dvh - 82px)}}
+  .blog-nav { display: flex; justify-content: center; padding: 10px 14px; }
+  .blog-nav a {
+    padding: 9px 15px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: #102c42db;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 750;
+  }
+  .blog-nav a:hover { border-color: #9be8ff; }
+  .skill-card { color: var(--ink); text-align: left; }
+  .skill-card strong { color: var(--neon); font-size: 1.04rem; }
+  .skill-card span { color: var(--muted); line-height: 1.35; font-size: .92rem; }
+  .game-header { border-bottom: 1px solid var(--edge); padding: 16px 14px 0; }
+  .game-header .topbar { padding-inline: 0; }
+  .box strong { white-space: nowrap; }
+  .box:has(.timer.running) { border-color: #ffe08b; }
+  .box:has(.timer.done) { border-color: #ff858a; background: #40222c; }
+  .calc input { flex-basis: 3.1em; width: 3.1em; }
+  .calc input:focus { border-color: var(--focus); }
+  .actions { margin-top: 15px; }
+  .actions button:disabled { opacity: .6; cursor: default; }
+  .feedback:empty { min-height: 0; padding: 0; }
+  .answer-feedback {
+    margin-top: 3px;
+    color: var(--muted);
+    font: 700 .8rem/1.2 system-ui, sans-serif;
+    text-shadow: none;
+  }
+  .answer-feedback.good { color: var(--green); }
+  .answer-feedback.bad { color: var(--red); }
 </style>
-<script defer src="/assets/traducciones/numeracion-mental-es.js?v=es-export-20261205-p1"></script>
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head><body class="mission-unified mission-frame">
-<header><h1>Cálculo mental — Periodo 1</h1><nav><a href="/es/">← Juegos en español</a><a href="/calcul_mental_P1_/?v=correction" lang="fr">Versión francesa</a></nav></header>
-<p id="translation-status" aria-live="polite">Cargando el juego en español…</p>
-<main><iframe id="translated-game" title="Cálculo mental — Periodo 1" src="/calcul_mental_P1_/?v=correction" allow="autoplay; fullscreen" loading="eager"></iframe></main>
+<script defer src="/assets/affichage-horizontal.js?v=term1-orbit"></script>
+<link rel="canonical" href="https://bleja972.github.io/es/games/calcul-mental-periode-1/">
+<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="mission-unified mission-period">
+<nav class="blog-nav" aria-label="Todos los juegos"><a href="/es/" target="_top">Ver todos los juegos</a></nav>
+
+<div class="app">
+<section id="menuPage" class="shell">
+<header>
+<div class="brand">Pequeños retos de 2.º de primaria</div>
+<h1>Cálculo mental <span>— Periodo 1</span></h1>
+<p class="sub">Elige una competencia. Cada serie contiene <strong>15 operaciones</strong> y dura <strong>3 minutos</strong>.</p>
+<p class="startnote"><strong>El cronómetro empieza cuando escribes tu primera respuesta.</strong></p>
+</header>
+<div class="menuview exercise-menu" id="skillsMenu">
+<button class="skill-card" data-accent="cyan" data-skill="1"><strong>Dobles</strong><span>Recuerda los dobles.</span></button>
+<button class="skill-card" data-accent="mint" data-skill="2"><strong>Casi dobles</strong><span>Utiliza los dobles para calcular los casi dobles.</span></button>
+<button class="skill-card" data-accent="violet" data-skill="3"><strong>Complementos a 10</strong><span>Encuentra el número que falta para llegar a 10.</span></button>
+<button class="skill-card" data-accent="amber" data-skill="4"><strong>Decenas completas</strong><span>Suma o resta múltiplos de 10.</span></button>
+<button class="skill-card" data-accent="cyan" data-skill="5"><strong>Sumas con resultado menor que 10</strong><span>Calcula o encuentra el número que falta.</span></button>
+<button class="skill-card" data-accent="mint" data-skill="6"><strong>Sumas pasando por 10</strong><span>Utiliza el 10 como paso intermedio al sumar.</span></button>
+<button class="skill-card" data-accent="violet" data-skill="7"><strong>Restar de 10</strong><span>Resta un número a 10.</span></button>
+</div>
+</section>
+<section id="gamePage" class="shell hidden">
+<div class="game-header">
+  <div class="brand">Cálculo mental — Periodo 1</div>
+  <h2 class="exercise-title" id="gameTitle"></h2>
+  <div class="topbar">
+    <div class="box">Operaciones<strong>15</strong></div>
+    <div class="box">Cronómetro<strong class="timer" id="timer">3:00</strong></div>
+    <div class="box">Puntuación<strong id="scoreBadge">—</strong></div>
+  </div>
+</div>
+<div class="content">
+  <p class="notice" id="roundInfo">Completa las 15 operaciones y pulsa Comprobar.</p>
+  <div class="grid" id="calcGrid"></div>
+  <div class="actions">
+    <button class="check" id="checkBtn">Comprobar</button>
+    <button id="newBtn">Nueva serie</button>
+    <button id="menuBtn">Volver al menú</button>
+  </div>
+  <div class="feedback" id="result" aria-live="polite"></div>
+</div>
+</section>
+</div>
+<script>
+const SKILLS={1:{title:"Dobles"},2:{title:"Casi dobles"},3:{title:"Complementos a 10"},4:{title:"Sumar o restar decenas"},5:{title:"Sumas con resultado menor que 10"},6:{title:"Sumar pasando por 10"},7:{title:"Restar de 10"}};
+let currentSkill=null,exercises=[],started=false,ended=false,remaining=180,timerId=null;
+const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),gameTitle=document.getElementById('gameTitle'),grid=document.getElementById('calcGrid'),timerEl=document.getElementById('timer'),scoreBadge=document.getElementById('scoreBadge'),result=document.getElementById('result');
+const roundInfo=document.getElementById('roundInfo');
+const checkBtn=document.getElementById('checkBtn');
+
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}function choice(a){return a[Math.floor(Math.random()*a.length)]}function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function keyOf(e){return e.text+'='+e.answer}
+function generateOne(skill){
+if(skill===1){const a=randInt(1,10);return{text:`${a} + ${a}`,answer:a+a}}
+if(skill===2){const a=randInt(1,9);let b=a+(Math.random()<.5?-1:1);if(b<1)b=a+1;if(b>10)b=a-1;return Math.random()<.5?{text:`${a} + ${b}`,answer:a+b}:{text:`${b} + ${a}`,answer:a+b}}
+if(skill===3){const a=randInt(1,9),b=10-a,t=randInt(1,3);if(t===1)return{text:`${a} + □ = 10`,answer:b};if(t===2)return{text:`□ + ${b} = 10`,answer:a};return{text:`10 = ${a} + □`,answer:b}}
+if(skill===4){const n=randInt(10,89);if(Math.random()<.55){const t=choice([10,20,30,40,50]);return{text:`${n} + ${t}`,answer:n+t}}const opts=[10,20,30,40,50].filter(x=>x<=Math.floor(n/10)*10);const t=choice(opts.length?opts:[10]);return{text:`${n} − ${t}`,answer:n-t}}
+if(skill===5){const a=randInt(0,8),b=randInt(0,9-a),sum=a+b,t=randInt(1,3);if(t===1)return{text:`${a} + ${b}`,answer:sum};if(t===2)return{text:`${a} + □ = ${sum}`,answer:b};return{text:`${sum} = □ + ${b}`,answer:a}}
+if(skill===6){let a,b;do{a=randInt(4,9);b=randInt(2,9)}while(a+b<=10||a+b>18);return{text:`${a} + ${b}`,answer:a+b}}
+const a=randInt(0,10);return{text:`10 − ${a}`,answer:10-a}}
+function generateBatch(skill){
+  const arr=[],seen=new Set();
+  let guard=0;
+  while(arr.length<5 && guard<1000){
+    guard++;
+    const ex=generateOne(skill),k=keyOf(ex);
+    if(!seen.has(k)){seen.add(k);arr.push(ex)}
+  }
+  return shuffle(arr);
+}
+function generateExercises(skill){
+  return [...generateBatch(skill),...generateBatch(skill),...generateBatch(skill)];
+}
+function stopTimer(){
+  clearInterval(timerId);
+  timerId=null;
+  timerEl.classList.remove('running');
+}
+function resetTimer(){
+  stopTimer();
+  started=false;
+  ended=false;
+  remaining=180;
+  timerEl.textContent='3:00';
+  timerEl.classList.remove('done');
+}
+function updateTimer(){timerEl.textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}
+function startTimer(){
+  if(started||ended)return;
+  started=true;
+  timerEl.classList.add('running');
+  timerId=setInterval(()=>{
+    remaining--;
+    updateTimer();
+    if(remaining===0)endRound(true);
+  },1000);
+}
+function renderGame(){
+  resetTimer();
+  scoreBadge.textContent='—';
+  result.textContent='';
+  roundInfo.textContent='Completa las 15 operaciones y pulsa Comprobar.';
+  checkBtn.disabled=false;
+  exercises=generateExercises(currentSkill);
+  gameTitle.textContent=SKILLS[currentSkill].title;
+  grid.replaceChildren();
+
+  exercises.forEach((ex,i)=>{
+    const card=document.createElement('div');
+    card.className='calc answer-entry';
+    const row=document.createElement('div');
+    row.className='equation-row';
+    const equation=ex.text.includes('□') ? ex.text : `${ex.text} = □`;
+    const terms=equation.match(/\d+|[+=−□]/g);
+    // Leave room for the answer and keep every symbol on the same line.
+    const rowWidth=terms.reduce((width,term)=>{
+      if(term==='□') return width+3.1;
+      return width+(/^\d/.test(term) ? term.length*.79 : .86);
+    },(terms.length-1)*.17+.12);
+    row.style.setProperty('--equation-width',String(rowWidth));
+
+    for(const term of terms){
+      if(term==='□'){
+        const input=document.createElement('input');
+        input.className='answer';
+        input.inputMode='numeric';
+        input.autocomplete='off';
+        input.setAttribute('aria-label',`Respuesta ${i+1}: ${equation.replace('□','…')}`);
+        row.appendChild(input);
+      }else{
+        const span=document.createElement('span');
+        span.textContent=term;
+        if(/^\d/.test(term)) span.className='operand';
+        row.appendChild(span);
+      }
+    }
+    card.appendChild(row);
+    grid.appendChild(card);
+  });
+
+  const inputs=[...grid.querySelectorAll('.answer')];
+  inputs.forEach((input,index)=>{
+    input.addEventListener('input',()=>{
+      if(input.value.trim()!=='')startTimer();
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key!=='Enter')return;
+      event.preventDefault();
+      const next=inputs[index+1] || checkBtn;
+      next.focus();
+    });
+  });
+  inputs[0]?.focus();
+}
+function endRound(fromTimer=false){
+  if(ended)return;
+  ended=true;
+  stopTimer();
+  checkBtn.disabled=true;
+  if(fromTimer)timerEl.classList.add('done');
+
+  let score=0;
+  grid.querySelectorAll('.answer').forEach((input,index)=>{
+    const value=input.value.trim();
+    const feedback=document.createElement('span');
+    feedback.className='answer-feedback';
+
+    if(value===''){
+      feedback.textContent='Sin respuesta';
+    }else if(Number(value)===exercises[index].answer){
+      score++;
+      input.classList.add('good');
+      feedback.classList.add('good');
+      feedback.textContent='✓ Correcto';
+    }else{
+      input.classList.add('bad');
+      input.setAttribute('aria-invalid','true');
+      feedback.classList.add('bad');
+      feedback.textContent='✗ Incorrecto';
+    }
+    feedback.id=`answer-feedback-${index+1}`;
+    input.setAttribute('aria-describedby',feedback.id);
+    input.closest('.calc').appendChild(feedback);
+    input.disabled=true;
+  });
+  scoreBadge.textContent=`${score} / 15`;
+  result.textContent=fromTimer
+    ? `¡Se acabó el tiempo! Puntuación: ${score} / 15.`
+    : `Serie terminada: ${score} / 15.`;
+  roundInfo.textContent='La serie ha terminado.';
+}
+function openSkill(skill){
+  currentSkill=Number(skill);
+  menuPage.classList.add('hidden');
+  gamePage.classList.remove('hidden');
+  renderGame();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-skill]').forEach(button=>{
+  button.addEventListener('click',()=>openSkill(button.dataset.skill));
+});
+checkBtn.addEventListener('click',()=>{
+  endRound();
+  requestAnimationFrame(()=>result.scrollIntoView({block:'nearest'}));
+});
+document.getElementById('newBtn').addEventListener('click',()=>{
+  renderGame();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById('newBtn').className;pdfExport.textContent="Exportar los cálculos en PDF";pdfExport.onclick=()=>window.exportCalculCE1(SKILLS[currentSkill].title,exercises.map(x=>x.text.includes('□')?x.text.replace(/□/g,'_'):x.text.includes('_')?x.text:x.text+' = _'),{lang:"es"});document.getElementById('newBtn').after(pdfExport);
+
+document.getElementById('menuBtn').addEventListener('click',()=>{
+  stopTimer();
+  gamePage.classList.add('hidden');
+  menuPage.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
 
 <div class="translated-worksheet" style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/calcul-mental-ce1-periode-1-es.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">PDF para imprimir</a></div>
-</body></html>
+</body>
+</html>

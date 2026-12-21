@@ -475,7 +475,7 @@ speakButton.addEventListener('click', () => {
 });
 soundButton.addEventListener('click', () => {
   muted = !muted;
-  soundButton.textContent = muted ? '♫ Sonidos: OFF' : '♫ Sonidos: ON';
+  soundButton.textContent = muted ? '♫ Sonidos desactivados' : '♫ Sonidos activados';
   soundButton.setAttribute('aria-pressed', String(!muted));
   if (!muted) playSound('tap');
 });
