@@ -234,7 +234,7 @@ async function throwZeroAway(){
   const image=$('zeroTrashGif');
   stage.classList.remove('hidden');
   image.src=staticTrashImage; // Poubelle fixe, aucun second zéro dans l'image.
-  setNotice("¡El innecesario cero de los cientos va a la papelera!");
+  setNotice("¡El cero inicial de las centenas no es necesario: elimínalo!");
   await pause(180);
   if(source && source.value.trim()==='0'){
     const a=source.getBoundingClientRect();
@@ -289,7 +289,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(adjustTableHeight));
 function posedSubtraction(a,b){
   const digits=n=>String(n).padStart(3,' ').split('');
   const first=digits(a),second=digits(b), places=['h','t','u'];
-  let out="<div class=\"vertical-operation\" role=\"img\" aria-label=\"Column subtraction: "+a+" minus "+b+'">';
+  let out="<div class=\"vertical-operation\" role=\"img\" aria-label=\"Resta en columna: "+a+" menos "+b+'">';
   first.forEach((d,i)=>{
     const p=places[i];
     out+='<div class="opcell" id="top-'+p+'" style="grid-column:'+(i+2)+';grid-row:1">'
@@ -356,7 +356,7 @@ function enableSelection(place){
     el.style.cursor=selected?'default':'pointer';
     el.tabIndex=selected?-1:0;
     el.setAttribute('role','button');
-    el.setAttribute('aria-label', "Eliminar "+(place==='u'?"una unidad":place==='t'?"once":"cien"));
+    el.setAttribute('aria-label', "Eliminar "+(place==='u'?"una unidad":place==='t'?"una decena":"una centena"));
     // Identical click handling for hundreds, tens, and units.
     el.onclick=()=>removePiece(place,el);
     el.onkeydown=e=>{
@@ -370,14 +370,14 @@ function removePiece(place,el){
   el.classList.add('crossed');el.classList.remove('removable');el.tabIndex=-1;
   removed[place]++;
   const left=remainingToRemove[place]-removed[place];
-  setNotice(left?`Sigue adelante: otro ${left} ${place==='u'?"uno(s)":place==='t'?"diez (s)":"cien(s)"} para tachar.`:"¡Bien hecho! Todos los bloques a quitar están tachados. Completar el cálculo horizontal.");
+  setNotice(left?`Sigue: quedan ${left} ${place==='u'?(left===1?'unidad':'unidades'):place==='t'?(left===1?'decena':'decenas'):(left===1?'centena':'centenas')} por tachar.`:"¡Muy bien! Ya has tachado todos los bloques necesarios. Completa el cálculo en línea.");
 }
 function beginRemoval(place){
   remainingToRemove[place]=current.sub[place];
   removed[place]=0;
   enableSelection(place);
-  if(remainingToRemove[place]===0)setNotice("Nada que quitar en esta columna: completar el cálculo horizontal.");
-  else setNotice(`Haga clic en ${remainingToRemove[place]} ${place==='u'?"uno(s)":place==='t'?"diez (s)":"cien(s)"} para tacharlos, y luego completar el cálculo.`);
+  if(remainingToRemove[place]===0)setNotice("No hay nada que quitar en esta columna: completa el cálculo en línea.");
+  else setNotice(`Tacha ${remainingToRemove[place]} ${place==='u'?'unidad(es)':place==='t'?'decena(s)':'centena(s)'} y después completa el cálculo.`);
 }
 function numToCounts(n){return {h:Math.floor(n/100),t:Math.floor(n/10)%10,u:n%10};}
 function genGames(){
@@ -579,13 +579,13 @@ async function breakHundred(){
 async function checkUnits(){
   if(locked || phase!=='units') return;
   if(needBreakTen()){prepareUnits();return;}
-  if(removed.u<current.sub.u){setNotice("Primero tacha todos unidades hay que quitar.");return;}
+  if(removed.u<current.sub.u){setNotice("Primero tacha todas las unidades que debes quitar.");return;}
   const v=$('unitsResult').value.trim();
   const expected=current.minuend.u - current.sub.u;
-  if(!/^\d{1,2}$/.test(v)){setNotice("Escriba la respuesta para unidades."); return;}
-  if(Number(v)!==expected){setNotice("Esa no es la respuesta correcta para unidades lo hacen."); return;}
+  if(!/^\d{1,2}$/.test(v)){setNotice("Escribe el resultado de las unidades."); return;}
+  if(Number(v)!==expected){setNotice("El resultado de las unidades no es correcto."); return;}
   locked=true; $('unitsResult').disabled=true; $('checkUnits').disabled=true;
-  setNotice("Escribo un dígito en el cálculo de la columna.");
+  setNotice("Escribe la cifra en la resta en columna.");
   await writeResultDigit('u', expected);
   locked=false;
   prepareTens();
@@ -595,7 +595,7 @@ async function checkTens(){
   if(locked) return;
   if(phase!=="Decenas"){
     if(phase==='breakHundred') setNotice("Primero cambia una centena por 10 decenas.");
-    else setNotice("En primer lugar terminar de calcular unidades.");
+    else setNotice("Primero termina de calcular las unidades.");
     return;
   }
   if(needBreakHundred()){prepareTens();return;}
@@ -632,16 +632,16 @@ async function checkTens(){
 }
 async function checkHundreds(){
   if(locked || phase!=="Centenas") return;
-  if(removed.h<current.sub.h){setNotice(`Tacha otro. ${current.sub.h-removed.h} verde cien (s) antes de comprobar.`); enableSelection('h');return;}
+  if(removed.h<current.sub.h){setNotice(`Tacha ${current.sub.h-removed.h} centena(s) verde(s) más antes de comprobar.`); enableSelection('h');return;}
   const v=$('hundredsResult').value.trim();
   const expected=current.minuend.h - current.sub.h;
-  if(!/^\d{1,2}$/.test(v)){setNotice("Escriba la respuesta para los cientos, incluso si es 0."); return;}
-  if(Number(v)!==expected){setNotice("Esa no es la respuesta correcta para los cientos."); return;}
+  if(!/^\d{1,2}$/.test(v)){setNotice("Escribe el resultado de las centenas, aunque sea 0."); return;}
+  if(Number(v)!==expected){setNotice("El resultado de las centenas no es correcto."); return;}
   locked=true; $('hundredsResult').disabled=true; $('checkHundreds').disabled=true;
-  setNotice("Escribo los cientos de dígitos en el cálculo de columna.");
+  setNotice("Escribe la cifra de las centenas en la resta en columna.");
   await writeResultDigit('h', expected);
   if(expected===0){
-    setNotice("0 cientos: este cero es innecesario al principio de la respuesta.");
+    setNotice("0 centenas: este cero inicial es innecesario.");
     await throwZeroAway();
   }
   phase='final'; locked=false;
@@ -650,11 +650,11 @@ async function checkHundreds(){
 }
 async function verify(){
   if(locked) return;
-  if(phase!=='final'){setNotice("En primer lugar complete cada cálculo de columna."); return;}
+  if(phase!=='final'){setNotice("Primero completa el cálculo de cada columna."); return;}
   const answer=$('finalAnswer').value.trim();
-  if(!/^\d{1,3}$/.test(answer)){setNotice("Escriba la respuesta completa en el cuadro."); return;}
+  if(!/^\d{1,3}$/.test(answer)){setNotice("Escribe la respuesta completa en la casilla."); return;}
   const val=Number(answer);
-  if(val!==current.result){setNotice("Intenta de nuevo. Mira las respuestas en cada columna."); return;}
+  if(val!==current.result){setNotice("Inténtalo de nuevo. Observa los resultados de cada columna."); return;}
   locked=true;
   // Aucun second trajet du zéro lors de la vérification finale.
   if(/^0\d/.test(answer)) $('finalAnswer').value=String(val);
@@ -664,10 +664,10 @@ async function verify(){
   if(index<8) render(); else finish();
 }
 function finish(){
-  $('progress').textContent="Juego completo"; $('operation').textContent="¡Muy bien!"; $('end').classList.remove('hidden');
+  $('progress').textContent="Partida terminada"; $('operation').textContent="¡Muy bien!"; $('end').classList.remove('hidden');
   $('end').textContent=`¡Has resuelto ${score} de 8 restas (${Math.round(score/8*100)} %)!`;
   $("answer").classList.add('hidden'); show('stepUnits',false); show('stepTens',false); show('stepHundreds',false); show('breakTen',false); show('breakHundred',false);
-  setNotice("Haga clic en Nuevo juego para jugar de nuevo.");
+  setNotice("Pulsa Nueva partida para volver a jugar.");
 }
 function restart(){show('zeroTrash',false);games=genGames(); index=0; score=0; $("answer").classList.remove('hidden'); render();}
 ['unitsResult','tensResult','hundredsResult','finalAnswer'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,Number(e.target.maxLength)>0?Number(e.target.maxLength):2)}));
