@@ -73,6 +73,26 @@
     #home-generators .gen-item img{display:block;visibility:visible;opacity:1;max-width:42%;object-fit:contain;background:#fff}
     @media(max-width:700px){#home-generators .gen-grid{grid-template-columns:1fr}}
   </style>
+<style>
+    /* Accès immédiat à la recherche depuis l'en-tête de l'accueil. */
+    .home-header-start{display:flex;align-items:center;gap:12px;min-width:0}
+    .home-search-link{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:2px solid #9de8ff;border-radius:8px;background:linear-gradient(180deg,#2767b3,#164481);color:#fff;font-weight:800;font-size:.95rem;white-space:nowrap;text-decoration:none;box-shadow:0 0 12px #42c8ff55,0 3px #0a1831}
+    .home-search-link .icon{width:20px;height:20px;flex:none}
+    .home-search-link:hover{background:#2c75c6;color:#fff}
+    .home-search-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(max-width:1100px){
+      .home-search-header{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding-top:8px;row-gap:8px}
+      .home-search-header .language-links{grid-row:1;grid-column:2}
+      .home-search-header .top-nav{grid-row:2;grid-column:1/-1;justify-content:center;flex-wrap:wrap;padding-block:6px 12px}
+    }
+    @media(max-width:560px){
+      .home-search-header{grid-template-columns:minmax(0,1fr)}
+      .home-search-header .home-header-start{grid-row:1;grid-column:1;gap:8px;flex-wrap:wrap}
+      .home-search-header .language-links{grid-row:2;grid-column:1;justify-self:start}
+      .home-search-header .top-nav{grid-row:3;grid-column:1;justify-content:flex-start;gap:6px}
+      .home-search-link{padding-inline:10px;font-size:.9rem}
+    }
+  </style>
 </head>
 <body class="site-home">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,11 +108,17 @@
   </svg>
   <a class="skip-link" href="/catalogue/#catalogue">Aller au catalogue</a>
   <header class="site-header" id="haut">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Jeux éducatifs, accueil">
-        <img src="/assets/accueil-arcade/logo.svg" width="42" height="42" alt="">
-        <span>Jeux éducatifs</span>
-      </a>
+    <div class="wrap header-inner home-search-header">
+      <div class="home-header-start">
+        <a class="brand" href="/" aria-label="Jeux éducatifs, accueil">
+          <img src="/assets/accueil-arcade/logo.svg" width="42" height="42" alt="">
+          <span>Jeux éducatifs</span>
+        </a>
+        <a class="home-search-link" href="/catalogue/#search" aria-label="Rechercher un jeu dans le catalogue">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span>Recherche</span>
+        </a>
+      </div>
       <nav class="top-nav" aria-label="Navigation principale">
         <a href="/catalogue/#catalogue" data-all-classes>Les jeux</a>
         <a href="/ressources-a-imprimer/">À imprimer</a>

@@ -555,6 +555,10 @@ function activateCatalogue(source) {
   if (weekly.length) $('#weekly-grid').innerHTML = weekly.map(game => card(game, true)).join('');
   render();
   $('#catalogue').classList.add('catalogue-ready');
+  if (location.hash === '#search') {
+    search.scrollIntoView({ block: 'center' });
+    search.focus({ preventScroll: true });
+  }
   $('#catalogue-availability').hidden = true;
   if (isEnglish && ['#calculs', '#numeration', '#problemes', '#cp', '#ce2', '#francais', '#maths'].includes(location.hash)) {
     history.replaceState(null, '', getLink(state, '#catalogue'));
