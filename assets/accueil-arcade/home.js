@@ -15,6 +15,7 @@ function playHref(id, href) {
   if (id === 'mission-listes-ce1') return '/jeux/mission-listes-ce1/';
   if (/^mission-geometrie-expert-cm1(?:-en|-es|-zh)?$/.test(id)) return '/' + id + '.html';
   const target = new URL(href, location.href);
+  if (target.origin === location.origin && /^\/(?:en\/games\/(?:addition|subtraction)-mission-8-18-28-up-to-999|es\/games\/mision-(?:sumar|restar)-8-18-28-hasta-999)\/?$/.test(target.pathname)) return target.pathname + target.search + target.hash;
   if (/^(?:en-)?(?:grille-mystere|le-compte-est-bon)-ce[12]$/.test(id) && target.origin === location.origin) return target.pathname + target.search + target.hash;
   if (target.origin === location.origin && /^\/jeux\/mission-calcul-(?:ce2-periode|cm1-livret)-[1-5]\/?$/.test(target.pathname)) return target.pathname + target.search + target.hash;
   if (target.pathname.startsWith('/jouer/') || ((isEnglish || isSpanish || isChinese) && target.origin !== location.origin)) return href;
