@@ -1,17 +1,212 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nombres pairs et impairs CE1 : Bulles de corail</title><meta name="description" content="Repère les nombres pairs et impairs inférieurs à 100 dans des bulles sous-marines. Deux niveaux, coraux animés et classement des meilleurs scores sur cet appareil."><link rel="canonical" href="https://bleja972.github.io/jeux/bulles-de-corail-pairs-impairs/"><style id="decouvrir-autre-jeu-style">.decouvrir-autre-jeu{margin:20px 0 8px;padding:16px;border:2px solid #cde9dc;border-radius:16px;background:#f0faf3;color:#163f31;text-align:center;font-family:Arial,sans-serif}.decouvrir-autre-jeu strong{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}.decouvrir-autre-jeu span{display:block;font-size:15px;margin-bottom:11px}.decouvrir-autre-jeu a{display:inline-block;background:#f9bb3d!important;color:#332300!important;border:2px solid #b97b10;border-radius:11px;padding:10px 15px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #ac750f}.decouvrir-autre-jeu a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}[data-end]>.panel{max-height:95%;overflow-y:auto}</style><script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script></head><body style="margin:0;background:#08758d"><div class="horizontal-tools"><button id="horizontal-toggle" type="button" aria-pressed="false">↻ Affichage horizontal</button><p id="horizontal-status" role="status" aria-live="polite" hidden></p></div><div id="reef-parity-douce-v6">
 <style>
-@scope (#reef-parity-douce-v6){
-:scope{position:relative;display:block;font:16px/1.45 Arial,sans-serif;color:#eaffff;background:#032e43;border-radius:22px;overflow:hidden;max-width:1024px;margin:auto}*{box-sizing:border-box}[hidden]{display:none!important}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #ffdb74;outline-offset:3px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#06394e;flex-wrap:wrap}.brand{font-size:23px;font-weight:700;letter-spacing:-.5px}.stats{display:flex;gap:18px;align-items:center;font-variant-numeric:tabular-nums}.stats span{display:block;font-size:12px;color:#b5e1e5}.stats strong{font-size:19px}.smallbtn{border:1px solid #7ab9c8;background:#0c4c61;color:#fff;border-radius:10px;padding:9px 14px}.ocean{height:580px;position:relative;overflow:hidden;background:#08758d url('/assets/bulles-corail/recif.webp') center/cover}.water-shade{position:absolute;inset:0;background:linear-gradient(#003c4b00,#00273516 50%,#00253655);pointer-events:none}.surface{position:absolute;top:36px;left:0;right:0;height:12px;background:linear-gradient(transparent,#d3ffffb0,transparent);box-shadow:0 0 20px #c5ffff88;pointer-events:none}.surface-label{position:absolute;top:9px;left:16px;font-size:12px;color:#fff;text-shadow:0 2px 4px #00313d;letter-spacing:2px}.mission{position:absolute;top:58px;left:50%;transform:translateX(-50%);padding:8px 20px;border-radius:30px;background:#033345dc;color:#fff;font-weight:700;white-space:nowrap;pointer-events:none;z-index:4}.coral{position:absolute;bottom:-12px;width:29%;height:175px;object-fit:contain;object-position:bottom;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 5px 5px #001d2e66);z-index:2}.coral.left{left:-3%}.coral.right{right:-3%;animation-delay:-2s;animation-duration:6s;scale:-1 1}.coral.mid{left:40%;width:20%;height:115px;animation-delay:-1s;opacity:.9}@keyframes sway{from{transform:rotate(-4deg) skewX(-2deg)}to{transform:rotate(4deg) skewX(2deg)}}.bubble{position:absolute;top:0;left:0;width:72px;height:72px;border-radius:50%;border:1px solid #dcffffba;background:radial-gradient(ellipse at 27% 20%,#fff 0%,#fff9 3%,#fff0 12%),radial-gradient(ellipse at 73% 80%,#bcefff88,transparent 24%),radial-gradient(circle at 50% 47%,#a8e6f21a 34%,#9ae5ff44 65%,#f3ffff9c 76%,#62bedc33 83%);box-shadow:inset 3px 3px 8px #e3ffff99,inset -3px -4px 9px #7cdaf7bb,0 2px 7px #002d4e44;color:#fff;font-size:29px;font-weight:700;text-shadow:0 2px 4px #002b42,1px 0 2px #002b42,-1px 0 2px #002b42;padding:0;z-index:3;will-change:transform}.bubble::after{content:'';position:absolute;left:15%;top:13%;width:29%;height:12%;border-radius:50%;background:#ffffffb0;transform:rotate(-38deg);filter:blur(1px)}.bubble:active{scale:.92}.bubble.wrong{border:3px solid #ff9d7d;background:#b12a3a99}.burst{position:absolute;color:#fff1ad;font-weight:700;font-size:22px;pointer-events:none;z-index:7;animation:pop .7s ease-out forwards;text-shadow:0 2px 4px #002b42}@keyframes pop{to{translate:0 -40px;opacity:0}}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#002f4266;z-index:10}.panel{width:min(560px,100%);background:#043447f2;border:1px solid #8ad4df88;border-radius:22px;padding:28px;text-align:center;box-shadow:0 16px 45px #001b3266;max-height:100%;overflow:auto}.panel h1{font-size:36px;margin:0 0 6px;letter-spacing:-1px}.panel h2{font-size:27px;margin:0 0 10px}.panel p{margin:10px 0;color:#d2eef0}.eyebrow{color:#8fe1de;letter-spacing:3px;font-size:12px;margin-bottom:10px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 16px}.level{border:1px solid #92e7e3;border-radius:15px;padding:17px 10px;color:#032f43;background:linear-gradient(#b2ffed,#63d8cb);font-weight:700;box-shadow:0 4px 0 #248c99}.level:nth-child(2){background:linear-gradient(#ffe7ae,#ffbe6d);border-color:#ffdfa4;box-shadow:0 4px 0 #b27637}.level span{display:block;font-size:13px;font-weight:400;margin-bottom:5px}.primary{background:#9bf4dc;color:#073e4b;border:0;border-radius:11px;padding:12px 22px;font-weight:700}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.help{font-size:14px}.rule{padding:10px 0}.feedback{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:8;color:#fff;font-weight:700;text-shadow:0 2px 4px #001b28;pointer-events:none;min-height:24px}.scorebig{font-size:40px;font-weight:700;color:#b2ffed}.save{display:flex;justify-content:center;gap:8px;margin:15px 0}.save input{min-width:0;width:190px;border:1px solid #9ad7dd;border-radius:10px;padding:10px;color:#073849;background:white}.ranktabs{display:flex;justify-content:center;gap:10px;margin:12px 0}.ranktabs button[aria-pressed=true]{background:#9bf4dc;color:#073e4b}.ranking{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.ranking th,.ranking td{padding:7px 5px;border-bottom:1px solid #82b9c333}.ranking th:last-child,.ranking td:last-child{text-align:right}.notice{font-size:12px!important;color:#a4cdd2!important}.bottom{padding:9px 18px;font-size:12px;color:#b6dadd}.paused .coral{animation-play-state:paused}@media(max-width:600px){.bar{padding:12px;gap:9px}.brand{font-size:19px}.stats{gap:13px;width:100%;justify-content:space-between}.stats strong{font-size:17px}.ocean{height:530px}.panel{padding:21px 16px}.panel h1{font-size:30px}.levels{gap:8px}.bubble{width:66px;height:66px;font-size:27px}.coral{width:40%;height:145px}.coral.mid{display:none}.mission{font-size:14px;padding:7px 12px}.save{flex-wrap:wrap}}
-
-.bar{position:absolute;bottom:12px;left:16px;right:16px;background:transparent;padding:0;z-index:6;pointer-events:none;text-shadow:0 2px 5px #002232}.bar .brand{display:none}.bar .stats{width:100%;justify-content:space-between;gap:10px}.bar button{pointer-events:auto}.stats span{color:#fff}.mission{background:transparent;text-shadow:0 2px 5px #002232;padding:5px}.bottom{display:none}.feedback{bottom:78px}.bubbles{position:absolute;inset:0;z-index:3;pointer-events:none}.bubble{pointer-events:auto;user-select:none;-webkit-user-select:none}.bubble::after{pointer-events:none}.bubble:active{scale:1}.pop-ring{position:absolute;width:72px;height:72px;border:3px solid #dfffff;border-radius:50%;pointer-events:none;z-index:7;animation:ringburst .45s ease-out forwards}.pop-drop{position:absolute;width:7px;height:10px;border-radius:50%;background:#dcffff;box-shadow:0 0 5px #b1ffff;pointer-events:none;z-index:7;animation:droplet .45s ease-out forwards}@keyframes ringburst{from{transform:translate(-50%,-50%) scale(.85);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}@keyframes droplet{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}@media(max-width:600px){.bar{left:12px;right:12px;bottom:12px}.bar .stats{font-size:13px}.stats span{font-size:11px}.stats strong{font-size:16px}}
-
-:is([data-home],[data-end],[data-ranking]){background:transparent}:is([data-home],[data-end],[data-ranking]) .panel{background:rgba(5,57,72,.27);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(223,255,255,.65);box-shadow:0 12px 40px #002a3540;text-shadow:0 2px 4px #00313dcc}:is([data-home],[data-end],[data-ranking]) .panel p,[data-home] .eyebrow{color:#fff}:is([data-home],[data-end],[data-ranking]) .smallbtn{background:rgba(3,53,68,.4)}[data-home] .level{text-shadow:none}
-@media(prefers-reduced-motion:reduce){.coral{animation:none}.burst{animation:none}}
+#reef-parity-douce-v6{position:relative;display:block;font:16px/1.45 Arial,sans-serif;color:#eaffff;background:#032e43;border-radius:22px;overflow:hidden;max-width:1024px;margin:auto}
+#reef-parity-douce-v6 *{box-sizing:border-box}
+#reef-parity-douce-v6 [hidden]{display:none!important}
+#reef-parity-douce-v6 button,#reef-parity-douce-v6 input{font:inherit}
+#reef-parity-douce-v6 button{cursor:pointer;touch-action:manipulation}
+#reef-parity-douce-v6 button:focus-visible,#reef-parity-douce-v6 input:focus-visible{outline:3px solid #ffdb74;outline-offset:3px}
+#reef-parity-douce-v6 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#06394e;flex-wrap:wrap}
+#reef-parity-douce-v6 .brand{font-size:23px;font-weight:700;letter-spacing:-.5px}
+#reef-parity-douce-v6 .stats{display:flex;gap:18px;align-items:center;font-variant-numeric:tabular-nums}
+#reef-parity-douce-v6 .stats span{display:block;font-size:12px;color:#b5e1e5}
+#reef-parity-douce-v6 .stats strong{font-size:19px}
+#reef-parity-douce-v6 .smallbtn{border:1px solid #7ab9c8;background:#0c4c61;color:#fff;border-radius:10px;padding:9px 14px}
+#reef-parity-douce-v6 .ocean{height:580px;position:relative;overflow:hidden;background:#08758d url('/assets/bulles-duo/recif-hd.webp') center/cover}
+#reef-parity-douce-v6 .water-shade{position:absolute;inset:0;background:linear-gradient(#003c4b00,#00273516 50%,#00253655);pointer-events:none}
+#reef-parity-douce-v6 .surface{position:absolute;top:36px;left:0;right:0;height:12px;background:linear-gradient(transparent,#d3ffffb0,transparent);box-shadow:0 0 20px #c5ffff88;pointer-events:none}
+#reef-parity-douce-v6 .surface-label{position:absolute;top:9px;left:16px;font-size:12px;color:#fff;text-shadow:0 2px 4px #00313d;letter-spacing:2px}
+#reef-parity-douce-v6 .mission{position:absolute;top:58px;left:50%;transform:translateX(-50%);padding:8px 20px;border-radius:30px;background:#033345dc;color:#fff;font-weight:700;white-space:nowrap;pointer-events:none;z-index:4}
+#reef-parity-douce-v6 .coral{position:absolute;bottom:-12px;width:29%;height:175px;object-fit:contain;object-position:bottom;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 5px 5px #001d2e66);z-index:2}
+#reef-parity-douce-v6 .coral.left{left:-3%}
+#reef-parity-douce-v6 .coral.right{right:-3%;animation-delay:-2s;animation-duration:6s;scale:-1 1}
+#reef-parity-douce-v6 .coral.mid{left:40%;width:20%;height:115px;animation-delay:-1s;opacity:.9}
+@keyframes sway{from{transform:rotate(-4deg) skewX(-2deg)}to{transform:rotate(4deg) skewX(2deg)}}
+#reef-parity-douce-v6 .bubble{position:absolute;top:0;left:0;width:72px;height:72px;border-radius:50%;border:1px solid #dcffffba;background:radial-gradient(ellipse at 27% 20%,#fff 0%,#fff9 3%,#fff0 12%),radial-gradient(ellipse at 73% 80%,#bcefff88,transparent 24%),radial-gradient(circle at 50% 47%,#a8e6f21a 34%,#9ae5ff44 65%,#f3ffff9c 76%,#62bedc33 83%);box-shadow:inset 3px 3px 8px #e3ffff99,inset -3px -4px 9px #7cdaf7bb,0 2px 7px #002d4e44;color:#fff;font-size:29px;font-weight:700;text-shadow:0 2px 4px #002b42,1px 0 2px #002b42,-1px 0 2px #002b42;padding:0;z-index:3;will-change:transform}
+#reef-parity-douce-v6 .bubble::after{content:'';position:absolute;left:15%;top:13%;width:29%;height:12%;border-radius:50%;background:#ffffffb0;transform:rotate(-38deg);filter:blur(1px)}
+#reef-parity-douce-v6 .bubble:active{scale:.92}
+#reef-parity-douce-v6 .bubble.wrong{border:3px solid #ff9d7d;background:#b12a3a99}
+#reef-parity-douce-v6 .burst{position:absolute;color:#fff1ad;font-weight:700;font-size:22px;pointer-events:none;z-index:7;animation:pop .7s ease-out forwards;text-shadow:0 2px 4px #002b42}
+@keyframes pop{to{translate:0 -40px;opacity:0}}
+#reef-parity-douce-v6 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#002f4266;z-index:10}
+#reef-parity-douce-v6 .panel{width:min(560px,100%);background:#043447f2;border:1px solid #8ad4df88;border-radius:22px;padding:28px;text-align:center;box-shadow:0 16px 45px #001b3266;max-height:100%;overflow:auto}
+#reef-parity-douce-v6 .panel h1{font-size:36px;margin:0 0 6px;letter-spacing:-1px}
+#reef-parity-douce-v6 .panel h2{font-size:27px;margin:0 0 10px}
+#reef-parity-douce-v6 .panel p{margin:10px 0;color:#d2eef0}
+#reef-parity-douce-v6 .eyebrow{color:#8fe1de;letter-spacing:3px;font-size:12px;margin-bottom:10px}
+#reef-parity-douce-v6 .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 16px}
+#reef-parity-douce-v6 .level{border:1px solid #92e7e3;border-radius:15px;padding:17px 10px;color:#032f43;background:linear-gradient(#b2ffed,#63d8cb);font-weight:700;box-shadow:0 4px 0 #248c99}
+#reef-parity-douce-v6 .level:nth-child(2){background:linear-gradient(#ffe7ae,#ffbe6d);border-color:#ffdfa4;box-shadow:0 4px 0 #b27637}
+#reef-parity-douce-v6 .level span{display:block;font-size:13px;font-weight:400;margin-bottom:5px}
+#reef-parity-douce-v6 .primary{background:#9bf4dc;color:#073e4b;border:0;border-radius:11px;padding:12px 22px;font-weight:700}
+#reef-parity-douce-v6 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#reef-parity-douce-v6 .help{font-size:14px}
+#reef-parity-douce-v6 .rule{padding:10px 0}
+#reef-parity-douce-v6 .feedback{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:8;color:#fff;font-weight:700;text-shadow:0 2px 4px #001b28;pointer-events:none;min-height:24px}
+#reef-parity-douce-v6 .scorebig{font-size:40px;font-weight:700;color:#b2ffed}
+#reef-parity-douce-v6 .save{display:flex;justify-content:center;gap:8px;margin:15px 0}
+#reef-parity-douce-v6 .save input{min-width:0;width:190px;border:1px solid #9ad7dd;border-radius:10px;padding:10px;color:#073849;background:white}
+#reef-parity-douce-v6 .ranktabs{display:flex;justify-content:center;gap:10px;margin:12px 0}
+#reef-parity-douce-v6 .ranktabs button[aria-pressed=true]{background:#9bf4dc;color:#073e4b}
+#reef-parity-douce-v6 .ranking{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+#reef-parity-douce-v6 .ranking th,#reef-parity-douce-v6 .ranking td{padding:7px 5px;border-bottom:1px solid #82b9c333}
+#reef-parity-douce-v6 .ranking th:last-child,#reef-parity-douce-v6 .ranking td:last-child{text-align:right}
+#reef-parity-douce-v6 .notice{font-size:12px!important;color:#a4cdd2!important}
+#reef-parity-douce-v6 .bottom{padding:9px 18px;font-size:12px;color:#b6dadd}
+#reef-parity-douce-v6 .paused .coral{animation-play-state:paused}
+@media(max-width:600px){#reef-parity-douce-v6 .bar{padding:12px;gap:9px}
+#reef-parity-douce-v6 .brand{font-size:19px}
+#reef-parity-douce-v6 .stats{gap:13px;width:100%;justify-content:space-between}
+#reef-parity-douce-v6 .stats strong{font-size:17px}
+#reef-parity-douce-v6 .ocean{height:530px}
+#reef-parity-douce-v6 .panel{padding:21px 16px}
+#reef-parity-douce-v6 .panel h1{font-size:30px}
+#reef-parity-douce-v6 .levels{gap:8px}
+#reef-parity-douce-v6 .bubble{width:66px;height:66px;font-size:27px}
+#reef-parity-douce-v6 .coral{width:40%;height:145px}
+#reef-parity-douce-v6 .coral.mid{display:none}
+#reef-parity-douce-v6 .mission{font-size:14px;padding:7px 12px}
+#reef-parity-douce-v6 .save{flex-wrap:wrap}
 }
+#reef-parity-douce-v6 .bar{position:absolute;bottom:12px;left:16px;right:16px;background:transparent;padding:0;z-index:6;pointer-events:none;text-shadow:0 2px 5px #002232}
+#reef-parity-douce-v6 .bar .brand{display:none}
+#reef-parity-douce-v6 .bar .stats{width:100%;justify-content:space-between;gap:10px}
+#reef-parity-douce-v6 .bar button{pointer-events:auto}
+#reef-parity-douce-v6 .stats span{color:#fff}
+#reef-parity-douce-v6 .mission{background:transparent;text-shadow:0 2px 5px #002232;padding:5px}
+#reef-parity-douce-v6 .bottom{display:none}
+#reef-parity-douce-v6 .feedback{bottom:78px}
+#reef-parity-douce-v6 .bubbles{position:absolute;inset:0;z-index:3;pointer-events:none}
+#reef-parity-douce-v6 .bubble{pointer-events:auto;user-select:none;-webkit-user-select:none}
+#reef-parity-douce-v6 .bubble::after{pointer-events:none}
+#reef-parity-douce-v6 .bubble:active{scale:1}
+#reef-parity-douce-v6 .pop-ring{position:absolute;width:72px;height:72px;border:3px solid #dfffff;border-radius:50%;pointer-events:none;z-index:7;animation:ringburst .45s ease-out forwards}
+#reef-parity-douce-v6 .pop-drop{position:absolute;width:7px;height:10px;border-radius:50%;background:#dcffff;box-shadow:0 0 5px #b1ffff;pointer-events:none;z-index:7;animation:droplet .45s ease-out forwards}
+@keyframes ringburst{from{transform:translate(-50%,-50%) scale(.85);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes droplet{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+@media(max-width:600px){#reef-parity-douce-v6 .bar{left:12px;right:12px;bottom:12px}
+#reef-parity-douce-v6 .bar .stats{font-size:13px}
+#reef-parity-douce-v6 .stats span{font-size:11px}
+#reef-parity-douce-v6 .stats strong{font-size:16px}
+}
+#reef-parity-douce-v6 :is([data-home],[data-end],[data-ranking]){background:transparent}
+#reef-parity-douce-v6 :is([data-home],[data-end],[data-ranking]) .panel{background:rgba(5,57,72,.27);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(223,255,255,.65);box-shadow:0 12px 40px #002a3540;text-shadow:0 2px 4px #00313dcc}
+#reef-parity-douce-v6 :is([data-home],[data-end],[data-ranking]) .panel p,#reef-parity-douce-v6 [data-home] .eyebrow{color:#fff}
+#reef-parity-douce-v6 :is([data-home],[data-end],[data-ranking]) .smallbtn{background:rgba(3,53,68,.4)}
+#reef-parity-douce-v6 [data-home] .level{text-shadow:none}
+#reef-parity-douce-v6 .levels{grid-template-columns:repeat(3,1fr)}
+#reef-parity-douce-v6 .level:nth-child(3){background:linear-gradient(#eadcff,#c3acff);border-color:#e0d0ff;box-shadow:0 4px 0 #79639e}
+#reef-parity-douce-v6 .bubble{font-size:27px}
+#reef-parity-douce-v6 .ranktabs{flex-wrap:wrap}
+@media(max-width:600px){#reef-parity-douce-v6 .levels{grid-template-columns:1fr;margin:14px 0}
+#reef-parity-douce-v6 .level{padding:9px 10px}
+#reef-parity-douce-v6 .level span{display:inline;margin-right:12px}
+#reef-parity-douce-v6 .panel h1{font-size:29px}
+#reef-parity-douce-v6 .bubble{font-size:25px}
+#reef-parity-douce-v6 .help{font-size:13px}
+}
+#reef-parity-douce-v6 .shark,#reef-parity-douce-v6 .manta{position:absolute;left:0;width:var(--swim-width);z-index:1;pointer-events:none;opacity:1;animation:reef-cross 24s linear infinite}
+#reef-parity-douce-v6 .shark{aspect-ratio:1100/367}
+#reef-parity-douce-v6 .manta{aspect-ratio:1000/499}
+#reef-parity-douce-v6 .shark-one{--swim-width:clamp(195px,33vw,390px);top:25%;animation-delay:-8s}
+#reef-parity-douce-v6 .shark-two{--swim-width:clamp(150px,25vw,285px);top:51%;animation-duration:31s;animation-direction:reverse;animation-delay:-15s}
+#reef-parity-douce-v6 .manta-one{--swim-width:clamp(170px,29vw,320px);top:9%;animation-duration:36s;animation-delay:-18s}
+#reef-parity-douce-v6 .manta-two{--swim-width:clamp(130px,23vw,245px);top:72%;animation-duration:40s;animation-direction:reverse;animation-delay:-14s}
+#reef-parity-douce-v6 .shark-fish,#reef-parity-douce-v6 .manta-fish{width:100%;height:100%;animation:reef-glide 4s ease-in-out infinite alternate}
+#reef-parity-douce-v6 .shark-two .shark-fish,#reef-parity-douce-v6 .manta-two .manta-fish{scale:-1 1}
+#reef-parity-douce-v6 .shark img,#reef-parity-douce-v6 .manta img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;pointer-events:none}
+#reef-parity-douce-v6 .manta img{transform-origin:50% 50%;animation:manta-wing 4s ease-in-out infinite alternate}
+@keyframes reef-cross{from{left:calc(0px - var(--swim-width))}to{left:100%}}
+@keyframes reef-glide{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(1.5deg)}}
+@keyframes manta-wing{from{transform:scaleY(.9) rotate(-2deg)}to{transform:scaleY(1.05) rotate(2deg)}}
+#reef-parity-douce-v6 .paused .shark,#reef-parity-douce-v6 .paused .manta,#reef-parity-douce-v6 .paused .shark-fish,#reef-parity-douce-v6 .paused .manta-fish,#reef-parity-douce-v6 .paused .manta img{animation-play-state:paused}
+@media(max-width:600px){#reef-parity-douce-v6 .ocean{height:600px}
+#reef-parity-douce-v6 [data-home] .panel{padding:18px 14px}
+}
+@media(prefers-reduced-motion:reduce){#reef-parity-douce-v6 .shark,#reef-parity-douce-v6 .manta,#reef-parity-douce-v6 .shark-fish,#reef-parity-douce-v6 .manta-fish,#reef-parity-douce-v6 .manta img{animation:none}
+#reef-parity-douce-v6 .shark-one{left:6%}
+#reef-parity-douce-v6 .shark-two{left:48%}
+#reef-parity-douce-v6 .manta-one{left:42%}
+#reef-parity-douce-v6 .manta-two{left:12%}
+}
+@media(prefers-reduced-motion:reduce){#reef-parity-douce-v6 .coral{animation:none}
+#reef-parity-douce-v6 .burst{animation:none}
+}
+#reef-parity-douce-v6{--bubble-size:84px;--bubble-gap:16px;max-width:none;width:100%;margin:0 auto}
+#reef-parity-douce-v6 .ocean{height:calc(100vh - 120px);height:calc(100dvh - 120px);min-height:320px}
+#reef-parity-douce-v6:is(:fullscreen,:-webkit-full-screen,.is-expanded){width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;background:#032e43}
+#reef-parity-douce-v6.is-expanded{position:fixed;inset:0;z-index:2147483647;height:100vh;height:100dvh}
+#reef-parity-douce-v6:is(:fullscreen,:-webkit-full-screen,.is-expanded) .ocean{height:100%;min-height:0}
+#reef-parity-douce-v6 .fullscreen-control{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:20;display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid #e3ffffb3;border-radius:12px;background:linear-gradient(145deg,#124d65ee,#032438ee);box-shadow:0 3px 12px #001c3d66;color:#fff;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation}
+#reef-parity-douce-v6 .fullscreen-control .fs-icon{font-size:23px;line-height:1}
+#reef-parity-douce-v6 .fullscreen-control:active{background:#1b6681}
+#reef-parity-douce-v6 .overlay{padding-top:56px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#reef-parity-douce-v6 .surface{top:43px}
+#reef-parity-douce-v6 .surface-label{top:12px}
+#reef-parity-douce-v6 .mission{top:59px}
+#reef-parity-douce-v6 .bar{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+#reef-parity-douce-v6 .bubble{width:var(--bubble-size);height:var(--bubble-size);font-size:clamp(23px,3.8vw,33px);font-weight:800;letter-spacing:-.8px;isolation:isolate;border:1px solid #d5faffc9;border-radius:50%;color:#fff;text-shadow:0 2px 3px #001b35,0 -1px 2px #001b35,1px 0 2px #001b35,-1px 0 2px #001b35;
+background:radial-gradient(ellipse at 29% 21%,#fff 0%,#fff9 3%,#fff0 9%),radial-gradient(ellipse at 76% 79%,#f7ffffa8 0%,#95efff45 7%,transparent 24%),radial-gradient(ellipse at 32% 28%,#f4fcff3b 0%,#b5ecff0a 28%,#00284024 60%,#01335036 70%,#45c8eb5c 78%,#e0ffffce 90%,#70c6e8aa 96%,#ffffffcc 100%);
+box-shadow:inset 2px 3px 3px #e4ffffa8,inset -3px -4px 5px #bdefff8f,inset 0 0 14px #9eeaff65,0 6px 12px #001b3e50;
+backdrop-filter:saturate(1.34) blur(.65px);-webkit-backdrop-filter:saturate(1.34) blur(.65px)}
+#reef-parity-douce-v6 .bubble::before{content:'';position:absolute;inset:2px;border-radius:50%;pointer-events:none;z-index:-1;background:conic-gradient(from 25deg,#f7ffffc4,#94eaff7b 16%,#c4b8ff65 26%,#ffd1f066 39%,#d1fffac0 55%,#94d8ffaa 72%,#eeffffcc 91%,#f7ffffc4);mask:radial-gradient(transparent 62%,#000 72%,#000 90%,transparent 100%);-webkit-mask:radial-gradient(transparent 62%,#000 72%,#000 90%,transparent 100%)}
+#reef-parity-douce-v6 .bubble::after{content:'';position:absolute;left:8%;top:8%;width:47%;height:37%;border-radius:55% 60% 48% 65%;transform:rotate(-35deg);background:radial-gradient(ellipse at 56% 17%,#fff 0%,#f4ffffed 8%,#d9ffff9e 24%,#fff0 61%);filter:none;opacity:.97;pointer-events:none}
+#reef-parity-douce-v6 .bubble.wrong{border:3px solid #ff9a84;background:radial-gradient(circle,#9e172c4a,#c62c4a9b 75%,#ffe4d5e0);box-shadow:inset 0 0 10px #ff9b8d,0 0 8px #ea3146}
+#reef-parity-douce-v6 .pop-ring{width:var(--bubble-size);height:var(--bubble-size)}
+@media(max-width:600px){#reef-parity-douce-v6{--bubble-size:68px;--bubble-gap:12px}
+#reef-parity-douce-v6 .bubble{font-size:27px}
+#reef-parity-douce-v6 .fullscreen-control{padding:7px 10px;font-size:12px;min-height:40px}
+#reef-parity-douce-v6 .overlay{padding-inline:12px}
+#reef-parity-douce-v6 .surface-label{font-size:10px}
+}
+@media(max-width:330px){#reef-parity-douce-v6{--bubble-size:61px;--bubble-gap:10px}
+#reef-parity-douce-v6 .bubble{font-size:24px}
+#reef-parity-douce-v6 .bar .stats{gap:4px}
+#reef-parity-douce-v6 .stats strong{font-size:13px}
+#reef-parity-douce-v6 .smallbtn{padding:7px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){#reef-parity-douce-v6{--bubble-size:64px;--bubble-gap:12px}
+#reef-parity-douce-v6 .bubble{font-size:26px}
+#reef-parity-douce-v6 .overlay{padding:49px 12px 8px}
+#reef-parity-douce-v6 .panel{padding:12px 18px}
+#reef-parity-douce-v6 .panel h1{font-size:24px}
+#reef-parity-douce-v6 .panel p{margin:5px 0}
+#reef-parity-douce-v6 .levels{grid-template-columns:repeat(3,1fr);margin:10px 0;gap:7px}
+#reef-parity-douce-v6 .level{padding:8px;font-size:14px}
+#reef-parity-douce-v6 .level span{display:block;font-size:11px;margin:0}
+#reef-parity-douce-v6 .fullscreen-control{min-height:34px;padding:5px 9px;font-size:12px}
+#reef-parity-douce-v6 .bar{bottom:8px}
+#reef-parity-douce-v6 .mission{top:51px;font-size:12px}
+#reef-parity-douce-v6 .surface{top:38px}
+#reef-parity-douce-v6 .coral{height:100px}
+}
+
+
+
+
+#reef-parity-douce-v6{width:100%;height:100vh;height:100dvh;border-radius:0}
+#reef-parity-douce-v6 .ocean{height:100%;min-height:0}
+#reef-parity-douce-v6 .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+#reef-parity-douce-v6 .panel{max-height:100%;overflow:auto}
+#reef-parity-douce-v6 .fullscreen-control.sonar{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+#reef-parity-douce-v6 .surface{top:45px;height:1px;box-shadow:none;background:none;z-index:2}
+#reef-parity-douce-v6 .surface svg{position:absolute;top:-16px;left:0;width:100%;height:40px;overflow:hidden;filter:drop-shadow(0 2px 4px #81fff9)}
+#reef-parity-douce-v6 .tide{animation:tide 9s linear infinite}
+#reef-parity-douce-v6 .tide.back{animation: tide 14s linear infinite reverse;opacity:.62}
+@keyframes tide{to{transform:translateX(-50%)}}
+#reef-parity-douce-v6 .water-shade:before{content:"";position:absolute;inset:0 0 52%;background:repeating-linear-gradient(109deg,transparent 0 8%,#ccffff30 10%,transparent 14% 20%);mask-image:linear-gradient(black,transparent);transform-origin:top;animation:lightwater 8s ease-in-out infinite alternate}
+@keyframes lightwater{from{transform:skewX(-6deg);opacity:.38}to{transform:skewX(8deg);opacity:.9}}
+#reef-parity-douce-v6 .bubble.wrong{border:3px solid #ff886e;background-color:#ae2634aa}
+#reef-parity-douce-v6.paused *{animation-play-state:paused!important}
+#reef-parity-douce-v6 .mission{z-index:5;pointer-events:none}
+#reef-parity-douce-v6 .home-link{display:inline-block;margin:10px;color:white;font-weight:bold}
+.horizontal-tools{display:none}
+@media(max-width:680px){#reef-parity-douce-v6 .fs-label{display:none}#reef-parity-douce-v6 .fullscreen-control.sonar{font-size:12px;padding:5px 8px}#reef-parity-douce-v6 .level{padding:10px 4px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#reef-parity-douce-v6 .tide,#reef-parity-douce-v6 .water-shade:before{animation:none}}
 </style>
-<div class="bar"><div class="brand">Bulles de corail</div><div class="stats"><div><span>Niveau</span><strong data-level>—</strong></div><div><span>Points</span><strong data-score>0</strong></div><div><span>Bulles réussies</span><strong data-count>0</strong></div><button class="smallbtn" data-pause hidden>Pause</button></div></div>
-<div class="ocean"><div class="water-shade"></div><div class="surface-label">SURFACE</div><div class="surface"></div><div class="mission" hidden></div><img class="coral left" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral right" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral mid" src="/assets/bulles-corail/corail.webp" alt=""><div class="bubbles"></div><div class="feedback" role="status" aria-live="polite"></div>
-<div class="overlay" data-home><div class="panel"><div class="eyebrow">EXPLORATION SOUS-MARINE</div><h1>Bulles de corail</h1><p>Repère les nombres inférieurs à 100.</p><div class="levels"><button class="level" data-start="0"><span>Niveau 1</span>Nombres pairs</button><button class="level" data-start="1"><span>Niveau 2</span>Nombres impairs</button></div><p class="help rule">Clique sur les bulles demandées avant qu’elles touchent la surface. Laisse passer les autres.</p><p class="help">Plus tu les attrapes tôt, plus tu gagnes de points !<br>Un mauvais clic : −100 points.</p><button class="smallbtn" data-ranks>🏆 Meilleurs joueurs</button></div></div>
+<button class="fullscreen-control" type="button" data-fullscreen aria-pressed="false" aria-label="Plein écran"><span class="fs-icon" aria-hidden="true">⛶</span><span class="fs-label">Plein écran</span></button><button class="fullscreen-control sonar" type="button" aria-pressed="true" title="Sons de cétacés · NOAA / PMEL">♫ Son activé</button><div class="bar"><div class="brand">Bulles de corail</div><div class="stats"><div><span>Niveau</span><strong data-level>—</strong></div><div><span>Points</span><strong data-score>0</strong></div><div><span>Bulles réussies</span><strong data-count>0</strong></div><button class="smallbtn" data-pause hidden>Pause</button></div></div>
+<div class="ocean"><div class="water-shade"></div><div class="surface-label">SURFACE</div><div class="surface" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><linearGradient id="foam" x2="0" y2="1"><stop stop-color="#ecffff" stop-opacity=".52"/><stop offset="1" stop-color="#38ddff" stop-opacity="0"/></linearGradient></defs><g class="tide "><path fill="url(#foam)" stroke="#d4ffff" stroke-width="1.6" d="M0 16 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0 q45 -8 100 0 t100 0 q50 -5 100 0 t100 0v30H0Z"/></g><g class="tide back"><path fill="url(#foam)" stroke="#d4ffff" stroke-width="1" d="M0 19 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0 q60 10 120 0 t120 0v30H0Z"/></g></svg></div><div class="mission" hidden></div><img class="coral left" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral right" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral mid" src="/assets/bulles-corail/corail.webp" alt=""><div class="shark shark-one" aria-hidden="true"><div class="shark-fish"><img src="/assets/bulles-duo/requin-hd.webp" alt=""></div></div><div class="shark shark-two" aria-hidden="true"><div class="shark-fish"><img src="/assets/bulles-duo/requin-hd.webp" alt=""></div></div><div class="manta manta-one" aria-hidden="true"><div class="manta-fish"><img src="/assets/bulles-duo/raie-manta-hd.webp" alt=""></div></div><div class="manta manta-two" aria-hidden="true"><div class="manta-fish"><img src="/assets/bulles-duo/raie-manta-hd.webp" alt=""></div></div><div class="bubbles"></div><div class="feedback" role="status" aria-live="polite"></div>
+<div class="overlay" data-home><div class="panel"><div class="eyebrow">EXPLORATION SOUS-MARINE</div><h1>Bulles de corail</h1><p>Repère les nombres pairs ou impairs de 0 à 99.</p><div class="levels"><button class="level" data-start="0"><span>Niveau 1</span>Nombres pairs</button><button class="level" data-start="1"><span>Niveau 2</span>Nombres impairs</button></div><p class="help rule">Clique sur les bulles demandées avant qu’elles touchent la surface. Laisse passer les autres.</p><p class="help">Plus tu les attrapes tôt, plus tu gagnes de points !<br>Un mauvais clic : −100 points.</p><button class="smallbtn" data-ranks>🏆 Meilleurs joueurs</button><a class="home-link" href="/">Accueil du blog</a></div></div>
 <div class="overlay" data-end hidden><div class="panel"><h2>La bulle a atteint la surface !</h2><p data-reason></p><div class="scorebig" data-final></div><p data-summary></p><div class="save"><input data-name maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="off"><button class="primary" data-save>Enregistrer</button></div><p data-save-status role="status" aria-live="polite"></p><div class="actions"><button class="primary" data-replay>Rejouer</button><button class="smallbtn" data-next>Niveau 2 · Impairs</button><button class="smallbtn" data-ranks>Classement</button><button class="smallbtn" data-menu>Accueil</button></div><div class="decouvrir-autre-jeu"><strong>Envie de découvrir un autre jeu ?</strong><span>Bulles en duo · Comparer les nombres</span><a href="/jeux/bulles-en-duo-comparer-nombres/">Découvrir ce jeu →</a></div></div></div>
 <div class="overlay" data-ranking hidden><div class="panel"><h2>🏆 Meilleurs joueurs</h2><div class="ranktabs"><button class="smallbtn" data-tab="0">Niveau 1 · Pairs</button><button class="smallbtn" data-tab="1">Niveau 2 · Impairs</button></div><table class="ranking"><thead><tr><th>Rang</th><th>Pseudo</th><th>Points</th></tr></thead><tbody></tbody></table><p class="notice" data-storage></p><button class="primary" data-back>Retour</button></div></div>
 <div class="overlay" data-paused hidden><div class="panel"><h2>En pause</h2><button class="primary" data-resume>Reprendre</button><div class="actions"><button class="smallbtn" data-menu>Accueil</button></div></div></div>
@@ -19,14 +214,39 @@
 <script>
 (()=>{'use strict';const root=document.getElementById('reef-parity-douce-v6'),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];const ocean=q('.ocean'),field=q('.bubbles'),key='bleja-corail-parite-v1';let records=[[],[]],persistent=true;try{const x=JSON.parse(localStorage.getItem(key)||'[[],[]]');if(Array.isArray(x)&&x.length===2)records=x.map(a=>Array.isArray(a)?a.filter(v=>typeof v.name==='string'&&Number.isFinite(v.score)).slice(0,10):[]);localStorage.setItem(key,JSON.stringify(records))}catch(e){persistent=false}let parity=0,score=0,count=0,errors=0,elapsed=0,spawnClock=0,bubbles=[],running=false,paused=false,last=0,raf=0,bag=[],saved=false,back='home',rankLevel=0,feedbackUntil=0;
 const word=()=>parity?'impairs':'pairs';function screen(name){for(const s of ['home','end','ranking','paused'])q('[data-'+s+']').hidden=s!==name}function stats(){q('[data-level]').textContent=(parity+1)+' · '+(parity?'Impairs':'Pairs');q('[data-score]').textContent=score;q('[data-count]').textContent=count}function clear(){cancelAnimationFrame(raf);bubbles=[];field.replaceChildren();qa('.burst').forEach(n=>n.remove())}function feedback(text){q('.feedback').textContent=text;feedbackUntil=elapsed+1.6}function shuffled(){const a=Array.from({length:100},(_,i)=>i);for(let i=99;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function number(){if(!bag.length)bag=shuffled();return bag.pop()}
-function spawn(){const w=ocean.clientWidth,size=w<600?66:72,lanes=Math.max(3,Math.min(7,Math.floor(w/100))),laneWidth=w/lanes;const free=Array.from({length:lanes},(_,i)=>i).filter(i=>!bubbles.some(b=>b.lane===i&&b.y>1-(size+18)/(ocean.clientHeight-45)));if(!free.length)return;const lane=free[Math.floor(Math.random()*free.length)],n=number(),el=document.createElement('button');el.type='button';el.className='bubble';el.textContent=n;el.setAttribute('aria-label','Nombre '+n);const b={n,lane,ratio:(lane+.5)/lanes,y:1.04,el,size,wrong:false,speed:1/Math.max(5.3,11-count*.09)};el.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();hit(b)});el.addEventListener('click',()=>hit(b));field.append(el);bubbles.push(b);position(b)}
+function spawn(){const w=ocean.clientWidth,size=parseFloat(getComputedStyle(root).getPropertyValue("--bubble-size")),lanes=Math.max(3,Math.min(7,Math.floor(w/100))),laneWidth=w/lanes;const free=Array.from({length:lanes},(_,i)=>i).filter(i=>!bubbles.some(b=>b.lane===i&&b.y>1-(size+18)/(ocean.clientHeight-45)));if(!free.length)return;const lane=free[Math.floor(Math.random()*free.length)],n=number(),el=document.createElement('button');el.type='button';el.className='bubble';el.textContent=n;el.setAttribute('aria-label','Nombre '+n);const b={n,lane,ratio:(lane+.5)/lanes,y:1.04,el,size,wrong:false,speed:1/Math.max(5.3,11-count*.09)};el.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();hit(b)});el.addEventListener('click',()=>hit(b));field.append(el);bubbles.push(b);position(b)}
 function explode(b){const rect=b.el.getBoundingClientRect(),area=ocean.getBoundingClientRect(),x=rect.left-area.left+b.size/2,y=rect.top-area.top+b.size/2;const ring=document.createElement('i');ring.className='pop-ring';ring.style.left=x+'px';ring.style.top=y+'px';ocean.append(ring);setTimeout(()=>ring.remove(),500);for(let i=0;i<10;i++){const drop=document.createElement('i');drop.className='pop-drop';drop.style.left=x+'px';drop.style.top=y+'px';const a=i*Math.PI/5;drop.style.setProperty('--dx',Math.cos(a)*55+'px');drop.style.setProperty('--dy',Math.sin(a)*55+'px');ocean.append(drop);setTimeout(()=>drop.remove(),500)}}function position(b){const travel=ocean.clientHeight-45;const x=Math.max(2,Math.min(ocean.clientWidth-b.size-2,b.ratio*ocean.clientWidth-b.size/2));b.el.style.transform='translate('+x+'px,'+(45+b.y*travel)+'px)'}function hit(b){if(!running||paused||!bubbles.includes(b))return;if(b.n%2===parity){const points=Math.round(100+100*Math.max(0,Math.min(1,b.y)));score+=points;count++;explode(b);b.el.remove();bubbles=bubbles.filter(x=>x!==b);const p=document.createElement('span');p.className='burst';p.textContent='+'+points;p.style.left=(b.ratio*ocean.clientWidth-24)+'px';p.style.top=(45+b.y*(ocean.clientHeight-45))+'px';ocean.append(p);setTimeout(()=>p.remove(),700);feedback('Bravo !')}else{if(b.wrong)return;b.wrong=true;errors++;score=Math.max(0,score-100);b.el.classList.add('wrong');feedback(b.n+' est '+(parity?'pair':'impair')+' !');}stats()}
-function end(b){running=false;clear();q('[data-pause]').hidden=true;q('.mission').hidden=true;q('[data-reason]').textContent=b.n+' est un nombre '+(parity?'impair':'pair')+'. Il fallait cliquer dessus.';q('[data-final]').textContent=score+' points';q('[data-summary]').textContent=count+' bulle'+(count>1?'s':'')+' réussie'+(count>1?'s':'')+' · '+Math.floor(elapsed)+' s · '+errors+' erreur'+(errors>1?'s':'');q('[data-name]').value='';q('[data-save]').disabled=score===0;q('[data-save-status]').textContent=score?'Enregistre ton score avec un pseudo.':'Attrape une bulle pour enregistrer un score.';q('[data-next]').textContent=parity?'Niveau 1 · Pairs':'Niveau 2 · Impairs';screen('end')}
+function end(b){silence();running=false;clear();q('[data-pause]').hidden=true;q('.mission').hidden=true;q('[data-reason]').textContent=b.n+' est un nombre '+(parity?'impair':'pair')+'. Il fallait cliquer dessus.';q('[data-final]').textContent=score+' points';q('[data-summary]').textContent=count+' bulle'+(count>1?'s':'')+' réussie'+(count>1?'s':'')+' · '+Math.floor(elapsed)+' s · '+errors+' erreur'+(errors>1?'s':'');q('[data-name]').value='';q('[data-save]').disabled=score===0;q('[data-save-status]').textContent=score?'Enregistre ton score avec un pseudo.':'Attrape une bulle pour enregistrer un score.';q('[data-next]').textContent=parity?'Niveau 1 · Pairs':'Niveau 2 · Impairs';screen('end')}
 function frame(now){if(!running||paused)return;const dt=Math.min((now-last)/1000,.06);last=now;elapsed+=dt;spawnClock+=dt;const interval=Math.max(.24,.48-elapsed*.0015-count*.001);if(spawnClock>=interval){spawnClock=0;spawn()}for(const b of [...bubbles]){b.y-=dt/Math.max(5.5,11/(1+elapsed/80+count*.008));position(b);if(b.y<=0){if(b.n%2===parity){end(b);return}b.el.remove();bubbles=bubbles.filter(x=>x!==b)}}if(elapsed>feedbackUntil)q('.feedback').textContent='';raf=requestAnimationFrame(frame)}
-function start(p){clear();parity=p;score=0;count=0;errors=0;elapsed=0;spawnClock=0;bag=[];saved=false;running=true;paused=false;root.classList.remove('paused');q('.feedback').textContent='';q('[data-save]').disabled=false;screen('play');q('[data-pause]').hidden=false;q('.bar').style.display='flex';q('.mission').hidden=false;q('.mission').textContent='Clique sur les nombres '+word();stats();spawn();last=performance.now();raf=requestAnimationFrame(frame)}function pause(){if(!running||paused)return;paused=true;cancelAnimationFrame(raf);root.classList.add('paused');screen('paused')}function resume(){if(!running)return;paused=false;root.classList.remove('paused');screen('play');last=performance.now();raf=requestAnimationFrame(frame)}function menu(){running=false;paused=false;clear();root.classList.remove('paused');q('[data-pause]').hidden=true;q('.mission').hidden=true;q('.feedback').textContent='';screen('home')}
+function start(p){silence();clear();parity=p;score=0;count=0;errors=0;elapsed=0;spawnClock=0;bag=[];saved=false;running=true;paused=false;callWhale();root.classList.remove('paused');q('.feedback').textContent='';q('[data-save]').disabled=false;screen('play');q('[data-pause]').hidden=false;q('.bar').style.display='flex';q('.mission').hidden=false;q('.mission').textContent='Clique sur les nombres '+word();stats();spawn();last=performance.now();raf=requestAnimationFrame(frame)}function pause(){if(!running||paused)return;paused=true;silence();cancelAnimationFrame(raf);root.classList.add('paused');screen('paused')}function resume(){if(!running)return;paused=false;callWhale();root.classList.remove('paused');screen('play');last=performance.now();raf=requestAnimationFrame(frame)}function menu(){silence();running=false;paused=false;clear();root.classList.remove('paused');q('[data-pause]').hidden=true;q('.mission').hidden=true;q('.feedback').textContent='';screen('home')}
 function ranks(p){rankLevel=p;qa('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tab)===p)));const body=q('tbody');body.replaceChildren();if(!records[p].length){const tr=body.insertRow();const td=tr.insertCell();td.colSpan=3;td.textContent='Aucun score pour le moment.'}records[p].forEach((r,i)=>{const row=body.insertRow();[i+1,r.name,r.score].forEach(v=>{row.insertCell().textContent=String(v)})});q('[data-storage]').textContent=persistent?'Top 10 enregistré sur cet appareil.':'Top 10 conservé pendant cette session uniquement.';screen('ranking')}
 function save(){if(saved||running||score<=0)return;const name=q('[data-name]').value.trim();if(!name){q('[data-save-status]').textContent='Écris ton pseudo avant d’enregistrer.';q('[data-name]').focus();return}const entry={name:name.slice(0,16),score,count};records[parity].push(entry);records[parity].sort((a,b)=>b.score-a.score||b.count-a.count);records[parity]=records[parity].slice(0,10);saved=true;q('[data-save]').disabled=true;try{localStorage.setItem(key,JSON.stringify(records))}catch(e){persistent=false}q('[data-save-status]').textContent=records[parity].includes(entry)?'Score enregistré !':'Score enregistré, mais hors du top 10.';ranks(parity);back='end'}
-qa('[data-start]').forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.start))));qa('[data-menu]').forEach(b=>b.addEventListener('click',menu));q('[data-replay]').addEventListener('click',()=>start(parity));q('[data-next]').addEventListener('click',()=>start(1-parity));q('[data-pause]').addEventListener('click',pause);q('[data-resume]').addEventListener('click',resume);qa('[data-ranks]').forEach(b=>b.addEventListener('click',()=>{back=q('[data-end]').hidden?'home':'end';ranks(parity)}));qa('[data-tab]').forEach(b=>b.addEventListener('click',()=>ranks(Number(b.dataset.tab))));q('[data-back]').addEventListener('click',()=>screen(back));q('[data-save]').addEventListener('click',save);q('[data-name]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save()}});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});new ResizeObserver(()=>bubbles.forEach(position)).observe(ocean);q('.bar').style.display='none';screen('home');
+qa('[data-start]').forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.start))));qa('[data-menu]').forEach(b=>b.addEventListener('click',menu));q('[data-replay]').addEventListener('click',()=>start(parity));q('[data-next]').addEventListener('click',()=>start(1-parity));q('[data-pause]').addEventListener('click',pause);q('[data-resume]').addEventListener('click',resume);qa('[data-ranks]').forEach(b=>b.addEventListener('click',()=>{back=q('[data-end]').hidden?'home':'end';ranks(parity)}));qa('[data-tab]').forEach(b=>b.addEventListener('click',()=>ranks(Number(b.dataset.tab))));q('[data-back]').addEventListener('click',()=>screen(back));q('[data-save]').addEventListener('click',save);q('[data-name]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save()}});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});new ResizeObserver(()=>bubbles.forEach(b=>{b.size=b.el.offsetWidth;position(b)})).observe(ocean);const fsButton=q('[data-fullscreen]'),fsLabel=fsButton.querySelector('.fs-label'),fsText=["Plein écran","Quitter le plein écran"];let frameSnapshot=null;
+const nativeFull=()=>document.fullscreenElement===root||document.webkitFullscreenElement===root;
+function syncFull(){const full=nativeFull()||root.classList.contains('is-expanded');fsLabel.textContent=fsText[full?1:0];fsButton.setAttribute('aria-pressed',String(full));fsButton.setAttribute('aria-label',fsText[full?1:0]);}
+function fallbackFull(){root.classList.add('is-expanded');try{const frame=window.frameElement;if(frame&&frame.hasAttribute('data-bleja-game-frame')){frameSnapshot={frame,style:frame.getAttribute('style')};for(const [k,v] of Object.entries({position:'fixed',inset:'0',width:'100vw',height:CSS.supports('height','100dvh')?'100dvh':'100vh','max-width':'none','max-height':'none',margin:'0',border:'0','z-index':'2147483647',background:'#032e43'}))frame.style.setProperty(k,v,'important');}}catch(e){}syncFull();}
+function closeFallback(){root.classList.remove('is-expanded');if(frameSnapshot){const {frame,style}=frameSnapshot;if(style===null)frame.removeAttribute('style');else frame.setAttribute('style',style);frameSnapshot=null;}syncFull();}
+fsButton.addEventListener('click',async()=>{if(root.classList.contains('is-expanded')){closeFallback();return;}if(nativeFull()){try{const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document);}catch(e){}syncFull();return;}const enter=root.requestFullscreen||root.webkitRequestFullscreen;if(enter){try{await enter.call(root);if(nativeFull()){syncFull();return;}}catch(e){}}fallbackFull();});
+document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-expanded'))closeFallback();});syncFull();
+
+
+// Enregistrements NOAA / PMEL, https://www.pmel.noaa.gov/acoustics/sounds_whales.html
+// Baleine à bosse en temps réel, rorqual commun, petit rorqual et baleine bleue accélérés 10x par la NOAA.
+const tracks=["/assets/bulles-corail/akhumphi1x.mp3","/assets/bulles-corail/atlfin_128_64_0-50-FinWhaleAtlantic-10x.mp3","/assets/bulles-corail/atlmin_512_64_0-50_10x.mp3","/assets/bulles-corail/nepblue24s10x.mp3"];
+const sonar=q('.sonar'),voice=new Audio();
+let audible=true,track=0,timer,fade,playing=false,manual=false;
+function silence(){clearTimeout(timer);clearInterval(fade);voice.pause();playing=false}
+function callWhale(){
+ if(!running||paused||!audible||document.hidden||playing)return;
+ playing=true;voice.src=tracks[track];track=(track+1+Math.floor(Math.random()*3))%4;
+ voice.volume=.34;
+ voice.play().catch(()=>{});
+ timer=setTimeout(()=>{let n=12;fade=setInterval(()=>{voice.volume=.34*(--n)/12;if(n===0){silence();timer=setTimeout(callWhale,4500+Math.random()*4500)}},90)},7600);
+}
+sonar.onclick=()=>{audible=!audible;sonar.textContent=audible?'♫ Son activé':'Son coupé';sonar.setAttribute('aria-pressed',String(audible));if(audible)callWhale();else silence()};
+fsButton.addEventListener('click',()=>manual=true);
+root.addEventListener('click',e=>{if(!manual&&e.target.closest('[data-start]')&&!nativeFull()){manual=true;const enter=root.requestFullscreen||root.webkitRequestFullscreen;try{if(enter)Promise.resolve(enter.call(root)).catch(()=>{})}catch{}}},true);
+q('.bar').style.display='none';screen('home');
 })();
 </script></div>
 <p style="text-align:center;font:16px Arial,sans-serif"><a href="/" style="color:white">← Tous les jeux du blog</a></p><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/jeux-conseilles.js?v=parcours-20261104" data-recommendations="{&quot;selector&quot;: &quot;[data-end] .panel&quot;, &quot;games&quot;: [{&quot;url&quot;: &quot;https://bleja972.github.io/pair_ou_impair/&quot;, &quot;title&quot;: &quot;Reconnaître les nombres pairs et impairs&quot;}, {&quot;url&quot;: &quot;https://bleja972.github.io/jeux/crabes-des-salines/&quot;, &quot;title&quot;: &quot;Les crabes des Salines&quot;}, {&quot;url&quot;: &quot;/competences/numeration/?niveau=CP#catalogue&quot;, &quot;title&quot;: &quot;Tous les jeux de Numération · CP&quot;}]}"></script></body></html>

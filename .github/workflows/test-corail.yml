@@ -1,27 +1,52 @@
-name: Préparation des sons de cétacés
+name: Vérification Corail
 on:
   push:
     branches: [corail-media-20261221]
 permissions:
   contents: write
 jobs:
-  audio:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: assets/bulles-corail
+          sparse-checkout: |
+            assets/bulles-duo
+            assets/bulles-corail
+            jeux/bulles-de-corail-pairs-impairs
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-          cd assets/bulles-corail
-          for name in akhumphi1x nepblue24s10x atlmin_512_64_0-50_10x atlfin_128_64_0-50-FinWhaleAtlantic-10x; do
-            curl -fsSL --retry 2 --max-time 25 "https://www.pmel.noaa.gov/acoustics/whales/sounds/whalewav/$name.wav" -o /tmp/in.wav || continue
-            ffmpeg -loglevel error -i /tmp/in.wav -af 'highpass=f=75,loudnorm=I=-19:TP=-3:LRA=7,aresample=24000,afade=t=in:d=0.25,areverse,afade=t=in:d=0.4,areverse' -ac 1 -b:a 64k "$name.mp3" || continue
-            git add -f "$name.mp3"
-          done
+          pip install playwright pillow
+          python -m http.server 8112 --bind 127.0.0.1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          with sync_playwright() as pw:
+            b=pw.chromium.launch(channel='chrome')
+            for n,(w,h) in enumerate([(1366,768),(390,844),(844,390)]):
+              p=b.new_page(viewport=dict(width=w,height=h))
+              p.route('https://**',lambda r:r.abort())
+              errors=[]
+              p.on('pageerror',lambda e: errors.append(str(e)))
+              p.goto('http://127.0.0.1:8112/jeux/bulles-de-corail-pairs-impairs/')
+              p.set_default_timeout(5000)
+              p.locator('[data-start]').nth(n%2).click()
+              p.wait_for_timeout(6700)
+              assert p.locator('.bubble').count()>5
+              assert p.locator('.ocean').evaluate('e=>e.clientHeight>=innerHeight-2')
+              assert p.locator('.shark img,.manta img').evaluate_all('a=>a.length===4&&a.every(e=>e.naturalWidth)')
+              p.screenshot(path='/tmp/c.png')
+              Image.open('/tmp/c.png').save('assets/bulles-corail/test'+str(n)+'.webp',quality=86)
+              p.evaluate("v=>[...document.querySelectorAll('.bubble')].find(e=>Number(e.textContent)%2===v).click()",n%2)
+              assert p.locator('[data-count]').inner_text()=='1'
+              p.locator('.sonar').click()
+              assert p.locator('.sonar').get_attribute('aria-pressed')=='false'
+              p.locator('[data-pause]').click()
+              assert not errors,errors
+              p.close()
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Extraits NOAA PMEL pour Bulles de corail"
+          git add -f assets/bulles-corail/test*.webp
+          git commit -m "Contrôles ordinateur et téléphone réussis"
           git push origin HEAD:refs/heads/corail-media-20261221
