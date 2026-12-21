@@ -91,7 +91,7 @@ main{padding:20px}
 <div class="direction" id="direction"></div>
 <div class="question" id="question"></div>
 <div class="number-pool" id="pool"></div>
-<div class="answer-title">Haga clic en los números en el orden correcto:</div>
+<div class="answer-title">Pulsa los números en el orden correcto:</div>
 <div class="answer-row" id="answerRow"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
 <div class="actions">
@@ -149,7 +149,7 @@ function render(){
   locked=false;selected=[];numbers=makeNumbers();
   qnum.textContent=`${current+1} / ${TOTAL}`;scoreEl.textContent=score;goodEl.textContent=good;
   bar.style.width=`${current/TOTAL*100}%`;
-  directionEl.textContent=ascending?"De más pequeño a más grande":"De más grande a más pequeño";
+  directionEl.textContent=ascending?"De menor a mayor":"De mayor a menor";
   questionEl.textContent=ascending?"Ordena los 5 números de menor a mayor.":"Ordena los 5 números de mayor a menor.";
   feedback.textContent="";nextBtn.style.display="none";checkBtn.disabled=false;undoBtn.disabled=false;
   pool.innerHTML="";
@@ -180,7 +180,7 @@ function renderAnswer(showFritz=false){
       const f=document.createElement("span");
       const left=item.n,right=selected[i+1].n;
       f.className="fritz "+(right>left?"mouth-right":"mouth-left");
-      f.title="Fritz come el mayor número";
+      f.title="Fritz se come el número mayor";
       sep.appendChild(f);
       answerRow.appendChild(sep);
     }

@@ -498,7 +498,7 @@ function mn3(){
   const target=[...nums].sort((a,b)=>item.asc?a-b:b-a);
   const order=[];
   return{
-    t:`Orden de ${item.asc?"más pequeño a mayor":"mayor a menor"}.`,
+    t:`Ordena de ${item.asc?"menor a mayor":"mayor a menor"}.`,
     h:`<div class="order">${nums.map(n=>`<button class="chip" style="color:#12324a" data-n="${n}">${n}</button>`).join('')}</div>
        <div class="order">${target.map(()=>'<div class="slot">?</div>').join('')}</div>
        <div class="mn3tools"><button type="button" class="eraseBtn" id="eraseOrder">Borrar</button></div>`,

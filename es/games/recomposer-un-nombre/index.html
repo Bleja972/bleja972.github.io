@@ -124,7 +124,7 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
 
 <section id="home" class="screen active home">
   <div class="panel">
-    <p class="intro">Mira la adición y escribe sólo el número resultante.</p>
+    <p class="intro">Observa la suma y escribe solo el número resultante.</p>
     <div class="exampleBox"><strong>Ejemplo</strong> 3 + 50 + 200 = 253</div>
     <input id="name" class="nameInput" type="text" maxlength="18" placeholder="Mi nombre de pila" autocomplete="off">
     <div class="levels">
@@ -308,7 +308,7 @@ function startGame(){
 $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
   $("hintBox").textContent=
-    "Los términos pueden estar en cualquier orden. Encuentra los cientos, decenas y unidades, luego construye el número.";
+    "Los sumandos pueden aparecer en cualquier orden. Identifica las centenas, decenas y unidades y después compón el número.";
   $("hintBox").style.display="block";
 });
 
