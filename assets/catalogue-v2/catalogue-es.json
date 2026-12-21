@@ -281,10 +281,11 @@
     "pdfResources": [
       {
         "url": "/mission-solides-3d-ce1-exercices-es.pdf",
-        "label": "PDF",
+        "label": "Ejercicios de cuerpos geométricos 3D",
         "language": "es"
       }
-    ]
+    ],
+    "pdfLabel": "Ejercicios de cuerpos geométricos 3D"
   },
   {
     "id": "le-compte-est-bon-ce2",
@@ -1158,7 +1159,7 @@
   {
     "id": "cartons-montessori-ce2",
     "sourceId": "cartons-montessori-ce2",
-    "title": "Los números en órbita — Tarjetas Montessori CE2",
+    "title": "Los números en órbita — Tarjetas Montessori de 3.º de Primaria",
     "url": "/es/games/cartons-montessori-ce2/",
     "path": "/es/games/cartons-montessori-ce2/",
     "description": "Compón y descompón números de hasta cuatro cifras con tarjetas Montessori.",
@@ -1181,7 +1182,7 @@
     "pdfResources": [
       {
         "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
+        "label": "4 fichas con soluciones (en francés)",
         "language": "fr"
       }
     ],
@@ -1190,7 +1191,7 @@
   {
     "id": "cartons-montessori-cp",
     "sourceId": "cartons-montessori-cp",
-    "title": "La magia de los números — CP",
+    "title": "La magia de los números — 1.º de Primaria",
     "url": "/es/games/cartons-montessori-cp/",
     "path": "/es/games/cartons-montessori-cp/",
     "description": "Forma números de dos cifras combinando tarjetas de decenas y unidades.",
@@ -1216,7 +1217,7 @@
   {
     "id": "cartons-montessori-ce1",
     "sourceId": "cartons-montessori-ce1",
-    "title": "La magia de los números — CE1",
+    "title": "La magia de los números — 2.º de Primaria",
     "url": "/es/games/cartons-montessori-ce1/",
     "path": "/es/games/cartons-montessori-ce1/",
     "description": "Compón y descompón números hasta 999 con tarjetas de centenas, decenas y unidades.",
@@ -1239,7 +1240,7 @@
     "pdfResources": [
       {
         "url": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
+        "label": "4 fichas con soluciones (en francés)",
         "language": "fr"
       }
     ],
@@ -1269,11 +1270,11 @@
     "playClicks": 0,
     "short": "Programa los movimientos del oso para recoger los peces.",
     "pdfUrl": "/L_ours_de_la_banquise_CE1_es.pdf",
-    "pdfLabel": "PDF",
+    "pdfLabel": "Fichas de programación — El oso del hielo",
     "pdfResources": [
       {
         "url": "/L_ours_de_la_banquise_CE1_es.pdf",
-        "label": "PDF",
+        "label": "Fichas de programación — El oso del hielo",
         "language": "es"
       }
     ],
@@ -1304,11 +1305,11 @@
     "short": "Guía al robot por 20 laberintos luminosos, evita las cruces rojas y recoge todos los cristales.",
     "screenshotUrl": "/assets/seo-images/es/ours-de-la-banquise-neon-es-gameplay.webp",
     "pdfUrl": "/Mission_Neon_robot_des_cristaux_CE1_es.pdf",
-    "pdfLabel": "PDF",
+    "pdfLabel": "Fichas de programación — El robot de los cristales",
     "pdfResources": [
       {
         "url": "/Mission_Neon_robot_des_cristaux_CE1_es.pdf",
-        "label": "PDF",
+        "label": "Fichas de programación — El robot de los cristales",
         "language": "es"
       }
     ],
@@ -1411,28 +1412,28 @@
     "pdfResources": [
       {
         "url": "/pdf/popeye-cp-es.pdf",
-        "label": "CP",
-        "language": "fr"
+        "label": "1.º de Primaria — Rectas numéricas",
+        "language": "es"
       },
       {
         "url": "/pdf/popeye-ce1-es.pdf",
-        "label": "CE1",
-        "language": "fr"
+        "label": "2.º de Primaria — Rectas numéricas",
+        "language": "es"
       },
       {
         "url": "/pdf/popeye-ce1-8-exercices-es.pdf",
-        "label": "CE1 — 8 exercices",
-        "language": "fr"
+        "label": "2.º de Primaria — 8 ejercicios",
+        "language": "es"
       },
       {
         "url": "/pdf/popeye-ce1-pas-mystere-es.pdf",
-        "label": "CE1 — Pas à deviner",
-        "language": "fr"
+        "label": "2.º de Primaria — Intervalos misteriosos",
+        "language": "es"
       },
       {
         "url": "/pdf/popeye-ce2-es.pdf",
-        "label": "CE2",
-        "language": "fr"
+        "label": "3.º de Primaria — Rectas numéricas",
+        "language": "es"
       }
     ],
     "screenshotUrl": "/assets/seo-images/es/popeye-en-la-recta-numerica-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp",
@@ -1512,10 +1513,10 @@
   {
     "id": "jeu-100",
     "sourceId": "jeu-100",
-    "title": "El castillo de los números — CP",
+    "title": "El castillo de los números — 1.º de Primaria",
     "url": "/es/games/chateau-nombres-cp/",
     "path": "/es/games/chateau-nombres-cp/",
-    "description": "Explorar la tabla numérica del 0 al 99.",
+    "description": "Explora la tabla numérica del 0 al 99.",
     "group": "numeration",
     "skill": "familles-nombres",
     "skillName": "Numeración",
@@ -1530,7 +1531,7 @@
     "thumb": "/assets/seo-images/es/el-castillo-de-los-numeros-primero-primaria-gameplay.webp",
     "imageAlt": "El castillo de los números — CP — Numeración — partida en curso",
     "playClicks": 0,
-    "short": "Explorar la tabla numérica del 0 al 99.",
+    "short": "Explora la tabla numérica del 0 al 99.",
     "contentLanguage": "es",
     "screenshotUrl": "/assets/seo-images/es/el-castillo-de-los-numeros-primero-primaria-gameplay.webp",
     "ficheUrl": "/es/fiches/le-chateau-des-nombres-cp/"
@@ -1668,7 +1669,7 @@
   {
     "id": "jeu-95",
     "sourceId": "jeu-95",
-    "title": "Las rectas numéricas del T-Rex — CE1",
+    "title": "Las rectas numéricas del T-Rex — 2.º de Primaria",
     "url": "/es/games/droite-numerique-t-rex-ce1/",
     "path": "/es/games/droite-numerique-t-rex-ce1/",
     "description": "Cinco niveles con saltos de 1, 2, 5, 10 y 100.",
@@ -1720,10 +1721,10 @@
   {
     "id": "jeu-93",
     "sourceId": "jeu-93",
-    "title": "La recta numérica del T-Rex — CP",
+    "title": "La recta numérica del T-Rex — 1.º de Primaria",
     "url": "/es/games/droite-numerique-t-rex-cp/",
     "path": "/es/games/droite-numerique-t-rex-cp/",
-    "description": "Identificar el número indicado por una flecha.",
+    "description": "Lee la recta numérica e identifica el número señalado por una flecha.",
     "group": "numeration",
     "skill": "droite-numerique",
     "skillName": "Numeración",
@@ -1738,7 +1739,7 @@
     "thumb": "/assets/seo-images/es/la-recta-numerica-del-t-rex-primero-primaria-gameplay.webp",
     "imageAlt": "La recta numérica del T-Rex — CP — Numeración — partida en curso",
     "playClicks": 2,
-    "short": "Identificar el número indicado por una flecha.",
+    "short": "Lee la recta numérica e identifica el número señalado por una flecha.",
     "contentLanguage": "es",
     "screenshotUrl": "/assets/seo-images/es/la-recta-numerica-del-t-rex-primero-primaria-gameplay.webp",
     "ficheUrl": "/es/fiches/la-droite-numerique-du-t-rex/"
@@ -1783,7 +1784,7 @@
   },
   {
     "id": "jeu-91",
-    "title": "Cronomates encantados CE1",
+    "title": "Cronomates encantados — 2.º de Primaria",
     "url": "/es/games/chronomaths-enchantes-ce1/?v=es-repair-3",
     "path": "/es/games/chronomaths-enchantes-ce1/?v=es-repair-3",
     "description": "Resuelve 15 cálculos en tres minutos en un bosque encantado. Las burbujas con errores vuelven a aparecer.",
@@ -1801,7 +1802,7 @@
     "skill": "calcul-mental",
     "skillName": "Cálculos mentales variados",
     "slug": "chronomaths-enchantes-ce1",
-    "objective": "En tres minutos, se llevará a cabo el cálculo de Chronomaths.",
+    "objective": "Resolver 15 cálculos mentales en tres minutos y corregir los errores.",
     "short": "Resuelve 15 cálculos en tres minutos en un bosque encantado. Las burbujas con errores vuelven a aparecer.",
     "thumb": "/assets/seo-images/es/cronomates-encantados-segundo-primaria-tercero-primaria.webp",
     "imageAlt": "Juego educativo: Cronomates encantados CE1 — Resuelve 15 cálculos en tres minutos en un bosque encantado. Las burbujas con errores vuelven a aparecer.",
@@ -1821,7 +1822,7 @@
   },
   {
     "id": "jeu-90",
-    "title": "Cronomates galácticos CE2",
+    "title": "Cronomates galácticos — 3.º de Primaria",
     "url": "/es/games/chronomaths-galactiques-ce2/?v=es-repair-3",
     "path": "/es/games/chronomaths-galactiques-ce2/?v=es-repair-3",
     "description": "Resuelve 20 cálculos en tres minutos en una aventura espacial. Las burbujas con errores vuelven a aparecer.",
@@ -1838,7 +1839,7 @@
     "skill": "calcul-mental",
     "skillName": "Cálculos mentales variados",
     "slug": "chronomaths-galactiques-ce2",
-    "objective": "En tres minutos, se llevará a cabo el cálculo de Chronomaths.",
+    "objective": "Resolver 20 cálculos mentales en tres minutos y corregir los errores.",
     "short": "Resuelve 20 cálculos en tres minutos en una aventura espacial. Las burbujas con errores vuelven a aparecer.",
     "thumb": "/assets/seo-images/es/cronomates-galacticos-tercero-primaria.webp",
     "imageAlt": "Juego educativo: Cronomates galácticos CE2 — Resuelve 20 cálculos en tres minutos en una aventura espacial. Las burbujas con errores vuelven a aparecer.",
@@ -1849,7 +1850,7 @@
   },
   {
     "id": "jeu-89",
-    "title": "Las tablas encantadas CE2",
+    "title": "Las tablas encantadas — 3.º de Primaria",
     "url": "/es/games/tables-enchantees-ce2/?v=es-repair-3",
     "path": "/es/games/tables-enchantees-ce2/?v=es-repair-3",
     "description": "Practica las tablas del 1 al 10 en un bosque mágico con burbujas y efectos sonoros.",
@@ -1877,7 +1878,7 @@
   },
   {
     "id": "jeu-88",
-    "title": "Problemas CP — Completar las barras",
+    "title": "Problemas — Completar las barras (1.º de Primaria)",
     "url": "/es/games/problemes-cp-barres-a-completer/?v=es-repair-3",
     "path": "/es/games/problemes-cp-barres-a-completer/?v=es-repair-3",
     "description": "Coloca los números y el signo de interrogación en los modelos de barras para resolver 18 problemas.",
@@ -1894,7 +1895,7 @@
     "skill": "problemes",
     "skillName": "Solución de problemas",
     "slug": "problemes-cp-barres-a-completer",
-    "objective": "Construir un modelo en barras para resolver un problema.",
+    "objective": "Construir un modelo de barras para resolver un problema.",
     "short": "Coloca los números y el signo de interrogación en los modelos de barras para resolver 18 problemas.",
     "thumb": "/assets/seo-images/es/problemes-cp-barres-a-completer-gameplay.webp",
     "imageAlt": "Problemas CP — Completar las barras — Ejercicio en curso",
@@ -1906,7 +1907,7 @@
   },
   {
     "id": "jeu-87",
-    "title": "Problemas CP — Periodo 1",
+    "title": "Problemas — 1.º de Primaria — Periodo 1",
     "url": "/es/games/problemes-cp-periode-1/?v=es-repair-3",
     "path": "/es/games/problemes-cp-periode-1/?v=es-repair-3",
     "description": "Resuelve 42 problemas con modelos de barras y escucha las instrucciones.",
@@ -1935,10 +1936,10 @@
   },
   {
     "id": "jeu-86",
-    "title": "Problemas CP — Periodo 2",
+    "title": "Problemas — 1.º de Primaria — Periodo 2",
     "url": "/es/games/problemes-cp-periode-2/?v=es-repair-3",
     "path": "/es/games/problemes-cp-periode-2/?v=es-repair-3",
-    "description": "Resuelve 18 problemas con modelos en barras y ayuda a la lectura.",
+    "description": "Resuelve 18 problemas con modelos de barras y ayuda para la lectura.",
     "weekly": false,
     "new": true,
     "category": "problemes",
@@ -1953,7 +1954,7 @@
     "skillName": "Solución de problemas",
     "slug": "problemes-cp-periode-2",
     "objective": "Resolver problemas aditivos y sustractivos con modelos de barras.",
-    "short": "Resuelve 18 problemas con modelos en barras y ayuda a la lectura.",
+    "short": "Resuelve 18 problemas con modelos de barras y ayuda para la lectura.",
     "thumb": "/assets/seo-images/es/problemes-cp-periode-2-gameplay.webp",
     "imageAlt": "Problemas CP — Periodo 2 — Ejercicio en curso",
     "sourceId": "jeu-86",
@@ -2229,10 +2230,11 @@
     "pdfResources": [
       {
         "url": "/en/games/solides-autour-de-nous/solides-ES%20%283%29.pdf",
-        "label": "PDF",
+        "label": "Ejercicios de cuerpos geométricos cotidianos",
         "language": "es"
       }
-    ]
+    ],
+    "pdfLabel": "Ejercicios de cuerpos geométricos cotidianos"
   },
   {
     "id": "jeu-78",
@@ -2266,13 +2268,14 @@
     "pdfResources": [
       {
         "url": "/jeux/formes-autour-de-nous/formes-exercices-es.pdf",
-        "label": "PDF",
+        "label": "Ejercicios de figuras geométricas",
         "language": "es"
       }
-    ]
+    ],
+    "pdfLabel": "Ejercicios de figuras geométricas"
   },
   {
-    "title": "Geometría CE1 — Colorear las figuras",
+    "title": "Geometría — Colorear las figuras (2.º de Primaria)",
     "url": "/es/games/geometrie-ce1-colorier-les-figures/?v=es-repair-3",
     "description": "Reconoce y colorea cuadrados, rectángulos, triángulos y círculos entre otras figuras.",
     "weekly": false,
@@ -2301,7 +2304,7 @@
     "ficheUrl": "/es/fiches/geometrie-ce1-colorier-les-figures/"
   },
   {
-    "title": "Misión Cálculo Mental — CE2",
+    "title": "Misión Cálculo Mental — 3.º de Primaria",
     "url": "/jeux/calcul-mental-ce2-calcul-pop/jouer/arcade-es.html",
     "description": "30 misiones orbitales de cálculo mental: sumas, restas, tablas, dobles y mitades. Sin tiempo o retos de 3 minutos.",
     "weekly": false,
@@ -2670,7 +2673,7 @@
   {
     "title": "Halloween — Complementos a 100",
     "url": "/es/games/happy-halloween-complements-a-100/?v=es-repair-3",
-    "description": "Calabazas, gato negro, murciélagos y arañas animadas: ¡encuentra los complementos 100 antes de la salida de la bruja!",
+    "description": "¡Encuentra los complementos a 100 antes de que se marche la bruja, entre calabazas, murciélagos y arañas animadas!",
     "weekly": true,
     "image": "https://bleja972.github.io/assets/halloween/capture-100.webp",
     "imageAlt": "Halloween — Complementos a 100 — Juego de complementos en curso",
@@ -2690,7 +2693,7 @@
       "CE1",
       "CE2"
     ],
-    "short": "Calabazas, gato negro, murciélagos y arañas animadas: ¡encuentra los complementos 100 antes de la salida de la bruja!",
+    "short": "¡Encuentra los complementos a 100 antes de que se marche la bruja, entre calabazas, murciélagos y arañas animadas!",
     "thumb": "/assets/seo-images/es/halloween-complementos-a-100-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-10",
     "playClicks": 0,
@@ -2780,7 +2783,7 @@
   {
     "title": "La carrera de la bruja — Complementos a 100",
     "url": "/es/games/complements-a-100-la-course-de-la-sorciere/?v=es-repair-3",
-    "description": "Encuentra los suplementos a 100 antes de que la bruja salga de la pantalla. ¡Un desafío de 60 segundos con decenas enteras!",
+    "description": "Encuentra los complementos a 100 antes de que la bruja salga de la pantalla. ¡Un reto de 60 segundos con decenas completas!",
     "weekly": true,
     "image": "/assets/seo-images/es/la-carrera-de-la-bruja-complementos-a-100-segundo-primaria-tercero-primaria-gameplay.webp",
     "imageAlt": "La carrera de la bruja — Complementos a 100 — Juego de complementos en curso",
@@ -2793,14 +2796,14 @@
     "group": "mental",
     "slug": "complements-a-100-la-course-de-la-sorciere",
     "path": "/es/games/complements-a-100-la-course-de-la-sorciere/?v=es-repair-3",
-    "objective": "Encontrar el número que falta para llegar a 10, 100 o 1.000.",
+    "objective": "Calcular cuánto falta para completar 100 con decenas completas.",
     "skillName": "Complementos",
     "groupName": "Cálculo mental",
     "levels": [
       "CE1",
       "CE2"
     ],
-    "short": "Encuentra los suplementos a 100 antes de que la bruja salga de la pantalla. ¡Un desafío de 60 segundos con decenas enteras!",
+    "short": "Encuentra los complementos a 100 antes de que la bruja salga de la pantalla. ¡Un reto de 60 segundos con decenas completas!",
     "thumb": "/assets/seo-images/es/la-carrera-de-la-bruja-complementos-a-100-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-13",
     "playClicks": 1,
@@ -2820,7 +2823,7 @@
   {
     "title": "La carrera de la bruja — Complementos a 1 000",
     "url": "/es/games/complements-a-1-000-la-course-de-la-sorciere/?v=es-repair-3",
-    "description": "Encuentra los suplementos a mil antes de que la bruja salga de la pantalla. ¡Un desafío de 60 segundos con cientos enteros!",
+    "description": "Encuentra los complementos a 1 000 antes de que la bruja salga de la pantalla. ¡Un reto de 60 segundos con centenas completas!",
     "weekly": true,
     "image": "/assets/seo-images/es/la-carrera-de-la-bruja-complementos-a-1-000-segundo-primaria-tercero-primaria-gameplay.webp",
     "imageAlt": "La carrera de la bruja — Complementos a 1 000 — Juego de complementos en curso",
@@ -2833,14 +2836,14 @@
     "group": "mental",
     "slug": "complements-a-1-000-la-course-de-la-sorciere",
     "path": "/es/games/complements-a-1-000-la-course-de-la-sorciere/?v=es-repair-3",
-    "objective": "Encontrar el número que falta para llegar a 10, 100 o 1.000.",
+    "objective": "Calcular cuánto falta para completar 1 000 con centenas completas.",
     "skillName": "Complementos",
     "groupName": "Cálculo mental",
     "levels": [
       "CE1",
       "CE2"
     ],
-    "short": "Encuentra los suplementos a mil antes de que la bruja salga de la pantalla. ¡Un desafío de 60 segundos con cientos enteros!",
+    "short": "Encuentra los complementos a 1 000 antes de que la bruja salga de la pantalla. ¡Un reto de 60 segundos con centenas completas!",
     "thumb": "/assets/seo-images/es/la-carrera-de-la-bruja-complementos-a-1-000-segundo-primaria-tercero-primaria-gameplay.webp",
     "sourceId": "jeu-14",
     "playClicks": 0,
@@ -2930,7 +2933,7 @@
   {
     "title": "El reto de la araña — Complementos a 1 000",
     "url": "/es/games/complements-a-1-000-le-defi-de-laraignee/?v=araignee-arcade-20261202",
-    "description": "Completa mil con cientos enteros.",
+    "description": "Completa 1 000 con centenas completas y ayuda a la araña a avanzar.",
     "weekly": true,
     "image": "/assets/seo-images/es/el-reto-de-la-arana-complementos-a-1-000-segundo-primaria-gameplay.webp",
     "imageAlt": "El reto de la araña — Complementos a 1 000 — Juego de complementos en curso",
@@ -2943,13 +2946,13 @@
     "group": "mental",
     "slug": "complements-a-1-000-le-defi-de-laraignee",
     "path": "/es/games/complements-a-1-000-le-defi-de-laraignee/?v=araignee-arcade-20261202",
-    "objective": "Encontrar el número que falta para llegar a 10, 100 o 1.000.",
+    "objective": "Calcular complementos a 1 000 con centenas completas.",
     "skillName": "Complementos",
     "groupName": "Cálculo mental",
     "levels": [
       "CE1"
     ],
-    "short": "Completa mil con cientos enteros.",
+    "short": "Completa 1 000 con centenas completas y ayuda a la araña a avanzar.",
     "thumb": "/assets/seo-images/es/el-reto-de-la-arana-complementos-a-1-000-segundo-primaria-gameplay.webp",
     "sourceId": "jeu-17",
     "playClicks": 0,
@@ -3007,7 +3010,7 @@
   {
     "title": "Problemas — Periodo 1",
     "url": "/es/games/problemes-periode-1/?v=es-repair-3",
-    "description": "Entrena para encontrar un todo o una parte, agregar, sustraer y comparar.",
+    "description": "Resuelve problemas para hallar el total o una parte, añadir, quitar y comparar cantidades.",
     "weekly": true,
     "originalGuide": "https://bleja972.github.io/jeux/problemes-periode-1/",
     "category": "problemes",
@@ -3026,7 +3029,7 @@
       "CP",
       "CE1"
     ],
-    "short": "Entrena para encontrar un todo o una parte, agregar, sustraer y comparar.",
+    "short": "Resuelve problemas para hallar el total o una parte, añadir, quitar y comparar cantidades.",
     "thumb": "/assets/seo-images/es/problemas-periodo-1-primero-primaria-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Problemas — Periodo 1 — Entrena para encontrar un todo o una parte, agregar, sustraer y comparar.",
     "sourceId": "jeu-19",
@@ -3035,7 +3038,7 @@
     "ficheUrl": "/es/fiches/problemes-periode-1/"
   },
   {
-    "title": "Cálculo mental CP",
+    "title": "Cálculo mental — 1.º de Primaria",
     "url": "/es/games/calcul-mental-cp/?v=es-repair-3",
     "description": "Elige una habilidad y practica durante tres minutos: sumas, restas, dobles, mitades y complementos a 10.",
     "weekly": false,
@@ -3048,7 +3051,7 @@
     "group": "mental",
     "slug": "calcul-mental-cp",
     "path": "/es/games/calcul-mental-cp/?v=es-repair-3",
-    "objective": "Se han llevado a cabo varios procedimientos de cálculo mental.",
+    "objective": "Practicar sumas, restas, dobles, mitades y complementos a 10.",
     "skillName": "Cálculos mentales variados",
     "groupName": "Cálculo mental",
     "levels": [
@@ -3116,7 +3119,7 @@
     "ficheUrl": "/es/fiches/calcul-mental-cp-pygame/"
   },
   {
-    "title": "Cronomates CE2 — 20 retos",
+    "title": "Cronomates — 20 retos de 3.º de Primaria",
     "url": "/es/games/chronomaths-ce2-20-defis/?v=es-repair-3",
     "description": "Practica con 20 retos de 20 cálculos en tres minutos y descubre tu puntuación y porcentaje de aciertos.",
     "weekly": false,
@@ -3129,7 +3132,7 @@
     "group": "mental",
     "slug": "chronomaths-ce2-20-defis",
     "path": "/es/games/chronomaths-ce2-20-defis/?v=es-repair-3",
-    "objective": "Se han llevado a cabo varios procedimientos de cálculo mental.",
+    "objective": "Mejorar la fluidez y la precisión del cálculo mental en retos cronometrados.",
     "skillName": "Cálculos mentales variados",
     "groupName": "Cálculo mental",
     "levels": [
@@ -3145,9 +3148,9 @@
     "screenshotUrl": "/assets/seo-images/es/chronomaths-ce2-gameplay-20261210.webp"
   },
   {
-    "title": "Talleres de problemas CE2",
+    "title": "Talleres de problemas — 3.º de Primaria",
     "url": "/es/games/ateliers-problemes-ce2/?v=es-repair-3",
-    "description": "Elige tu taller y resuelve los problemas. Usa las ayudas y los esquemas en barras, luego descubre tu porcentaje de éxito.",
+    "description": "Elige un taller y resuelve problemas con ayudas y modelos de barras. Comprueba tu porcentaje de aciertos.",
     "weekly": false,
     "category": "problemes-ce2",
     "level": "CE2",
@@ -3164,7 +3167,7 @@
     "levels": [
       "CE2"
     ],
-    "short": "Elige tu taller y resuelve los problemas. Usa las ayudas y los esquemas en barras, luego descubre tu porcentaje de éxito.",
+    "short": "Elige un taller y resuelve problemas con ayudas y modelos de barras. Comprueba tu porcentaje de aciertos.",
     "thumb": "/assets/seo-images/es/talleres-de-problemas-tercero-primaria.webp",
     "imageAlt": "Juego educativo: Talleres de problemas CE2 — Elige tu taller y resuelve los problemas. Usa las ayudas y los esquemas en barras, luego descubre tu porcentaje de éxito.",
     "sourceId": "jeu-30",
@@ -3205,7 +3208,7 @@
   {
     "title": "Comparar dos números",
     "url": "/es/games/comparer-deux-nombres/?v=es-repair-3",
-    "description": "Comparar dos números y reconocer el más grande.",
+    "description": "Compara dos números e identifica cuál es mayor.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3217,13 +3220,13 @@
     "group": "numeration",
     "slug": "comparer-deux-nombres",
     "path": "/es/games/comparer-deux-nombres/?v=es-repair-3",
-    "objective": "Comparar dos números y reconocer el más grande.",
+    "objective": "Comparar números naturales.",
     "skillName": "Comparar números",
     "groupName": "Numeración",
     "levels": [
       "CE1"
     ],
-    "short": "Comparar dos números y reconocer el más grande.",
+    "short": "Compara dos números e identifica cuál es mayor.",
     "thumb": "/assets/seo-images/es/compare-two-numbers-actualise-20261210.webp",
     "imageAlt": "Juego educativo: Comparar dos números — Comparar dos números y reconocer el más grande.",
     "sourceId": "jeu-32",
@@ -3235,7 +3238,7 @@
   {
     "title": "Ordenar números",
     "url": "/es/games/ranger-des-nombres/?v=es-repair-3",
-    "description": "Ordenar números del menor al mayor.",
+    "description": "Ordena los números de menor a mayor.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3253,7 +3256,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Ordenar números del menor al mayor.",
+    "short": "Ordena los números de menor a mayor.",
     "thumb": "/assets/seo-images/es/put-numbers-in-order-actualise-20261210.webp",
     "imageAlt": "Juego educativo: Ordenar números — Ordenar números del menor al mayor.",
     "sourceId": "jeu-33",
@@ -3324,7 +3327,7 @@
   {
     "title": "Contar de distintas maneras",
     "url": "/es/games/compter-de-plusieurs-facons/?v=es-repair-3",
-    "description": "Encontrar la regla y seguir una serie de números.",
+    "description": "Descubre el patrón de una secuencia y continúa la serie numérica.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3342,7 +3345,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Encontrar la regla y seguir una serie de números.",
+    "short": "Descubre el patrón de una secuencia y continúa la serie numérica.",
     "thumb": "/assets/seo-images/es/contar-de-distintas-maneras-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Contar de distintas maneras — Encontrar la regla y seguir una serie de números.",
     "sourceId": "jeu-36",
@@ -3382,7 +3385,7 @@
   {
     "title": "Reconocer números pares e impares",
     "url": "/es/games/reconnaitre-les-nombres-pairs-et-impairs/?v=es-repair-3",
-    "description": "Reconocer los números pares y los números impares.",
+    "description": "Distingue los números pares de los impares.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3400,7 +3403,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Reconocer los números pares y los números impares.",
+    "short": "Distingue los números pares de los impares.",
     "thumb": "/assets/seo-images/es/reconocer-numeros-pares-e-impares-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Reconocer números pares e impares — Reconocer los números pares y los números impares.",
     "sourceId": "jeu-38",
@@ -3411,7 +3414,7 @@
   {
     "title": "Completar secuencias",
     "url": "/es/games/completer-des-suites/?v=es-repair-3",
-    "description": "Encontrar la regla y seguir una serie de números.",
+    "description": "Descubre la regla de la secuencia y completa los números que faltan.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3429,7 +3432,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Encontrar la regla y seguir una serie de números.",
+    "short": "Descubre la regla de la secuencia y completa los números que faltan.",
     "thumb": "/assets/seo-images/es/completar-secuencias-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Completar secuencias — Encontrar la regla y seguir una serie de números.",
     "sourceId": "jeu-39",
@@ -3440,7 +3443,7 @@
   {
     "title": "La recta numérica misteriosa",
     "url": "/es/games/la-droite-graduee-mystere/?v=es-repair-3",
-    "description": "Descubre el paso de la recta numérica y encuentra los números que faltan.",
+    "description": "Descubre cuánto aumenta cada intervalo de la recta numérica y completa los números que faltan.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3452,13 +3455,13 @@
     "group": "numeration",
     "slug": "la-droite-graduee-mystere",
     "path": "/es/games/la-droite-graduee-mystere/?v=es-repair-3",
-    "objective": "Identificar el lugar de un número en una línea recta.",
+    "objective": "Identificar el intervalo y situar números en una recta numérica.",
     "skillName": "Derecha graduada",
     "groupName": "Numeración",
     "levels": [
       "CE1"
     ],
-    "short": "Descubre el paso de la recta numérica y encuentra los números que faltan.",
+    "short": "Descubre cuánto aumenta cada intervalo de la recta numérica y completa los números que faltan.",
     "thumb": "/assets/seo-images/es/la-recta-numerica-misteriosa-segundo-primaria.webp",
     "imageAlt": "Juego educativo: La recta numérica misteriosa — Descubre el paso de la recta numérica y encuentra los números que faltan.",
     "sourceId": "jeu-40",
@@ -3556,7 +3559,7 @@
   {
     "title": "Secuencias de números",
     "url": "/es/games/suites-de-nombres/?v=es-repair-3",
-    "description": "Encontrar la regla y seguir una serie de números.",
+    "description": "Observa la serie, identifica su regla y escribe los números que siguen.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3574,7 +3577,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Encontrar la regla y seguir una serie de números.",
+    "short": "Observa la serie, identifica su regla y escribe los números que siguen.",
     "thumb": "/assets/seo-images/es/secuencias-de-numeros-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Secuencias de números — Encontrar la regla y seguir una serie de números.",
     "sourceId": "jeu-44",
@@ -3614,7 +3617,7 @@
   {
     "title": "Poner los números en orden",
     "url": "/es/games/ordonner-les-nombres/?v=es-repair-3",
-    "description": "Ordenar números del menor al mayor.",
+    "description": "Coloca los números en orden creciente.",
     "weekly": false,
     "category": "numeration",
     "level": "CE1",
@@ -3632,7 +3635,7 @@
     "levels": [
       "CE1"
     ],
-    "short": "Ordenar números del menor al mayor.",
+    "short": "Coloca los números en orden creciente.",
     "thumb": "/assets/seo-images/es/poner-los-numeros-en-orden-segundo-primaria.webp",
     "imageAlt": "Juego educativo: Poner los números en orden — Ordenar números del menor al mayor.",
     "sourceId": "jeu-46",
@@ -3641,7 +3644,7 @@
     "ficheUrl": "/es/fiches/ordonner-les-nombres/"
   },
   {
-    "title": "Cronomates CE1 — 20 retos",
+    "title": "Cronomates — 20 retos de 2.º de Primaria",
     "url": "/es/games/chronomaths-ce1-20-defis/?v=es-repair-3",
     "description": "Resuelve 20 retos de 15 cálculos mentales y descubre tu puntuación y porcentaje de aciertos.",
     "weekly": false,
@@ -3654,7 +3657,7 @@
     "group": "mental",
     "slug": "chronomaths-ce1-20-defis",
     "path": "/es/games/chronomaths-ce1-20-defis/?v=es-repair-3",
-    "objective": "Se han llevado a cabo varios procedimientos de cálculo mental.",
+    "objective": "Mejorar la fluidez y la precisión del cálculo mental con series de 15 operaciones.",
     "skillName": "Cálculos mentales variados",
     "groupName": "Cálculo mental",
     "levels": [
@@ -3839,7 +3842,7 @@
     "ficheUrl": "/es/fiches/additions-posees-avec-echanges/"
   },
   {
-    "title": "Sumas con cambios — Fichas 3D",
+    "title": "Sumas con llevadas — Fichas 3D",
     "url": "/es/games/additions-avec-echanges-jetons-3d/?v=es-repair-3",
     "description": "Resuelve ocho sumas con fichas 3D. Calcula unidades y decenas, y cambia 10 unidades por 1 decena o 10 decenas por 1 centena.",
     "weekly": false,
@@ -3852,7 +3855,7 @@
     "group": "pose",
     "slug": "additions-avec-echanges-jetons-3d",
     "path": "/es/games/additions-avec-echanges-jetons-3d/?v=es-repair-3",
-    "objective": "Alinear las columnas y calcular una adición colocada.",
+    "objective": "Alinear las cifras por valor posicional y realizar sumas con llevadas.",
     "skillName": "Sumas fijadas",
     "groupName": "Cálculo escrito",
     "levels": [
@@ -3871,7 +3874,7 @@
   {
     "id": "jeu-106",
     "sourceId": "jeu-106",
-    "title": "Sumas con reagrupación — Bloques 3D",
+    "title": "Sumas con reagrupación — Bloques 3D de 2.º de Primaria",
     "url": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d/",
     "path": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d/",
     "description": "Suma y reagrupa con bloques de valor posicional.",
@@ -3896,7 +3899,7 @@
   {
     "id": "jeu-108",
     "sourceId": "jeu-108",
-    "title": "Sumas con reagrupación — Bloques 3D",
+    "title": "Sumas con reagrupación — Bloques 3D de 3.º de Primaria",
     "url": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d-ce2/",
     "path": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d-ce2/",
     "description": "Suma y reagrupa con bloques de valor posicional.",
@@ -3921,7 +3924,7 @@
   {
     "id": "jeu-107",
     "sourceId": "jeu-107",
-    "title": "Sumas con reagrupación — Bloques 3D",
+    "title": "Sumas con reagrupación — Bloques 3D de 1.º de Primaria",
     "url": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d-cp/",
     "path": "https://bleja972.github.io/es/games/additions-avec-echanges-blocs-3d-cp/",
     "description": "Suma y reagrupa con bloques de valor posicional.",
@@ -4344,7 +4347,7 @@
   {
     "title": "Complementos a 10, 100 y 1 000",
     "url": "/es/games/complements-a-10-100-et-1-000/?v=es-repair-3",
-    "description": "Encontrar el número que falta para llegar a 10, 100 o 1.000.",
+    "description": "Encuentra el número que falta para completar 10, 100 o 1 000.",
     "weekly": false,
     "category": "calculs",
     "level": "CE1",
@@ -4363,7 +4366,7 @@
       "CE1",
       "CE2"
     ],
-    "short": "Encontrar el número que falta para llegar a 10, 100 o 1.000.",
+    "short": "Encuentra el número que falta para completar 10, 100 o 1 000.",
     "thumb": "/assets/seo-images/es/complementos-a-10-100-y-1-000-segundo-primaria-tercero-primaria.webp",
     "imageAlt": "Juego educativo: Complementos a 10, 100 y 1 000 — Encontrar el número que falta para llegar a 10, 100 o 1.000.",
     "sourceId": "jeu-63",
@@ -4621,7 +4624,7 @@
     "pdfResources": [
       {
         "url": "/pdf/Problemes_CE1_modeles_en_barres_PROBLEMES4_exercices_et_correction.pdf",
-        "label": "7 problèmes avec barres + corrigé (PDF)",
+        "label": "7 problemas con modelos de barras y soluciones (en francés)",
         "language": "fr"
       }
     ],
@@ -4752,10 +4755,11 @@
     "pdfResources": [
       {
         "url": "/mission-solides-3d-cm1-exercices-es.pdf",
-        "label": "PDF",
+        "label": "Ejercicios de cuerpos 3D — 4.º de Primaria",
         "language": "es"
       }
-    ]
+    ],
+    "pdfLabel": "Ejercicios de cuerpos 3D — 4.º de Primaria"
   },
   {
     "id": "mission-geometrie-expert-cm1-es",
@@ -4784,13 +4788,14 @@
     "pdfResources": [
       {
         "url": "/mission-geometrie-expert-cm1-exercices-es.pdf",
-        "label": "PDF",
+        "label": "Ejercicios de geometría 3D — 4.º de Primaria",
         "language": "es"
       }
     ],
     "ficheUrl": "/es/fiches/mission-geometrie-expert-cm1/",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-geometrie-expert-cm1-es.webp",
     "thumb": "/assets/catalogue-v2/captures/mission-geometrie-expert-cm1-es.webp",
-    "imageAlt": "Misión Geometría 3D – 4.º de Primaria"
+    "imageAlt": "Misión Geometría 3D – 4.º de Primaria",
+    "pdfLabel": "Ejercicios de geometría 3D — 4.º de Primaria"
   }
 ]
