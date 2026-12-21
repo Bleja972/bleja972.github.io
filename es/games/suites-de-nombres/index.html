@@ -56,12 +56,12 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(30px,7vw,46px)}
 </head>
 <body><nav aria-label="Juegos en inglés" style="display:flex;justify-content:center;padding:10px;background:#173f30"><a href="/es/?lang=es" style="padding:10px 18px;border-radius:12px;background:#fff6cf;color:#173f30;text-decoration:none;font:bold 17px Arial,sans-serif">Todos los juegos</a></nav>
 <div class="app">
-<header><div class="brand">Pequeños retos CE1</div><h1>Secuencias de números</h1></header>
+<header><div class="brand">Pequeños retos · 2.º de primaria</div><h1>Secuencias de números</h1></header>
 
 <section id="home" class="screen active home">
   <div class="card">
     <div class="hero">1️⃣ 2️⃣ 3️⃣ ➡️</div>
-    <p class="intro">Mira la secuencia, encuentra la regla y rellena el número que falta. ¡Cuidado: algunas secuencias van arriba y otras abajo!</p>
+    <p class="intro">Observa la secuencia, averigua su regla y escribe el número que falta. ¡Atención: algunas secuencias son crecientes y otras decrecientes!</p>
     <input id="name" class="nameInput" type="text" maxlength="18" placeholder="Mi nombre de pila" autocomplete="off" autocapitalize="words" spellcheck="false">
     <div class="levels">
       <button class="levelBtn selected" data-level="1">Nivel 1</button>
@@ -79,7 +79,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(30px,7vw,46px)}
   <div class="top">
     <div class="stat">Puntuación<br><span id="score">0</span>/10</div>
     <div class="stat">Pregunta<br><span id="qnum">1</span>/10</div>
-    <div class="stat"> ⁇  Streak<br><span id="streak">0</span></div>
+    <div class="stat">🔥 Racha<br><span id="streak">0</span></div>
   </div>
   <div class="progress"><div id="bar" class="bar"></div></div>
   <div class="challenge">
@@ -107,7 +107,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(30px,7vw,46px)}
     <button id="replayBtn" class="startBtn">Volver a jugar</button>
     <button id="homeBtn" class="secondary">Cambio de nivel</button>
   </div>
-<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>La misteriosa línea de números</span><a href="/es/games/la-droite-graduee-mystere/">Descubre este juego →</a></div></section>
+<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>La recta numérica misteriosa</span><a href="/es/games/la-droite-graduee-mystere/">Descubre este juego →</a></div></section>
 </div>
 
 <script>function enNumber(n){n=Number(n);if(n<0)return 'menos '+enNumber(-n);const u=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];if(n<30)return u[n];if(n<100)return ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)]+(n%10?' y '+u[n%10]:'');if(n===100)return 'cien';if(n<1000)return ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][Math.floor(n/100)]+(n%100?' '+enNumber(n%100):'');if(n===1000)return 'mil';return String(n)}
@@ -211,7 +211,7 @@ function startGame(){
 }
 $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
-  $("hintBox").textContent=" ⁇  Comparar dos números vecinos: encontrar cuánto aumenta o disminuye la secuencia cada vez.";
+  $("hintBox").textContent="💡 Compara dos números consecutivos para averiguar cuánto aumenta o disminuye la secuencia.";
   $("hintBox").style.display="block";
 });
 $("checkBtn").addEventListener("click",()=>{
@@ -229,10 +229,10 @@ $("checkBtn").addEventListener("click",()=>{
 $("nextBtn").addEventListener("click",()=>{if(qIndex>=TOTAL)finish();else newQuestion()});
 function finish(){
   show("end");
-  $("endText").textContent=player+", usted encontró "+score+" sequence"+(score>1?"s":"")+" de 10.";
-  if(score===10){$("stars").textContent="⭐⭐⭐";$("endTitle").textContent="¡Campeón de la secuencia número!"}
+  $("endText").textContent=player+", has completado correctamente "+score+" de 10 secuencias.";
+  if(score===10){$("stars").textContent="⭐⭐⭐";$("endTitle").textContent="¡Campeón de las secuencias numéricas!"}
   else if(score>=7){$("stars").textContent="⭐⭐";$("endTitle").textContent="¡Excelente trabajo!"}
-  else{$("stars").textContent="⭐";$("endTitle").textContent="¡Sigan, están mejorando!"}
+  else{$("stars").textContent="⭐";$("endTitle").textContent="¡Sigue practicando, estás mejorando!"}
 }
 function beep(freq,dur){
   try{
@@ -247,5 +247,5 @@ $("replayBtn").addEventListener("click",startGame);
 $("homeBtn").addEventListener("click",()=>show("home"));
 $("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){locked?$("nextBtn").click():$("checkBtn").click()}});
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body>
 </html>

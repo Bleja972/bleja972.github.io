@@ -63,9 +63,9 @@ main{padding:20px}
 <body><nav aria-label="Juegos en inglés" style="display:flex;justify-content:center;padding:10px;background:#173f30"><a href="/es/?lang=es" style="padding:10px 18px;border-radius:12px;background:#fff6cf;color:#173f30;text-decoration:none;font:bold 17px Arial,sans-serif">Todos los juegos</a></nav>
 <div class="app"><div class="shell">
 <header>
-<div class="brand">Pequeños retos CE1</div>
+<div class="brand">Pequeños retos · 2.º de primaria</div>
 <h1>Poner los números en orden</h1>
-<p class="subtitle">De más pequeño a más grande o mayor a más pequeño</p>
+<p class="subtitle">De menor a mayor o de mayor a menor</p>
 </header>
 <main>
 <div class="levels">
@@ -75,7 +75,7 @@ main{padding:20px}
 
 <div class="rule">
 <span class="fritz mouth-right" aria-hidden="true"></span>
-<span>Fritz siempre abre su amplia boca hacia el mayor número.</span>
+<span>Fritz siempre abre la boca hacia el número mayor.</span>
 <span class="fritz mouth-left" aria-hidden="true"></span>
 </div>
 
@@ -208,7 +208,7 @@ function check(){
   renderAnswer(true);
   if(ok){
     score++;good++;feedback.style.color="var(--green)";
-    feedback.textContent="¡Bien hecho! Fritz siempre come el mayor número.";
+    feedback.textContent="¡Bien hecho! Has ordenado correctamente los números.";
   }else{
     feedback.style.color="var(--red)";
     feedback.textContent="Mira con cuidado: "+exp.join(" → ");
@@ -237,5 +237,5 @@ undoBtn.addEventListener("click",undo);checkBtn.addEventListener("click",check);
 replayBtn.addEventListener("click",()=>startLevel(level));
 startLevel(1);
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body>
 </html>

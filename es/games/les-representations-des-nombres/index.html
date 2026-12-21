@@ -34,7 +34,7 @@ h1{margin:0;color:var(--navy);font-size:2rem}.sub{margin:8px 0 0;color:#475467;l
 
 <div class="wrap"><header><h1>Representar los números</h1><p class="sub">Mira la representación y escribe el número en dígitos. Los números van desde <strong>60 a 999</strong>.</p>
 <div class="levels"><button class="level active" data-level="1">Nivel 1</button><button class="level" data-level="2">Nivel 2</button><button class="level" data-level="3">Nivel 3</button><button class="level" id="restartBtn" type="button">Nueva partida</button></div>
-<div class="topline"><div class="badge" id="rangeBadge">Números: 60 a 199</div><div class="badge" id="qBadge">¿ Por qué?, 1 / 10</div><div class="badge" id="scoreBadge">Puntuación : 0</div></div><div class="progress"><div id="progressBar"></div></div></header>
+<div class="topline"><div class="badge" id="rangeBadge">Números: 60 a 199</div><div class="badge" id="qBadge">Pregunta 1 / 10</div><div class="badge" id="scoreBadge">Puntuación: 0</div></div><div class="progress"><div id="progressBar"></div></div></header>
 <main class="card"><div class="kicker" id="modeName"></div><div class="question">¿Qué número está representado?</div><div class="representation" id="representation"></div>
 <div class="answer-zone"><label for="answer">Respuesta</label><input id="answer" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Escriba el número en chiffres"><button class="action check" id="checkBtn">Comprobar</button><button class="action next" id="nextBtn" disabled>Siguiente pregunta</button></div><div class="feedback" id="feedback" aria-live="polite"></div></main></div>
 <script>function enNumber(n){n=Number(n);if(n<0)return 'menos '+enNumber(-n);const u=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];if(n<30)return u[n];if(n<100)return ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)]+(n%10?' y '+u[n%10]:'');if(n===100)return 'cien';if(n<1000)return ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][Math.floor(n/100)]+(n%100?' '+enNumber(n%100):'');if(n===1000)return 'mil';return String(n)}
@@ -115,7 +115,7 @@ function startNewRound(){
   usedNumbers.clear();
   questionIndex=0;
   score=0;
-  scoreBadge.textContent="Puntuación : 0";
+  scoreBadge.textContent="Puntuación: 0";
   progressBar.style.width='0%';
   newQuestion();
 }
@@ -126,7 +126,7 @@ checkBtn.addEventListener('click',check);nextBtn.addEventListener('click',()=>{q
   usedNumbers.clear();
   level=Number(btn.dataset.level);
   const[lo,hi]=ranges[level];
-  rangeBadge.textContent=`Números: ${lo} to ${hi}`;
+  rangeBadge.textContent=`Números: ${lo} a ${hi}`;
   questionIndex=0;
   score=0;
   newQuestion();
@@ -134,4 +134,4 @@ checkBtn.addEventListener('click',check);nextBtn.addEventListener('click',()=>{q
 const restartBtn=document.getElementById('restartBtn');
 if(restartBtn) restartBtn.addEventListener('click',startNewRound);
 newQuestion();
-</script><script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body></html>
+</script><script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body></html>

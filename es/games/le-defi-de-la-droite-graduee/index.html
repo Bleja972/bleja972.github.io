@@ -180,7 +180,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(28px,7vw,45px)}
 <section id="home" class="screen active home">
   <div class="card">
     <div class="hero">📍 ───── 🔢</div>
-    <p class="intro">Mira los dos números etiquetados, luego coloca el número solicitado. Los números pueden subir a 1.000. Los niveles utilizan pasos de 1, 2, 5 y 10.</p>
+    <p class="intro">Observa los dos números indicados y coloca el número solicitado. Los números pueden llegar hasta 1 000. Los niveles utilizan pasos de 1, 2, 5 y 10.</p>
     <input id="name" class="nameInput" maxlength="18" placeholder="Mi nombre de pila">
     <div class="levels">
       <button class="levelBtn selected" data-level="1">Nivel 1</button>
@@ -196,13 +196,13 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(28px,7vw,45px)}
   <div class="top">
     <div class="stat">Puntuación<br><span id="score">0</span>/10</div>
     <div class="stat">Pregunta<br><span id="qnum">1</span>/10</div>
-    <div class="stat"> ⁇  Streak<br><span id="streak">0</span></div>
+    <div class="stat">🔥 Racha<br><span id="streak">0</span></div>
   </div>
 
   <div class="progress"><div id="bar" class="bar"></div></div>
 
   <div class="challenge">
-    <div class="prompt">Coloque este número en la línea de números:</div>
+    <div class="prompt">Coloca este número en la recta numérica:</div>
     <div id="target" class="target">14</div>
 
     <div class="lineCard">
@@ -212,7 +212,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(28px,7vw,45px)}
       </div>
     </div>
 
-    <div id="selectedText" class="selectedText">Haga clic en la marca donde pertenece el número.</div>
+    <div id="selectedText" class="selectedText">Pulsa la graduación correspondiente al número.</div>
     <div id="hintBox" class="hintBox"></div>
 
     <div class="actions">
@@ -233,7 +233,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(28px,7vw,45px)}
     <button class="startBtn" id="replayBtn">Volver a jugar</button>
     <button class="secondary" id="homeBtn">Cambio de nivel</button>
   </div>
-<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>La misteriosa línea de números</span><a href="/es/games/la-droite-graduee-mystere/">Descubre este juego →</a></div></section>
+<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>La recta numérica misteriosa</span><a href="/es/games/la-droite-graduee-mystere/">Descubre este juego →</a></div></section>
 </div>
 
 <script>function enNumber(n){n=Number(n);if(n<0)return 'menos '+enNumber(-n);const u=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];if(n<30)return u[n];if(n<100)return ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)]+(n%10?' y '+u[n%10]:'');if(n===100)return 'cien';if(n<1000)return ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][Math.floor(n/100)]+(n%100?' '+enNumber(n%100):'');if(n===1000)return 'mil';return String(n)}
@@ -321,7 +321,7 @@ function renderLine(){
       selectedIndex=i;
       document.querySelectorAll(".tickBtn").forEach(b=>b.classList.remove("selected"));
       btn.classList.add("selected");
-      $("selectedText").textContent="Usted seleccionó esta marca.";
+      $("selectedText").textContent="Has seleccionado esta graduación.";
     });
 
     col.appendChild(btn);
@@ -348,7 +348,7 @@ function newQuestion(){
   $("target").textContent=target;
   $("qnum").textContent=qIndex+1;
   $("bar").style.width=(qIndex/TOTAL*100)+"%";
-  $("selectedText").textContent="Haz clic en una garrapata.";
+  $("selectedText").textContent="Pulsa una graduación.";
   $("feedback").textContent="";
   $("hintBox").style.display="none";
   $("checkBtn").style.display="block";
@@ -358,14 +358,14 @@ function newQuestion(){
 $("hintBtn").addEventListener("click",()=>{
   if(locked) return;
   const end=start+10*step;
-  $("hintBox").textContent=" ⁇  La línea de números va desde "+start+" to "+end+"Cada garrapata aumenta por "+step+".";
+  $("hintBox").textContent="💡 La recta numérica va de "+start+" a "+end+". Cada graduación aumenta en "+step+".";
   $("hintBox").style.display="block";
 });
 
 $("checkBtn").addEventListener("click",()=>{
   if(locked) return;
   if(selectedIndex===null){
-    $("feedback").textContent="Haga clic en una garrapata primero.";
+    $("feedback").textContent="Pulsa primero una graduación.";
     return;
   }
 
@@ -386,7 +386,7 @@ $("checkBtn").addEventListener("click",()=>{
     beep(720,.12);
   }else{
     streak=0;
-    $("feedback").textContent=" ⁇  Mira la garrapata verde: ahí es donde debe colocar "+target+".";
+    $("feedback").textContent="💡 Mira la graduación verde: ahí debes colocar "+target+".";
     beep(220,.18);
   }
 
@@ -405,16 +405,16 @@ $("nextBtn").addEventListener("click",()=>{
 
 function finish(){
   show("end");
-  $("endText").textContent=player+", usted correctamente colocado "+score+" number"+(score===1?"":"s")+" de 10.";
+  $("endText").textContent=player+", has colocado correctamente "+score+" de 10 números.";
   if(score===10){
     $("stars").textContent="⭐⭐⭐";
-    $("endTitle").textContent="¡Campeón de la línea número!";
+    $("endTitle").textContent="¡Campeón de la recta numérica!";
   }else if(score>=7){
     $("stars").textContent="⭐⭐";
     $("endTitle").textContent="¡Excelente trabajo!";
   }else{
     $("stars").textContent="⭐";
-    $("endTitle").textContent="¡Sigan, están mejorando!";
+    $("endTitle").textContent="¡Sigue practicando, estás mejorando!";
   }
 }
 
@@ -432,5 +432,5 @@ $("startBtn").addEventListener("click",startGame);
 $("replayBtn").addEventListener("click",startGame);
 $("homeBtn").addEventListener("click",()=>show("home"));
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body>
 </html>

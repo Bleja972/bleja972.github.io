@@ -164,13 +164,13 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
 <body><nav aria-label="Juegos en inglés" style="display:flex;justify-content:center;padding:10px;background:#173f30"><a href="/es/?lang=es" style="padding:10px 18px;border-radius:12px;background:#fff6cf;color:#173f30;text-decoration:none;font:bold 17px Arial,sans-serif">Todos los juegos</a></nav>
 <div class="app">
 <header>
-  <div class="brand">Pequeños retos CE1</div>
+  <div class="brand">Pequeños retos · 2.º de primaria</div>
   <h1>Descomponer un número</h1>
 </header>
 
 <section id="home" class="screen active home">
   <div class="panel">
-    <p class="intro">Mira el número y completa su partición. Los niveles gradualmente se vuelven más difíciles.</p>
+    <p class="intro">Observa el número y completa su descomposición. Los niveles son cada vez más difíciles.</p>
     <div class="exampleBox"><strong>Ejemplo</strong> 25 = 20 + 5</div>
     <input id="name" class="nameInput" type="text" maxlength="18" placeholder="Mi nombre de pila" autocomplete="off">
     <div class="levels">
@@ -187,12 +187,12 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
   <div class="top">
     <div class="stat">Puntuación<br><span id="score">0</span>/10</div>
     <div class="stat">Pregunta<br><span id="qnum">1</span>/10</div>
-    <div class="stat"> ⁇  Streak<br><span id="streak">0</span></div>
+    <div class="stat">🔥 Racha<br><span id="streak">0</span></div>
   </div>
   <div class="progress"><div id="bar" class="bar"></div></div>
 
   <div class="challenge">
-    <div class="prompt">Partición este número:</div>
+    <div class="prompt">Descompón este número:</div>
     <div id="numberBig" class="numberBig">347</div>
 
     <div id="montessoriHint" class="montessoriHint" style="display:none"></div>
@@ -346,8 +346,8 @@ $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
 
   $("hintBox").textContent=current.n>=100
-    ?" ⁇  Piense en las tarjetas de Montessori: cientos en rojo, decenas en azul, unidades en verde."
-    :" ⁇  Piense en las tarjetas de Montessori número: decenas en azul, unidades en verde.";
+    ?"💡 Piensa en las tarjetas Montessori: centenas en rojo, decenas en azul y unidades en verde."
+    :"💡 Piensa en las tarjetas Montessori: decenas en azul y unidades en verde.";
 
   const host=$("montessoriHint");
   host.innerHTML="";
@@ -382,7 +382,7 @@ $("checkBtn").addEventListener("click",()=>{
   const uVal=$("uInput").value.trim();
 
   if((hasHundreds && hVal==="") || tVal==="" || uVal===""){
-    $("feedback").textContent="Rellene todas las cajas.";
+    $("feedback").textContent="Completa todas las casillas.";
     return;
   }
 
@@ -429,16 +429,16 @@ $("nextBtn").addEventListener("click",()=>qIndex>=TOTAL?finish():newQuestion());
 
 function finish(){
   show("end");
-  $("endText").textContent=player+", has terminado "+score+" partition"+(score===1?"":"s")+" de 10.";
+  $("endText").textContent=player+", has completado correctamente "+score+" de 10 descomposiciones.";
   if(score===10){
     $("stars").textContent="⭐⭐⭐";
-    $("endTitle").textContent="¡Campeón de particiones!";
+    $("endTitle").textContent="¡Campeón de la descomposición!";
   }else if(score>=7){
     $("stars").textContent="⭐⭐";
     $("endTitle").textContent="¡Excelente trabajo!";
   }else{
     $("stars").textContent="⭐";
-    $("endTitle").textContent="¡Sigan, están mejorando!";
+    $("endTitle").textContent="¡Sigue practicando, estás mejorando!";
   }
 }
 
@@ -456,5 +456,5 @@ $("startBtn").addEventListener("click",startGame);
 $("replayBtn").addEventListener("click",startGame);
 $("homeBtn").addEventListener("click",()=>show("home"));
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body>
 </html>

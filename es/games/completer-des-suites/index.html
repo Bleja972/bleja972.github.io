@@ -404,10 +404,10 @@ body{background:#f3f6fa}button,input,textarea{font:inherit}button,input,textarea
 </style><script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script></head><body>
 <nav id="ce1-blog-navigation" aria-label="Todos los juegos" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="/es/?lang=es" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">Todos los juegos</a></nav>
 <div class="app">
-<section id="menu"><div class="card home-card"><div class="home-brand">NÚMERO DE SKILLS · CE1</div><h1>Completar secuencias</h1><h2>Secuencias numéricas completas</h2><p class="home-intro">Encuentra el paso en la secuencia, luego rellena los números que faltan.</p><div class="home-tags"><span>8 ejercicios</span><span>A tu propio ritmo</span><span>Puntuación y tasa de éxito</span></div><div class="home-grid"><div class="home-example"><h3>Un ejemplo para ayudarle</h3><p>Cuenta en cincos: 120, 125, 130, 135.</p></div><div class="home-guide"><h3>¿Cómo se juega</h3><ol><li>Lea las instrucciones y mire los bloques.</li><li>Escribe o elige tu respuesta.</li><li>Haga clic en “Comprobar” para ver la corrección.</li><li>Haga clic en “Siguiente” para continuar.</li></ol></div></div><p class="home-note">Usted puede aclarar su respuesta antes de comprobar. Su informe final muestra su puntuación y porcentaje de éxito.</p><button class="skill home-start" data-s="mn9">Empezar</button></div></section>
+<section id="menu"><div class="card home-card"><div class="home-brand">NUMERACIÓN · 2.º DE PRIMARIA</div><h1>Completar secuencias</h1><h2>Completar secuencias numéricas</h2><p class="home-intro">Averigua cuánto cambia cada número y completa la secuencia.</p><div class="home-tags"><span>8 ejercicios</span><span>A tu propio ritmo</span><span>Puntuación y tasa de éxito</span></div><div class="home-grid"><div class="home-example"><h3>Un ejemplo para ayudarte</h3><p>Cuenta de cinco en cinco: 120, 125, 130, 135.</p></div><div class="home-guide"><h3>¿Cómo se juega</h3><ol><li>Lee las instrucciones y observa los bloques.</li><li>Escribe o elige tu respuesta.</li><li>Pulsa «Comprobar» para ver la respuesta correcta.</li><li>Pulsa «Siguiente» para continuar.</li></ol></div></div><p class="home-note">Puedes borrar tu respuesta antes de comprobarla. Al terminar, verás tu puntuación y el porcentaje de aciertos.</p><button class="skill home-start" data-s="mn9">Empezar</button></div></section>
 
 <section id="game" class="hidden">
-<div class="card"><div class="top"><div><div class="brand">Práctica CE1</div><b id="skillName"></b></div><div class="badges"><div class="badge" id="count"></div><div class="badge" id="score"></div></div></div><div class="progress"><div id="prog"></div></div></div>
+<div class="card"><div class="top"><div><div class="brand">Práctica · 2.º de primaria</div><b id="skillName"></b></div><div class="badges"><div class="badge" id="count"></div><div class="badge" id="score"></div></div></div><div class="progress"><div id="prog"></div></div></div>
 <div class="card game"><div class="title" id="exTitle"></div><div id="ex"></div><div class="feedback" id="fb"></div><div class="actions"><button class="btn orange" id="check">Comprobar</button><button class="btn navy" id="clear">Borrar</button><button class="btn green hidden" id="next">Siguiente</button><button class="btn navy" id="back">Inicio del juego</button></div></div>
 </section></div>
 <script>function enNumber(n){n=Number(n);if(n<0)return 'menos '+enNumber(-n);const u=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];if(n<30)return u[n];if(n<100)return ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)]+(n%10?' y '+u[n%10]:'');if(n===100)return 'cien';if(n<1000)return ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][Math.floor(n/100)]+(n%100?' '+enNumber(n%100):'');if(n===1000)return 'mil';return String(n)}
@@ -416,7 +416,7 @@ body{background:#f3f6fa}button,input,textarea{font:inherit}button,input,textarea
 const $=x=>document.getElementById(x), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 let answered=false;
 let mode='mn1',i=0,score=0,current=null,evalSkills=[];
-const names={mn1:"MN1 • Cuenta",mn2:"MN2 Comparar",mn3:"MN3 • Orden",mn4:"MN4 • Leer / escribir",mn5:"MN5 • Dicción",mn6:"MN6 • Cuenta",mn7:"MN7 • Componer / partición",mn8:"MN8 • Par / impar",mn9:"MN9 • Secuencias"};
+const names={mn1:"MN1 • Cuenta",mn2:"MN2 Comparar",mn3:"MN3 • Orden",mn4:"MN4 • Leer / escribir",mn5:"MN5 • Dictado",mn6:"MN6 • Cuenta",mn7:"MN7 • Componer y descomponer",mn8:"MN8 • Par / impar",mn9:"MN9 • Secuencias"};
 const one=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis"];
 function two(n){return enNumber(n)}
 function fr(n){return enNumber(n)}
@@ -450,7 +450,7 @@ function mn1(){
     <div class="mat-cat">${matGroup('block1',u)}</div>
   </div>`;
   return{
-    t:"¿Qué número representan los bloques de la base diez?",
+    t:"¿Qué número representan los bloques de base diez?",
     h:blocks+inp(),
     c:()=>+$('a').value===n,
     a:n
@@ -464,7 +464,7 @@ function mn2(){
   const [a,b]=pairs[i % pairs.length];
   const ans=Math.max(a,b);
   return{
-    t:"Haga clic en el número mayor.",
+    t:"Pulsa el número mayor.",
     h:fritzHTML(a,b),
     s:()=>{
       document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{
@@ -539,7 +539,7 @@ function mn4(){
   const task=tasks[i % tasks.length];
   if(task.type==='toWords'){
     return{
-      t:"Escribe este número en palabras. Los guiones son opcionales.",
+      t:"Escribe este número con letras.",
       h:`<div class="prompt">${task.n}</div>
          <div class="center"><textarea id="a" class="answer wordsAnswer" rows="2" autocomplete="off" placeholder="Escribe el número en palabras"></textarea></div>`,
       c:()=>canonWords($('a').value)===canonWords(task.answer),
@@ -547,7 +547,7 @@ function mn4(){
     };
   }
   return{
-    t:"Escriba este número en dígitos.",
+    t:"Escribe este número con cifras.",
     h:`<div class="prompt">${task.label}</div>`+inp(),
     c:()=>+$('a').value===task.answer,
     a:task.answer
@@ -595,7 +595,7 @@ function mn6(){
   const hiddenIdx=item.vals.map((_,idx)=>idx).filter(idx=>!item.shown.includes(idx));
 
   return{
-    t:`Contar en pasos de ${item.step} en ${item.step}.`,
+    t:`Cuenta de ${item.step} en ${item.step}.`,
     h:`<div class="seq">
         ${item.vals.map((v,k)=>
           item.shown.includes(k)
@@ -635,7 +635,7 @@ function mn7(){
     const expected=[h,d,u].filter(x=>x!==0).sort((a,b)=>a-b);
 
     return{
-      t:"Ejercicio 1 • Partición del número como una adición.",
+      t:"Ejercicio 1 • Descompón el número en una suma.",
       h:`<div class="prompt">${n}</div>
          <div class="parts">
            <input class="smallin" id="p1" inputmode="numeric">
@@ -660,7 +660,7 @@ function mn7(){
   const item=composeCases[(i-8) % composeCases.length];
 
   return{
-    t:"Ejercicio 2 • ¿Qué número haces?",
+    t:"Ejercicio 2 • ¿Qué número puedes componer?",
     h:`<div class="prompt">${item.label}</div>
        <div class="center">
          <input id="a" class="answer" inputmode="numeric" autocomplete="off" placeholder="Escribe el número">
@@ -695,14 +695,14 @@ function mn8(){
   const ans=n%2===0?"even":"odd";
 
   return{
-    t:"Mira a unidades: si uno se queda sin pareja, el número es impar. De lo contrario, está a mano.",
+    t:"Observa las unidades: si una se queda sin pareja, el número es impar. Si todas tienen pareja, es par.",
     h:`<div class="parityWrap">
         <div class="parityCard">
           <div class="parityNumber">${n}</div>
           ${pairUnitRows(n)}
           <div class="parityButtons">
-            <button data-v="even">${n} es incluso</button>
-            <button data-v="odd">${n} es raro</button>
+            <button data-v="even">${n} es par</button>
+            <button data-v="odd">${n} es impar</button>
           </div>
         </div>
       </div>`,
@@ -719,7 +719,7 @@ function mn8(){
 }
 function mn9(){let step=[2,3,5,10][rnd(0,3)],start=rnd(100,700),vals=Array.from({length:8},(_,k)=>start+k*step),bl=[0,3,4,7];return{t:"Mira la secuencia y complétala.",h:`<div class="seq">${vals.map((v,k)=>bl.includes(k)?`<input class="smallin" data-a="${v}" inputmode="numeric">`:`<div class="slot">${v}</div>`).join('')}</div>`,c:()=>[...document.querySelectorAll('[data-a]')].every(x=>+x.value===+x.dataset.a),a:bl.map(k=>vals[k]).join(', ')}}
 const gen={mn1,mn2,mn3,mn4,mn5,mn6,mn7,mn8,mn9};
-function render(){answered=false;$("clear").disabled=false;let s=sk();current=gen[s]();$('skillName').textContent=mode==='eval'?" ⁇  Práctica completa":names[s];$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').textContent='';$('count').textContent=`Ejercicio ${i+1} / ${total()}`;$("score").textContent=`Puntuación ${score}`;$('prog').style.width=`${i/total()*100}%`;$("check").classList.remove('hidden');$("next").classList.add('hidden');if(current.s)current.s();let f=document.querySelector('#ex input');if(f)setTimeout(()=>f.focus(),50)}
+function render(){answered=false;$("clear").disabled=false;let s=sk();current=gen[s]();$('skillName').textContent=mode==='eval'?"Práctica completa":names[s];$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').textContent='';$('count').textContent=`Ejercicio ${i+1} / ${total()}`;$("score").textContent=`Puntuación ${score}`;$('prog').style.width=`${i/total()*100}%`;$("check").classList.remove('hidden');$("next").classList.add('hidden');if(current.s)current.s();let f=document.querySelector('#ex input');if(f)setTimeout(()=>f.focus(),50)}
 function start(s){mode='mn9';i=0;score=0;evalSkills=['mn1','mn2','mn3','mn4','mn5','mn6','mn7','mn8','mn9'].sort(()=>Math.random()-.5);$("menu").classList.add('hidden');$('game').classList.remove('hidden');render()}
 document.querySelectorAll('.skill').forEach(b=>b.onclick=()=>start(b.dataset.s));
 $("check").onclick=()=>{
@@ -731,7 +731,7 @@ $("check").onclick=()=>{
   const pct=Math.round((score/done)*100);
   $('fb').innerHTML=ok
     ? `<span class="good">¡Muy bien!</span><span class="successPct">Tasa de éxito: ${pct} %</span>`
-    : `<span class="bad">Respuesta prevista: ${current.a}</span><span class="successPct">Tasa de éxito: ${pct} %</span>`;
+    : `<span class="bad">Respuesta correcta: ${current.a==='even'?'par':current.a==='odd'?'impar':current.a}</span><span class="successPct">Tasa de éxito: ${pct} %</span>`;
   $("score").textContent=`Puntuación ${score}`;
   $("check").classList.add('hidden');
   $("next").classList.remove('hidden');
@@ -754,4 +754,4 @@ $("next").onclick=()=>{
 };
 $("back").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();$('game').classList.add('hidden');$("menu").classList.remove('hidden')};
 })();
-</script><script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body></html>
+</script><script src="/assets/catalogue-v2/runtime-es.js?v=es-numeracion-20261220" defer></script></body></html>
