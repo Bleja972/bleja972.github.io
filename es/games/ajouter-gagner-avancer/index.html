@@ -1,378 +1,159 @@
-<!doctype html>
-<html lang="es" translate="no" class="notranslate notranslate">
-<head><base href="https://bleja972.github.io/transformation/">
-<meta charset="utf-8"><meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sumar, ganar, avanzar</title>
-<style>
-:root{--navy:#102a43;--green:#2f855a;--orange:#ed8936;--red:#c53030;--purple:#6b46c1;--line:#d9e2ec;--text:#172033}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f8fbff,#fffaf4);color:var(--text)}
-.app{max-width:1050px;margin:0 auto;padding:20px 14px 40px}.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 22px rgba(20,40,70,.06)}
-h1{margin:4px 0;color:var(--navy)}.sub{color:#5f6b7a;line-height:1.45}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cat{border:2px solid #dce5ef;border-radius:16px;background:#fff;padding:16px;text-align:left;cursor:pointer;min-height:95px}.cat:hover{border-color:#8bb7df}
-.cat strong{display:block;color:var(--navy);font-size:1.04rem;margin-bottom:5px}.cat span{color:#607080;font-size:.92rem;line-height:1.35}.hidden{display:none!important}
-.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#eef4fa;border:1px solid #d6e0ea;padding:8px 11px;border-radius:11px;font-weight:700;color:var(--navy)}
-.problem{font-size:1.25rem;line-height:1.5;font-weight:700;margin:18px 0}.bar-wrap{background:#fbfcfe;border:2px dashed #d7e0ea;border-radius:18px;padding:20px 12px;margin:14px 0}
-.bar-model{max-width:760px;margin:0 auto}.two-step-visual .bar-model{max-width:none;width:100%}.total-label{text-align:center;font-weight:800;font-size:1rem;margin-bottom:4px}.total-bar{height:62px;border:3px solid #25364a;border-radius:5px 5px 0 0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:800}.parts{display:flex;width:100%;margin:0;border:3px solid #25364a;border-top:0;border-radius:0 0 5px 5px;overflow:hidden;min-height:82px}
-.part{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border-right:2px solid #25364a;background:#f5f7fa;min-width:46px}.part:last-child{border-right:0}.part.yellow{background:#fde68a}.part.red{background:#fca5a5}.part.blue{background:#bfdbfe}.part.green{background:#bbf7d0}.part.brown{background:#d6b38a}.part.pink{background:#fbcfe8}.part.purple{background:#ddd6fe}.part.orangefill{background:#fed7aa}.part.gray{background:#e5e7eb}.part.cyan{background:#bae6fd}.part.lime{background:#d9f99d}.part.beige{background:#f5e6c8}
-.val{font-size:1.45rem;font-weight:800}.lab{font-size:.8rem;color:#536170;text-align:center;margin-top:4px}.seq{display:grid;gap:14px;max-width:760px;margin:auto}
-
-.transform-model{max-width:780px;margin:0 auto;display:grid;gap:16px}
-.transform-title{text-align:center;font-weight:800;color:#102a43;margin-bottom:5px}
-.transform-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.transform-label{width:135px;font-weight:800;color:#425466;text-align:right}
-.transform-track{flex:1;min-width:250px;height:64px;display:flex;align-items:stretch;position:relative}
-.transform-segment{border:3px solid #25364a;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;min-width:42px}
-.transform-initial{background:#dbeafe}
-.transform-added{background:#dcfce7;border-left:0}
-.transform-removed{background:#fee2e2;border-left:0;position:relative}
-.transform-removed:after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px solid #b91c1c;transform:rotate(-12deg)}
-.transform-final{background:#fff;border-style:dashed}
-.transform-arrow{font-size:1.8rem;font-weight:900;color:#52606d;text-align:center}
-.transform-word{font-size:.88rem;color:#667085;text-align:center;margin-top:4px;font-weight:700}
-@media(max-width:700px){
-  .transform-row{display:block}
-  .transform-label{width:auto;text-align:left;margin-bottom:5px}
-  .transform-track{min-width:0;width:100%}
-}
-.step{border:3px solid #25364a;border-radius:7px;padding:10px 14px;background:#f8fafc;display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:10px;align-items:center}.step.plus{background:#dcfce7}.step.minus{background:#fee2e2}.step.neutral{background:#e0f2fe}.step strong{color:var(--navy)}.step .calc{font-weight:800;text-align:center}.step .res{font-size:1.3rem;font-weight:800;text-align:center}.step-propose{border:3px solid #25364a;border-radius:10px;padding:12px 14px;display:grid;gap:10px}.step-propose.plus{background:#dcfce7}.step-propose.minus{background:#fee2e2}.step-propose.neutral{background:#e0f2fe}.step-propose .line1{font-weight:800;color:var(--navy)}.calc-proposal{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.calc-proposal label{font-weight:700;color:#425466}.calc-proposal input{height:44px;min-width:200px;flex:1;border:2px solid #9fb3c8;border-radius:10px;background:#fff;padding:0 10px;font-size:1.05rem;font-weight:700;color:#102a43}.calc-proposal input::placeholder{color:#7b8794}
-.compare-grid{display:grid;gap:18px;max-width:none;width:100%;margin:auto}.compare-wide{width:100%}.compare-wide .bar-model{max-width:none;width:100%}.compare-wide .compare-row{grid-template-columns:110px minmax(0,1fr)}.compare-row{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center}.compare-name{font-weight:800;color:var(--navy)}.compare-questions{display:grid;gap:12px;margin-top:18px}.compare-question{border:2px solid #d7e0ea;border-radius:12px;padding:12px;background:#fff}.compare-question strong{display:block;color:var(--navy);margin-bottom:8px}.compare-question input{width:100%;height:48px;border:3px solid #6b46c1;border-radius:10px;background:#fff;padding:0 12px;font-size:1.08rem;font-weight:700;color:#102a43;pointer-events:auto;user-select:text;position:relative;z-index:2}.compare-question input:focus{outline:3px solid #c4b5fd;outline-offset:2px}
-.target{max-width:760px;margin:auto}.targetbar{border:3px solid #25364a;height:78px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;background:#fff8dc}
-.cards{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}.mini-card{padding:12px 15px;border-radius:10px;background:#cf2e4e;color:white;font-weight:800;font-size:1.1rem}
-.answer-zone{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:18px}.answer{height:54px;min-width:150px;border:3px solid var(--purple);border-radius:11px;text-align:center;font-size:1.25rem;font-weight:800;color:var(--purple);background:white}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:46px}.orange{background:var(--orange);color:#fff}.navy{background:var(--navy);color:#fff}.green{background:var(--green);color:#fff}
-.feedback{min-height:30px;text-align:center;font-size:1.05rem;font-weight:800;margin-top:10px}.ok{color:var(--green)}.bad{color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.progress{height:9px;background:#e6ebf0;border-radius:999px;overflow:hidden;margin-top:12px}.progress>div{height:100%;background:var(--green);width:0}
-@media(max-width:700px){.menu{grid-template-columns:1fr}.problem{font-size:1.08rem}.parts{min-height:70px}.step{grid-template-columns:1fr}.compare-row{grid-template-columns:1fr}}
-
-.inter-question{font-weight:800;color:#102a43;font-size:1.02rem;line-height:1.35}.two-step-visual{width:100%;max-width:100%;margin:0 auto}
-.step-propose{gap:8px}
-.step-propose .line1{font-size:.85rem;color:#607080}
-
-:root{--accent:#0f766e}
-body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:manipulation}h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.2;overflow-wrap:anywhere}.home-card{border:0;border-top:7px solid var(--accent);padding:clamp(20px,4vw,36px)}.home-brand{font-size:.85rem;letter-spacing:.05em;font-weight:800;color:var(--accent)}.home-intro{font-size:1.1rem;line-height:1.6;max-width:720px}.home-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.home-example{background:#edf4fa;border-radius:16px;padding:20px;line-height:1.6}.home-example h2,.home-steps h2{font-size:1.15rem;margin-top:0}.home-steps ol{padding-left:22px;line-height:1.7}.home-tags{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.home-tags span{background:#eef3f7;border-radius:24px;padding:8px 12px;font-weight:700}.menu{display:block}.cat{display:block;width:100%;text-align:center;min-height:54px;background:var(--accent);border:0}.cat strong{color:white;font-size:1.1rem;margin:0}.btn:disabled{opacity:.55;cursor:default}.erase{background:#e4eaf1;color:#102a43}.actions{align-items:stretch}.actions .btn{min-width:120px}.answer{max-width:100%;width:260px}.part{min-width:0;overflow-wrap:anywhere}.lab{overflow-wrap:anywhere}.calc-proposal input{min-width:0;width:100%}.top>div{min-width:0}.bar-wrap{overflow-x:auto}.home-note{font-size:.95rem;line-height:1.5;color:#52606d}button:focus-visible,input:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}@media(max-width:700px){.home-layout{grid-template-columns:1fr;gap:14px}.app{padding:12px 10px 30px}.card{padding:16px}.actions .btn{flex:1 1 130px}.compare-wide .compare-row{grid-template-columns:1fr}.badges{width:100%}.home-card{padding:20px}.transform-segment{min-width:0}.bar-wrap{padding:16px 8px}}@media(min-width:701px) and (max-width:1000px){.app{padding:20px}.home-layout{gap:18px}}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Piratas del Caribe – Problemas de suma y resta</title><meta name="description" content="Resuelve 12 problemas con monedas de oro. Descubre la cantidad inicial, la ganancia o pérdida o la cantidad final. Escribe la operación y comprueba tu respuesta."><link rel="canonical" href="https://bleja972.github.io/es/games/ajouter-gagner-avancer/"><meta property="og:image" content="https://bleja972.github.io/assets/seo-images/es/pirates-cp-ce1-es.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Piratas del Caribe","description":"Resuelve 12 problemas con monedas de oro. Descubre la cantidad inicial, la ganancia o pérdida o la cantidad final. Escribe la operación y comprueba tu respuesta.","inLanguage":"es","url":"https://bleja972.github.io/es/games/ajouter-gagner-avancer/"}</script>
+<style>@font-face{font-family:Journal;src:url('/jeux/problemes-ajouter-ce1/caveat-bold.woff') format('woff');font-weight:700;font-display:swap}
+:root{color-scheme:light;--ink:#221b14;--gold:#a77b32;--green:#22623f;--red:#992f23;--paper:url('/jeux/problemes-ajouter-ce1/parchemin.webp');--wood:url('/jeux/problemes-ajouter-ce1/bois-pont.webp');--hand:Journal,'Segoe Print','Bradley Hand',Georgia,serif}
+*{box-sizing:border-box}html{background:#053840}body{margin:0;min-height:100vh;position:relative;isolation:isolate;color:var(--ink);font:600 16px/1.35 Georgia,'Times New Roman',serif}.ocean{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 30%,#042e381c 70%),url('/jeux/problemes-ajouter-ce1/ilot-caraibes.webp') center/cover no-repeat;pointer-events:none}.ocean::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(108deg,transparent 35%,#d1fff31a 48%,transparent 60%);background-size:230% 100%;animation:shimmer 12s ease-in-out infinite alternate}@keyframes shimmer{to{background-position:100% 0}}
+button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #3c674b;outline-offset:3px}a{color:inherit}button,.link{border:1px solid #6d481e;border-radius:6px;padding:8px 14px;font-weight:800;color:#271b10;background:linear-gradient(#fff0cc66,#c08c3944),var(--paper) center/100% 100%;box-shadow:0 3px 4px #180c07a6,inset 0 1px #fff3cc;text-decoration:none;text-shadow:0 1px #fff3d4}button:not(:disabled):hover,.link:hover{filter:brightness(1.09)}button:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 3px #24160699}
+.top,.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{padding:10px 0 8px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}.top .parchment{background:var(--paper) center/100% 100%;border:1px solid #8a5a29;border-radius:5px 9px 5px 9px;box-shadow:0 5px 12px #11201c8c}.top h1{font:700 clamp(36px,5.5vw,65px)/1 var(--hand);letter-spacing:-.03em;color:#15110c;margin:0;padding:12px 28px 17px;text-align:center;text-shadow:.2px .3px #372512}.top nav{display:grid;grid-template-columns:repeat(3,auto);gap:6px;justify-content:center;align-content:center}.top nav a,.top nav button{font:700 13px Georgia,serif;padding:8px 10px;white-space:nowrap}.top .pdf{color:#5d2414}
+.wrap{padding-bottom:18px}.exercise-chooser{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:linear-gradient(#170f0b4d,#170f0b4d),var(--wood) center/cover;border:2px solid #b68b49;border-radius:7px 7px 0 0;box-shadow:0 3px 8px #082c2a88;color:#fff4d8;font:700 15px Georgia,serif}.exercise-chooser select{max-width:100%;min-height:38px;padding:5px 30px 5px 10px;border:1px solid #80541f;background:#e8c68b var(--paper) center/100% 100%;color:#25190f;border-radius:4px;cursor:pointer;font-weight:700}.exercise-chooser option{background:#f7e3ad;color:#2a1c12}.hud{display:flex;align-items:center;gap:13px;padding:8px 16px;background:linear-gradient(#24140790,#241407c0),var(--wood) center/cover;border-inline:2px solid #b68b49;box-shadow:0 4px 8px #11271e70;color:#fce4b5}.hud strong{font-size:14px;white-space:nowrap}.track{height:10px;flex:1;background:#2c1b10;border:1px solid #9a6d34;border-radius:5px;overflow:hidden}.track span{height:100%;display:block;background:linear-gradient(#f7e4a4,#c28a2f 55%,#775015);transition:width .25s}.hud .score{color:#ffe7a4}
+.card{background:var(--wood) center/cover;border:3px double #cda56a;border-radius:0 0 10px 10px;padding:16px;box-shadow:0 9px 28px #052925ad,inset 0 0 0 4px #60331580,inset 0 0 18px #3a200e9a}.story,.stage,.split,.review,.unknown-note{background:var(--paper) center/100% 100% no-repeat;border:1px solid #9a6c38;box-shadow:0 4px 8px #24140980,inset 0 0 7px #99612b26}.story{position:relative;padding:15px 25px 19px;margin:0 0 12px;border-radius:7px 8px 7px 12px}.story::after{content:"";position:absolute;right:15px;top:15px;width:8px;height:8px;border-radius:50%;background:#a57f48;box-shadow:inset 1px 1px 2px #4e2913,0 1px #fff0bc}.story h2{color:#2c1b11;font:700 clamp(26px,3vw,37px)/1 var(--hand);margin:0 0 5px;border-bottom:1px solid #79512c65;padding-bottom:5px}.story p{font:700 clamp(23px,2.4vw,31px)/1.15 var(--hand);margin:4px 0;color:#17130f;letter-spacing:.01em}.story .question{margin-top:7px;text-decoration:underline;text-decoration-color:#6e482b9c;text-underline-offset:4px;text-decoration-thickness:1px}.task{color:#fff2d6;background:#2d160cb8;border:1px solid #b68a50;border-radius:5px;padding:8px 12px;font-size:15px;line-height:1.35;margin:0 0 8px;text-shadow:0 1px #22140c}.unknown-note{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;margin:0 0 9px;border-radius:4px;font:700 20px/1.1 var(--hand)}.unknown-note b{font-size:24px;color:#332011}
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:12px;padding:8px 10px 10px;margin-bottom:10px;border:1px solid #b38a52;border-radius:7px;background:#1f11077a;box-shadow:inset 0 0 12px #1e0f0655}.stage,.change{display:flex;align-items:center;flex-direction:column;min-width:0;gap:5px;text-align:center}.stage{padding:15px 10px 19px;min-height:133px;justify-content:center;border-radius:9px 5px 10px 5px;position:relative}.stage strong,.change strong{font:700 clamp(20px,2.6vw,32px)/1.05 var(--hand);color:#1e150f}.stage strong{border-bottom:1px solid #8f6f4980;padding-bottom:7px}.stage.final{border:2px solid #71805c}.stage.final strong{color:#21412b}.change strong{color:#ffebc1;text-shadow:0 2px 3px #150a05}
+.slot{width:clamp(62px,10vw,112px);height:clamp(50px,7vw,69px);padding:0;display:grid;place-items:center;font:700 clamp(27px,4vw,42px)/1 Georgia,serif;letter-spacing:0;border:2px dashed #7b5c35;background:#faebc8b0;color:#20180f;border-radius:5px;box-shadow:inset 0 2px 6px #9a65372c}.slot.empty{color:#8b704d}.slot.correct,.sign.correct{border:2px solid #22623f!important;box-shadow:inset 0 0 0 2px #93b97b!important}.slot.wrong,.sign.wrong{border:2px solid #a13226!important;box-shadow:inset 0 0 0 2px #dca090!important}.arrow{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}.chest{position:relative;width:min(100%,210px);height:156px;isolation:isolate;pointer-events:none;filter:drop-shadow(0 6px 5px #0e0805a8)}.chest img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;left:0;top:0;transition:opacity .28s,transform .28s}.open-chest{opacity:0;transform:scale(.97);transform-origin:center 85%}.closed-chest{opacity:1}.chest.is-open .open-chest{opacity:1;transform:scale(1)}.chest.is-open .closed-chest{opacity:0;transform:scale(.98)}.arrow::before,.arrow::after{content:"";position:absolute;top:50%;height:5px;width:20%;background:linear-gradient(#f8da94,#a1752a);border-radius:1px;z-index:-1;box-shadow:0 1px #4b2d15}.arrow::before{left:0}.arrow::after{right:0;clip-path:polygon(0 25%,74% 25%,74% 0,100% 50%,74% 100%,74% 75%,0 75%)}.chest-caption{display:block;min-height:24px;color:#fff0c8;font:700 20px/1.05 var(--hand);text-shadow:0 1px #38200e}.arrow .slot{height:48px;width:92px;background:var(--paper) center/100% 100%;border:2px dashed #ac7c42;box-shadow:0 2px 4px #21120899}
+.signs{display:flex;justify-content:center;gap:8px;width:100%;margin-top:1px}.sign{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;font:700 15px Georgia,serif;min-width:0;white-space:nowrap}.sign b{font-size:25px;line-height:1}.sign[data-sign="+"]{color:#245b36;border-color:#58754a}.sign[data-sign="−"]{color:#8d2b1d;border-color:#a65a42}.sign[aria-pressed=true]{border:2px solid #553807;background:linear-gradient(#d2ab5a88,#f5d99255),var(--paper) center/cover;box-shadow:inset 0 2px 7px #74502199;outline:2px solid #e8c578;outline-offset:1px}
+.pool{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:60px;padding:7px;border-radius:6px;border:1px dashed #cda872;background:#21110794;box-shadow:inset 0 2px 8px #250f06a0;margin:0 0 12px}.tile{min-width:76px;height:49px;padding:3px 16px;font:700 28px/1 Georgia,serif;background:var(--paper) center/100% 100%;border:2px solid #a67c40;border-radius:5px;color:#241a0f}.tile[aria-pressed=true]{border-color:#275638;outline:2px solid #a1cc84;background:linear-gradient(#d7ebbd80,#d7ebbd80),var(--paper) center/cover}.tile[hidden]{display:none}.tile,.slot{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tile.drag-source,.slot.drag-source{opacity:.35}.slot.drag-target,.pool.drag-target{outline:3px dashed #e6ca82;outline-offset:3px}.drag-ghost{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;display:grid;place-items:center;min-width:70px;height:60px;padding:0 12px;border:2px solid #8a5b28;border-radius:6px;font:700 32px Georgia,serif;color:#21140d;background:var(--paper) center/cover;box-shadow:0 8px 16px #211008b0;transform:translate(-50%,-50%)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 20px;padding:13px 15px;border-radius:8px}.field label{display:block;font:700 clamp(23px,2.4vw,29px)/1.05 var(--hand);margin:0 0 5px;color:#1c160e}.field input{width:100%;height:45px;padding:5px 10px;color:#15110e;background:#fff3d66b;border:1px solid #9c7741;border-radius:4px;font:700 27px Georgia,serif;text-align:center;box-shadow:inset 0 2px 5px #9e6d2636}.field input.correct{border:2px solid #22623f}.field input.wrong{border:2px solid #a13226}.field small{font-size:12px;margin:5px 0 0;display:block;color:#62482e}.field .unit{font-size:16px;color:#422f1c}.keys{grid-column:1/-1;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;padding:8px;background:var(--wood) center/cover;border:1px solid #9c7741;border-radius:5px;box-shadow:inset 0 2px 8px #42210d80}.keys button{min-width:0;padding:0;min-height:43px;background:var(--paper) center/100% 100%;border:1px solid #a0773a;color:#21160c;font:700 24px/1 Georgia,serif;border-radius:4px;box-shadow:0 2px #57350e,inset 0 1px #ffefc2}.keys button.key-op{color:#5a311b}.keys button.key-hit{transform:translateY(2px)}.feedback{min-height:26px;margin:9px 0 3px;text-align:center;color:#fff3ce;font:700 16px/1.25 Georgia,serif;text-shadow:0 1px 2px #261308}.feedback.good{color:#d8ffbc}.feedback.bad{color:#ffd4bd}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}.actions button{min-width:104px}.actions .check{background:linear-gradient(#d8e6b7b3,#99bf8b9b),var(--paper) center/100% 100%;color:#204628;border-color:#46643f}.actions .next{color:#49300b;background:linear-gradient(#ffe8a880,#c9954290),var(--paper) center/100% 100%}.review{border-radius:5px;text-align:center;padding:8px 10px;font:700 21px/1.2 var(--hand);color:#211810;margin:5px 0}.end{text-align:center;padding:35px;color:#fff2d2;text-shadow:0 2px #311b0d}.end h2{font:700 49px var(--hand);margin:0}.end .big{font-size:70px;font-weight:900;color:#ffe0a0}.end p{font-size:20px}.end .actions{margin-top:15px}
+.coin{position:fixed;z-index:10001;pointer-events:none;width:31px;height:31px;object-fit:contain;filter:drop-shadow(0 2px 3px #26140588);will-change:transform,opacity}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(min-width:900px) and (max-height:900px){.top{padding-top:6px}.top h1{font-size:44px;padding:10px 15px}.card{padding:12px}.story{padding:10px 19px;margin-bottom:9px}.story p{font-size:25px}.model{padding:4px 9px 6px;gap:9px}.chest{height:132px;width:175px}.stage{min-height:120px}.pool{min-height:52px;margin-bottom:8px}.tile{height:42px}.keys button{min-height:39px}.split{padding:9px 12px}.task{padding:6px 9px}}
+@media(max-width:680px){.top,.wrap{width:calc(100% - 14px)}.top{grid-template-columns:1fr;gap:6px;padding:7px 0}.top h1{font-size:clamp(32px,8vw,48px);padding:8px 15px 11px}.top nav{display:flex;flex-wrap:wrap;gap:5px}.top nav a,.top nav button{font-size:11px;padding:6px 8px}.exercise-chooser{flex-wrap:wrap;padding:6px;font-size:13px}.exercise-chooser select{width:min(100%,330px);min-height:33px}.hud{padding:6px 8px;gap:8px}.hud strong{font-size:11px}.track{height:8px}.card{padding:8px}.story{padding:10px 12px}.story h2{font-size:27px}.story p{font-size:clamp(21px,5.9vw,26px)}.task{font-size:12px;padding:6px 8px}.unknown-note{font-size:17px;margin-bottom:5px}.model{grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1fr);padding:5px 3px;gap:4px}.stage{padding:7px 3px;min-height:105px}.stage strong,.change strong{font-size:clamp(16px,4.2vw,20px)}.slot{width:60px;height:45px;font-size:26px}.chest{height:95px;width:100%}.chest-caption{min-height:23px;font-size:16px}.arrow .slot{height:38px;width:56px;font-size:25px}.signs{gap:3px}.sign{padding:4px 3px;font-size:10px;gap:2px;white-space:normal}.sign b{font-size:18px}.pool{gap:7px;min-height:52px}.tile{min-width:58px;height:41px;font-size:24px}.split{grid-template-columns:1fr;gap:8px;padding:9px}.field label{font-size:24px}.field input{height:44px;font-size:25px}.keys{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;gap:6px}.keys button{min-height:42px;font-size:23px}.feedback{font-size:14px}.actions button{min-width:85px;font-size:13px;padding:8px 9px}.coin{width:25px;height:25px}.ocean{background-position:left center}}
+@media(prefers-reduced-motion:reduce){.ocean::after{animation:none}.chest img,.track span{transition:none}}
+/* Décor nautique : illustrations indépendantes, sans intercepter les clics. */
+.top{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.title-scene{display:grid;grid-template-columns:clamp(72px,9vw,115px) minmax(0,1fr) clamp(47px,6vw,80px);align-items:center;gap:8px;min-width:0}
+.title-scene .scene-art{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 4px #071b20a8)}
+.title-scene .pirate-ship{max-height:105px;animation:ship-swell 4.8s -1s ease-in-out infinite;transform-origin:50% 80%}
+.title-scene .pirate-parrot{max-height:106px;object-position:center bottom}
+.title-scene h1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(30px,4.2vw,56px);padding:10px 12px 13px;min-width:0}
+.title-scene h1 span{min-width:0}
+.title-scene h1 .compass-rose{flex:none;width:clamp(42px,5.4vw,70px);height:auto;filter:drop-shadow(1px 2px 2px #5c371c80)}
+.ship-water{position:relative;animation:heave 4.8s ease-in-out infinite}
+.ship-water svg{position:absolute;bottom:-4%;left:0;width:100%;height:17%;overflow:hidden;pointer-events:none}
+.ship-water path{animation:ripples 3.2s linear infinite}
+.ship-water path+path{animation: ripples 4.8s linear infinite reverse}
+@keyframes ripples{to{transform:translateX(-40px)}}
+@keyframes heave{0%,100%{transform:translateY(1%)}50%{transform:translateY(-4%)}}
+@keyframes ship-swell{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.title-scene .pirate-parrot{transform-origin:50% 62%;animation:ara-sway 9s ease-in-out infinite}
+@keyframes ara-sway{0%,18%,37%,68%,86%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}31%{transform:rotate(1deg)}76%{transform:rotate(2.5deg)}}
+@media(min-width:900px) and (max-height:900px){.title-scene h1{font-size:clamp(32px,3.8vw,48px)}.title-scene .pirate-ship,.title-scene .pirate-parrot{max-height:88px}}
+@media(max-width:850px){.top{grid-template-columns:1fr;gap:6px}.title-scene{grid-template-columns:clamp(64px,12vw,100px) minmax(0,1fr) clamp(45px,9vw,70px)}.title-scene h1{font-size:clamp(31px,6vw,49px)}.top nav{display:flex;flex-wrap:wrap;justify-content:center}}
+@media(max-width:420px){.title-scene{grid-template-columns:57px minmax(0,1fr) 40px;gap:4px}.title-scene h1{font-size:clamp(26px,7vw,32px);padding:6px;gap:5px}.title-scene h1 .compass-rose{width:34px}}
+@media(prefers-reduced-motion:reduce){.ship-water,.ship-water path,.title-scene .pirate-parrot,.title-scene .pirate-ship{animation:none}}
 </style>
-<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script></head>
-<body>
-<nav id="ce1-blog-navigation" aria-label="Todos los juegos" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="/es/?lang=es" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">Todos los juegos</a></nav>
-
-<div class="app">
-<section id="menuPage"><div class="card home-card"><div class="home-brand">RESOLUCIÓN DE PROBLEMAS · 2.º DE PRIMARIA · PERIODO 1</div><h1>Sumar, ganar, avanzar</h1><p class="home-intro">Encuentra la cantidad final cuando una cantidad aumenta.</p><div class="home-tags"><span>5 problemas</span><span>Modelos de barras</span><span>A tu propio ritmo</span></div><div class="home-layout"><div class="home-example"><h2>Un ejemplo para ayudarte</h2><p>Max tiene 23 canicas y gana 7: ahora tiene 30 canicas.</p></div><div class="home-steps"><h2>¿Cómo se juega?</h2><ol><li>Lee el problema y observa el modelo.</li><li>Resuélvelo y después escribe o elige tu respuesta.</li><li>Pulsa «Borrar» si quieres escribir de nuevo tu respuesta.</li><li>Pulsa «Comprobar» y pasa al siguiente problema.</li></ol></div></div><p class="home-note">Cada respuesta comprobada cuenta una vez para tu puntuación. Puedes borrar tu respuesta antes de comprobarla. Al terminar, verás tu puntuación y tu porcentaje de aciertos.</p><div class="menu"><button class="cat" data-cat="ajouter"><strong>empezar</strong></button></div></div></section>
-
-<section id="gamePage" class="hidden">
-<div class="card">
-<div class="top">
-<div><div style="font-size:.85rem;color:#677788">Categoría</div><div id="catTitle" style="font-size:1.2rem;font-weight:800;color:var(--navy)"></div></div>
-<div class="badges"><div class="badge" id="counter"></div><div class="badge" id="atelier"></div><div class="badge" id="score">Puntuación: 0</div></div>
+</head>
+<body><div class="ocean" aria-hidden="true"></div>
+<header class="top">
+<div class="title-scene">
+<div class="ship-water" aria-hidden="true"><img class="scene-art pirate-ship" src="/jeux/problemes-ajouter-ce1/bateau-pirate.webp" alt="" aria-hidden="true" width="550" height="530">
+<svg viewBox="0 0 100 18" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+<path stroke="#27c8cb" stroke-width="5" opacity=".75" d="M-40 10 q10 -5 20 0 t20 0 q10 -5 20 0 t20 0 q10 -5 20 0 t20 0 q10 -5 20 0 t20 0 q10 -5 20 0 t20 0 "/>
+<path stroke="#e1ffff" stroke-width="1.6" stroke-dasharray="13 4 2 3" d="M-40 8 q10 -6 20 0 t20 0 q10 -6 20 0 t20 0 q10 -6 20 0 t20 0 q10 -6 20 0 t20 0 q10 -6 20 0 t20 0 "/>
+</svg></div>
+<h1 class="parchment"><img class="scene-art compass-rose" src="/jeux/problemes-ajouter-ce1/rose-des-vents.webp" alt="" aria-hidden="true" width="320" height="320"><span>Piratas del Caribe</span></h1>
+<img class="scene-art pirate-parrot" src="/jeux/problemes-ajouter-ce1/perroquet-ara.webp" alt="" aria-hidden="true" width="267" height="400">
 </div>
-<div class="progress"><div id="prog"></div></div>
-<div class="problem" id="problemText"></div>
-<div class="bar-wrap" id="barArea"></div>
-<div class="answer-zone" id="answerZone"></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
-<div class="actions">
-<button class="btn orange" id="checkBtn">comprobar</button>
-<button class="btn erase" id="clearBtn">borrar</button>
-<button class="btn green hidden" id="nextBtn">siguiente problema</button>
-<button class="btn navy" id="menuBtn">inicio del juego</button>
+<nav aria-label="Navegación"><a class="link" href="/es/">⌂ Inicio</a><a class="link" href="/es/fiches/ajouter-gagner-avancer/">Ficha</a><button type="button" id="sound" aria-pressed="true">♫ Sonido</button><button type="button" id="fullscreen">⛶ Pantalla completa</button></nav>
+</header>
+<main class="wrap">
+<div class="exercise-chooser"><label for="exerciseSelect">Diario de a bordo — elige un problema</label><select id="exerciseSelect" aria-label="Elige un problema"></select></div>
+<div class="hud"><strong id="counter">Problema 1 / 12</strong><div class="track" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="bar"></span></div><strong id="score" class="score">Puntos: 0 / 12</strong></div>
+<section class="card" id="game">
+<div class="story parchment"><h2 id="storyTitle"></h2><p id="statement"></p><p id="question" class="question"></p></div>
+<p class="task">1. Arrastra los números y el signo ? a las casillas. También puedes tocar una ficha y luego una casilla. Elige si el pirata gana (+) o pierde (−) monedas.</p>
+<div class="unknown-note"><b>?</b> Busca este número.</div>
+<div class="model" aria-label="Esquema del cambio">
+<div class="stage parchment"><strong>Cantidad inicial</strong><button class="slot empty" data-slot="0" type="button" aria-label="Cantidad inicial : vacía">…</button></div>
+<div class="change"><strong>Cambio</strong><div class="arrow"><div id="chest" class="chest" aria-hidden="true"><img class="closed-chest" src="/jeux/problemes-ajouter-ce1/coffre-ferme.webp" alt=""><img class="open-chest" src="/jeux/problemes-ajouter-ce1/coffre-ouvert.webp" alt=""></div><span id="chestCaption" class="chest-caption" aria-live="polite"></span><button class="slot empty" data-slot="1" type="button" aria-label="Cambio : vacía">…</button></div><div class="signs" aria-label="Ganancia o pérdida"><button type="button" class="sign" data-sign="+" aria-pressed="false" aria-label="Gana monedas"><b>+</b><span>Gana</span></button><button type="button" class="sign" data-sign="−" aria-pressed="false" aria-label="Pierde monedas"><b>−</b><span>Pierde</span></button></div></div>
+<div class="stage final parchment"><strong>Cantidad final</strong><button class="slot empty" data-slot="2" type="button" aria-label="Cantidad final : vacía">…</button></div>
 </div>
-</div>
+<div class="pool" id="pool" aria-label="Fichas para colocar"></div>
+<div class="split">
+<div class="field"><label for="equation">2. Escribe la operación.</label><input id="equation" type="text" inputmode="none" autocomplete="off" spellcheck="false" maxlength="24" placeholder="… + … = …" aria-describedby="equationHelp"><small id="equationHelp">Suma, resta o usa ? para el número que falta.</small></div>
+<div class="field"><label for="answer">3. Escribe el número que falta.</label><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="3" placeholder="?" aria-describedby="unit"><small id="unit" class="unit"></small></div>
+<div class="keys" id="keys" aria-label="Teclado de cálculo"></div></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div><div id="review" class="review" hidden></div>
+<div class="actions"><button type="button" class="check" id="check">✓ Comprobar</button><button type="button" id="clear">↻ Borrar</button><button type="button" id="solution">Ver solución</button><button type="button" id="replayChest" hidden>Volver a ver las monedas</button><button type="button" class="next" id="next" hidden>Siguiente problema →</button></div>
 </section>
-</div>
-
+<section class="card end" id="end" hidden><h2>¡Misión cumplida!</h2><div class="big" id="total"></div><p id="summary"></p><div class="actions"><button id="restart">↻ Volver a jugar</button><a class="link" href="/es/">⌂ Inicio</a></div></section>
+</main>
 <script>
-const ALL=[{"cat":"ajouter","atelier":4,"text":"Max tenía 23 canicas. Gana 7 en el recreo. ¿Cuántas canicas tiene ahora?","answer":"30","kind":"changePlus","start":"23","change":"7","end":"?"},{"cat":"ajouter","atelier":4,"text":"Lina tenía 68 canicas. Gana 6 en el recreo. ¿Cuántas canicas tiene Lina ahora?","answer":"74","kind":"changePlus","start":"68","change":"6","end":"?"},{"cat":"ajouter","atelier":4,"text":"Theo juega a un juego de mesa. Su ficha está en la casilla 35. Avanza 7 casillas. ¿A qué casilla llega?","answer":"42","kind":"changePlus","start":"35","change":"7","end":"?"},{"cat":"ajouter","atelier":4,"text":"Hay 27 personas en un autobús. En una parada, 15 personas suben. ¿Cuántas personas hay ahora en el autobús?","answer":"42","kind":"changePlus","start":"27","change":"15","end":"?"},{"cat":"ajouter","atelier":5,"text":"Iris tenía 15 canicas. Gana 6 en el recreo. ¿Cuántas canicas tiene ahora?","answer":"21","kind":"changePlus","start":"15","change":"6","end":"?"}];
-const TWO_STEP_QUESTIONS={"En la clase de Iris, hay 11 niñas y 7 niños. Hoy, 3 nuevos alumnos se unieron a la clase. ¿Cuántos alumnos hay en la clase ahora?":["¿Cuántos alumnos había en la clase antes de que llegaran los nuevos?","¿Cuántos alumnos hay ahora?"],"Hugo compró 3 bolígrafos a 5 euros cada uno y un cómic por 7 euros. ¿Cuánto gastó?":["¿Cuánto cuestan los 3 bolígrafos?","¿Cuánto gastó Hugo en total, incluyendo el cómic?"],"Hay 9 niñas y 10 niños en una clase. Hoy, 5 nuevos alumnos se unieron a la clase. ¿Cuántos alumnos hay en la clase ahora?":["¿Cuántos alumnos había en la clase antes de que llegaran los nuevos?","¿Cuántos alumnos hay ahora?"],"En la escuela Oakwood hay 8 alumnos de 1.º, 12 de 2.º, 10 de 3.º, 13 de 4.º y 11 de 5.º de primaria. Hoy faltan 6 alumnos. ¿Cuántos alumnos están presentes?":["¿Cuántos alumnos hay en la escuela cuando todos están presentes?","¿Cuántos alumnos hay hoy?"],"Lucy tiene 40 € en su hucha. Compra un juego por 25€ y un libro por 8 euros. ¿Cuánto dinero le queda a Lucy?":["¿Cuánto gasta Lucy en total?","¿Cuánto dinero le queda después de sus compras?"],"Tengo 58 canicas en mi bolso. Hay 13 canicas verdes y 12 canicas rojas. Las demás son amarillas. ¿Cuántas canicas amarillas tengo?":["¿Cuántas canicas verdes y rojas hay?","¿Cuántas canicas amarillas quedan?"],"Leon compra una mochila escolar por 40 euros, un sacapuntas por 2 euros y una regla. Gasta 50 euros en total. ¿Cuánto cuesta la regla?":["¿Cuánto cuesta la mochila escolar y el sacapuntas?","¿Cuánto cuesta la regla?"],"Hay 16 personas en un autobús. En la primera parada, 9 personas suben. En la segunda parada, 5 personas bajan. ¿Cuántas personas hay ahora en el autobús?":["¿Cuántas personas hay en el autobús después de la primera parada?","¿Cuántas personas hay en el autobús después de la segunda parada?"],"Hay 38 personas en un autobús. En la primera parada, 13 personas bajan. En la segunda parada, 5 personas suben. ¿Cuántas personas hay ahora en el autobús?":["¿Cuántas personas permanecen en el autobús después de la primera parada?","¿Cuántas personas hay en el autobús después de la segunda parada?"],"Lina tiene 23 euros en su bolso. Compra un bolígrafo por 5 euros y un estuche por 4 euros. ¿Cuánto dinero le queda a Lina?":["¿Cuánto gasta Lina en total?","¿Cuánto dinero le queda después de sus compras?"],"Theo tiene 32 cartas. Pierde 7. Su hermana le da 10 cartas. ¿Cuántas cartas tiene ahora?":["¿Cuántas cartas le quedan a Theo después de perder 7?","¿Cuántas cartas tiene después de que su hermana le dé 10?"],"Eva juega a un juego de mesa. Su ficha está en la casilla 51. Retrocede 4 casillas y luego avanza 6. ¿A qué casilla llega Eva?":["¿A qué casilla llega Eva después de retroceder 4 casillas?","¿A qué casilla llega después de avanzar 6 casillas?"],"Iris tiene 46 tarjetas de barco y 30 tarjetas de vehículo. Su hermano le da 10 tarjetas de avión. ¿Cuántas cartas tiene Iris ahora?":["¿Cuántas cartas tiene Iris antes del regalo de su hermano?","¿Cuántas cartas tiene después de recibir las 10 tarjetas de avión?"]};
-
-const COMPARE_QUESTIONS={"Sam tiene 8 cartas de gato y 7 tarjetas de perro. Zoe tiene 10 cartas de barco y 3 tarjetas de dinosaurio. ¿Quién tiene más cartas?":["¿Cuántas cartas tiene Sam?","¿Cuántas cartas tiene Zoe?","¿Quién tiene más cartas?"],"Hugo tenía 23 canicas esta mañana. Ganó 8 canicas en el recreo. Max tenía 40 canicas esta mañana. Perdió 8 canicas en el recreo. ¿Quién tiene más canicas después del recreo?":["¿Cuántas canicas tiene Hugo después del recreo?","¿Cuántas canicas tiene Max después del recreo?","¿Quién tiene más canicas después del recreo?"]};
-
-const TITLES={tout:"Encuentra el total",partie:"Encontrar una parte faltante",ajouter:"Añadir / ganar / avanzar",soustraire:"Resta / perder / retroceder",deux:"Problemas de dos pasos",compare:"Comparar dos cantidades",all:"Todos los problemas"};
-let list=[],idx=0,score=0,answered=false;
-const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),barArea=document.getElementById('barArea'),problemText=document.getElementById('problemText'),answerZone=document.getElementById('answerZone'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),checkBtn=document.getElementById('checkBtn');
-function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function normalizeLabel(txt){return String(txt||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function getPartClass(label,index){
-  const t=normalizeLabel(label);
-
-  // Couleurs explicitement indiquées dans l'énoncé.
-  if(/yellow|vanilla|jaune|vanille|amarill|vainilla/.test(t))return 'yellow';
-  if(/red|rouge|roj/.test(t))return 'red';
-  if(/blue|bleu|azul/.test(t))return 'blue';
-  if(/green|vert|verde/.test(t))return 'green';
-  if(/chocolate|chocolat/.test(t))return 'brown';
-  if(/violet|mauve|pourpre/.test(t))return 'purple';
-  if(/orange/.test(t))return 'orangefill';
-
-  // Catégories faciles à distinguer visuellement.
-  if(/girl|fille|nina/.test(t))return 'pink';
-  if(/boy|garcon|nino/.test(t))return 'blue';
-  if(/cat|chat|gato/.test(t))return 'orangefill';
-  if(/dog|chien|perro/.test(t))return 'brown';
-  if(/boat|bateau|barco/.test(t))return 'cyan';
-  if(/dinosaur|dinosaure|dinosaurio/.test(t))return 'green';
-  if(/cow|vache|vaca/.test(t))return 'beige';
-  if(/horse|cheval|caballo/.test(t))return 'brown';
-  if(/sheep|mouton|oveja/.test(t))return 'gray';
-  if(/absent|ausent/.test(t))return 'red';
-  if(/present/.test(t))return 'green';
-  if(/new|nouveau|nuev/.test(t))return 'lime';
-
-  // Objets / personnes : couleurs distinctes mais stables.
-  if(/lina/.test(t))return 'pink';
-  if(/theo|timeo|thimeo/.test(t))return 'blue';
-  if(/sam|sacha/.test(t))return 'purple';
-  if(/zoe/.test(t))return 'cyan';
-  if(/school bag|cartable|mochila/.test(t))return 'blue';
-  if(/pencil sharpener|taille-crayon|sacapuntas/.test(t))return 'orangefill';
-  if(/ruler|regle|regla/.test(t))return 'yellow';
-  if(/pencil case|trousse|estuche/.test(t))return 'purple';
-  if(/book|comic|livre|bd|bande dessinee|libro/.test(t))return 'green';
-
-  // Pour les autres parties, alternance douce afin de bien les distinguer.
-  const fallback=['gray','blue','green','yellow','pink'];
-  return fallback[index%fallback.length];
+'use strict';
+const problems=[{"title":"Barba de Oro","text":"Barba de Oro tenía 23 monedas de oro. Durante un viaje ganó 7.","question":"¿Cuántas monedas de oro tiene ahora?","start":23,"change":7,"end":30,"op":"+","unknown":2,"answer":30,"unit":"monedas de oro","sentence":"Cantidad final: 30 monedas de oro."},{"title":"Ana la Roja","text":"Ana la Roja tenía 23 monedas de oro. Durante un viaje perdió 7.","question":"¿Cuántas monedas de oro tiene ahora?","start":23,"change":7,"end":16,"op":"−","unknown":2,"answer":16,"unit":"monedas de oro","sentence":"Cantidad final: 16 monedas de oro."},{"title":"Capitán Llama","text":"Capitán Llama tenía 68 monedas de oro. Durante un viaje ganó 6.","question":"¿Cuántas monedas de oro tiene ahora?","start":68,"change":6,"end":74,"op":"+","unknown":2,"answer":74,"unit":"monedas de oro","sentence":"Cantidad final: 74 monedas de oro."},{"title":"Morgan la Valiente","text":"Morgan la Valiente tenía 53 monedas de oro. Durante un viaje perdió 20.","question":"¿Cuántas monedas de oro tiene ahora?","start":53,"change":20,"end":33,"op":"−","unknown":2,"answer":33,"unit":"monedas de oro","sentence":"Cantidad final: 33 monedas de oro."},{"title":"Jack el Marinero","text":"Jack el Marinero ganó 7 monedas de oro y ahora tiene 42.","question":"¿Cuántas monedas de oro tenía al principio?","start":35,"change":7,"end":42,"op":"+","unknown":0,"answer":35,"unit":"monedas de oro","sentence":"Cantidad inicial: 35 monedas de oro."},{"title":"María la Corsaria","text":"María la Corsaria perdió 12 monedas de oro y ahora tiene 36.","question":"¿Cuántas monedas de oro tenía al principio?","start":48,"change":12,"end":36,"op":"−","unknown":0,"answer":48,"unit":"monedas de oro","sentence":"Cantidad inicial: 48 monedas de oro."},{"title":"Capitana Zafiro","text":"Capitana Zafiro ganó 15 monedas de oro y ahora tiene 42.","question":"¿Cuántas monedas de oro tenía al principio?","start":27,"change":15,"end":42,"op":"+","unknown":0,"answer":27,"unit":"monedas de oro","sentence":"Cantidad inicial: 27 monedas de oro."},{"title":"Barba de Cobre","text":"Barba de Cobre perdió 18 monedas de oro y ahora tiene 44.","question":"¿Cuántas monedas de oro tenía al principio?","start":62,"change":18,"end":44,"op":"−","unknown":0,"answer":62,"unit":"monedas de oro","sentence":"Cantidad inicial: 62 monedas de oro."},{"title":"Roca Negra","text":"Roca Negra tenía 34 monedas de oro antes del viaje y ahora tiene 50.","question":"¿Cuántas monedas de oro ganó?","start":34,"change":16,"end":50,"op":"+","unknown":1,"answer":16,"unit":"monedas de oro","sentence":"Cambio: 16 monedas de oro."},{"title":"Rosa del Mar","text":"Rosa del Mar tenía 75 monedas de oro antes del viaje y ahora tiene 52.","question":"¿Cuántas monedas de oro perdió?","start":75,"change":23,"end":52,"op":"−","unknown":1,"answer":23,"unit":"monedas de oro","sentence":"Cambio: 23 monedas de oro."},{"title":"Leo el Pirata","text":"Leo el Pirata tenía 46 monedas de oro antes del viaje y ahora tiene 65.","question":"¿Cuántas monedas de oro ganó?","start":46,"change":19,"end":65,"op":"+","unknown":1,"answer":19,"unit":"monedas de oro","sentence":"Cambio: 19 monedas de oro."},{"title":"Capitán Espuma","text":"Capitán Espuma tenía 81 monedas de oro antes del viaje y ahora tiene 55.","question":"¿Cuántas monedas de oro perdió?","start":81,"change":26,"end":55,"op":"−","unknown":1,"answer":26,"unit":"monedas de oro","sentence":"Cambio: 26 monedas de oro."}];
+const $=id=>document.getElementById(id),slots=[...document.querySelectorAll('[data-slot]')],signs=[...document.querySelectorAll('[data-sign]')];
+let index=0,score=0,locked=false,attempted=false,selected=null,values=[],tiles=[],sign=null,sound=true;
+const completed=new Map(), firstAttempts=new Set();
+const names=["Cantidad inicial","Cambio","Cantidad final"];
+function current(){return problems[index]}
+function expectedValues(p){return [p.start,p.change,p.end].map((v,i)=>i===p.unknown?"?":String(v))}
+function validEquation(raw,p){
+  const s=raw.replace(/\s/g,"").replace(/[−–—]/g,"-").replace(/[□_]/g,"?");
+  const m=/^(\d+|\?)([+-])(\d+|\?)=(\d+|\?)$/.exec(s)||/^(\d+|\?)=(\d+|\?)([+-])(\d+|\?)$/.exec(s);
+  if(!m)return false;
+  const normal=/^(\d+|\?)[+-]/.test(s);
+  let [a,op,b,c]=normal?m.slice(1):[m[2],m[3],m[4],m[1]];
+  if([a,b,c].filter(v=>v==="?").length>1)return false;
+  const v=[a,b,c].map(x=>x==="?"?p.answer:Number(x));
+  if(v.slice().sort((x,y)=>x-y).join(",")!==[p.start,p.change,p.end].sort((x,y)=>x-y).join(","))return false;
+  return (op==="+"?v[0]+v[1]:v[0]-v[1])===v[2];
 }
-function orderParts(parts){
-  const copy=[...parts];
-
-  // Pour les poches : gauche toujours à gauche, droite toujours à droite.
-  if(copy.some(p=>normalizeLabel(p[1]).includes("bolsillo izquierdo")) &&
-     copy.some(p=>normalizeLabel(p[1]).includes("bolsillo derecho"))){
-    copy.sort((a,b)=>{
-      const A=normalizeLabel(a[1]),B=normalizeLabel(b[1]);
-      if(A.includes("bolsillo izquierdo"))return -1;
-      if(B.includes("bolsillo izquierdo"))return 1;
-      if(A.includes("bolsillo derecho"))return 1;
-      if(B.includes("bolsillo derecho"))return -1;
-      return 0;
-    });
-  }
-  return copy;
+let audioContext=null;
+function pirateTone({from,to=from,d=.2,vol=.035,delay=0,type="sine"}){
+ if(!sound)return;try{const ac=audioContext ||= new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume().catch(()=>{});const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+d);f.type="lowpass";f.frequency.value=4200;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch{}
 }
-function numberValue(v){
-  const m=String(v).replace(',','.').match(/\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : null;
+function beep(ok){if(ok){[392,523,659].forEach((f,i)=>pirateTone({from:f,d:.29,delay:i*.08,type:"triangle",vol:.031}))}else{pirateTone({from:280,to:175,d:.21,type:"triangle",vol:.026})}}
+function message(text,kind=""){const el=$("feedback");el.textContent=text;el.className="feedback "+kind}
+function updateHUD(){ $("counter").textContent="Problema "+Math.min(index+1,problems.length)+" / "+problems.length;$("exerciseSelect").value=String(Math.min(index,problems.length-1));$("score").textContent="Puntos: "+score+" / "+problems.length;$("bar").style.width=100*completed.size/problems.length+"%";document.querySelector(".track").setAttribute("aria-valuenow",completed.size);for(const [i,opt] of [...$("exerciseSelect").options].entries())opt.textContent="Problema "+(i+1)+" — "+problems[i].title+(completed.has(i)?" ✓":"")}
+function draw(){slots.forEach((b,i)=>{const value=values[i];b.textContent=value??"…";b.classList.toggle("empty",value==null);b.setAttribute("aria-label",names[i]+" : "+(value??"vacía"));b.disabled=locked;});document.querySelectorAll(".tile").forEach(b=>{const value=b.dataset.value;b.hidden=values.includes(value);b.setAttribute("aria-pressed",String(value===selected));b.disabled=locked});signs.forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.sign===sign));b.disabled=locked})}
+function unmark(){document.querySelectorAll(".wrong,.correct").forEach(el=>el.classList.remove("wrong","correct"))}
+function chooseTile(v){if(locked||values.includes(v))return;selected=selected===v?null:v;draw();if(selected)message("Elige una casilla para "+selected+".");else message("")}
+function place(i,v=selected){if(locked)return;if(v==null){if(values[i]!=null){values[i]=null;draw();unmark();message("")}else message("Elige primero un número o el signo de interrogación.");return}let existing=values.indexOf(v);if(existing>=0)values[existing]=null;values[i]=v;selected=null;unmark();draw();message("")}
+slots.forEach((b,i)=>b.addEventListener("click",()=>place(i)));
+const palette=["#ff54df","#61dcff","#a286ff","#ff8c43","#72ff82","#f9ee51","#ff637a","#51ffe5","#bc77ff","#68adff"];
+function pulse(el,cls,d=300){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),d)}
+function spark(){}
+let drag=null,skipClick=false;
+function targetAt(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;if(el.closest("#pool"))return $("pool");const slot=el.closest("[data-slot]");if(slot)return slot;const stage=el.closest(".stage,.arrow");return stage?stage.querySelector("[data-slot]"):null}
+function highlight(target){for(const x of [...slots,$("pool")])x.classList.toggle("drag-target",x===target)}
+function dragStart(e){skipClick=false;if(locked||drag||e.button!==0||!e.isPrimary)return;const source=e.target.closest(".tile,[data-slot]");if(!source||source.disabled)return;const from=source.matches("[data-slot]")?Number(source.dataset.slot):-1;const v=from<0?source.dataset.value:values[from];if(v==null)return;drag={source,from,v,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,ghost:null};try{source.setPointerCapture(e.pointerId)}catch{}}
+function dragMove(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;if(!d.moved){d.moved=true;d.source.classList.add("drag-source");d.ghost=document.createElement("div");d.ghost.className="drag-ghost";d.ghost.textContent=d.v;d.ghost.setAttribute("aria-hidden","true");document.body.append(d.ghost)}if(e.cancelable)e.preventDefault();d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";highlight(targetAt(e.clientX,e.clientY))}
+function dropValue(d,target){if(target===$("pool")){if(d.from>=0){values[d.from]=null;selected=null;unmark();draw();message("");pulse(target,"drop-hit",400)}return}if(!target||!target.matches("[data-slot]"))return;const to=Number(target.dataset.slot);if(to===d.from)return;if(d.from>=0){const displaced=values[to];values[d.from]=displaced;values[to]=d.v;selected=null;unmark();draw();message("")}else place(to,d.v);pulse(target,"drop-hit",400);spark(target,7,["#ffe679","#fff5b4","#69d9ff"])}
+function cleanDrag(){if(!drag)return;const d=drag;drag=null;d.source.classList.remove("drag-source");d.ghost?.remove();highlight(null);try{if(d.source.hasPointerCapture(d.id))d.source.releasePointerCapture(d.id)}catch{}}
+function dragEnd(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const d=drag,target=d.moved&&!cancel?targetAt(e.clientX,e.clientY):null;cleanDrag();if(d.moved){skipClick=true;if(e.cancelable)e.preventDefault();if(!cancel&&!locked)dropValue(d,target);setTimeout(()=>{skipClick=false},500)}}
+document.addEventListener("pointerdown",dragStart);document.addEventListener("pointermove",dragMove,{passive:false});document.addEventListener("pointerup",e=>dragEnd(e));document.addEventListener("pointercancel",e=>dragEnd(e,true));document.addEventListener("click",e=>{if(skipClick){skipClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);window.addEventListener("blur",cleanDrag);
+
+signs.forEach(b=>b.onclick=()=>{if(!locked){sign=b.dataset.sign;unmark();draw();message("");animateChest(sign)}});
+function render(){cleanDrag();resetChest();const p=current();active=$("equation");locked=false;attempted=firstAttempts.has(index);values=[null,null,null];selected=null;sign=null;tiles=expectedValues(p);for(let i=tiles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tiles[i],tiles[j]]=[tiles[j],tiles[i]]}$("storyTitle").textContent=p.title;$("statement").textContent=p.text;$("question").textContent=p.question;$("unit").textContent=p.unit;$("pool").replaceChildren(...tiles.map(v=>{const b=document.createElement("button");b.type="button";b.className="tile";b.dataset.value=v;b.textContent=v;b.draggable=false;b.setAttribute("aria-pressed","false");b.onclick=()=>chooseTile(v);return b}));$("equation").value="";$("answer").value="";for(const id of ["equation","answer","check","clear","solution"])$(id).disabled=false;$("next").hidden=true;$("review").hidden=true;$("check").hidden=false;$("solution").hidden=false;$("replayChest").hidden=true;message("");unmark();draw();updateHUD()}
+const keys=["1","2","3","4","5","6","7","8","9","0","+","−","=","?","⌫"];
+let active=$("equation");
+let chestTimer=0, coinTimer=0, chestVersion=0;
+function resetChest(){chestVersion++;clearTimeout(chestTimer);clearTimeout(coinTimer);$("chest").classList.remove("is-open");$("chestCaption").textContent="";document.querySelectorAll(".coin").forEach(e=>e.remove())}
+function coinChime(count=5){if(!sound)return;pirateTone({from:109,to:64,d:.23,type:"triangle",vol:.026});for(let i=0;i<Math.min(count,9);i++){const delay=.19+i*.065;pirateTone({from:1530+i%3*275,to:1400+i%3*240,d:.13,delay,vol:.021});pirateTone({from:2450+i%4*240,to:2050+i%4*180,d:.16,delay:delay+.006,vol:.012,type:"triangle"})}}
+function animateChest(op,count=null,solved=false){
+ resetChest();const version=chestVersion,chest=$("chest"),n=solved?count:4;
+ chest.classList.add("is-open");$("chestCaption").textContent=solved?(op==="+"?"+":"−")+count+" monedas de oro":op==="+"?"Entran monedas":"Salen monedas";coinChime(n);
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!reduce){
+  coinTimer=setTimeout(()=>{if(version!==chestVersion)return;const r=chest.getBoundingClientRect(),cx=r.left+r.width*.51,cy=r.top+r.height*.54;
+   for(let i=0;i<n;i++){const coin=document.createElement("img");coin.className="coin";coin.src="/jeux/problemes-ajouter-ce1/doublon.webp";coin.alt="";coin.setAttribute("aria-hidden","true");coin.style.left=cx+"px";coin.style.top=cy+"px";document.body.append(coin);
+    const x=(i%2?1:-1)*(35+Math.random()*90),y=-28-Math.random()*75,rot=(i%2?1:-1)*(160+Math.random()*180),spread={transform:"translate("+x+"px,"+y+"px) rotate("+rot+"deg) scale(.9)",opacity:0},mid={transform:"translate("+x*.42+"px,"+(y-18)+"px) rotate("+rot*.5+"deg)",opacity:1},center={transform:"translate(-15px,-15px) rotate(0deg) scale(.72)",opacity:1};
+    if(typeof coin.animate==="function"){const anim=coin.animate(op==="+"?[spread,mid,center]:[center,mid,spread],{duration:720,delay:i*44,easing:"ease-in-out",fill:"both"});anim.onfinish=()=>coin.remove()}else setTimeout(()=>coin.remove(),500)}
+  },200)
+ }
+ if(!solved)chestTimer=setTimeout(()=>{if(version===chestVersion)chest.classList.remove("is-open")},1500);
 }
-function proportionalParts(total,parts){
-  const vals=parts.map(p=>numberValue(p[0]));
-  const totalNum=numberValue(total);
-
-  // Si une seule partie est inconnue et que le tout est connu, on la déduit.
-  const unknowns=vals.map((v,i)=>v===null?i:-1).filter(i=>i>=0);
-  if(totalNum!==null && unknowns.length===1){
-    const known=vals.reduce((s,v)=>s+(v||0),0);
-    vals[unknowns[0]]=Math.max(0,totalNum-known);
-  }
-
-  // Si le tout est inconnu, la somme des parties connues sert de référence.
-  let reference=totalNum;
-  if(reference===null){
-    const sum=vals.reduce((s,v)=>s+(v||0),0);
-    if(sum>0) reference=sum;
-  }
-
-  // Sécurité : si les données ne permettent pas un calcul, on revient à des parts égales.
-  if(!reference || vals.some(v=>v===null)){
-    return parts.map(()=>100/parts.length);
-  }
-
-  return vals.map(v=>(v/reference)*100);
-}
-function partsBar(total,parts){
-  const ordered=orderParts(parts);
-  const widths=proportionalParts(total,ordered);
-  return `<div class="bar-model"><div class="total-label">Total</div><div class="total-bar">${esc(total)}</div>
-    <div class="parts">${ordered.map((p,i)=>`<div class="part ${getPartClass(p[1],i)}" style="width:${widths[i].toFixed(2)}%"><div class="val">${esc(p[0])}</div><div class="lab">${esc(p[1])}</div></div>`).join('')}</div>
-  </div>`;
-}
-
-function numericValue(v){
-  const m=String(v).replace(',','.').match(/\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : 0;
-}
-function transformWord(p,plus){return plus?'Se añaden':'Se quitan';}function renderTransformation(p,plus){
-  const start=numericValue(p.start);
-  const change=numericValue(p.change);
-  const finalVal=plus ? start+change : Math.max(0,start-change);
-
-  // Une seule échelle pour les trois lignes :
-  // une même valeur numérique = une même longueur de barre.
-  const scaleMax=Math.max(start, finalVal, 1);
-  const pct=v=>Math.max(0,Math.min(100,(v/scaleMax)*100));
-
-  if(plus){
-    const startPct=pct(start);
-    const changePct=pct(change);
-    const finalPct=pct(finalVal);
-
-    return `<div class="transform-model">
-      <div class="transform-row">
-        <div class="transform-label">Situación inicial</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-        </div>
-      </div>
-
-      <div class="transform-arrow">↓</div>
-
-      <div class="transform-row">
-        <div class="transform-label">Transformación</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-          <div class="transform-segment transform-added" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
-        </div>
-      </div>
-      <div class="transform-word">${esc(transformWord(p,true))} ${esc(p.change)}</div>
-
-      <div class="transform-arrow">↓</div>
-
-      <div class="transform-row">
-        <div class="transform-label">Cantidad final</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  const startPct=pct(start);
-  const finalPct=pct(finalVal);
-  const changePct=pct(change);
-
-  return `<div class="transform-model">
-    <div class="transform-row">
-      <div class="transform-label">Situación inicial</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-      </div>
-    </div>
-
-    <div class="transform-arrow">↓</div>
-
-    <div class="transform-row">
-      <div class="transform-label">Transformación</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-initial" style="width:${finalPct.toFixed(2)}%">?</div>
-        <div class="transform-segment transform-removed" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
-      </div>
-    </div>
-    <div class="transform-word">${esc(transformWord(p,false))} ${esc(p.change)}</div>
-
-    <div class="transform-arrow">↓</div>
-
-    <div class="transform-row">
-      <div class="transform-label">Cantidad final</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
-      </div>
-    </div>
-  </div>`;
-}
-
-
-function twoStepQuestions(p){
-  return TWO_STEP_QUESTIONS[p.text] || [
-    "¿Qué necesitas calcular primero?",
-    "¿Qué necesitas calcular a continuación?"
-  ];
-}
-function renderTwoStepQuestions(p){
-  const qs=twoStepQuestions(p);
-  return `<div class="seq">
-    ${qs.map((q,i)=>`<div class="step-propose ${i===0?'neutral':'plus'}">
-      <div class="inter-question">${esc(q)}</div><div class="calc-proposal"><label>Cálculo ${i+1}:</label>
-        <input type="text" placeholder="Escribe tu cálculo" aria-label="Cálculo ${i+1}">
-      </div>
-    </div>`).join('')}
-  </div>`;
-}
-
-
-function renderCompareQuestions(p){
-  const qs=COMPARE_QUESTIONS[p.text] || [
-    "¿Cuál es la primera cantidad a comparar?",
-    "¿Cuál es la segunda cantidad a comparar?",
-    "¿Cuál es mayor?"
-  ];
-  return `<div class="compare-questions">
-    ${qs.map((q,i)=>`<div class="compare-question">
-      <strong>${esc(q)}</strong>
-      <input id="compareAnswer${idx}_${i}" type="text" inputmode="${i<2?'numeric':'text'}"
-             placeholder="${i<2?"Escribe tu respuesta":"Escribe el nombre"}"
-             aria-label="${esc(q)}" autocomplete="off">
-    </div>`).join('')}
-  </div>`;
-}
-
-function renderBar(p){
-if(p.cat==='deux'){
-  let visual='';
-  if(p.kind==='parts') visual=`<div class="two-step-visual">${partsBar(p.total,p.parts)}</div>`;
-  return `<div style="display:grid;gap:18px;width:100%">${visual}${renderTwoStepQuestions(p)}</div>`;
-}
-if(p.kind==='parts')return partsBar(p.total,p.parts);
-if(p.kind==='changePlus')return renderTransformation(p,true);
-if(p.kind==='changeMinus')return renderTransformation(p,false);
-if(p.kind==='sequence')return renderTwoStepQuestions(p);
-if(p.kind==='compare')return `<div class="compare-wide"><div class="compare-grid">${p.bars.map(b=>`<div class="compare-row"><div class="compare-name">${esc(b[0])}</div>${partsBar('?',b[1])}</div>`).join('')}</div>${renderCompareQuestions(p)}</div>`;
-if(p.kind==='compareSeq')return `<div class="compare-wide"><div class="compare-grid">${p.bars.map(b=>{const cls=String(b[1]).includes('−')?'minus':'plus';return `<div class="step ${cls}" style="width:100%"><strong>${esc(b[0])}</strong><div class="calc"></div><div class="res"></div></div>`}).join('')}</div>${renderCompareQuestions(p)}</div>`;
-if(p.kind==='target')return `Objetivo${esc(p.target)} points</div><div class="cards">${p.cards.map(c=>`<span class="mini-card">${esc(c)}</span>`).join('')}</div></div>`;
-return '';
-}
-
-function compactCalc(s){
-  return String(s)
-    .toLowerCase()
-    .replace(/€/g,'')
-    .replace(/\s+/g,'')
-    .replace(/×/g,'*')
-    .replace(/,/g,'.');
-}
-function isValidFinalAnswer(p,got){
-  const raw=compactCalc(got);
-
-  if(p.text==="Hugo compró 3 bolígrafos a 5 euros cada uno y un cómic por 7 euros. ¿Cuánto gastó?"){
-    const accepted=[
-      "22",
-      "15+7",
-      "15+7=22",
-      "5+5+5+7",
-      "5+5+5+7=22",
-      "3*5+7",
-      "3*5+7=22"
-    ];
-    return accepted.includes(raw);
-  }
-
-  return normalize(got)===normalize(p.answer);
-}
-
-function normalize(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/€/g,'').trim()}
-function renderAnswer(p){
-if(p.choices){answerZone.innerHTML=p.choices.map(c=>`<button class="btn navy choice" data-value="${esc(c)}">${esc(c)}</button>`).join('');document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>{x.classList.remove('green');x.dataset.selected=''});b.classList.add('green');b.dataset.selected='1'}));}
-else{const ph=p.kind==='target'?"Por ejemplo, 10 + 7 + 4":(p.cat==='deux'?"Respuesta o cálculo":"Escribe tu respuesta");answerZone.innerHTML=`<input id="answer" class="answer" autocomplete="off" inputmode="${(p.kind==='target'||p.cat==='deux')?'text':'numeric'}" placeholder="${ph}">`;}
-}
-function currentAnswer(){const p=list[idx];if(p.choices){const b=document.querySelector('.choice[data-selected="1"]');return b?b.dataset.value:''}const a=document.getElementById('answer');return a?a.value:''}
-function render(){answered=false;document.getElementById('clearBtn').disabled=false;checkBtn.disabled=false;feedback.textContent='';nextBtn.classList.add('hidden');checkBtn.classList.remove('hidden');const p=list[idx];document.getElementById('counter').textContent=`Problema ${idx+1} / ${list.length}`;document.getElementById('atelier').textContent=`taller ${p.atelier}`;document.getElementById('score').textContent=`puntuación ${score} / ${list.length}`;document.getElementById('prog').style.width=`${(idx/list.length)*100}%`;problemText.textContent=p.text;barArea.innerHTML=renderBar(p);renderAnswer(p);
-document.querySelectorAll('.compare-question input').forEach(inp=>{
-  inp.addEventListener('click',e=>e.stopPropagation());
-  inp.addEventListener('mousedown',e=>e.stopPropagation());
-  inp.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
-});
-}
-function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="Escribe o elige una respuesta.";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">¡Bien hecho! Respuesta correcta.</span>"}else{feedback.innerHTML=`Respuesta correcta: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`puntuación ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
-function start(cat){list=cat==='all'?[...ALL]:ALL.filter(p=>p.cat===cat);idx=0;score=0;document.getElementById('catTitle').textContent=TITLES[cat];menuPage.classList.add('hidden');gamePage.classList.remove('hidden');render()}
-document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>start(b.dataset.cat)));
-checkBtn.addEventListener('click',check);
-document.getElementById('clearBtn').addEventListener('click',()=>{
- if(answered)return;
- document.querySelectorAll('#gamePage input').forEach(el=>{el.value=''});
- document.querySelectorAll('.choice').forEach(el=>{el.classList.remove('green');el.dataset.selected=''});
- feedback.textContent='';
- const first=document.querySelector('#gamePage input, .choice');if(first)first.focus();
-});
-nextBtn.addEventListener('click',()=>{if(idx<list.length-1){idx++;render()}else{document.getElementById('prog').style.width='100%';feedback.innerHTML=`Juego terminado: ${score} / ${list.length} — ${Math.round(score/list.length*1000)/10}% de éxito.`;nextBtn.classList.add('hidden')}});
-document.getElementById('menuBtn').addEventListener('click',()=>{gamePage.classList.add('hidden');menuPage.classList.remove('hidden')});
+$("replayChest").onclick=()=>{if(locked){const p=current();animateChest(p.op,p.change,true)}};
+$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else message("Este dispositivo no admite la pantalla completa.")}catch{message("El navegador ha bloqueado la pantalla completa.")}};
+document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"⛶ Salir":"⛶ Pantalla completa"});
+for(const input of [$("equation"),$("answer")])input.addEventListener("focus",()=>active=input);
+for(const [ki,k] of keys.entries()){const b=document.createElement("button");b.type="button";b.textContent=k;b.style.setProperty("--key-color",palette[ki%palette.length]);if(ki>=10)b.classList.add("key-op");b.setAttribute("aria-label",k==="⌫"?"Borrar el último carácter":k);b.addEventListener("pointerdown",e=>e.preventDefault());b.onclick=()=>{if(locked)return;pulse(b,"key-hit",160);if(active===$("answer")&&/[+−=?]/.test(k))active=$("equation");const el=active;let s=el.selectionStart??el.value.length,e=el.selectionEnd??s;if(k==="⌫"){if(s===e)s=Math.max(0,s-1);el.setRangeText("",s,e,"end")}else if(el.value.length-(e-s)<el.maxLength)el.setRangeText(k,s,e,"end");el.focus();unmark()};$("keys").append(b)}
+$("equation").addEventListener("input",()=>{$("equation").value=$("equation").value.replace(/[^0-9+\-=−–—?□_\s]/g,"");unmark()});$("answer").addEventListener("input",()=>{$("answer").value=$("answer").value.replace(/\D/g,"");unmark()});
+function finishQuestion(correct){locked=true;const p=current();if(!completed.has(index)){const first=correct&&!attempted&&!firstAttempts.has(index);completed.set(index,first);if(first)score++;}values=expectedValues(p);sign=p.op;unmark();draw();slots.forEach(b=>b.classList.add("correct"));signs.find(b=>b.dataset.sign===sign).classList.add("correct");$("equation").disabled=true;$("answer").disabled=true;for(const b of $("keys").children)b.disabled=true;$("check").hidden=true;$("solution").hidden=true;$("clear").disabled=true;$("next").hidden=false;$("next").textContent=completed.size===problems.length?"Ver mi resultado →":"Siguiente problema →";$("review").textContent=p.start+" "+p.op+" "+p.change+" = "+p.end+" · "+p.sentence;$("review").hidden=false;$("replayChest").hidden=false;animateChest(p.op,p.change,true);updateHUD()}
+function check(){if(locked)return;const p=current();if(values.some(v=>v===null)||!sign||!$("equation").value.trim()||!$("answer").value.trim()){message("Completa las tres casillas, elige el signo y escribe la operación y la respuesta.","bad");return}const expected=expectedValues(p);const flags=values.map((v,i)=>v===expected[i]);const signOk=sign===p.op,eqOk=validEquation($("equation").value,p),answerOk=Number($("answer").value)===p.answer;unmark();slots.forEach((b,i)=>b.classList.add(flags[i]?"correct":"wrong"));signs.find(b=>b.dataset.sign===sign).classList.add(signOk?"correct":"wrong");$("equation").classList.add(eqOk?"correct":"wrong");$("answer").classList.add(answerOk?"correct":"wrong");if(flags.every(Boolean)&&signOk&&eqOk&&answerOk){message("¡Muy bien! ¡Todo correcto!","good");beep(true);finishQuestion(true);pulse($("game"),"success-hit",750);pulse($("score"),"score-hit",550);spark($("feedback"),26)}else{attempted=true;firstAttempts.add(index);message(!flags.every(Boolean)||!signOk?"Revisa el esquema. ¿El pirata ganó o perdió monedas?":!eqOk?"Revisa la operación. Usa los números del problema.":"Revisa el número que falta.","bad");beep(false)}}
+$("check").onclick=check;$("clear").onclick=()=>{if(locked)return;values=[null,null,null];sign=null;resetChest();selected=null;$("equation").value="";$("answer").value="";unmark();draw();message("")};$("solution").onclick=()=>{if(locked)return;const p=current();attempted=true;firstAttempts.add(index);$("equation").value=p.start+" "+p.op+" "+p.change+" = "+p.end;$("answer").value=p.answer;message("Esta es la solución.");finishQuestion(false)};function goToExercise(i){if(!Number.isInteger(i)||i<0||i>=problems.length)return;index=i;$("end").hidden=true;$("game").hidden=false;for(const b of $("keys").children)b.disabled=false;render()}
+for(const [i,p] of problems.entries()){const opt=document.createElement("option");opt.value=String(i);opt.textContent="Problema "+(i+1)+" — "+p.title;$("exerciseSelect").append(opt)}
+$("exerciseSelect").addEventListener("change",()=>goToExercise(Number($("exerciseSelect").value)));
+$("next").onclick=()=>{if(!locked)return;if(completed.size===problems.length){resetChest();$("game").hidden=true;$("end").hidden=false;$("total").textContent=score+" / "+problems.length;$("summary").textContent="Aciertos al primer intento: "+Math.round(score/problems.length*100)+" %.";return}for(let offset=1;offset<=problems.length;offset++){const next=(index+offset)%problems.length;if(!completed.has(next)){goToExercise(next);return}}};
+$("restart").onclick=()=>{score=0;completed.clear();firstAttempts.clear();goToExercise(0)};$("sound").onclick=()=>{sound=!sound;$("sound").setAttribute("aria-pressed",String(sound));$("sound").textContent=sound?"♫ Sonido":"♫ Sin sonido"};for(const id of ["answer","equation"])$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});render();
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=es-problemas-20261220" defer></script></body>
-</html>
+<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</body></html>
+
+
