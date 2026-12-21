@@ -232,9 +232,9 @@ main{padding:20px}
 <div class="app"><div class="shell">
 
 <header>
-  <div class="brand">Minidesafíos CE1</div>
+  <div class="brand">Minidesafíos · 2.º de primaria</div>
   <h1>Problemas con modelos de barras — Taller 4</h1>
-  <p class="subtitle">Taller sobre problemas de palabras 4 — páginas 7 y 8</p>
+  <p class="subtitle">Taller 4 de resolución de problemas — páginas 7 y 8</p>
 </header>
 
 <main>
@@ -272,7 +272,7 @@ main{padding:20px}
   <h2>¡Muy bien!</h2>
   <p id="finalText"></p>
   <button class="action replay" id="replayBtn" type="button">Volver a jugar</button>
-<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>Problemas de palabras · Término 2</span><a href="/es/games/problemes-periode-2/">Descubre este juego →</a></div></section>
+<div class="decouvrir-autre-jeu"><strong>¿Listo para otro juego?</strong><span>Problemas · Periodo 2</span><a href="/es/games/problemes-periode-2/">Descubre este juego →</a></div></section>
 </main>
 
 </div></div>
@@ -281,7 +281,7 @@ main{padding:20px}
 const problems = [
   {
     tag:"Problema 1",
-    text:"Max tenía 23 canicas. Gana 7 en el descanso. ¿Cuántas canicas tiene ahora?",
+    text:"Max tenía 23 canicas. Gana 7 en el recreo. ¿Cuántas canicas tiene ahora?",
     answer:30,
     parts:[
       {label:"23 canicas al principio",weight:23},
@@ -291,17 +291,17 @@ const problems = [
   },
   {
     tag:"Problema 2",
-    text:"Lucy tenía 23 canicas. Pierde 7 en el descanso. ¿Cuántas canicas tiene ahora?",
+    text:"Lucy tenía 23 canicas. Pierde 7 en el recreo. ¿Cuántas canicas tiene ahora?",
     answer:16,
     parts:[
-      {label:"canicas a la izquierda",weight:16,unknown:true},
+      {label:"canicas restantes",weight:16,unknown:true},
       {label:"7 canicas perdidas",weight:7}
     ],
     calc:"23 - 7 = 16"
   },
   {
     tag:"Problema 3",
-    text:"Lina tenía 68 canicas. Gana 6 en el descanso. ¿Cuántas canicas tiene Lina ahora?",
+    text:"Lina tenía 68 canicas. Gana 6 en el recreo. ¿Cuántas canicas tiene Lina ahora?",
     answer:74,
     parts:[
       {label:"68 canicas al principio",weight:68},
@@ -311,41 +311,41 @@ const problems = [
   },
   {
     tag:"Problema 4",
-    text:"Theo está jugando un juego de mesa. Su mostrador está en el cuadrado 35. Lo mueve hacia adelante 7 cuadrados. ¿En qué plaza aterrizará?",
+    text:"Theo juega a un juego de mesa. Su ficha está en la casilla 35. Avanza 7 casillas. ¿A qué casilla llega?",
     answer:42,
     parts:[
-      {label:"35 cuadrados",weight:35},
-      {label:"7 cuadrados hacia adelante",weight:7}
+      {label:"35 casillas",weight:35},
+      {label:"7 casillas hacia delante",weight:7}
     ],
     calc:"35 + 7 = 42"
   },
   {
     tag:"Problema 5",
-    text:"El vendedor de helados tomó 53 helados esta mañana. Vendió 20. ¿Cuántos helados le quedan?",
+    text:"El vendedor tenía 53 helados esta mañana. Vendió 20. ¿Cuántos helados le quedan?",
     answer:33,
     parts:[
-      {label:"helados dejados",weight:33,unknown:true},
+      {label:"helados restantes",weight:33,unknown:true},
       {label:"20 helados vendidos",weight:20}
     ],
     calc:"53 - 20 = 33"
   },
   {
     tag:"Problema 6",
-    text:"Iris tiene 48 euros en su caja de dinero. Compra un cómic por 12 euros. ¿Cuánto dinero le queda?",
+    text:"Iris tiene 48 euros en su hucha. Compra un cómic por 12 euros. ¿Cuánto dinero le queda?",
     answer:36,
     parts:[
-      {label:"¿€? izquierda",weight:36,unknown:true},
-      {label:"Gastos de 12 euros",weight:12}
+      {label:"euros restantes",weight:36,unknown:true},
+      {label:"12 euros gastados",weight:12}
     ],
     calc:"48 - 12 = 36"
   },
   {
     tag:"Problema 7",
-    text:"Hay 27 personas en un autobús. En una parada, 15 personas se suben. ¿Cuántas personas están en el autobús ahora?",
+    text:"Hay 27 personas en un autobús. En una parada, 15 personas suben. ¿Cuántas personas hay ahora en el autobús?",
     answer:42,
     parts:[
       {label:"27 personas",weight:27},
-      {label:"15 personas se suben",weight:15}
+      {label:"15 personas suben",weight:15}
     ],
     calc:"27 + 15 = 42"
   }
@@ -506,5 +506,5 @@ replayBtn.addEventListener("click",replay);
 
 render();
 </script>
-<script src="/assets/catalogue-v2/runtime-es.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-es.js?v=es-problemas-20261220" defer></script></body>
 </html>
