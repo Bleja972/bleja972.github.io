@@ -1,0 +1,27 @@
+name: Préparation des sons de cétacés
+on:
+  push:
+    branches: [corail-media-20261221]
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/bulles-corail
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          cd assets/bulles-corail
+          for name in akhumphi1x nepblue24s10x atlmin_512_64_0-50_10x atlfin_128_64_0-50-FinWhaleAtlantic-10x; do
+            curl -fsSL --retry 2 --max-time 25 "https://www.pmel.noaa.gov/acoustics/whales/sounds/whalewav/$name.wav" -o /tmp/in.wav || continue
+            ffmpeg -loglevel error -i /tmp/in.wav -af 'highpass=f=75,loudnorm=I=-19:TP=-3:LRA=7,aresample=24000,afade=t=in:d=0.25,areverse,afade=t=in:d=0.4,areverse' -ac 1 -b:a 64k "$name.mp3" || continue
+            git add -f "$name.mp3"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Extraits NOAA PMEL pour Bulles de corail"
+          git push origin HEAD:refs/heads/corail-media-20261221
