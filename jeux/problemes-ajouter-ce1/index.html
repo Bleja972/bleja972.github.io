@@ -27,11 +27,29 @@ button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-col
 @media(min-width:900px) and (max-height:900px){.top{padding-top:6px}.top h1{font-size:44px;padding:10px 15px}.card{padding:12px}.story{padding:10px 19px;margin-bottom:9px}.story p{font-size:25px}.model{padding:4px 9px 6px;gap:9px}.chest{height:132px;width:175px}.stage{min-height:120px}.pool{min-height:52px;margin-bottom:8px}.tile{height:42px}.keys button{min-height:39px}.split{padding:9px 12px}.task{padding:6px 9px}}
 @media(max-width:680px){.top,.wrap{width:calc(100% - 14px)}.top{grid-template-columns:1fr;gap:6px;padding:7px 0}.top h1{font-size:clamp(32px,8vw,48px);padding:8px 15px 11px}.top nav{display:flex;flex-wrap:wrap;gap:5px}.top nav a,.top nav button{font-size:11px;padding:6px 8px}.exercise-chooser{flex-wrap:wrap;padding:6px;font-size:13px}.exercise-chooser select{width:min(100%,330px);min-height:33px}.hud{padding:6px 8px;gap:8px}.hud strong{font-size:11px}.track{height:8px}.card{padding:8px}.story{padding:10px 12px}.story h2{font-size:27px}.story p{font-size:clamp(21px,5.9vw,26px)}.task{font-size:12px;padding:6px 8px}.unknown-note{font-size:17px;margin-bottom:5px}.model{grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1fr);padding:5px 3px;gap:4px}.stage{padding:7px 3px;min-height:105px}.stage strong,.change strong{font-size:clamp(16px,4.2vw,20px)}.slot{width:60px;height:45px;font-size:26px}.chest{height:95px;width:100%}.chest-caption{min-height:23px;font-size:16px}.arrow .slot{height:38px;width:56px;font-size:25px}.signs{gap:3px}.sign{padding:4px 3px;font-size:10px;gap:2px;white-space:normal}.sign b{font-size:18px}.pool{gap:7px;min-height:52px}.tile{min-width:58px;height:41px;font-size:24px}.split{grid-template-columns:1fr;gap:8px;padding:9px}.field label{font-size:24px}.field input{height:44px;font-size:25px}.keys{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;gap:6px}.keys button{min-height:42px;font-size:23px}.feedback{font-size:14px}.actions button{min-width:85px;font-size:13px;padding:8px 9px}.coin{width:25px;height:25px}.ocean{background-position:left center}}
 @media(prefers-reduced-motion:reduce){.ocean::after{animation:none}.chest img,.track span{transition:none}}
+/* Décor nautique : illustrations indépendantes, sans intercepter les clics. */
+.top{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.title-scene{display:grid;grid-template-columns:clamp(72px,9vw,115px) minmax(0,1fr) clamp(47px,6vw,80px);align-items:center;gap:8px;min-width:0}
+.title-scene .scene-art{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 4px #071b20a8)}
+.title-scene .pirate-ship{max-height:105px;animation:ship-swell 5s ease-in-out infinite;transform-origin:50% 80%}
+.title-scene .pirate-parrot{max-height:106px;object-position:center bottom}
+.title-scene h1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(30px,4.2vw,56px);padding:10px 12px 13px;min-width:0}
+.title-scene h1 span{min-width:0}
+.title-scene h1 .compass-rose{flex:none;width:clamp(42px,5.4vw,70px);height:auto;filter:drop-shadow(1px 2px 2px #5c371c80)}
+@keyframes ship-swell{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@media(min-width:900px) and (max-height:900px){.title-scene h1{font-size:clamp(32px,3.8vw,48px)}.title-scene .pirate-ship,.title-scene .pirate-parrot{max-height:88px}}
+@media(max-width:850px){.top{grid-template-columns:1fr;gap:6px}.title-scene{grid-template-columns:clamp(64px,12vw,100px) minmax(0,1fr) clamp(45px,9vw,70px)}.title-scene h1{font-size:clamp(31px,6vw,49px)}.top nav{display:flex;flex-wrap:wrap;justify-content:center}}
+@media(max-width:420px){.title-scene{grid-template-columns:57px minmax(0,1fr) 40px;gap:4px}.title-scene h1{font-size:clamp(26px,7vw,32px);padding:6px;gap:5px}.title-scene h1 .compass-rose{width:34px}}
+@media(prefers-reduced-motion:reduce){.title-scene .pirate-ship{animation:none}}
 </style>
 </head>
 <body><div class="ocean" aria-hidden="true"></div>
 <header class="top">
-<h1 class="parchment">Pirates des Caraïbes</h1>
+<div class="title-scene">
+<img class="scene-art pirate-ship" src="/jeux/problemes-ajouter-ce1/bateau-pirate.webp" alt="" aria-hidden="true" width="550" height="530">
+<h1 class="parchment"><img class="scene-art compass-rose" src="/jeux/problemes-ajouter-ce1/rose-des-vents.webp" alt="" aria-hidden="true" width="320" height="320"><span>Pirates des Caraïbes</span></h1>
+<img class="scene-art pirate-parrot" src="/jeux/problemes-ajouter-ce1/perroquet-ara.webp" alt="" aria-hidden="true" width="267" height="400">
+</div>
 <nav aria-label="Navigation"><a class="link" href="/">⌂ Accueil</a><a class="link" href="/fiches/ajouter-gagner-avancer/">Fiche</a><a class="link pdf" href="/pdf/pirates-des-caraibes-problemes-transformation-CP-CE1.pdf" target="_blank" rel="noopener">PDF à imprimer</a><button type="button" id="sound" aria-pressed="true">♫ Son</button><button type="button" id="fullscreen">⛶ Plein écran</button></nav>
 </header>
 <main class="wrap">
