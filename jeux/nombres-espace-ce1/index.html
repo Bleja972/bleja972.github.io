@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les nombres jusqu’à 1 000 dans l’espace | CE1</title>
+<style>
+:root{--b:#163a59;--g:#2c9b58;--o:#ed8a2f;--v:#7355c8;--r:#d94b4b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#dff5ff,#fff0bd);color:#243746}
+.app{max-width:1080px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #cbdde8;border-radius:20px;padding:18px;box-shadow:0 8px 22px #17405a14}
+h1{margin:5px 0;color:var(--b)}.brand{font-weight:900;color:#8b5b2d}.muted{color:#657785}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.skill{border:3px solid #d6e1e8;border-radius:17px;background:#fff;padding:15px;text-align:left;cursor:pointer;min-height:120px}.skill strong{display:block;color:var(--b);margin-bottom:6px}.skill.eval{background:#fff3c7;border-color:#d9b345}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.badges{display:flex;gap:8px}.badge{background:#eef5f8;border-radius:10px;padding:8px 10px;font-weight:900}
+.progress{height:9px;background:#e6ecef;border-radius:99px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--g);width:0}
+.game{margin-top:14px;min-height:500px}.title{text-align:center;font-size:1.25rem;font-weight:900;color:var(--b)}.prompt{text-align:center;font-size:1.35rem;font-weight:900;margin:18px}
+.answer{height:58px;width:min(240px,80vw);font-size:1.45rem;font-weight:900;text-align:center;border:3px solid var(--v);border-radius:12px;background:#fff;color:#12324a}.center{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:900;cursor:pointer}.orange{background:var(--o);color:white}.green{background:var(--g);color:white}.navy{background:var(--b);color:white}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.feedback{min-height:34px;text-align:center;font-weight:900;margin-top:12px}.good{color:var(--g)}.bad{color:var(--r)}
+.choicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:auto}.choice,.sign{border:3px solid #b9c7d0;border-radius:13px;background:#fff;padding:15px;font-size:1.25rem;font-weight:900;cursor:pointer}.selected{border-color:var(--v)!important;background:#f0ecff!important}
+.order,.seq,.parts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px}.chip,.slot{min-width:76px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900}.chip{border:3px solid #77a9cc;background:#eef8ff;cursor:pointer;color:#12324a}.slot{border:3px dashed #adbcc5;background:#fff;color:#12324a}
+.block100{width:86px;height:86px;border:3px solid #68756b;background:repeating-linear-gradient(0deg,transparent 0 7px,#7a866f 7px 8px),repeating-linear-gradient(90deg,#f1d56d 0 7px,#7a866f 7px 8px)}.block10{width:16px;height:86px;border:3px solid #68756b;background:repeating-linear-gradient(0deg,#f1d56d 0 7px,#7a866f 7px 8px)}.block1{width:18px;height:18px;border:3px solid #68756b;background:#f1d56d}
+.speaker{width:72px;height:72px;border-radius:50%;border:0;background:#ed8a2f;color:white;font-size:2rem;cursor:pointer}
+.smallin{width:88px;height:48px;border:2px solid #acbbc4;border-radius:9px;text-align:center;font-size:1.2rem;font-weight:900;background:#fff;color:#12324a}
+@media(max-width:720px){.menu,.choicegrid{grid-template-columns:1fr}}
+
+.grouped-material{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:20px auto}
+.mat-cat{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;justify-content:center}
+.five-group{display:flex;gap:5px;padding-right:14px;border-right:4px solid #dbe3e8}
+.remainder-group{display:flex;gap:5px}
+.five-group .block100,.remainder-group .block100{margin-right:1px}
+.five-group .block10,.remainder-group .block10{margin-right:1px}
+.five-group .block1,.remainder-group .block1{margin-right:1px}
+.fritzCompareSmall{display:flex;justify-content:center;align-items:flex-start;gap:26px;flex-wrap:wrap;margin:18px auto 8px}
+.fritzOption{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:130px}
+.fritzMini{width:62px;height:auto;display:block}
+.fritzNumBtn{font-size:2.2rem;font-weight:900;color:#12324a;background:#fff;border:3px solid #c9d6e3;border-radius:16px;padding:12px 18px;min-width:120px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.fritzNumBtn:hover{transform:translateY(-1px);box-shadow:0 6px 12px rgba(0,0,0,.12)}
+.fritzNumBtn.selected{border-color:#3f7cff;box-shadow:0 0 0 4px rgba(63,124,255,.18)}
+.fritzHint{text-align:center;color:#567080;font-weight:700;margin-top:2px}
+
+
+/* Fritz fourni par l'enseignant */
+.fritzRealRow{
+  display:grid;
+  grid-template-columns:minmax(110px,1fr) 250px minmax(110px,1fr);
+  align-items:center;
+  gap:18px;
+  max-width:780px;
+  margin:18px auto;
+}
+.fritzRealNum{
+  font-size:2.6rem;
+  font-weight:900;
+  color:#12324a;
+  text-align:center;
+}
+.fritzReal{
+  width:250px;
+  max-width:100%;
+  height:170px;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+}
+.compareChoices{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.compareChoices .choice{
+  min-width:150px;
+  font-size:1.65rem;
+  color:#12324a;
+}
+
+/* Représentation pair / impair inspirée de la fiche d'évaluation */
+.parityWrap{
+  display:flex;
+  justify-content:center;
+  margin:18px auto;
+}
+.parityCard{
+  min-width:300px;
+  max-width:520px;
+  background:#fff;
+  border:3px solid #222;
+  border-radius:4px;
+  padding:20px;
+  color:#000;
+  text-align:center;
+}
+.parityNumber{
+  font-size:2rem;
+  font-weight:900;
+  color:#000;
+  margin:8px 0 14px;
+}
+.parityBlocks{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin:8px auto 14px;
+}
+.parityRow{
+  display:flex;
+  gap:2px;
+  justify-content:center;
+}
+.paritySquare{
+  width:26px;
+  height:26px;
+  border:2px solid #777;
+  background:#f7f7f7;
+}
+.parityButtons{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:flex-start;
+  max-width:210px;
+  margin:14px auto 0;
+  color:#000;
+  font-weight:700;
+}
+.parityButtons button{
+  width:100%;
+  border:2px solid #333;
+  background:#fff;
+  color:#000;
+  border-radius:6px;
+  padding:10px 12px;
+  text-align:left;
+  font-weight:800;
+  cursor:pointer;
+}
+.parityButtons button.selected{
+  background:#efefef !important;
+  border-color:#000 !important;
+  color:#000 !important;
+}
+.parityExpr{
+  font-size:1.45rem;
+  color:#000;
+  font-weight:900;
+  margin-top:8px;
+}
+@media(max-width:700px){
+  .fritzCompareSmall{gap:14px}
+  .fritzOption{min-width:110px}
+  .fritzMini{width:52px}
+  .fritzNumBtn{font-size:1.8rem;min-width:96px;padding:10px 14px}
+}
+
+
+/* ---------- ADAPTATION MULTI-ÉCRANS ---------- */
+html{font-size:16px}
+body{overflow-x:hidden}
+.app{width:min(100%,1120px);padding:clamp(8px,2vw,16px)}
+.card{padding:clamp(12px,2.5vw,18px)}
+h1{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2}
+.muted{font-size:clamp(.92rem,2vw,1rem)}
+.menu{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.skill{min-height:112px;padding:clamp(12px,2vw,15px)}
+.skill strong{font-size:clamp(1rem,2.2vw,1.12rem)}
+.skill span{font-size:clamp(.9rem,1.8vw,.98rem);line-height:1.35}
+.top{align-items:flex-start}
+.badges{flex-wrap:wrap}
+.badge{font-size:clamp(.9rem,1.8vw,1rem)}
+.game{min-height:clamp(430px,66vw,560px)}
+.title{font-size:clamp(1.12rem,2.5vw,1.35rem);line-height:1.3}
+.prompt{font-size:clamp(1.12rem,3vw,1.4rem);margin:clamp(12px,2.5vw,18px)}
+.answer{
+  width:min(320px,90vw);
+  height:clamp(54px,8vw,62px);
+  font-size:clamp(1.2rem,3.8vw,1.55rem);
+  min-width:0;
+}
+.smallin{
+  width:clamp(70px,16vw,95px);
+  height:clamp(44px,8vw,50px);
+  font-size:clamp(1rem,3vw,1.22rem);
+  flex:0 1 auto;
+}
+.btn{
+  min-height:48px;
+  padding:12px 16px;
+  font-size:clamp(.95rem,2.3vw,1.02rem);
+  touch-action:manipulation;
+}
+.actions{gap:10px}
+.center,.order,.seq,.parts,.choicegrid,.fritzCompareSmall,.compareChoices{
+  max-width:100%;
+}
+.choicegrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:min(100%,760px)}
+.choice,.sign,.chip,.slot,.fritzNumBtn{
+  touch-action:manipulation;
+}
+.choice{font-size:clamp(1.05rem,3vw,1.28rem)}
+.sign{min-width:58px;min-height:52px}
+.order,.seq{
+  row-gap:10px;
+  column-gap:8px;
+}
+.chip,.slot{
+  min-width:clamp(64px,15vw,84px);
+  height:clamp(50px,8vw,58px);
+  font-size:clamp(1.05rem,3vw,1.25rem);
+}
+.grouped-material{
+  gap:clamp(10px,2vw,18px);
+  margin:clamp(14px,3vw,20px) auto;
+  max-width:100%;
+}
+.mat-cat{gap:clamp(8px,1.5vw,14px)}
+.block100{
+  width:clamp(58px,12vw,86px);
+  height:clamp(58px,12vw,86px);
+  background-size:auto;
+}
+.block10{
+  width:clamp(14px,3.5vw,18px);
+  height:clamp(58px,12vw,86px);
+}
+.block1{
+  width:clamp(16px,4vw,20px);
+  height:clamp(16px,4vw,20px);
+}
+.five-group{gap:4px;padding-right:clamp(8px,2vw,14px)}
+.remainder-group{gap:4px}
+.fritzCompareSmall{
+  gap:clamp(14px,4vw,34px);
+  align-items:flex-end;
+}
+.fritzOption{min-width:clamp(105px,25vw,150px)}
+.fritzMini{width:clamp(46px,10vw,68px)}
+.fritzNumBtn{
+  min-width:clamp(92px,22vw,130px);
+  font-size:clamp(1.55rem,5vw,2.2rem);
+  padding:10px 14px;
+}
+.fritzHint{font-size:clamp(.92rem,2.5vw,1rem)}
+.speaker{
+  width:clamp(64px,14vw,76px);
+  height:clamp(64px,14vw,76px);
+  font-size:clamp(1.7rem,5vw,2.1rem);
+  touch-action:manipulation;
+}
+.parityWrap{max-width:100%;padding:0 4px}
+.parityCard{
+  width:min(100%,520px);
+  min-width:0;
+  padding:clamp(12px,3vw,20px);
+}
+.parityNumber{font-size:clamp(1.55rem,5vw,2rem)}
+.paritySquare{
+  width:clamp(20px,6vw,28px);
+  height:clamp(20px,6vw,28px);
+}
+.parityButtons{width:min(100%,260px);max-width:none}
+.parityButtons button{min-height:48px;font-size:clamp(.95rem,2.8vw,1.05rem)}
+.progress{height:10px}
+
+@media (max-width: 900px){
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{gap:8px}
+  .badges{width:100%}
+  .badge{flex:1 1 120px;text-align:center}
+}
+
+@media (max-width: 680px){
+  .app{padding:8px}
+  .menu{grid-template-columns:1fr}
+  .card{border-radius:16px}
+  .game{min-height:0}
+  .top{display:block}
+  .badges{margin-top:10px}
+  .badge{flex:1 1 30%}
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+  }
+  .actions .btn{width:100%}
+  .actions .btn:last-child{grid-column:1 / -1}
+  .center{gap:8px}
+  .order,.seq{justify-content:flex-start}
+  .order,.seq{
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding:6px 2px 10px;
+    scrollbar-width:thin;
+  }
+  .order .chip,.order .slot,.seq .slot,.seq .smallin{
+    flex:0 0 auto;
+  }
+  .grouped-material{
+    flex-direction:column;
+    align-items:center;
+  }
+  .mat-cat{max-width:100%}
+  .fritzCompareSmall{flex-wrap:nowrap}
+  .fritzOption{min-width:0;flex:1}
+  .fritzNumBtn{width:100%;min-width:0}
+  .parityCard{border-width:2px}
+}
+
+@media (max-width: 420px){
+  html{font-size:15px}
+  .badge{padding:7px 8px}
+  .skill{min-height:100px}
+  .answer{width:100%}
+  .actions{grid-template-columns:1fr}
+  .actions .btn:last-child{grid-column:auto}
+  .fritzCompareSmall{gap:8px}
+  .fritzMini{width:44px}
+  .fritzNumBtn{font-size:1.45rem;padding:9px 8px}
+  .paritySquare{width:20px;height:20px}
+}
+
+
+/* Ajustements demandés */
+.answer.wordsAnswer{
+  width:min(680px,96vw);
+  min-height:58px;
+  height:auto;
+  padding:12px 14px;
+  line-height:1.25;
+  white-space:normal;
+  resize:vertical;
+}
+.mn3tools{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.eraseBtn{
+  min-height:44px;
+  padding:10px 16px;
+  border:2px solid #b8c7d3;
+  background:#fff;
+  color:#12324a;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.eraseBtn:hover{background:#f5f9fc}
+.mn8decomp{
+  font-size:clamp(1.5rem,5vw,2.2rem);
+  font-weight:900;
+  color:#000;
+  margin:18px auto;
+  text-align:center;
+}
+
+
+/* Représentation pair / impair avec unités groupées */
+.pairModel{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:max-content;
+  gap:10px;
+  margin:18px auto 22px;
+}
+.unitRow{
+  display:flex;
+  gap:0;
+  justify-content:flex-start;
+}
+.unitSquare{
+  width:30px;
+  height:30px;
+  border:2px solid #222;
+  background:#fff;
+  box-sizing:border-box;
+}
+.unitSquare + .unitSquare{border-left-width:0}
+.singleUnit{
+  margin-top:4px;
+}
+@media(max-width:420px){
+  .unitSquare{width:26px;height:26px}
+}
+
+
+.successPct{
+  display:inline-block;
+  margin-left:10px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#eef5ff;
+  color:#12324a;
+  font-weight:900;
+  font-size:clamp(.95rem,2.5vw,1.05rem);
+}
+.finalPct{
+  font-size:clamp(1.35rem,4vw,1.8rem);
+  font-weight:900;
+  color:#12324a;
+  margin-top:10px;
+  text-align:center;
+}
+
+</style>
+<link rel="stylesheet" href="arcade.css"><link rel="stylesheet" href="espace.css">
+<style>
+/* Mission 7 : les signes restent centrés entre les cases. */
+#game .decomp-parts {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,5.5rem) max-content) minmax(0,5.5rem);
+  align-items:center;
+  gap:clamp(4px,1.5vw,12px);
+  margin-inline:0;
+}
+#game .decomp-parts .smallin {
+  width:100%;
+  min-width:0;
+  height:clamp(44px,8vw,58px);
+}
+#game .decomp-parts > span {
+  display:grid;
+  place-items:center;
+  line-height:1;
+  font-size:clamp(1.15rem,3vw,1.65rem);
+}
+</style>
+</head><body class="orbit">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="layout"><nav id="menu" aria-label="Les nombres jusqu’à 1 000">
+<div id="sky"><img class="map" src="menu.webp" alt="Les nombres jusqu’à 1 000" fetchpriority="high"><h1>Les nombres jusqu’à 1 000</h1>
+<button class="seq-btn planet" data-s="mn1" style="--x:27%;--y:10%;--px:24%;--py:12%" aria-label="1 · Dénombrer"><i></i><span>Dénombrer</span></button>
+<button class="seq-btn planet" data-s="mn2" style="--x:50%;--y:10%;--px:50%;--py:12%" aria-label="2 · Comparer"><i></i><span>Comparer</span></button>
+<button class="seq-btn planet" data-s="mn3" style="--x:73%;--y:10%;--px:76%;--py:12%" aria-label="3 · Ranger"><i></i><span>Ranger</span></button>
+<button class="seq-btn planet" data-s="mn4" style="--x:27%;--y:35%;--px:24%;--py:42%" aria-label="4 · Lire et écrire"><i></i><span>Lire et écrire</span></button>
+<button class="seq-btn planet" data-s="mn5" style="--x:50%;--y:35%;--px:50%;--py:42%" aria-label="5 · Dictée"><i></i><span>Dictée</span></button>
+<button class="seq-btn planet" data-s="mn6" style="--x:73%;--y:35%;--px:76%;--py:42%" aria-label="6 · Compter"><i></i><span>Compter</span></button>
+<button class="seq-btn planet" data-s="mn7" style="--x:27%;--y:60%;--px:24%;--py:72%" aria-label="7 · Composer et décomposer"><i></i><span>Composer et décomposer</span></button>
+<button class="seq-btn planet" data-s="mn8" style="--x:50%;--y:60%;--px:50%;--py:72%" aria-label="8 · Pairs et impairs"><i></i><span>Pairs et impairs</span></button>
+<button class="seq-btn planet" data-s="mn9" style="--x:73%;--y:60%;--px:76%;--py:72%" aria-label="9 · Suites numériques"><i></i><span>Suites numériques</span></button>
+<button class="seq-btn planet" data-s="eval" style="--x:50%;--y:87%;--px:24%;--py:undefined%" aria-label="Parcours complet"><i></i><span>Parcours complet</span></button>
+</div><div class="spaceNav"><a href="/catalogue/?niveau=CE1&amp;matiere=maths&amp;domaine=numeration#catalogue">‹ Accueil</a><a href="/Je_revois_les_nombres_1000_CE1_modifie.pdf" target="_blank" rel="noopener">PDF</a></div></nav>
+<main hidden id="game" class="arena">
+<div class="arena-head"><div class="arena-top"><div>
+<h2 id="skillName" tabindex="-1"></h2><p class="sub">Entraînement de numération · CE1</p>
+</div><button class="btn ghost" id="sound" aria-pressed="true" type="button">♫ Sons : ON</button></div>
+<div class="hud">
+<div class="hud-box"><span>Compétence</span><strong id="skillCounter"></strong></div>
+<div class="hud-box"><span>Exercice</span><strong id="count"></strong></div>
+<div class="hud-box timer"><span>Chronomètre</span><strong>LIBRE</strong></div>
+<div class="hud-box"><span>Réponses justes</span><strong id="score"></strong></div>
+</div><div class="progressrail"><div class="progressbar" id="prog"></div></div></div>
+<div class="panel">
+<div class="mission" id="exTitle"></div><div class="problem" id="ex"></div>
+<div class="feedback" id="fb" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn primary" id="check" type="button">✓ Vérifier</button><button class="btn orange hidden" id="next" type="button">Suivant →</button><button class="btn ghost" id="back" type="button">Retour aux planètes</button></div>
+</div>
+</main></div></div>
+<script>
+(()=>{
+const $=x=>document.getElementById(x), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+let mode='mn1',i=0,score=0,current=null,evalSkills=[];
+const names={mn1:'MN1 • Dénombrer',mn2:'MN2 • Comparer',mn3:'MN3 • Ranger',mn4:'MN4 • Lire / écrire',mn5:'MN5 • Dictée',mn6:'MN6 • Compter',mn7:'MN7 • Composer / décomposer',mn8:'MN8 • Pair / impair',mn9:'MN9 • Suites'};
+const one=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+function two(n){
+  if(n<17)return one[n];
+  if(n<20)return 'dix-'+one[n-10];
+  if(n<70){
+    let t=Math.floor(n/10),u=n%10,b={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'}[t];
+    if(u===0)return b;
+    if(u===1)return b+' et un';
+    return b+'-'+one[u];
+  }
+  if(n<80){
+    if(n===71)return 'soixante et onze';
+    return 'soixante-'+two(n-60);
+  }
+  if(n===80)return 'quatre-vingts';
+  return 'quatre-vingt-'+two(n-80);
+}
+function fr(n){
+  if(n<100)return two(n);
+  if(n===100)return 'cent';
+  if(n<200){
+    const r=n-100;
+    return r===0?'cent':'cent-'+two(r).replace(/-/g,'-');
+  }
+  let h=Math.floor(n/100),r=n%100;
+  let s=one[h]+'-cent';
+  if(r===0)return s+'s';
+  return s+'-'+two(r);
+}
+function norm(s){
+  return String(s).toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’']/g,'-')
+    .replace(/\s*-\s*/g,'-')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function total(){
+  if(mode==='eval') return 9;
+  if(mode==='mn4') return readingTasks.length;
+  if(mode==='mn7') return 18;
+  return 8;
+}function sk(){return mode==='eval'?evalSkills[i]:mode}
+function inp(id='a',ph='Ta réponse'){return `<div class="center"><input id="${id}" class="answer" autocomplete="off" placeholder="${ph}"></div>`}
+function chooseSetup(){document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');current.sel=b.dataset.v})}
+function matGroup(cls,count){
+  if (count <= 0) return '';
+  const labels = { block100: 'Plaque de 100', block10: 'Barre de 10', block1: 'Cube unité' };
+  const block = `<span class="${cls}" role="img" aria-label="${labels[cls]}"></span>`;
+  if (count <= 5) return `<div class="remainder-group">${block.repeat(count)}</div>`;
+  return `<div class="five-group">${block.repeat(5)}</div><div class="remainder-group">${block.repeat(count-5)}</div>`;
+}
+function mn1(){
+  const values=[215,310,153,300,251,305,531,150];
+  const n=values[i % values.length];
+  const h=Math.floor(n/100), d=Math.floor((n%100)/10), u=n%10;
+  const blocks=`<div class="grouped-material">
+    <div class="mat-cat">${matGroup('block100',h)}</div>
+    <div class="mat-cat">${matGroup('block10',d)}</div>
+    <div class="mat-cat">${matGroup('block1',u)}</div>
+  </div>`;
+  return{
+    t:'Quel nombre est représenté avec le matériel de base 10 ?',
+    h:blocks+inp(),
+    c:()=>+$('a').value===n,
+    a:n
+  }
+}
+function fritzHTML(a,b){
+  const fritzLeft = './illustration-0.png';
+  const fritzRight = './illustration-1.png';
+  return `<div class="fritzCompareSmall">
+      <div class="fritzOption">
+        <img class="fritzMini" src="${fritzLeft}" alt="Fritz">
+        <button class="fritzNumBtn choice" data-v="${a}">${a}</button>
+      </div>
+      <div class="fritzOption">
+        <img class="fritzMini" src="${fritzRight}" alt="Fritz">
+        <button class="fritzNumBtn choice" data-v="${b}">${b}</button>
+      </div>
+    </div>
+    <div class="fritzHint">Clique sur le plus grand nombre.</div>`;
+}
+function mn2(){
+  const pairs=[
+    [298,254],[499,500],[630,603],[465,455],
+    [380,308],[299,500],[721,712],[846,864]
+  ];
+  const [a,b]=pairs[i % pairs.length];
+  const ans=Math.max(a,b);
+  return{
+    t:'Clique sur le plus grand nombre.',
+    h:fritzHTML(a,b),
+    s:()=>{
+      document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{
+        document.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('selected'));
+        btn.classList.add('selected');
+        current.sel=+btn.dataset.v;
+      });
+    },
+    c:()=>+current.sel===ans,
+    a:ans
+  }
+}
+function mn3(){
+  const series=[
+    {asc:true,  nums:[642,624,240,428,210]},
+    {asc:false, nums:[327,373,237,273,723]},
+    {asc:true,  nums:[154,451,145,514,415]},
+    {asc:false, nums:[806,680,860,608,886]},
+    {asc:true,  nums:[309,390,903,930,339]},
+    {asc:false, nums:[512,251,521,215,125]},
+    {asc:true,  nums:[700,707,770,777,701]},
+    {asc:false, nums:[498,489,948,849,894]}
+  ];
+  const item=series[i % series.length];
+  const nums=[...item.nums];
+  const target=[...nums].sort((a,b)=>item.asc?a-b:b-a);
+  const order=[];
+  return{
+    t:`Range du ${item.asc?'plus petit au plus grand':'plus grand au plus petit'}.`,
+    h:`<div class="order">${nums.map(n=>`<button class="chip" style="color:#12324a" data-n="${n}">${n}</button>`).join('')}</div>
+       <div class="order">${target.map(()=>'<div class="slot">?</div>').join('')}</div>
+       <div class="mn3tools"><button type="button" class="eraseBtn" id="eraseOrder">Effacer</button></div>`,
+    s:()=>{
+      current.order=order;
+      const slots=[...document.querySelectorAll('.slot')];
+      const chips=[...document.querySelectorAll('.chip')];
+      const refresh=()=>{
+        slots.forEach((slot,k)=>slot.textContent=order[k]??'?');
+        chips.forEach(btn=>{
+          const used=order.includes(+btn.dataset.n);
+          btn.disabled=used;
+          btn.style.opacity=used?'.35':'1';
+        });
+      };
+      chips.forEach(b=>b.onclick=()=>{
+        if(b.disabled || order.length>=slots.length)return;
+        order.push(+b.dataset.n);
+        refresh();
+      });
+      const erase=$('eraseOrder');
+      if(erase) erase.onclick=()=>{
+        order.length=0;
+        refresh();
+      };
+    },
+    c:()=>JSON.stringify(order)===JSON.stringify(target),
+    a:target.join(' – ')
+  }
+}
+const readingTasks = [
+  {label:'six-cent-vingt', answer:620},
+  {label:'trois-cent-sept', answer:307},
+  {label:'neuf-cents', answer:900},
+  {label:'sept-cent-quarante-deux', answer:742},
+];
+function mn4(){
+  const task = readingTasks[i % readingTasks.length];
+  return {
+    t:'Écris ce nombre en chiffres.',
+    h:'<div class="prompt">' + task.label + '</div>' + inp(),
+    c:()=>+$('a').value===task.answer,
+    a:task.answer
+  };
+}
+function mn5(){
+  const values=[342,431,800,610,1000,506,101,980];
+  const n=values[i % values.length];
+  const speak=()=>{
+    const synth = window.speechSynthesis;
+    if (!synth || !window.SpeechSynthesisUtterance) return;
+    const voices = synth.getVoices().filter(voice => /^fr(?:-|$)/i.test(voice.lang));
+    const natural = /natural|naturel|neural|enhanced|premium|google|siri/i;
+    const france = voices.filter(voice => /^fr-FR$/i.test(voice.lang));
+    const voice = france.find(voice => natural.test(voice.name))
+      || voices.find(voice => natural.test(voice.name))
+      || france[0] || voices[0];
+    const words = n === 1000 ? 'mille' : fr(n).replace(/-/g, ' ');
+    const utterance = new SpeechSynthesisUtterance(words);
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang || 'fr-FR';
+    utterance.rate = .9;
+    synth.cancel();
+    synth.speak(utterance);
+  };
+  return{
+    t:'Écris le nombre que tu entends.',
+    h:`<div class="center"><button class="speaker" id="speakBtn" type="button" aria-label="Écouter le nombre">🔊</button></div>${inp()}`,
+    s:()=>{
+      const b=$('speakBtn');
+      if(b)b.onclick=speak;
+      speak();
+    },
+    c:()=>+$('a').value===n,
+    a:n
+  }
+}
+function mn6(){
+  const series=[
+    // Séries du PDF
+    {step:1,   vals:[204,205,206,207,208,209,210,211], shown:[0,1,5]},
+    {step:10,  vals:[365,375,385,395,405,415,425,435], shown:[1,2,5]},
+    {step:100, vals:[136,236,336,436,536,636,736,836], shown:[2,3,5]},
+
+    // 5 séries supplémentaires
+    {step:1,   vals:[317,318,319,320,321,322,323,324], shown:[0,3,6]},
+    {step:10,  vals:[248,258,268,278,288,298,308,318], shown:[0,2,6]},
+    {step:100, vals:[154,254,354,454,554,654,754,854], shown:[1,3,6]},
+    {step:10,  vals:[421,431,441,451,461,471,481,491], shown:[1,4,7]},
+    {step:1,   vals:[692,693,694,695,696,697,698,699], shown:[2,4,7]}
+  ];
+
+  const item=series[i % series.length];
+  const hiddenIdx=item.vals.map((_,idx)=>idx).filter(idx=>!item.shown.includes(idx));
+
+  return{
+    t:`Compte de ${item.step} en ${item.step}.`,
+    h:`<div class="seq">
+        ${item.vals.map((v,k)=>
+          item.shown.includes(k)
+            ? `<div class="slot">${v}</div>`
+            : `<input class="smallin" data-a="${v}" inputmode="numeric">`
+        ).join('')}
+      </div>`,
+    c:()=>[...document.querySelectorAll('[data-a]')].every(x=>+x.value===+x.dataset.a),
+    a:hiddenIdx.map(k=>item.vals[k]).join(', ')
+  }
+}
+function mn7(){
+  const decompNums=[568,372,705,427,631,804,259,940];
+
+  const composeCases=[
+    // Les 3 exemples du PDF
+    {label:'2 centaines, 7 dizaines et 5 unités', answer:275},
+    {label:'3 centaines, 12 dizaines et 4 unités', answer:424},
+    {label:'25 dizaines et 7 unités', answer:257},
+
+    // 7 nouveaux cas
+    {label:'4 centaines, 6 dizaines et 3 unités', answer:463},
+    {label:'5 centaines, 13 dizaines et 2 unités', answer:632},
+    {label:'32 dizaines et 6 unités', answer:326},
+    {label:'7 centaines, 4 dizaines et 8 unités', answer:748},
+    {label:'6 centaines, 15 dizaines et 3 unités', answer:753},
+    {label:'41 dizaines et 9 unités', answer:419},
+    {label:'8 centaines, 2 dizaines et 5 unités', answer:825}
+  ];
+
+  // Exercices 1 à 8 : décomposer
+  if(i < 8){
+    const n=decompNums[i];
+    const h=Math.floor(n/100)*100;
+    const d=Math.floor((n%100)/10)*10;
+    const u=n%10;
+    const expected=[h,d,u].filter(x=>x!==0).sort((a,b)=>a-b);
+
+    return{
+      t:'Exercice 1 • Décompose le nombre en addition.',
+      h:`<div class="prompt">${n}</div>
+         <div class="parts decomp-parts">
+           <input class="smallin" id="p1" inputmode="numeric">
+           <span>+</span>
+           <input class="smallin" id="p2" inputmode="numeric">
+           <span>+</span>
+           <input class="smallin" id="p3" inputmode="numeric">
+         </div>`,
+      c:()=>{
+        const vals=[$('p1').value,$('p2').value,$('p3').value]
+          .filter(v=>String(v).trim()!=='')
+          .map(Number)
+          .filter(v=>v!==0)
+          .sort((a,b)=>a-b);
+        return JSON.stringify(vals)===JSON.stringify(expected);
+      },
+      a:expected.join(' + ')
+    };
+  }
+
+  // Exercices 9 à 18 : composer un nombre
+  const item=composeCases[(i-8) % composeCases.length];
+
+  return{
+    t:'Exercice 2 • Quel nombre formes-tu ?',
+    h:`<div class="prompt">${item.label}</div>
+       <div class="center">
+         <input id="a" class="answer" inputmode="numeric" autocomplete="off" placeholder="Écris le nombre">
+       </div>`,
+    c:()=>+$('a').value===item.answer,
+    a:item.answer
+  };
+}
+function parityModel(n){
+  let remaining=n;
+  const rows=[];
+  while(remaining>0){
+    const take=Math.min(5,remaining);
+    rows.push(`<div class="parityRow">${'<span class="paritySquare"></span>'.repeat(take)}</div>`);
+    remaining-=take;
+  }
+  return `<div class="parityBlocks">${rows.join('')}</div>`;
+}
+function pairUnitRows(n){
+  const top=Math.ceil(n/2);
+  const bottom=Math.floor(n/2);
+  const row=(count)=>`<div class="unitRow">${'<span class="unitSquare" role="img" aria-label="Cube unité"></span>'.repeat(count)}</div>`;
+  return `<div class="pairModel">
+    ${row(top)}
+    ${row(bottom)}
+  </div>`;
+}
+
+function mn8(){
+  const values=[15,4,22,11,14,13,18,27];
+  const n=values[i % values.length];
+  const ans=n%2===0?'pair':'impair';
+
+  return{
+    t:'Observe les unités : s’il reste une unité toute seule, le nombre est impair. Sinon, il est pair.',
+    h:`<div class="parityWrap">
+        <div class="parityCard">
+          <div class="parityNumber">${n}</div>
+          ${pairUnitRows(n)}
+          <div class="parityButtons">
+            <button data-v="pair">${n} est pair</button>
+            <button data-v="impair">${n} est impair</button>
+          </div>
+        </div>
+      </div>`,
+    s:()=>{
+      document.querySelectorAll('.parityButtons button').forEach(btn=>btn.onclick=()=>{
+        document.querySelectorAll('.parityButtons button').forEach(x=>x.classList.remove('selected'));
+        btn.classList.add('selected');
+        current.sel=btn.dataset.v;
+      });
+    },
+    c:()=>current.sel===ans,
+    a:ans
+  }
+}
+function mn9(){let step=[2,3,5,10][rnd(0,3)],start=rnd(100,700),vals=Array.from({length:8},(_,k)=>start+k*step),bl=[0,3,4,7];return{t:'Observe la suite et complète.',h:`<div class="seq">${vals.map((v,k)=>bl.includes(k)?`<input class="smallin" data-a="${v}" inputmode="numeric">`:`<div class="slot">${v}</div>`).join('')}</div>`,c:()=>[...document.querySelectorAll('[data-a]')].every(x=>+x.value===+x.dataset.a),a:bl.map(k=>vals[k]).join(', ')}}
+const gen={mn1,mn2,mn3,mn4,mn5,mn6,mn7,mn8,mn9};
+const missions = [...document.querySelectorAll('.seq-btn')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function render(){let s=sk();
+  $('skillCounter').textContent = s.slice(-1).padStart(2,'0') + ' / 09';
+  for (const button of missions) {
+    const active = button.dataset.s === mode;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+current=gen[s]();$('skillName').textContent=mode==='eval'?'🏆 Parcours complet':names[s].substring(6);$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').classList.remove('arcade-correct','arcade-incorrect');$('fb').textContent='';$('count').textContent=`Exercice ${i+1} / ${total()}`;$('score').textContent=`Score : ${score}`;$('prog').style.width=`${i/total()*100}%`;$('check').classList.remove('hidden');$('next').classList.add('hidden');if(current.s)current.s();let f=document.querySelector('#ex input');if(f && document.activeElement !== document.body)setTimeout(()=>f.focus({preventScroll:true}),50)}
+function start(s){mode=s;i=0;score=0;evalSkills=['mn1','mn2','mn3','mn4','mn5','mn6','mn7','mn8','mn9'].sort(()=>Math.random()-.5);render()}
+for (const button of missions) button.onclick = () => {
+  window.speechSynthesis?.cancel();
+  $('menu').hidden=true;$('game').hidden=false;start(button.dataset.s);
+  sound('tap');
+  $('skillName').focus({ preventScroll: true });
+  $('game').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+};
+$('check').onclick=()=>{
+  let ok=current.c();
+  if(ok)score++;
+  const done=i+1;
+  const pct=Math.round((score/done)*100);
+  $('fb').innerHTML=ok
+    ? `<span class="good">Bravo !</span><span class="successPct">Réussite : ${pct} %</span>`
+    : `<span class="bad">Réponse attendue : ${current.a}</span><span class="successPct">Réussite : ${pct} %</span>`;
+  sound(ok ? 'good' : 'bad');
+  $('score').textContent=`Score : ${score}`;
+  $('check').classList.add('hidden');
+  $('next').classList.remove('hidden');
+};
+$('next').onclick=()=>{
+  if(i<total()-1){
+    i++;
+    render();
+  }else{
+    const pct=Math.round((score/total())*100);
+    $('prog').style.width='100%';
+    $('exTitle').textContent='Parcours terminé';
+    $('ex').innerHTML=`<div class="prompt">Score : ${score} / ${total()}</div><div class="finalPct">Réussite : ${pct} %</div>`;
+    $('fb').innerHTML=score>=Math.ceil(total()*.75)
+      ? '<span class="good">Très bon entraînement !</span>'
+      : '<span class="bad">Rejoue les compétences qui te semblent difficiles.</span>';
+    $('next').classList.add('hidden');
+  }
+};
+$('back').onclick = () => {
+  window.speechSynthesis?.cancel();
+  $('game').hidden=true;$('menu').hidden=false;document.querySelector('.seq-btn.active')?.focus();
+  $('menu').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+};
+let audioCtx, muted = false;
+function audioStart(){if(muted)return null;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch{return null}}
+function beep(freq,dur,type='sine',gain=.07,delay=0,slide=0){const a=audioStart();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+function sound(kind){if(kind==='good'){beep(490,.12,'triangle',.055);beep(740,.14,'sine',.065,.105);beep(988,.2,'triangle',.055,.22)}else if(kind==='bad'){beep(235,.16,'sawtooth',.035,0,-105);beep(140,.2,'triangle',.043,.14,-60)}else if(kind==='end'){[440,587,740,988].forEach((f,i)=>beep(f,.15,'triangle',.065,i*.105))}else beep(360,.08,'sine',.033,0,105)}
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'♫ Sons : OFF':'♫ Sons : ON';$('sound').setAttribute('aria-pressed',String(!muted));if(!muted)sound('tap')};
+const canvas=$('stars'),ctx=canvas.getContext('2d');if(ctx&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let stars=[],w=0,h=0;function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;stars=Array.from({length:Math.min(95,Math.max(25,Math.floor(w*h/11000)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.25,s:.15+Math.random()*.45,p:Math.random()*6.28}))}window.addEventListener('resize',resize,{passive:true});resize();function draw(now){ctx.clearRect(0,0,w,h);stars.forEach(s=>{s.y+=s.s;if(s.y>h+3)s.y=-3;const alpha=.18+.35*(1+Math.sin(now*.001+s.p))/2;ctx.fillStyle=`rgba(118,232,255,${alpha})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}requestAnimationFrame(draw)}
+
+})();
+</script><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
