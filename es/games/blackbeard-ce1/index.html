@@ -361,7 +361,7 @@ function dockQuiz(i){
 function reset(){freshDock();digits=[2+M.floor(M.random()*8),2+M.floor(M.random()*8),2+M.floor(M.random()*8)];while(new Set(digits).size<3)digits=digits.map(()=>2+M.floor(M.random()*8));found=[false,false,false];answer=[0,0,0];won=false;attempts=0;update()}
 function update(){let n=found.filter(Boolean).length;$("#book b").textContent=n+"/3";$("#goal").textContent=won?"¡Muy bien! Encontraste la llave.":n===3?"Abre el cofre del muelle.":"Busca las 3 pistas.";spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle("found",ok);b.querySelector("span").innerHTML=ok?"✓":i===3?"<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3M12 15v3\"/></svg>":"+"})}
 function pane(title,html,tag="El muelle del Diamante"){
- D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
+ if(typeof stopC==="function")stopC();D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
 }
 const btn=(s,f,cl="gold")=>"<button class=\""+cl+"\" onclick=\""+f+"\">"+s+"</button>";
 function clue(i){if(dockStep[i]<4)return dockQuiz(i);found[i]=true;update();tone(620);tone(930,.3,.1);
@@ -458,12 +458,57 @@ addEventListener("resize",()=>{if(inside)positionCabin()});
 fresh();route(true);
 let jungle=false,level,good,wrong,quiz,secret,dials,done,saying="",voiceOn=true;
 const synth=window.speechSynthesis,titles=["Fruta","Monedas","Acertijos"],mode=()=>level<5?0:level<10?1:level<13?2:3;
+const languageC='es',localeC='es-ES';
+const voiceBank={"1": [0.24998, 0.42032], "2": [0.78141, 0.47293], "3": [1.36544, 0.50259], "4": [1.97914, 0.56263], "5": [2.65288, 0.60045], "6": [3.36444, 0.59379], "7": [4.06934, 0.60045], "8": [4.78091, 0.48036], "9": [5.37238, 0.54041], "10": [6.0239, 0.48036], "11": [6.61537, 0.54041], "12": [7.26689, 0.48036], "13": [7.85837, 0.54041], "14": [8.50989, 0.77873], "15": [9.39973, 0.6605], "16": [10.17134, 0.90068], "17": [11.18313, 0.90068], "18": [12.19492, 0.84063], "19": [13.14667, 0.90068], "20": [14.15846, 0.60045], "21": [14.87002, 0.72054], "22": [15.70168, 0.84063], "23": [16.65342, 0.84063], "24": [17.60517, 0.90068], "25": [18.61696, 0.90068], "26": [19.62875, 0.90068], "27": [20.64054, 0.90068], "28": [21.65234, 0.78059], "29": [22.54404, 0.84063], "30": [23.49578, 0.6605], "31": [24.26739, 0.84063], "32": [25.21914, 0.96073], "33": [26.29098, 0.96073], "34": [27.36281, 0.99392], "35": [28.46785, 1.02077], "36": [29.59973, 1.01451], "37": [30.72535, 0.99388], "38": [31.83034, 0.90068], "39": [32.84213, 1.02077], "40": [33.97401, 0.72054], "41": [34.80567, 0.96073], "42": [35.87751, 1.13247], "43": [37.12109, 1.09338], "44": [38.32558, 1.1737], "45": [39.61039, 1.20091], "46": [40.9224, 1.17787], "47": [42.21138, 1.11401], "48": [43.43651, 1.08082], "49": [44.62844, 1.14086], "50": [45.88041, 0.84063], "51": [46.83215, 1.14086], "52": [48.08413, 1.26095], "53": [49.45619, 1.26095], "54": [50.82825, 1.321], "55": [52.26036, 1.31769], "56": [53.68916, 1.31483], "57": [55.1151, 1.321], "58": [56.54721, 1.20091], "59": [57.85923, 1.26095], "60": [59.23129, 0.72054], "61": [60.06295, 1.02077], "62": [61.19483, 1.14086], "63": [62.4468, 1.14086], "64": [63.69878, 1.20091], "65": [65.01079, 1.20091], "66": [66.32281, 1.19492], "67": [67.62884, 1.20091], "68": [68.94086, 1.08082], "69": [70.13279, 1.14086], "70": [71.38476, 0.72054], "71": [72.21642, 0.96073], "72": [73.28825, 1.13206], "73": [74.53143, 1.12671], "74": [75.76925, 1.20091], "75": [77.08127, 1.20091], "76": [78.39329, 1.17728], "77": [79.68168, 1.14086], "78": [80.93365, 1.08082], "79": [82.12558, 1.14086], "80": [83.37755, 0.6605], "81": [84.14916, 0.96073], "82": [85.221, 1.08082], "83": [86.41293, 1.07755], "84": [87.60159, 1.14086], "85": [88.85356, 1.14086], "86": [90.10553, 1.12839], "87": [91.34503, 1.14086], "88": [92.59701, 1.02077], "89": [93.72889, 1.08082], "90": [94.92082, 0.6605], "91": [95.69243, 0.90068], "92": [96.70422, 1.06005], "93": [97.87537, 1.02077], "94": [99.00726, 1.08082], "95": [100.19918, 1.14086], "96": [101.45116, 1.08082], "97": [102.64308, 1.08082], "98": [103.83501, 1.02077], "99": [104.96689, 1.08082], "100": [106.15882, 0.6605], "200": [106.93043, 0.90068], "300": [107.94222, 0.99574], "400": [109.04907, 1.10766], "500": [110.26785, 0.86322], "600": [111.24218, 1.02077], "700": [112.37406, 1.06322], "800": [113.54839, 1.01365], "900": [114.67315, 0.96073], "ciento": [115.74499, 0.60045], "f200": [116.45655, 0.90068], "f300": [117.46834, 0.93247], "f400": [118.51193, 1.0537], "f500": [119.67673, 0.8507], "f600": [120.63855, 1.00349], "f700": [121.75315, 1.02077], "f800": [122.88503, 0.96073], "f900": [123.95687, 0.9493], "f1": [125.01728, 0.42032], "f21": [125.54871, 0.6605], "f31": [126.32032, 0.90068], "f41": [127.33211, 1.02077], "f51": [128.46399, 1.14086], "f61": [129.71596, 1.02077], "f71": [130.84785, 1.02077], "f81": [131.97973, 0.96073], "f91": [133.05156, 0.96073], "add": [134.1234, 0.54041], "sub": [134.77492, 0.58299], "eq": [135.46902, 0.85102], "a": [136.43116, 0.56263], "b": [137.1049, 2.98694], "c": [140.20295, 0.78059], "d": [141.09465, 3.07456], "e": [144.28032, 1.14086], "f": [145.53229, 2.10952], "g": [147.75293, 2.22168], "join": [150.08571, 0.36027], "mary": [150.5571, 9.66998]};
+let ctxC,trackC,playingC=[],idC=0,timerC;
+function stopC(){
+ ++idC;clearTimeout(timerC);playingC.forEach(node=>{try{node.stop()}catch{}});playingC=[];
+ window.speechSynthesis?.cancel()
+}
+function partsC(n,feminine){
+ let list=[],r=n%100,h=n-r;
+ if(h){
+  if(languageC==='es'&&h===100&&r)list.push('ciento');
+  else list.push(feminine&&languageC==='es'&&h>=200?'f'+h:h);
+  if(r&&(languageC==='en'||languageC==='zh'&&r<10))list.push('join')
+ }
+ if(r)list.push(languageC==='zh'&&h&&r>=10&&r<20?'z'+r:feminine&&languageC==='es'&&voiceBank['f'+r]?'f'+r:r);
+ return list
+}
+function sequenceC(q,mary){
+ if(mary)return ['mary'];
+ let [x,y]=q.match(/[0-9]+/g).map(Number);
+ if(level<10)return [...partsC(x),quiz[level][0].includes('−')?'sub':'add',...partsC(y),'eq'];
+ return [['a',...partsC(x,true),'b',...partsC(y,true)],['c',...partsC(x,true),'d',...partsC(y,true)],['e',...partsC(x,true),'f',...partsC(y,true),'g']][level-10]
+}
 function readOut(q,force=false,mary=false){
- saying=q;synth?.cancel();if(!voiceOn&&!force)return;
- function unavailable(){if(force&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">No hay voz disponible. Lee el mensaje en pantalla.</small>")}
- if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
- let vs=synth.getVoices(),fr=vs.filter(v=>/^es/i.test(v.lang)),v=fr.find(v=>v.localService)||fr[0];
- if(!v&&vs.length)return unavailable();let u=new SpeechSynthesisUtterance(q);u.lang="es-ES";if(v)u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))unavailable()};synth.speak(u)
+ saying=q;stopC();if(!voiceOn&&!force)return;
+ let token=idC,plan=sequenceC(q,mary),fallbackStarted=false;
+ async function fallback(){
+  if(token!==idC||fallbackStarted||!D.open)return;
+  fallbackStarted=true;clearTimeout(timerC);
+  try{
+   if(!ctxC)ctxC=new (window.AudioContext||window.webkitAudioContext)();
+   if(ctxC.state!=='running')await ctxC.resume();
+   if(!trackC)trackC=fetch('coco.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>ctxC.decodeAudioData(b)).catch(e=>{trackC=null;throw e});
+   const data=await trackC;if(token!==idC||!D.open)return;
+   let when=ctxC.currentTime+.04;
+   for(const k of plan){
+    const [start,len]=voiceBank[k],node=ctxC.createBufferSource();node.buffer=data;node.connect(ctxC.destination);
+    node.start(when,start,len+.025);playingC.push(node);when+=len+.045
+   }
+  }catch(e){if(token===idC&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">No hay voz disponible. Lee el mensaje en pantalla.</small>")}
+ }
+ try{
+  const voices=synth?.getVoices()||[],choices=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===languageC);
+  const v=choices.find(v=>v.localService&&v.lang===localeC)||choices.find(v=>v.localService)||choices[0];
+  if(!v||!window.SpeechSynthesisUtterance)return fallback();
+  let u=new SpeechSynthesisUtterance(q);u.lang=localeC;u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;
+  u.onstart=()=>{if(token===idC)clearTimeout(timerC)};
+  u.onend=u.onstart;u.onerror=()=>{if(token===idC)fallback()};
+  timerC=setTimeout(()=>{if(token===idC){synth.cancel();fallback()}},2000);
+  synth.speak(u)
+ }catch(e){fallback()}
 }
 function mix3(a){for(let i=a.length-1;i;i--){let j=M.floor(M.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function fresh3(){
@@ -494,7 +539,7 @@ function coco(){visit(mode())}
 function visit(i){
  if(busy)return;if(done)return win3();if(i<mode())return journal();if(i>mode())return guide3();if(i===3)return codePanel();
  let q=quiz[level];numericP(["La fruta de Coco","Las monedas de Mary","El loro Coco"][i],titles[i]+" ◆ "+(level-5*i+1)+" de "+(i===2?3:5),q,()=>{
- synth?.cancel();if(!wrong)good[i]++;wrong=false;level++;
+ stopC();if(!wrong)good[i]++;wrong=false;level++;
  if(i===2){secret.push(q[1]);pane("¡Encontraste una cifra!","<p id=\"code3\">"+secret.join(" ")+"</p><p>La cifra "+q[1]+" está en tu diario.</p>"+btn(level<13?"Siguiente acertijo":"Ver el candado","visit(mode())"),"Coco")}
  else if(mode()!==i)pane("¡Muy bien!","<p>"+(i?"Coco tiene tres acertijos para ti.":"Ahora busca la bolsa de monedas.")+"</p>"+btn("Volver a la selva","D.close()"),"Mary Read");
  else visit(i)
@@ -516,10 +561,10 @@ function forestAnim(ms){
  for(let j=0;j<75;j++){let v=(t*.84+j*.618)%1;ctx.beginPath();ctx.fillStyle="rgba(229,246,255,"+.5*(1-v)+")";ctx.arc(362+M.sin(j*54)*(20+v*60),325-4*v*(1-v)*(j%30),1.6,0,7);ctx.fill()}
  for(let j=0;j<40;j++){let u=t*.73+j*41;ctx.fillStyle="rgba(255,244,154,"+.5*(1+M.sin(u))+")";ctx.beginPath();ctx.arc((j*.618%1)*980+9*M.sin(u),60+(j*.317%1)*367+10*M.cos(1.6*u),1.5,0,7);ctx.fill()}
 }
-$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);synth?.cancel();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
+$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);stopC();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
 $("#mapNav").onclick=enter3;
-D.addEventListener("close",()=>{if(!D.open)synth?.cancel()});
-$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)synth?.cancel()};
+D.addEventListener("close",()=>{if(!D.open)stopC()});
+$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)stopC()};
 const amb=$("#forestBg").cloneNode();amb.id="ambient3";amb.alt="";$("#forest").prepend(amb);fresh3();enter3();requestAnimationFrame(forestAnim)
 ;
 const old4=$("#back").onclick,art4=$("#original4").src,blur4=$("#beach4").cloneNode();
@@ -540,7 +585,7 @@ let navP,progressP;function fresh4(){navP=bankP().flat();progressP=0;
  }
 }
 function enter4(){ $("#to5").hidden=false;
- if(busy)return;D.close();synth?.cancel();inside=true;jungle=false;
+ if(busy)return;D.close();stopC();inside=true;jungle=false;
  for(let id of ["forest","room","mapNav","to4"])$("#"+id).hidden=true;
  $("main").classList.remove("jungle");$("main").classList.add("cabin","shores");$("#bay4").hidden=false;
  $("header .kicker").textContent="Misión 4 ◆ Jack Rackham";$("h1").textContent="El mapa rasgado";$("#back").textContent="← Selva";

@@ -361,7 +361,7 @@ function dockQuiz(i){
 function reset(){freshDock();digits=[2+M.floor(M.random()*8),2+M.floor(M.random()*8),2+M.floor(M.random()*8)];while(new Set(digits).size<3)digits=digits.map(()=>2+M.floor(M.random()*8));found=[false,false,false];answer=[0,0,0];won=false;attempts=0;update()}
 function update(){let n=found.filter(Boolean).length;$("#book b").textContent=n+"/3";$("#goal").textContent=won?"真棒！你找到了钥匙。":n===3?"打开码头上的宝箱。":"找出三条线索。";spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle("found",ok);b.querySelector("span").innerHTML=ok?"✓":i===3?"<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3M12 15v3\"/></svg>":"+"})}
 function pane(title,html,tag="钻石岩码头"){
- D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
+ if(typeof stopC==="function")stopC();D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
 }
 const btn=(s,f,cl="gold")=>"<button class=\""+cl+"\" onclick=\""+f+"\">"+s+"</button>";
 function clue(i){if(dockStep[i]<4)return dockQuiz(i);found[i]=true;update();tone(620);tone(930,.3,.1);
@@ -458,12 +458,57 @@ addEventListener("resize",()=>{if(inside)positionCabin()});
 fresh();route(true);
 let jungle=false,level,good,wrong,quiz,secret,dials,done,saying="",voiceOn=true;
 const synth=window.speechSynthesis,titles=["水果","金币","谜题"],mode=()=>level<5?0:level<10?1:level<13?2:3;
+const languageC='zh',localeC='zh-CN';
+const voiceBank={"1": [0.24998, 0.30023], "2": [0.66132, 0.30023], "3": [1.07265, 0.42032], "4": [1.60408, 0.36027], "5": [2.07546, 0.48036], "6": [2.66694, 0.30023], "7": [3.07828, 0.42032], "8": [3.60971, 0.30023], "9": [4.02104, 0.48036], "10": [4.61252, 0.48036], "11": [5.20399, 0.60045], "12": [5.91556, 0.60045], "13": [6.62712, 0.72054], "14": [7.45878, 0.60045], "15": [8.17034, 0.72054], "16": [9.002, 0.60045], "17": [9.71356, 0.6605], "18": [10.48517, 0.60045], "19": [11.19673, 0.78059], "20": [12.08844, 0.72054], "21": [12.92009, 0.84063], "22": [13.87184, 0.84063], "23": [14.82358, 0.96073], "24": [15.89542, 0.84063], "25": [16.84717, 0.96073], "26": [17.919, 0.84063], "27": [18.87075, 0.90068], "28": [19.88254, 0.84063], "29": [20.83429, 0.96073], "30": [21.90612, 0.84063], "31": [22.85787, 0.96073], "32": [23.92971, 0.96073], "33": [25.00154, 1.02077], "34": [26.13342, 0.96073], "35": [27.20526, 1.08082], "36": [28.39719, 0.96073], "37": [29.46902, 1.02077], "38": [30.60091, 0.96073], "39": [31.67274, 1.08082], "40": [32.86467, 0.78059], "41": [33.75637, 0.90068], "42": [34.76816, 0.84063], "43": [35.71991, 0.96073], "44": [36.79175, 0.90068], "45": [37.80354, 1.02077], "46": [38.93542, 0.84063], "47": [39.88717, 0.96073], "48": [40.959, 0.84063], "49": [41.91075, 1.02077], "50": [43.04263, 0.72054], "51": [43.87429, 0.84063], "52": [44.82603, 0.84063], "53": [45.77778, 0.96073], "54": [46.84961, 0.84063], "55": [47.80136, 0.96073], "56": [48.8732, 0.84063], "57": [49.82494, 0.90068], "58": [50.83673, 0.84063], "59": [51.78848, 0.96073], "60": [52.86032, 0.72054], "61": [53.69197, 0.84063], "62": [54.64372, 0.84063], "63": [55.59546, 0.90068], "64": [56.60726, 0.84063], "65": [57.559, 0.96073], "66": [58.63084, 0.84063], "67": [59.58259, 0.90068], "68": [60.59438, 0.84063], "69": [61.54612, 0.96073], "70": [62.61796, 0.84063], "71": [63.56971, 0.96073], "72": [64.64154, 0.90068], "73": [65.65333, 1.02077], "74": [66.78522, 0.96073], "75": [67.85705, 1.08082], "76": [69.04898, 0.90068], "77": [70.06077, 1.02077], "78": [71.19265, 0.96073], "79": [72.26449, 1.08082], "80": [73.45642, 0.72054], "81": [74.28807, 0.84063], "82": [75.23982, 0.84063], "83": [76.19156, 0.96073], "84": [77.2634, 0.84063], "85": [78.21515, 0.96073], "86": [79.28698, 0.84063], "87": [80.23873, 0.90068], "88": [81.25052, 0.84063], "89": [82.20227, 1.02077], "90": [83.33415, 0.78059], "91": [84.22585, 0.90068], "92": [85.23764, 0.90068], "93": [86.24943, 0.96073], "94": [87.32127, 0.90068], "95": [88.33306, 1.02077], "96": [89.46494, 0.90068], "97": [90.47673, 0.96073], "98": [91.54857, 0.90068], "99": [92.56036, 1.02077], "100": [93.69224, 0.6605], "200": [94.46385, 0.60045], "300": [95.17542, 0.72054], "400": [96.00707, 0.6605], "500": [96.77868, 0.6605], "600": [97.55029, 0.6605], "700": [98.3219, 0.72054], "800": [99.15356, 0.6605], "900": [99.92517, 0.72054], "z10": [100.75683, 0.6605], "z11": [101.52844, 0.78059], "z12": [102.42014, 0.78059], "z13": [103.31184, 0.90068], "z14": [104.32363, 0.84063], "z15": [105.27537, 0.96073], "z16": [106.34721, 0.78059], "z17": [107.23891, 0.84063], "z18": [108.19066, 0.78059], "z19": [109.08236, 0.96073], "add": [110.1542, 0.36027], "sub": [110.62558, 0.60045], "eq": [111.33714, 1.02077], "a": [112.46902, 0.72054], "b": [113.30068, 3.31442], "c": [116.72621, 0.96073], "d": [117.79805, 3.54209], "e": [121.45125, 1.56118], "f": [123.12354, 2.61882], "g": [125.85347, 2.60884], "join": [128.57342, 0.60045], "mary": [129.28499, 11.4254]};
+let ctxC,trackC,playingC=[],idC=0,timerC;
+function stopC(){
+ ++idC;clearTimeout(timerC);playingC.forEach(node=>{try{node.stop()}catch{}});playingC=[];
+ window.speechSynthesis?.cancel()
+}
+function partsC(n,feminine){
+ let list=[],r=n%100,h=n-r;
+ if(h){
+  if(languageC==='es'&&h===100&&r)list.push('ciento');
+  else list.push(feminine&&languageC==='es'&&h>=200?'f'+h:h);
+  if(r&&(languageC==='en'||languageC==='zh'&&r<10))list.push('join')
+ }
+ if(r)list.push(languageC==='zh'&&h&&r>=10&&r<20?'z'+r:feminine&&languageC==='es'&&voiceBank['f'+r]?'f'+r:r);
+ return list
+}
+function sequenceC(q,mary){
+ if(mary)return ['mary'];
+ let [x,y]=q.match(/[0-9]+/g).map(Number);
+ if(level<10)return [...partsC(x),quiz[level][0].includes('−')?'sub':'add',...partsC(y),'eq'];
+ return [['a',...partsC(x,true),'b',...partsC(y,true)],['c',...partsC(x,true),'d',...partsC(y,true)],['e',...partsC(x,true),'f',...partsC(y,true),'g']][level-10]
+}
 function readOut(q,force=false,mary=false){
- saying=q;synth?.cancel();if(!voiceOn&&!force)return;
- function unavailable(){if(force&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">暂时无法朗读，请看屏幕上的文字。</small>")}
- if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
- let vs=synth.getVoices(),fr=vs.filter(v=>/^zh/i.test(v.lang)),v=fr.find(v=>v.localService)||fr[0];
- if(!v&&vs.length)return unavailable();let u=new SpeechSynthesisUtterance(q);u.lang="zh-CN";if(v)u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))unavailable()};synth.speak(u)
+ saying=q;stopC();if(!voiceOn&&!force)return;
+ let token=idC,plan=sequenceC(q,mary),fallbackStarted=false;
+ async function fallback(){
+  if(token!==idC||fallbackStarted||!D.open)return;
+  fallbackStarted=true;clearTimeout(timerC);
+  try{
+   if(!ctxC)ctxC=new (window.AudioContext||window.webkitAudioContext)();
+   if(ctxC.state!=='running')await ctxC.resume();
+   if(!trackC)trackC=fetch('coco.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>ctxC.decodeAudioData(b)).catch(e=>{trackC=null;throw e});
+   const data=await trackC;if(token!==idC||!D.open)return;
+   let when=ctxC.currentTime+.04;
+   for(const k of plan){
+    const [start,len]=voiceBank[k],node=ctxC.createBufferSource();node.buffer=data;node.connect(ctxC.destination);
+    node.start(when,start,len+.025);playingC.push(node);when+=len+.045
+   }
+  }catch(e){if(token===idC&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">暂时无法朗读，请看屏幕上的文字。</small>")}
+ }
+ try{
+  const voices=synth?.getVoices()||[],choices=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===languageC);
+  const v=choices.find(v=>v.localService&&v.lang===localeC)||choices.find(v=>v.localService)||choices[0];
+  if(!v||!window.SpeechSynthesisUtterance)return fallback();
+  let u=new SpeechSynthesisUtterance(q);u.lang=localeC;u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;
+  u.onstart=()=>{if(token===idC)clearTimeout(timerC)};
+  u.onend=u.onstart;u.onerror=()=>{if(token===idC)fallback()};
+  timerC=setTimeout(()=>{if(token===idC){synth.cancel();fallback()}},2000);
+  synth.speak(u)
+ }catch(e){fallback()}
 }
 function mix3(a){for(let i=a.length-1;i;i--){let j=M.floor(M.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function fresh3(){
@@ -494,7 +539,7 @@ function coco(){visit(mode())}
 function visit(i){
  if(busy)return;if(done)return win3();if(i<mode())return journal();if(i>mode())return guide3();if(i===3)return codePanel();
  let q=quiz[level];numericP(["可可的水果","玛丽的金币","鹦鹉可可"][i],titles[i]+" ◆ "+(level-5*i+1)+" / "+(i===2?3:5),q,()=>{
- synth?.cancel();if(!wrong)good[i]++;wrong=false;level++;
+ stopC();if(!wrong)good[i]++;wrong=false;level++;
  if(i===2){secret.push(q[1]);pane("找到一个数字！","<p id=\"code3\">"+secret.join(" ")+"</p><p>数字 "+q[1]+" 已记入日志。</p>"+btn(level<13?"下一题":"查看密码锁","visit(mode())"),"可可")}
  else if(mode()!==i)pane("真棒！","<p>"+(i?"可可有三个谜题等你来解。":"现在去找钱袋。")+"</p>"+btn("返回雨林","D.close()"),"玛丽·里德");
  else visit(i)
@@ -516,10 +561,10 @@ function forestAnim(ms){
  for(let j=0;j<75;j++){let v=(t*.84+j*.618)%1;ctx.beginPath();ctx.fillStyle="rgba(229,246,255,"+.5*(1-v)+")";ctx.arc(362+M.sin(j*54)*(20+v*60),325-4*v*(1-v)*(j%30),1.6,0,7);ctx.fill()}
  for(let j=0;j<40;j++){let u=t*.73+j*41;ctx.fillStyle="rgba(255,244,154,"+.5*(1+M.sin(u))+")";ctx.beginPath();ctx.arc((j*.618%1)*980+9*M.sin(u),60+(j*.317%1)*367+10*M.cos(1.6*u),1.5,0,7);ctx.fill()}
 }
-$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);synth?.cancel();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
+$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);stopC();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
 $("#mapNav").onclick=enter3;
-D.addEventListener("close",()=>{if(!D.open)synth?.cancel()});
-$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)synth?.cancel()};
+D.addEventListener("close",()=>{if(!D.open)stopC()});
+$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)stopC()};
 const amb=$("#forestBg").cloneNode();amb.id="ambient3";amb.alt="";$("#forest").prepend(amb);fresh3();enter3();requestAnimationFrame(forestAnim)
 ;
 const old4=$("#back").onclick,art4=$("#original4").src,blur4=$("#beach4").cloneNode();
@@ -540,7 +585,7 @@ let navP,progressP;function fresh4(){navP=bankP().flat();progressP=0;
  }
 }
 function enter4(){ $("#to5").hidden=false;
- if(busy)return;D.close();synth?.cancel();inside=true;jungle=false;
+ if(busy)return;D.close();stopC();inside=true;jungle=false;
  for(let id of ["forest","room","mapNav","to4"])$("#"+id).hidden=true;
  $("main").classList.remove("jungle");$("main").classList.add("cabin","shores");$("#bay4").hidden=false;
  $("header .kicker").textContent="第4关 ◆ 花布杰克";$("h1").textContent="破碎的藏宝图";$("#back").textContent="← 雨林";

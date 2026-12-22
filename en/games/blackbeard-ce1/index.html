@@ -361,7 +361,7 @@ function dockQuiz(i){
 function reset(){freshDock();digits=[2+M.floor(M.random()*8),2+M.floor(M.random()*8),2+M.floor(M.random()*8)];while(new Set(digits).size<3)digits=digits.map(()=>2+M.floor(M.random()*8));found=[false,false,false];answer=[0,0,0];won=false;attempts=0;update()}
 function update(){let n=found.filter(Boolean).length;$("#book b").textContent=n+"/3";$("#goal").textContent=won?"Well done! You found the key.":n===3?"Open the chest on the pier.":"Find the 3 clues.";spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle("found",ok);b.querySelector("span").innerHTML=ok?"✓":i===3?"<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3M12 15v3\"/></svg>":"+"})}
 function pane(title,html,tag="Diamond Rock Pier"){
- D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
+ if(typeof stopC==="function")stopC();D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
 }
 const btn=(s,f,cl="gold")=>"<button class=\""+cl+"\" onclick=\""+f+"\">"+s+"</button>";
 function clue(i){if(dockStep[i]<4)return dockQuiz(i);found[i]=true;update();tone(620);tone(930,.3,.1);
@@ -458,12 +458,57 @@ addEventListener("resize",()=>{if(inside)positionCabin()});
 fresh();route(true);
 let jungle=false,level,good,wrong,quiz,secret,dials,done,saying="",voiceOn=true;
 const synth=window.speechSynthesis,titles=["Fruit","Coins","Riddles"],mode=()=>level<5?0:level<10?1:level<13?2:3;
+const languageC='en',localeC='en-GB';
+const voiceBank={"1": [0.24998, 0.54041], "2": [0.9015, 0.48036], "3": [1.49297, 0.48036], "4": [2.08444, 0.54041], "5": [2.73596, 0.6605], "6": [3.50757, 0.54041], "7": [4.15909, 0.60045], "8": [4.87066, 0.42032], "9": [5.40209, 0.72054], "10": [6.23374, 0.48036], "11": [6.82522, 0.60045], "12": [7.53678, 0.6605], "13": [8.30839, 0.72054], "14": [9.14005, 0.72054], "15": [9.9717, 0.6605], "16": [10.74331, 0.72054], "17": [11.57497, 0.78059], "18": [12.46667, 0.60045], "19": [13.17823, 0.72054], "20": [14.00989, 0.6605], "21": [14.7815, 1.02077], "22": [15.91338, 0.96073], "23": [16.98522, 0.90068], "24": [17.99701, 1.02077], "25": [19.12889, 1.14086], "26": [20.38086, 0.97365], "27": [21.46562, 1.08082], "28": [22.65755, 0.90068], "29": [23.66934, 1.10304], "30": [24.88349, 0.60045], "31": [25.59506, 0.96073], "32": [26.66689, 0.90068], "33": [27.67868, 0.90068], "34": [28.69048, 0.96073], "35": [29.76231, 1.08082], "36": [30.95424, 0.96059], "37": [32.02594, 1.02077], "38": [33.15782, 0.84063], "39": [34.10957, 1.08082], "40": [35.3015, 0.6605], "41": [36.07311, 0.96073], "42": [37.14494, 0.90068], "43": [38.15673, 0.90068], "44": [39.16853, 1.02077], "45": [40.30041, 1.08082], "46": [41.49234, 0.96073], "47": [42.56417, 1.02077], "48": [43.69605, 0.84063], "49": [44.6478, 1.08082], "50": [45.83973, 0.60045], "51": [46.55129, 0.96073], "52": [47.62313, 0.90068], "53": [48.63492, 0.90068], "54": [49.64671, 0.96073], "55": [50.71855, 1.08082], "56": [51.91048, 0.96073], "57": [52.98231, 1.02077], "58": [54.1142, 0.84063], "59": [55.06594, 1.08082], "60": [56.25787, 0.60045], "61": [56.96943, 1.02077], "62": [58.10132, 0.96073], "63": [59.17315, 0.90068], "64": [60.18494, 1.02077], "65": [61.31683, 1.14086], "66": [62.5688, 1.01066], "67": [63.69057, 1.08082], "68": [64.88249, 0.90068], "69": [65.89429, 1.14086], "70": [67.14626, 0.72054], "71": [67.97791, 1.08082], "72": [69.16984, 1.02077], "73": [70.30172, 0.96073], "74": [71.37356, 1.08082], "75": [72.56549, 1.20091], "76": [73.87751, 1.08082], "77": [75.06943, 1.14086], "78": [76.32141, 0.96073], "79": [77.39324, 1.20091], "80": [78.70526, 0.48036], "81": [79.29673, 0.84063], "82": [80.24848, 0.78059], "83": [81.14018, 0.78059], "84": [82.03188, 0.90068], "85": [83.04367, 0.96073], "86": [84.11551, 0.84063], "87": [85.06726, 0.90068], "88": [86.07905, 0.72054], "89": [86.9107, 0.96073], "90": [87.98254, 0.6605], "91": [88.75415, 0.96073], "92": [89.82599, 0.90068], "93": [90.83778, 0.84063], "94": [91.78952, 0.96073], "95": [92.86136, 1.08082], "96": [94.05329, 0.95741], "97": [95.12181, 1.02077], "98": [96.2537, 0.84063], "99": [97.20544, 1.08082], "100": [98.39737, 0.90068], "200": [99.40916, 0.90068], "300": [100.42095, 0.90068], "400": [101.43274, 0.96073], "500": [102.50458, 1.02077], "600": [103.63646, 1.02077], "700": [104.76834, 1.02077], "800": [105.90023, 0.90068], "900": [106.91202, 0.96073], "add": [107.98385, 0.54041], "sub": [108.63537, 0.6605], "eq": [109.40698, 1.321], "a": [110.83909, 0.6605], "b": [111.6107, 3.07855], "c": [114.80036, 0.84063], "d": [115.75211, 3.37347], "e": [119.23669, 1.26095], "f": [120.60875, 1.85932], "g": [122.57918, 1.80136], "join": [124.49166, 0.48036], "mary": [125.08313, 9.6181]};
+let ctxC,trackC,playingC=[],idC=0,timerC;
+function stopC(){
+ ++idC;clearTimeout(timerC);playingC.forEach(node=>{try{node.stop()}catch{}});playingC=[];
+ window.speechSynthesis?.cancel()
+}
+function partsC(n,feminine){
+ let list=[],r=n%100,h=n-r;
+ if(h){
+  if(languageC==='es'&&h===100&&r)list.push('ciento');
+  else list.push(feminine&&languageC==='es'&&h>=200?'f'+h:h);
+  if(r&&(languageC==='en'||languageC==='zh'&&r<10))list.push('join')
+ }
+ if(r)list.push(languageC==='zh'&&h&&r>=10&&r<20?'z'+r:feminine&&languageC==='es'&&voiceBank['f'+r]?'f'+r:r);
+ return list
+}
+function sequenceC(q,mary){
+ if(mary)return ['mary'];
+ let [x,y]=q.match(/[0-9]+/g).map(Number);
+ if(level<10)return [...partsC(x),quiz[level][0].includes('−')?'sub':'add',...partsC(y),'eq'];
+ return [['a',...partsC(x,true),'b',...partsC(y,true)],['c',...partsC(x,true),'d',...partsC(y,true)],['e',...partsC(x,true),'f',...partsC(y,true),'g']][level-10]
+}
 function readOut(q,force=false,mary=false){
- saying=q;synth?.cancel();if(!voiceOn&&!force)return;
- function unavailable(){if(force&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">No voice available. Read the message on screen.</small>")}
- if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
- let vs=synth.getVoices(),fr=vs.filter(v=>/^en/i.test(v.lang)),v=fr.find(v=>v.localService)||fr[0];
- if(!v&&vs.length)return unavailable();let u=new SpeechSynthesisUtterance(q);u.lang="en-GB";if(v)u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))unavailable()};synth.speak(u)
+ saying=q;stopC();if(!voiceOn&&!force)return;
+ let token=idC,plan=sequenceC(q,mary),fallbackStarted=false;
+ async function fallback(){
+  if(token!==idC||fallbackStarted||!D.open)return;
+  fallbackStarted=true;clearTimeout(timerC);
+  try{
+   if(!ctxC)ctxC=new (window.AudioContext||window.webkitAudioContext)();
+   if(ctxC.state!=='running')await ctxC.resume();
+   if(!trackC)trackC=fetch('coco.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>ctxC.decodeAudioData(b)).catch(e=>{trackC=null;throw e});
+   const data=await trackC;if(token!==idC||!D.open)return;
+   let when=ctxC.currentTime+.04;
+   for(const k of plan){
+    const [start,len]=voiceBank[k],node=ctxC.createBufferSource();node.buffer=data;node.connect(ctxC.destination);
+    node.start(when,start,len+.025);playingC.push(node);when+=len+.045
+   }
+  }catch(e){if(token===idC&&D.open&&!$("#vocal"))$("#content").insertAdjacentHTML("beforeend","<small id=\"vocal\">No voice available. Read the message on screen.</small>")}
+ }
+ try{
+  const voices=synth?.getVoices()||[],choices=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===languageC);
+  const v=choices.find(v=>v.localService&&v.lang===localeC)||choices.find(v=>v.localService)||choices[0];
+  if(!v||!window.SpeechSynthesisUtterance)return fallback();
+  let u=new SpeechSynthesisUtterance(q);u.lang=localeC;u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;
+  u.onstart=()=>{if(token===idC)clearTimeout(timerC)};
+  u.onend=u.onstart;u.onerror=()=>{if(token===idC)fallback()};
+  timerC=setTimeout(()=>{if(token===idC){synth.cancel();fallback()}},2000);
+  synth.speak(u)
+ }catch(e){fallback()}
 }
 function mix3(a){for(let i=a.length-1;i;i--){let j=M.floor(M.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function fresh3(){
@@ -494,7 +539,7 @@ function coco(){visit(mode())}
 function visit(i){
  if(busy)return;if(done)return win3();if(i<mode())return journal();if(i>mode())return guide3();if(i===3)return codePanel();
  let q=quiz[level];numericP(["Coco’s fruit","Mary’s coins","Coco the parrot"][i],titles[i]+" ◆ "+(level-5*i+1)+" of "+(i===2?3:5),q,()=>{
- synth?.cancel();if(!wrong)good[i]++;wrong=false;level++;
+ stopC();if(!wrong)good[i]++;wrong=false;level++;
  if(i===2){secret.push(q[1]);pane("You found a digit!","<p id=\"code3\">"+secret.join(" ")+"</p><p>The digit "+q[1]+" is in your logbook.</p>"+btn(level<13?"Next riddle":"See the lock","visit(mode())"),"Coco")}
  else if(mode()!==i)pane("Well done!","<p>"+(i?"Coco has three riddles for you.":"Now find the coin bag.")+"</p>"+btn("Back to the forest","D.close()"),"Mary Read");
  else visit(i)
@@ -516,10 +561,10 @@ function forestAnim(ms){
  for(let j=0;j<75;j++){let v=(t*.84+j*.618)%1;ctx.beginPath();ctx.fillStyle="rgba(229,246,255,"+.5*(1-v)+")";ctx.arc(362+M.sin(j*54)*(20+v*60),325-4*v*(1-v)*(j%30),1.6,0,7);ctx.fill()}
  for(let j=0;j<40;j++){let u=t*.73+j*41;ctx.fillStyle="rgba(255,244,154,"+.5*(1+M.sin(u))+")";ctx.beginPath();ctx.arc((j*.618%1)*980+9*M.sin(u),60+(j*.317%1)*367+10*M.cos(1.6*u),1.5,0,7);ctx.fill()}
 }
-$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);synth?.cancel();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
+$("#back").onclick=()=>{if(busy)return;if(!jungle)return route(!inside);stopC();jungle=false;$("#forest").hidden=true;$("main").classList.remove("jungle");$("#mapNav").hidden=false;route(true)};
 $("#mapNav").onclick=enter3;
-D.addEventListener("close",()=>{if(!D.open)synth?.cancel()});
-$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)synth?.cancel()};
+D.addEventListener("close",()=>{if(!D.open)stopC()});
+$("#audio").onclick=()=>{seaSound();voiceOn=sound;if(!sound)stopC()};
 const amb=$("#forestBg").cloneNode();amb.id="ambient3";amb.alt="";$("#forest").prepend(amb);fresh3();enter3();requestAnimationFrame(forestAnim)
 ;
 const old4=$("#back").onclick,art4=$("#original4").src,blur4=$("#beach4").cloneNode();
@@ -540,7 +585,7 @@ let navP,progressP;function fresh4(){navP=bankP().flat();progressP=0;
  }
 }
 function enter4(){ $("#to5").hidden=false;
- if(busy)return;D.close();synth?.cancel();inside=true;jungle=false;
+ if(busy)return;D.close();stopC();inside=true;jungle=false;
  for(let id of ["forest","room","mapNav","to4"])$("#"+id).hidden=true;
  $("main").classList.remove("jungle");$("main").classList.add("cabin","shores");$("#bay4").hidden=false;
  $("header .kicker").textContent="Mission 4 ◆ Calico Jack Rackham";$("h1").textContent="The torn map";$("#back").textContent="← Forest";
