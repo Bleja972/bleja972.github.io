@@ -75,7 +75,7 @@ body.orbit .wrap{position:relative;z-index:1}
  filter:drop-shadow(0 4px 5px #000);transition:filter .15s,transform .15s
 }
 #flight #exercise :is(b.rock,div.rock,.track b,#docks b){display:grid;place-items:center}
-#flight #exercise :is(input,.rock.big){width:clamp(128px,16vw,180px);margin:6px auto;display:inline-grid;vertical-align:middle;font-size:clamp(28px,3vw,39px)}
+#flight #exercise :is(input,.big){width:clamp(128px,16vw,180px);margin:6px auto;display:inline-grid;vertical-align:middle;font-size:clamp(28px,3vw,39px)}
 #flight #exercise input{display:inline-block;caret-color:#fff;cursor:text;color:#c5f9ff;filter:drop-shadow(0 0 4px #49dfff)}
 #flight #exercise input::placeholder{color:#bbf6ff;opacity:1}
 #flight #exercise .track{gap:4px}
@@ -96,3 +96,10 @@ body.orbit .wrap{position:relative;z-index:1}
 #flight #exercise .track :is(input,b){font-size:clamp(16px,4.6vw,22px)}
 #flight #exercise .material button.block{--cell:8px}
 }
+
+#flight #exercise .track{grid-template-columns:repeat(8,minmax(0,1fr));align-items:center}
+#flight #exercise .track > :is(input,b){width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1.35;margin:0!important;font-size:clamp(17px,2.1vw,25px)!important;box-sizing:border-box}
+#flight #exercise .columns label input{width:100%!important;max-width:140px;font-size:clamp(18px,2.2vw,26px)!important}
+#flight #controls :is(#verify,#next){background:#010205;border-color:var(--glow);color:white}
+@media(max-width:780px){#flight #exercise .track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+#flight #exercise .track > :is(input,b){font-size:clamp(16px,4.6vw,23px)!important}}
