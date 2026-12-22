@@ -53,3 +53,31 @@ header,nav{gap:5px;font-size:clamp(10px,2.5vw,16px)}header button,header a{paddi
 #result td,#result th{border-color:#78ab7d}
 #result .tablewrap{background:#00120dc9}
 @media(max-width:600px){.axis line,.axis path:first-child{stroke-width:5px}.axis line[y1="112"]{stroke-width:7px}.axis path:last-of-type{stroke-width:8px}}
+
+#game{padding-block:1vh}
+#game .axis svg{max-height:17dvh}
+#pad{position:absolute;top:calc(100% + 1.4dvh);left:0;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,.6vw,10px);padding-bottom:6px}
+#pad button{background:linear-gradient(#00160415,#0217094f),url('fougeres.webp') var(--pos)/440% auto;border:1px solid #98cd70;box-shadow:inset 0 1px 4px #b4ff9970,0 3px 0 #27411e,0 5px 8px #000b;padding:0;min-width:0;height:clamp(42px,7dvh,78px);font-size:clamp(22px,3.8dvh,40px);font-weight:850;text-shadow:0 2px 3px black,0 0 6px black;color:#fffddc}
+#pad button:nth-last-child(-n+2){border-color:#ffbe69;color:#ffda8b}
+#pad button:active{translate:0 2px;filter:brightness(1.7)}
+#game:has(.correct) #pad{display:none}
+@media(max-width:740px) and (orientation:portrait){
+#pad{grid-template-columns:repeat(6,1fr);gap:9px 5px}
+#game .axis{margin:1vh 0}
+#game .response-form{flex-direction:row;flex-wrap:wrap;font-size:15px}
+#game .instruction{font-size:clamp(15px,4vw,23px)}
+#game .response-row{gap:6px}
+#game input{width:4em}
+#validate{padding:.5em}
+#pad button{height:clamp(39px,6.6dvh,60px)}
+}
+@media(orientation:landscape) and (max-height:590px){
+#game{top:41dvh;width:96%;padding-block:.6vh}
+#game .axis{margin:0}#game .axis svg{max-height:19dvh}
+#game .instruction{font-size:4dvh;margin:0}
+#game .feedback,#game .bar{font-size:3.1dvh;margin:0}
+#game .response-form{font-size:3.6dvh}
+#pad button{height:10dvh;font-size:6dvh}
+#game .after{position:static;margin:0}
+#game:has(.correct) #response-form{display:none}
+}
