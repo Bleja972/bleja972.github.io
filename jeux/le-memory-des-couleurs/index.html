@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta name="description" content="Mémorise les couleurs de la pagode en 10 secondes, puis rallume les étages dans le bon ordre. Relève huit défis de mémoire visuelle, de 3 à 10 couleurs."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/le-memory-des-couleurs.webp"><link rel="canonical" href="https://bleja972.github.io/jeux/le-memory-des-couleurs/"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><link rel="preload" as="image" href="sky.webp"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le Memory des couleurs</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:white;background:#030a1c;font:600 clamp(14px,2.1vh,23px) Arial,sans-serif;overflow:hidden}main{height:100dvh;position:relative;overflow:hidden;background:linear-gradient(#010819aa,transparent 23%,transparent 68%,#00091af5),url(sky.webp) center center/cover;--w:min(24vw,34vh);--h:56%;--bottom:21%}
+*{box-sizing:border-box}body{margin:0;color:white;background:#030a1c;font:600 clamp(14px,2.1vh,23px) Arial,sans-serif;overflow:hidden}main{height:100dvh;position:relative;overflow:hidden;background:linear-gradient(#010819aa,transparent 23%,transparent 68%,#00091af5),url(nuit.webp) center center/cover;--w:min(24vw,34vh);--h:56%;--bottom:21%}
 header,nav,footer,#keys,.row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,18px)}
 header{justify-content:space-between;padding:2.5vh 3vw;position:relative;z-index:3}
 h1{font:italic 1000 clamp(23px,3vw,60px)/1 Arial;letter-spacing:-.05em;margin:0;text-shadow:0 3px #884800,0 0 20px #ffac0066;color:#ffdf49}h1 i{color:white;text-shadow:0 3px #365585}
@@ -53,7 +53,7 @@ main{--h:66%;--bottom:16%;--w:min(30vw,47vh);background-position:center;backgrou
 #tower .floor{width:calc(100% - var(--i)*3%);flex-shrink:0;isolation:isolate}
 #tower .floor:before{right:auto;left:calc((100% - var(--w))/2 - 1.8em);color:#fff1b1;background:#180e14ed;border-color:#c69045;top:34%}
 #tower .floor:after{display:block;position:absolute;inset:0;width:100%;height:100%;background:url(level.webp) center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;z-index:0}
-.windows{position:absolute;left:16%;right:16%;top:48%;bottom:12%;z-index:1;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 11%,#351909ac 11% 12.5%),linear-gradient(#0002,transparent 35%,#fff3 88%,#0002),var(--c);box-shadow:0 0 10px var(--c),inset 0 0 4px #fff9;border-block:1px solid #ffc96f}
+
 .lit .windows{opacity:1}
 #tower .roof{width:78%;left:11%;bottom:96%;height:24%;background:url(crown.webp) center/100% 100% no-repeat;box-shadow:none;border:0;z-index:2}
 .roof i{display:none}
@@ -66,7 +66,7 @@ h1 em,small{color:#ffe7aa}
 @keyframes rise{0%{opacity:0}10%,80%{opacity:1}28%{transform:translate(1vw,-32vh) rotate(6deg)}60%{transform:translate(-1vw,-68vh) rotate(-5deg)}100%{opacity:0;transform:translate(2vw,-115vh)}}
 @media(max-aspect-ratio:1/1){main{--h:49%;--bottom:21%;--w:min(63vw,36vh)}#info{left:35%;width:65%}aside{left:83%;width:25%}#info,aside{top:14%}.wish{font-size:9px}}
 #tower .roof{height:15%;bottom:98%;width:81%;left:9.5%}
-.windows{left:5%;right:5%;top:51%;bottom:20%;background:repeating-linear-gradient(90deg,transparent 0 12%,#602317 12% 13%,transparent 13% 14.28%),repeating-linear-gradient(90deg,transparent 0 3%,#31121a88 3% 3.4%),var(--c)}
+
 #tower .base{width:93%;left:3.5%}
 @media(max-aspect-ratio:1/1){main{background-size:120% 75%;background-position:55% 78%;background-repeat:no-repeat}main:before{content:'';position:absolute;inset:0;background:linear-gradient(#050c1f 19.5%,transparent 23% 87%,#030a1c 94%);pointer-events:none}#tower .roof{height:12%}}
 .roof:before{display:none}
@@ -97,8 +97,12 @@ h1 em,small{color:#ffe7aa}
 .rotor:before{background:#ffdf92;box-shadow:0 0 6px 3px #ffae13}
 .flight{top:20%;width:min(30vw,51vh)}.flight.return{top:64%;width:min(25vw,40vh)}
 @media(max-aspect-ratio:1/1){.flight{width:44vw;top:31%;animation-delay:-5s}.flight.return{width:40vw;top:61%;animation-delay:-6s}}
+.windows{position:absolute;left:5%;right:5%;top:48%;bottom:18%;z-index:1;background:linear-gradient(180deg,#0002,transparent 30%,#fff3 88%,#0001),#111625;border-block:1px solid #dea348;border-radius:4%}
+.lit .windows{background:linear-gradient(180deg,#0002,transparent 30%,#fff3 88%,#0001),var(--c);box-shadow:0 0 10px var(--c),inset 0 0 4px #fff9}
+#dragon{position:absolute;width:50%;height:auto;left:51%;top:3%;pointer-events:none}
+@media(max-aspect-ratio:1/1){#dragon{width:63%;left:54%;top:18%}}
 </style>
-</head><body><main><canvas aria-hidden="true" width="1600" height="250" id="water"></canvas><div aria-hidden="true" class="flight "><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><div aria-hidden="true" class="flight return"><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><header><h1><i>LE</i> MEMORY <em>DES COULEURS</em></h1><nav>
+<main><canvas id="dragon" width="1200" height="820" aria-hidden="true"></canvas><canvas aria-hidden="true" width="1600" height="250" id="water"></canvas><div aria-hidden="true" class="flight "><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><div aria-hidden="true" class="flight return"><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><header><h1><i>LE</i> MEMORY <em>DES COULEURS</em></h1><nav>
 <button id="sound" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
 <button id="scores" aria-label="Classement"><svg viewBox="0 0 24 24" style="color:#ffdc49"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 1h10"/></svg><span>Scores</span></button>
 <button id="full" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav></header>
@@ -167,6 +171,38 @@ function waves(now){
  ctx.restore();
 }
 img.onload=()=>{function start(){cancelAnimationFrame(frame);ctx.clearRect(0,0,canal.width,canal.height);if(!motion.matches)frame=requestAnimationFrame(waves)}start();motion.addEventListener?.('change',start)};
-img.src='sky.webp';
+img.src='nuit.webp';
+})();
+</script><script>(()=>{
+const canvas=document.querySelector('#dragon'),ctx=canvas.getContext('2d'),dragon=new Image(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let last=-100,frame,clock=0;
+function draw(t){
+ if(!reduce.matches)frame=requestAnimationFrame(draw);
+ if(t-last<32)return;
+ last=t;let u=reduce.matches?0:(t-clock)/1000;
+ ctx.clearRect(0,0,1200,820);
+ let x=370+45*Math.cos(u*.78),y=100+38*Math.sin(1.6*u),a=.065*Math.sin(u*1.6+.5);
+ ctx.save();ctx.translate(x,y);ctx.rotate(a);
+ let w=760,h=w*dragon.height/dragon.width;
+ ctx.drawImage(dragon,0,0,w,h);
+ ctx.translate(w*.116,h*.54);
+ let cycle=(u+0.15)%5.2;
+ if(cycle<2.35&&!reduce.matches){
+ const strength=Math.min(1,cycle*2.6,(2.35-cycle)*2);
+ ctx.rotate(-.53);ctx.globalCompositeOperation='lighter';
+ let gl=ctx.createRadialGradient(0,0,0,0,0,90);gl.addColorStop(0,'#ffb32da0');gl.addColorStop(1,'#ff540000');ctx.fillStyle=gl;ctx.fillRect(-90,-90,180,180);
+ for(let i=0;i<97;i++){
+ let k=((u*1.65+i*.618)%1),d=k*strength;
+ let px=-268*d,py=(Math.sin(27*i+u*5)*45+Math.sin(d*11-u*10)*18)*d-20*d*d;
+ let r=(10+45*d)*(.85+.26*Math.cos(i*25))*(1-k**4)*strength+.01;
+ let g=ctx.createRadialGradient(px,py,0,px,py,r);
+ g.addColorStop(0,k<.45?'#fff092a0':'#ff66047a');g.addColorStop(.42,k<.55?'#ff600760':'#e62f0139');g.addColorStop(1,'#f91c0000');ctx.fillStyle=g;ctx.fillRect(px-r,py-r,r*2,r*2);
+ if(i%3===0){ctx.fillStyle='#ffcb53';ctx.fillRect(px*1.14,py*1.55,5,2)}
+ }
+ }
+ ctx.restore()
+}
+function run(){cancelAnimationFrame(frame);last=-100;clock=performance.now();frame=requestAnimationFrame(draw)}
+dragon.onload=run;dragon.src='long.webp';reduce.addEventListener?.('change',run);
 })();
 </script></body></html>
