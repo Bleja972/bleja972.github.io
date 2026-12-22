@@ -272,13 +272,12 @@ resize();window.addEventListener('resize',resize);
 function avanceYole(){stepStart=performance.now();$('steps').textContent=index+' / 20';dots.forEach((d,i)=>d.classList.toggle('done',i<index))}
 function fleet(){
  for(let hue of [218,92,300,-1,167,0]){
- let src=hue===-1?second:boat,a=document.createElement('canvas');a.width=hue?510:src.width;a.height=Math.round(src.height*a.width/src.width);let g=a.getContext('2d');g.drawImage(src,0,0,a.width,a.height);
- if(hue>0){let img=g.getImageData(0,0,a.width,a.height),p=img.data;let rgb=[0,240,120].map(v=>Math.max(0,Math.min(1,Math.abs(((v+hue)%360)/60-3)-1)));
- for(let j=0;j<p.length;j+=4){if(j<p.length*.78&&p[j]>p[j+1]*1.45&&p[j]>p[j+2]*1.4&&p[j]>90){let min=Math.min(p[j+1],p[j+2]),d=p[j]-min;for(let k=0;k<3;k++)p[j+k]=min+d*rgb[k]}}g.putImageData(img,0,0)}
+ let src=(hue===-1&&second.naturalWidth)||!boat.naturalWidth?second:boat,a=document.createElement('canvas');a.width=hue?510:src.width;a.height=Math.round(src.height*a.width/src.width);let g=a.getContext('2d');g.drawImage(src,0,0,a.width,a.height);
+ if(hue>0 && 'filter' in g){g.clearRect(0,0,a.width,a.height);g.filter='hue-rotate('+hue+'deg)';g.drawImage(src,0,0,a.width,a.height)}
  boats.push(a)}
 }
 function draw(ms){
- requestAnimationFrame(draw);if(!ocean.naturalWidth||!boat.naturalWidth||!second.naturalWidth||document.hidden||ms-last<24)return;last=ms;if(!boats.length)fleet();
+ requestAnimationFrame(draw);if(!ocean.naturalWidth||(!boat.naturalWidth&&!second.naturalWidth)||document.hidden||ms-last<24)return;last=ms;if(!boats.length||prev!==boat.naturalWidth+second.naturalWidth){boats=[];fleet();prev=boat.naturalWidth+second.naturalWidth}
  let t=motion.matches?0:ms*.001,p=Math.min(1,(ms-stepStart)/560),n=index?index-1+p*(2-p):0,boost=index?1-p:0;
  c.drawImage(ocean,0,0,w,H);
  if(mob)c.drawImage(ocean,0,ocean.height*.68,ocean.width,ocean.height*.32,0,H-1,w,h-H+1);
