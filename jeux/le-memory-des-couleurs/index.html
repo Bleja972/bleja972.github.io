@@ -100,7 +100,7 @@ h1 em,small{color:#ffe7aa}
 .windows{position:absolute;left:5%;right:5%;top:48%;bottom:18%;z-index:1;background:linear-gradient(180deg,#0002,transparent 30%,#fff3 88%,#0001),#111625;border-block:1px solid #dea348;border-radius:4%}
 .lit .windows{background:linear-gradient(180deg,#0002,transparent 30%,#fff3 88%,#0001),var(--c);box-shadow:0 0 10px var(--c),inset 0 0 4px #fff9}
 #dragon{position:absolute;width:50%;height:auto;left:51%;top:3%;pointer-events:none}
-@media(max-aspect-ratio:1/1){#dragon{width:63%;left:54%;top:18%}}
+@media(max-aspect-ratio:1/1){#dragon{width:48%;left:52%;top:19%}}
 </style>
 <main><canvas id="dragon" width="1200" height="820" aria-hidden="true"></canvas><canvas aria-hidden="true" width="1600" height="250" id="water"></canvas><div aria-hidden="true" class="flight "><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><div aria-hidden="true" class="flight return"><div class="craft"><div class="body"><div class="jade"></div><i class="rotor"></i><i class="rotor right"></i></div></div></div><header><h1><i>LE</i> MEMORY <em>DES COULEURS</em></h1><nav>
 <button id="sound" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
@@ -181,11 +181,11 @@ function draw(t){
  if(t-last<32)return;
  last=t;let u=reduce.matches?0:(t-clock)/1000;
  ctx.clearRect(0,0,1200,820);
- let x=370+45*Math.cos(u*.78),y=100+38*Math.sin(1.6*u),a=.065*Math.sin(u*1.6+.5);
+ let x=347+35*Math.cos(u*.78),y=100+38*Math.sin(1.6*u),a=.065*Math.sin(u*1.6+.5);
  ctx.save();ctx.translate(x,y);ctx.rotate(a);
  let w=760,h=w*dragon.height/dragon.width;
  ctx.drawImage(dragon,0,0,w,h);
- ctx.translate(w*.116,h*.54);
+ ctx.translate(w*.123,h*.53);
  let cycle=(u+0.15)%5.2;
  if(cycle<2.35&&!reduce.matches){
  const strength=Math.min(1,cycle*2.6,(2.35-cycle)*2);
@@ -193,7 +193,7 @@ function draw(t){
  let gl=ctx.createRadialGradient(0,0,0,0,0,90);gl.addColorStop(0,'#ffb32da0');gl.addColorStop(1,'#ff540000');ctx.fillStyle=gl;ctx.fillRect(-90,-90,180,180);
  for(let i=0;i<97;i++){
  let k=((u*1.65+i*.618)%1),d=k*strength;
- let px=-268*d,py=(Math.sin(27*i+u*5)*45+Math.sin(d*11-u*10)*18)*d-20*d*d;
+ let px=-234*d,py=(Math.sin(27*i+u*5)*45+Math.sin(d*11-u*10)*18)*d-20*d*d;
  let r=(10+45*d)*(.85+.26*Math.cos(i*25))*(1-k**4)*strength+.01;
  let g=ctx.createRadialGradient(px,py,0,px,py,r);
  g.addColorStop(0,k<.45?'#fff092a0':'#ff66047a');g.addColorStop(.42,k<.55?'#ff600760':'#e62f0139');g.addColorStop(1,'#f91c0000');ctx.fillStyle=g;ctx.fillRect(px-r,py-r,r*2,r*2);
@@ -203,6 +203,6 @@ function draw(t){
  ctx.restore()
 }
 function run(){cancelAnimationFrame(frame);last=-100;clock=performance.now();frame=requestAnimationFrame(draw)}
-dragon.onload=run;dragon.src='long.webp';reduce.addEventListener?.('change',run);
+dragon.onload=run;dragon.src='dragon-imperial.webp';reduce.addEventListener?.('change',run);
 })();
 </script></body></html>
