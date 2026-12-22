@@ -1,37 +1,159 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rectas numéricas del T-Rex CE1 – Cinco niveles</title>
-<meta name="description" content="Practica la lectura de rectas numéricas con cinco niveles de dificultad y saltos de 1, 2, 5, 10 y 100.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://bleja972.github.io/es/games/droite-numerique-t-rex-ce1/">
-
-
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Las rectas numéricas del T-Rex — CE1">
-<meta property="og:description" content="Cinco niveles de rectas numéricas con saltos de 1, 2, 5, 10 y 100.">
-<meta property="og:url" content="https://bleja972.github.io/es/games/droite-numerique-t-rex-ce1/">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font:16px/1.4 system-ui,Arial,sans-serif;background:#082c3e;color:#fff}
-header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;background:#062d45;border-bottom:2px solid #70e5d4}
-h1{font-size:clamp(15px,2.6vw,21px);margin:0}
-nav{display:flex;flex-wrap:wrap;gap:9px}
-nav a{color:#0b3750;text-decoration:none;padding:7px 12px;background:#d5fff4;border-radius:11px;box-shadow:0 3px 0 #50baa9;font-weight:750}
-nav a[lang=fr]{background:#ffe5b0;box-shadow:0 3px 0 #b9904c}
-nav a:focus-visible{outline:3px solid #ffc537;outline-offset:3px}
-main{height:calc(100dvh - 69px);min-height:420px}
-iframe{display:block;width:100%;height:100%;border:0;background:#f5fbfe}
-#translation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){header{padding:6px 9px}h1{width:100%;font-size:15px}nav a{padding:5px 8px;font-size:13px}main{height:calc(100dvh - 92px);min-height:400px}}
-</style>
-<script defer src="/assets/traducciones/numeracion-mental-es.js?v=20261117"></script>
-<link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/droite-numerique-t-rex-ce1/">
-<link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/t-rex-number-lines-ce1/">
-<link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/droite-numerique-t-rex-ce1/">
-<link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/droite-numerique-t-rex-ce1/">
-<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head><body>
-<header><h1>🇪🇸 Las rectas numéricas del T-Rex — CE1</h1><nav aria-label="Idiomas y navegación"><a href="/es/">Juegos en español</a><a href="https://bleja972.github.io/jeux/droite-numerique-t-rex-ce1/" lang="fr">🇫🇷 Version française</a></nav></header>
-<p id="translation-status" aria-live="polite">Cargando el juego en español.</p>
-<main><iframe id="translated-game" title="Las rectas numéricas del T-Rex — CE1 — juego interactivo" src="/jeux/droite-numerique-t-rex-ce1/" loading="eager" allow="fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
-</body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rectas numéricas del T-Rex – 2.º de Primaria</title><meta name="description" content="Practica la lectura de rectas numéricas con cinco niveles de dificultad y saltos de 1, 2, 5, 10 y 100."><link rel="canonical" href="https://bleja972.github.io/es/games/droite-numerique-t-rex-ce1/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/droite-numerique-t-rex-ce1/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/t-rex-number-lines-ce1/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/droite-numerique-t-rex-ce1/"><link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/droite-numerique-t-rex-ce1/"><meta property="og:image" content="https://bleja972.github.io/assets/seo-images/es/las-rectas-numericas-del-t-rex-segundo-primaria-gameplay.webp"><link rel="stylesheet" href="/jeux/droite-numerique-t-rex-ce1/vallee.css?v=pave1"><style>@media(max-width:600px){header,nav{gap:4px}header{font-size:clamp(9px,2.7vw,13px)}header a,nav button{padding:.55em .4em}h1{font-size:6.7vw}#game .bar{font-size:10px}}@media(max-height:500px){#game .after{position:static}}</style></head>
+<body><div id="valley" aria-hidden="true"><canvas id="life"></canvas></div>
+<header><a href="/es/nivel/ce1/number-sense/" target="_top">‹ 2.º de Primaria</a><nav><button id="home" class="hidden">Niveles</button><button id="sound" aria-pressed="true">Con sonido</button><button id="animation" aria-pressed="false">Pausa</button><button id="full">Pantalla completa</button></nav></header>
+<main><section id="menu"><h1>Rectas numéricas del T-Rex</h1><div class="select"><h2>Elige un nivel</h2><div class="levels"><button class="level" data-level="0"><span>Nivel 1</span><b>De 1 en 1</b><small>Hasta 100</small></button><button class="level" data-level="1"><span>Nivel 2</span><b>De 2 en 2</b><small>Hasta 200</small></button><button class="level" data-level="2"><span>Nivel 3</span><b>De 5 en 5</b><small>Hasta 500</small></button><button class="level" data-level="3"><span>Nivel 4</span><b>De 10 en 10</b><small>Hasta 1000</small></button><button class="level" data-level="4"><span>Nivel 5</span><b>De 100 en 100</b><small>Hasta 1000</small></button><button class="level" id="all"><span>Recorrido completo</span><b>Los 5 niveles</b><small>50 retos variados</small></button></div></div></section><section id="game" class="hidden"><div class="bar"><span class="stat" id="counter"></span><div class="dots" id="dots" aria-hidden="true"></div><span class="stat">Aciertos al primer intento: <b id="score">0</b></span></div><div class="board"><h2 class="instruction">¿Qué número señala la flecha?</h2><div class="axis" id="axis"></div></div><div id="response-form" class="response-form"><label for="response">Tu respuesta</label><div class="response-row"><input id="response" type="text" inputmode="none" pattern="[0-9]*" autocomplete="off" maxlength="4" aria-describedby="feedback"><button id="validate" type="button">Comprobar ✓</button></div></div><p class="feedback" id="feedback" role="status">Escribe tu respuesta y pulsa Comprobar.</p><div class="after"><button id="next" class="next hidden">Siguiente reto →</button></div><div id="pad" role="group" aria-label="Teclado numérico"><button type="button" style="--pos:0% 0%" >1</button><button type="button" style="--pos:8% 100%" >2</button><button type="button" style="--pos:90% 0%" >3</button><button type="button" style="--pos:100% 100%" >4</button><button type="button" style="--pos:4% 0%" >5</button><button type="button" style="--pos:94% 100%" >6</button><button type="button" style="--pos:12% 0%" >7</button><button type="button" style="--pos:98% 100%" >8</button><button type="button" style="--pos:1% 0%" >9</button><button type="button" style="--pos:87% 100%" >0</button><button type="button" style="--pos:9% 0%" aria-label="Borrar la última cifra">⌫</button><button type="button" style="--pos:100% 100%" aria-label="Borrar todo">C</button></div></section><section id="result" class="hidden"><div class="resultpanel"><h2>¡Aventura superada!</h2><div class="percent" id="percent"></div><p id="summary" class="summary"></p><p>Has encontrado todas las respuestas. ¡Vuelve a jugar para mejorar!</p><div class="actions"><button class="replay" id="again">Volver a jugar</button><button class="homebtn" id="choose">Elegir un nivel</button></div></div><div class="tablewrap"><table><thead><tr><th>Reto</th><th>Número buscado</th><th>Resultado</th></tr></thead><tbody id="review"></tbody></table></div></section></main><script>
+'use strict';const LEVELS=[{step:1,max:100},{step:2,max:200},{step:5,max:500},{step:10,max:1000},{step:100,max:1000}];
+function makeQuestions(level){const cfg=LEVELS[level],step=cfg.step,count=step===100?8:12,result=[];let seen=new Set();while(result.length<10){const maxStart=cfg.max-count*step;let start=Math.floor(Math.random()*(Math.floor(maxStart/step)+1))*step;if(level>0&&level<4&&result.length>=5&&start+count*step+1<=cfg.max)start++;const pos=1+Math.floor(Math.random()*(count-1));if(pos===Math.floor(count/2))continue;const target=start+pos*step,key=start+':'+target;if(seen.has(key))continue;seen.add(key);result.push({series:level,step,count,start,target,labels:[start,start+Math.floor(count/2)*step,start+count*step],choices:shuffle([target-step,target,target+step])})}return result}
+const $=id=>document.getElementById(id);let questions=[],index=0,attempts=0,rows=[],selectedLevel=0,locked=false,helpUsed=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.body.dataset.view=id;for(let n of ['menu','game','result'])$(n).classList.toggle('hidden',id!==n);$('home').classList.toggle('hidden',id==='menu')}
+let firstPlay=true;
+function enterGameScreen(){
+ if(document.fullscreenEnabled&&!document.fullscreenElement)
+ document.documentElement.requestFullscreen().catch(()=>{});
+}
+if(navigator.userActivation?.isActive)enterGameScreen();
+$('pad').onclick=e=>{
+ const b=e.target.closest('button'),r=$('response');if(!b||locked)return;
+ const key=b.textContent;
+ if(key==='C')r.value='';
+ else if(key==='⌫')r.value=r.value.slice(0,-1);
+ else r.value=((r.classList.contains('wrong')?'':r.value)+key).slice(0,4);
+ r.classList.remove('wrong');r.removeAttribute('aria-invalid');
+ $('feedback').classList.remove('error');$('feedback').textContent='Escribe tu respuesta y pulsa Comprobar.';
+ r.focus({preventScroll:true});r.setSelectionRange(r.value.length,r.value.length)
+};
+function start(level){
+ if(firstPlay)enterGameScreen();
+ firstPlay=false;callDino('start');selectedLevel=level;questions=shuffle((level==='all'?LEVELS.flatMap((_,i)=>makeQuestions(i)):makeQuestions(level)));index=0;rows=[];show('game');render();window.scrollTo({top:0,behavior:'instant'})}
+function axisSVG(q){const x=n=>55+(n-q.start)*890/(q.count*q.step);let ticks='';for(let i=0;i<=q.count;i++){let n=q.start+i*q.step,big=q.labels.includes(n),xp=x(n);ticks+=`<line x1="${xp}" x2="${xp}" y1="${big?112:130}" y2="151" stroke="#65ff86" stroke-width="${big?5:3}"/>`;if(big)ticks+=`<text x="${xp}" y="97" text-anchor="middle" font-size="40" font-weight="bold" fill="#ecffb6">${n}</text>`}let xp=x(q.target);return `<svg viewBox="0 0 1000 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recta numérica. Referencias: ${q.labels.join(', ')}. ¿Qué número señala la flecha?"><path d="M29 151H975l-14-9m14 9-14 9" stroke="#65ff86" stroke-width="4" fill="none"/>${ticks}<path d="M${xp} 20V128m-11-14 11 14 11-14" stroke="#ff993d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xp}" cy="151" r="5" fill="#ff993d"/></svg>`}
+function render(){locked=false;attempts=0;helpUsed=false;const q=questions[index];$('axis').innerHTML=axisSVG(q);$('counter').textContent=`Reto ${index+1} / ${questions.length}`;$('score').textContent=rows.filter(r=>r.first).length;$('dots').innerHTML=questions.map((_,i)=>`<span class="dot ${i===index?'current':i<index?(rows[i].first?'done':'retry'):''}"></span>`).join('');$('feedback').textContent='Escribe tu respuesta y pulsa Comprobar.';$('feedback').classList.remove('error');$('next').classList.add('hidden');$('next').textContent=index===questions.length-1?'Ver mi resultado →':'Siguiente reto →';$('response').value='';$('response').disabled=false;$('validate').disabled=false;$('response').classList.remove('wrong','correct');$('response').removeAttribute('aria-invalid');if(matchMedia('(pointer:fine)').matches)$('response').focus()}
+function answer(value,button){if(locked)return;attempts++;if(value!==questions[index].target){callDino('miss');button.classList.add('wrong');button.setAttribute('aria-invalid','true');button.focus();button.select();$('feedback').textContent='¡Inténtalo de nuevo!';$('feedback').classList.add('error');return}locked=true;callDino("win");button.classList.remove('wrong');button.classList.add('correct');button.removeAttribute('aria-invalid');rows.push({target:value,first:attempts===1,attempts,help:helpUsed});$('score').textContent=rows.filter(r=>r.first).length;$('feedback').textContent='¡Muy bien! La flecha señala el '+value+'.';$('feedback').classList.remove('error');$('response').disabled=true;$('validate').disabled=true;$('next').classList.remove('hidden');$('next').scrollIntoView({behavior:'smooth',block:'nearest'});if(matchMedia('(pointer:fine)').matches)$('next').focus()}
+function validateResponse(){if(locked)return;const value=$('response').value.trim();if(!/^[0-9]+$/.test(value)){$('feedback').textContent='Escribe un número primero.';$('feedback').classList.add('error');$('response').setAttribute('aria-invalid','true');$('response').focus();return}answer(Number(value),$('response'))}
+$('validate').addEventListener('click',validateResponse);
+$('response').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();validateResponse()}});
+$('next').onclick=()=>{if(!locked)return;index++;if(index<questions.length)render();else finish()};
+function finish(){callDino('end');show('result');let good=rows.filter(r=>r.first).length;$('percent').textContent=Math.round(good/rows.length*100)+' %';$('summary').textContent=`Aciertos al primer intento: ${good} de ${rows.length}`;$('review').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.target}</td><td>${r.first?'✓ Al primer intento':'✓ Intentos: '+r.attempts+''}</td></tr>`).join('');window.scrollTo({top:0,behavior:'instant'})}
+$('animation').onclick=()=>{const paused=document.body.classList.toggle('paused');$('animation').setAttribute('aria-pressed',String(paused));$('animation').textContent=paused?'Reanudar':'Pausa'};function home(){show('menu')}$('home').onclick=home;$('choose').onclick=home;$('again').onclick=()=>start(selectedLevel);$('all').onclick=()=>start('all');document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(+b.dataset.level));
+</script><script defer src="/assets/statistiques.js"></script><script>(function(){var skip=false;try{skip=window.parent!==window&&window.parent.location.origin===location.origin&&window.parent.document.documentElement.hasAttribute("data-gc-zh-wrapper");}catch(e){}if(!skip){var s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://lesjeuxdemathsetdefrancais.goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s);}})();</script><script>let callDino;
+(()=>{
+const cv=$('life'),g=cv.getContext('2d'),imgs={},pi=Math.PI;
+let W,H,t=0,last=0,roar=-10,celebrate=-10,view='',frozen=false;
+for(const f of ['rex','tri','vol','vallee']){let im=imgs[f]=new Image();im.onload=()=>{frozen=false};im.src='/jeux/droite-numerique-t-rex-ce1/'+f+'.webp'}
+function resize(){let k=Math.min(devicePixelRatio,1900/innerWidth,1500/innerHeight);W=cv.width=Math.round(k*innerWidth);H=cv.height=Math.round(k*innerHeight);frozen=false}
+addEventListener('resize',resize);resize();
+const drops=Array.from({length:165},()=>[Math.random(),Math.random(),Math.random()]);
+function waterfall(){
+ g.save();g.beginPath();g.moveTo(159,239);g.lineTo(191,247);g.lineTo(210,431);g.lineTo(159,412);g.closePath();g.clip();
+ let bg=imgs.vallee;
+ if(bg.naturalWidth)for(let y=244;y<425;y+=3){
+ let k=(y-244)/182,dy=2*Math.sin(y*.19-t*12)+1.4*Math.cos(y*.3-t*15);
+ g.drawImage(bg,154,y+dy,64,3,154+Math.sin(y*.27-t*11)*k,y,64,3.2)}
+ g.globalCompositeOperation='screen';
+ for(let [a,b,c] of drops){
+ let u=(a+t*(.58+.52*c))%1,k=u*(.32+.68*u),x=161+b*28+10*Math.sin(1.7*k)+(b-.5)*k*18,y=242+b*6+k*179;
+ g.strokeStyle='rgba(236,250,255,'+(.2+.55*c)*Math.sin(pi*u)+')';g.lineWidth=.6+1.6*c;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+.9,y+6,x+1+Math.sin(9*t+a*30)*k*2,y+7+15*k);g.stroke()
+ }
+ g.restore();g.save();g.globalCompositeOperation='screen';
+ for(let i=0;i<32;i++){
+ let [a,b,c]=drops[i],u=(a+t*(.17+c*.12))%1,x=187+u*(b*155-56),y=433-u*(20+42*c),r=9+u*39;
+ let mist=g.createRadialGradient(x,y,0,x,y,r);mist.addColorStop(0,'rgba(230,239,237,'+.19*Math.sin(u*pi)+')');mist.addColorStop(1,'rgba(235,245,245,0)');g.fillStyle=mist;g.fillRect(x-r,y-r,r*2,r*2)
+ }
+ for(let [a,b,c] of drops){let u=(a+t*1.35)%1;g.fillStyle='rgba(255,255,255,'+.54*(1-u)+')';g.fillRect(190+(b-.46)*u*93,422-4*u*(1-u)*30*c+17*u,1.8,2.1)}
+ g.restore()
+}
+const cuts=[[27,4,451,419,347],[478,224,538,188,336],[1085,233,430,298,327],[4,528,494,397,800],[471,695,556,233,780],[1028,692,508,331,780]];
+function air(){
+ if(!imgs.vol.naturalWidth)return;
+ for(let [species,phase,period,dir,depth,y] of [[0,.23,28,1,.135,.26],[0,.15,28,1,.085,.31],[1,.17,35,-1,.19,.285],[1,.04,35,-1,.08,.23]]){
+ let p=(t/period+phase)%1,a=(t+phase*12)%5,flap=a>2.7?1:[0,1,2,1][Math.floor(a*(species?4:6))%4], [x0,y0,w,h,body]=cuts[species*3+flap];
+ let x=((dir>0?p:1-p)*1.48-.24)*W,z=Math.min(W,H*2.35)*depth*(.94+.08*Math.sin(6.28*p)),yy=(y+.035*Math.sin(p*13+phase*36)+.012*Math.cos(2*t))*H;
+ if(W<H){z*=1.24;yy*=.83}
+ g.save();g.translate(x,yy);g.scale(dir,1);g.rotate(.085*Math.sin(1.1*t+phase*18));g.drawImage(imgs.vol,x0,y0,w,h,-z/2,(y0-body)*z/w,z,h*z/w);g.restore()
+ }
+}
+function creature(id,foot,scale,phase){
+ let im=imgs[id];if(!im.naturalWidth)return;
+ const rex=id==='rex',game=view==='game',sgn=rex?1:-1;
+ let cycle=(t+phase)%16,walk=cycle<3.4||cycle>12.6,step=cycle<3.4?cycle/3.4:cycle<12.6?1:1-(cycle-12.6)/3.4;
+ let width=Math.min(W*scale,H*(game?.485:.69));if(W<H)width=W*scale*1.14;
+ let xc=W*(rex?.238:.78)+sgn*(step-.5)*Math.min(.135*W,width*.45);
+ let f=walk?Math.floor(t*(rex?6:5))%9:rex?2:0;
+ if(rex&&t-roar<1.6)f=[3,4,5,5,5,4,3,2][Math.floor((t-roar)*5)]||2;
+ if(!rex&&t-celebrate<1.6)f=[0,3,5,7,8,7,5,3][Math.floor((t-celebrate)*5)]||0;
+ let bottom=(rex?[275,590,904]:[271,588,910])[Math.floor(f/3)],y=H*foot;
+ let sx=(f%3)*557,sy=bottom-265,sh=270,sw=556;
+ g.save();g.translate(xc,y);if(cycle>=8&&cycle<15.95)g.scale(-1,1);
+ let shad=g.createRadialGradient(0,0,0,0,0,width*.49);shad.addColorStop(0,'#1c1007bb');shad.addColorStop(.6,'#2615017a');shad.addColorStop(1,'#12090300');g.save();g.scale(1,.103);g.fillStyle=shad;g.fillRect(-width*.5,-width*.5,width,width);g.restore();
+ let height=sh/sw*width;
+ g.drawImage(im,sx,sy,sw,sh,-width/2,-265/270*height,width,height);g.restore()
+}
+function draw(){
+ g.clearRect(0,0,W,H);
+ let game=view==='game',short=W/H>1.7;
+ let skyHeight=game?(short&&innerHeight<=590?.59:.704):.91;
+ if(W<H)skyHeight=game?.61:.82;
+ let bw=W,bh=H*skyHeight;
+ if(imgs.vallee.naturalWidth){g.save();g.scale(bw/1672,bh/941);g.drawImage(imgs.vallee,0,0);waterfall();g.restore();
+ g.drawImage(imgs.vallee,0,812,1672,129,0,bh-1,W,H-bh+1);
+ let grad=g.createLinearGradient(0,bh*.76,0,bh+12);grad.addColorStop(0,'#130d0400');grad.addColorStop(.97,'#160e06ed');grad.addColorStop(1,'#160e06ed');g.fillStyle=grad;g.fillRect(0,bh*.76,W,H)}
+ air();
+ let ground=game?(short&&innerHeight<=590?.395:W<H?.423:.466):W<H?.503:.565;
+ creature('tri',ground-.013,.319,1.3);creature('rex',ground,.392,0)
+}
+function tick(now){
+ requestAnimationFrame(tick);if(document.hidden||now-last<42)return;
+ let paused=document.body.classList.contains('paused'),v=document.body.dataset.view||'menu';
+ if(!paused)t+=Math.min(.1,(now-last)/1000);last=now;
+ if(paused&&frozen&&v===view)return;
+ view=v;frozen=paused;draw()
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('animation').click();
+requestAnimationFrame(tick);
+const full=$('full');full.hidden=!document.fullscreenEnabled;full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa');
+let ac,master,noise,enabled=true,nextCall=0;
+function ready(){
+ if(!enabled||!window.AudioContext||document.hidden)return false;
+ if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return true}
+ ac=new AudioContext();master=ac.createGain();master.gain.value=.5;let limiter=ac.createDynamicsCompressor();master.connect(limiter).connect(ac.destination);
+ noise=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate);let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ let src=ac.createBufferSource(),bp=ac.createBiquadFilter(),v=ac.createGain();bp.type='lowpass';bp.frequency.value=1050;src.buffer=noise;src.loop=true;v.gain.value=.055;src.connect(bp).connect(v).connect(master);src.start();nextCall=ac.currentTime+9;return true
+}
+function note(freq,end,len,gain,delay=0,kind='sine',pan=0){
+ let st=ac.currentTime+delay,amp=ac.createGain(),p=ac.createStereoPanner(),o,filter;
+ p.pan.value=pan;
+ if(kind==='noise'){o=ac.createBufferSource();o.buffer=noise;filter=ac.createBiquadFilter();filter.type='bandpass';filter.Q.value=1.1;o.connect(filter)}
+ else{o=ac.createOscillator();o.type=kind;filter=o}
+ filter.frequency.setValueAtTime(freq,st);filter.frequency.exponentialRampToValueAtTime(end,st+len);amp.gain.setValueAtTime(.0001,st);amp.gain.linearRampToValueAtTime(gain,st+Math.min(.025,len*.13));amp.gain.exponentialRampToValueAtTime(.0001,st+len);filter.connect(amp).connect(p).connect(master);o.start(st);o.stop(st+len+.01)
+}
+function growl(big,dist=1){
+ const n=ac.currentTime,pitch=(big?48:79)*(.87+Math.random()*.24),len=big?1.92:1.04;
+ let mix=ac.createGain(),volume=ac.createGain(),p=ac.createStereoPanner();p.pan.value=big?-.34:.36;p.connect(master);volume.connect(p);
+ for(let ratio of [1,.512,1.018]){
+ let o=ac.createOscillator();o.type='sawtooth';
+ for(let [at,f] of [[0,.82],[.14,1.69],[.24,1.54],[.47,1.28],[.71,1.08],[1,.53]])o.frequency.exponentialRampToValueAtTime(f*pitch*ratio,n+at*len);
+ let vib=ac.createOscillator(),v=ac.createGain();vib.frequency.value=19+Math.random()*11;v.gain.value=pitch*.12*ratio;vib.connect(v).connect(o.frequency);vib.start(n);vib.stop(n+len);o.connect(mix);o.start(n);o.stop(n+len)
+ }
+ let rough=ac.createBufferSource(),g=ac.createGain();rough.buffer=noise;g.gain.value=.9;rough.connect(g).connect(mix);rough.start(n,.65);rough.stop(n+len);
+ for(let [hz,q,w] of [[125,2,.48],[345,3,.32],[760,4,.23],[1670,3,.07]]){
+ let bp=ac.createBiquadFilter(),weight=ac.createGain();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(hz*pitch/52,n);bp.frequency.exponentialRampToValueAtTime(hz*1.6*pitch/52,n+len*.22);bp.frequency.exponentialRampToValueAtTime(hz*.65,n+len);
+ weight.gain.value=w;mix.connect(bp).connect(weight).connect(volume)}
+ for(let [at,v] of [[0,.001],[.09,.22],[.17,.53],[.31,.37],[.49,.28],[.65,.32],[.78,.14],[1,.0001]])volume.gain.linearRampToValueAtTime(v*dist,n+at*len)
+ let echo=ac.createDelay(),decay=ac.createGain();echo.delayTime.value=.21;decay.gain.value=.18;volume.connect(echo).connect(decay).connect(master)
+}
+callDino=kind=>{
+ if(kind==='win')celebrate=t;if(kind==='start'||kind==='end')roar=t;
+ if(!ready())return;
+ if(kind==='start'||kind==='end')growl(true);
+ if(kind==='miss'){note(138,68,.44,.17,0,'triangle');note(580,126,.38,.16,0,'noise')}
+ if(kind==='win'){growl(false,.72);note(640,750,.38,.13,.06);note(960,990,.46,.12,.19)}
+ if(kind==='end')[330,494,660,988].forEach((f,i)=>note(f,f,.7,.13,.62+i*.17))
+};
+$('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'Con sonido':'Sin sonido';$('sound').setAttribute('aria-pressed',String(enabled));if(enabled)callDino('start');else ac?.suspend()};
+setInterval(()=>{if(!enabled||!ac||document.hidden||ac.state!=='running'||document.body.classList.contains('paused'))return;
+ if(ac.currentTime>nextCall){nextCall=ac.currentTime+11+Math.random()*10;roar=t;growl(true,.42)}
+ if(t%16<3.4||t%16>12.6){note(88,31,.38,.16,0,'sine',-.3);note(310,73,.27,.25,0,'noise',-.35)}
+},730);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else if(enabled&&ac)ready()})
+})();</script></body></html>
