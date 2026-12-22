@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if (["/jeux/le-memory-des-couleurs/","/en/games/colour-memory/","/es/games/memoria-de-colores/","/zh/games/le-memory-des-couleurs/"].includes(href)) return href;
   if (id === 'jeu-102' && language === 'fr') {
     const grade = selectedLevel || new URLSearchParams(location.search).get('niveau');
     return '/jeux/crabes-des-salines/?' + new URLSearchParams({ niveau: ['CP','CE1','CE2'].includes(grade) ? grade : 'CE1', v: 'fc7e345c' });
