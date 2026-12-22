@@ -64,7 +64,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(30px,7vw,46px)}
   <div class="card">
     <div class="hero">1️⃣ 2️⃣ 3️⃣ ➡️</div>
     <p class="intro">找规律，填出缺少的数。注意，有的数列越来越大，有的越来越小！</p>
-    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="我姓我的名字" autocomplete="off" autocapitalize="words" spellcheck="false">
+    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="请输入昵称" autocomplete="off" autocapitalize="words" spellcheck="false">
     <div class="levels">
       <button class="levelBtn selected" data-level="1">第1关</button>
       <button class="levelBtn" data-level="2">第2关</button>
@@ -89,7 +89,7 @@ h1{margin:4px 0 0;color:var(--blue);font-size:clamp(30px,7vw,46px)}
     <div class="sequenceWrap"><div id="sequence" class="sequence"></div></div>
     <div class="answerArea">
       <input id="answer" class="answer" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="?">
-      <div class="smallHelp">写失踪的号码。</div>
+      <div class="smallHelp">填入缺少的数。</div>
     </div>
     <div id="hintBox" class="hintBox"></div>
     <div class="actions">
@@ -213,13 +213,13 @@ function startGame(){
 }
 $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
-  $("hintBox").textContent="比較相邻的兩個數字: 找出序列每次增减多少。";
+  $("hintBox").textContent="比较相邻的两个数，找出每次增加或减少多少。";
   $("hintBox").style.display="block";
 });
 $("checkBtn").addEventListener("click",()=>{
   if(locked)return;
   const val=$("answer").value.trim();
-  if(val===""){$("feedback").textContent="寫一個數字先。";return}
+  if(val===""){$("feedback").textContent="请先填一个数。";return}
   locked=true;
   const ok=Number(val)===correctAnswer;
   const slot=$("missingSlot");slot.textContent=correctAnswer;

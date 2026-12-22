@@ -129,7 +129,7 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
   <div class="panel">
     <p class="intro">算一算，只写出得数。</p>
     <div class="exampleBox"><strong>示例:</strong> 3 + 50 + 200 = 253</div>
-    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="我姓我的名字" autocomplete="off">
+    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="请输入昵称" autocomplete="off">
     <div class="levels">
       <button class="levelBtn selected" data-level="1">第1关</button>
       <button class="levelBtn" data-level="2">第2关</button>
@@ -311,7 +311,7 @@ function startGame(){
 $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
   $("hintBox").textContent=
-    "术语可以按顺序排列。找到数以百计的 几十个和几个 然后建立数字";
+    "加数的顺序可以改变。找出几个百、几个十和几个一，再写出这个数。";
   $("hintBox").style.display="block";
 });
 
@@ -329,7 +329,7 @@ $("checkBtn").addEventListener("click",()=>{
 
   if(ok){
     score++;streak++;
-    $("feedback").textContent="干得不错!号码是 "+current.n+".";
+    $("feedback").textContent="答对了！这个数是 "+current.n+".";
     beep(720,.12);
   }else{
     streak=0;
@@ -354,7 +354,7 @@ function finish(){
   $("endText").textContent=player+",您完成了 "+score+" 数字建筑任务"+(score>1?"s":"")+" 10个中";
   if(score===10){
     $("stars").textContent="⭐⭐⭐";
-    $("endTitle").textContent="数字建筑冠军!";
+    $("endTitle").textContent="数的组成小能手!";
   }else if(score>=7){
     $("stars").textContent="⭐⭐";
     $("endTitle").textContent="干得不错!";

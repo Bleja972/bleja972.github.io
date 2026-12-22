@@ -419,12 +419,12 @@ body{background:#f3f6fa}button,input,textarea{font:inherit}button,input,textarea
 const $=x=>document.getElementById(x), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 let answered=false;
 let mode='mn1',i=0,score=0,current=null,evalSkills=[];
-const names={mn1:"MN1 数",mn2:"MN2 比较",mn3:"MN3 MN3 • 命令",mn4:"MN4 读/写",mn5:"MN5 插口",mn6:"MN6 计算",mn7:"MN7 • 复合/分区",mn8:"MN8 平均/奇数",mn9:"MN9 序列"};
+const names={mn1:"数一数",mn2:"比较两个数",mn3:"给数排序",mn4:"读数和写数",mn5:"听写数字",mn6:"按规律数数",mn7:"数的组成与分解",mn8:"偶数和奇数",mn9:"找规律填数"};
 const one=["零","一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六"];
 function two(n){return enNumber(n)}
 function fr(n){return enNumber(n)}
 function norm(s){
-  return String(s).toLowerCase().normalize("NFDNFD 国民国防军")
+  return String(s).toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g,'')
     .replace(/[’']/g,'-')
     .replace(/\s*-\s*/g,'-')
@@ -467,7 +467,7 @@ function mn2(){
   const [a,b]=pairs[i % pairs.length];
   const ans=Math.max(a,b);
   return{
-    t:"单击更大的数字。",
+    t:"点击较大的数。",
     h:fritzHTML(a,b),
     s:()=>{
       document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{
@@ -705,7 +705,7 @@ function mn8(){
           ${pairUnitRows(n)}
           <div class="parityButtons">
             <button data-v="even">${n} 是偶数</button>
-            <button data-v="odd">${n} 奇数</button>
+            <button data-v="odd">${n} 是奇数</button>
           </div>
         </div>
       </div>`,
@@ -717,12 +717,12 @@ function mn8(){
       });
     },
     c:()=>current.sel===ans,
-    a:ans
+    a:ans==="even"?"偶数":"奇数"
   }
 }
-function mn9(){let step=[2,3,5,10][rnd(0,3)],start=rnd(100,700),vals=Array.from({length:8},(_,k)=>start+k*step),bl=[0,3,4,7];return{t:"看看顺序 完成它。",h:`<div class="seq">${vals.map((v,k)=>bl.includes(k)?`<input class="smallin" data-a="${v}" inputmode="numeric">`:`<div class="slot">${v}</div>`).join('')}</div>`,c:()=>[...document.querySelectorAll('[data-a]')].every(x=>+x.value===+x.dataset.a),a:bl.map(k=>vals[k]).join(', ')}}
+function mn9(){let step=[2,3,5,10][rnd(0,3)],start=rnd(100,700),vals=Array.from({length:8},(_,k)=>start+k*step),bl=[0,3,4,7];return{t:"观察数列，找规律填空。",h:`<div class="seq">${vals.map((v,k)=>bl.includes(k)?`<input class="smallin" data-a="${v}" inputmode="numeric">`:`<div class="slot">${v}</div>`).join('')}</div>`,c:()=>[...document.querySelectorAll('[data-a]')].every(x=>+x.value===+x.dataset.a),a:bl.map(k=>vals[k]).join(', ')}}
 const gen={mn1,mn2,mn3,mn4,mn5,mn6,mn7,mn8,mn9};
-function render(){answered=false;$("clear").disabled=false;let s=sk();current=gen[s]();$('skillName').textContent=mode==='eval'?"全面做法":names[s];$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').textContent='';$('count').textContent=`第几题 ${i+1} / ${total()}`;$("score").textContent=`得分 ${score}`;$('prog').style.width=`${i/total()*100}%`;$("check").classList.remove('hidden');$("next").classList.add('hidden');if(current.s)current.s();let f=document.querySelector('#ex input');if(f)setTimeout(()=>f.focus(),50)}
+function render(){answered=false;$("clear").disabled=false;let s=sk();current=gen[s]();$('skillName').textContent=mode==='eval'?"综合练习":names[s];$('exTitle').textContent=current.t;$('ex').innerHTML=current.h;$('fb').textContent='';$('count').textContent=`第 ${i+1} 题，共 ${total()} 题`;$("score").textContent=`得分 ${score}`;$('prog').style.width=`${i/total()*100}%`;$("check").classList.remove('hidden');$("next").classList.add('hidden');if(current.s)current.s();let f=document.querySelector('#ex input');if(f)setTimeout(()=>f.focus(),50)}
 function start(s){mode='mn8';i=0;score=0;evalSkills=['mn1','mn2','mn3','mn4','mn5','mn6','mn7','mn8','mn9'].sort(()=>Math.random()-.5);$("menu").classList.add('hidden');$('game').classList.remove('hidden');render()}
 document.querySelectorAll('.skill').forEach(b=>b.onclick=()=>start(b.dataset.s));
 $("check").onclick=()=>{

@@ -60,7 +60,7 @@ body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:mani
 <nav id="ce1-blog-navigation" aria-label="德鲁" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="/zh/?lang=zh" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">所有游戏</a></nav>
 
 <div class="app">
-<section id="menuPage"><div class="card home-card"><div class="home-brand">· 第1阶段</div><h1>增加、获得、前进</h1><p class="home-intro">在数量增加时找到最终数额。</p><div class="home-tags"><span>5个问题</span><span>线段图</span><span>以你自己的速度</span></div><div class="home-layout"><div class="home-example"><h2>例题</h2><p>麦克斯有23颗弹珠 赢得7: 他现在有30颗弹珠</p></div><div class="home-steps"><h2>玩法</h2><ol><li>读题，观察线段图。</li><li>解决它,然后写或选择你的答案。</li><li>如果您想要再次输入您的答案, 请使用“ 清除 ” 。</li><li>选择“检查”,然后移到下一个问题。</li></ol></div></div><p class="home-note">检查前可以修改答案，每题只计分一次。完成后可查看得分和正确率。</p><div class="menu"><button class="cat" data-cat="ajouter"><strong>开始游戏</strong></button></div></div></section>
+<section id="menuPage"><div class="card home-card"><div class="home-brand">· 第1阶段</div><h1>增加、获得、前进</h1><p class="home-intro">在数量增加时找到最后的数量。</p><div class="home-tags"><span>5个问题</span><span>线段图</span><span>以你自己的速度</span></div><div class="home-layout"><div class="home-example"><h2>例题</h2><p>麦克斯有23颗弹珠 赢得7: 他现在有30颗弹珠</p></div><div class="home-steps"><h2>玩法</h2><ol><li>读题，观察线段图。</li><li>解决它,然后写或选择你的答案。</li><li>如果您想要再次输入您的答案, 请使用“ 清除 ” 。</li><li>选择“检查”,然后移到下一个问题。</li></ol></div></div><p class="home-note">检查前可以修改答案，每题只计分一次。完成后可查看得分和正确率。</p><div class="menu"><button class="cat" data-cat="ajouter"><strong>开始游戏</strong></button></div></div></section>
 
 <section id="gamePage" class="hidden">
 <div class="card">
@@ -84,42 +84,31 @@ body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:mani
 </div>
 
 <script>
-const ALL=[{"cat": "ajouter", "atelier": 4, "text": "马克斯有23颗弹珠，课间又赢了7颗。现在他有多少颗弹珠？", "answer": "30", "kind": "changePlus", "start": "23", "change": "7", "end": "?"}, {"cat": "ajouter", "atelier": 4, "text": "琳娜有68颗弹珠，课间又赢了6颗。现在她有多少颗弹珠？", "answer": "74", "kind": "changePlus", "start": "68", "change": "6", "end": "?"}, {"cat": "ajouter", "atelier": 4, "text": "西奥的棋子在第35格，向前走7格后，棋子停在第几格？", "answer": "42", "kind": "changePlus", "start": "35", "change": "7", "end": "?"}, {"cat": "ajouter", "atelier": 4, "text": "公交车上有27人，到站后又上来15人。现在车上有多少人？", "answer": "42", "kind": "changePlus", "start": "27", "change": "15", "end": "?"}, {"cat": "ajouter", "atelier": 5, "text": "艾丽丝有15颗弹珠，课间又赢了6颗。现在她有多少颗弹珠？", "answer": "21", "kind": "changePlus", "start": "15", "change": "6", "end": "?"}];
-const TWO_STEP_QUESTIONS={"In Iris’s class, there are 11 girls and 7 boys. Today, 3 new pupils joined the class. How many pupils are in the class now?": ["新来的学生抵达之前,有多少学生在班上?", "现在有多少学生?"], "Hugo bought 3 pens at 5 euros each and a comic book for 7 euros. How much did he spend?": ["三支笔总共花了多少钱?", "雨果花了多少钱,包括漫画书?"], "There are 9 girls and 10 boys in a class. Today, 5 new pupils joined the class. How many pupils are in the class now?": ["新来的学生抵达之前,有多少学生在班上?", "现在有多少学生?"], "At Oakwood School, there are 8 CP pupils, 12 CE1 pupils, 10 CE2 pupils, 13 CM1 pupils and 11 CM2 pupils. Today, 6 pupils are absent. How many pupils are present?": ["当每个人都在学校时,学校里有多少学生?", "今天有多少学生?"], "Lucy has €40 in her money box. She buys a game for €25 and a book for €8. How much money does Lucy have left?": ["露西花了多少钱?", "她买东西后还剩下多少钱?"], "I have 58 marbles in my bag. There are 13 green marbles and 12 red marbles. The others are yellow. How many yellow marbles do I have?": ["一共有多少绿红弹珠?", "还剩下多少黄色弹珠?"], "Leon buys a school bag for 40 euros, a pencil sharpener for 2 euros and a ruler. He spends 50 euros altogether. How much does the ruler cost?": ["书包和铅笔磨刀要花多少钱?", "标尺多少钱?"], "There are 16 people on a bus. At the first stop, 9 people get on. At the second stop, 5 people get off. How many people are on the bus now?": ["第一站后 有多少人在车上?", "第二站之后 有多少人在车上?"], "There are 38 people on a bus. At the first stop, 13 people get off. At the second stop, 5 people get on. How many people are on the bus now?": ["第一站后有多少人仍在公共汽车上?", "第二站之后 有多少人在车上?"], "Lina has 23 euros in her purse. She buys a pen for 5 euros and a pencil case for 4 euros. How much money does Lina have left?": ["莉娜花了多少钱?", "她买东西后还剩下多少钱?"], "Theo has 32 cards. He loses 7. His sister gives him 10 cards. How many cards does he have now?": ["瑟奥输了7张后还剩下多少牌?", "他姐姐给他10块之后 他有多少张牌?"], "Eva is playing a board game. She is on square 51. She must move back 4 squares, then forward 6 squares. Which square will Eva land on?": ["伊娃搬回4个广场后 降落在哪个广场上?", "她往前走6个方块后 降落在哪个方块上?"], "Iris has 46 boat cards and 30 vehicle cards. Her brother gives her 10 plane cards. How many cards does Iris have now?": ["爱丽丝收到她哥哥的礼物前,", "收到10张飞机卡之后她有多少张牌?"]};
+const ALL=[{"cat":"ajouter","atelier":4,"text":"马克斯有23颗弹珠，课间又赢了7颗。现在他有多少颗弹珠？","answer":"30","kind":"changePlus","start":"23","change":"7","end":"?"},{"cat":"ajouter","atelier":4,"text":"琳娜有68颗弹珠，课间又赢了6颗。现在她有多少颗弹珠？","answer":"74","kind":"changePlus","start":"68","change":"6","end":"?"},{"cat":"ajouter","atelier":4,"text":"西奥的棋子在第35格，向前走7格后，棋子停在第几格？","answer":"42","kind":"changePlus","start":"35","change":"7","end":"?"},{"cat":"ajouter","atelier":4,"text":"公交车上有27人，到站后又上来15人。现在车上有多少人？","answer":"42","kind":"changePlus","start":"27","change":"15","end":"?"},{"cat":"ajouter","atelier":5,"text":"艾丽丝有15颗弹珠，课间又赢了6颗。现在她有多少颗弹珠？","answer":"21","kind":"changePlus","start":"15","change":"6","end":"?"}];
+const TWO_STEP_QUESTIONS={"艾丽丝班里原来有11名女生和7名男生，今天又转来3名新同学。现在全班有多少人？":["班里原有多少人？","转来新同学后共有多少人？"],"雨果买了3支笔，每支5欧元，又买了一本7欧元的漫画书。他一共花了多少欧元？":["3支笔一共多少欧元？","加上漫画书，一共花了多少欧元？"],"班里原来有9名女生和10名男生，又转来5名新同学。现在全班有多少人？":["班里原有多少人？","转来新同学后共有多少人？"],"学校一至五年级分别有8人、12人、10人、13人和11人。今天有6人请假，到校的学生有多少人？":["全校一共有多少名学生？","减去请假的学生，到校的有多少人？"],"露西有40欧元，买游戏花了25欧元，买书花了8欧元。她还剩多少欧元？":["买游戏和书一共花了多少欧元？","露西还剩多少欧元？"],"袋子里有58颗弹珠，13颗是绿色的，12颗是红色的，其余是黄色的。黄弹珠有多少颗？":["红弹珠和绿弹珠共有多少颗？","黄弹珠有多少颗？"],"里昂买了一个40欧元的书包、一个2欧元的卷笔刀和一把尺子，一共花了50欧元。尺子多少欧元？":["书包和卷笔刀共花了多少欧元？","尺子多少欧元？"],"车上原有16人，第一站上来9人，第二站下去5人。现在车上有多少人？":["第一站后车上有多少人？","第二站后车上有多少人？"],"车上原有38人，第一站下去13人，第二站上来5人。现在车上有多少人？":["第一站后车上有多少人？","第二站后车上有多少人？"],"琳娜有23欧元，买笔花了5欧元，买文具盒花了4欧元。她还剩多少欧元？":["笔和文具盒一共多少欧元？","琳娜还剩多少欧元？"],"西奥有32张卡片，输了7张，姐姐又送给他10张。他现在有多少张卡片？":["输掉卡片后还剩多少张？","收到姐姐的卡片后共有多少张？"],"伊娃的棋子在第51格，先后退4格，再前进6格。最后停在第几格？":["后退后停在第几格？","再前进后停在第几格？"],"艾丽丝有46张轮船卡和30张汽车卡，哥哥又送给她10张飞机卡。她现在共有多少张卡片？":["原来共有多少张卡片？","收到飞机卡后共有多少张？"]};
 
-const COMPARE_QUESTIONS={
-  "Sam has 8 cat cards and 7 dog cards. Zoe has 10 boat cards and 3 dinosaur cards. Who has more cards?":[
-    "Sam一共有多少张牌?",
-    "Zoe一共有多少张牌?",
-    "谁还有卡片?"
-  ],
-  "Hugo had 23 marbles this morning. He won 8 marbles at break time. Max had 40 marbles this morning. He lost 8 marbles at break time. Who has more marbles after break time?":[
-    "雨果休息后有多少弹珠?",
-    "Max休息后有多少弹珠?",
-    "休息时间后谁还有弹珠?"
-  ]
-};
+const COMPARE_QUESTIONS={"萨姆有8张小猫卡和7张小狗卡，佐伊有10张轮船卡和3张恐龙卡。谁的卡片更多？":["萨姆共有多少张卡片？","佐伊共有多少张卡片？","谁的卡片更多？"],"雨果原有23颗弹珠，课间赢了8颗。马克斯原有40颗弹珠，课间输了8颗。现在谁的弹珠更多？":["雨果现在有多少颗弹珠？","马克斯现在有多少颗弹珠？","谁的弹珠更多？"]};
 
-const TITLES={tout:"求总数",partie:"查找缺少的部分",ajouter:"添加/增益/ 前进",soustraire:"减/ 损失/ 向后移动",deux:"两步应用题",compare:"比较两个数量",all:"全部应用题"};
+const TITLES={tout:"求总数",partie:"查找缺少的部分",ajouter:"增加、获得、前进",soustraire:"减少、失去、后退",deux:"两步应用题",compare:"比较两个数量",all:"全部应用题"};
 let list=[],idx=0,score=0,answered=false;
 const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),barArea=document.getElementById('barArea'),problemText=document.getElementById('problemText'),answerZone=document.getElementById('answerZone'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),checkBtn=document.getElementById('checkBtn');
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function normalizeLabel(txt){return String(txt||'').toLowerCase().normalize("NFDNFD 国民国防军").replace(/[\u0300-\u036f]/g,'')}
+function normalizeLabel(txt){return String(txt||'').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,'')}
 function getPartClass(label,index){
   const t=normalizeLabel(label);
 
   // Couleurs explicitement indiquées dans l'énoncé.
-  if(/yellow|vanilla|jaune|vanille/.test(t))return 'yellow';
-  if(/red|rouge/.test(t))return 'red';
-  if(/blue|bleu/.test(t))return 'blue';
-  if(/green|vert/.test(t))return 'green';
-  if(/chocolate|chocolat/.test(t))return 'brown';
+  if(/黄|香草|yellow|vanilla|jaune|vanille/.test(t))return 'yellow';
+  if(/红|red|rouge/.test(t))return 'red';
+  if(/蓝|blue|bleu/.test(t))return 'blue';
+  if(/绿|green|vert/.test(t))return 'green';
+  if(/巧克力|chocolate|chocolat/.test(t))return 'brown';
   if(/violet|mauve|pourpre/.test(t))return 'purple';
   if(/orange/.test(t))return 'orangefill';
 
   // Catégories faciles à distinguer visuellement.
-  if(/girl|fille/.test(t))return 'pink';
-  if(/boy|garcon/.test(t))return 'blue';
+  if(/女生|girl|fille/.test(t))return 'pink';
+  if(/男生|boy|garcon/.test(t))return 'blue';
   if(/cat|chat/.test(t))return 'orangefill';
   if(/dog|chien/.test(t))return 'brown';
   if(/boat|bateau/.test(t))return 'cyan';
@@ -150,14 +139,14 @@ function orderParts(parts){
   const copy=[...parts];
 
   // Pour les poches : gauche toujours à gauche, droite toujours à droite.
-  if(copy.some(p=>normalizeLabel(p[1]).includes("左左口袋")) &&
-     copy.some(p=>normalizeLabel(p[1]).includes("右侧插口"))){
+  if(copy.some(p=>normalizeLabel(p[1]).includes("左口袋")) &&
+     copy.some(p=>normalizeLabel(p[1]).includes("右口袋"))){
     copy.sort((a,b)=>{
       const A=normalizeLabel(a[1]),B=normalizeLabel(b[1]);
-      if(A.includes("左左口袋"))return -1;
-      if(B.includes("左左口袋"))return 1;
-      if(A.includes("右侧插口"))return 1;
-      if(B.includes("右侧插口"))return -1;
+      if(A.includes("左口袋"))return -1;
+      if(B.includes("左口袋"))return 1;
+      if(A.includes("右口袋"))return 1;
+      if(B.includes("右口袋"))return -1;
       return 0;
     });
   }
@@ -204,7 +193,8 @@ function numericValue(v){
   const m=String(v).replace(',','.').match(/\d+(?:\.\d+)?/);
   return m ? Number(m[0]) : 0;
 }
-function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includes('win'))return 'wins';if(t.includes('forward'))return "向前前进";if(t.includes("上"))return "上";if(t.includes('join'))return 'join';if(t.includes('give'))return 'receives';return 'added'}if(t.includes('los'))return 'loses';if(t.includes("返回"))return "向后移动";if(t.includes('sold'))return 'sells';if(t.includes('buy'))return 'spends';if(t.includes("下车"))return "下车";return 'removed'}function renderTransformation(p,plus){
+function transformWord(p,plus){const t=p.text;if(plus)return t.includes('赢')?'赢得':t.includes('向前')?'前进':t.includes('上来')?'上车':'增加';return t.includes('请假')?'请假':t.includes('输')?'输掉':t.includes('卖出')?'卖出':t.includes('花了')?'花费':'减少'}
+function renderTransformation(p,plus){
   const start=numericValue(p.start);
   const change=numericValue(p.change);
   const finalVal=plus ? start+change : Math.max(0,start-change);
@@ -221,7 +211,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
 
     return `<div class="transform-model">
       <div class="transform-row">
-        <div class="transform-label">状态初始化</div>
+        <div class="transform-label">原来的数量</div>
         <div class="transform-track">
           <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
         </div>
@@ -230,7 +220,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
       <div class="transform-arrow">↓</div>
 
       <div class="transform-row">
-        <div class="transform-label">转型</div>
+        <div class="transform-label">数量变化</div>
         <div class="transform-track">
           <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
           <div class="transform-segment transform-added" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
@@ -241,7 +231,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
       <div class="transform-arrow">↓</div>
 
       <div class="transform-row">
-        <div class="transform-label">最终数额</div>
+        <div class="transform-label">最后的数量</div>
         <div class="transform-track">
           <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
         </div>
@@ -255,7 +245,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
 
   return `<div class="transform-model">
     <div class="transform-row">
-      <div class="transform-label">状态初始化</div>
+      <div class="transform-label">原来的数量</div>
       <div class="transform-track">
         <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
       </div>
@@ -264,7 +254,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
     <div class="transform-arrow">↓</div>
 
     <div class="transform-row">
-      <div class="transform-label">转型</div>
+      <div class="transform-label">数量变化</div>
       <div class="transform-track">
         <div class="transform-segment transform-initial" style="width:${finalPct.toFixed(2)}%">?</div>
         <div class="transform-segment transform-removed" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
@@ -275,7 +265,7 @@ function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includ
     <div class="transform-arrow">↓</div>
 
     <div class="transform-row">
-      <div class="transform-label">最终数额</div>
+      <div class="transform-label">最后的数量</div>
       <div class="transform-track">
         <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
       </div>
@@ -294,8 +284,8 @@ function renderTwoStepQuestions(p){
   const qs=twoStepQuestions(p);
   return `<div class="seq">
     ${qs.map((q,i)=>`<div class="step-propose ${i===0?'neutral':'plus'}">
-      <div class="inter-question">${esc(q)}算式 ${i+1} :</label>
-        <input type="text" placeholder="写入您的计算" aria-label="Calculation ${i+1}">
+      <div class="inter-question"><label>${esc(q)} 算式 ${i+1}：</label>
+        <input type="text" placeholder="请列式" aria-label="算式 ${i+1}">
       </div>
     </div>`).join('')}
   </div>`;
@@ -312,7 +302,7 @@ function renderCompareQuestions(p){
     ${qs.map((q,i)=>`<div class="compare-question">
       <strong>${esc(q)}</strong>
       <input id="compareAnswer${idx}_${i}" type="text" inputmode="${i<2?'numeric':'text'}"
-             placeholder="${i<2?"写你的答案":"写入名称"}"
+             placeholder="${i<2?"写你的答案":"填写姓名"}"
              aria-label="${esc(q)}" autocomplete="off">
     </div>`).join('')}
   </div>`;
@@ -364,7 +354,7 @@ function isValidFinalAnswer(p,got){
 function normalize(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/€/g,'').trim()}
 function renderAnswer(p){
 if(p.choices){answerZone.innerHTML=p.choices.map(c=>`<button class="btn navy choice" data-value="${esc(c)}">${esc(c)}</button>`).join('');document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>{x.classList.remove('green');x.dataset.selected=''});b.classList.add('green');b.dataset.selected='1'}));}
-else{const ph=p.kind==='target'?"e.g. 。10+7+4":(p.cat==='deux'?"答复或计算":"写你的答案");answerZone.innerHTML=`<input id="answer" class="answer" autocomplete="off" inputmode="${(p.kind==='target'||p.cat==='deux')?'text':'numeric'}" placeholder="${ph}">`;}
+else{const ph=p.kind==='target'?"例如：10+7+4":(p.cat==='deux'?"答案或算式":"写你的答案");answerZone.innerHTML=`<input id="answer" class="answer" autocomplete="off" inputmode="${(p.kind==='target'||p.cat==='deux')?'text':'numeric'}" placeholder="${ph}">`;}
 }
 function currentAnswer(){const p=list[idx];if(p.choices){const b=document.querySelector('.choice[data-selected="1"]');return b?b.dataset.value:''}const a=document.getElementById('answer');return a?a.value:''}
 function render(){answered=false;document.getElementById('clearBtn').disabled=false;checkBtn.disabled=false;feedback.textContent='';nextBtn.classList.add('hidden');checkBtn.classList.remove('hidden');const p=list[idx];document.getElementById('counter').textContent=`问题 ${idx+1} / ${list.length}`;document.getElementById('atelier').textContent=`练习组 ${p.atelier}`;document.getElementById('score').textContent=`得分 ${score} / ${list.length}`;document.getElementById('prog').style.width=`${(idx/list.length)*100}%`;problemText.textContent=p.text;barArea.innerHTML=renderBar(p);renderAnswer(p);
@@ -374,7 +364,7 @@ document.querySelectorAll('.compare-question input').forEach(inp=>{
   inp.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
 });
 }
-function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="撰写或选择一个答案。";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">真棒，答对了！</span>"}else{feedback.innerHTML=`正确答案: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`得分 ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
+function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="请填写或选择答案。";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">真棒，答对了！</span>"}else{feedback.innerHTML=`正确答案: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`得分 ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
 function start(cat){list=cat==='all'?[...ALL]:ALL.filter(p=>p.cat===cat);idx=0;score=0;document.getElementById('catTitle').textContent=TITLES[cat];menuPage.classList.add('hidden');gamePage.classList.remove('hidden');render()}
 document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>start(b.dataset.cat)));
 checkBtn.addEventListener('click',check);

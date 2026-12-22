@@ -174,7 +174,7 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
   <div class="panel">
     <p class="intro">按数位分解这个数。难度逐渐增加。</p>
     <div class="exampleBox"><strong>示例:</strong> 25 = 20 + 5</div>
-    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="我姓我的名字" autocomplete="off">
+    <input id="name" class="nameInput" type="text" maxlength="18" placeholder="请输入昵称" autocomplete="off">
     <div class="levels">
       <button class="levelBtn selected" data-level="1">第1关</button>
       <button class="levelBtn" data-level="2">第2关</button>
@@ -348,8 +348,8 @@ $("hintBtn").addEventListener("click",()=>{
   if(locked)return;
 
   $("hintBox").textContent=current.n>=100
-    ?"想想蒙特索里牌:几百张红色,十张蓝色,一张绿色。"
-    :"想想蒙特索里牌: 蓝色十张,绿色十张。";
+    ?"想一想数位卡：百位是红色，十位是蓝色，个位是绿色。"
+    :"想一想数位卡：十位是蓝色，个位是绿色。";
 
   const host=$("montessoriHint");
   host.innerHTML="";
@@ -384,7 +384,7 @@ $("checkBtn").addEventListener("click",()=>{
   const uVal=$("uInput").value.trim();
 
   if((hasHundreds && hVal==="") || tVal==="" || uVal===""){
-    $("feedback").textContent="把所有箱子都装满";
+    $("feedback").textContent="请填好每个空格。";
     return;
   }
 
@@ -434,7 +434,7 @@ function finish(){
   $("endText").textContent=player+",您完成了 "+score+" partition"+(score===1?"":"s")+" 10个中";
   if(score===10){
     $("stars").textContent="⭐⭐⭐";
-    $("endTitle").textContent="分界线冠军!";
+    $("endTitle").textContent="数的分解小能手!";
   }else if(score>=7){
     $("stars").textContent="⭐⭐";
     $("endTitle").textContent="干得不错!";

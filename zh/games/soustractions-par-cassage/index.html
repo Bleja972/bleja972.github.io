@@ -189,7 +189,7 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
       <div class="line-step hidden" id="stepTens">
         <span>十位</span>
         <span class="expr" id="exprTens"></span>
-        <input id="tensResult" inputmode="numeric" maxlength="2" aria-label="10个国家的答复">
+        <input id="tensResult" inputmode="numeric" maxlength="2" aria-label="十位的得数">
         <button class="good" id="checkTens">检查答案</button>
       </div>
       <div class="line-step hidden" id="stepHundreds">
@@ -237,7 +237,7 @@ async function throwZeroAway(){
   const image=$('zeroTrashGif');
   stage.classList.remove('hidden');
   image.src=staticTrashImage; // Poubelle fixe, aucun second zéro dans l'image.
-  setNotice("数以百计的零进垃圾箱!");
+  setNotice("百位上的0可以去掉。");
   await pause(180);
   if(source && source.value.trim()==='0'){
     const a=source.getBoundingClientRect();
@@ -373,14 +373,14 @@ function removePiece(place,el){
   el.classList.add('crossed');el.classList.remove('removable');el.tabIndex=-1;
   removed[place]++;
   const left=remainingToRemove[place]-removed[place];
-  setNotice(left?`继续前进:另一个 ${left} ${place==='u'?"1个(s)":place==='t'?"10个":"百个"} 横穿。`:"干得不错!所有要清除的区块都被划掉完成水平计算。");
+  setNotice(left?`还要划掉${left} ${place==='u'?"个一":place==='t'?"个十":"个百"}。`:"积木划对了！请完成横式。");
 }
 function beginRemoval(place){
   remainingToRemove[place]=current.sub[place];
   removed[place]=0;
   enableSelection(place);
-  if(remainingToRemove[place]===0)setNotice("在本列中,没有要删除的内容:完成水平计算。");
-  else setNotice(`点击 ${remainingToRemove[place]} ${place==='u'?"1个(s)":place==='t'?"10个":"百个"} 以划出它们,然后完成计算。`);
+  if(remainingToRemove[place]===0)setNotice("这一列不用划掉积木，直接计算。");
+  else setNotice(`点击 ${remainingToRemove[place]} ${place==='u'?"个一":place==='t'?"个十":"个百"}，划掉后再计算。`);
 }
 function numToCounts(n){return {h:Math.floor(n/100),t:Math.floor(n/10)%10,u:n%10};}
 function genGames(){
@@ -586,9 +586,9 @@ async function checkUnits(){
   const v=$('unitsResult').value.trim();
   const expected=current.minuend.u - current.sub.u;
   if(!/^\d{1,2}$/.test(v)){setNotice("填写个位的得数。"); return;}
-  if(Number(v)!==expected){setNotice("这不是这些答案的正确答案。"); return;}
+  if(Number(v)!==expected){setNotice("个位算错了，请再算一次。"); return;}
   locked=true; $('unitsResult').disabled=true; $('checkUnits').disabled=true;
-  setNotice("我在计算列数时写数字");
+  setNotice("把得数写在相应的数位上。");
   await writeResultDigit('u', expected);
   locked=false;
   prepareTens();
@@ -635,16 +635,16 @@ async function checkTens(){
 }
 async function checkHundreds(){
   if(locked || phase!=="hundreds") return;
-  if(removed.h<current.sub.h){setNotice(`横出另一个 ${current.sub.h-removed.h} 检查前为绿百。`); enableSelection('h');return;}
+  if(removed.h<current.sub.h){setNotice(`还要划掉${current.sub.h-removed.h}个绿色的百，再检查答案。`); enableSelection('h');return;}
   const v=$('hundredsResult').value.trim();
   const expected=current.minuend.h - current.sub.h;
   if(!/^\d{1,2}$/.test(v)){setNotice("填写百位的得数，得数是0也要写。"); return;}
   if(Number(v)!==expected){setNotice("百位算错了，请再试一次。"); return;}
   locked=true; $('hundredsResult').disabled=true; $('checkHundreds').disabled=true;
-  setNotice("我在列数计算中写上数百位数");
+  setNotice("把得数写在百位上。");
   await writeResultDigit('h', expected);
   if(expected===0){
-    setNotice("0 百人: 在回答开始时此零是不必要的 。");
+    setNotice("百位是0，最前面的0可以省去。");
     await throwZeroAway();
   }
   phase='final'; locked=false;
@@ -655,7 +655,7 @@ async function verify(){
   if(locked) return;
   if(phase!=='final'){setNotice("首先完成每一列的计算。"); return;}
   const answer=$('finalAnswer').value.trim();
-  if(!/^\d{1,3}$/.test(answer)){setNotice("把完整的答案写进盒子里"); return;}
+  if(!/^\d{1,3}$/.test(answer)){setNotice("请在方框里写出完整的得数。"); return;}
   const val=Number(answer);
   if(val!==current.result){setNotice("再试一次看看每一列的答案。"); return;}
   locked=true;
@@ -668,7 +668,7 @@ async function verify(){
 }
 function finish(){
   $('progress').textContent="游戏完成"; $('operation').textContent="真棒！"; $('end').classList.remove('hidden');
-  $('end').textContent=`你解决了 ${score} 8减8,或 ${Math.round(score/8*100)} % !`;
+  $('end').textContent=`共8道减法题，答对${score}道，正确率 ${Math.round(score/8*100)} % !`;
   $("answer").classList.add('hidden'); show('stepUnits',false); show('stepTens',false); show('stepHundreds',false); show('breakTen',false); show('breakHundred',false);
   setNotice("点击新游戏再玩一次 。");
 }

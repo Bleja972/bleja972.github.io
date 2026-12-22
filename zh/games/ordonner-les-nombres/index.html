@@ -182,7 +182,7 @@ function renderAnswer(showFritz=false){
       const f=document.createElement("span");
       const left=item.n,right=selected[i+1].n;
       f.className="fritz "+(right>left?"mouth-right":"mouth-left");
-      f.title="弗里茨吃数量越多";
+      f.title="弗里茨的嘴朝向较大的数";
       sep.appendChild(f);
       answerRow.appendChild(sep);
     }
@@ -200,7 +200,7 @@ function undo(){
 function check(){
   if(locked)return;
   if(selected.length!==numbers.length){
-    feedback.style.color="var(--red)";feedback.textContent="先放所有5个数字";return;
+    feedback.style.color="var(--red)";feedback.textContent="请先排好这5个数。";return;
   }
   locked=true;checkBtn.disabled=true;undoBtn.disabled=true;
   [...pool.querySelectorAll(".num-btn")].forEach(b=>b.disabled=true);
@@ -210,7 +210,7 @@ function check(){
   renderAnswer(true);
   if(ok){
     score++;good++;feedback.style.color="var(--green)";
-    feedback.textContent="干得不错!弗里茨总是吃更多。";
+    feedback.textContent="答对了！弗里茨的嘴总是朝向较大的数。";
   }else{
     feedback.style.color="var(--red)";
     feedback.textContent="仔细看清楚: "+exp.join(" → ");
