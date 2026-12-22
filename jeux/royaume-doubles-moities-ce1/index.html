@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le royaume des doubles et des moitiés · CE1</title><link rel="stylesheet" href="style.css"><link rel="canonical" href="https://bleja972.github.io/jeux/royaume-doubles-moities-ce1/"><meta name="description" content="Double les cristaux, partage les pièces entre deux chevaliers et libère le dragon. Cinq missions et quatre niveaux au choix."><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
+<body>
+<main id="realm">
+<section id="home" aria-label="Le royaume des doubles et des moitiés">
+<div id="map"><img id="scene" src="menu.webp" alt="Le royaume des doubles et des moitiés" draggable="false">
+<canvas id="magic" aria-hidden="true"></canvas><div class="fly" aria-hidden="true"></div>
+<nav id="paths" aria-label="Missions"></nav></div>
+<div id="mobile"><h1>Le royaume des doubles<br>et des moitiés</h1><nav id="smallPaths"></nav></div>
+</section>
+<section id="play" hidden>
+<header><button id="leave">Royaume</button><div class="location"><small id="where"></small><h2 id="quest"></h2></div><div id="purse"><i class="coin"></i><strong id="gold">0</strong></div></header>
+<div id="bar"></div>
+<div id="arena"><section id="story" class="frame"><div class="meta"><span id="level"></span><span id="round"></span><time hidden id="clock"></time></div>
+<h2 id="ask" tabindex="-1"></h2><button class="listen" id="listen" aria-label="Écouter la consigne">Écouter</button>
+<div id="objects"></div><div id="feedback" aria-live="polite"></div></section>
+<section id="pad" class="frame" aria-label="Réponse"><div id="equation"></div><output id="answer" aria-live="polite">?</output><div id="keys"></div><button class="gold" id="check">Vérifier</button><button id="next" class="gold" hidden>Continuer</button></section></div>
+</section>
+<section id="result" hidden><div class="fly" aria-hidden="true"></div><div class="paper">
+<small id="award"></small><h1 id="headline"></h1><div id="numbers"></div><div id="marks"></div>
+<div id="save"><label>Pseudo <select id="name"></select></label><button id="record">Enregistrer</button></div><div id="ranking"></div>
+<div class="row"><button id="retry">Revoir mes erreurs</button><button id="again" class="gold">Rejouer</button><button id="homeBtn">Royaume</button></div>
+<button id="print" class="ink">Imprimer le bilan et la fiche</button></div></section>
+<div id="tools"><button id="sound" aria-pressed="true" title="Sons">♫</button><button id="full" aria-label="Plein écran" title="Plein écran">⛶</button></div>
+<dialog id="settings" class="frame"><button id="cancel" aria-label="Fermer">×</button><small id="tag"></small><h2 id="title"></h2><p id="intro"></p>
+<div id="tiers"></div><div class="row"><label><input id="eval" type="checkbox"> Évaluation</label><label><input id="timed" type="checkbox"> Chronomètre</label></div>
+<button class="gold" id="start">Commencer</button></dialog>
+<dialog id="confirm" class="frame"><h2>Quitter la partie ?</h2><p>Tu perdras ta progression dans cette série.</p><div class="row"><button id="quit">Quitter</button><button class="gold" id="resume">Continuer</button></div></dialog>
+</main><article id="sheet"></article><script src="jeu.js"></script></body></html>
