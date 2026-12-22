@@ -290,7 +290,7 @@ body.viewing #reef-comparison-sharks-v3 .depth{display:none}
 #shoal b{display:block;width:100%;aspect-ratio:1;animation:drift 3.9s ease-in-out var(--phase) infinite alternate}
 #shoal i:nth-child(even){animation-direction:reverse}
 #shoal i:nth-child(even) b{scale:-1 1}
-.napoleon{--row:63%;--period:39s;--phase:-11s;width:clamp(145px,19vw,340px);z-index:2}
+.napoleon{--row:40%;--period:39s;--phase:-11s;width:clamp(145px,19vw,340px);z-index:2}
 .napoleon img{display:block;width:100%;animation:drift 5s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(0,-8%,0) rotate(-4deg)}to{transform:translate3d(0,7%,0) rotate(3deg)}}
 #reef-comparison-sharks-v3 .shark-one{top:26%;animation-delay:-14s}
@@ -304,3 +304,6 @@ body.viewing #reef-comparison-sharks-v3 .depth{display:none}
 #squid{position:absolute;width:clamp(245px,39vw,720px);height:auto;top:24%;left:0;animation:jet 52s linear -3s infinite;filter:drop-shadow(0 5px 6px #00253938)}
 @keyframes jet{0%{transform:translate3d(-105%,0,0) rotate(-6deg)}14%{transform:translate3d(20vw,-12%,0) rotate(-4deg)}32%{transform:translate3d(77vw,15%,0) rotate(5deg)}42%,100%{transform:translate3d(104vw,0,0)}}
 @media(prefers-reduced-motion:reduce){#squid{animation:none;left:2%}}
+
+.game-banner #bleja-blog-home{align-self:center;min-height:0!important;height:auto!important;padding:8px 12px!important;border-radius:22px!important}
+@media(max-width:700px){.napoleon{--row:29%}}
