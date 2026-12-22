@@ -55,7 +55,26 @@
 #home-generators .gen-item img{width:clamp(64px,8vw,108px);height:auto;aspect-ratio:1440/1000;object-fit:cover;border-radius:7px;flex-shrink:0}
 #home-generators a:hover{filter:brightness(1.15)}#home-generators a:focus-visible{outline:3px solid #f9d56d;outline-offset:3px}
 @media(max-width:700px){#home-generators .gen-grid{grid-template-columns:1fr}#home-generators .gen-item img{width:86px}#home-generators .gen-all{width:100%}}
-</style><style>.home-domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 24px}.home-domain{background:#080b13;border:2px solid var(--domain-color);border-radius:14px;padding:16px;min-width:0}.home-domain h3{color:var(--domain-color);font-size:1.05rem;margin:0 0 12px}.home-domain-levels{display:flex;flex-wrap:wrap;gap:8px}.home-domain-levels a{border:1px solid var(--domain-color);border-radius:7px;padding:7px 10px;color:#fff;text-decoration:none;font-weight:700}.home-domain-levels a:hover,.home-domain-levels a:focus-visible{background:var(--domain-color);color:#080b13}</style></head>
+</style><style>.home-domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 24px}.home-domain{background:#080b13;border:2px solid var(--domain-color);border-radius:14px;padding:16px;min-width:0}.home-domain h3{color:var(--domain-color);font-size:1.05rem;margin:0 0 12px}.home-domain-levels{display:flex;flex-wrap:wrap;gap:8px}.home-domain-levels a{border:1px solid var(--domain-color);border-radius:7px;padding:7px 10px;color:#fff;text-decoration:none;font-weight:700}.home-domain-levels a:hover,.home-domain-levels a:focus-visible{background:var(--domain-color);color:#080b13}</style><style>
+.hero.islands{display:block;min-height:0;padding:clamp(18px,2.4vw,36px);margin-top:16px}
+.islands .hero-copy{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.islands #hero-title{font-size:clamp(22px,2.4vw,36px);line-height:1.13;letter-spacing:-.03em;margin:0;max-width:39ch}
+.islands .hero-actions{margin:0;align-items:center;flex-shrink:0}
+.islands h2{color:#ffe792;font:700 .88rem/1.3 var(--mono);letter-spacing:.08em;margin:22px 0 12px;text-transform:uppercase}
+#hero-display.island-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:none}
+.island-game{--tone:#7ff6b4;display:flex;flex-direction:column;border:1px solid var(--tone);border-radius:14px;overflow:hidden;background:#0c1327;color:white;text-decoration:none;box-shadow:0 6px 16px #0005;transition:transform .18s}
+.island-game:nth-child(2){--tone:#72dfff}.island-game:nth-child(3){--tone:#ffcb78}
+.island-game:hover,.island-game:focus-visible{transform:translateY(-3px);outline:2px solid var(--tone);outline-offset:2px}
+.island-game img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.island-info{display:flex;flex-direction:column;flex:1;padding:13px 15px;gap:12px}
+.island-info strong{font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.17}
+.island-line{display:flex;align-items:center;justify-content:space-between;font-size:clamp(.8rem,1.03vw,1rem);gap:5px;margin-top:auto;color:var(--tone);font-weight:700}
+.island-line b{color:#08172a;background:var(--tone);border-radius:30px;padding:7px 12px;white-space:nowrap}
+@media(max-width:980px){.islands .hero-copy{flex-wrap:wrap}.island-info{padding:10px}.island-line b{padding:5px 8px}#hero-display.island-grid{gap:10px}}
+@media(max-width:820px){#hero-display.island-grid{grid-template-columns:1fr}.island-game{display:grid;grid-template-columns:42% 1fr;align-items:center}.island-info{gap:6px}.islands h2{margin:14px 0 9px}.islands .hero-actions .control{font-size:.82rem;min-height:36px;padding:6px 10px}.island-line{flex-wrap:wrap;font-size:.78rem}.island-info strong{font-size:.98rem}.islands #hero-title{font-size:1.25rem}.island-game img{align-self:center}.hero.islands{padding:15px}}
+@media(max-width:530px){.island-line b{font-size:.72rem;padding:4px 9px}.island-line{align-items:flex-start;flex-direction:column}.island-info{padding:8px}.island-game{grid-template-columns:44% 1fr}.island-info strong{font-size:.92rem}}
+</style>
+</head>
 <body class="site-home">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5L12 21l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
@@ -94,29 +113,13 @@
 
   <main>
     <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <span class="arcade-sparks" aria-hidden="true"></span>
-        <div class="hero-copy">
-          <p class="hero-kicker"><span aria-hidden="true"></span> LEARNING GAMES <span class="hero-kicker-line" aria-hidden="true"></span> YEARS 2 TO 5</p>
-          <h1 id="hero-title">Learn.<br><em>Through play.</em></h1>
-          <p class="hero-intro">Maths and French games to practise in class and at home.</p>
-          <div class="hero-actions">
-            <a class="control control-primary" id="featured-play" href="/mission-solides-3d-ce1-en.html" data-goatcounter-click="jouer-en-mission-solides-3d-ce1" data-goatcounter-title="3D Solids Mission"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Play 3D Solids Mission</a>
-            <a class="control" style="background:#b91c1c;color:#fff;border:1px solid #ef4444" href="/mission-solides-3d-ce1-exercices-en.pdf" target="_blank" rel="noopener">PDF</a>
-            <a class="control control-dark" href="/en/catalogue/#catalogue">
+      <section class="hero islands" aria-labelledby="hero-title"><span class="arcade-sparks" aria-hidden="true"></span><div class="hero-copy"><h1 id="hero-title">Learn. <em>Through play.</em></h1><div class="hero-actions"><a class="control control-dark" href="/en/catalogue/#catalogue">
               <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Explore games
             </a>
             <a class="control control-dark" href="#semaine">This week’s games</a>
-          </div>
-        </div>
-        <div class="hero-display" id="hero-display" data-featured-game="en-mission-solides-3d-ce1">
-          <a class="featured-game featured-link" href="/mission-solides-3d-ce1-en.html">
-            <span class="featured-head"><span>FEATURED GAME</span><span>GRADES 2–3 · GEOMETRY</span></span>
-            <img class="featured-image" src="/assets/catalogue-v2/captures/mission-solides-3d-ce1-en.webp" alt="3D Solids Mission" fetchpriority="high">
-            <span class="featured-foot"><strong>3D Solids Mission</strong><span class="featured-zoom"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Play</span></span>
-          </a>
-        </div>
-      </section>
+          </div></div><h2>Featured games</h2><div class="island-grid" id="hero-display"><a class="island-game" href="/en/games/complements1_a_10/?v=hibiscus" data-goatcounter-click="jouer-en-vedette-jeu-15" data-goatcounter-title="The Hummingbird’s Feast — Number bonds to 10"><img src="/assets/catalogue-v2/captures/festin-colibri-bananier-en.webp" alt="A hummingbird feeding on a yellow hibiscus. Eight golden drops and two green drops make ten." fetchpriority="high"><span class="island-info"><strong>The Hummingbird’s Feast</strong><span class="island-line">Number bonds to 10<b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1 0L10 5 1 10Z"/></svg> Play</b></span></span></a>
+<a class="island-game" href="/en/games/complements_a_100/?v=yoles" data-goatcounter-click="jouer-en-vedette-jeu-16" data-goatcounter-title="Martinique Yole Race — Number bonds to 100"><img src="/assets/catalogue-v2/captures/yoles-arrivee-en.webp" alt="Yoles racing past red and yellow numbered buoys" fetchpriority="high"><span class="island-info"><strong>Martinique Yole Race</strong><span class="island-line">Number bonds to 100<b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1 0L10 5 1 10Z"/></svg> Play</b></span></span></a>
+<a class="island-game" href="/en/games/complements_a_1000/?v=lagon" data-goatcounter-click="jouer-en-vedette-jeu-17" data-goatcounter-title="Sea Turtles Hatch in Martinique — Number Bonds to 1,000"><img src="/assets/catalogue-v2/captures/tortues-en.webp" alt="A baby turtle on the sand beside ten numbered conch shells." fetchpriority="high"><span class="island-info"><strong>Sea Turtles Hatch in Martinique</strong><span class="island-line">Number Bonds to 1,000<b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1 0L10 5 1 10Z"/></svg> Play</b></span></span></a></div></section>
 
       <section id="home-generators" aria-labelledby="home-generators-title"><div class="gen-head"><div><p class="gen-kicker">Teachers’ area</p><h2 id="home-generators-title"><span style="color:#83d9ff">25</span> free maths worksheet generators</h2><p>Create personalised primary-school worksheets, without registration. A4 PDFs and answer keys depending on the activity.</p></div><a class="gen-all" href="/en/generators/">Explore generators →</a></div><div class="gen-grid"><a class="gen-item" href="/en/generators/calculs-poses-seyes/"><img src="/generateurs/captures/calculs-poses-seyes.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Column arithmetic</span></a><a class="gen-item" href="/en/generators/droites-graduees/"><img src="/generateurs/captures/droites-graduees.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Number lines</span></a><a class="gen-item" href="/en/generators/conversions-mesures/"><img src="/generateurs/captures/conversions-mesures.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>Unit conversions</span></a></div></section><section class="level-section" aria-labelledby="level-title">
         <div class="level-heading">
