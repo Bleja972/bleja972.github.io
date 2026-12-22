@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if ((language === 'en' && id === 'en-1') || (hasMathsOnly && id === 'jeu-15')) return ({"en":"/en/games/complements1_a_10/?v=hibiscus","es":"/es/games/complements-a-10-le-defi-de-laraignee/?v=hibiscus","zh":"/zh/games/complements-a-10-le-defi-de-laraignee/?v=hibiscus"})[language];
   if(id === 'jeu-15' && language === 'fr') return '/jeux/complements-10-toile-realiste/?v=bananier';
   if(id === 'jeu-16' || (id === 'en-42' && language === 'en')) return ({"fr":"/jeux/defi-araignee-100-arcade/","en":"/en/games/complements_a_100/","es":"/es/games/complements-a-100-le-defi-de-laraignee/","zh":"/zh/games/complements-a-100-le-defi-de-laraignee/"})[language] + '?v=yoles';
   if(id === 'jeu-17' || (id === 'en-43' && language === 'en')) return ({"en":"/en/games/complements_a_1000/","es":"/es/games/complements-a-1-000-le-defi-de-laraignee/","zh":"/zh/games/complements-a-1-000-le-defi-de-laraignee/","fr":"/jeux/complements-1000-toile-realiste/"})[language] || href;
