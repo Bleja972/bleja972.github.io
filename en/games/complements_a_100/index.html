@@ -195,7 +195,7 @@ window.exportCalculCE1=function(title,items,options={}){
 <div class="eq"><span id="given"></span><i>+</i><span id="missing">?</span><i>=</i>100</div>
 <p id="feedback" role="status"></p><div id="answers" class="keys"></div></section>
 <section id="result" class="result hidden"><small>Martinique • 20 questions</small><h2>You crossed the finish line!</h2><div class="bigscore" id="finalPoints">0 points</div><p id="encourage"></p><div class="result-grid"><div><b id="accuracy">20 / 20</b><br>Right first time</div><div><b id="avg">0,0 s</b><br>Average time</div><div><b id="errors">0</b><br>Mistakes</div></div><p id="record"></p><label>My nickname <select id="pilot" style="font:inherit;padding:.35em;color:#142a36;background:#fff2c9;border-radius:10px"></select></label><p id="confirm" role="status" style="color:#afffea;margin:.45em 0"></p><div class="result-actions"><button id="saveScore" class="gold">Save my score</button><button class="arcade gold" id="restart">🔄 Play again</button><button class="arcade" id="home">⌂ Menu</button></div><details><summary>Review all 20 questions</summary><table class="results-table"><thead><tr><th>N°</th><th>Sum</th><th>Time</th><th>Attempts</th></tr></thead><tbody id="details"></tbody></table></details></section>
-</main><dialog id="board"><small>Martinique Yole Race</small><h2 id="heading">Champions’ race</h2><div>The more points you score, the further your boat goes. Reach 600 to cross the line!</div><p id="note"></p><table><thead><tr><th>Rank</th><th>Nickname</th><th>Race</th><th>Points</th><th>Attempts</th></tr></thead><tbody></tbody></table><button id="close">Back</button></dialog></div><script>
+</main><dialog id="board"><small>Martinique Yole Race</small><h2 id="heading">Champions’ race</h2><div>Score 440 out of 600 to win the race! Answer quickly and get it right first time.</div><p id="note"></p><table><thead><tr><th>Rank</th><th>Nickname</th><th>Race</th><th>Points</th><th>Attempts</th></tr></thead><tbody></tbody></table><button id="close">Back</button></dialog></div><script>
 'use strict';const $=id=>document.getElementById(id);const TOTAL=20;let soundOn=true,phase='intro',sequence=[],index=0,points=0,tries=0,rows=[],questionStart=0,pausedAt=0,clock=null,advanceTimer=null,typed='';
 let best=0;try{best=Number(localStorage.getItem('yoles100-best-en')||0)}catch(e){}$('bestIntro').textContent=best?'Your best on this device • '+best+' points':'';
 const pilots=['Lambi','Corail','Iguane','Tortue','Colibri','Pélican','Crabe','Dauphin','Étoile','Soleil','Frégate','Hippocampe'].flatMap(a=>['Azur','Rubis','Jade','Or'].map(b=>a+' '+b));
@@ -276,6 +276,8 @@ function fleet(){
  if(hue>0 && 'filter' in g){g.clearRect(0,0,a.width,a.height);g.filter='hue-rotate('+hue+'deg)';g.drawImage(src,0,0,a.width,a.height)}
  boats.push(a)}
 }
+const rivals=[320,380,260,440,220];
+function racePlace(){return 1+rivals.filter(score=>score>points).length}
 function draw(ms){
  requestAnimationFrame(draw);if(!ocean.naturalWidth||(!boat.naturalWidth&&!second.naturalWidth)||document.hidden||ms-last<24)return;last=ms;if(!boats.length||prev!==boat.naturalWidth+second.naturalWidth){boats=[];fleet();prev=boat.naturalWidth+second.naturalWidth}
  let t=motion.matches?0:ms*.001,p=Math.min(1,(ms-stepStart)/560),n=index?index-1+p*(2-p):0,boost=index?1-p:0;
@@ -284,12 +286,18 @@ function draw(ms){
  for(let j=0;j<68;j++){let v=j/68,y=H*(.4+v*.6),dx=Math.sin(t*2+j*.45)*v*5;c.drawImage(ocean,0,ocean.height*(.4+v*.6),ocean.width,ocean.height*.0105,dx-6,y,w+12,H*.0105)}
  if(bird.naturalWidth)for(let i=0;i<3;i++){let b=W*(.06+i*.018);c.drawImage(bird,((t*.034+i*.11+.36)%1.3-.15)*W,H*(.2+.034*Math.sin(t+i)),b,b*bird.height/bird.width)}
  if(fin.naturalWidth){let u=(t+1)%7/2.1;if(u<1){let x=W*(.48+.38*u),y=H*(.80-.13*Math.sin(u*pi)),b=W*.13;c.save();c.beginPath();c.rect(0,0,W,H*.785);c.clip();c.translate(x,y);c.rotate((u-.5)*1.8);c.drawImage(fin,-b*.5,-b*.24,b,b*fin.height/fin.width);c.restore()}}
- let lanes=[[.12,.48,.125],[.54,.46,.115],[.87,.48,.15],[.76,.655,.24],[.085,.64,.15],[.268,.894,.49]];
- let line=W*(1.48-.039*n);
+ let lanes=[[.39,.48,.125],[.60,.46,.115],[.19,.48,.15],[.76,.655,.24],[.085,.64,.15],[.268,.894,.49]];
+ let fraction=n/TOTAL,earned=index?points-(1-p)**2*rows[index-1].gained:0;
+ let sprint=Math.max(0,Math.min(1,(n-18)/2));
+ let line=W*(.74+.095*(TOTAL-n));
  if(index>=14){c.save();c.translate(line,0);for(let i=0;i<23;i++){c.fillStyle=i%2?'#fff':'#072238';c.fillRect(0,H*(.38+i*.023),H*.011,H*.023)}c.restore()}
  lanes.forEach(([a,b,d],i)=>{
  let player=i===5,B=boats[i],bw=Math.min(W*d,H*d*1.35*B.width/B.height),bh=bw*B.height/B.width;
- let x=W*(a+(player?.019*n:(i===3?.005:-.001)*n+.019*Math.sin(t*.53+i))),y=H*b+Math.sin(t*3+i)*bh*.009;
+ let bow=.36*bw/W;
+ let target=player?.81:(rivals[i]>points?.89+.015*(rivals[i]-220)/220:[.39,.60,.19,.68,.16][i]);
+ let pace=player?earned/600:rivals[i]*fraction/600;
+ let course=(a+bow)*(1-fraction)+.435*fraction+.36*pace;
+ let x=W*((1-sprint)*course+sprint*target-bow),y=H*b+Math.sin(t*3+i)*bh*.009;
  c.save();c.translate(x,y);c.scale(bw,bh);
  for(let j=0;j<170;j++){let q=(j*.618+t*.94)%1;c.fillStyle='rgba(236,255,255,'+(.93*(1-q))+')';c.fillRect(-.18-q*(player?.94+boost*.5:.55),Math.sin(j*23)*(.009+q*.067),.045+.05*q,.009)}
  c.fillStyle='#00364966';c.beginPath();c.ellipse(0,0,.28,.021,0,0,pi*2);c.fill();
@@ -299,7 +307,7 @@ function draw(ms){
  for(let j=0;j<100;j++){let q=(j*.173+t*2)%1;c.fillStyle='rgba(255,255,255,'+(.8*(1-q))+')';c.fillRect(.23-q*.37,-Math.abs(Math.sin(j*91))*Math.sin(q*pi)*(.04+boost*.08)+.013,.018,.008)}
  c.restore()
  });
- if(index===20&&ms-stepStart<3000){for(let i=0;i<140;i++){c.fillStyle=['#ffd337','#fff','#ff5949','#14f8e9'][i%4];c.fillRect(W*((i*.618)%1),((t*.42+i*.791)%1)*H,5,8)}}
+ if(index===20&&racePlace()===1&&ms-stepStart<3000){for(let i=0;i<140;i++){c.fillStyle=['#ffd337','#fff','#ff5949','#14f8e9'][i%4];c.fillRect(W*((i*.618)%1),((t*.42+i*.791)%1)*H,5,8)}}
 }
 requestAnimationFrame(draw)
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
@@ -310,7 +318,7 @@ function disableKeys(disabled){document.querySelectorAll('.number').forEach(b=>b
 function question(){tries=0;typed='';$('round').textContent=(index+1)+' / 20';$('given').textContent=sequence[index];$('missing').textContent='?';$('feedback').className='feedback';$('feedback').textContent='Tap the right buoy!';$('timer').textContent='0,0 s';disableKeys(false);document.querySelectorAll('.number').forEach(b=>b.classList.remove('right','wrong'));questionStart=performance.now();phase='play'}
 function choose(value,button){if(phase!=='play'||document.hidden||button.disabled)return;tries++;let n=sequence[index];typed='';if(n+value!==100){$('missing').textContent='?';tone(false);$('feedback').className='feedback bad';$('feedback').textContent='Try again! '+n+' + ? = 100.';button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');return}let seconds=(performance.now()-questionStart)/1000,bonus=tries>1?0:Math.max(0,Math.min(20,Math.round(24-4*seconds))),gained=10+bonus;points+=gained;rows.push({n,value,seconds,tries,gained});$('points').textContent=points;$('missing').textContent=value===100?'100':value;$('feedback').className='feedback';$('feedback').textContent='Well done! '+n+' + '+value+' = 100 • +'+gained+' points';flash=performance.now();tone(true);button.classList.add('right');disableKeys(true);phase='moving';advanceTimer=setTimeout(()=>{index++;avanceYole();if(index===TOTAL){advanceTimer=setTimeout(finish,1900)}else{advanceTimer=setTimeout(question,590)}},280)}
 for(let n=10;n<=100;n+=10){let b=document.createElement('button');b.className='number';b.type='button';b.textContent=n===100?'100':n;let face=document.createElement('span');face.textContent=b.textContent;b.replaceChildren(face);b.dataset.val=n;b.style.setProperty('--delay',(-n*.047)+'s');b.setAttribute('aria-label','Answer '+n);b.onclick=()=>choose(n,b);$('answers').appendChild(b)}
-function finish(){tone('finish');clearTimeout(advanceTimer);const errors=rows.reduce((acc,r)=>acc+r.tries-1,0),avg=rows.reduce((acc,r)=>acc+r.seconds,0)/TOTAL;show('result');$('result').scrollTop=0;$('result').querySelector('details').open=false;$('finalPoints').textContent=points+' points';$('accuracy').textContent=rows.filter(r=>r.tries===1).length+' / 20';$('avg').textContent=avg.toFixed(2)+' s';$('errors').textContent=errors;$('encourage').textContent=errors===0?'Excellent! You sailed a perfect race.':'Well done! Keep practising your number bonds to 100.';if(points>best){best=points;try{localStorage.setItem('yoles100-best-en',String(best))}catch(e){}$('record').textContent='🏆 New record on this device!'}else{$('record').textContent='Device record • '+best+' points'}saveRun();$('details').replaceChildren();rows.forEach((r,i)=>{let tr=document.createElement('tr');[String(i+1),r.n+' + '+r.value+' = 100',r.seconds.toFixed(2)+' s',String(r.tries)].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('details').appendChild(tr)});window.scrollTo({top:0,behavior:'instant'})}
+function finish(){tone('finish');clearTimeout(advanceTimer);const errors=rows.reduce((acc,r)=>acc+r.tries-1,0),avg=rows.reduce((acc,r)=>acc+r.seconds,0)/TOTAL;show('result');$('result').querySelector('h2').textContent=racePlace()===1?'🏆 Your boat wins!':'Finish position • '+racePlace()+' / 6';$('result').scrollTop=0;$('result').querySelector('details').open=false;$('finalPoints').textContent=points+' points';$('accuracy').textContent=rows.filter(r=>r.tries===1).length+' / 20';$('avg').textContent=avg.toFixed(2)+' s';$('errors').textContent=errors;$('encourage').textContent=errors===0?'Excellent! You sailed a perfect race.':'Well done! Keep practising your number bonds to 100.';if(points>best){best=points;try{localStorage.setItem('yoles100-best-en',String(best))}catch(e){}$('record').textContent='🏆 New record on this device!'}else{$('record').textContent='Device record • '+best+' points'}saveRun();$('details').replaceChildren();rows.forEach((r,i)=>{let tr=document.createElement('tr');[String(i+1),r.n+' + '+r.value+' = 100',r.seconds.toFixed(2)+' s',String(r.tries)].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('details').appendChild(tr)});window.scrollTo({top:0,behavior:'instant'})}
 function home(){clearTimeout(advanceTimer);show('intro');index=0;avanceYole();$('bestIntro').textContent=best?'Your best on this device • '+best+' points':'';window.scrollTo({top:0,behavior:'instant'})}
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').style.opacity=soundOn?1:.5;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound').title=soundOn?'Mute':'Unmute';ambient()};
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(document.fullscreenEnabled)$('scene').requestFullscreen().catch(()=>{})}
