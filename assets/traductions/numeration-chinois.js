@@ -44,6 +44,7 @@ const fallbacks=[
 [/\bChoisis\b/g,'选择'],[/\bCommencer\b/g,'开始'],[/\bBravo\b/g,'太棒了']
 ];
 function tail(s){return s.replace(/chiffres/g,'位数字').replace(/sans zéro/g,'不含零').replace(/Nombres jusqu’à/g,'数字不超过').replace(/De (\d+) en (\d+)/g,(_,a,b)=>'每次加'+b).replace(/défis/g,'题')}
+Object.assign(dict,{"Les crabes du Tombolo":"沙洲上的螃蟹","Quels crabes vont traverser ?":"哪些螃蟹能通过？","Affichage du jeu":"游戏显示","Retour aux jeux":"返回游戏列表","Retour au catalogue":"返回游戏目录","Jeux de numération":"数与数位游戏","NUMÉRATION":"数与数位","Créer des fiches d’entraînement à imprimer":"制作可打印的练习单","Préparez des séries de droites graduées et d’encadrements adaptées au niveau de l’élève.":"根据学生的水平，编制数轴和确定数的范围的练习。","Son activé":"声音已开启","Son désactivé":"声音已关闭","Plein écran":"全屏","Pause":"暂停","Scores":"得分"});
 function translate(value){
  if(!value||!value.trim())return value;
  const pre=(value.match(/^\s*/)||[''])[0],post=(value.match(/\s*$/)||[''])[0],v=value.trim();
@@ -54,11 +55,11 @@ function translate(value){
 }
 function boot(){
  const iframe=document.getElementById('translated-game');if(!iframe)return;
- iframe.addEventListener('load',()=>{
+ let lastDoc;const translateFrame=()=>{
   let d,w;
   try{d=iframe.contentDocument;w=iframe.contentWindow;if(!d||!d.body)throw Error('body');}
   catch(e){document.getElementById('translation-status').textContent='此游戏无法自动翻译，请点击顶部的法语原版链接。';return}
-  d.documentElement.lang='zh-Hans';
+  if(d.URL==='about:blank'||lastDoc===d)return;lastDoc=d;d.documentElement.lang='zh-Hans';
   // 对数字城堡：把法语录音替换成中文语音（如果设备支持）。
   if(/\/chateau-nombres-(?:exterieur-)?cp\//.test(iframe.getAttribute('src')||'')){
    const originalAudio=w.Audio;
@@ -106,7 +107,7 @@ function boot(){
   apply(d.body);
   observer.observe(d.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
   const status=document.getElementById('translation-status');if(status)status.textContent='简体中文界面已启用。';
- });
+ };iframe.addEventListener('load',translateFrame);if(iframe.contentDocument?.readyState==='complete')translateFrame();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

@@ -143,7 +143,7 @@ const qbox=$('questions');qbox.replaceChildren();data.forEach((item,i)=>{const c
 parts.forEach(p=>{
  if(typeof p==='object'){
   const frac=document.createElement('span');frac.className='fraction';
-  frac.setAttribute('aria-label',p.top+' entre '+p.bottom);
+  frac.setAttribute('aria-label',p.bottom+'分之'+p.top);
   const top=document.createElement('span'),bar=document.createElement('span'),bottom=document.createElement('span');
   top.className='fraction-top';bar.className='fraction-bar';bottom.className='fraction-bottom';bar.setAttribute('aria-hidden','true');
   if(p.top==='_'){const inp=answerInput(card,i,t,cardInputs);inp.classList.add('fraction-input');top.append(inp)}else top.textContent=p.top;

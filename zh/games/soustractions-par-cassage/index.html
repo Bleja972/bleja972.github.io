@@ -292,7 +292,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(adjustTableHeight));
 function posedSubtraction(a,b){
   const digits=n=>String(n).padStart(3,' ').split('');
   const first=digits(a),second=digits(b), places=['h','t','u'];
-  let out="<div class=\"vertical-operation\" role=\"img\" aria-label=\"Column subtraction: "+a+" minus "+b+'">';
+  let out="<div class=\"vertical-operation\" role=\"img\" aria-label=\"竖式减法："+a+" 减 "+b+'">';
   first.forEach((d,i)=>{
     const p=places[i];
     out+='<div class="opcell" id="top-'+p+'" style="grid-column:'+(i+2)+';grid-row:1">'

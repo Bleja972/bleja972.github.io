@@ -39,7 +39,7 @@ function localize(doc, lexicon) {
   if (doc.documentElement.lang === 'zh-Hans') return;
   const win = doc.defaultView;
   doc.documentElement.lang = 'zh-Hans';
-  const source = new Map(Object.entries(lexicon).map(([key, value]) => [key.toLowerCase(), value]));
+  const source = new Map(Object.entries({...lexicon,"Ajouter 9":"加9","Affichage du jeu":"游戏显示","Soustraire un nombre à un nombre entier de dizaine":"整十数减去一个数","Soustraire un nombre à un nombre entier de dizaines":"整十数减去一个数"}).map(([key, value]) => [key.toLowerCase(), value]));
   const phrases = Array.from(source.keys()).sort((a, b) => b.length - a.length);
   const matcher = new RegExp(phrases.map(phrase => {
     const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
