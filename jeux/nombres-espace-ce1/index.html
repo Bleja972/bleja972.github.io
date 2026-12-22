@@ -422,21 +422,21 @@ h1{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2}
   font-size:clamp(1.15rem,3vw,1.65rem);
 }
 </style>
-<link rel="stylesheet" href="vol.css"></head><body class="orbit">
+<link rel="stylesheet" href="vol.css"><link rel="stylesheet" href="orbite.css"></head><body class="orbit">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 <div class="layout"><nav id="menu" aria-label="Les nombres jusqu’à 1 000">
-<div id="sky"><img class="map" src="menu.webp" alt="Les nombres jusqu’à 1 000" fetchpriority="high"><h1>Les nombres jusqu’à 1 000</h1>
-<button class="seq-btn planet" data-s="mn1" style="--x:27%;--y:10%;--px:24%;--py:12%" aria-label="1 · Dénombrer"><i></i><span>Dénombrer</span></button>
-<button class="seq-btn planet" data-s="mn2" style="--x:50%;--y:10%;--px:50%;--py:12%" aria-label="2 · Comparer"><i></i><span>Comparer</span></button>
-<button class="seq-btn planet" data-s="mn3" style="--x:73%;--y:10%;--px:76%;--py:12%" aria-label="3 · Ranger"><i></i><span>Ranger</span></button>
-<button class="seq-btn planet" data-s="mn4" style="--x:27%;--y:35%;--px:24%;--py:42%" aria-label="4 · Lire et écrire"><i></i><span>Lire et écrire</span></button>
-<button class="seq-btn planet" data-s="mn5" style="--x:50%;--y:35%;--px:50%;--py:42%" aria-label="5 · Dictée"><i></i><span>Dictée</span></button>
-<button class="seq-btn planet" data-s="mn6" style="--x:73%;--y:35%;--px:76%;--py:42%" aria-label="6 · Compter"><i></i><span>Compter</span></button>
-<button class="seq-btn planet" data-s="mn7" style="--x:27%;--y:60%;--px:24%;--py:72%" aria-label="7 · Composer et décomposer"><i></i><span>Composer et décomposer</span></button>
-<button class="seq-btn planet" data-s="mn8" style="--x:50%;--y:60%;--px:50%;--py:72%" aria-label="8 · Pairs et impairs"><i></i><span>Pairs et impairs</span></button>
-<button class="seq-btn planet" data-s="mn9" style="--x:73%;--y:60%;--px:76%;--py:72%" aria-label="9 · Suites numériques"><i></i><span>Suites numériques</span></button>
-<button class="seq-btn planet" data-s="eval" style="--x:50%;--y:87%;--px:24%;--py:undefined%" aria-label="Parcours complet"><i></i><span>Parcours complet</span></button>
+<div id="traffic" aria-hidden="true"></div><div id="pilot" aria-hidden="true"></div><div id="bridge"><h1>Les nombres jusqu’à 1 000</h1>
+<button class="planet" data-s="mn1" aria-label="1 · Dénombrer"><canvas aria-hidden="true"></canvas><span>Dénombrer</span></button>
+<button class="planet" data-s="mn2" aria-label="2 · Comparer"><canvas aria-hidden="true"></canvas><span>Comparer</span></button>
+<button class="planet" data-s="mn3" aria-label="3 · Ranger"><canvas aria-hidden="true"></canvas><span>Ranger</span></button>
+<button class="planet" data-s="mn4" aria-label="4 · Lire et écrire"><canvas aria-hidden="true"></canvas><span>Lire et écrire</span></button>
+<button class="planet" data-s="mn5" aria-label="5 · Dictée"><canvas aria-hidden="true"></canvas><span>Dictée</span></button>
+<button class="planet" data-s="mn6" aria-label="6 · Compter"><canvas aria-hidden="true"></canvas><span>Compter</span></button>
+<button class="planet" data-s="mn7" aria-label="7 · Composer et décomposer"><canvas aria-hidden="true"></canvas><span>Composer et décomposer</span></button>
+<button class="planet" data-s="mn8" aria-label="8 · Pairs et impairs"><canvas aria-hidden="true"></canvas><span>Pairs et impairs</span></button>
+<button class="planet" data-s="mn9" aria-label="9 · Suites numériques"><canvas aria-hidden="true"></canvas><span>Suites numériques</span></button>
+<button class="planet" data-s="eval" aria-label="Parcours complet"><span>Parcours complet</span></button>
 </div><div class="spaceNav"><a href="/catalogue/?niveau=CE1&amp;matiere=maths&amp;domaine=numeration#catalogue">‹ Accueil</a><a href="/Je_revois_les_nombres_1000_CE1_modifie.pdf" target="_blank" rel="noopener">PDF</a></div></nav>
 <main hidden id="flight">
 <header><button id="back">‹ Planètes</button><div id="station"></div><button id="sound" aria-pressed="true">♫ Son activé</button></header>
@@ -449,4 +449,4 @@ h1{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2}
 <div id="controls"><button id="hint">Un indice</button><button id="verify">Vérifier</button><button id="next" hidden>Suivant →</button></div>
 </section>
 </main></div></div>
-<script src="vol.js"></script><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+<script src="orbite.js"></script><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

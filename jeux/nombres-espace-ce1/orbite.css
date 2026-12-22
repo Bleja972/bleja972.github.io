@@ -1,0 +1,49 @@
+
+#menu{background:#010309 url(galaxie.webp) center/cover;isolation:isolate;overflow:hidden;padding:0;display:grid;place-items:center}
+#bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,1fr) auto;align-items:center;width:min(78vw,1160px);height:100vh;height:100dvh;min-height:570px;padding:1.6vh 0;gap:1vh 1vw;position:relative;z-index:2;counter-reset:mission}
+#bridge h1{grid-column:1/-1;font:600 clamp(23px,4.2vh,46px) system-ui;color:#f7f8fb;text-transform:none;text-shadow:0 2px 6px black;text-align:center;letter-spacing:0;margin:0}
+#bridge button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:100%;counter-increment:mission}
+#bridge canvas{display:block;width:min(19dvh,15vw,214px);height:auto;min-width:70px;transition:filter .25s,transform .25s}
+#bridge button[data-s=mn6] canvas{width:min(32dvh,24vw,368px);min-width:115px}
+#bridge button:not([data-s=eval]) span:before{content:counter(mission) " · "}
+#bridge button span,#flight button:not(.block),#menu .spaceNav a{color:#fff;background:#010205;border:2px solid var(--glow,#52eaff);border-radius:14px;box-shadow:0 4px 0 color-mix(in srgb,var(--glow,#52eaff) 38%,black),0 0 11px color-mix(in srgb,var(--glow,#52eaff) 58%,transparent),inset 0 0 9px color-mix(in srgb,var(--glow,#52eaff) 28%,transparent);transition:box-shadow .16s,transform .16s}
+#bridge button span{font:650 clamp(14px,min(1.38vw,2.4vh),23px)/1.18 system-ui;padding:.45em .55em;text-align:center;min-width:82%;border-radius:40px}
+#bridge button[data-s=eval]{grid-column:1/-1;height:auto}
+#bridge button[data-s=eval] span{font-size:clamp(20px,3.2vh,31px);min-width:38%;padding:.4em 1.5em}
+#bridge button:is(:hover,:focus-visible) canvas{transform:scale(1.06);filter:brightness(1.16)}
+#bridge button:is(:hover,:focus-visible) span,#flight button:not(.block):is(:hover,:focus-visible),#flight .pick button[aria-pressed=true]{box-shadow:0 0 20px var(--glow,#52eaff),inset 0 0 16px color-mix(in srgb,var(--glow,#52eaff) 45%,transparent);transform:translateY(-2px);outline:none}
+#bridge button:active span,#flight button:not(.block):active{transform:translateY(3px)}
+#flight #back,#flight #hint{--glow:#c68aff}
+#flight #verify,#flight #review{--glow:#50ff93}
+#flight #next,#flight #again,#flight #slow,#menu .spaceNav a:last-child{--glow:#ffc754}
+#flight .pick button:nth-child(2){--glow:#ff69bf}
+#flight .pick button:nth-child(3){--glow:#ffb13f}
+#flight .pick button:nth-child(4){--glow:#69ffa7}
+#flight .pick button:nth-child(5){--glow:#be93ff}
+#flight #exercise .pick button[aria-pressed=true]{color:var(--glow,#52eaff);outline:2px solid white;outline-offset:3px}
+#menu .spaceNav{z-index:5}
+#traffic{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body.orbit .wrap{position:relative;z-index:1}
+#menu #traffic{position:absolute;z-index:1}
+#pilot,#traffic i{display:block;position:absolute;top:0;left:0;pointer-events:none;background-image:url(flotte.webp);background-size:200% 300%;background-repeat:no-repeat;will-change:transform}
+#pilot{z-index:4;width:clamp(60px,10vw,164px);aspect-ratio:1.5;transform-origin:center}
+#pilot:after{content:'';position:absolute;right:91%;top:44%;width:48%;height:13%;background:linear-gradient(90deg,transparent,#00adff,#f7ffff);clip-path:polygon(0 50%,100% 0,100% 100%);filter:blur(1px);opacity:.72}
+#pilot.flying:after{width:93%;opacity:1}
+#flight #world:not(.returning)::before{display:none}
+#world canvas{height:clamp(32px,5vw,58px);width:auto}
+#flight #world.returning canvas{display:none}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+#bridge{width:96%;padding:58px 4px 24px;min-height:620px;gap:8px 6px}
+#bridge h1{font-size:clamp(19px,4.5vw,28px)}
+#bridge button span{width:100%;font-size:clamp(13px,2.4vw,18px);padding:.5em 2px;border-radius:15px;overflow-wrap:anywhere}
+#bridge button[data-s=eval] span{width:auto}
+#bridge canvas{width:min(24vw,16dvh)}
+#bridge button[data-s=mn6] canvas{width:min(32vw,23dvh);min-width:0}
+}
+@media(max-height:560px) and (orientation:landscape){
+#bridge{min-height:460px;width:86%;padding:12px 0;gap:6px}
+#bridge canvas{width:73px}
+#bridge button[data-s=mn6] canvas{width:122px}
+#bridge button span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#bridge button canvas,#bridge button span{transition:none}}
