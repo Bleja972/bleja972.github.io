@@ -8,7 +8,11 @@ const language = isChinese ? 'zh' : isSpanish ? 'es' : isEnglish ? 'en' : 'fr';
 const localise = (french, english, chinese, spanish) => isChinese ? chinese : isSpanish ? spanish : isEnglish ? english : french;
 const languageLinks = document.querySelector('.language-links');
 
-function playHref(id, href) {
+function playHref(id, href, selectedLevel) {
+  if (id === 'jeu-102' && language === 'fr') {
+    const grade = selectedLevel || new URLSearchParams(location.search).get('niveau');
+    return '/jeux/crabes-des-salines/?' + new URLSearchParams({ niveau: ['CP','CE1','CE2'].includes(grade) ? grade : 'CE1', v: 'fc7e345c' });
+  }
   if (id === 'mission-droites-graduees-ce2') return '/jeux/mission-droites-graduees-ce2/';
   if (id === 'mission-droites-graduees-cp') return '/jeux/mission-droites-graduees-cp/';
   if (id === 'mission-droites-graduees-ce1') return '/jeux/mission-droites-graduees-ce1/';
@@ -298,12 +302,12 @@ function activateCatalogue(source) {
       </div>
       <div class="card-body">
         <p class="card-meta"><span class="card-levels">${escape(levelLine(game))}</span><span aria-hidden="true">/</span><span>${escape(game.groupName)}</span></p>
-        <h3 class="card-title"><a style="color:inherit;text-decoration:inherit" href="${escape(game.ficheUrl || playHref(game.id, game.url))}">${escape(game.title)}</a></h3>
+        <h3 class="card-title"><a style="color:inherit;text-decoration:inherit" href="${escape(game.ficheUrl || playHref(game.id, game.url, state.niveau))}">${escape(game.title)}</a></h3>
         <p class="card-description">${escape(game.short)}</p>
         ${language === 'fr' && game.localHeritage === 'Martinique' ? '<p style="margin:5px 0"><span style="display:inline-block;font-size:.78rem;border:1px solid #e8b15b;border-radius:6px;padding:3px 8px;color:#ffd18c">🌴 Création Martinique</span></p>' : ''}
         ${language === 'fr' && game.accessibility?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${game.accessibility.map(a => `<span style="font-size:.78rem;border:1px solid #769bdd;border-radius:6px;padding:3px 7px">${a === 'audio' ? '🔊 Audio' : 'Aide DYS'}</span>`).join('')}</div>` : ''}
         <div class="card-actions">
-          <a class="control control-outline play" href="${escape(playHref(game.id, game.url))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
+          <a class="control control-outline play" href="${escape(playHref(game.id, game.url, state.niveau))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
           ${cardPdfLinks(game)}
           ${game.extras.filter(link=>!isPdfLink(link)).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
@@ -410,7 +414,7 @@ function activateCatalogue(source) {
     if (list.length === 1) return card(list[0]);
     const sorted = [...list].sort((a,b) => a.variantLabel.localeCompare(b.variantLabel,'fr',{numeric:true}));
     const first = sorted[0];
-    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>'+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
+    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>'+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
   }
   function renderResults(results = visibleGames()) {
     const entries = state.niveau !== 'tous' && state.domaine !== 'tous' ? results.map(game => [game]) : groupResults(results);
@@ -464,7 +468,7 @@ function activateCatalogue(source) {
     preview.setAttribute('src', game.image);
     preview.alt = game.alt || game.title;
     const play = $('#preview-play');
-    play.href = playHref(game.id, game.url);
+    play.href = playHref(game.id, game.url, state.niveau);
     play.removeAttribute('target');
     play.lastChild.textContent = ' ' + playLabel(game);
     const tracking = game.tracking;
