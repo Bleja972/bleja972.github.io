@@ -9,7 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
-  if(id === 'jeu-17') return '/jeux/complements-1000-toile-realiste/';
+  if(id === 'jeu-17' || (id === 'en-43' && language === 'en')) return ({"en":"/en/games/complements_a_1000/","es":"/es/games/complements-a-1-000-le-defi-de-laraignee/","zh":"/zh/games/complements-a-1-000-le-defi-de-laraignee/","fr":"/jeux/complements-1000-toile-realiste/"})[language] || href;
   if (["/jeux/le-memory-des-couleurs/","/en/games/colour-memory/","/es/games/memoria-de-colores/","/zh/games/le-memory-des-couleurs/"].includes(href)) return href;
   if (id === 'jeu-102' && language === 'fr') {
     const grade = selectedLevel || new URLSearchParams(location.search).get('niveau');
