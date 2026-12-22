@@ -14,7 +14,15 @@
   <script defer src="/assets/landscape-game-frame.js?v=presque-doubles-arcade-20261201"></script>
 <style>html[lang="en"],html[lang="en"] body.arcade-player { background:#000 !important; } html[lang="en"] .arcade-player #game-container { background:#000 !important; } html[lang="en"] .arcade-player iframe { background:#0a1121; }</style>
 <script defer src="/assets/accueil-arcade/black-game-surround.js?v=20261127-zh"></script>
-<script defer src="/assets/mental-arcade.js?v=3"></script></head>
+<script defer src="/assets/mental-arcade.js?v=3"></script><style>
+/* Number Fish carries its own localized menu. */
+html:has(#game-container iframe:is([src*="/en/games/number-fish/"],[src*="/es/games/les-poissons-des-nombres/"],[src*="/zh/games/les-poissons-des-nombres/"])) {overflow:hidden!important}
+body.arcade-player:has(#game-container iframe:is([src*="/en/games/number-fish/"],[src*="/es/games/les-poissons-des-nombres/"],[src*="/zh/games/les-poissons-des-nombres/"])) {
+ margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body.arcade-player:has(#game-container iframe:is([src*="/en/games/number-fish/"],[src*="/es/games/les-poissons-des-nombres/"],[src*="/zh/games/les-poissons-des-nombres/"])) > header{display:none!important}
+body.arcade-player:has(#game-container iframe:is([src*="/en/games/number-fish/"],[src*="/es/games/les-poissons-des-nombres/"],[src*="/zh/games/les-poissons-des-nombres/"])) :is(#game-container,#game-container iframe){position:fixed!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+</style></head>
 <body class="arcade-player">
   <header class="horizontal-tools arcade-player-bar" data-landscape-in-flow>
     <span class="arcade-sparks" aria-hidden="true"></span>
