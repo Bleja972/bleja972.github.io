@@ -162,22 +162,22 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
   <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/decomposer-un-nombre/">
   <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/decomposer-un-nombre/">
 <script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head>
+<meta property="og:title" content="整数分解｜小学二年级百位、十位和个位"><meta property="og:locale" content="zh_CN"></head>
 <body><nav aria-label="英语游戏" style="display:flex;justify-content:center;padding:10px;background:#173f30"><a href="/zh/?lang=zh" style="padding:10px 18px;border-radius:12px;background:#fff6cf;color:#173f30;text-decoration:none;font:bold 17px Arial,sans-serif">所有游戏</a></nav>
 <div class="app">
 <header>
-  <div class="brand">小CE1挑战</div>
+  <div class="brand">二年级挑战</div>
   <h1>分解一个数</h1>
 </header>
 
 <section id="home" class="screen active home">
   <div class="panel">
-    <p class="intro">看看数字 并完成它的分割。水平逐渐变差。</p>
+    <p class="intro">按数位分解这个数。难度逐渐增加。</p>
     <div class="exampleBox"><strong>示例:</strong> 25 = 20 + 5</div>
     <input id="name" class="nameInput" type="text" maxlength="18" placeholder="我姓我的名字" autocomplete="off">
     <div class="levels">
-      <button class="levelBtn selected" data-level="1">1级1级</button>
-      <button class="levelBtn" data-level="2">2级2级</button>
+      <button class="levelBtn selected" data-level="1">第1关</button>
+      <button class="levelBtn" data-level="2">第2关</button>
       <button class="levelBtn" data-level="3">3级</button>
       <button class="levelBtn" data-level="4">4级</button>
     </div>
@@ -188,13 +188,13 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
 <section id="game" class="screen game">
   <div class="top">
     <div class="stat">得分<br><span id="score">0</span>/10</div>
-    <div class="stat">問題<br><span id="qnum">1</span>/10</div>
-    <div class="stat"> ⁇   ⁇ <br><span id="streak">0</span></div>
+    <div class="stat">题目<br><span id="qnum">1</span>/10</div>
+    <div class="stat">     <br><span id="streak">0</span></div>
   </div>
   <div class="progress"><div id="bar" class="bar"></div></div>
 
   <div class="challenge">
-    <div class="prompt">将此数字分隔段设为 :</div>
+    <div class="prompt">分解这个数 :</div>
     <div id="numberBig" class="numberBig">347</div>
 
     <div id="montessoriHint" class="montessoriHint" style="display:none"></div>
@@ -228,10 +228,10 @@ h1{margin:4px 0;color:var(--navy);font-size:clamp(28px,7vw,44px)}
   <p id="endText"></p>
   <button id="replayBtn" class="startBtn">再玩一次</button>
   <button id="homeBtn" class="secondary">变化水平</button>
-<div class="decouvrir-autre-jeu"><strong>准备好再玩一场了吗?</strong><span>构建数字</span><a href="/zh/games/recomposer-un-nombre/">发现此游戏  ⁇ </a></div></section>
+<div class="decouvrir-autre-jeu"><strong>准备好再玩一场了吗?</strong><span>构建数字</span><a href="/zh/games/recomposer-un-nombre/">去玩一玩   </a></div></section>
 </div>
 
-<script>function enNumber(n){n=Number(n);const d=['零','一','二','三','四','五','六','七','八','九'];if(n<0)return '负'+enNumber(-n);if(n<10)return d[n];if(n<100)return (n<20?'':d[Math.floor(n/10)])+'十'+(n%10?d[n%10]:'');if(n<1000)return d[Math.floor(n/100)]+'百'+(n%100?(n%100<10?'零':'')+enNumber(n%100):'');if(n===1000)return '一千';return String(n)}
+<script>function enNumber(n){n=Number(n);const d=['零','一','二','三','四','五','六','七','八','九'];if(n<0)return '负'+enNumber(-n);if(n<10)return d[n];if(n<100)return (n<20?'':d[Math.floor(n/10)])+'十'+(n%10?d[n%10]:'');if(n<1000)return d[Math.floor(n/100)]+'百'+(n%100?(n%100<10?'零':n%100<20?'一':'')+enNumber(n%100):'');if(n===1000)return '一千';return String(n)}
 
 const TOTAL=10;
 let level=1,score=0,streak=0,qIndex=0,player="冠军",locked=false;
@@ -458,5 +458,5 @@ $("startBtn").addEventListener("click",startGame);
 $("replayBtn").addEventListener("click",startGame);
 $("homeBtn").addEventListener("click",()=>show("home"));
 </script>
-<script src="/assets/catalogue-v2/runtime-zh.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-zh.js?v=20261222" defer></script></body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>口算任务 +9、+19、+29</title>
+<title>口算任务 +9、+19、+29｜小学一至二年级数学</title>
 <link rel="stylesheet" href="/jeux/calcul-mental-cp/arcade.css?v=mission-material-20261205">
 <style>
 .wrap .layout{grid-template-columns:1fr}
@@ -91,7 +91,7 @@
 #game .pieces .block1{display:inline-block;flex:0 0 auto;width:clamp(18px,4vw,27px);height:clamp(18px,4vw,27px);border:1px solid #ffe6a0;border-radius:4px;background:linear-gradient(145deg,#fff1ad,#e4a126 65%,#a56b13);box-shadow:inset 2px 2px #fff5,2px 3px #8b591a}
 #game .pieces .block10{display:inline-block;flex:0 0 auto;width:clamp(12px,2.4vw,22px);height:clamp(75px,15vw,120px);border:1px solid #78eaff;border-radius:3px;background:repeating-linear-gradient(to bottom,#0b6076 0 1px,transparent 1px 10%),linear-gradient(90deg,#1597c8,#78eaff 40%,#126b98);box-shadow:2px 3px #06445c}
 @media(pointer:coarse) and (orientation:landscape){#game .keypad{grid-template-columns:repeat(12,minmax(0,1fr));width:min(100%,42rem);gap:6px}#game .equation{font-size:clamp(1.5rem,5vw,2.45rem);margin-bottom:9px}#game .keypad button{min-height:44px;touch-action:manipulation;transition:none}#game .keypad button:active{transform:none}}
-</style></head>
+</style><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><link rel="canonical" href="https://bleja972.github.io/zh/games/addition-mission-9-19-29/"><meta name="description" content="用十位和个位练习口算。"><meta property="og:title" content="口算任务 +9、+19、+29｜小学一至二年级数学"><meta property="og:locale" content="zh_CN"></head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -200,7 +200,7 @@ function updateButtons() {
   const remaining=required-added;
   get('instruction').textContent=remaining
     ? '再加 '+remaining+' 个十，每次加一个十。'
-    : crossed?'数一数还剩几个十和几个一。':'去掉一个一 to cross it out.';
+    : crossed?'数一数还剩几个十和几个一。':'点击一个小方块，把它划掉。';
 }
 const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
 let savedStart=null,savedEnd=null;

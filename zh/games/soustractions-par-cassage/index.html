@@ -159,13 +159,13 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
 .zero-source-in-flight{color:transparent!important;caret-color:transparent!important}
 </style>
 <script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head>
-<body><nav aria-label="博客浏览导航" style="text-align:center;padding:12px"><a href="/zh/?lang=zh" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">英文博客</a></nav>
+<meta property="og:title" content="小学二年级退位减法｜十进制计数材料练习"><meta property="og:locale" content="zh_CN"></head>
+<body><nav aria-label="博客浏览导航" style="text-align:center;padding:12px"><a href="/zh/?lang=zh" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#17664e;color:white;font:bold 16px Arial,sans-serif;text-decoration:none">返回首页</a></nav>
 <main>
   <div class="top">
     <div>
-      <h1>分解退位减法</h1>
-      <div>配有比例基十区块</div>
+      <h1>退位减法</h1>
+      <div>用计数积木练习退位</div>
     </div>
     <div class="info"><span id="progress">减1/8</span><span id="score">正确答案:0</span></div>
   </div>
@@ -195,14 +195,14 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
       <div class="line-step hidden" id="stepHundreds">
         <span>百位</span>
         <span class="expr" id="exprHundreds"></span>
-        <input id="hundredsResult" inputmode="numeric" maxlength="2" aria-label="数百人的答复">
+        <input id="hundredsResult" inputmode="numeric" maxlength="2" aria-label="百位的得数">
         <button class="good" id="checkHundreds">检查答案</button>
       </div>
     </div>
 
     <div class="trash-row" aria-live="polite">
       <div class="trash-slot">
-        <div id="zeroTrash" class="hidden" aria-live="polite"><div class="zero-trash-stage"><img id="zeroTrashGif" alt="不必要的零被扔进一个现实的垃圾箱"></div><div class="zero-trash-caption">前面的零是不必要的:进入垃圾箱!</div></div>
+        <div id="zeroTrash" class="hidden" aria-live="polite"><div class="zero-trash-stage"><img id="zeroTrashGif" alt="不必要的零被扔进一个现实的垃圾箱"></div><div class="zero-trash-caption">去掉得数最前面多余的0。</div></div>
       </div>
       <div class="spacer"></div>
       <div class="spacer"></div>
@@ -211,8 +211,8 @@ button.alt{background:#627288} button.good{background:var(--good)} button:disabl
     <div class="notice" id="notice"></div>
 
     <div class="controls">
-      <button id="breakTen" class="hidden">10个换1个换10个</button>
-      <button id="breakHundred" class="hidden">10万换100</button>
+      <button id="breakTen" class="hidden">把1个十换成10个一</button>
+      <button id="breakHundred" class="hidden">把1个百换成10个十</button>
       <button id="restart" class="alt">新游戏</button>
     </div>
 
@@ -470,10 +470,10 @@ function prepareUnits(){
     show('stepUnits',false);
     if(current.minuend.t===0){
       phase='breakHundredForUnits'; $('breakHundred').disabled=false; show('breakHundred',true);
-      setNotice("没有几十个要交换。第一次换一百换十万");
+      setNotice("十位是0，先把1个百换成10个十。");
     }else{
       phase='breakTen'; $('breakTen').disabled=false; show('breakTen',true);
-      setNotice("没有足够的数据。计算之前汇兑110");
+      setNotice("个位不够减，先把1个十换成10个一。");
     }
   }else{
     phase='units'; show('stepUnits',true);
@@ -486,7 +486,7 @@ function prepareTens(){
   updatePlaceEquations();
   if(needBreakHundred()){
     phase='breakHundred'; show('stepTens',false);$('breakHundred').disabled=false;show('breakHundred',true);
-    setNotice("没有足够的几十个。计算前汇一百元");
+    setNotice("十位不够减，先把1个百换成10个十。");
   }else{
     phase="tens";show('stepTens',true);
     $('exprTens').innerHTML=lineExpr('t',current.minuend.t,current.sub.t,false);
@@ -539,7 +539,7 @@ async function animateBreak(sourceEl,targetGroup,type,count,text){
       {transform:`translate(${dx}(px, px),${dy}px) scale(.38) rotate(-15deg)`,opacity:0,offset:0},
       {transform:`translate(${dx*.56}(px, px),${dy*.50-38}px) scale(.9) rotate(8deg)`,opacity:1,offset:.46},
       {transform:'translate(0,0) scale(1) rotate(0)',opacity:1,offset:1}
-    ],{duration,delay,easing:"立方比塞尔(.)2,2。7、7. .25,1)",fill:'forwards'});
+    ],{duration,delay,easing:"cubic-bezier(.2,.7,.25,1)",fill:'forwards'});
     return anim.finished.catch(()=>{}).then(()=>{
       replacement.classList.remove('incoming');
       flying.remove();
@@ -551,7 +551,7 @@ async function animateBreak(sourceEl,targetGroup,type,count,text){
 }
 async function breakTen(){
   if(locked || phase!=='breakTen') return; locked=true; $('breakTen').disabled=true;
-  setNotice("我换了10个10个...");
+  setNotice("把1个十换成10个一……");
   const source=views.T.top.querySelector('.ten'); if(!source){locked=false;return;}
   await animateBreak(source, views.U.top, 'units', 10, '1');
   current.minuend.t -= 1; current.minuend.u += 10; current.borrowedTen=true;
@@ -566,7 +566,7 @@ async function breakTen(){
 }
 async function breakHundred(){
   if(locked || !['breakHundred','breakHundredForUnits'].includes(phase)) return; const forUnits=phase==='breakHundredForUnits'; locked=true; $('breakHundred').disabled=true;
-  setNotice("我换一百换十万...");
+  setNotice("把1个百换成10个十……");
   const source=views.H.top.querySelector('.hundred'); if(!source){locked=false;return;}
   await animateBreak(source, views.T.top, "十位", 10, '10');
   current.minuend.h -= 1; current.minuend.t += 10; current.borrowedHundred=true;
@@ -575,17 +575,17 @@ async function breakHundred(){
   placeRedOneBeside('t', current.minuend.t-10);
   if(!forUnits) $('exprTens').innerHTML=lineExpr('t', current.minuend.t, current.sub.t, false);
   show('breakHundred',false); locked=false;
-  if(forUnits){phase='breakTen';$('breakTen').disabled=false;show('breakTen',true);setNotice("你现在有10万10个人换11个");}
+  if(forUnits){phase='breakTen';$('breakTen').disabled=false;show('breakTen',true);setNotice("现在有10个十，再把1个十换成10个一。");}
   else {phase="tens";show('stepTens',true);beginRemoval('t');}
   syncLineWork();
 }
 async function checkUnits(){
   if(locked || phase!=='units') return;
   if(needBreakTen()){prepareUnits();return;}
-  if(removed.u<current.sub.u){setNotice("先排出所有要移走的人");return;}
+  if(removed.u<current.sub.u){setNotice("先划掉要减去的积木。");return;}
   const v=$('unitsResult').value.trim();
   const expected=current.minuend.u - current.sub.u;
-  if(!/^\d{1,2}$/.test(v)){setNotice("写答案给那些。"); return;}
+  if(!/^\d{1,2}$/.test(v)){setNotice("填写个位的得数。"); return;}
   if(Number(v)!==expected){setNotice("这不是这些答案的正确答案。"); return;}
   locked=true; $('unitsResult').disabled=true; $('checkUnits').disabled=true;
   setNotice("我在计算列数时写数字");
@@ -597,14 +597,14 @@ async function checkUnits(){
 async function checkTens(){
   if(locked) return;
   if(phase!=="tens"){
-    if(phase==='breakHundred') setNotice("头一百换十万");
+    if(phase==='breakHundred') setNotice("先把1个百换成10个十。");
     else setNotice("首先完成计算。");
     return;
   }
   if(needBreakHundred()){prepareTens();return;}
   const v=$('tensResult').value.trim();
   const expected=current.minuend.t-current.sub.t;
-  if(!/^\d{1,2}$/.test(v)){setNotice("写出十万计数的答案");return;}
+  if(!/^\d{1,2}$/.test(v)){setNotice("填写十位的得数。");return;}
   if(Number(v)!==expected){
     setNotice("这不是正确的答案: "+current.minuend.t+' − '+current.sub.t+' = ?');
     return;
@@ -638,8 +638,8 @@ async function checkHundreds(){
   if(removed.h<current.sub.h){setNotice(`横出另一个 ${current.sub.h-removed.h} 检查前为绿百。`); enableSelection('h');return;}
   const v=$('hundredsResult').value.trim();
   const expected=current.minuend.h - current.sub.h;
-  if(!/^\d{1,2}$/.test(v)){setNotice("写上数百人的答案 就算是0"); return;}
-  if(Number(v)!==expected){setNotice("这不是对数百人的正确答案。"); return;}
+  if(!/^\d{1,2}$/.test(v)){setNotice("填写百位的得数，得数是0也要写。"); return;}
+  if(Number(v)!==expected){setNotice("百位算错了，请再试一次。"); return;}
   locked=true; $('hundredsResult').disabled=true; $('checkHundreds').disabled=true;
   setNotice("我在列数计算中写上数百位数");
   await writeResultDigit('h', expected);
@@ -683,5 +683,5 @@ $('verify').addEventListener('click',verify);
 $("restart").addEventListener('click',restart);
 restart();
 </script>
-<script src="/assets/catalogue-v2/runtime-zh.js?v=1" defer></script></body>
+<script src="/assets/catalogue-v2/runtime-zh.js?v=20261222" defer></script></body>
 </html>
