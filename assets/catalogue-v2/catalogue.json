@@ -5,7 +5,7 @@
     "description": "Mémorise les couleurs de la pagode en 10 secondes, puis rallume les étages dans le bon ordre. Relève huit défis de mémoire visuelle, de 3 à 10 couleurs.",
     "weekly": false,
     "category": "logique",
-    "level": "7 à 99 ans",
+    "level": "CP",
     "subject": "Mathématiques",
     "originalGuide": "https://bleja972.github.io/jeux/le-memory-des-couleurs/",
     "id": "le-memory-des-couleurs",
@@ -18,14 +18,17 @@
     "skillName": "Mémoire visuelle",
     "groupName": "Logique",
     "levels": [
-      "7 à 99 ans"
+      "CP",
+      "CE1",
+      "CE2",
+      "CM1"
     ],
     "short": "Observe la pagode pendant 10 secondes et reproduis les couleurs de bas en haut, de 3 à 10 étages.",
     "playClicks": 0,
     "ficheUrl": "/fiches/le-memory-des-couleurs/",
     "thumb": "/assets/catalogue-v2/captures/le-memory-des-couleurs.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/le-memory-des-couleurs.webp",
-    "imageAlt": "La pagode aux dix étages illuminés, le dragon et les deux drones au-dessus du canal."
+    "imageAlt": "La pagode illuminée, le dragon à quatre pattes et les deux drones."
   },
   {
     "id": "royaume-doubles-moities-ce1",
@@ -6180,9 +6183,14 @@
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-listes-ce1.webp",
     "imageAlt": "Mission Listes CE1 : étiquettes assemblées, virgules et mot « et », phrase validée en vert.",
     "pdfUrl": "/pdf/mission-listes-ce1-exercices.pdf",
-    "pdfResources": [{ "url": "/pdf/mission-listes-ce1-exercices.pdf", "label": "PDF", "language": "fr" }]
-  }
-,
+    "pdfResources": [
+      {
+        "url": "/pdf/mission-listes-ce1-exercices.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
   {
     "title": "Mission Droites graduées – CE1",
     "url": "https://bleja972.github.io/jeux/mission-droites-graduees-ce1/",
@@ -6210,8 +6218,7 @@
     "thumb": "/assets/catalogue-v2/captures/mission-droites-graduees-ce1.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-droites-graduees-ce1.webp",
     "imageAlt": "Mission Droites graduées CE1 : les trois réponses sont validées en vert sur une droite de pas de 5."
-  }
-,
+  },
   {
     "title": "Mission Droites graduées – CE2",
     "url": "https://bleja972.github.io/jeux/mission-droites-graduees-ce2/",
@@ -6239,8 +6246,7 @@
     "thumb": "/assets/catalogue-v2/captures/mission-droites-graduees-ce2.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-droites-graduees-ce2.webp",
     "imageAlt": "Mission Droites graduées CE2 : les trois réponses sont validées en vert sur une droite de pas de 1 000."
-  }
-,
+  },
   {
     "title": "Mission Droites graduées – CP",
     "url": "https://bleja972.github.io/jeux/mission-droites-graduees-cp/",
@@ -6298,7 +6304,13 @@
     "imageAlt": "Mission Droites graduées CM1 : exercice en centièmes, deux réponses saisies et pavé numérique néon avec virgule.",
     "pdfUrl": "/pdf/mission-droites-graduees-cm1-exercices.pdf",
     "pdfLabel": "PDF – 18 pages",
-    "pdfResources": [{ "url": "/pdf/mission-droites-graduees-cm1-exercices.pdf", "label": "PDF", "language": "fr" }]
+    "pdfResources": [
+      {
+        "url": "/pdf/mission-droites-graduees-cm1-exercices.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
   },
   {
     "title": "Mission Déminage – CM1",

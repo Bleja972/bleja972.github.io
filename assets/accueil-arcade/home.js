@@ -60,7 +60,7 @@ function activateCatalogue(source) {
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const staticCards = new Map(all('#catalog-grid [data-game]').map(card => [card.dataset.game, card]));
   const extraLinks = '.card-extra, .card-actions a:not(.play)';
-  const catalogue = source.filter(game => language === 'fr' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
+  const catalogue = source.filter(game => language === 'fr' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
     const extras = card ? all(extraLinks, card).map(link => {
       const copy = link.cloneNode(true);
