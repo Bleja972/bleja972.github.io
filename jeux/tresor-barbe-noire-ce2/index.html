@@ -1,0 +1,778 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le trésor de Barbe Noire · CE2 · Période 2</title>
+<style>
+@font-face{font-family:Cap;src:url(/jeux/tresor-barbe-noire-ce1/cap.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#05191d;color:#fff4d2;font:600 16px system-ui,sans-serif;overflow:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}button:focus-visible{outline:3px solid #fff;outline-offset:3px}main{position:relative;width:100vw;height:100dvh;overflow:hidden;isolation:isolate}canvas,.veil{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.veil{background:linear-gradient(180deg,#07182499,transparent 23%,transparent 78%,#001117a8),radial-gradient(ellipse at center,transparent 65%,#00101e42)}
+header{position:absolute;left:3%;top:4%;text-shadow:0 2px 6px #001c29,0 1px 2px black;pointer-events:none}
+.kicker{font-size:clamp(10px,1.35vmin,18px);letter-spacing:.22em;text-transform:uppercase;color:#ffe4a0}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(27px,5.6vmin,80px)/1.04 Cap,Georgia,serif}h1{margin-top:.15em}nav{position:absolute;right:2.5%;top:3%;display:flex;gap:8px}nav button,.bar,.hot span,.round{background:linear-gradient(#12333bf5,#04161e);border:1px solid #f4cb76;box-shadow:0 3px 8px #0006,inset 0 0 0 3px #0e2229,inset 0 0 0 4px #d9b46950}
+nav button,.round,.hot span{display:grid;place-items:center;border-radius:50%;width:clamp(36px,5.8vmin,60px);aspect-ratio:1;padding:0;color:#ffdc91}svg{width:53%;height:53%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}nav button:hover,.round:hover{background:#235358}
+.hot{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:48px;min-height:48px;background:none;border:none;padding:0}
+.hot span{width:clamp(27px,4.4vmin,52px);font-size:clamp(18px,3vmin,30px);animation:ring 2.8s infinite;transition:scale .18s}.hot:hover span,.hot:focus-visible span{scale:1.16}.hot.found span{animation:none;background:#07574c;color:#fff}.hot small{position:absolute;top:100%;font-size:14px;white-space:nowrap;opacity:0;background:#041e25dd;padding:5px 12px;border-radius:20px;pointer-events:none}.hot:hover small,.hot:focus-visible small{opacity:1}
+@keyframes ring{50%{box-shadow:0 0 0 6px #fff3af52,0 0 20px 6px #ffdc72}}
+.bar{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1em;padding:.6em 1em;border-radius:14px;white-space:nowrap;font-size:clamp(13px,2.1vmin,26px)}.bar button{display:flex;align-items:center;gap:.45em;background:none;border:0;border-left:1px solid #cfa66088;color:#ffda8b;padding:.3em .2em .3em 1em}.bar svg{width:1.4em;height:1.4em}
+dialog{background:radial-gradient(ellipse at 42% 30%,#fff5ce,#f3d795 76%,#c09048);color:#322116;border:4px solid #53351c;border-radius:16px;box-shadow:inset 0 0 0 3px #edc681,inset 0 0 0 5px #895723,0 20px 70px #0009;padding:clamp(24px,4vmin,55px);width:min(94vw,570px);max-height:96dvh;text-align:center;overflow:auto;line-height:1.45;font-size:clamp(16px,2.4vmin,23px)}
+dialog::backdrop{background:#00131999;backdrop-filter:blur(3px)}dialog .round{position:absolute;top:10px;right:10px;width:34px}dialog h2{font-size:clamp(30px,5vmin,50px);margin:12px 0 16px}dialog .kicker{color:#80501f;margin:6px 12px}dialog p{margin:12px auto}.gold{background:linear-gradient(#ffe49b,#deb058);color:#301e0c;border:2px solid #573719;box-shadow:0 3px #593215,inset 0 0 0 2px #ffecad;border-radius:10px;padding:.52em 1.15em;margin:8px 4px}.secondary{display:block;margin:10px auto 0;background:none;color:#543919;text-decoration:underline;border:none;font-size:.88em}
+.rows{display:grid;gap:5px;text-align:left}.rows div{border-bottom:1px solid #93623077;padding:6px 0;display:flex;justify-content:space-between;font-size:.92em}.rows b{color:#075349}
+.wheels{display:flex;justify-content:center;gap:12px;margin:12px 0}.wheels div{display:grid;background:#382819;border:2px solid #a87b38;border-radius:10px;overflow:hidden}.wheels button{border:0;background:#49341f;color:#ffd57b;width:clamp(62px,10vmin,88px);height:clamp(34px,5.6vmin,54px);font-size:22px}.wheels button:hover{background:#72512a}.wheels output{font:bold 36px Georgia;color:#251604;background:linear-gradient(#a37a3f,#fff3b7,#ce9754);padding:3px}#feedback{color:#852b0c;font-size:.9em}#medal{font-size:44px;color:#764614}
+@media(max-aspect-ratio:1/1){h1{font-size:6.4vw}header{top:3%;left:4%}header .kicker{font-size:2.45vw}nav{top:10%;right:4%}.bar{width:94%;white-space:normal;gap:5px;justify-content:space-between;font-size:14px}.bar button{white-space:nowrap;padding-left:9px}.bar svg{display:none}.hot small{display:none}}
+@media(max-height:500px){nav{gap:4px}.bar{padding:.32em .8em}.hot small{display:none}header{top:3%}dialog{padding:14px 28px}dialog h2{margin:5px 0}dialog p{margin:6px auto}.wheels{margin:6px}.wheels button{height:30px}}
+@media(prefers-reduced-motion:reduce){.hot span{animation:none}}
+[hidden]{display:none!important}
+#room{position:absolute;inset:0;overflow:hidden;background:#29160d}
+#decor{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#room:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#100901bf,transparent 21%,transparent 73%,#120705b8)}
+#anne{position:absolute;bottom:0;left:-2%;height:83%;max-width:42%;object-fit:contain;object-position:bottom;filter:drop-shadow(6px 6px 9px #10070366)}
+#room .hot{z-index:2}
+.shine{position:absolute;width:14vmin;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#ffe49b99, #ffa22a33 27%,transparent 68%);mix-blend-mode:screen;animation:light 1.6s ease infinite alternate;pointer-events:none}
+@keyframes light{0%,43%,90%{opacity:.5;scale:.85}32%,55%,100%{opacity:.95;scale:1.04}}
+#talk{position:absolute;bottom:17%;left:5%;padding:.4em 1em;color:#ffe9ac;background:#201207ed;border-radius:20px;border:1px solid #e6bc69;font:700 clamp(16px,2.7vmin,30px) Cap,serif;z-index:3}
+#room .hot span{background:radial-gradient(#553616,#170907);color:#fff3bf;border:2px solid #ffdb85}
+#room .found span{background:#15584c}
+#room .hot small{opacity:1;background:#241304e8;color:#fff4cd;border:1px solid #d5ab60;padding:3px 10px;top:97%;font-size:clamp(12px,1.9vmin,18px)}
+#room .hot:disabled span{animation:none;color:#f4dbae}
+#room button:disabled{opacity:1;cursor:help}
+main.cabin canvas,main.cabin .veil,main.cabin>.hot{display:none}
+.cabin header{text-shadow:0 2px 6px #160801,0 1px 2px black}
+.cabin .bar,.cabin nav button{background:linear-gradient(#422516,#201006);box-shadow:0 3px 10px #0007,inset 0 0 0 3px #201005,inset 0 0 0 4px #b58c54}
+.cabin nav{z-index:5}
+#back{width:auto;padding:0 14px;aspect-ratio:auto;border-radius:25px;font-size:14px}
+#stage{font-size:clamp(30px,5.7vmin,51px);font-weight:850;font-variant-numeric:tabular-nums;color:#47220c}
+#stage b{color:#006054}
+.coins,.options{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:380px;margin:12px auto}
+.coins{max-width:265px}
+.coins i,.options button{border:2px solid #7d4615;box-shadow:inset 0 0 0 2px #fff3a1,0 2px 0 #643716;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 30% 23%,#fff5b2,#ffcc48 42%,#c97a19 90%);display:grid;place-items:center;font-style:normal;font-weight:800;color:#472007}
+.coins i{font-size:15px}.coins .void{border:2px dashed #846544;background:#855c301c;box-shadow:none}
+.options button{width:100%;max-width:66px;font-size:clamp(19px,3.8vmin,30px);padding:0}
+.options button:hover{filter:brightness(1.13)}.options button:focus-visible{outline-color:#13604f}
+.options button.hit{background:#0d6547;color:white}.options button.miss{background:#8c2f17;color:white}
+#say{font-size:.92em;min-height:1.6em;color:#064c3d}
+#say.err{color:#90280c}
+#content .tale{font:700 clamp(21px,3.6vmin,30px)/1.2 Cap,serif}
+@media(max-aspect-ratio:1/1){
+#decor{height:65%;top:12%;width:145%;left:-41%}
+#room{background:linear-gradient(#170f0b,#50341d 60%,#120a06)}
+#anne{height:46%;bottom:4%;max-width:52%;left:-7%}
+#talk{bottom:14%;left:3%}
+#room .hot small{display:block;font-size:11px;padding:3px 6px}
+.cabin .bar{font-size:13px}
+.cabin header h1{font-size:6.4vw}
+.cabin nav{top:8%;right:3%}
+}
+@media(max-height:550px){#room .hot small{font-size:11px;top:81%}#talk{bottom:20%}.cabin dialog{font-size:15px}.cabin dialog h2{font-size:24px}.options{gap:4px;max-width:265px;margin:6px auto}.options button{max-width:44px}.coins{max-width:165px}.coins i{font-size:11px}.cabin dialog .secondary{margin:4px auto}.cabin dialog .gold{padding:5px 12px}}
+@media(prefers-reduced-motion:reduce){.shine{animation:none}}
+@media(min-aspect-ratio:1001/1000){#anne{max-width:29%;left:-2%;height:78%}#talk{left:4%}}
+@media(max-aspect-ratio:1/1){#decor{left:0;top:16%;width:100%;height:min(45%,75vw);object-fit:fill}#anne{left:0;bottom:0;height:49%;max-width:51%}#talk{left:51%;bottom:26%;padding:.55em .75em}#room .hot small{top:86%}#room .hot{min-width:40px}}
+#room .hot{z-index:3}
+#forest{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#011b1b,#185a42,#011e1a)}
+#grove{position:absolute;inset:0}
+#forestBg{width:100%;height:100%;display:block}
+#forest:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00140dd1,transparent 23%,transparent 78%,#001514b8)}
+#mary{position:absolute;bottom:0;left:-1%;height:82%;max-width:34%;object-fit:contain;object-position:bottom;filter:drop-shadow(7px 5px 8px #101c1277);cursor:pointer}
+#macaw{position:absolute;padding:0;background:none;border:0;z-index:2;transform-origin:50% 62%;animation:tilt 6s ease infinite}
+#macaw img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(3px 4px 4px #0e190b77)}
+@keyframes tilt{0%,37%,65%,100%{rotate:0deg}44%{rotate:4deg}51%{rotate:2deg}56%{rotate:4deg}}
+#forest .marker{position:absolute;transform:translate(-50%,-50%);background:linear-gradient(#154637,#06261d);border-radius:24px;padding:.44em .95em;border:1px solid #ffdc84;color:#fff4be;box-shadow:0 3px 6px #001c16aa;font-size:clamp(13px,2.1vmin,22px);white-space:nowrap;z-index:3}
+#forest .marker.ready{animation:ring 2.4s infinite;background:#68360c}
+#forest .marker:hover{background:#087352}
+#maryTalk{left:15%;bottom:12%}
+#forest .marker.done{background:#095842}
+#forest .marker.done:before{content:'✓ '}
+#forest .marker.ready:before{content:'◆ '}
+#forest canvas{display:block}
+#mapNav{font-size:14px;width:auto;aspect-ratio:auto;padding:0 12px;border-radius:22px}
+.jungle nav button,.jungle .bar{background:linear-gradient(#123e31,#051d1a)}
+.jungle header{z-index:3}
+.jungle dialog{width:min(94vw,610px)}
+.riddle{display:flex;align-items:center;text-align:left;gap:12px;color:#312010;margin:10px auto;font:700 clamp(23px,3.8vmin,32px)/1.07 Cap,serif}
+.riddle img{width:16%;height:2.9em;object-fit:contain}
+.riddle button{font:600 14px system-ui;color:#164939;border:1px solid #865419;background:#fff2c6;border-radius:24px;padding:.42em .65em;white-space:nowrap;margin-left:auto}
+.answers3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.answers3 button{font-size:clamp(21px,4vmin,32px);border:2px solid #523415;border-radius:12px;background:linear-gradient(#25584c,#08382b);box-shadow:0 3px 0 #442d17;color:#fff7ce;padding:8px 0}
+.answers3 button:hover{background:#286d5c}.answers3 button.no{background:#983825}.answers3 button.yes{background:#157432}
+#math3{display:flex;justify-content:center;align-items:center;gap:12px}
+#math3 div{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:7px;border:1.5px dashed #714216;border-radius:10px}
+#math3 i{width:clamp(12px,3vmin,26px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb08c,#ce3411 38%,#700d00);box-shadow:0 2px 2px #55390a66}
+#math3.co i{background:radial-gradient(circle at 35% 20%,#fff5b4,#f4c030 45%,#a55d0a);border:1px solid #985715}
+#math3 div:last-child{border-style:solid}
+#hint3{font-size:.87em;margin:8px 0}
+#birdMsg{min-height:1.6em;color:#11573a;font-size:.92em}
+#birdMsg.wrong{color:#8f2608}
+#vocal{display:block;font:600 14px system-ui;margin-top:8px}
+@media(max-aspect-ratio:1/1){#grove{top:15%;height:min(53%,93vw)}#mary{height:44%;max-width:48%}#maryTalk{left:69%;bottom:18%}.jungle header h1{font-size:6.15vw}#forest .marker{font-size:13px;padding:6px 9px}.jungle nav{top:8%;gap:5px}#mapNav,#back{font-size:12px;padding:0 8px}.riddle{flex-wrap:wrap;justify-content:center;text-align:center}.riddle strong{max-width:74%}.riddle button{margin:auto}}
+@media(max-height:500px){.riddle{font-size:21px;margin:3px auto}.riddle img{height:44px}.answers3{margin:6px auto}.answers3 button{padding:4px}.jungle dialog{padding-block:14px}.jungle dialog h2{margin:4px 0}#forest .marker{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#macaw,#forest .marker.ready{animation:none}}
+#macaw{top:7%;height:46%;width:27%;left:57%}
+#forest #spray{pointer-events:none}
+#mary{max-width:29%}
+.jungle #back{font-size:14px}
+#code3{font:700 29px monospace;letter-spacing:6px;color:#764216}
+@media(max-aspect-ratio:1/1){#mary{max-width:48%}#macaw{height:44%;top:9%;width:33%;left:54%}#grove{height:min(53%,82vw)}#maryTalk{bottom:19%}.jungle #back{font-size:12px}.jungle .bar{z-index:5}}
+@media(min-aspect-ratio:1/1){#mary{height:79%;left:-1%}}
+@media(max-aspect-ratio:1/1){#forestBg{mask-image:linear-gradient(transparent,black 10%,black 86%,transparent)}#forest{background:#082921}#ambient3{display:block;position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(6px) brightness(.46)}#mary{width:63%;max-width:63%;height:46%}#maryTalk{left:75%;bottom:18%}}
+@media(min-aspect-ratio:1001/1000){#ambient3{display:none}}
+#bay4{position:absolute;inset:0;background:#0a2b31;overflow:hidden}
+#bay4:after{content:"";position:absolute;inset:0;background:linear-gradient(#051822b8,transparent 23%,transparent 73%,#140904b5);pointer-events:none}
+#scene4{position:absolute;inset:0}
+#beach4{width:100%;height:100%;display:block}
+#jack4{position:absolute;bottom:0;left:-1%;height:82%;max-width:37%;object-fit:contain;object-position:bottom;filter:drop-shadow(5px 5px 6px #160c0744);cursor:pointer}
+#bay4 button{position:absolute;transform:translate(-50%,-50%);z-index:2;background:linear-gradient(#59341a,#251204);color:#ffe7ab;border:1px solid #ffdc84;border-radius:28px;padding:.55em 1em;font-size:clamp(13px,2.1vmin,22px);white-space:nowrap;box-shadow:0 3px 6px #0007}
+#bay4 button:hover{background:#154635}#bay4 .ready{animation:ring 2.4s infinite}#bay4 .ready:before{content:'◆ '}
+#person4{left:16%;top:80%}
+#map4{left:60%;top:74%}#box4{left:87%;top:60%}
+#to4{width:auto;aspect-ratio:auto;padding:0 12px;border-radius:22px;font-size:14px}
+.shores header{z-index:2}
+.shores dialog.mapopen{width:min(97vw,940px);padding:clamp(17px,3vmin,35px)}
+.mapopen #heading,.mapopen #content>.kicker{display:none}
+#play4{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.5vw,36px);align-items:center}
+#play4 h3{font:normal clamp(25px,4vmin,44px)/1 Cap,serif;margin:10px 0}
+#play4 p{font-size:clamp(16px,2.4vmin,22px);line-height:1.28;margin:10px 0}
+#play4 .kicker{margin-right:22px}
+#tools4{grid-column:2;grid-row:1}
+#board4{grid-column:1;grid-row:1;position:relative;width:min(100%,74vh);aspect-ratio:1;justify-self:center;align-self:center;box-shadow:0 5px 12px #4e291c55;background:#4b2a1a}
+#board4 button{touch-action:manipulation}
+#board4 button:focus-visible,#play4 button:focus-visible{outline:3px solid #0080bf;outline-offset:-3px}
+#base4,#tiles4{position:absolute;inset:0;width:100%;height:100%}
+#base4{opacity:.42}
+#tiles4{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);background:#512e1a}
+#tiles4 button{position:relative;background:none;border:0;padding:0}
+#tiles4 svg{position:absolute;inset:-9%;width:118%;height:118%;pointer-events:none;filter:drop-shadow(1px 3px 3px #0009)}
+#tiles4 .chosen{z-index:2}
+#tiles4 .chosen svg{filter:drop-shadow(0 0 6px #ffff00);transform:scale(.92)}
+#tiles4 .chosen:after{content:'✓';position:absolute;top:7%;right:7%;border-radius:50%;background:#116742;color:white;width:30px}
+#cells4{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:1px;background:#56301655}
+#cells4>*{display:grid;place-items:center;min-width:0;padding:0;border:none;font-weight:800;font-size:clamp(16px,3vmin,28px)}
+#cells4 span{background:#113e39;color:#fff4c2}
+#cells4 button{background:#fff5c588;color:#301c0e}
+#cells4 button:hover{background:#ffdf72bb}
+#cells4 button.route4{background:#91d9b8}
+#cells4 button.here4{background:#064d46;color:white}
+#cells4 button.win4{background:#2bad6a;color:white}
+#cells4 button.red4{background:#d76547;color:white}
+#cells4 button.focus4{box-shadow:inset 0 0 0 4px #a56405;background:#ffea82}
+#answer4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px auto}
+#play4 .seaBtn{padding:.44em .55em;background:#12463c;border:1px solid #5b350b;border-radius:9px;color:#fff0c8;box-shadow:0 3px #432b10;font-size:clamp(15px,2.3vmin,22px)}
+#play4 .seaBtn:hover{background:#1b6557}
+#play4 .seaBtn:disabled{opacity:.6}
+#status4{font-size:clamp(14px,2.1vmin,20px);color:#8e260a;min-height:1.45em}
+#steps4{display:flex;justify-content:center;gap:5px;margin:10px auto}
+#steps4 b{border:1px solid #855b2f;background:#fff2ba;border-radius:8px;padding:.14em .35em;font-size:clamp(18px,3vmin,29px)}
+#steps4 .passed4{background:#246050;color:white}
+#steps4 .next4{border:3px solid #b63c0b}
+#play4 .secondary{font-size:15px;margin-top:8px}
+#tiny4{width:118px;height:auto;display:block;margin:auto;border:3px solid #815224}
+#mist4{display:none}
+@media(max-aspect-ratio:1/1){
+#mist4{display:block;position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(7px) brightness(.46)}
+#scene4{top:15%;height:min(84vw,50%);mask-image:linear-gradient(transparent,black 10%,black 87%,transparent)}
+#jack4{max-width:59%;height:47%;bottom:0}
+#person4{left:74%;top:76%}#map4{left:54%;top:74%}#box4{left:85%;top:58%}
+#bay4 button{padding:7px 10px}.shores header h1{font-size:6.5vw}
+}
+@media(max-width:680px) and (orientation:portrait){
+#play4{display:flex;flex-direction:column;gap:8px}
+#board4{width:min(74vw,38vh);margin-top:10px}
+#tools4{width:100%}#play4 h3{font-size:24px;margin:5px 0}#play4 p{margin:6px 0}
+#tiny4{width:68px}#answer4{margin:6px auto}
+}
+@media(max-height:520px){#play4 p,#play4 h3{margin:4px 0}#board4{width:min(100%,73vh)}#tiny4{width:59px}#play4 .gold{margin:3px;padding:4px 8px}#answer4{margin:6px 0}#play4 .seaBtn{padding:4px}#steps4{margin:5px 0}#play4 .kicker{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#bay4 .ready{animation:none}}
+#base4{opacity:.94}
+#cells4{background:#46230a22;gap:2px}
+#cells4 button{background:#fff8ce55}
+#cells4 button.red4{opacity:1}
+#steps4 b{font-family:Arial,sans-serif}
+@media(max-width:680px) and (orientation:portrait){#board4{margin-top:32px}}
+#board4{aspect-ratio:1024/1536;width:min(100%,47vh)}
+#tiny4{width:min(90px,12vh)}
+#base4{inset:16.667% 0 0 16.667%;width:83.333%;height:83.333%;opacity:1}
+#cells4{gap:1px;background:none}
+#cells4 button{box-shadow:inset 0 0 0 1px #fff9,0 0 0 1px #271b0e}
+#atlas{overflow:auto;height:54vh;max-width:100%;background:#19352e}
+#atlas img{height:100%;width:auto;max-width:100%;object-fit:contain}
+#atlas.large img{height:auto;width:1370px;max-width:none;display:block}
+@media(max-width:680px) and (orientation:portrait){#board4{width:min(73vw,27vh)}#tiny4{width:50px}}
+#hold5{position:absolute;inset:0;background:#1a1008;overflow:hidden}
+#hold5 img{width:100%;height:100%;display:block}
+#hold5:before,#hold5:after{content:'';position:absolute;inset:0;pointer-events:none}
+#hold5:before{background:linear-gradient(#0b0704bb,transparent 23%,transparent 73%,#090502b0)}
+#hold5:after{background:radial-gradient(circle at 28% 18%,#ffb22977,transparent 10%),radial-gradient(circle at 81% 18%,#ffbc3277,transparent 10%);animation:glow5 2.3s infinite alternate}
+@keyframes glow5{0%,55%{opacity:.3}50%,100%{opacity:1}72%{opacity:.65}}
+#hold5 button{position:absolute;top:39%;height:45%;width:30%;border:none;background:none;display:flex;align-items:end;justify-content:center;padding:0}
+#hold5 button:after{content:attr(data-caption);position:absolute}
+#hold5 button:nth-of-type(1){left:0;top:51%;height:33%}
+#hold5 button:nth-of-type(2){left:31%;top:23%;height:61%}
+#hold5 button:nth-of-type(3){left:66%}
+#hold5 span{display:block;background:linear-gradient(#573411,#201105);color:#ffe7ab;border:1px solid #ffdc84;border-radius:28px;padding:.55em 1em;font-size:clamp(14px,2.4vmin,22px);white-space:nowrap;box-shadow:0 3px 6px #0007}
+#hold5 button:hover span,#hold5 .ready span{background:linear-gradient(#196057,#082c2a);box-shadow:0 0 14px #ffe590}
+#hold5 .ready span:before{content:'◆ '}
+#to5{width:auto;aspect-ratio:auto;padding:0 12px;border-radius:22px;font-size:14px}
+#options5{display:grid;grid-template-columns:1fr 1fr;max-width:380px;margin:auto}
+#options5 button{font-size:1.2em;margin:5px}
+#options5 button:disabled{opacity:.4}
+#tip5{color:#7d2c0f;margin-top:8px;font-weight:bold}
+#prize5{display:block;width:100%;max-height:34vh;object-fit:contain;margin:auto}
+@media(max-aspect-ratio:1/1){
+#hold5 img{height:60%;position:absolute;top:16%;object-fit:cover;object-position:var(--station);transition:object-position .8s;mask-image:linear-gradient(transparent,black 10%,black 89%,transparent)}
+#hold5:after{display:none}
+#hold5 button:nth-of-type(n){top:75%;width:33.33%;height:7%;align-items:center}
+#hold5 button:nth-of-type(2){left:33.33%}
+#hold5 span{font-size:clamp(12px,3.55vw,20px);padding:.65em .5em}
+#hold5 .ready span:before{content:''}
+}
+@media(max-height:500px){#options5 button{padding:4px;margin:4px}}
+@media(prefers-reduced-motion:reduce){#hold5:after{animation:none}#hold5 img{transition:none}}
+#numberP2{width:5ch;padding:5px;text-align:center;border-radius:9px;border:2px solid #674120;font:bold 26px Georgia;color:#123e35;background:#fff9dd}#tip5{font-size:.94em}#transT select,#ansT{background:#fffae5;border:2px solid #925621;border-radius:8px;color:#163930;font-size:18px;min-height:40px;padding:3px;margin:3px}#ansT{width:3.5em;text-align:center}.diagramT,.exprT{display:flex;align-items:center;justify-content:center;margin:8px auto}.diagramT label{display:grid;font-size:clamp(13px,2vw,17px);font-weight:bold}.diagramT label+label:before{content:none}.diagramT{background:#c78d4444;padding:6px;border-radius:9px;justify-content:space-evenly}#feedbackT{color:#852608;font-weight:bold}#transT .secondary{display:inline-block}#transT small{display:block}#transT p{margin:6px auto}@media(max-height:520px){#transT select,#ansT{min-height:32px}.diagramT,.exprT{margin:1px auto}#transT .gold{padding:4px}}
+#kegs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:min(100%,470px);margin:14px auto 0;align-items:center}
+#kegs button{border:0;padding:0;touch-action:manipulation;transition:transform .1s,filter .1s}
+#kegs button:not(:last-child){aspect-ratio:1;width:100%;background:transparent url(/jeux/tresor-barbe-noire-ce1/tonneau.webp) center/contain no-repeat;color:#fff4bb;font:bold clamp(25px,4.4vmin,44px)/1 Georgia,serif;text-shadow:0 2px 2px #190800,0 0 5px #210c02,1px 0 #160700,-1px 0 #160700;filter:drop-shadow(0 3px 2px #36160670)}
+#kegs button:last-child{grid-column:1/-1;justify-self:center;background:#542916;color:#fff0bd;border:2px solid #ac723b;border-radius:20px;padding:5px 20px;font-size:16px}
+#kegs button:hover{filter:brightness(1.16)}#kegs button:active{transform:scale(.91)}
+#kegs button:focus-visible,.editingKeg{outline:3px solid #006861;outline-offset:1px}
+.hasKegs output{cursor:pointer}
+dialog.hasKegs{padding:clamp(16px,3vmin,32px)}
+.hasKegs .gold{margin:6px;padding:.42em .85em}
+.hasKegs h2{margin:6px auto}
+.hasKegs p{margin:8px auto}
+.hasKegs .secondary{margin-top:5px}
+@media(min-width:850px) and (max-height:850px),(orientation:landscape) and (max-height:590px){
+dialog.hasKegs[open]{width:min(97vw,980px);display:grid;grid-template-columns:54% 44%;gap:2%;align-items:center}
+#kegs{margin:22px auto 0;max-width:62vh}
+#content{min-width:0}
+}
+@media(max-width:540px){
+dialog.hasKegs{padding:16px 12px}
+#kegs{gap:2px;margin-top:8px}
+.hasKegs .kicker{margin:6px 25px}
+.compactKegs #kegs{max-width:41vh}
+.compactKegs .wheels{margin:6px}
+.compactKegs .wheels button{height:30px}
+.compactKegs .rows>div{padding:3px}
+}
+#tiles4{padding:2%;gap:3%;background:#3a1c0c}
+#tiles4 button{min-width:0;min-height:0;overflow:hidden;border-radius:3px;box-shadow:0 2px 4px #130900}
+#tiles4 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:polygon(0 0,100% 0,99% 18%,100% 31%,99% 44%,100% 71%,99% 90%,100% 100%,74% 99%,56% 100%,29% 99%,0 100%,1% 74%,0 53%,1% 23%)}
+#tiles4 button.chosen{outline:3px solid #fff055;outline-offset:1px}
+</style>
+<meta name="description" content="Résous les énigmes de cinq missions en Martinique. Entraîne-toi au calcul mental de période 2 et aux problèmes de transformation en CE2."><link rel="canonical" href="https://bleja972.github.io/jeux/tresor-barbe-noire-ce2/"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
+<body><main><div id="room"><img id="decor" alt="La cabine du capitaine" src="/jeux/tresor-barbe-noire-ce1/cabine.webp"><img id="anne" alt="Anne Bonny" src="/jeux/tresor-barbe-noire-ce1/anne.webp">
+<button id="talk" onclick="meet()">Anne Bonny · Parler</button></div>
+<div id="forest"><div id="grove"><img id="forestBg" src="/jeux/tresor-barbe-noire-ce1/foret.webp" alt="La cascade et le lagon"><canvas id="spray" width="990" height="557"></canvas>
+<button id="macaw" aria-label="Coco le perroquet" onclick="coco()"><img src="/jeux/tresor-barbe-noire-ce1/coco.webp" alt="Coco"></button>
+<button class="marker" id="fruit3" style="left:40%;top:80%" onclick="visit(0)">Fruits</button>
+<button class="marker" id="gold3" style="left:79%;top:79%" onclick="visit(1)">Pièces</button>
+<button class="marker" id="talk3" style="left:66%;top:54%" onclick="coco()">Coco</button>
+</div><img id="mary" alt="Mary Read" onclick="meetMary()" src="/jeux/tresor-barbe-noire-ce1/mary.webp"><button id="maryTalk" class="marker" onclick="meetMary()">Mary Read · Parler</button></div>
+<img hidden id="loot5" src="/jeux/tresor-barbe-noire-ce1/tresor.webp"><div id="hold5" hidden><img alt="La cale du galion" src="/jeux/tresor-barbe-noire-ce1/cale.webp"><button><span></span></button><button><span></span></button><button><span></span></button></div><div id="bay4" hidden><div id="scene4"><img id="beach4" alt="" src="/jeux/tresor-barbe-noire-ce1/baie.webp"><button id="map4">Carte</button><button id="box4">Coffre</button></div><img id="jack4" alt="Calico Jack Rackham" src="/jeux/tresor-barbe-noire-ce1/jack.webp"><button id="person4">Parler à Jack</button><img hidden id="original4" src="/jeux/tresor-barbe-noire-ce1/carte.webp"></div><canvas id="ponton"></canvas><div class="veil"></div>
+<header><div class="kicker">Martinique &nbsp; ◆ &nbsp; 1720</div><h1>Le trésor de Barbe Noire</h1></header>
+<nav><button id="to5" hidden>Cale →</button><button id="to4" hidden>Carte →</button><button id="mapNav">Forêt →</button><button id="back">← Ponton</button><button id="audio" aria-label="Activer le son" title="Son"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/><path id="mute" d="M2 2l20 20" stroke-width="2.5"/></svg></button><button id="help" aria-label="Indice" title="Indice">?</button><button id="full" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav>
+<div class="bar"><span id="goal" role="status">Touche un + pour calculer.</span><button id="book"><svg viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg><span>Carnet <b>0/3</b></span></button></div>
+<dialog><button class="round" id="close" aria-label="Fermer">×</button><div id="content"></div></dialog>
+</main><script>
+const $=q=>document.querySelector(q),D=$('dialog'),cv=$('#ponton'),c=cv.getContext('2d'),M=Math,pi=M.PI;
+const images=['/jeux/tresor-barbe-noire-ce1/mer.webp','/jeux/tresor-barbe-noire-ce1/galion.webp','/jeux/tresor-barbe-noire-ce1/ponton.webp','/jeux/tresor-barbe-noire-ce1/diamant.webp','/jeux/tresor-barbe-noire-ce1/ciel.webp'].map(src=>{let i=new Image;i.src=src;return i});
+const [sea,ship,pier,photo,skyPic]=images;
+const outline=new Path2D('M75 616 L113 608 124 605 127 596 147 587 175 581 196 565 207 562 219 537 229 525 238 503 251 486 269 465 257 449 256 430 262 415 277 405 300 389 309 378 314 359 328 363 328 353 338 349 342 342 336 332 341 323 331 307 335 292 350 270 363 254 378 240 391 226 405 211 421 199 438 187 459 182 471 173 483 168 498 165 511 154 519 158 538 157 549 148 556 150 566 147 578 150 601 147 628 150 642 151 656 159 679 181 688 206 699 218 705 232 713 231 724 250 740 260 751 278 755 292 772 307 781 326 794 331 798 343 813 354 828 366 837 382 841 415 849 423 857 448 865 455 873 470 878 480 873 489 867 493 873 511 870 539 874 553 871 584 874 616 890 616 894 622 830 628 770 630 670 637 627 636 572 631 515 631 457 630 380 629 323 632 266 629 198 624 144 620 Z');
+const rockLayer=document.createElement('canvas');rockLayer.width=830;rockLayer.height=500;
+function drawRock(t){
+ if(!rockLayer.ready){let g=rockLayer.getContext('2d');g.translate(-70,-141);g.clip(outline);g.drawImage(photo,0,0);rockLayer.ready=true}
+ let rw=M.min(W*.323,h*.56,w*.4),rh=rw*500/830,rx=X+W*.222-rw*.5,ry=horizon+H*.026;
+ c.save();c.translate(rx,ry);
+ for(let i=0;i<42;i++){let f=i/42;c.globalAlpha=.38*(1-f)**2;c.drawImage(rockLayer,0,475-i*2.7,830,4,rw*f*.015*M.sin(i*12+t*2),rh*(f*.16-.017),rw,rh*.0045+1)}
+ c.globalAlpha=1;c.drawImage(rockLayer,0,-rh,rw,rh);c.restore();
+}
+
+let w,h,topY,H,W,X,S,Y,P,L,deck,horizon,xx,yy,spots=[],last=-1000;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function layout(){
+ w=cv.clientWidth;h=cv.clientHeight;let d=M.min(devicePixelRatio,1.7,2100/w);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);
+ const tall=w/h<1.12;
+ W=M.max(w,M.min(1.4*w,h*1.76));X=tall?-.027*W:0;H=M.min(W*.563,h*(tall?.89:1.04));topY=tall?h*.48-H*.51:h*.51-H*.51;horizon=topY+H*.51;
+ S=M.min(w*(tall?.59:.54),h*.88);Y=h*(tall?.56:.583);xx=w*(tall?.69:.685);yy=S*996/1522;
+ P=M.min(w*(tall?1.02:.64),h*1.1);L=(w-P)/2;deck=M.min(h*.406,P*.52);
+ let pts=[[X+.245*W,horizon-M.min(W*.323,h*.56,w*.4)*.21],[xx+.1*S,Y-.39*yy],[L+.76*P,h-.58*deck],[L+.145*P,h-.255*deck]];
+ pts.forEach(([x,y],i)=>{spots[i].style.left=M.max(24,M.min(w-24,x))+'px';spots[i].style.top=M.min(h-M.max(70,h*.103),y)+'px'})
+}
+function paint(ms){
+ requestAnimationFrame(paint);if(inside||document.hidden||ms-last<32||images.some(a=>!a.naturalWidth))return;last=ms;
+ let t=calm.matches?0:ms*.001;
+ let sw=skyPic.width,sh=skyPic.height;
+ if(topY>0){let sky=c.createLinearGradient(0,0,0,topY+1);sky.addColorStop(0,"#063c68");sky.addColorStop(1,"#5497c2");c.fillStyle=sky;c.fillRect(0,0,w,topY+1);c.save();c.beginPath();c.rect(0,0,w,topY+1);c.clip();c.drawImage(skyPic,650,0,920,228,0,0,w,topY+4);c.restore()}
+ if(topY>10){let start=sh*.22;let wash=c.createLinearGradient(0,0,0,topY+H*.22);wash.addColorStop(0,"#063c68");wash.addColorStop(1,"#367db4");c.fillStyle=wash;c.fillRect(0,0,w,topY+H*.22+1);c.drawImage(skyPic,0,start,sw,sh-start,X,topY+H*.22,W,H*.78);for(let i=0;i<80;i++){let f=i/80;c.globalAlpha=f;c.drawImage(skyPic,0,start*f,sw,start/80+1,X,topY+H*.22*f,W,H*.22/80+1)}c.globalAlpha=1}else c.drawImage(skyPic,X,topY,W,H);
+
+ sw=sea.width;sh=sea.height;let depth=h-horizon;
+ for(let j=0;j<180;j++){
+ let z=j/180,v=z*z*.45+z*.55,dy=depth*v,hh=depth*(.55+.9*z)/180+1.5;
+ let off=(M.sin(j*.52-t*2.7)+.62*M.sin(j*.188+t*1.8)+.3*M.cos(j*.81+t*3.1))*v*W*.005;
+ let sy=sh*(.511+.475*v+.0038*v*M.sin(j*.32-t*2.3));
+ c.drawImage(sea,0,sy,sw,sh*hh/depth*.48,X+off-W*.012,horizon+dy,W*1.024,hh)
+ }
+ drawRock(t);
+ let y=Y+M.sin(t*1.55)*yy*.006,angle=.006*M.sin(t*1.2);
+ c.save();c.translate(xx,y);c.rotate(angle);
+ c.save();c.scale(1,.12);let shade=c.createRadialGradient(S*.08,0,0,S*.08,0,S*.49);shade.addColorStop(0,'#001d23e8');shade.addColorStop(1,'#001a2000');c.fillStyle=shade;c.fillRect(-S,-S,2*S,2*S);c.restore();
+ for(let i=0;i<94;i++){let f=i/94,dh=yy*.005;c.globalAlpha=.6*(1-f)**2;c.drawImage(ship,0,ship.height*(.987-f*.64),ship.width,ship.height*.009, -S*.5+S*(.004+.028*f)*(M.sin(i*12+t*2)+M.sin(i*.65-t*3)),i*dh,S,dh+1)}
+ c.globalAlpha=1;c.drawImage(ship,-S*.5,-yy,S,yy);
+ for(let j=0;j<155;j++){let v=j/155,dx=S*(-.289+.75*v);c.fillStyle='rgba(213,252,239,'+(.34+.23*M.cos(j+t*3))+')';c.fillRect(dx,yy*(.003*M.sin(t*2+j*.25)+.005*M.sin(j*24)),S*.008,yy*.003)}
+ c.restore();
+ c.save();c.globalCompositeOperation='screen';
+ for(let i=0;i<225;i++){let q=(i*.618)%1,br=M.max(0,M.sin(t*(1.9+q)+i*48))**8,x=w*((i*.754877)%1),wy=horizon+depth*(.009+.96*q);if(wy<y&&M.abs(x-xx)<S*.46)continue;c.fillStyle='rgba(255,244,185,'+br*(x<w*.34?.83:.36)+')';c.fillRect(x+5*M.sin(t+i),wy+q*3*M.sin(t*2+i),(.002+.006*q)*w,.9+q*1.35)}
+ c.restore();
+ c.save();c.shadowColor='#002328bb';c.shadowBlur=22;c.shadowOffsetY=14;c.drawImage(pier,L,h-deck,P,deck);c.restore();
+ let lx=L+.76*P,ly=h-deck*.79,glow=c.createRadialGradient(lx,ly,0,lx,ly,deck*.1);glow.addColorStop(0,'rgba(255,207,96,'+(.42+.1*M.sin(t*8))+')');glow.addColorStop(1,'#ffb30000');c.fillStyle=glow;c.fillRect(lx-deck*.1,ly-deck*.1,deck*.2,deck*.2)
+}
+let sound=false,audio,volume;
+function tone(freq,duration=.24,delay=0){
+ if(!audio||!sound)return;let t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(volume);o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.start(t);o.stop(t+duration)
+}
+function seaSound(){
+ if(!window.AudioContext)return;
+ if(!audio){audio=new AudioContext;volume=audio.createGain();volume.connect(audio.destination);
+ let b=audio.createBuffer(1,audio.sampleRate*6,audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=M.random()*2-1;
+ let src=audio.createBufferSource(),f=audio.createBiquadFilter(),amp=audio.createGain(),lfo=audio.createOscillator(),g=audio.createGain();src.buffer=b;src.loop=true;src.connect(f);f.frequency.value=950;f.connect(amp);amp.connect(volume);amp.gain.value=.14;lfo.frequency.value=.19;g.gain.value=.085;lfo.connect(g);g.connect(amp.gain);lfo.start();src.start()}
+ sound=!sound;sound?audio.resume():audio.suspend();$('#mute').style.display=sound?'none':'';$('#audio').ariaLabel=sound?'Couper le son':'Activer le son'
+}
+$('#audio').onclick=seaSound;
+document.onvisibilitychange=()=>{if(sound)document.hidden?audio.suspend():audio.resume()};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen();if(!document.fullscreenEnabled)$('#full').hidden=true;
+const names=['Le Rocher du Diamant','Le galion de Barbe Noire','Le tonneau','Le coffre'],words='zéro un deux trois quatre cinq six sept huit neuf'.split(' '),units=['centaines','dizaines','unités'];
+let digits,found,answer,won,attempts;
+let dockSets,dockStep;
+function freshDock(){dockStep=[0,0,0];dockSets=bankP()}
+const poolCE2={"9": [[15, 9], [847, 9], [410, 9], [9, 43], [9, 164], [9, 986], [16, 9], [9, 245], [137, 9], [901, 9], [34, 9], [9, 471], [253, 9], [981, 9], [14, 9], [9, 155], [9, 39], [135, 9], [841, 9]], "39": [[38, 39], [39, 348], [39, 812], [472, 39], [734, 39], [39, 432], [657, 39], [768, 39], [39, 722], [470, 39], [524, 39]], "19": [[148, 19], [245, 19], [19, 174], [19, 877], [25, 19], [19, 637], [19, 39], [957, 19], [19, 71], [48, 19], [19, 356], [746, 19], [19, 141], [23, 19], [19, 546], [917, 19], [19, 61], [673, 19], [598, 19], [453, 19]], "29": [[234, 29], [526, 29], [29, 462], [29, 740], [40, 29], [380, 29], [29, 457], [820, 29], [39, 29], [482, 29], [29, 765], [190, 29], [378, 29], [29, 367]], "8": [[35, 8], [647, 8], [510, 8], [8, 83], [8, 264], [8, 786], [36, 8], [8, 645], [337, 8], [701, 8], [74, 8], [8, 971], [653, 8], [281, 8], [17, 8], [8, 255], [154, 8], [941, 8], [8, 333], [8, 357], [8, 176]], "38": [[49, 38], [38, 548], [59, 38], [38, 712], [872, 38], [634, 38], [38, 232], [857, 38], [468, 38], [17, 38], [38, 822], [250, 38], [724, 38], [194, 38], [214, 38], [684, 38]], "18": [[248, 18], [345, 18], [18, 374], [18, 977], [65, 18], [18, 337], [457, 18], [18, 31], [68, 18], [18, 156], [646, 18], [18, 641], [23, 18], [18, 564], [317, 18], [18, 81], [806, 18], [18, 547], [952, 18], [18, 258], [407, 18]], "28": [[834, 28], [826, 28], [28, 862], [28, 140], [540, 28], [580, 28], [28, 257], [920, 28], [38, 28], [786, 28], [28, 565], [390, 28], [568, 28], [28, 947], [527, 28], [28, 896], [249, 28], [28, 684], [647, 28]], "-9": [[75, 9], [547, 9], [710, 9], [93, 9], [264, 9], [796, 9], [36, 9], [247, 9], [337, 9], [801, 9], [34, 9], [871, 9], [153, 9], [381, 9], [14, 9], [154, 9], [576, 9], [471, 9], [314, 9], [234, 9], [631, 9], [364, 9], [384, 9], [241, 9], [214, 9], [321, 9]], "-39": [[89, 39], [549, 39], [999, 39], [712, 39], [672, 39], [534, 39], [652, 39], [757, 39], [768, 39], [325, 39], [948, 39], [407, 39], [697, 39], [297, 39], [147, 39]], "-19": [[149, 19], [645, 19], [374, 19], [977, 19], [85, 19], [437, 19], [657, 19], [91, 19], [48, 19], [156, 19], [546, 19], [243, 19], [423, 19], [687, 19], [234, 19], [542, 19], [835, 19], [945, 19], [999, 19], [535, 19], [925, 19], [725, 19]], "-29": [[234, 29], [326, 29], [962, 29], [140, 29], [640, 29], [480, 29], [957, 29], [920, 29], [78, 29], [382, 29], [465, 29], [362, 29], [735, 29], [428, 29], [560, 29], [576, 29], [301, 29], [503, 29], [796, 29], [860, 29], [202, 29], [366, 29], [440, 29]]};
+function pick2(a){return a[Math.floor(Math.random()*a.length)]}
+function mental2(k,reverse=false){
+ let list=poolCE2[k], [x,y]=pick2(list),n=Math.abs(k),r=Math.ceil(n/10)*10;
+ if(k>0&&reverse&&x!==n)[x,y]=[y,x];
+ return [x+(k>0?' + ':' − ')+y+' = ?',k>0?x+y:x-y,k>0?'Pour ajouter '+n+', ajoute '+r+' puis retire '+(r-n)+'.':'Pour retirer '+n+', retire '+r+' puis ajoute 1.']
+}
+function bankP(){return [[9,19,29,39],[8,18,28,38],[-9,-19,-29,-39]].map(row=>mix3(row.map((k,i)=>mental2(k,i===2))))}
+function times2(t,n,mode){
+ let v=t*n,tip=({2:'Cherche le double de ',3:'Double puis ajoute encore ',4:'Double deux fois ',5:'Prends la moitié de dix fois ',10:'Multiplie par dix le nombre '})[t];
+ return [[t+' × '+n+' = ?',n+' × '+t+' = ?',t+' × ? = '+v,'? × '+t+' = '+v,'Dans '+v+', combien de fois '+t+' ?'][mode],mode<2?v:n,mode<2?tip+n+'.':'Compte de '+t+' en '+t+' jusqu’à '+v+'. Compte les sauts.']
+}
+function dockQuiz(i){
+ let j=dockStep[i],q=dockSets[i][j];
+ pane(names[i],'<p>Résous les quatre calculs pour obtenir cet indice.</p><form id="dockForm"><div style="font:bold clamp(26px,5vmin,44px) Georgia;color:#104b42">'+q[0]+'</div><input id="numberP2" aria-label="Ta réponse" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" required><button class="gold">Valider</button></form><div id="tip5" role="status"></div><button id="dockHint" class="secondary">Indice de calcul</button>','Période 2 ◆ Calcul '+(j+1)+' sur 4');
+ let el=$('#numberP2');el.focus();$('#dockHint').onclick=()=>$('#tip5').textContent=q[2];
+ $('#dockForm').onsubmit=event=>{
+ event.preventDefault();
+ if(!/^\d+$/.test(el.value)||Number(el.value)!==q[1]){tone(170,.15);$('#tip5').textContent='Essaie encore. '+q[2];el.select();return}
+ dockStep[i]++;tone(655);clue(i)
+ }
+}
+
+function reset(){freshDock();digits=[2+M.floor(M.random()*8),2+M.floor(M.random()*8),2+M.floor(M.random()*8)];while(new Set(digits).size<3)digits=digits.map(()=>2+M.floor(M.random()*8));found=[false,false,false];answer=[0,0,0];won=false;attempts=0;update()}
+function update(){let n=found.filter(Boolean).length;$('#book b').textContent=n+'/3';$('#goal').textContent=won?'Bravo ! Tu as trouvé la clé.':n===3?'Ouvre le coffre du ponton.':'Trouve les 3 indices du coffre.';spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle('found',ok);b.querySelector('span').innerHTML=ok?'✓':i===3?'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>':'+'})}
+function pane(title,html,tag='Le ponton du Diamant'){
+ D.classList.remove('mapopen');$('#content').innerHTML='<div class="kicker">'+tag+'</div><h2 id="heading">'+title+'</h2>'+html;D.setAttribute('aria-labelledby','heading');fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$('#close').focus()
+}
+const btn=(s,f,cl='gold')=>'<button class="'+cl+'" onclick="'+f+'">'+s+'</button>';
+function clue(i){if(dockStep[i]<4)return dockQuiz(i);found[i]=true;update();tone(620);tone(930,.3,.1);
+ let intro=['Une inscription apparaît dans ta longue-vue.','Un message flotte au mât du galion.','Tu trouves un parchemin sous la lanterne.'][i];
+ pane(names[i],'<p>'+intro+'</p><p><strong>« '+['Pour compter mes pièces, commence par ','Ajoute ','Et pour finir, ajoute '][i]+words[digits[i]]+' '+units[i]+'. »</strong></p><p>Indice ajouté au carnet.</p>'+btn('Continuer','D.close()'),'Indice '+(i+1)+' sur 3')
+}
+function rows(){return '<div class="rows">'+units.map((u,i)=>'<div><span>'+['Rocher','Galion','Tonneau'][i]+'</span><b>'+(found[i]?words[digits[i]]+' '+u:'À explorer')+'</b></div>').join('')+'</div>'}
+function book(){pane('Carnet de bord',rows()+btn(won?'Voir la clé':found.every(Boolean)?'Ouvrir le cadenas':'Continuer',won?'victory()':found.every(Boolean)?'lock()':'D.close()'))}
+function hint(){let i=found.indexOf(false);pane('Un coup de pouce',won?'<p>La clé de la cabine est à toi !</p>':i>=0?'<p>Touche le signe + '+['sur le Rocher du Diamant, à gauche.','sur le galion, à droite.','sur le tonneau, près de la lanterne.'][i]+'</p>':'<p>Sur le cadenas, place les centaines à gauche, les dizaines au milieu et les unités à droite.</p><p>Exemple : 1 centaine, 2 dizaines et 3 unités donnent <strong>123</strong>.</p>', 'Indice') }
+function lock(){if(won)return victory();if(!found.every(Boolean))return pane('Le coffre est fermé','<p>Barbe Noire a caché trois indices. Cherche les signes + dans le décor.</p>'+rows()+btn('Explorer le ponton','D.close()'));
+ pane('Le cadenas','<p>Combien de pièces contient le coffre ?</p>'+rows()+'<div class="wheels">'+answer.map((v,i)=>'<div><button aria-label="Augmenter les '+units[i]+'" onclick="turn('+i+',1)">▲</button><output>'+v+'</output><button aria-label="Diminuer les '+units[i]+'" onclick="turn('+i+',-1)">▼</button></div>').join('')+'</div><div role="status" id="feedback"></div>'+btn('Ouvrir le coffre','check()')+btn('Un indice','lockHelp()','secondary'),'Le code à 3 chiffres')}
+function lockHelp(){hint();$('#content').insertAdjacentHTML('beforeend',btn('Retour au cadenas','lock()'))}
+function turn(i,d){answer[i]=(answer[i]+d+10)%10;document.querySelectorAll('output')[i].textContent=answer[i];$('#feedback').textContent='';tone(320,.07)}
+function check(){attempts++;if(answer.join('')!==digits.join('')){$('#feedback').textContent='Le cadenas résiste. Vérifie les '+units[answer.findIndex((v,i)=>v!==digits[i])]+'.';tone(162);return}won=true;update();[392,494,587,784].forEach((f,i)=>tone(f,.58,i*.14));victory()}
+function victory(){pane('Le coffre est ouvert !','<div id="medal"><svg style="width:82px;height:60px" viewBox="0 0 84 54"><g stroke-width="6" stroke="#9e640c" transform="rotate(-25 42 27)"><circle cx="18" cy="27" r="13"/><path d="M31 27H76M60 28V39M72 28V36"/></g></svg></div><p>Bravo, moussaillon !<br>Tu as trouvé <strong>'+digits.join('')+' pièces d’or</strong> et la clé de la cabine du capitaine.</p><p>'+digits[0]+'00 + '+digits[1]+'0 + '+digits[2]+' = '+digits.join('')+'</p>'+btn('Entrer dans la cabine','route(true)')+btn('Rejouer le ponton','reset();D.close()','secondary')+btn('Revoir le ponton','D.close()','secondary'),'Mission 1 réussie')}
+names.forEach((n,i)=>{let b=document.createElement('button');b.className='hot';b.ariaLabel=n;b.innerHTML='<span></span><small>'+n+'</small>';b.onclick=()=>i===3?lock():clue(i);$('main').insertBefore(b,$('.bar'));spots.push(b)});
+$('#book').onclick=book;$('#close').onclick=()=>D.close();$('#help').onclick=hint;
+reset();layout();addEventListener('resize',layout);requestAnimationFrame(paint)
+let inside=true,steps,sets,success,firstTry,solved,pins,busy=false,delayId,assisted,fail;
+const obj=['Registre','Balance','Coffre'],buttons=[],glints=[];
+function fresh(){
+ steps=[0,0];success=[0,0];firstTry=[true,true];solved=false;pins=[0,0];assisted=[false,false];fail=0;
+ let nums=mix3([1,2,3,4,5,6,7,8,9]);
+ sets=[[times2(2,nums[0],0),times2(5,nums[1],1),times2(10,nums[2],2),times2(2,10,4),times2(5,nums[3],3)],
+ [times2(10,0,1),times2(4,nums[4],0),times2(5,nums[5],4),times2(4,nums[6],3),times2(10,nums[7],2)]]
+}
+function keyDigit(i){return sets[i][4][1]%10}
+function active(){return steps[0]<5?0:steps[1]<5?1:2}
+function cabinPanel(title,body,tag='Anne Bonny'){pane(title,body,tag)}
+function refresh(){
+ let k=active();$('#book b').textContent=(steps[0]+steps[1])+'/10';
+ $('#goal').textContent=solved?'La carte est à toi !':['Ouvre le registre en cuir.','Examine la balance.','Déchiffre le code du coffre.'][k];
+ buttons.forEach((b,i)=>{let ok=i<k||solved;b.classList.toggle('found',ok);b.querySelector('span').textContent=ok?'✓':i===k?'+':'·';b.style.opacity=i>k?.78:1})
+}
+function positionCabin(){
+ const r=$('#decor').getBoundingClientRect();
+ function place(b,x,y){b.style.left=(r.x+x*r.width)+'px';b.style.top=(r.y+y*r.height)+'px'}
+ buttons.forEach((b,i)=>place(b,...[[.33,.68],[.698,.51],[.89,.7]][i]));
+ glints.forEach((e,i)=>place(e,...[[.313,.13],[.81,.13],[.84,.35],[.1,.60]][i]))
+}
+function route(toCabin){
+ if(busy)return;
+ D.close();inside=toCabin;$('main').classList.toggle('cabin',inside);$('#room').hidden=!inside;
+ $('h1').textContent=inside?'La cabine du capitaine':'Le trésor de Barbe Noire';
+ $('header .kicker').textContent=inside?'Mission 2 ◆ Anne Bonny':'Mission 1 ◆ Martinique · CE2';
+ $('#back').textContent=inside?'← Ponton':'Cabine →';
+ $('#book').onclick=inside?logCabin:book;$('#help').onclick=inside?guide:hint;
+ if(inside){positionCabin();refresh()}else{layout();update()}
+}
+function meet(){
+ cabinPanel('Anne Bonny','<p class="tale">« Bienvenue à bord ! Barbe Noire a caché une carte dans ce coffre. Aide-moi à compter les pièces pour retrouver les deux chiffres du code. »</p><p>Résous cinq calculs dans le registre, puis cinq sur la balance.</p>'+btn(solved?'Voir la carte':['Ouvrir le registre','Voir la balance','Ouvrir le coffre'][active()],'explore(active())'),'Mission 2')
+}
+function guide(){
+ cabinPanel('Un indice','<p>'+['Touche le registre en cuir, à gauche sur le bureau. Utilise les tables de 2, 5 et 10.','Touche la balance en laiton. Lis les indices pour calculer par étapes.','Lis les deux chiffres dans le carnet. Place celui du registre à gauche et celui de la balance à droite.'][active()]+'</p>'+btn('Carnet','logCabin()'))
+}
+function logCabin(){
+ cabinPanel('Carnet de bord','<div class="rows">'+[0,1].map(i=>'<div>'+obj[i]+' · '+steps[i]+'/5 <b>'+(steps[i]===5?'Chiffre '+keyDigit(i):'À trouver')+'</b></div>').join('')+'</div><p>Le registre donne le premier chiffre et la balance le second.</p>'+btn('Continuer','explore(active())'),'Mission 2')
+}
+function explore(i){
+ if(busy)return;
+ if(solved)return treasure();
+ if(i>active())return cabinPanel('Pas encore !','<p>'+['Commence par le registre en cuir.','Il te reste à équilibrer la balance.'][active()]+'</p>'+btn('Continuer','explore(active())'))
+ if(i<active())return reward(i);
+ i===2?cabinLock():challenge(i)
+}
+function numericP(title,tag,q,pass,miss,voice=false){
+ let speech=q[0].startsWith('Dans ')?q[0]:q[0].includes(' = ')?q[0].replace(' × ',' fois ').replace(' + ',' plus ').replace(' − ',' moins ').replace(' = ',' égale ').replace('?',' combien ?'):q[0].replace(/\b\d+\b/g,token=>{
+ let n=Number(token),u=n%100,h=Math.floor(n/100);
+ if(n%10!==1||u===11||u===71)return token;
+ const nums=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf'];
+ return (h?(h===1?'cent ':nums[h]+' cent '):'')+({1:'une',21:'vingt et une',31:'trente et une',41:'quarante et une',51:'cinquante et une',61:'soixante et une',81:'quatre-vingt-une',91:'quatre-vingt-onze'}[u]||token)
+ });
+ pane(title,(voice?'<div class="riddle"><img alt="" id="araMini"><strong>'+q[0]+'</strong><button id="speakP">Répéter</button></div>':'<div id="stage">'+q[0]+'</div>')+'<form id="formP"><input id="numberP2" aria-label="Ta réponse" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" required><button class="gold">Valider</button></form><div id="tip5" role="status"></div><button id="helpP" class="secondary">Indice de calcul</button>',tag);
+ if(voice){$('#araMini').src=$('#macaw img').src;$('#speakP').onclick=()=>readOut(speech,true);readOut(speech)}
+ let el=$('#numberP2');el.focus();$('#helpP').onclick=()=>$('#tip5').textContent=q[2];
+ $('#formP').onsubmit=e=>{e.preventDefault();if(!/^[0-9]+$/.test(el.value)||Number(el.value)!==q[1]){miss();tone(170,.15);$('#tip5').textContent='Essaie encore. '+q[2];el.select();return}
+ tone(655);pass()}
+}
+function challenge(i){
+ numericP(i?'La balance':'Le registre','Anne Bonny ◆ '+(steps[i]+1)+' sur 5',sets[i][steps[i]],()=>{
+ if(firstTry[i])success[i]++;firstTry[i]=true;steps[i]++;refresh();steps[i]===5?reward(i):challenge(i)
+ },()=>firstTry[i]=false)
+}
+function reward(i){
+ let q=sets[i][4];pane('Un chiffre trouvé !','<div id="stage">'+q[0].replace('?',q[1])+'</div><p>Le chiffre des unités du résultat est <strong>'+keyDigit(i)+'</strong>. Il est dans ton carnet.</p>'+btn('Retour à la cabine','D.close()'),obj[i]+' ◆ 5 sur 5')
+}
+function cabinLock(){
+ cabinPanel('Le coffre de la cabine','<p>Entre les deux chiffres du carnet.</p><div class="wheels">'+pins.map((v,i)=>'<div><button aria-label="Augmenter le chiffre '+(i+1)+'" onclick="spin('+i+',1)">▲</button><output>'+v+'</output><button aria-label="Diminuer le chiffre '+(i+1)+'" onclick="spin('+i+',-1)">▼</button></div>').join('')+'</div><div id="feedback" role="status"></div>'+btn('Ouvrir le coffre','unlock()')+btn('Lire le carnet','logCabin()','secondary'),'Le code à 2 chiffres')
+}
+function spin(i,d){pins[i]=(pins[i]+d+10)%10;document.querySelectorAll('output')[i].textContent=pins[i];$('#feedback').textContent='';tone(320,.07)}
+function unlock(){if(pins.some((x,i)=>x!==keyDigit(i))){$('#feedback').textContent='Le cadenas résiste. Relis le carnet.';tone(155);return}
+ solved=true;refresh();[392,494,587,784].forEach((f,i)=>tone(f,.58,i*.14));treasure()}
+function treasure(){
+ cabinPanel('La carte retrouvée !','<svg style="width:185px;height:95px" viewBox="0 0 200 100" aria-label="Carte au trésor"><path fill="#f3cf83" stroke="#764924" d="M5 8L67 2 135 12 193 4V88L135 96 67 85 5 97Z"/><path stroke="#b3823d" d="M67 2V85M135 12V96"/><path fill="#80945c" stroke="#5d613c" d="M34 59Q7 35 44 31T76 56L50 71ZM142 59L163 21 181 34 170 63Z"/><path stroke="#602d16" stroke-dasharray="4 5" stroke-width="3" d="M47 55C83 -25 110 130 160 43"/><path stroke="#ab2618" stroke-width="5" d="M149 32L171 54M171 32L149 54"/></svg><p class="tale">« Bien joué ! La carte nous indique le chemin de la forêt. »</p><div class="rows"><div>Réussis du premier coup</div><div>Registre <b>'+success[0]+' / 5</b></div><div>Balance <b>'+success[1]+' / 5</b></div></div>'+btn('Suivre la carte vers la forêt','enter3()')+btn('Rejouer la mission 2','fresh();route(true)')+btn('Revoir la cabine','D.close()','secondary'),'Mission 2 réussie')
+}
+obj.forEach((s,i)=>{let b=document.createElement('button');b.className='hot';b.ariaLabel=s;b.innerHTML='<span></span><small>'+s+'</small>';b.onclick=()=>explore(i);buttons.push(b);$('#room').append(b)});
+for(let i=0;i<4;i++){let el=document.createElement('i');el.className='shine';glints.push(el);$('#room').append(el)}
+$('#back').onclick=()=>route(!inside);
+$('#anne').onclick=meet;
+addEventListener('resize',()=>{if(inside)positionCabin()});
+fresh();route(true);
+let jungle=false,level,good,wrong,quiz,secret,dials,done,saying='',voiceOn=true;
+const synth=window.speechSynthesis,titles=['Fruits','Pièces','Énigmes'],mode=()=>level<5?0:level<10?1:level<13?2:3;
+function readOut(q,force=false,mary=false){
+ saying=q;synth?.cancel();if(!voiceOn&&!force)return;
+ function unavailable(){if(force&&D.open&&!$('#vocal'))$('#content').insertAdjacentHTML('beforeend','<small id="vocal">Voix indisponible. Lis le message à l’écran.</small>')}
+ if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
+ let vs=synth.getVoices(),fr=vs.filter(v=>/^fr/i.test(v.lang)),v=fr.find(v=>v.localService)||fr[0];
+ if(!v&&vs.length)return unavailable();let u=new SpeechSynthesisUtterance(q);u.lang='fr-FR';if(v)u.voice=v;u.pitch=mary?1:1.55;u.rate=.93;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))unavailable()};synth.speak(u)
+}
+function mix3(a){for(let i=a.length-1;i;i--){let j=M.floor(M.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh3(){
+ level=0;good=[0,0,0];secret=[];dials=[0,0,0];done=wrong=false;quiz=[];
+ let nums=mix3([1,2,3,4,5,6,7,8,9,10]);
+ quiz=[2,5,10,4,3,3,4,5,2,10].map((t,i)=>times2(t,nums[i],[0,1,0,1,0,2,3,4,2,4][i]));
+ let [a,b,c]=mix3([3,4,5,6,7,8,9]);
+ quiz.push(['Je range '+a*3+' plumes par paquets de 3. Combien de paquets puis-je faire ?',a,'Compte de 3 en 3.'],['Mary partage '+b*4+' pièces entre 4 pirates. Chaque pirate reçoit la même part. Combien de pièces reçoit chaque pirate ?',b,'Cherche le nombre qui, multiplié par 4, donne '+b*4+'.'],['Chaque sac contient 5 graines. Il y a '+c*5+' graines en tout. Combien de sacs ai-je remplis ?',c,'Compte de 5 en 5.'])
+}
+function refresh3(){
+ let k=mode();$('#goal').textContent=done?'Boussole retrouvée !':['Explore le panier de fruits.','Examine le sac de pièces.','Écoute les énigmes de Coco.','Ouvre le cadenas de Coco.'][k];
+ $('#book b').textContent=level+'/13';
+ ['#fruit3','#gold3','#talk3'].forEach((id,i)=>{$(id).classList.toggle('ready',!done&&i===M.min(k,2));$(id).classList.toggle('done',i<k&&!(i===2&&!done))});
+ $('#talk3').textContent=done?'Boussole':k===3?'Cadenas':'Coco'
+}
+function enter3(){ $("#to4").hidden=false;
+ if(busy)return;D.close();inside=jungle=true;$('main').classList.add('cabin','jungle');$('#forest').hidden=false;$('#room').hidden=true;
+ $('h1').textContent='Le perroquet bavard';$('header .kicker').textContent='Mission 3 ◆ Forêt tropicale';$('#back').textContent='← Cabine';$('#mapNav').hidden=true;$('#book').onclick=journal;$('#help').onclick=guide3;refresh3()
+}
+function meetMary(){
+ let q='Je suis Mary Read. Coco a caché ma boussole ! Résous les calculs du panier de fruits, puis ceux du sac de pièces. Ensuite, résous ses trois énigmes.';
+ pane('Mary Read','<p class="tale">« '+q+' »</p>'+btn('Continuer','visit(mode())')+btn('Réécouter','readOut(saying,true,true)','secondary'),'Mission 3');readOut(q,false,true)
+}
+function journal(){
+ pane('Carnet de Mary','<div class="rows">'+titles.map((s,i)=>'<div>'+s+'<b>'+M.min(i===2?3:5,M.max(level-5*i,0))+' / '+(i===2?3:5)+'</b></div>').join('')+'</div><p>Code de la boussole</p><div id="code3">'+[0,1,2].map(i=>secret[i]??'–').join(' ')+'</div>'+btn('Continuer','visit(mode())'),'Mission 3')
+}
+function guide3(){pane('Un coup de pouce','<p>'+['Touche le panier de fruits.','Touche le sac de pièces.','Écoute Coco et cherche la quantité manquante.','Relis le code dans le carnet.'][mode()]+'</p>'+btn('Continuer','visit(mode())'))}
+function coco(){visit(mode())}
+function visit(i){
+ if(busy)return;if(done)return win3();if(i<mode())return journal();if(i>mode())return guide3();if(i===3)return codePanel();
+ let q=quiz[level];numericP(['Les fruits de Coco','Les pièces de Mary','Coco le perroquet'][i],titles[i]+' ◆ '+(level-5*i+1)+' sur '+(i===2?3:5),q,()=>{
+ synth?.cancel();if(!wrong)good[i]++;wrong=false;level++;
+ if(i===2){secret.push(q[1]);pane('Un chiffre trouvé !','<p id="code3">'+secret.join(' ')+'</p><p>Le chiffre '+q[1]+' est dans ton carnet.</p>'+btn(level<13?'Énigme suivante':'Voir le cadenas','visit(mode())'),'Coco')}
+ else if(mode()!==i)pane('Bien joué !','<p>'+(i?'Coco va te poser trois énigmes.':'Trouve maintenant le sac de pièces.')+'</p>'+btn('Retour à la forêt','D.close()'),'Mary Read');
+ else visit(i)
+ },()=>wrong=true,true)
+}
+function codePanel(){pane('La boîte de Coco','<p>Entre les chiffres des trois énigmes.</p><div class="wheels">'+dials.map((v,i)=>'<div><button aria-label="Augmenter le chiffre '+(i+1)+'" onclick="wheel3('+i+',1)">▲</button><output>'+v+'</output><button aria-label="Diminuer le chiffre '+(i+1)+'" onclick="wheel3('+i+',-1)">▼</button></div>').join('')+'</div><div id="feedback" role="status"></div>'+btn('Ouvrir la boîte','try3()')+btn('Relire le carnet','journal()','secondary'),'Le code secret')}
+function wheel3(i,n){dials[i]=(dials[i]+10+n)%10;document.querySelectorAll('output')[i].textContent=dials[i];$('#feedback').textContent='';tone(342,.08)}
+function try3(){if(dials.join('')!==secret.join('')){$('#feedback').textContent='Vérifie l’ordre des chiffres dans le carnet.';tone(156);return}
+done=true;refresh3();[523,659,784,1046].forEach((f,i)=>tone(f,.5,i*.14));win3()}
+function win3(){
+ pane('La boussole de Mary','<svg style="width:95px;height:95px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#204340" stroke="#996322" stroke-width="5"/><circle cx="50" cy="50" r="39" stroke="#ffd774"/><path d="M50 12V88M12 50H88" stroke="#e0b865"/><path d="M67 17L58 54 42 46Z" fill="#f35b36" stroke="#ffdaa3"/><path d="M33 83L58 54 42 46Z" fill="#fff5c3"/><circle cx="50" cy="50" r="5" fill="#ffd465"/></svg><p>« Merci, moussaillon ! Grâce à toi, je peux à nouveau trouver le nord. »</p><div class="rows"><div>Réussis du premier coup</div>'+titles.map((s,i)=>'<div>'+s+'<b>'+good[i]+' / '+(i===2?3:5)+'</b></div>').join('')+'</div>'+btn('Suivre la boussole','enter4()')+btn('Rejouer la mission 3','fresh3();enter3()')+btn('Revoir la forêt','D.close()','secondary'),'Mission 3 réussie')
+}
+let forestTime=0;
+function forestAnim(ms){
+ requestAnimationFrame(forestAnim);if(!jungle||document.hidden||calm.matches||ms-forestTime<40)return;forestTime=ms;
+ let ctx=$('#spray').getContext('2d'),t=ms*.001;ctx.clearRect(0,0,990,557);
+ for(let j=0;j<175;j++){let f=(j*.618+t*(.63+.15*M.sin(j)))%1,x=320+42*f+M.sin(j*23)*(10+f*10);
+ ctx.fillStyle='rgba(236,251,255,.13)';ctx.fillRect(x,73+f*240,1+j%2,7+f*12)}
+ for(let j=0;j<75;j++){let v=(t*.84+j*.618)%1;ctx.beginPath();ctx.fillStyle='rgba(229,246,255,'+.5*(1-v)+')';ctx.arc(362+M.sin(j*54)*(20+v*60),325-4*v*(1-v)*(j%30),1.6,0,7);ctx.fill()}
+ for(let j=0;j<40;j++){let u=t*.73+j*41;ctx.fillStyle='rgba(255,244,154,'+.5*(1+M.sin(u))+')';ctx.beginPath();ctx.arc((j*.618%1)*980+9*M.sin(u),60+(j*.317%1)*367+10*M.cos(1.6*u),1.5,0,7);ctx.fill()}
+}
+$('#back').onclick=()=>{if(busy)return;if(!jungle)return route(!inside);synth?.cancel();jungle=false;$('#forest').hidden=true;$('main').classList.remove('jungle');$('#mapNav').hidden=false;route(true)};
+$('#mapNav').onclick=enter3;
+D.addEventListener('close',()=>{if(!D.open)synth?.cancel()});
+$('#audio').onclick=()=>{seaSound();voiceOn=sound;if(!sound)synth?.cancel()};
+const amb=$('#forestBg').cloneNode();amb.id='ambient3';amb.alt='';$('#forest').prepend(amb);fresh3();enter3();requestAnimationFrame(forestAnim)
+;
+const old4=$('#back').onclick,art4=$('#original4').src,blur4=$('#beach4').cloneNode();
+blur4.id='mist4';$('#bay4').prepend(blur4);
+let stage4,tiles4,sel4,step4,goals4,ways4,digits4,choices4,locks4;
+const loc4=n=>'ABCDE'[n%5]+(1+Math.floor(n/5)),dir4={'1':'Est →','-1':'Ouest ←','5':'Sud ↓','-5':'Nord ↑'};
+let navP,progressP;function fresh4(){navP=mix3([4,3,2,5,10,3].flatMap((t,i)=>[mental2([19,-29,38,-39,8,29][i]),times2(t,pick2([3,4,5,6,7,8,9,10]),[2,1,4,0,3,4][i])]));progressP=0;
+ stage4=step4=0;sel4=-1;digits4=[];locks4=[0,0,0];tiles4=mix3([[1,3,0,2],[2,0,3,1],[3,2,1,0],[2,3,1,0],[3,2,0,1]])[0];
+ goals4=mix3(Array.from({length:25},(_,i)=>i)).slice(0,3);
+ choices4=mix3([goals4[1],...mix3(Array.from({length:25},(_,i)=>i).filter(n=>n!==goals4[1])).slice(0,3)]);
+ ways4=[];
+ for(let len of [3,4,5]){
+ let path;
+ do{path=[Math.floor(Math.random()*25)];
+ while(path.length<=len){let n=path.at(-1),v=mix3([1,-1,5,-5]).map(d=>n+d).find(k=>k>=0&&k<25&&Math.abs(k%5-n%5)<=1&&!path.includes(k));if(v===undefined)break;path.push(v)}
+ }while(path.length<=len||ways4.some(a=>loc4(a.at(-1))[1]===loc4(path.at(-1))[1]));
+ ways4.push(path)
+ }
+}
+function enter4(){ $('#to5').hidden=false;
+ if(busy)return;D.close();synth?.cancel();inside=true;jungle=false;
+ for(let id of ['forest','room','mapNav','to4'])$('#'+id).hidden=true;
+ $('main').classList.remove('jungle');$('main').classList.add('cabin','shores');$('#bay4').hidden=false;
+ $('header .kicker').textContent='Mission 4 ◆ Calico Jack Rackham';$('h1').textContent='La carte déchirée';$('#back').textContent='← Forêt';
+ $('#book').onclick=journal4;$('#help').onclick=meet4;update4()
+}
+$('#back').onclick=()=>{if(busy)return;if($('#bay4').hidden){$('#to4').hidden=true;return old4()}$('#to5').hidden=true;$('#bay4').hidden=true;$('main').classList.remove('shores');enter3()};
+$('#to4').onclick=enter4;
+function update4(){
+ $('#goal').textContent=stage4===8?'La clé de la cale est à toi !':stage4===7?'Ouvre le coffre.':stage4===0?'Reconstitue la carte.':stage4<4?'Repère les cases.':'Suis la boussole.';
+ $('#book b').textContent=stage4+'/8';$('#map4').classList.toggle('ready',stage4<7);$('#box4').classList.toggle('ready',stage4===7)
+}
+function meet4(){pane('Calico Jack Rackham','<p>« Le vent a déchiré ma carte de la Martinique ! Assemble les quatre morceaux. Avant chaque repérage et chaque trajet, résous deux calculs. Avec la boussole de Mary Read, suis ensuite trois chemins. Chaque arrivée te donnera un chiffre du coffre. »</p>'+btn('Continuer','play4()'),'La baie secrète')}
+function journal4(){pane('Carnet de bord','<div class="rows"><div>Carte assemblée <b>'+Math.min(1,stage4)+'/1</b></div><div>Repérage <b>'+Math.max(0,Math.min(3,stage4-1))+'/3</b></div><div>Chemins <b>'+digits4.length+'/3</b></div></div><p>Code du coffre　'+[0,1,2].map(i=>digits4[i]||'–').join('　')+'</p>'+btn('Continuer','play4()'),'Calico Jack')}
+$('#person4').onclick=$('#jack4').onclick=meet4;$('#map4').onclick=play4;$('#box4').onclick=()=>stage4<7?journal4():play4();
+function tile4(n,i){
+ return '<button aria-label="Morceau '+(i+1)+'" onclick="swap4('+i+')"><canvas width="512" height="768" data-part="'+n+'"></canvas></button>'
+}
+function paintParts(){
+ const source=$('#original4');
+ if(!source.naturalWidth){source.addEventListener('load',paintParts,{once:true});return}
+ document.querySelectorAll('#tiles4 canvas').forEach(tile=>{
+ let ctx=tile.getContext('2d'),n=Number(tile.dataset.part),w=source.naturalWidth/2,h=source.naturalHeight/2;
+ ctx.drawImage(source,(n%2)*w,Math.floor(n/2)*h,w,h,0,0,tile.width,tile.height)
+ })
+}
+function swap4(i){
+ let list=$('#tiles4').children;
+ if(sel4<0){sel4=i;list[i].classList.add('chosen');return}
+ ;[tiles4[sel4],tiles4[i]]=[tiles4[i],tiles4[sel4]];sel4=-1;
+ if(!tiles4.every((n,j)=>n===j))return play4();
+ stage4=1;step4=0;update4();tone(550);tone(825,.3,.16);
+ pane('Carte reconstituée !','<img id="wholeIsland" style="display:block;margin:auto;max-width:100%;height:auto;max-height:68dvh" alt="Carte complète de la Martinique">','Calico Jack');
+ const picture=$('#wholeIsland');
+ picture.onload=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+ if(D.open&&picture.isConnected&&stage4===1&&!$('#bay4').hidden)play4()
+ },2000)));
+ picture.src=art4;
+}
+function next4(title,msg){
+ stage4++;step4=0;update4();tone(550);tone(825,.3,.16);
+ pane(title,'<p>'+msg+'</p>'+btn(stage4===7?'Voir le coffre':'Continuer','play4()'),'Calico Jack ◆ Bravo !')
+}
+function target4(){return stage4<4?goals4[stage4-1]:ways4[stage4-4][step4+1]}
+function hint4(){
+ let s=$('#status4');
+ if(!stage4){let i=tiles4.findIndex((v,j)=>v!==j);s.textContent='Échange les morceaux '+(i+1)+' et '+(tiles4.indexOf(i)+1)+' en comptant de gauche à droite.';return}
+ let k=target4(),c=loc4(k);s.textContent='Colonne '+c[0]+', ligne '+c[1]+'.';$('#sq4_'+k).classList.add('focus4')
+}
+function pick4(n){
+ let k=target4();
+ if(n!==k){$('#status4').textContent=stage4<4?'Lis la lettre en haut et le nombre à gauche.':'Pars du disque vert. Avance d’une seule case.';tone(165,.15);return}
+ if(stage4<4){next4('Case '+loc4(k)+' trouvée !','Tu as repéré la colonne '+loc4(k)[0]+' et la ligne '+loc4(k)[1]+'.');return}
+ let path=ways4[stage4-4];step4++;
+ if(step4===path.length-1){digits4.push(+loc4(n)[1]);next4('Escale en '+loc4(n),'Le numéro de la ligne donne le chiffre <b>'+loc4(n)[1]+'</b>. Il est inscrit dans ton carnet.')}
+ else{tone(440+step4*50);play4()}
+}
+function play4(){
+ if(stage4>0&&stage4<7&&progressP<stage4*2){
+ let pos=progressP;
+ return numericP(stage4<4?'Repérage '+stage4:'Chemin '+(stage4-3),'Calico Jack ◆ Calcul '+(pos%2+1)+' sur 2',navP[pos],()=>{progressP++;play4()},()=>{})
+ }
+ if(stage4>=7)return chest4();
+ let board='',info='',path=ways4[stage4-4],title=!stage4?'La carte déchirée':path?'Chemin '+(stage4-3)+' sur 3':'Repérage '+stage4+' sur 3';
+ if(!stage4){sel4=-1;board='<div id="tiles4">'+tiles4.map(tile4).join('')+'</div>';info='<p>Touche deux morceaux pour les échanger. Retrouve ce modèle.</p><img id="tiny4" alt="Carte complète" src="'+art4+'">'}
+ else{
+ board='<img id="base4" src="'+art4+'" alt=""><div id="cells4"><span>↑</span>'+[...'ABCDE'].map(x=>'<span>'+x+'</span>').join('');
+ for(let i=0;i<25;i++){
+ if(!(i%5))board+='<span>'+(1+i/5)+'</span>';
+ let mark=stage4===2&&i===target4(),pos=path?path.indexOf(i):-1,here=pos===step4,trail=pos>=0&&pos<step4;
+ board+='<button id="sq4_'+i+'" aria-label="'+loc4(i)+'" class="'+(mark?'red4':here?'here4':trail?'route4':'')+'" '+(stage4===2?'disabled':'onclick="pick4('+i+')"')+'>'+(mark?'✕':here?'●':trail?'·':'')+'</button>'
+ }
+ board+='</div>';
+ if(path){
+ let dirs=path.slice(1).map((n,i)=>dir4[n-path[i]]);
+ info='<p>Départ en <b>'+loc4(path[0])+'</b>. Touche chaque case du trajet, une à la fois.</p><div id="steps4">'+dirs.map((d,i)=>'<b class="'+(i<step4?'passed4':i===step4?'next4':'')+'">'+d.slice(-1)+'</b>').join('')+'</div><p>Un pas vers '+(['Est','Ouest'].includes(dirs[step4].split(' ')[0])?'l’':'le ')+'<b>'+dirs[step4].toLowerCase()+'</b></p>';
+ }else if(stage4===2)info='<p>Où se trouve la croix rouge ?</p><div id="answer4">'+choices4.map(n=>btn(loc4(n),'pick4('+n+')','seaBtn')).join('')+'</div>';
+ else{let c=loc4(target4());info='<p>'+(stage4===1?'Touche la case <b>'+c+'</b>.':'Trouve la case à la rencontre de la colonne <b>'+c[0]+'</b> et de la ligne <b>'+c[1]+'</b>.')+'</p>'}
+ }
+ pane(title,'<div id="play4"><div id="board4">'+board+'</div><div id="tools4"><div class="kicker">Mission 4 ◆ Calico Jack</div><h3>'+title+'</h3>'+info+'<div role="status" id="status4"></div>'+btn('Indice','hint4()','secondary')+btn('Agrandir la carte','zoomRelief()','secondary')+'</div></div>','Mission 4');D.classList.add('mapopen');if(!stage4)paintParts()
+}
+function chest4(){
+ if(stage4===8)return end4();
+ pane('Le coffre de Jack','<p>Ton carnet indique <b>'+digits4.join(' · ')+'</b>. Compose le code avec les tonneaux.</p><div>'+locks4.map((n,i)=>btn(n,'turn4(this,'+i+')')).join(' ')+'</div><p id="msg4" role="status"></p>'+btn('Ouvrir','check4()'),'La baie secrète')
+}
+function turn4(el,i){el.textContent=locks4[i]=(locks4[i]+1)%10;tone(340,.05)}
+function check4(){if(locks4.join()!==digits4.join()){$('#msg4').textContent='Vérifie les trois chiffres dans l’ordre.';return}
+ stage4=8;update4();[392,494,587,784].forEach((n,i)=>tone(n,.4,.15*i));end4()}
+function end4(){pane('La clé de la cale','<div style="font-size:58px">🗝️</div><p>« Bravo, moussaillon ! Tu as retrouvé la clé de la cale de Barbe Noire. »</p>'+btn('Ouvrir la cale','enter5()')+btn('Rejouer','fresh4();enter4()')+btn('Revoir la baie','D.close()','secondary'),'Mission 4 réussie')}
+fresh4();enter4()
+function zoomRelief(){
+sel4=-1;
+pane('La Martinique','<div id="atlas"><img alt="La Martinique sur parchemin" src="'+art4+'"></div>'+btn('Retour au jeu','play4()')+btn('Zoom + / −','toggleRelief()','secondary'),'Carte de Calico Jack')
+}
+function toggleRelief(){document.querySelector('#atlas').classList.toggle('large')}
+;
+const back5=$('#back').onclick, names5=['Les sacs','La balance','Le coffre'],roll5=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let qs5,index5,errors5,first5,opts5;
+function reset5(){drawT();countT=scoreT=0;missT=false;
+ index5=first5=0;errors5=false;
+ let a=roll5(124,890),b=roll5(124,890),c=roll5(124,890),d=roll5(4,9),e=roll5(4,9),f=roll5(4,9);
+ qs5=[
+ ['Le sac troué','Jack avait '+a+' pièces. Il en perd 29. Combien lui en reste-t-il ?',a-29,'Retire 30 et ajoute 1.'],
+ ['Le sac de Mary','Mary a '+b+' pièces. Elle en gagne 38. Combien en a-t-elle ?',b+38,'Ajoute 40 et retire 2.'],
+ ['Le sac d’Anne','Anne a '+c+' pièces. Elle en gagne 19. Combien en a-t-elle ?',c+19,'Ajoute 20 et retire 1.'],
+ ['Les lingots','Chaque lingot pèse 10 grammes. Combien de grammes pèsent '+d+' lingots ?',10*d,'Compte de 10 en 10.'],
+ ['Les poids','Chaque poids pèse 4 grammes. Combien de poids faut-il pour obtenir '+4*e+' grammes ?',e,'Cherche le facteur manquant dans la table de 4.'],
+ ['Les bourses','Trois bourses identiques pèsent ensemble '+3*f+' grammes. Combien de grammes pèse une bourse ?',f,'Utilise la table de 3.'],
+ ...mix3([-19,28,39]).map((k,i)=>['Verrou '+(i+1),...mental2(k)])
+ ]
+}
+function submitP2(){
+ let input=$('#numberP2');
+ if(!/^\d{1,3}$/.test(input.value)){ $('#tip5').textContent='Écris un nombre avant de valider.';input.focus();return }
+ try5(input,Number(input.value))
+}
+function enter5(){
+ if(busy)return;D.close();$('#bay4').hidden=true;$('#to5').hidden=true;$('#hold5').hidden=false;
+ $('h1').textContent='La cale du galion';$('header .kicker').textContent='Mission 5 ◆ CE2 · Période 2';
+ $('#back').textContent='← Carte';$('#book').onclick=log5;$('#help').onclick=()=>index5===9?finish5():ask5(true);refresh5()
+}
+$('#back').onclick=()=>{if($('#hold5').hidden)return back5();$('#hold5').hidden=true;enter4()};
+$('#to5').onclick=enter5;
+function refresh5(){
+ document.querySelector("#hold5").style.setProperty('--station',['0%','44%','100%','100%'][Math.floor(index5/3)]);
+ $('#goal').textContent=['Fouille les sacs.','Examine la balance.','Déverrouille le coffre.','Trésor retrouvé !'][Math.floor(index5/3)];
+ $('#book b').textContent=index5+'/9';
+ document.querySelectorAll('#hold5 button').forEach((el,i)=>{el.classList.toggle('ready',i===Math.floor(index5/3));el.firstElementChild.textContent=(index5>=3*i+3?'✓ ':'')+names5[i];el.onclick=()=>index5===9?finish5():i===Math.floor(index5/3)?ask5():log5()})
+;refreshT()}
+const storiesT=[['Barbe Noire',348,39],['Anne Bonny',645,-19],['Jack',245,18],['Mary Read',547,-9],['Barbe Noire',276,29],['Anne Bonny',427,-29],['Jack',356,9],['Mary Read',683,-39],['Barbe Noire',472,38],['Anne Bonny',384,-9],['Jack',684,28],['Mary Read',503,-29]];
+let drawListT=[];
+function drawT(){
+ let groups=mix3([0,4,8]);
+ drawListT=mix3(groups.flatMap((base,i)=>{
+ let gain=base+(Math.random()<.5?0:2),loss=base+(Math.random()<.5?1:3);
+ return i<2?[gain,loss]:[Math.random()<.5?gain:loss]
+ }))
+}
+let countT=0,scoreT=0,missT=false;
+function refreshT(){
+ $('#book b').textContent=(index5+countT)+'/14';
+ if(index5===9&&countT<5){$('#goal').textContent='Ouvre le registre du coffre.';let chest=$('#hold5 button:last-child');chest.classList.add('ready');chest.querySelector('span').textContent='Registre'}
+}
+function log5(){
+ pane('Journal de bord','<div class="rows"><div>Calcul mental <b>'+index5+' / 9</b></div><div>Problèmes <b>'+countT+' / 5</b></div></div><p>Termine les deux parcours pour ouvrir le coffre.</p>'+btn(index5===9?'Calculs terminés':'Calcul mental','ask5()')+btn(countT===5?'Registre terminé':'Registre des pirates','storyT()')+(index5===9&&countT===5?btn('Voir le trésor','finish5()'):''),'Mission 5');
+ if(index5===9)$('#content .gold').disabled=true;if(countT===5)document.querySelectorAll('#content .gold')[1].disabled=true
+}
+function storyT(){
+ if(countT===5)return index5===9?finish5():log5();
+ let [name,a,d]=storiesT[drawListT[countT]],b=Math.abs(d),c=a+d,g=d>0,verb=g?'gagne':'perd',unknown=[2,0,1][Math.floor(drawListT[countT]/4)],values=[a,b,c],answer=values[unknown];
+ values[unknown]='?';
+ let text=unknown===2?'Au départ, '+name+' a '+a+' pièces d’or et en '+verb+' '+b+'. Combien de pièces possède ce pirate à la fin ?':unknown===0?name+' '+verb+' '+b+' pièces d’or. Après cette aventure, son trésor contient '+c+' pièces. Combien de pièces ce pirate avait-il au départ ?':name+' avait '+a+' pièces. Après une '+(g?'victoire':'défaite')+', il reste '+c+' pièces dans le coffre. Combien de pièces '+name+' a-t-il '+(g?'gagnées':'perdues')+' ?';
+ if(unknown===1)text=name+' avait '+a+' pièces. Le coffre en contient maintenant '+c+'. Combien de pièces ont été '+(g?'gagnées':'perdues')+' ?';
+ let pool=mix3(values.slice()),select=(id,arr,label)=>'<select id="'+id+'" aria-label="'+label+'"><option value="">…</option>'+arr.map(x=>'<option>'+x+'</option>').join('')+'</select>';
+ pane(name,'<form id="transT"><p>'+text+'</p><small>Place les deux nombres dans le schéma.<br><b>Le point d’interrogation (?) indique ce que tu cherches.</b></small><div class="diagramT">'+['Départ','Transformation','Fin'].map((l,i)=>'<label>'+l+select('slotT'+i,pool,l)+'</label>').join('')+'</div><div>Le pirate '+select('signT',['+ gagne','− perd'],'Gain ou perte')+'</div><div class="exprT">'+select('leftT',pool.filter(x=>x!=='?'),'Premier nombre')+select('opT',['+','−'],'Opération')+select('rightT',pool.filter(x=>x!=='?'),'Deuxième nombre')+' = <input inputmode="numeric" id="ansT" aria-label="Réponse en pièces" maxlength="3"></div><div role="status" id="feedbackT"></div><button class="gold">Valider</button><button type="button" class="secondary" id="hintT">Indice</button></form>','Registre ◆ '+(countT+1)+' sur 5');
+ let feedback=$('#feedbackT'),hint=['Remonte le temps. Annule le gain ou la perte.','Cherche l’écart entre les deux quantités.','Pars du premier nombre. Ajoute le gain ou retire la perte.'][unknown];
+ $('#hintT').onclick=()=>feedback.textContent=hint;
+ $('#transT').onsubmit=e=>{
+ e.preventDefault();let val=id=>$('#'+id).value,fail=msg=>{missT=true;feedback.textContent=msg;tone(170,.15)};
+ if(values.some((x,i)=>String(x)!==val('slotT'+i)))return fail('Au départ, que possède le pirate ? Place le ? sur ce que tu cherches.');
+ if(val('signT')!==(g?'+ gagne':'− perd'))return fail('Le trésor augmente-t-il ou diminue-t-il ?');
+ let x=+val('leftT'),y=+val('rightT'),op=val('opT');
+ if(!x||!y||x===y||!op||(op==='+'?x+y:x-y)!==answer)return fail(hint);
+ if(!/^\d+$/.test(val('ansT'))||+val('ansT')!==answer)return fail('Le schéma et le calcul sont justes. Recalcule '+x+' '+op+' '+y+'.');
+ if(!missT)scoreT++;missT=false;countT++;refresh5();tone(520);tone(780,.3,.15);
+ pane('Bien joué !','<p>'+x+' '+op+' '+y+' = '+answer+'</p><p>'+['Au départ, le pirate avait ','Le pirate a '+(g?'gagné ':'perdu '),'À la fin, le pirate possède '][unknown]+answer+' pièces d’or.</p>'+btn(countT<5?'Problème suivant':index5===9?'Ouvrir le coffre':'Retour aux calculs',countT<5?'storyT()':index5===9?'finish5()':'D.close()'),'Registre ◆ '+countT+' sur 5')
+ }
+}
+function ask5(help=false){
+ if(index5===9)return finish5();let q=qs5[index5];
+ pane(q[0],'<p>'+q[1]+'</p><form onsubmit="event.preventDefault();submitP2()"><input id="numberP2" aria-label="Ta réponse" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="?" required><button class="gold" type="submit">Valider</button></form><div id="tip5" role="status">'+(help?q[3]:'')+'</div>'+btn('Indice','hint5()','secondary'),names5[Math.floor(index5/3)]+' ◆ Énigme '+(index5%3+1)+' sur 3');$('#numberP2').focus()
+}
+function hint5(){$('#tip5').textContent=qs5[index5][3]}
+function try5(el,n){
+ let q=qs5[index5];if(n!==q[2]){errors5=true;el.select();tone(170,.15);hint5();return}
+ if(!errors5)first5++;errors5=false;index5++;refresh5();tone(520);tone(780,.28,.14);
+ if(index5===9)return countT===5?finish5():log5();
+ let checkpoint=index5%3===0;
+ pane(checkpoint?'Étape réussie !':'Bien joué !','<p>'+['','', '', 'Les sacs sont comptés. Passe à la balance.','','','La balance est équilibrée. Examine le coffre.','',''][index5]+'</p><p>Bonne réponse : <b>'+n+'</b></p>'+btn(checkpoint?'Revenir dans la cale':'Énigme suivante',checkpoint?'D.close()':'ask5()'),'Mission 5 ◆ '+index5+' sur 9')
+}
+function finish5(){if(countT<5)return storyT();
+ [392,494,588,784,988].forEach((n,i)=>tone(n,.35,i*.14));
+ pane('Le trésor de Barbe Noire','<img id="prize5" alt="Le coffre rempli de pièces d’or" src="'+$('#loot5').src+'"><p>Les 14 énigmes sont résolues ! Le trésor est à toi.</p><b>'+(first5+scoreT)+' sur 14 du premier coup</b>'+btn('Rejouer la mission','reset5();enter5()','secondary')+btn('Retour au ponton','dock5()'),'Mission 5 réussie')
+}
+function dock5(){D.close();for(let i=0;i<4;i++)$('#back').click()}
+reset5();enter5();dock5()
+;
+function fitBarrels(){
+ D.classList.remove('hasKegs','compactKegs');
+ D.querySelector('#kegs')?.remove();
+ const field=D.querySelector('input'),wheels=[...D.querySelectorAll('.wheels output,button[onclick^="turn4("]')];
+ if(!field&&!wheels.length)return;
+ const pad=document.createElement('div');pad.id='kegs';pad.setAttribute('role','group');pad.setAttribute('aria-label','Pavé numérique');
+ if(field){field.inputMode='none';field.setAttribute('enterkeyhint','done')}
+ else {
+  wheels.forEach((v,i)=>{v.onclick=()=>{pos=i;mark()};if(v.tagName==='BUTTON')v.removeAttribute('onclick')});
+ }
+ let pos=0;
+ function mark(){wheels.forEach((v,i)=>v.classList.toggle('editingKeg',i===pos))}
+ function key(n){
+  tone(n===null?175:270+n*14,.07);
+  if(field){
+   let a=field.selectionStart,b=field.selectionEnd;
+   if(n===null&&a===b)a=Math.max(0,a-1);
+   if(n!==null&&field.value.length-(b-a)>=3)return;
+   field.setRangeText(n===null?'':String(n),a,b,'end');field.focus({preventScroll:true});
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+  }else{
+   if(n===null)pos=Math.max(0,pos-1);else if(pos===wheels.length)pos=0;
+   let val=n??0;
+   if(wheels[0].tagName==='BUTTON'){locks4[pos]=val;wheels[pos].textContent=val;$('#msg4').textContent=''}
+   else{
+    let f=wheels[0].parentNode.querySelector('button').getAttribute('onclick');
+    (f.startsWith('turn(')?turn:f.startsWith('spin(')?spin:wheel3)(pos,val-Number(wheels[pos].textContent))
+   }
+   if(n!==null)pos++;mark()
+  }
+ }
+ for(let n of [1,2,3,4,5,6,7,8,9,0,null]){
+  let button=document.createElement('button');button.type='button';button.textContent=n===null?'⌫ Effacer':n;
+  button.onmousedown=e=>e.preventDefault();button.onclick=()=>key(n);pad.append(button)
+ }
+ D.append(pad);D.classList.add('hasKegs');if($('#transT')||wheels.length)D.classList.add('compactKegs');mark()
+}
+</script></body></html>
