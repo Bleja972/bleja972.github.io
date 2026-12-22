@@ -117,7 +117,7 @@ function tick(t){
  el.style.width=width+'px';el.style.height=width*2/3+'px';
  let x=(rev?1-a:a)*(W+width*2)-width,y=H*([.79,.25,.12,.65,.58,.9][j]+(a-.5)*[.19,-.27,.33,-.52,.62,-.48][j]);
  if(!home)y=j%2?H*.92:H*.09;
- place(el,x,y,ship?(rev?Math.PI+.12:.12):a*TAU*(j-1));el.style.opacity=home?'.88':'.64'
+ place(el,x,y,ship?(rev?Math.PI+.12:.12):a*TAU*(j-1));el.style.opacity='1'
  }
 }
 requestAnimationFrame(tick);
@@ -140,17 +140,22 @@ begin(tasks)}
 function begin(a){document.body.insertBefore(traffic,document.querySelector('.wrap'));tasks=a;i=0;history=[];$('menu').hidden=true;$('flight').hidden=false;sound('tap');render()}
 buttons.forEach(b=>b.onclick=()=>travel(b));
 const input=(j=0,label='Ta réponse')=>'<input type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="'+label+'" placeholder="?" data-index="'+j+'">';
-const big=t=>'<div class="big">'+t+'</div>';
+const big=t=>'<div class="big'+(typeof t==='number'?' rock':'')+'">'+t+'</div>';
 function numeric(t,h,answers,hint,why){
 return {t,h:h+(answers.length===1?input():''),hint,why,solution:answers.join(' · '),read(){
 let a=q('input');if(a.some(e=>!/^\d+$/.test(e.value.trim())))return null;
 let ok=true;a.forEach((e,j)=>{let hit=+e.value===answers[j];e.classList.toggle('exact',hit);e.classList.toggle('miss',!hit);ok=ok&&hit});return ok}}}
 function choose(t,h,choices,correct,hint,why){
-let value;return {t,h:h+'<div class="pick">'+choices.map((x,j)=>'<button data-pick="'+j+'" aria-pressed="false">'+x+'</button>').join('')+'</div>',hint,why,solution:correct,setup(){value=undefined;q('[data-pick]').forEach((b,j)=>b.onclick=()=>{value=choices[j];q('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sound('tap')})},read:()=>value===undefined?null:value===correct}}
+let value;return {t,h:h+'<div class="pick">'+choices.map((x,j)=>'<button class="'+(typeof x==='number'?'rock':'words')+'" data-pick="'+j+'" aria-pressed="false">'+x+'</button>').join('')+'</div>',hint,why,solution:correct,setup(){value=undefined;q('[data-pick]').forEach((b,j)=>b.onclick=()=>{value=choices[j];q('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sound('tap')})},read:()=>value===undefined?null:value===correct}}
+function crystal(j){
+ const cols=j===0?10:1,rows=j===2?1:10,w=cols*14,h=rows*14;
+ const cells=list(rows,y=>list(cols,x=>'<g transform="translate('+14*x+' '+14*y+')"><path d="M1 3L3 1H12L13 2V11L11 13H2L1 12Z" fill="currentColor"/><path d="M2 10V3L4 2H12L10 4H4Z" fill="#efffff" opacity=".8"/><path d="M2 12H11L12 11V4L9 9Z" fill="#051d34" opacity=".5"/><path d="M5 6H9V8H5Z" fill="white" opacity=".6"/></g>').join('')).join('');
+ return '<svg aria-hidden="true" viewBox="0 0 '+(w+5)+' '+(h+5)+'"><path d="M0 5L5 0H'+(w+5)+'L'+w+' 5Z" fill="currentColor"/><path d="M'+w+' 5L'+(w+5)+' 0V'+h+'L'+w+' '+(h+5)+'Z" fill="currentColor" opacity=".56"/><g transform="translate(0 5)"><rect width="'+w+'" height="'+h+'" fill="#071325"/>'+cells+'</g></svg>'
+}
 function exercise({n,k,value:v}){
 if(n===1){
 let num=pick([rnd(1,6)*100+rnd(1,9),rnd(11,69)*10,rnd(121,699),rnd(301,799)]);
-let parts=digits(num),blocks=mix(parts.flatMap((count,j)=>list(count,()=>'<button class="block t'+j+'" aria-label="'+['Plaque de 100','Barre de 10','Cube unité'][j]+'" aria-pressed="false"></button>')));
+let parts=digits(num),blocks=mix(parts.flatMap((count,j)=>list(count,()=>'<button class="block t'+j+'" aria-label="'+['Plaque de 100','Barre de 10','Cube unité'][j]+'" aria-pressed="false">'+crystal(j)+'</button>')));
 let x=numeric('Combien y a-t-il en tout ?', '<div class="material">'+blocks.join('')+'</div><p>Touche les pièces déjà comptées pour les marquer.</p>',[num],'Une plaque vaut 100, une barre vaut 10 et un cube vaut 1.',grid(num)+' = '+num);
 x.setup=()=>q('.block').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));sound('tap')});return x
 }
@@ -161,7 +166,7 @@ return choose('Clique sur le plus grand nombre.','',mix([a,b]),correct,'Compare 
 }
 if(n===3){
 let asc=k%2===0,base=rnd(1,8)*100,nums=mix([base+9,base+90,base+19,base+91,base+100]),target=[...nums].sort((a,b)=>asc?a-b:b-a),order=[];
-return {t:'Range du '+(asc?'plus petit au plus grand.':'plus grand au plus petit.'),h:'<div class="pick">'+nums.map(x=>'<button data-num="'+x+'">'+x+'</button>').join('')+'</div><div id="docks"></div><button id="undo">Annuler le dernier choix</button>',setup(){order.length=0;let draw=()=>{$('docks').innerHTML=target.map((_,j)=>'<b>'+ (order[j]??'·')+'</b>').join(asc?' ‹ ':' › ');q('[data-num]').forEach(b=>b.disabled=order.includes(+b.dataset.num))};q('[data-num]').forEach(b=>b.onclick=()=>{order.push(+b.dataset.num);draw();sound('tap')});$('undo').onclick=()=>{order.pop();draw()};draw()},read:()=>order.length<5?null:order.join()===target.join(),hint:'Commence par '+target[0]+'. Regarde ensuite les dizaines des nombres restants.',solution:target.join(asc?' < ':' > '),why:'À centaines égales, compare les dizaines, puis les unités.'}
+return {t:'Range du '+(asc?'plus petit au plus grand.':'plus grand au plus petit.'),h:'<div class="pick">'+nums.map(x=>'<button class="rock" data-num="'+x+'">'+x+'</button>').join('')+'</div><div id="docks"></div><button id="undo">Annuler le dernier choix</button>',setup(){order.length=0;let draw=()=>{$('docks').innerHTML=target.map((_,j)=>'<b>'+ (order[j]??'·')+'</b>').join(asc?' ‹ ':' › ');q('[data-num]').forEach(b=>b.disabled=order.includes(+b.dataset.num))};q('[data-num]').forEach(b=>b.onclick=()=>{order.push(+b.dataset.num);draw();sound('tap')});$('undo').onclick=()=>{order.pop();draw()};draw()},read:()=>order.length<5?null:order.join()===target.join(),hint:'Commence par '+target[0]+'. Regarde ensuite les dizaines des nombres restants.',solution:target.join(asc?' < ':' > '),why:'À centaines égales, compare les dizaines, puis les unités.'}
 }
 if(n===4){
 if(k%2===0)return numeric('Écris ce nombre en chiffres.',big(fr(v)),[v],'Repère les centaines. Si une colonne est vide, écris 0.',grid(v));

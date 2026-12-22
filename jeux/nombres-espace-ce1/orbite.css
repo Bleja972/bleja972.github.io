@@ -47,3 +47,52 @@ body.orbit .wrap{position:relative;z-index:1}
 #bridge button span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#bridge button canvas,#bridge button span{transition:none}}
+
+/* Atelier orbital */
+#flight #deck{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:clamp(10px,2.4vw,27px)}
+#flight{text-shadow:0 2px 4px #000,0 0 9px #000}
+#flight #task,#brief,#flight .big,#exercise p,#flight #notice{color:#fff;text-shadow:0 2px 4px #000,0 0 10px #000}
+#flight #notice.success{color:#95ffbb}
+#flight #notice:is(.review,.clue){color:#ffe49e}
+#traffic,#traffic i{opacity:1!important;mix-blend-mode:normal;filter:none}
+#flight #exercise .material{gap:15px 12px;background:none;padding:12px 0}
+#flight #exercise .material button.block{
+ --cell:clamp(9px,1vw,12px);color:#4adaff;background:transparent!important;
+ width:calc(var(--cell)*10.36);height:calc(var(--cell)*10.36);padding:0;border:none;box-shadow:none;border-radius:0;outline:none;
+ filter:drop-shadow(0 0 4px currentColor);transition:transform .16s,filter .16s;opacity:1
+}
+#flight .material svg{display:block;width:100%;height:100%;pointer-events:none}
+#flight #exercise .material button.t1{width:calc(var(--cell)*1.36);color:#ffac42}
+#flight #exercise .material button.t2{width:calc(var(--cell)*1.36);height:calc(var(--cell)*1.36);color:#66ff9a}
+#flight #exercise .material button.block:is(:hover,:focus-visible){transform:translateY(-3px);filter:drop-shadow(0 0 7px currentColor) brightness(1.25)}
+#flight #exercise .material button.block[aria-pressed=true]{filter:grayscale(.95) brightness(.77);opacity:1;outline:none}
+#flight #exercise .material button.block[aria-pressed=true]::before{content:'✓';position:absolute;z-index:2;top:-9px;right:-6px;background:#fff;color:black;border-radius:50%;font:900 14px/19px system-ui;width:19px;height:19px}
+#flight #exercise :is(.rock,input,.track b,#docks b),#flight #exercise .pick button.rock:is(:hover,:focus-visible,[aria-pressed]){
+ background:radial-gradient(ellipse 42% 34% at center,#07080ae6,transparent),url(meteorite.webp) center/100% 100% no-repeat!important;
+ border:0!important;outline:none!important;box-shadow:none!important;border-radius:0!important;
+ color:#fff8bb;font-weight:800;text-align:center;text-shadow:0 2px 3px black,0 0 7px #000;line-height:1.15;
+ padding:0!important;min-width:0;aspect-ratio:1.35;min-height:0;
+ filter:drop-shadow(0 4px 5px #000);transition:filter .15s,transform .15s
+}
+#flight #exercise :is(b.rock,div.rock,.track b,#docks b){display:grid;place-items:center}
+#flight #exercise :is(input,.rock.big){width:clamp(128px,16vw,180px);margin:6px auto;display:inline-grid;vertical-align:middle;font-size:clamp(28px,3vw,39px)}
+#flight #exercise input{display:inline-block;caret-color:#fff;cursor:text;color:#c5f9ff;filter:drop-shadow(0 0 4px #49dfff)}
+#flight #exercise input::placeholder{color:#bbf6ff;opacity:1}
+#flight #exercise .track{gap:4px}
+#flight #exercise .track :is(input,b),#flight #exercise .columns input{width:100%;font-size:clamp(18px,2vw,25px)}
+#flight #exercise .columns input{display:block;margin:6px auto;width:min(100%,140px)}
+#flight #exercise .pick button.rock[data-pick]{width:min(39vw,238px);font-size:clamp(28px,4vw,54px)}
+#flight #exercise .pick button.rock[data-num]{width:17%;font-size:clamp(16px,2.5vw,30px)}
+#flight #exercise #docks{gap:3px;font-size:16px}
+#flight #exercise #docks b{width:14%;font-size:clamp(15px,2vw,25px);color:#c5f9ff}
+#flight #exercise .pick button.rock:not(:disabled):is(:hover,:focus-visible),#flight #exercise input:focus{filter:drop-shadow(0 0 8px #48dfff) brightness(1.16);transform:scale(1.04)}
+#flight #exercise .pick button.rock[aria-pressed=true],#flight #exercise input.exact{color:#9fffc1;filter:drop-shadow(0 0 10px #48ff97) brightness(1.12)}
+#flight #exercise input.miss{color:#ffbaa8;filter:drop-shadow(0 0 6px #ff6845)}
+@media(max-width:540px){
+#flight #exercise .pick:has([data-num]){gap:2px}
+#flight #exercise .pick button.rock[data-num]{width:19%;font-size:clamp(14px,4.2vw,20px)}
+#flight #exercise #docks{gap:1px}
+#flight #exercise #docks b{width:16%;font-size:14px}
+#flight #exercise .track :is(input,b){font-size:clamp(16px,4.6vw,22px)}
+#flight #exercise .material button.block{--cell:8px}
+}
