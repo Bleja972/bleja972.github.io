@@ -24,12 +24,12 @@ button:disabled{cursor:default;opacity:.6}</style>
 <div class="header">
 <div class="brand">基础口算 · 二年级 · 第1期</div>
 <h1>凑十加法</h1>
-<p class="intro">使用 10 作为垫脚石 添加两个数字。</p>
+<p class="intro">先凑成10，再算出两个数的和。</p>
 <div class="home-tags"><span>15道题</span><span>每组5题，共3组</span><span>3分钟</span></div>
-<div class="example"><span class="example-label">帮助您理解的示例</span><span class="example-math">8 + 5 = 8 + 2 + 3 = 13</span><p>先加上8到10,再加其余3。</p></div>
+<div class="example"><span class="example-label">帮助您理解的示例</span><span class="example-math">8 + 5 = 8 + 2 + 3 = 13</span><p>先算8加2等于10，再加剩下的3。</p></div>
 <h2>玩法</h2>
-<ol class="steps"><li>写出对所显示的五种计算的答复。</li><li>下一组自动出现 。您也可以按 Enter 键检查第五个答案。</li><li>点击“ 检查” 结束游戏, 并看到您在15分中的得分以及您的成功百分比 。</li></ol>
-<div class="note">计时器从你第一个回答开始总共15项未回答的计算计数。</div>
+<ol class="steps"><li>填出这5道题的得数。</li><li>完成后自动进入下一组，也可以按回车键检查第5题。</li><li>点击“检查答案”结束练习，查看得分和正确率。满分15分。</li></ol>
+<div class="note">输入第一个答案后开始计时。共15题，未答的题不得分。</div>
 <div class="menu" id="skillsMenu"><button class="skill" data-skill="6"><strong>开始游戏</strong></button></div>
 </div>
 </section>
@@ -42,7 +42,7 @@ button:disabled{cursor:default;opacity:.6}</style>
 </section>
 </div>
 <script>
-const SKILLS={"6": {"title": "以桥接10加"}};
+const SKILLS={"6": {"title": "凑十法"}};
 let currentSkill=null,exercises=[],answers=[],currentBatch=0,started=false,ended=false,remaining=180,timerId=null,fifthAnswerTimer=null,fifthSecondsLeft=0;
 const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),gameTitle=document.getElementById('gameTitle'),grid=document.getElementById('calcGrid'),timerEl=document.getElementById('timer'),scoreBadge=document.getElementById('scoreBadge'),result=document.getElementById('result');
 function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}function choice(a){return a[Math.floor(Math.random()*a.length)]}function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function keyOf(e){return e.text+'='+e.answer}

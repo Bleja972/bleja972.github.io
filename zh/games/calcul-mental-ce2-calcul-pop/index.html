@@ -86,7 +86,7 @@ dialog{border:1px solid #dfe2d1;background:var(--white);color:var(--ink);border-
 <script>
 (function(root){
  "use strict";
- const families={addition:{name:'Addition',icon:'+',color:'peach'},subtraction:{name:'Subtraction',icon:'−',color:'pink'},multiplication:{name:'Multiplication',icon:'×',color:'lavender'},double:{name:'Doubles & halves',icon:'½',color:'mint'},mix:{name:'Mixed',icon:'✦',color:'yellow'}};
+ const families={addition:{name:'加法',icon:'+',color:'peach'},subtraction:{name:'减法',icon:'−',color:'pink'},multiplication:{name:'乘法',icon:'×',color:'lavender'},double:{name:'两倍与一半',icon:'½',color:'mint'},mix:{name:'综合练习',icon:'✦',color:'yellow'}};
  const missions=[
   {id:'add-tables',family:'addition',title:"基础加法",detail:"算出和或填出缺少的加数。",type:'add',stage:1},
   {id:'next-ten',family:'addition',title:"凑成整十数",detail:"再加几就到下一个整十数？",type:'complement',stage:1},
@@ -125,7 +125,7 @@ dialog{border:1px solid #dfe2d1;background:var(--white);color:var(--ink);border-
  }
  function makeQuestion(mission){
   const m=typeof mission==='string'?missions.find(x=>x.id===mission):mission;
-  if(!m)throw Error("特派团脑蛋白质");
+  if(!m)throw Error("找不到这项任务");
   if(m.types)return {...makeQuestion(pick(m.types)),missionId:m.id};
   const f=fmt;let q,a,b,v,t,shape;
   switch(m.type){
@@ -141,8 +141,8 @@ dialog{border:1px solid #dfe2d1;background:var(--white);color:var(--ink);border-
    case 'quarter':a=25;b=int(1,4);v=a*b;q=equation(a,'×',b,v,pick(['result','b']));q.hint="每次加25：25、50、75、100。4个25是100。";break;
    case "four":a=int(11,79);q=equation(a,'×',4,a*4);q.hint="乘4就是连续乘两次2。";break;
    case "tens":a=int(1,9);b=int(1,9)*10;v=a*b;q=equation(a,'×',b,v,pick(['result','result','a','b']));q.hint="先乘十位上的数，再把结果乘10。";break;
-   case "sixty":a=pick([2,3,4,5,6,10,12,15,20,30]);b=60/a;q=equation(a,'×',b,60,pick(['a','b','result']));q.hint="想象一对乘以60:2和30,3和20,4和15,5和12,6和10。";break;
-   default:throw Error("Inconnu 类型");
+   case "sixty":a=pick([2,3,4,5,6,10,12,15,20,30]);b=60/a;q=equation(a,'×',b,60,pick(['a','b','result']));q.hint="想想哪两个数相乘等于60，例如2和30，3和20，4和15，5和12，6和10。";break;
+   default:throw Error("未知题型");
   }
   return {...q,missionId:m.id};
  }

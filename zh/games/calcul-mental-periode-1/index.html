@@ -27,10 +27,10 @@
 <button class="skill" data-skill="1"><strong><span class="num">1</span>求一个数的两倍</strong><span>练习两个相同的数相加。</span></button>
 <button class="skill" data-skill="2"><strong><span class="num">2</span>相邻两数相加</strong><span>用加倍的方法计算相邻两数的和。</span></button>
 <button class="skill" data-skill="3"><strong><span class="num">3</span>凑十</strong><span>找出与已知数相加等于10的数。</span></button>
-<button class="skill" data-skill="4"><strong><span class="num">4</span>整十数加减法</strong><span>从一个数字中添加或减去整数 10。</span></button>
-<button class="skill" data-skill="5"><strong><span class="num">5</span>低于10的总数</strong><span>计算或查找缺失的数字。</span></button>
+<button class="skill" data-skill="4"><strong><span class="num">4</span>整十数加减法</strong><span>给一个数加上或减去整十数。</span></button>
+<button class="skill" data-skill="5"><strong><span class="num">5</span>和小于10的加法</strong><span>计算或查找缺失的数字。</span></button>
 <button class="skill" data-skill="6"><strong><span class="num">6</span>凑十法</strong><span>先凑成10，再加剩下的数。</span></button>
-<button class="skill" data-skill="7"><strong><span class="num">7</span>减去10</strong><span>计算10减去一个数字。</span></button>
+<button class="skill" data-skill="7"><strong><span class="num">7</span>从10中减去一个数</strong><span>练习10减几。</span></button>
 </div>
 </section>
 <section id="gamePage" class="game hidden">
@@ -42,7 +42,7 @@
 </section>
 </div>
 <script>
-const SKILLS={1:{title:"求一个数的两倍"},2:{title:"相邻两数相加"},3:{title:"凑十"},4:{title:"添加或减去 10"},5:{title:"低于10的总数"},6:{title:"以桥接10加"},7:{title:"减去10"}};
+const SKILLS={1:{title:"求一个数的两倍"},2:{title:"相邻两数相加"},3:{title:"凑十"},4:{title:"整十数加减法"},5:{title:"和小于10的加法"},6:{title:"凑十法"},7:{title:"10减几"}};
 let currentSkill=null,exercises=[],answers=[],currentBatch=0,started=false,ended=false,remaining=180,timerId=null,fifthAnswerTimer=null,fifthSecondsLeft=0;
 const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),gameTitle=document.getElementById('gameTitle'),grid=document.getElementById('calcGrid'),timerEl=document.getElementById('timer'),scoreBadge=document.getElementById('scoreBadge'),result=document.getElementById('result');
 function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}function choice(a){return a[Math.floor(Math.random()*a.length)]}function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function keyOf(e){return e.text+'='+e.answer}
