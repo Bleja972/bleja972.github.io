@@ -45,6 +45,21 @@ const fallbacks=[
 ];
 function tail(s){return s.replace(/chiffres/g,'位数字').replace(/sans zéro/g,'不含零').replace(/Nombres jusqu’à/g,'数字不超过').replace(/De (\d+) en (\d+)/g,(_,a,b)=>'每次加'+b).replace(/défis/g,'题')}
 Object.assign(dict,{"Les crabes du Tombolo":"沙洲上的螃蟹","Quels crabes vont traverser ?":"哪些螃蟹能通过？","Affichage du jeu":"游戏显示","Retour aux jeux":"返回游戏列表","Retour au catalogue":"返回游戏目录","Jeux de numération":"数与数位游戏","NUMÉRATION":"数与数位","Créer des fiches d’entraînement à imprimer":"制作可打印的练习单","Préparez des séries de droites graduées et d’encadrements adaptées au niveau de l’élève.":"根据学生的水平，编制数轴和确定数的范围的练习。","Son activé":"声音已开启","Son désactivé":"声音已关闭","Plein écran":"全屏","Pause":"暂停","Scores":"得分"});
+Object.assign(dict,{"📄 PDF à imprimer":"📄 打印练习 PDF","PDF à imprimer":"打印练习 PDF","Choisir le bond":"选择每次跳多远","Grille du labyrinthe":"迷宫方格图","départ":"起点","arrivée":"终点","‹ Jeux CE1":"‹ 二年级游戏","Les crabes du":"螃蟹过","Tombolo":"沙洲","← Jeux de numération":"← 数与数位游戏","NUMÉRATION · CP, CE1 ET CE2":"数与数位 · 一至三年级","Choisir la classe":"选择年级","Choisir le pas":"选择每格的间隔","Classement":"排行榜","Popeye, le funambule : fiches à imprimer":"大力水手走钢丝：打印练习单","Exercices de mathématiques sur papier":"纸笔数学练习","Retrouve des exercices sur cette compétence dans le":"更多相关练习请看","cahier de mathématiques CE1 à imprimer":"二年级数学练习册（法语版）","Générateur de droites graduées":"数轴生成器","Encadrement des nombres":"确定数的范围","Tous les générateurs de fiches pédagogiques":"所有练习单生成器","Exercices PDF du jeu":"本游戏的 PDF 练习单","Au CP, le pas de 100 n’est pas disponible : il dépasse la plage de 10 à 100.":"一年级的数轴范围是10到100，不能选择每格100。"});
+patterns.unshift(
+[/^Ajoute (\d+) à chaque bond\. Déplace-toi horizontalement ou verticalement, jamais en diagonale\.$/,'每跳一次加$1。只能横着或竖着跳，不能斜着跳。'],
+[/^(\d+) départ$/,'$1 起点'],[/^(\d+) arrivée$/,'$1 终点'],
+[/^(\d+) traversées · Trouve (\d+) crabes à chaque fois\.$/,'共$1轮，每轮找出$2只螃蟹。'],
+[/^Aide Popeye à rejoindre Olive\s*: trouve le (?:nombre|数字) pointé par la flèche\.$/,'找出箭头所指的数，帮大力水手找到奥莉薇。'],
+[/^Quel (?:nombre|数字) indique la flèche\s*\?$/,'箭头指向哪个数？'],
+[/^Ligne (\d+) \/ (\d+)$/,'数轴 $1 / $2'],[/^Pas de (\d+)$/,'每格$1'],
+[/^Ligne de (\d+) à (\d+), par pas de (\d+)\. La flèche indique la graduation numéro (\d+) en comptant celle du départ\.$/,'数轴从$1到$2，每格$3。把起点算作第1个刻度，箭头指向第$4个刻度。'],
+[/^Tableau des scores · (CP|CE1|CE2) · de (\d+) en \d+$/,(_,g,n)=>({CP:'一年级',CE1:'二年级',CE2:'三年级'})[g]+'排行榜 · 每格'+n],
+[/^Les 10 meilleurs scores de ce (?:niveau|关卡) sur ce navigateur\. À égalité, le plus rapide passe devant\.$/,'本浏览器中这一关的前10名。同分时，用时短的排在前面。'],
+[/^Aucun (?:score|分数) enregistré pour ce (?:niveau|关卡)\.$/,'这一关还没有成绩。'],
+[/^(\d+) fiches au choix$/,'可选$1份练习单'],
+[/^CE1 · (\d+) exercices · pas indiqués · PDF$/,'二年级 · $1道题 · 已知每格间隔 · PDF'],
+[/^CE1 · (\d+) exercices · pas à deviner · PDF$/,'二年级 · $1道题 · 推算每格间隔 · PDF']);
 function translate(value){
  if(!value||!value.trim())return value;
  const pre=(value.match(/^\s*/)||[''])[0],post=(value.match(/\s*$/)||[''])[0],v=value.trim();
