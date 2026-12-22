@@ -1,15 +1,391 @@
 <!doctype html><html lang="zh-Hans" translate="no" class="notranslate"><head><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i] instanceof Node?arguments[i]:document.createTextNode(String(arguments[i])));};}if(!String.prototype.replaceAll){String.prototype.replaceAll=function(a,b){if(a instanceof RegExp){if(!a.global)throw new TypeError('Expected global RegExp');return this.replace(a,b);}return this.split(String(a)).join(b);};}</script>
-<meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><link rel="preload" as="image" href="/assets/bulles-duo/recif-hd.webp"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06536c">
 <title>数字小鱼｜整数变化与十进制数位练习｜小学二年级、三年级数学</title>
 <meta name="description" content="在珊瑚礁中完成数字小鱼的计算挑战，练习加减1、10和100，巩固数感和心算能力。">
-<link rel="stylesheet" href="/jeux/poissons-des-nombres-corail/recif.css?v=20261205-corail"><link rel="canonical" href="https://bleja972.github.io/zh/games/les-poissons-des-nombres/">
+<style>*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif;color:#fff}
+body{min-height:100vh;min-height:100dvh;background:#07576a url("/assets/bulles-corail/recif.webp") center center/cover fixed no-repeat;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;clip:rect(0 0 0 0);overflow:hidden;white-space:nowrap}
+.game{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:clamp(10px,2vw,24px);position:relative;isolation:isolate}
+.game::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#003d5317,#062b4525 60%,#002b421c);pointer-events:none;z-index:-1}
+/* Bannière pleine largeur : pas de limite en vh qui la rétrécissait à 600 px.
+   Aucune coupe des bords : le titre 3D reste entier. */
+.game-banner{width:min(100%,1120px);margin:0 auto clamp(12px,2vw,22px);flex:none;display:flex;justify-content:center;position:relative;z-index:1}
+.game-banner img{display:block;width:100%;height:auto;object-fit:contain;border-radius:15px;border:1px solid #d9fbff8c;box-shadow:0 8px 24px #001c325b;background:transparent}
+@media(max-width:600px){.game-banner{width:min(100%,390px);margin-bottom:8px}.game-banner img{border-radius:10px}}
+@media(orientation:landscape) and (max-height:540px){.game-banner{width:min(100%,560px)}}
+#exercise{width:100%;max-width:1280px;margin:0 auto}
+.fish-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:clamp(7px,1.3vw,19px);padding:12px 1px 8px}
+.step{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.op{color:#fff4a8;font-weight:900;font-size:clamp(19px,2.9vw,32px);line-height:1.1;text-shadow:0 2px 9px #01354f,0 0 8px #003c52;min-height:33px}
+.step.first .op{visibility:hidden}
+.fish{position:relative;width:100%;max-width:220px;height:auto;aspect-ratio:210/150;display:grid;place-items:center;animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 10px #00233271)}
+.step:nth-child(2n) .fish{animation-delay:-1.3s;animation-duration:4s}
+.step:nth-child(3n) .fish{animation-delay:-2.5s;animation-duration:3s}
+@keyframes float{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.fish{background-image:url("/jeux/poissons-des-nombres-corail/poissons-realistes.webp?v=1");background-repeat:no-repeat;background-size:300% 200%;background-position:var(--fish-x,0%) var(--fish-y,0%)}
+.fish svg{display:none}
+.step.corrected .value input{background:#ffe2d9ef;border:4px solid #c83324;color:#5b1710;box-shadow:0 0 0 3px #f65d5280,0 2px 8px #00314e61}
+.step.good .value input{background:#d0ffe5f5;border:4px solid #168e53;box-shadow:0 0 0 3px #3de29566,0 2px 8px #00314e61}
+.answer-below{margin-top:6px;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 11px;border-radius:13px;border:1px solid #ddfff599;background:rgba(5,76,84,.24);color:#fff9c5;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:clamp(13px,1.7vw,19px);font-weight:900;text-shadow:0 1px 3px #002b26;box-shadow:0 3px 8px #002f392b}
+.answer-below[hidden]{display:none!important}
+.step.corrected .fish{filter:drop-shadow(0 9px 12px #803e2780)}
+.value{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding-left:16%;padding-bottom:5%;pointer-events:none}
+.value input,.value .start{pointer-events:auto;color:#082c37;font-size:clamp(17px,2.15vw,27px);font-weight:900;line-height:1;text-align:center;width:clamp(48px,53%,100px);height:clamp(39px,4vw,55px);border:2px solid #ffffffbe;border-radius:14px;background:#e8fffbcd;box-shadow:inset 0 1px 5px #ffffffab,0 2px 8px #00314e61;backdrop-filter:blur(3px)}
+.value .start{display:flex;align-items:center;justify-content:center}
+.value input:focus{background:#fff0b8f5}
+.step.good .value input{background:#b7ffdbf0;border:4px solid #0d9b63}
+.step.bad .value input{background:#ffe2d9ef;border:4px solid #c83324}
+.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(7px,2vw,16px);margin:clamp(12px,3vw,28px) auto 0;padding:12px;border-radius:21px;background:rgba(4,39,56,.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.action{min-height:50px;padding:10px clamp(11px,2vw,22px);color:#fff;font-weight:850;font-size:clamp(14px,1.65vw,18px);border:1px solid #e1ffff90;border-radius:15px;background:linear-gradient(150deg,#c6f8ff47,#07829b31);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 1px #ffffff80,0 4px 0 #01314775,0 7px 17px #001e3855;text-shadow:0 2px 3px #003447}
+.action:hover{background:rgba(153,249,235,.42)}
+.action:active{transform:translateY(3px);box-shadow:0 1px 2px #0034475c}
+.action:disabled{opacity:.5;cursor:default}
+.end{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:16px;padding:16px;background:rgba(3,40,61,.28);border-radius:20px;backdrop-filter:blur(5px);max-width:max-content;margin:auto}
+.final-numbers{font-size:clamp(28px,6vw,60px);font-weight:900;text-shadow:0 3px 7px #002737}
+.fizz{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.fizz i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid #ddffff6e;box-shadow:inset 0 2px 7px #c2ffff8c;animation:rise var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes rise{to{transform:translate(20px,-110vh);opacity:0}}
+@media(max-width:1030px){.fish-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:auto;row-gap:10px}.fish{max-width:225px}.value input,.value .start{font-size:25px}.op{font-size:29px}}
+@media(max-width:600px){body{background-attachment:scroll}.game{padding:7px 8px;justify-content:center}.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;max-width:440px}.fish{max-width:190px}.op{font-size:23px;min-height:27px}.value input,.value .start{font-size:clamp(18px,5vw,25px);height:45px;min-width:65px}.controls{gap:7px;padding:8px 3px;background:transparent;backdrop-filter:none;margin-top:10px}.action{flex:1 1 40%;min-height:47px;padding:9px 5px;font-size:14px}.fish-grid{padding:0}.game{padding-bottom:16px}}
+@media(max-width:355px){.fish{max-width:164px}.value input,.value .start{min-width:55px;height:42px}.action{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.fish-pdf-3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px 18px;border:2px solid #f6df79;border-bottom-color:#97600a;border-radius:14px;background:linear-gradient(180deg,#fff1a2 0%,#ffcf47 44%,#f69b18 100%);box-shadow:0 5px 0 #915411,0 9px 17px #001d3a8c,inset 0 2px 0 #fff8c9;color:#423005;text-decoration:none;text-shadow:0 1px 0 #fff1aa;font-weight:900;font-size:clamp(13px,1.7vw,17px);transition:transform .15s,box-shadow .15s;max-width:100%;text-align:center}.fish-pdf-3d:hover{transform:translateY(-2px);filter:brightness(1.07)}.fish-pdf-3d:active{transform:translateY(4px);box-shadow:0 1px 0 #915411,0 3px 6px #001d3a8c}.fish-pdf-3d:focus-visible{outline:3px solid white;outline-offset:4px}@media(max-width:600px){.fish-pdf-3d{width:100%;font-size:13px;padding:10px}}
+
+/* Keep the answer target stationary; preserve the floating fish artwork. */
+.fish,.step:nth-child(2n) .fish,.step:nth-child(3n) .fish{animation:none;background-image:none;filter:none}
+.fish::before{content:"";position:absolute;inset:0;background-image:url("/jeux/poissons-des-nombres-corail/poissons-realistes.webp?v=1");background-repeat:no-repeat;background-size:300% 200%;background-position:var(--fish-x,0%) var(--fish-y,0%);animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 10px #00233271);pointer-events:none}
+.step:nth-child(2n) .fish::before{animation-delay:-1.3s;animation-duration:4s}.step:nth-child(3n) .fish::before{animation-delay:-2.5s;animation-duration:3s}
+.step.corrected .fish::before{filter:drop-shadow(0 9px 12px #803e2780)}
+@media(prefers-reduced-motion:reduce){.fish::before{animation:none!important}}
+
+/* Charte Missions Calcul CM1 — préserver le récif et les poissons réalistes. */
+.action{--fish-neon:#24eaff;background:linear-gradient(155deg,#101827,#05070d);border:2px solid var(--fish-neon);color:#fff;box-shadow:0 4px #020409,0 0 10px var(--fish-neon);text-shadow:none}
+#clear{--fish-neon:#c68aff}#verify{--fish-neon:#ffe15c}#next,#restart{--fish-neon:#8cff54}#newGame{--fish-neon:#ff72cf}
+.action:hover:not(:disabled){background:#172035;filter:brightness(1.1)}
+.action:disabled{box-shadow:none}
+.fish-pdf-3d{background:linear-gradient(#2484db,#12488e);border:2px solid #78caff;color:#fff;text-shadow:none;box-shadow:0 4px #092b59,0 6px 12px #0006}
+</style><link rel="canonical" href="https://bleja972.github.io/zh/games/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/number-fish/">
 <link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/les-poissons-des-nombres/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/les-poissons-des-nombres/">
-<script defer src="/assets/export-calcul-ce1.js?v=4"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-<meta property="og:title" content="数字小鱼｜整数变化与十进制数位练习｜小学二年级、三年级数学"><meta property="og:locale" content="zh_CN"><link rel="stylesheet" href="/jeux/poissons-des-nombres-corail/lagon.css?v=3"><style>
+<script defer fetchpriority="low" src="/assets/export-calcul-ce1.js?v=4"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<meta property="og:title" content="数字小鱼｜整数变化与十进制数位练习｜小学二年级、三年级数学"><meta property="og:locale" content="zh_CN"><style>
+#reef-comparison-sharks-v3{position:relative;display:block;font:16px/1.45 Arial,sans-serif;color:#eaffff;background:#032e43;border-radius:22px;overflow:hidden;max-width:1024px;margin:auto}
+#reef-comparison-sharks-v3 *{box-sizing:border-box}
+#reef-comparison-sharks-v3 [hidden]{display:none!important}
+#reef-comparison-sharks-v3 button,#reef-comparison-sharks-v3 input{font:inherit}
+#reef-comparison-sharks-v3 button{cursor:pointer;touch-action:manipulation}
+#reef-comparison-sharks-v3 button:focus-visible,#reef-comparison-sharks-v3 input:focus-visible{outline:3px solid #ffdb74;outline-offset:3px}
+#reef-comparison-sharks-v3 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#06394e;flex-wrap:wrap}
+#reef-comparison-sharks-v3 .brand{font-size:23px;font-weight:700;letter-spacing:-.5px}
+#reef-comparison-sharks-v3 .stats{display:flex;gap:18px;align-items:center;font-variant-numeric:tabular-nums}
+#reef-comparison-sharks-v3 .stats span{display:block;font-size:12px;color:#b5e1e5}
+#reef-comparison-sharks-v3 .stats strong{font-size:19px}
+#reef-comparison-sharks-v3 .smallbtn{border:1px solid #7ab9c8;background:#0c4c61;color:#fff;border-radius:10px;padding:9px 14px}
+#reef-comparison-sharks-v3 .ocean{height:580px;position:relative;overflow:hidden;background:#08758d url('/assets/bulles-duo/recif-hd.webp') center/cover}
+#reef-comparison-sharks-v3 .water-shade{position:absolute;inset:0;background:linear-gradient(#003c4b00,#00273516 50%,#00253655);pointer-events:none}
+#reef-comparison-sharks-v3 .surface{position:absolute;top:36px;left:0;right:0;height:12px;background:linear-gradient(transparent,#d3ffffb0,transparent);box-shadow:0 0 20px #c5ffff88;pointer-events:none}
+#reef-comparison-sharks-v3 .surface-label{position:absolute;top:9px;left:16px;font-size:12px;color:#fff;text-shadow:0 2px 4px #00313d;letter-spacing:2px}
+#reef-comparison-sharks-v3 .mission{position:absolute;top:58px;left:50%;transform:translateX(-50%);padding:8px 20px;border-radius:30px;background:#033345dc;color:#fff;font-weight:700;white-space:nowrap;pointer-events:none;z-index:4}
+#reef-comparison-sharks-v3 .coral{position:absolute;bottom:-12px;width:29%;height:175px;object-fit:contain;object-position:bottom;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 5px 5px #001d2e66);z-index:2}
+#reef-comparison-sharks-v3 .coral.left{left:-3%}
+#reef-comparison-sharks-v3 .coral.right{right:-3%;animation-delay:-2s;animation-duration:6s;scale:-1 1}
+#reef-comparison-sharks-v3 .coral.mid{left:40%;width:20%;height:115px;animation-delay:-1s;opacity:.9}
+@keyframes sway{from{transform:rotate(-4deg) skewX(-2deg)}to{transform:rotate(4deg) skewX(2deg)}}
+#reef-comparison-sharks-v3 .bubble{position:absolute;top:0;left:0;width:72px;height:72px;border-radius:50%;border:1px solid #dcffffba;background:radial-gradient(ellipse at 27% 20%,#fff 0%,#fff9 3%,#fff0 12%),radial-gradient(ellipse at 73% 80%,#bcefff88,transparent 24%),radial-gradient(circle at 50% 47%,#a8e6f21a 34%,#9ae5ff44 65%,#f3ffff9c 76%,#62bedc33 83%);box-shadow:inset 3px 3px 8px #e3ffff99,inset -3px -4px 9px #7cdaf7bb,0 2px 7px #002d4e44;color:#fff;font-size:29px;font-weight:700;text-shadow:0 2px 4px #002b42,1px 0 2px #002b42,-1px 0 2px #002b42;padding:0;z-index:3;will-change:transform}
+#reef-comparison-sharks-v3 .bubble::after{content:'';position:absolute;left:15%;top:13%;width:29%;height:12%;border-radius:50%;background:#ffffffb0;transform:rotate(-38deg);filter:blur(1px)}
+#reef-comparison-sharks-v3 .bubble:active{scale:.92}
+#reef-comparison-sharks-v3 .bubble.wrong{border:3px solid #ff9d7d;background:#b12a3a99}
+#reef-comparison-sharks-v3 .burst{position:absolute;color:#fff1ad;font-weight:700;font-size:22px;pointer-events:none;z-index:7;animation:pop .7s ease-out forwards;text-shadow:0 2px 4px #002b42}
+@keyframes pop{to{translate:0 -40px;opacity:0}}
+#reef-comparison-sharks-v3 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#002f4266;z-index:10}
+#reef-comparison-sharks-v3 .panel{width:min(560px,100%);background:#043447f2;border:1px solid #8ad4df88;border-radius:22px;padding:28px;text-align:center;box-shadow:0 16px 45px #001b3266;max-height:100%;overflow:auto}
+#reef-comparison-sharks-v3 .panel h1{font-size:36px;margin:0 0 6px;letter-spacing:-1px}
+#reef-comparison-sharks-v3 .panel h2{font-size:27px;margin:0 0 10px}
+#reef-comparison-sharks-v3 .panel p{margin:10px 0;color:#d2eef0}
+#reef-comparison-sharks-v3 .eyebrow{color:#8fe1de;letter-spacing:3px;font-size:12px;margin-bottom:10px}
+#reef-comparison-sharks-v3 .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 16px}
+#reef-comparison-sharks-v3 .level{border:1px solid #92e7e3;border-radius:15px;padding:17px 10px;color:#032f43;background:linear-gradient(#b2ffed,#63d8cb);font-weight:700;box-shadow:0 4px 0 #248c99}
+#reef-comparison-sharks-v3 .level:nth-child(2){background:linear-gradient(#ffe7ae,#ffbe6d);border-color:#ffdfa4;box-shadow:0 4px 0 #b27637}
+#reef-comparison-sharks-v3 .level span{display:block;font-size:13px;font-weight:400;margin-bottom:5px}
+#reef-comparison-sharks-v3 .primary{background:#9bf4dc;color:#073e4b;border:0;border-radius:11px;padding:12px 22px;font-weight:700}
+#reef-comparison-sharks-v3 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#reef-comparison-sharks-v3 .help{font-size:14px}
+#reef-comparison-sharks-v3 .rule{padding:10px 0}
+#reef-comparison-sharks-v3 .feedback{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:8;color:#fff;font-weight:700;text-shadow:0 2px 4px #001b28;pointer-events:none;min-height:24px}
+#reef-comparison-sharks-v3 .scorebig{font-size:40px;font-weight:700;color:#b2ffed}
+#reef-comparison-sharks-v3 .save{display:flex;justify-content:center;gap:8px;margin:15px 0}
+#reef-comparison-sharks-v3 .save input{min-width:0;width:190px;border:1px solid #9ad7dd;border-radius:10px;padding:10px;color:#073849;background:white}
+#reef-comparison-sharks-v3 .ranktabs{display:flex;justify-content:center;gap:10px;margin:12px 0}
+#reef-comparison-sharks-v3 .ranktabs button[aria-pressed=true]{background:#9bf4dc;color:#073e4b}
+#reef-comparison-sharks-v3 .ranking{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+#reef-comparison-sharks-v3 .ranking th,#reef-comparison-sharks-v3 .ranking td{padding:7px 5px;border-bottom:1px solid #82b9c333}
+#reef-comparison-sharks-v3 .ranking th:last-child,#reef-comparison-sharks-v3 .ranking td:last-child{text-align:right}
+#reef-comparison-sharks-v3 .notice{font-size:12px!important;color:#a4cdd2!important}
+#reef-comparison-sharks-v3 .bottom{padding:9px 18px;font-size:12px;color:#b6dadd}
+#reef-comparison-sharks-v3 .paused .coral{animation-play-state:paused}
+@media(max-width:600px){#reef-comparison-sharks-v3 .bar{padding:12px;gap:9px}
+#reef-comparison-sharks-v3 .brand{font-size:19px}
+#reef-comparison-sharks-v3 .stats{gap:13px;width:100%;justify-content:space-between}
+#reef-comparison-sharks-v3 .stats strong{font-size:17px}
+#reef-comparison-sharks-v3 .ocean{height:530px}
+#reef-comparison-sharks-v3 .panel{padding:21px 16px}
+#reef-comparison-sharks-v3 .panel h1{font-size:30px}
+#reef-comparison-sharks-v3 .levels{gap:8px}
+#reef-comparison-sharks-v3 .bubble{width:66px;height:66px;font-size:27px}
+#reef-comparison-sharks-v3 .coral{width:40%;height:145px}
+#reef-comparison-sharks-v3 .coral.mid{display:none}
+#reef-comparison-sharks-v3 .mission{font-size:14px;padding:7px 12px}
+#reef-comparison-sharks-v3 .save{flex-wrap:wrap}
+}
+#reef-comparison-sharks-v3 .bar{position:absolute;bottom:12px;left:16px;right:16px;background:transparent;padding:0;z-index:6;pointer-events:none;text-shadow:0 2px 5px #002232}
+#reef-comparison-sharks-v3 .bar .brand{display:none}
+#reef-comparison-sharks-v3 .bar .stats{width:100%;justify-content:space-between;gap:10px}
+#reef-comparison-sharks-v3 .bar button{pointer-events:auto}
+#reef-comparison-sharks-v3 .stats span{color:#fff}
+#reef-comparison-sharks-v3 .mission{background:transparent;text-shadow:0 2px 5px #002232;padding:5px}
+#reef-comparison-sharks-v3 .bottom{display:none}
+#reef-comparison-sharks-v3 .feedback{bottom:78px}
+#reef-comparison-sharks-v3 .bubbles{position:absolute;inset:0;z-index:3;pointer-events:none}
+#reef-comparison-sharks-v3 .bubble{pointer-events:auto;user-select:none;-webkit-user-select:none}
+#reef-comparison-sharks-v3 .bubble::after{pointer-events:none}
+#reef-comparison-sharks-v3 .bubble:active{scale:1}
+#reef-comparison-sharks-v3 .pop-ring{position:absolute;width:72px;height:72px;border:3px solid #dfffff;border-radius:50%;pointer-events:none;z-index:7;animation:ringburst .45s ease-out forwards}
+#reef-comparison-sharks-v3 .pop-drop{position:absolute;width:7px;height:10px;border-radius:50%;background:#dcffff;box-shadow:0 0 5px #b1ffff;pointer-events:none;z-index:7;animation:droplet .45s ease-out forwards}
+@keyframes ringburst{from{transform:translate(-50%,-50%) scale(.85);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes droplet{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+@media(max-width:600px){#reef-comparison-sharks-v3 .bar{left:12px;right:12px;bottom:12px}
+#reef-comparison-sharks-v3 .bar .stats{font-size:13px}
+#reef-comparison-sharks-v3 .stats span{font-size:11px}
+#reef-comparison-sharks-v3 .stats strong{font-size:16px}
+}
+#reef-comparison-sharks-v3 :is([data-home],[data-end],[data-ranking]){background:transparent}
+#reef-comparison-sharks-v3 :is([data-home],[data-end],[data-ranking]) .panel{background:rgba(5,57,72,.27);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(223,255,255,.65);box-shadow:0 12px 40px #002a3540;text-shadow:0 2px 4px #00313dcc}
+#reef-comparison-sharks-v3 :is([data-home],[data-end],[data-ranking]) .panel p,#reef-comparison-sharks-v3 [data-home] .eyebrow{color:#fff}
+#reef-comparison-sharks-v3 :is([data-home],[data-end],[data-ranking]) .smallbtn{background:rgba(3,53,68,.4)}
+#reef-comparison-sharks-v3 [data-home] .level{text-shadow:none}
+#reef-comparison-sharks-v3 .levels{grid-template-columns:repeat(3,1fr)}
+#reef-comparison-sharks-v3 .level:nth-child(3){background:linear-gradient(#eadcff,#c3acff);border-color:#e0d0ff;box-shadow:0 4px 0 #79639e}
+#reef-comparison-sharks-v3 .bubble{font-size:27px}
+#reef-comparison-sharks-v3 .ranktabs{flex-wrap:wrap}
+@media(max-width:600px){#reef-comparison-sharks-v3 .levels{grid-template-columns:1fr;margin:14px 0}
+#reef-comparison-sharks-v3 .level{padding:9px 10px}
+#reef-comparison-sharks-v3 .level span{display:inline;margin-right:12px}
+#reef-comparison-sharks-v3 .panel h1{font-size:29px}
+#reef-comparison-sharks-v3 .bubble{font-size:25px}
+#reef-comparison-sharks-v3 .help{font-size:13px}
+}
+#reef-comparison-sharks-v3 .shark,#reef-comparison-sharks-v3 .manta{position:absolute;left:0;width:var(--swim-width);z-index:1;pointer-events:none;opacity:1;animation:reef-cross 24s linear infinite}
+#reef-comparison-sharks-v3 .shark{aspect-ratio:1100/367}
+#reef-comparison-sharks-v3 .manta{aspect-ratio:1000/499}
+#reef-comparison-sharks-v3 .shark-one{--swim-width:clamp(195px,33vw,390px);top:25%;animation-delay:-8s}
+#reef-comparison-sharks-v3 .shark-two{--swim-width:clamp(150px,25vw,285px);top:51%;animation-duration:31s;animation-direction:reverse;animation-delay:-15s}
+#reef-comparison-sharks-v3 .manta-one{--swim-width:clamp(170px,29vw,320px);top:9%;animation-duration:36s;animation-delay:-18s}
+#reef-comparison-sharks-v3 .manta-two{--swim-width:clamp(130px,23vw,245px);top:72%;animation-duration:40s;animation-direction:reverse;animation-delay:-14s}
+#reef-comparison-sharks-v3 .shark-fish,#reef-comparison-sharks-v3 .manta-fish{width:100%;height:100%;animation:reef-glide 4s ease-in-out infinite alternate}
+#reef-comparison-sharks-v3 .shark-two .shark-fish,#reef-comparison-sharks-v3 .manta-two .manta-fish{scale:-1 1}
+#reef-comparison-sharks-v3 .shark img,#reef-comparison-sharks-v3 .manta img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;pointer-events:none}
+#reef-comparison-sharks-v3 .manta img{transform-origin:50% 50%;animation:manta-wing 4s ease-in-out infinite alternate}
+@keyframes reef-cross{from{transform:translate3d(-105%,0,0)}to{transform:translate3d(102vw,0,0)}}
+@keyframes reef-glide{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(1.5deg)}}
+@keyframes manta-wing{from{transform:scaleY(.9) rotate(-2deg)}to{transform:scaleY(1.05) rotate(2deg)}}
+#reef-comparison-sharks-v3 .paused .shark,#reef-comparison-sharks-v3 .paused .manta,#reef-comparison-sharks-v3 .paused .shark-fish,#reef-comparison-sharks-v3 .paused .manta-fish,#reef-comparison-sharks-v3 .paused .manta img{animation-play-state:paused}
+@media(max-width:600px){#reef-comparison-sharks-v3 .ocean{height:600px}
+#reef-comparison-sharks-v3 [data-home] .panel{padding:18px 14px}
+}
+@media(prefers-reduced-motion:reduce){#reef-comparison-sharks-v3 .shark,#reef-comparison-sharks-v3 .manta,#reef-comparison-sharks-v3 .shark-fish,#reef-comparison-sharks-v3 .manta-fish,#reef-comparison-sharks-v3 .manta img{animation:none}
+#reef-comparison-sharks-v3 .shark-one{left:6%}
+#reef-comparison-sharks-v3 .shark-two{left:48%}
+#reef-comparison-sharks-v3 .manta-one{left:42%}
+#reef-comparison-sharks-v3 .manta-two{left:12%}
+}
+@media(prefers-reduced-motion:reduce){#reef-comparison-sharks-v3 .coral{animation:none}
+#reef-comparison-sharks-v3 .burst{animation:none}
+}
+#reef-comparison-sharks-v3{--bubble-size:84px;--bubble-gap:16px;max-width:none;width:100%;margin:0 auto}
+#reef-comparison-sharks-v3 .ocean{height:calc(100vh - 120px);height:calc(100dvh - 120px);min-height:320px}
+#reef-comparison-sharks-v3:is(:fullscreen,:-webkit-full-screen,.is-expanded){width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;background:#032e43}
+#reef-comparison-sharks-v3.is-expanded{position:fixed;inset:0;z-index:2147483647;height:100vh;height:100dvh}
+#reef-comparison-sharks-v3:is(:fullscreen,:-webkit-full-screen,.is-expanded) .ocean{height:100%;min-height:0}
+#reef-comparison-sharks-v3 .fullscreen-control{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:20;display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid #e3ffffb3;border-radius:12px;background:linear-gradient(145deg,#124d65ee,#032438ee);box-shadow:0 3px 12px #001c3d66;color:#fff;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation}
+#reef-comparison-sharks-v3 .fullscreen-control .fs-icon{font-size:23px;line-height:1}
+#reef-comparison-sharks-v3 .fullscreen-control:active{background:#1b6681}
+#reef-comparison-sharks-v3 .overlay{padding-top:56px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#reef-comparison-sharks-v3 .surface{top:43px}
+#reef-comparison-sharks-v3 .surface-label{top:12px}
+#reef-comparison-sharks-v3 .mission{top:59px}
+#reef-comparison-sharks-v3 .bar{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+#reef-comparison-sharks-v3 .bubble{width:var(--bubble-size);height:var(--bubble-size);font-size:clamp(23px,3.8vw,33px);font-weight:800;letter-spacing:-.8px;isolation:isolate;border:1px solid #d5faffc9;border-radius:50%;color:#fff;text-shadow:0 2px 3px #001b35,0 -1px 2px #001b35,1px 0 2px #001b35,-1px 0 2px #001b35;
+background:radial-gradient(ellipse at 29% 21%,#fff 0%,#fff9 3%,#fff0 9%),radial-gradient(ellipse at 76% 79%,#f7ffffa8 0%,#95efff45 7%,transparent 24%),radial-gradient(ellipse at 32% 28%,#f4fcff3b 0%,#b5ecff0a 28%,#00284024 60%,#01335036 70%,#45c8eb5c 78%,#e0ffffce 90%,#70c6e8aa 96%,#ffffffcc 100%);
+box-shadow:inset 2px 3px 3px #e4ffffa8,inset -3px -4px 5px #bdefff8f,inset 0 0 14px #9eeaff65,0 6px 12px #001b3e50;
+backdrop-filter:saturate(1.34) blur(.65px);-webkit-backdrop-filter:saturate(1.34) blur(.65px)}
+#reef-comparison-sharks-v3 .bubble::before{content:'';position:absolute;inset:2px;border-radius:50%;pointer-events:none;z-index:-1;background:conic-gradient(from 25deg,#f7ffffc4,#94eaff7b 16%,#c4b8ff65 26%,#ffd1f066 39%,#d1fffac0 55%,#94d8ffaa 72%,#eeffffcc 91%,#f7ffffc4);mask:radial-gradient(transparent 62%,#000 72%,#000 90%,transparent 100%);-webkit-mask:radial-gradient(transparent 62%,#000 72%,#000 90%,transparent 100%)}
+#reef-comparison-sharks-v3 .bubble::after{content:'';position:absolute;left:8%;top:8%;width:47%;height:37%;border-radius:55% 60% 48% 65%;transform:rotate(-35deg);background:radial-gradient(ellipse at 56% 17%,#fff 0%,#f4ffffed 8%,#d9ffff9e 24%,#fff0 61%);filter:none;opacity:.97;pointer-events:none}
+#reef-comparison-sharks-v3 .bubble.wrong{border:3px solid #ff9a84;background:radial-gradient(circle,#9e172c4a,#c62c4a9b 75%,#ffe4d5e0);box-shadow:inset 0 0 10px #ff9b8d,0 0 8px #ea3146}
+#reef-comparison-sharks-v3 .pop-ring{width:var(--bubble-size);height:var(--bubble-size)}
+@media(max-width:600px){#reef-comparison-sharks-v3{--bubble-size:68px;--bubble-gap:12px}
+#reef-comparison-sharks-v3 .bubble{font-size:27px}
+#reef-comparison-sharks-v3 .fullscreen-control{padding:7px 10px;font-size:12px;min-height:40px}
+#reef-comparison-sharks-v3 .overlay{padding-inline:12px}
+#reef-comparison-sharks-v3 .surface-label{font-size:10px}
+}
+@media(max-width:330px){#reef-comparison-sharks-v3{--bubble-size:61px;--bubble-gap:10px}
+#reef-comparison-sharks-v3 .bubble{font-size:24px}
+#reef-comparison-sharks-v3 .bar .stats{gap:4px}
+#reef-comparison-sharks-v3 .stats strong{font-size:13px}
+#reef-comparison-sharks-v3 .smallbtn{padding:7px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){#reef-comparison-sharks-v3{--bubble-size:64px;--bubble-gap:12px}
+#reef-comparison-sharks-v3 .bubble{font-size:26px}
+#reef-comparison-sharks-v3 .overlay{padding:49px 12px 8px}
+#reef-comparison-sharks-v3 .panel{padding:12px 18px}
+#reef-comparison-sharks-v3 .panel h1{font-size:24px}
+#reef-comparison-sharks-v3 .panel p{margin:5px 0}
+#reef-comparison-sharks-v3 .levels{grid-template-columns:repeat(3,1fr);margin:10px 0;gap:7px}
+#reef-comparison-sharks-v3 .level{padding:8px;font-size:14px}
+#reef-comparison-sharks-v3 .level span{display:block;font-size:11px;margin:0}
+#reef-comparison-sharks-v3 .fullscreen-control{min-height:34px;padding:5px 9px;font-size:12px}
+#reef-comparison-sharks-v3 .bar{bottom:8px}
+#reef-comparison-sharks-v3 .mission{top:51px;font-size:12px}
+#reef-comparison-sharks-v3 .surface{top:38px}
+#reef-comparison-sharks-v3 .coral{height:100px}
+}
+
+
+
+#reef-comparison-sharks-v3{width:100%;height:100vh;height:100dvh;border-radius:0}
+#reef-comparison-sharks-v3 .ocean{height:100%;min-height:0}
+#reef-comparison-sharks-v3 .panel{max-height:100%;overflow:auto}
+#reef-comparison-sharks-v3 .fullscreen-control.sonar{right:auto;left:12px;transform:none;white-space:nowrap}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]).overlay{background:#211206 url(/jeux/poissons-des-nombres-corail/classement-nautilus.webp) center/cover;align-items:flex-end;padding:48px 8px 2vh}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]).overlay .panel{width:min(780px,100%);background:linear-gradient(115deg,#100d0aeF,#392113eb,#100d0af5);border:4px ridge #efbb67;border-radius:20px;box-shadow:0 10px 24px #000b,inset 0 0 0 3px #241108,inset 0 0 0 4px #b48043;backdrop-filter:none;padding:14px;color:#ffe9b8;text-shadow:0 2px 3px #000}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel h2{color:#ffda8b;font:bold clamp(20px,3vw,30px) Georgia;letter-spacing:.13em;text-transform:uppercase;margin:0}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel p{margin:6px 0}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meters{display:grid;grid-template-columns:repeat(4,1fr);gap:1%;margin:12px auto;max-width:min(690px,91vh)}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:1;border-radius:50%;container-type:inline-size;background:radial-gradient(circle,#123339 0%,#071518 51%,transparent 52%),repeating-conic-gradient(#ffe197 0deg 1deg,transparent 1deg 6deg),#091415;border:clamp(5px,.8vw,10px) ridge #eaba69;box-shadow:0 4px 8px #000,inset 0 0 8px #000}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter:after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,#fff3,transparent 44%);pointer-events:none}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter strong{font:bold 23cqw monospace;color:#85ffe8;text-shadow:0 0 10px #24cdb986}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter span{font:bold 9cqw Arial;color:#ffe2a6}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .save{align-items:center;flex-wrap:wrap;margin:8px 0}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) select,#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button{background:linear-gradient(#62401c,#261608);border:2px solid #d5a155;color:#fff4d2;padding:9px 13px;border-radius:9px;box-shadow:0 3px 0 #120900;font:bold 16px Arial;cursor:pointer}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) select option{background:#24170d;color:white}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button.primary,#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button[aria-pressed=true]{background:linear-gradient(#137975,#043532)}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button:hover{border-color:white}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .actions{margin-top:10px}
+
+@media(max-width:620px){#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meters{grid-template-columns:repeat(2,1fr);max-width:min(320px,42vh);gap:6px}#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .actions{gap:6px}#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button{font-size:14px;padding:8px}#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .save label{display:none}}
+@media(max-height:500px){#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meters{grid-template-columns:repeat(4,1fr);max-width:420px;margin:5px auto}#reef-comparison-sharks-v3 :is([data-end],[data-ranking]).overlay .panel{padding:9px}#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel p{font-size:14px;margin:3px}}
+
+
+#reef-comparison-sharks-v3{--engraving:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;--copper:linear-gradient(175deg,#efad83 0%,#b8613d 9%,#894023 43%,#602911 51%,#934324 90%,#ce7950)}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]).overlay .panel{border:5px ridge #bb6946;background:linear-gradient(115deg,#180c08f5,#432014f5,#160b07f7);box-shadow:0 10px 24px #000b,inset 0 0 0 3px #241108,inset 0 0 0 4px #b46340}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel,#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel *{font-family:var(--engraving)!important;color:#ffdbc1!important}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel h2{color:#f3a778!important;letter-spacing:.1em;text-shadow:0 2px #321609,0 -1px #8e4a2d}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel .meter{border-color:#cf8056;background:radial-gradient(circle,#32190f,#180e09 51%,transparent 52%),repeating-conic-gradient(#db9268 0deg 1deg,transparent 1deg 6deg),#201009}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter:after{background:linear-gradient(155deg,#ffb99338,transparent 44%)}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .meter strong{font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px #100703;color:#ffbd92!important}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :is(button,select,a),#reef-comparison-sharks-v3:has(:is([data-end],[data-ranking]):not([hidden])) .fullscreen-control{background:var(--copper)!important;border:2px outset #db8960!important;color:#ffe4ce!important;font-family:var(--engraving)!important;text-shadow:0 1px 2px #210c05!important;box-shadow:0 3px 0 #260f07,inset 0 0 5px #50200f!important}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :is(button,select,a):hover{filter:brightness(1.13)}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :is(button:active,button[aria-pressed=true]){background:linear-gradient(#482012,#79381e)!important;border-style:inset!important;text-decoration:underline}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :focus-visible{outline:3px solid #ffad79;outline-offset:2px}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel button:disabled{opacity:.6}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :is(td,th){border-color:#a35c3c77}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel :is(.decouvrir-autre-jeu,[class*="recommend"]){background:#29130d!important;border-color:#a35c3c!important}
+#reef-comparison-sharks-v3 :is([data-end],[data-ranking]) .panel a{display:inline-block;padding:6px 12px;border-radius:8px}
+#reef-comparison-sharks-v3 [data-end] .panel #jeux-conseilles{background:transparent!important}
+#reef-comparison-sharks-v3 .bottom{display:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body{background:#023550}
+#reef-comparison-sharks-v3{position:fixed;inset:0;max-width:none;width:100%;height:100%;margin:0;border-radius:0;background:#034358 url(/jeux/poissons-des-nombres-corail/nautilus.webp) 66% 40%/cover no-repeat;z-index:0}
+.viewing #reef-comparison-sharks-v3 .overlay .panel{max-height:100%;overflow:auto}
+body.viewing #reef-comparison-sharks-v3 .depth{display:none}
+.game{z-index:1;pointer-events:none;padding:clamp(7px,1.3vw,20px)}
+.game button,.game a,.game input{pointer-events:auto}
+.sea-tools{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative;z-index:3}
+.sea-tools>*{border:1px solid #7beaff;border-radius:24px;padding:9px 16px;color:white;font-size:clamp(12px,1.4vw,16px);font-weight:bold;background:linear-gradient(#0b4d65ee,#031b31ed);box-shadow:0 3px 0 #001a32}
+.sea-tools strong{color:#ffe991}
+.game-banner{width:min(43vw,46vh,510px);margin:0 0 0 5vw}
+.game-banner img{border:0;box-shadow:none;filter:drop-shadow(0 3px 4px #002443)}
+#exercise{margin:auto auto clamp(12px,6vh,68px)}
+.fish::before,#shoal b{background-image:url(/jeux/poissons-des-nombres-corail/perroquets.webp);background-repeat:no-repeat;background-size:300% 200%;background-position:var(--fish-x) var(--fish-y)}
+.fish::before{inset:-20% 0;animation-name:breathing;will-change:transform}
+@keyframes breathing{0%,100%{transform:translate3d(0,2%,0) rotate(-1deg)}50%{transform:translate3d(0,-2%,0) rotate(1deg)}}
+.op{background:#012539bd;padding:4px 13px;border-radius:20px;box-shadow:0 1px 5px #00344a}
+.controls{margin-top:12px}
+#shoal i,.napoleon{position:absolute;left:0;top:var(--row);width:clamp(46px,var(--size),165px);animation:reef-cross var(--period) linear var(--phase) infinite;will-change:transform}
+#shoal b{display:block;width:100%;aspect-ratio:1;animation:drift 3.9s ease-in-out var(--phase) infinite alternate}
+#shoal i:nth-child(even){animation-direction:reverse}
+#shoal i:nth-child(even) b{scale:-1 1}
+.napoleon{--row:40%;--period:39s;--phase:-11s;width:clamp(145px,19vw,340px);z-index:2}
+.napoleon img{display:block;width:100%;animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,-8%,0) rotate(-4deg)}to{transform:translate3d(0,7%,0) rotate(3deg)}}
+#reef-comparison-sharks-v3 .shark-one{top:26%;animation-delay:-14s}
+#reef-comparison-sharks-v3 .shark-two{top:56%;animation-delay:-7s}
+#reef-comparison-sharks-v3 .manta-one{top:10%;animation-delay:-8s}
+#reef-comparison-sharks-v3 .manta-two{top:68%;animation-delay:-13s}
+#reef-comparison-sharks-v3 .coral{height:clamp(110px,24vh,320px)}
+@media(max-width:700px){.sea-tools>*{padding:7px}.game-banner{width:53vw;margin:4px 0 7vh}#exercise{margin-bottom:20px}.fish-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.op{font-size:18px}.controls{gap:10px}#reef-comparison-sharks-v3{background-position:73% center}}
+@media(prefers-reduced-motion:reduce){.depth *,.fish::before,.fizz i{animation-play-state:paused!important}}
+
+#squid{position:absolute;width:clamp(245px,39vw,720px);height:auto;top:24%;left:0;animation:jet 52s linear -3s infinite;filter:drop-shadow(0 5px 6px #00253938)}
+@keyframes jet{0%{transform:translate3d(-105%,0,0) rotate(-6deg)}14%{transform:translate3d(20vw,-12%,0) rotate(-4deg)}32%{transform:translate3d(77vw,15%,0) rotate(5deg)}42%,100%{transform:translate3d(104vw,0,0)}}
+@media(prefers-reduced-motion:reduce){#squid{animation:none;left:2%}}
+
+.game-banner #bleja-blog-home{align-self:center;min-height:0!important;height:auto!important;padding:8px 12px!important;border-radius:22px!important}
+@media(max-width:700px){.napoleon{--row:29%}}
+</style><style>
 .game-banner #bleja-blog-home,body #bleja-blog-home{display:none!important}
 .sea-tools{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:10;gap:10px}
 .sea-tools>*{padding:7px 12px;font-size:14px;background:#011d35a3;box-shadow:none}
