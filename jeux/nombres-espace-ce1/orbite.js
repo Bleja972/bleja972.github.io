@@ -187,7 +187,7 @@ return numeric(n===6?'Observe les nombres et complète les cases vides.':'Trouve
 if(n===7){
 if(k<8){
 let a=rnd(101,999),parts=digits(a).map((d,j)=>d*[100,10,1][j]);
-return numeric('Décompose ce nombre en addition.',big(a)+'<div class="columns">'+labels.map((l,j)=>'<label>'+l+input(j,l)+'</label>').join(' + ')+'</div>',parts,'Écris la valeur de chaque chiffre. Pour 352, on écrit 300 + 50 + 2.',a+' = '+parts.join(' + '))
+return numeric('Décompose ce nombre en addition.',big(a)+'<div class="columns">'+labels.map((l,j)=>'<label>'+input(j,l)+'</label>').join(' + ')+'</div>',parts,'Écris la valeur de chaque chiffre. Pour 352, on écrit 300 + 50 + 2.',a+' = '+parts.join(' + '))
 }
 let h=rnd(1,6),d=k%2?rnd(11,29):rnd(2,9),u=rnd(2,9),a=h*100+d*10+u;
 return numeric('Quel nombre formes-tu ?',big(h+' centaine'+(h===1?'':'s')+' · '+d+' dizaines · '+u+' unités'),[a],'10 dizaines valent 1 centaine. Regroupe les dizaines par paquets de 10.',h*100+' + '+d*10+' + '+u+' = '+a)
