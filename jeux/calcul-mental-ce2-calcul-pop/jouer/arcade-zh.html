@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>口算任务 — 三年级</title>
+<title>口算任务 — 三年级</title><link rel="canonical" href="https://bleja972.github.io/jeux/calcul-mental-ce2-calcul-pop/jouer/arcade-zh.html"><meta name="description" content="30 项轨道口算任务：加减法、乘法表、两倍与一半。不限时或三分钟挑战。"><meta property="og:locale" content="zh_CN"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#060d23;--panel:#0a1932;--ice:#b2f7ff;--cyan:#32eaff;--gold:#ffd45f;--pink:#fa72bb;--ok:#6bffbe;--bad:#ff6888;--edge:#397e9b;color-scheme:dark;font-family:system-ui,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html{min-height:100%;background:#030c1e}body{margin:0;min-height:100vh;color:#f1f9ff;background:radial-gradient(ellipse 90% 80% at 50% 0%,#143662 0%,#07152f 45%,#030c1e 95%);overflow-x:hidden}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #fff69f;outline-offset:4px}button:disabled{opacity:.43;cursor:not-allowed;filter:grayscale(.7)}canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.58}body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(transparent 0px,transparent 4px,#a5f8ff05 5px);pointer-events:none;z-index:1}
@@ -78,7 +78,7 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 <div class="layout">
 <aside class="menu" aria-label="选择练习单元"><h2>选择任务</h2><div id="seqList" class="seq-list"></div></aside>
 <main class="arena">
- <div class="arena-head"><div class="arena-top"><div><h2 id="seqHeading"></h2><p id="seqSub" class="sub"></p></div><button class="btn ghost" id="sound" aria-pressed="true" type="button">♫ 音效： ON</button></div><div class="hud"><div class="hud-box"><span>任务</span><strong id="seqHud">01 / 30</strong></div><div class="hud-box"><span>练习</span><strong id="exHud">1 / 2</strong></div><div class="hud-box timer" id="timerBox"><span>计时器</span><strong id="timer">不限时</strong></div><div class="hud-box"><span>答案</span><strong id="counter">0 / 10</strong></div></div><div class="progressrail"><div class="progressbar" id="progressbar"></div></div></div>
+ <div class="arena-head"><div class="arena-top"><div><h2 id="seqHeading"></h2><p id="seqSub" class="sub"></p></div><button class="btn ghost" id="sound" aria-pressed="true" type="button">♫ 音效：开</button></div><div class="hud"><div class="hud-box"><span>任务</span><strong id="seqHud">01 / 30</strong></div><div class="hud-box"><span>练习</span><strong id="exHud">1 / 2</strong></div><div class="hud-box timer" id="timerBox"><span>计时器</span><strong id="timer">不限时</strong></div><div class="hud-box"><span>答案</span><strong id="counter">0 / 10</strong></div></div><div class="progressrail"><div class="progressbar" id="progressbar"></div></div></div>
  <div class="panel"><div class="tabs" id="tabs"></div><div id="mission" class="mission"></div><div id="questions" class="equations"></div><div id="results" class="results" hidden></div><p class="feedback" id="feedback" aria-live="polite"></p><div class="actions" id="actionBar"><button class="btn primary" id="verify">✓ 检查</button><button class="btn ghost" id="clear">↻ 清空</button><button class="btn orange" id="next" hidden>下一练习 →</button><button class="btn pink" id="retry" hidden>再试一次</button></div><p class="tiny" id="footnote">输入第一个数字时开始计时。千位数字可使用空格分隔。</p></div>
 </main></div><footer>支持手机、平板和电脑。音效由浏览器生成。</footer></div>
 <script>
@@ -172,7 +172,7 @@ const fmt=n=>Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' ');
 function audioStart(){if(muted)return null;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch{return null}}
 function beep(freq,dur,type='sine',gain=.07,delay=0,slide=0){const a=audioStart();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
 function sound(kind){if(kind==='good'){beep(490,.12,'triangle',.055);beep(740,.14,'sine',.065,.105);beep(988,.2,'triangle',.055,.22)}else if(kind==='bad'){beep(235,.16,'sawtooth',.035,0,-105);beep(140,.2,'triangle',.043,.14,-60)}else if(kind==='end'){[440,587,740,988].forEach((f,i)=>beep(f,.15,'triangle',.065,i*.105))}else beep(360,.08,'sine',.033,0,105)}
-$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'♫ 音效： OFF':'♫ 音效： ON';$('sound').setAttribute('aria-pressed',String(!muted));if(!muted)sound('tap')};
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'♫ 音效：关':'♫ 音效：开';$('sound').setAttribute('aria-pressed',String(!muted));if(!muted)sound('tap')};
 function particles(el,success){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<9;i++){let s=document.createElement('i');s.className='spark';s.style.left=(r.left+r.width*(.2+Math.random()*.6))+'px';s.style.top=(r.top+r.height*.5)+'px';s.style.color=success?'#6bffba':'#ff79af';s.style.background='currentColor';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(Math.random()*90-70)+'px');document.body.append(s);setTimeout(()=>s.remove(),640)}}
 function getData(){return SOURCE_DATA[seq]}let round=[];function getGroup(){return round}
 function timeLabel(t){return t?`${Math.floor(t/60)} 分钟`:'不限时'}
