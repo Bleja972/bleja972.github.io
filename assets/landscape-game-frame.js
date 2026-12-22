@@ -107,6 +107,9 @@
 
     document.title = game.title;
     get('game-title').textContent = game.title;
+    if (['/en/games/number-fish/', '/es/games/les-poissons-des-nombres/', '/zh/games/les-poissons-des-nombres/'].includes(url.pathname)) {
+      url.searchParams.set('v', 'bf0d298e');
+    }
     direct.href = url.href;
     direct.hidden = false;
     const pdfCatalogue = await json(cataloguePath).catch(() => []);
