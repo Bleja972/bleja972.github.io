@@ -29,6 +29,23 @@ summary::-webkit-details-marker{display:none}
 .game .controls{min-height:clamp(85px,15vh,165px)}
 @media(max-width:700px),(max-height:540px){#chest{right:1%;width:clamp(65px,min(25vw,19vh),126px)}.game .controls{padding-right:22%;min-height:clamp(62px,15vh,110px)}#chest-message{right:0;left:auto;transform:translateY(-100%);padding:3px 6px;font-size:11px}#exercise{padding-bottom:0}.sea-tools{gap:4px}.sea-tools>*{padding:6px;font-size:12px}.game-banner{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){#chest.won #chest-art{animation:none}}
+</style><style>
+#pearlPad{--size:clamp(54px,6.35vw,78px);display:grid;grid-template-columns:repeat(12,var(--size));justify-content:center;gap:clamp(10px,1.35vw,21px);margin:10px auto 20px;position:relative;z-index:5;pointer-events:auto;width:fit-content;max-width:100%;isolation:isolate}
+#pearlPad:before{content:"";position:absolute;inset:-12px -18px;z-index:-1;background:radial-gradient(ellipse,#00314db0,transparent 74%);pointer-events:none}
+#pearlPad button{position:relative;display:grid;place-items:center;padding:0;width:var(--size);height:var(--size);border-radius:50%;border:1.5px solid #bcfaff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;font:900 34px/1 Arial,sans-serif;color:#fff695;text-shadow:0 2px 2px #001427,0 0 5px #00213b;
+background:radial-gradient(ellipse 7% 4% at 33% 12%,#fff 5%,#fff8 55%,transparent 100%),radial-gradient(ellipse 4% 5% at 83% 75%,#fff,transparent 100%),radial-gradient(circle at 50% 49%,#021d40c9 20%,#04335aab 51%,transparent 69%),conic-gradient(from 25deg,#7fdcff91,#dabdff93,#1edffc66,#bcfff8bf,#5989d5a1,#72fff5a8,#7fdcff91);
+box-shadow:inset 2px 3px 4px #fff9,inset -3px -4px 5px #28e6ff99,inset 0 -7px 10px #a5eaff99,0 4px 9px #00112999,0 0 9px #47e7ff63;transition:transform .12s,filter .12s}
+#pearlPad button:before,#pearlPad button:after{content:"";pointer-events:none;position:absolute;border-radius:50%}
+#pearlPad button:before{inset:6%;border-top:3px solid #ffffffeb;border-left:1px solid #fff9;transform:rotate(-32deg);clip-path:inset(0 18% 66% 4%)}
+#pearlPad button:after{inset:5%;border-bottom:3px solid #caffffcd;transform:rotate(-22deg);clip-path:inset(80% 6% 0 18%)}
+#pearlPad button[data-edit]{font-size:25px;color:#ffdfbd;border-color:#ffc899}
+#pearlPad button:active{transform:scale(.89);filter:brightness(1.4)}
+@media(hover:hover){#pearlPad button:hover{transform:translateY(-3px);filter:brightness(1.22)}}
+#fishGrid input.picked{outline:3px solid #ffed64;box-shadow:0 0 16px #fcdb36;background:#fff2b0}
+@media(max-width:850px){#pearlPad{--size:clamp(44px,13.4vw,65px);grid-template-columns:repeat(6,var(--size));gap:clamp(8px,2.1vw,15px);margin:8px auto 10px}}
+@media(max-width:355px){#pearlPad{grid-template-columns:repeat(4,52px);gap:10px 15px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:640px){#pearlPad{--size:clamp(43px,6.5vw,57px);grid-template-columns:repeat(12,var(--size));gap:1.3vw;margin:4px auto}}
+@media(max-height:700px){body:has(#pearlPad:not([hidden])) .game-banner{display:none}body:has(#pearlPad:not([hidden])) .game{padding-top:48px}}
 </style></head><body>
 <div id="reef-comparison-sharks-v3"><div class="depth" aria-hidden="true"><img class="coral left" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral right" src="/assets/bulles-corail/corail.webp" alt=""><img class="coral mid" src="/assets/bulles-corail/corail.webp" alt=""><div class="shark shark-one" aria-hidden="true"><div class="shark-fish"><img src="/assets/bulles-duo/requin-hd.webp" alt=""></div></div><div class="shark shark-two" aria-hidden="true"><div class="shark-fish"><img src="/assets/bulles-duo/requin-hd.webp" alt=""></div></div><div class="manta manta-one" aria-hidden="true"><div class="manta-fish"><img src="/assets/bulles-duo/raie-manta-hd.webp" alt=""></div></div><div class="manta manta-two" aria-hidden="true"><div class="manta-fish"><img src="/assets/bulles-duo/raie-manta-hd.webp" alt=""></div></div><canvas id="squid" width="1080" height="460"></canvas><div class="napoleon"><img alt="" src="napoleon.webp"></div><div id="shoal"></div></div><div class="overlay" data-end hidden><div class="panel"><h2>Nautilus</h2><p data-reason></p><div class="meters"><div class="meter"><strong data-final></strong><span>Points</span></div><div class="meter"><strong data-caught></strong><span>Séries réussies</span></div><div class="meter"><strong data-seconds></strong><span>Secondes</span></div><div class="meter"><strong data-mistakes></strong><span>Erreurs</span></div></div><div class="save"><label for="crewName">Ton pseudo</label><select aria-label="Ton pseudo" id="crewName" data-name><option>Dauphin Azur</option><option>Dauphin Rubis</option><option>Dauphin Jade</option><option>Dauphin Saphir</option><option>Dauphin Opale</option><option>Dauphin Soleil</option><option>Dauphin Lune</option><option>Dauphin Océan</option><option>Dauphin Or</option><option>Dauphin Argent</option><option>Dauphin Émeraude</option><option>Dauphin Étoile</option><option>Dauphin Lagune</option><option>Dauphin Perle</option><option>Dauphin Turquoise</option><option>Dauphin Ambre</option><option>Requin Azur</option><option>Requin Rubis</option><option>Requin Jade</option><option>Requin Saphir</option><option>Requin Opale</option><option>Requin Soleil</option><option>Requin Lune</option><option>Requin Océan</option><option>Requin Or</option><option>Requin Argent</option><option>Requin Émeraude</option><option>Requin Étoile</option><option>Requin Lagune</option><option>Requin Perle</option><option>Requin Turquoise</option><option>Requin Ambre</option><option>Crabe Azur</option><option>Crabe Rubis</option><option>Crabe Jade</option><option>Crabe Saphir</option><option>Crabe Opale</option><option>Crabe Soleil</option><option>Crabe Lune</option><option>Crabe Océan</option><option>Crabe Or</option><option>Crabe Argent</option><option>Crabe Émeraude</option><option>Crabe Étoile</option><option>Crabe Lagune</option><option>Crabe Perle</option><option>Crabe Turquoise</option><option>Crabe Ambre</option><option>Poulpe Azur</option><option>Poulpe Rubis</option><option>Poulpe Jade</option><option>Poulpe Saphir</option><option>Poulpe Opale</option><option>Poulpe Soleil</option><option>Poulpe Lune</option><option>Poulpe Océan</option><option>Poulpe Or</option><option>Poulpe Argent</option><option>Poulpe Émeraude</option><option>Poulpe Étoile</option><option>Poulpe Lagune</option><option>Poulpe Perle</option><option>Poulpe Turquoise</option><option>Poulpe Ambre</option><option>Narval Azur</option><option>Narval Rubis</option><option>Narval Jade</option><option>Narval Saphir</option><option>Narval Opale</option><option>Narval Soleil</option><option>Narval Lune</option><option>Narval Océan</option><option>Narval Or</option><option>Narval Argent</option><option>Narval Émeraude</option><option>Narval Étoile</option><option>Narval Lagune</option><option>Narval Perle</option><option>Narval Turquoise</option><option>Narval Ambre</option><option>Pirate Azur</option><option>Pirate Rubis</option><option>Pirate Jade</option><option>Pirate Saphir</option><option>Pirate Opale</option><option>Pirate Soleil</option><option>Pirate Lune</option><option>Pirate Océan</option><option>Pirate Or</option><option>Pirate Argent</option><option>Pirate Émeraude</option><option>Pirate Étoile</option><option>Pirate Lagune</option><option>Pirate Perle</option><option>Pirate Turquoise</option><option>Pirate Ambre</option><option>Marin Azur</option><option>Marin Rubis</option><option>Marin Jade</option><option>Marin Saphir</option><option>Marin Opale</option><option>Marin Soleil</option><option>Marin Lune</option><option>Marin Océan</option><option>Marin Or</option><option>Marin Argent</option><option>Marin Émeraude</option><option>Marin Étoile</option><option>Marin Lagune</option><option>Marin Perle</option><option>Marin Turquoise</option><option>Marin Ambre</option><option>Corail Azur</option><option>Corail Rubis</option><option>Corail Jade</option><option>Corail Saphir</option><option>Corail Opale</option><option>Corail Soleil</option><option>Corail Lune</option><option>Corail Océan</option><option>Corail Or</option><option>Corail Argent</option><option>Corail Émeraude</option><option>Corail Étoile</option><option>Corail Lagune</option><option>Corail Perle</option><option>Corail Turquoise</option><option>Corail Ambre</option><option>Hippocampe Azur</option><option>Hippocampe Rubis</option><option>Hippocampe Jade</option><option>Hippocampe Saphir</option><option>Hippocampe Opale</option><option>Hippocampe Soleil</option><option>Hippocampe Lune</option><option>Hippocampe Océan</option><option>Hippocampe Or</option><option>Hippocampe Argent</option><option>Hippocampe Émeraude</option><option>Hippocampe Étoile</option><option>Hippocampe Lagune</option><option>Hippocampe Perle</option><option>Hippocampe Turquoise</option><option>Hippocampe Ambre</option><option>Orque Azur</option><option>Orque Rubis</option><option>Orque Jade</option><option>Orque Saphir</option><option>Orque Opale</option><option>Orque Soleil</option><option>Orque Lune</option><option>Orque Océan</option><option>Orque Or</option><option>Orque Argent</option><option>Orque Émeraude</option><option>Orque Étoile</option><option>Orque Lagune</option><option>Orque Perle</option><option>Orque Turquoise</option><option>Orque Ambre</option><option>Morse Azur</option><option>Morse Rubis</option><option>Morse Jade</option><option>Morse Saphir</option><option>Morse Opale</option><option>Morse Soleil</option><option>Morse Lune</option><option>Morse Océan</option><option>Morse Or</option><option>Morse Argent</option><option>Morse Émeraude</option><option>Morse Étoile</option><option>Morse Lagune</option><option>Morse Perle</option><option>Morse Turquoise</option><option>Morse Ambre</option><option>Homard Azur</option><option>Homard Rubis</option><option>Homard Jade</option><option>Homard Saphir</option><option>Homard Opale</option><option>Homard Soleil</option><option>Homard Lune</option><option>Homard Océan</option><option>Homard Or</option><option>Homard Argent</option><option>Homard Émeraude</option><option>Homard Étoile</option><option>Homard Lagune</option><option>Homard Perle</option><option>Homard Turquoise</option><option>Homard Ambre</option><option>Capitaine Azur</option><option>Capitaine Rubis</option><option>Capitaine Jade</option><option>Capitaine Saphir</option><option>Capitaine Opale</option><option>Capitaine Soleil</option><option>Capitaine Lune</option><option>Capitaine Océan</option><option>Capitaine Or</option><option>Capitaine Argent</option><option>Capitaine Émeraude</option><option>Capitaine Étoile</option><option>Capitaine Lagune</option><option>Capitaine Perle</option><option>Capitaine Turquoise</option><option>Capitaine Ambre</option><option>Axolotl Azur</option><option>Axolotl Rubis</option><option>Axolotl Jade</option><option>Axolotl Saphir</option><option>Axolotl Opale</option><option>Axolotl Soleil</option><option>Axolotl Lune</option><option>Axolotl Océan</option><option>Axolotl Or</option><option>Axolotl Argent</option><option>Axolotl Émeraude</option><option>Axolotl Étoile</option><option>Axolotl Lagune</option><option>Axolotl Perle</option><option>Axolotl Turquoise</option><option>Axolotl Ambre</option><option>Poisson Azur</option><option>Poisson Rubis</option><option>Poisson Jade</option><option>Poisson Saphir</option><option>Poisson Opale</option><option>Poisson Soleil</option><option>Poisson Lune</option><option>Poisson Océan</option><option>Poisson Or</option><option>Poisson Argent</option><option>Poisson Émeraude</option><option>Poisson Étoile</option><option>Poisson Lagune</option><option>Poisson Perle</option><option>Poisson Turquoise</option><option>Poisson Ambre</option><option>Manchot Azur</option><option>Manchot Rubis</option><option>Manchot Jade</option><option>Manchot Saphir</option><option>Manchot Opale</option><option>Manchot Soleil</option><option>Manchot Lune</option><option>Manchot Océan</option><option>Manchot Or</option><option>Manchot Argent</option><option>Manchot Émeraude</option><option>Manchot Étoile</option><option>Manchot Lagune</option><option>Manchot Perle</option><option>Manchot Turquoise</option><option>Manchot Ambre</option></select><button class="primary" data-save>Enregistrer</button></div><p data-save-status role="status" aria-live="polite"></p><div class="actions"><button class="primary" id="restart" data-replay>Rejouer</button><button class="smallbtn" data-ranks>Classement</button><button class="smallbtn" data-menu>Mes calculs</button></div></div></div>
 <div class="overlay" data-ranking hidden><div class="panel"><h2>🏆 Meilleurs joueurs</h2><table class="ranking"><thead><tr><th>Rang</th><th>Pseudo</th><th>Points</th></tr></thead><tbody></tbody></table><p class="notice" data-storage></p><button class="primary" data-back>Retour</button></div></div>
@@ -36,7 +53,7 @@ summary::-webkit-details-marker{display:none}
 <header class="game-banner"><img src="/assets/images/bannieres/jeu-61-titre-3d.svg?v=20261115" alt="Titre Les poissons des nombres en lettres 3D bleues et dorées, sans poissons ni coraux" width="1600" height="550" fetchpriority="high"></header>
 <div class="fizz" aria-hidden="true"><i style="--x:10%;--s:19px;--t:8s;--d:-4s"></i><i style="--x:30%;--s:13px;--t:6s;--d:-2s"></i><i style="--x:61%;--s:25px;--t:10s;--d:-6s"></i><i style="--x:87%;--s:16px;--t:7s;--d:-3s"></i></div>
 <section id="exercise" aria-label="Calculs avec les poissons">
-<div class="fish-grid" id="fishGrid"></div>
+<div id="pearlPad" class="numeric-pad" role="group" aria-label="Pavé numérique" hidden></div><div class="fish-grid" id="fishGrid"></div>
 <div id="feedback" class="sr-only" role="status" aria-live="polite"></div>
 <div id="chest" role="img"><div id="chest-art"></div><span id="gold" aria-hidden="true"></span><span id="chest-message"></span></div><div class="controls">
 <button id="clear" class="action" type="button">Effacer</button>
@@ -94,6 +111,7 @@ function updateLoot(won){
 }
 
 function render(){
+ hidePad();
  updateLoot(false);
  $('round').textContent='Série '+(index+1)+' / 8';const s=series[index];hadMistake=false;locked=false;
  $('verify').hidden=false;$('clear').hidden=false;$('next').hidden=true;
@@ -106,10 +124,10 @@ function render(){
   const value=document.createElement('div');value.className='value';
   if(i===0){const start=document.createElement('div');start.className='start';start.textContent=String(num);value.append(start)}
   else{
-   const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.maxLength=3;input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Poisson '+i+' : '+op);
+   const input=document.createElement('input');input.type='text';input.inputMode='none';input.maxLength=3;input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Poisson '+i+' : '+op);
    input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,3);step.classList.remove('good','bad','corrected');const correction=step.querySelector('.answer-below');if(correction){correction.hidden=true;correction.textContent=''}$('feedback').textContent=''});
    input.addEventListener('keydown',e=>{if(e.key==='Enter'){const all=[...grid.querySelectorAll('input')],next=all[all.indexOf(input)+1];if(next)next.focus();else verify()}});
-   value.append(input);
+   input.addEventListener('focus',()=>showPad(input));input.addEventListener('click',()=>showPad(input));value.append(input);
   }
   fish.append(value);step.append(label,fish);if(i>0){const correction=document.createElement('div');correction.className='answer-below';correction.hidden=true;correction.setAttribute('aria-label','Bonne réponse');step.append(correction)}grid.append(step);
  }
@@ -123,10 +141,10 @@ function verify(){
  const missing=inputs.find(input=>!input.value.trim());
  if(missing){
   $('feedback').textContent='Complète les cinq poissons avant de vérifier.';
-  missing.focus();
+  missing.focus();showPad(missing);
   return;
  }
- let errors=0;
+ hidePad();let errors=0;
  inputs.forEach((input,i)=>{
   const card=input.closest('.step'),correction=card.querySelector('.answer-below');
   card.classList.remove('good','bad','corrected');
@@ -180,7 +198,7 @@ const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const key='bleja-poissons-ce1-top10-v1',names=new Set([...q('[data-name]').options].map(o=>o.value));
 let errorsTotal=0,started=0,saved=false,persistent=true,records=[[]],rankLevel=0,back='game',parity=0;
 try{const data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data?.[0]))records[0]=data[0].filter(r=>names.has(r?.name)&&Number.isInteger(r.score)&&r.score>0&&r.score<=8).slice(0,10)}catch{persistent=false}
-function showPanel(id){
+function showPanel(id){hidePad();
  for(const name of ['end','ranking'])q('[data-'+name+']').hidden=id!==name;
  q('main').hidden=id!=='game';document.body.classList.toggle('viewing',id!=='game');
  if(id!=='game')q('[data-'+id+'] .panel').scrollTop=0;
@@ -214,6 +232,31 @@ for(let i=0;i<9;i++){
  swimmer.style.cssText='--row:'+([68,29,76,19,64,33,81,69,32][i])+'%;--size:'+[10,6,5,7,5,4,8,4,5][i]+'vw;--period:'+(20+i*2)+'s;--phase:-'+[12,6,19,24,8,11,26,15,20][i]+'s;--fish-x:'+fishPosition(i%6).x+';--fish-y:'+fishPosition(i%6).y;
  $('shoal').append(swimmer)
 }
+const pad=$('pearlPad');let picked=null;
+function hidePad(){pad.hidden=true;picked?.classList.remove('picked');picked=null}
+function showPad(field){
+ if(locked||field.readOnly)return;
+ picked?.classList.remove('picked');picked=field;field.classList.add('picked');pad.hidden=false;
+ requestAnimationFrame(()=>{if(!pad.hidden&&pad.getBoundingClientRect().top<0)pad.scrollIntoView({block:'start'})});
+}
+for(const k of '123456789C0⌫'){
+ const b=document.createElement('button');b.type='button';b.textContent=k;
+ if(k==='C'||k==='⌫'){b.dataset.edit='yes';b.setAttribute('aria-label',k==='C'?'Effacer ce nombre':'Supprimer le dernier chiffre')}
+ b.addEventListener('pointerdown',e=>e.preventDefault());
+ b.onclick=()=>{
+  if(!picked||locked||picked.readOnly)return;
+  const field=picked;field.focus({preventScroll:true});
+  if(k==='C')field.value='';
+  else{const a=field.selectionStart,z=field.selectionEnd;
+   if(k==='⌫')field.setRangeText('',a===z?Math.max(0,a-1):a,z,'end');
+   else if(field.value.length-(z-a)<3)field.setRangeText(k,a,z,'end');
+  }
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+ pad.append(b)
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#pearlPad,#fishGrid input,#verify,#clear'))hidePad()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePad()});
 const menu=$('options'),tray=menu.querySelector('div');
 for(const el of [$('clear'),$('newGame').nextElementSibling,$('newGame'),$('fish-pdf-link')])tray.insertBefore(el,tray.lastElementChild);
 function immersive(){
