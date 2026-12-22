@@ -288,16 +288,26 @@ function draw(ms){
  if(fin.naturalWidth){let u=(t+1)%7/2.1;if(u<1){let x=W*(.48+.38*u),y=H*(.80-.13*Math.sin(u*pi)),b=W*.13;c.save();c.beginPath();c.rect(0,0,W,H*.785);c.clip();c.translate(x,y);c.rotate((u-.5)*1.8);c.drawImage(fin,-b*.5,-b*.24,b,b*fin.height/fin.width);c.restore()}}
  let lanes=[[.39,.48,.125],[.60,.46,.115],[.19,.48,.15],[.76,.655,.24],[.085,.64,.15],[.268,.894,.49]];
  let fraction=n/TOTAL,earned=index?points-(1-p)**2*rows[index-1].gained:0;
- let sprint=Math.max(0,Math.min(1,(n-18)/2));
- let line=W*(.74+.095*(TOTAL-n));
+ const line=W*.76;
+ const elapsed=ms-stepStart;
+ const rank=racePlace();
+ const approach=Math.max(0,Math.min(1,(n-14)/5));
+ const order=[3,1,0,2,4];
  if(index>=14){c.save();c.translate(line,0);for(let i=0;i<23;i++){c.fillStyle=i%2?'#fff':'#072238';c.fillRect(0,H*(.38+i*.023),H*.011,H*.023)}c.restore()}
  lanes.forEach(([a,b,d],i)=>{
  let player=i===5,B=boats[i],bw=Math.min(W*d,H*d*1.35*B.width/B.height),bh=bw*B.height/B.width;
  let bow=.36*bw/W;
- let target=player?.81:(rivals[i]>points?.89+.015*(rivals[i]-220)/220:[.39,.60,.19,.68,.16][i]);
  let pace=player?earned/600:rivals[i]*fraction/600;
  let course=(a+bow)*(1-fraction)+.435*fraction+.36*pace;
- let x=W*((1-sprint)*course+sprint*target-bow),y=H*b+Math.sin(t*3+i)*bh*.009;
+ // Keep every hull behind the fixed line until the final answer.
+ const seed=order.indexOf(i);
+ const place=player?rank:seed+1+(seed+1>=rank?1:0);
+ const staging=player?.42+.245*pace:[.385,.515,.235,.63,.24][i];
+ const before=Math.min(.655,course)*(1-approach)+approach*staging;
+ const run=index===TOTAL&&place<=rank?Math.min(1,Math.max(0,(elapsed-350-(place-1)*470)/440)):0;
+ const finish=player?.845:.94-.017*(place-1);
+ const pos=before+(finish-before)*run;
+ let x=W*(pos-bow),y=H*b+Math.sin(t*3+i)*bh*.009;
  c.save();c.translate(x,y);c.scale(bw,bh);
  for(let j=0;j<170;j++){let q=(j*.618+t*.94)%1;c.fillStyle='rgba(236,255,255,'+(.93*(1-q))+')';c.fillRect(-.18-q*(player?.94+boost*.5:.55),Math.sin(j*23)*(.009+q*.067),.045+.05*q,.009)}
  c.fillStyle='#00364966';c.beginPath();c.ellipse(0,0,.28,.021,0,0,pi*2);c.fill();
@@ -307,7 +317,7 @@ function draw(ms){
  for(let j=0;j<100;j++){let q=(j*.173+t*2)%1;c.fillStyle='rgba(255,255,255,'+(.8*(1-q))+')';c.fillRect(.23-q*.37,-Math.abs(Math.sin(j*91))*Math.sin(q*pi)*(.04+boost*.08)+.013,.018,.008)}
  c.restore()
  });
- if(index===20&&racePlace()===1&&ms-stepStart<3000){for(let i=0;i<140;i++){c.fillStyle=['#ffd337','#fff','#ff5949','#14f8e9'][i%4];c.fillRect(W*((i*.618)%1),((t*.42+i*.791)%1)*H,5,8)}}
+ if(index===20&&racePlace()===1&&elapsed>790&&elapsed<3000){for(let i=0;i<140;i++){c.fillStyle=['#ffd337','#fff','#ff5949','#14f8e9'][i%4];c.fillRect(W*((i*.618)%1),((t*.42+i*.791)%1)*H,5,8)}}
 }
 requestAnimationFrame(draw)
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
@@ -316,7 +326,7 @@ function show(which){for(let id of ['intro','play','result'])$(id).classList.tog
 function start(){saved=false;latest=null;$('saveScore').textContent='Guardar mi puntuación';tone('start');clearTimeout(advanceTimer);sequence=newSequence();index=0;points=0;rows=[];$('points').textContent='0';show('play');avanceYole();question();window.scrollTo({top:0,behavior:'instant'})}
 function disableKeys(disabled){document.querySelectorAll('.number').forEach(b=>b.disabled=disabled)}
 function question(){tries=0;typed='';$('round').textContent=(index+1)+' / 20';$('given').textContent=sequence[index];$('missing').textContent='?';$('feedback').className='feedback';$('feedback').textContent='¡Toca la boya correcta!';$('timer').textContent='0,0 s';disableKeys(false);document.querySelectorAll('.number').forEach(b=>b.classList.remove('right','wrong'));questionStart=performance.now();phase='play'}
-function choose(value,button){if(phase!=='play'||document.hidden||button.disabled)return;tries++;let n=sequence[index];typed='';if(n+value!==100){$('missing').textContent='?';tone(false);$('feedback').className='feedback bad';$('feedback').textContent='¡Inténtalo de nuevo! '+n+' + ? = 100.';button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');return}let seconds=(performance.now()-questionStart)/1000,bonus=tries>1?0:Math.max(0,Math.min(20,Math.round(24-4*seconds))),gained=10+bonus;points+=gained;rows.push({n,value,seconds,tries,gained});$('points').textContent=points;$('missing').textContent=value===100?'100':value;$('feedback').className='feedback';$('feedback').textContent='¡Muy bien! '+n+' + '+value+' = 100 • +'+gained+' puntos';flash=performance.now();tone(true);button.classList.add('right');disableKeys(true);phase='moving';advanceTimer=setTimeout(()=>{index++;avanceYole();if(index===TOTAL){advanceTimer=setTimeout(finish,1900)}else{advanceTimer=setTimeout(question,590)}},280)}
+function choose(value,button){if(phase!=='play'||document.hidden||button.disabled)return;tries++;let n=sequence[index];typed='';if(n+value!==100){$('missing').textContent='?';tone(false);$('feedback').className='feedback bad';$('feedback').textContent='¡Inténtalo de nuevo! '+n+' + ? = 100.';button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');return}let seconds=(performance.now()-questionStart)/1000,bonus=tries>1?0:Math.max(0,Math.min(20,Math.round(27-3*seconds))),gained=10+bonus;points+=gained;rows.push({n,value,seconds,tries,gained});$('points').textContent=points;$('missing').textContent=value===100?'100':value;$('feedback').className='feedback';$('feedback').textContent='¡Muy bien! '+n+' + '+value+' = 100 • +'+gained+' puntos';flash=performance.now();tone(true);button.classList.add('right');disableKeys(true);phase='moving';advanceTimer=setTimeout(()=>{index++;avanceYole();if(index===TOTAL){advanceTimer=setTimeout(finish,1850+(racePlace()-1)*470)}else{advanceTimer=setTimeout(question,590)}},280)}
 for(let n=10;n<=100;n+=10){let b=document.createElement('button');b.className='number';b.type='button';b.textContent=n===100?'100':n;let face=document.createElement('span');face.textContent=b.textContent;b.replaceChildren(face);b.dataset.val=n;b.style.setProperty('--delay',(-n*.047)+'s');b.setAttribute('aria-label','Responder '+n);b.onclick=()=>choose(n,b);$('answers').appendChild(b)}
 function finish(){tone('finish');clearTimeout(advanceTimer);const errors=rows.reduce((acc,r)=>acc+r.tries-1,0),avg=rows.reduce((acc,r)=>acc+r.seconds,0)/TOTAL;show('result');$('result').querySelector('h2').textContent=racePlace()===1?'🏆 ¡Tu yola gana la regata!':'Puesto final • '+racePlace()+' / 6';$('result').scrollTop=0;$('result').querySelector('details').open=false;$('finalPoints').textContent=points+' puntos';$('accuracy').textContent=rows.filter(r=>r.tries===1).length+' / 20';$('avg').textContent=avg.toFixed(2).replace('.',',')+' s';$('errors').textContent=errors;$('encourage').textContent=errors===0?'¡Excelente! Has navegado sin errores.':'¡Bien hecho! Sigue practicando los complementos a 100.';if(points>best){best=points;try{localStorage.setItem('yoles100-best-es',String(best))}catch(e){}$('record').textContent='🏆 ¡Nuevo récord en este dispositivo!'}else{$('record').textContent='Récord del dispositivo • '+best+' puntos'}saveRun();$('details').replaceChildren();rows.forEach((r,i)=>{let tr=document.createElement('tr');[String(i+1),r.n+' + '+r.value+' = 100',r.seconds.toFixed(2).replace('.',',')+' s',String(r.tries)].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('details').appendChild(tr)});window.scrollTo({top:0,behavior:'instant'})}
 function home(){clearTimeout(advanceTimer);show('intro');index=0;avanceYole();$('bestIntro').textContent=best?'Tu récord en este dispositivo • '+best+' puntos':'';window.scrollTo({top:0,behavior:'instant'})}
