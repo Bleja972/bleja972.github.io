@@ -639,7 +639,7 @@ function next4(title,msg){
 function target4(){return stage4<4?goals4[stage4-1]:ways4[stage4-4][step4+1]}
 function hint4(){
  let s=$("#status4");
- if(!stage4){let i=tiles4.findIndex((v,j)=>v!==j);s.textContent="Intercambia las piezas "+(i+1)+" y "+(tiles4.indexOf(i)+1)+" contando de izquierda a derecha.";return}
+ if(!stage4){sel4=-1;document.querySelectorAll("#tiles4 .chosen").forEach(el=>el.classList.remove("chosen"));let i=tiles4.findIndex((v,j)=>v!==j);s.textContent="Intercambia las piezas "+(i+1)+" y "+(tiles4.indexOf(i)+1)+" contando de izquierda a derecha.";return}
  let k=target4(),c=loc4(k);s.textContent="Columna "+c[0]+", fila "+c[1]+".";$("#sq4_"+k).classList.add("focus4")
 }
 function pick4(n){
@@ -735,7 +735,7 @@ function refreshT(){
  if(index5===9&&countT<5){$("#goal").textContent="Abre el libro del cofre.";let chest=$("#hold5 button:last-child");chest.classList.add("ready");chest.querySelector("span").textContent="Libro"}
 }
 function log5(){
- pane("Diario de a bordo","<div class=\"rows\"><div>Cálculo mental <b>"+index5+" / 9</b></div><div>Problemas <b>"+countT+" / 5</b></div></div><p>Completa los dos retos para abrir el cofre.</p>"+btn(index5===9?"Cálculos listos":"Cálculo mental","ask5()")+btn(countT===5?"Libro completo":"Libro pirata","storyT()")+(index5===9&&countT===5?btn("Ver el tesoro","finish5()"):""),"Misión 5");
+ pane("Diario de a bordo","<div class=\"rows\"><div>Cálculo mental <b>"+index5+" / 9</b></div><div>Problemas <b>"+countT+" / 5</b></div></div><p>"+(index5===9&&countT===5?"¡Enhorabuena! Has resuelto los 14 enigmas.":"Completa los dos retos para abrir el cofre.")+"</p>"+btn(index5===9?"Cálculos listos":"Cálculo mental","ask5()")+btn(countT===5?"Libro completo":"Libro pirata","storyT()")+(index5===9&&countT===5?btn("Ver el tesoro","finish5()"):""),"Misión 5");
  if(index5===9)$("#content .gold").disabled=true;if(countT===5)document.querySelectorAll("#content .gold")[1].disabled=true
 }
 function storyT(){
@@ -785,7 +785,7 @@ function fitBarrels(){
  const pad=document.createElement("div");pad.id="kegs";pad.setAttribute("role","group");pad.setAttribute("aria-label","Teclado numérico");
  if(field){field.inputMode="none";field.setAttribute("enterkeyhint","done")}
  else {
-  wheels.forEach((v,i)=>{v.onclick=()=>{pos=i;mark()};if(v.tagName==="BUTTON")v.removeAttribute("onclick")});
+  wheels.forEach((v,i)=>{if(v.tagName==="BUTTON")v.removeAttribute("onclick");v.onclick=()=>{pos=i;mark()}});
  }
  let pos=0;
  function mark(){wheels.forEach((v,i)=>v.classList.toggle("editingKeg",i===pos))}
