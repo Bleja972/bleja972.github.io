@@ -264,6 +264,18 @@ input#numberP2,input#ansT{min-width:9ch;font-variant-numeric:tabular-nums}#stage
 #routesBox span{background:#e8c585;color:#44280f;box-shadow:inset 0 0 0 1px #885327}
 #routesBox a:hover,#routesBox a:focus-visible{background:#803d1a;text-decoration:underline}
 @media(max-width:500px){.bar{padding:5px 7px!important;gap:4px!important}.bar #book{padding:5px;font-size:12px}.bar #book svg{display:none}#goal{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+button.printTab{position:fixed;right:0;top:26%;z-index:18;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:58px;min-width:0;padding:4px 2px;background:#442718ef;color:#ffe5a7;border:1px solid #e6bd77;border-right:none;border-radius:10px 0 0 10px;box-shadow:0 2px 6px #0005;font:700 13px/1 system-ui;letter-spacing:.03em;cursor:pointer;pointer-events:auto}
+button.printTab svg{width:18px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+button.printTab:hover,button.printTab:focus-visible{background:#713e21;outline:2px solid #ffdc84;outline-offset:-3px}
+#routesBox.printOnly>:not(button,.printPart),#paths.printOnly>:not(button,.books,.printPart){display:none!important}
+#routesBox .printHeading,#paths .printHeading{display:none}
+#routesBox.printOnly .printHeading,#paths.printOnly .printHeading{display:block;font:700 21px/1.3 system-ui;margin:6px 32px 16px 0}
+#routesBox.printOnly a{padding:12px}
+#paths.printOnly .lucpdf div{display:grid}
+dialog section button.printTab{position:absolute;top:14px;left:0;right:auto;height:44px;width:52px;border-radius:0 9px 9px 0;border:1px solid #e6bd77;border-left:none;flex-direction:row}
+dialog section button.printTab svg{display:none}
+@media(max-height:500px){button.printTab{height:44px;top:34%}button.printTab svg{display:none}}
 </style></head>
 <body><main><div id="room"><img id="decor" alt="La cabine du capitaine" src="/jeux/tresor-barbe-noire-ce1/cabine.webp"><img id="anne" alt="Anne Bonny" src="/jeux/tresor-barbe-noire-ce1/anne.webp">
 <button id="talk" onclick="meet()">Anne Bonny · Parler</button></div>
@@ -278,9 +290,19 @@ input#numberP2,input#ansT{min-width:9ch;font-variant-numeric:tabular-nums}#stage
 <nav><button id="to5" hidden>Cale →</button><button id="to4" hidden>Carte →</button><button id="mapNav">Forêt →</button><button id="back">← Ponton</button><button id="audio" aria-label="Activer le son" title="Son"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/><path id="mute" d="M2 2l20 20" stroke-width="2.5"/></svg></button><button id="help" aria-label="Indice" title="Indice">?</button><button id="full" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav>
 <div class="bar"><span id="goal" role="status">Touche un + pour calculer.</span><button id="routes" title="Menu du jeu" aria-label="Menu du jeu" aria-haspopup="dialog" onclick="document.getElementById('routesBox').showModal()">☰</button><button id="book"><svg viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg><span>Carnet <b>0/3</b></span></button></div>
 <dialog><button class="round" id="close" aria-label="Fermer">×</button><div id="content"></div></dialog><dialog id="routesBox" aria-labelledby="routesTitle"><button class="round" aria-label="Fermer" onclick="this.parentNode.close()">×</button>
- <h2 id="routesTitle">Menu du jeu · CM1</h2><p style="font:500 15px/1.4 system-ui;margin:8px 4px 14px">Ouvre la cale de Barbe Noire en cinq missions de CM1. Entraîne-toi au calcul mental avec les tables de 8 et 9 et les multiplications par 10, 100 et 1 000.</p><section><a href="/" target="_blank" rel="noopener">Accueil</a><a href="/niveau/cm1/calcul-mental/" target="_blank" rel="noopener">Calcul mental · CM1</a></section>
+ <h2 id="printTitle" class="printHeading printPart">Livrets et corrigés PDF · CM1</h2><h2 id="routesTitle">Menu du jeu · CM1</h2><p style="font:500 15px/1.4 system-ui;margin:8px 4px 14px">Ouvre la cale de Barbe Noire en cinq missions de CM1. Entraîne-toi au calcul mental avec les tables de 8 et 9 et les multiplications par 10, 100 et 1 000.</p><section><a href="/" target="_blank" rel="noopener">Accueil</a><a href="/niveau/cm1/calcul-mental/" target="_blank" rel="noopener">Calcul mental · CM1</a></section>
  <h3>Changer de niveau</h3><section><a href="/jeux/tresor-barbe-noire-cp/" target="_blank" rel="noopener">CP</a><a href="/jeux/tresor-barbe-noire-ce1/" target="_blank" rel="noopener">CE1</a><a href="/jeux/tresor-barbe-noire-ce2/" target="_blank" rel="noopener">CE2</a><span aria-current="page">CM1</span></section><h3>Langue du jeu</h3><section><span aria-current="page">Français</span><a href="/en/games/blackbeard-cm1/" target="_blank" rel="noopener" lang="en" hreflang="en">English</a><a href="/es/games/blackbeard-cm1/" target="_blank" rel="noopener" lang="es" hreflang="es">Español</a><a href="/zh/games/blackbeard-cm1/" target="_blank" rel="noopener" lang="zh" hreflang="zh">中文</a></section>
- <h3>Pour t’entraîner</h3><section><a href="/jeux/mission-calcul-cm1-livret-2/" target="_blank" rel="noopener">Mission calcul CM1 · Livret 2</a><a href="/jeux/lucius-chiffres-romains/" target="_blank" rel="noopener" >Lucius mène l’enquête · CM1</a></section><h3>Livrets PDF</h3><section><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-David-Bleja.pdf" target="_blank" rel="noopener">Couleur A5</a><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-Eco.pdf" target="_blank" rel="noopener">Éco A5</a><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-Eco-A4.pdf" target="_blank" rel="noopener">Éco A4</a></section><details><summary>Corrigés enseignants</summary><section><a href="/pdf/Corrige-Barbe-Noire-CM1-Calligraphie.pdf" target="_blank" rel="noopener">Couleur A5</a><a href="/pdf/Corrige-Barbe-Noire-CM1-Eco.pdf" target="_blank" rel="noopener">Éco A5</a><a href="/pdf/Corrige-Barbe-Noire-CM1-Eco-A4.pdf" target="_blank" rel="noopener">Éco A4</a></section></details></dialog>
+ <h3>Pour t’entraîner</h3><section><a href="/jeux/mission-calcul-cm1-livret-2/" target="_blank" rel="noopener">Mission calcul CM1 · Livret 2</a><a href="/jeux/lucius-chiffres-romains/" target="_blank" rel="noopener" >Lucius mène l’enquête · CM1</a></section><h3 class="printPart">Livrets PDF</h3><section class="printPart"><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-David-Bleja.pdf" target="_blank" rel="noopener">Couleur A5</a><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-Eco.pdf" target="_blank" rel="noopener">Éco A5</a><a href="/pdf/Le-Tresor-de-Barbe-Noire-CM1-Eco-A4.pdf" target="_blank" rel="noopener">Éco A4</a></section><details class="printPart"><summary>Corrigés enseignants</summary><section class="printPart"><a href="/pdf/Corrige-Barbe-Noire-CM1-Calligraphie.pdf" target="_blank" rel="noopener">Couleur A5</a><a href="/pdf/Corrige-Barbe-Noire-CM1-Eco.pdf" target="_blank" rel="noopener">Éco A5</a><a href="/pdf/Corrige-Barbe-Noire-CM1-Eco-A4.pdf" target="_blank" rel="noopener">Éco A4</a></section></details></dialog><button type="button" class="printTab" aria-haspopup="dialog" aria-controls="routesBox" aria-label="Livrets et corrigés PDF · CM1" title="Livrets et corrigés PDF · CM1" onclick="showPrintPanel()"><svg aria-hidden="true" viewBox="0 0 20 22"><path d="M3 1h9l5 5v15H3z M12 1v6h5 M6 11h8 M6 15h6"/></svg>PDF</button><script>
+function showPrintPanel(){
+ const panel=document.getElementById("routesBox");
+ panel.classList.add("printOnly");
+ panel.setAttribute("aria-labelledby","printTitle");
+ panel.showModal();panel.scrollTop=0;
+}
+document.getElementById("routesBox").addEventListener("close",function(){
+ this.classList.remove("printOnly");this.setAttribute("aria-labelledby","routesTitle");
+});
+</script>
 </main><script>
 const $=q=>document.querySelector(q),D=$('dialog'),cv=$('#ponton'),c=cv.getContext('2d'),M=Math,pi=M.PI;
 const images=['/jeux/tresor-barbe-noire-ce1/mer.webp','/jeux/tresor-barbe-noire-ce1/galion.webp','/jeux/tresor-barbe-noire-ce1/ponton.webp','/jeux/tresor-barbe-noire-ce1/diamant.webp','/jeux/tresor-barbe-noire-ce1/ciel.webp'].map(src=>{let i=new Image;i.src=src;return i});

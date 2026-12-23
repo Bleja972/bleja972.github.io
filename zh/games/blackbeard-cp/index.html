@@ -264,6 +264,18 @@ nav button{white-space:nowrap}#goal{line-height:1.15}@media(max-width:550px){nav
 #routesBox span{background:#e8c585;color:#44280f;box-shadow:inset 0 0 0 1px #885327}
 #routesBox a:hover,#routesBox a:focus-visible{background:#803d1a;text-decoration:underline}
 @media(max-width:500px){.bar{padding:5px 7px!important;gap:4px!important}.bar #book{padding:5px;font-size:12px}.bar #book svg{display:none}#goal{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+button.printTab{position:fixed;right:0;top:26%;z-index:18;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:58px;min-width:0;padding:4px 2px;background:#442718ef;color:#ffe5a7;border:1px solid #e6bd77;border-right:none;border-radius:10px 0 0 10px;box-shadow:0 2px 6px #0005;font:700 13px/1 system-ui;letter-spacing:.03em;cursor:pointer;pointer-events:auto}
+button.printTab svg{width:18px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+button.printTab:hover,button.printTab:focus-visible{background:#713e21;outline:2px solid #ffdc84;outline-offset:-3px}
+#routesBox.printOnly>:not(button,.printPart),#paths.printOnly>:not(button,.books,.printPart){display:none!important}
+#routesBox .printHeading,#paths .printHeading{display:none}
+#routesBox.printOnly .printHeading,#paths.printOnly .printHeading{display:block;font:700 21px/1.3 system-ui;margin:6px 32px 16px 0}
+#routesBox.printOnly a{padding:12px}
+#paths.printOnly .lucpdf div{display:grid}
+dialog section button.printTab{position:absolute;top:14px;left:0;right:auto;height:44px;width:52px;border-radius:0 9px 9px 0;border:1px solid #e6bd77;border-left:none;flex-direction:row}
+dialog section button.printTab svg{display:none}
+@media(max-height:500px){button.printTab{height:44px;top:34%}button.printTab svg{display:none}}
 </style></head>
 <body><main><div id="room"><img id="decor" alt="船长室" src="/jeux/tresor-barbe-noire-ce1/cabine.webp"><img id="anne" alt="安妮·邦尼" src="/jeux/tresor-barbe-noire-ce1/anne.webp">
 <button id="talk" onclick="meet()">和安妮说话</button></div>
@@ -278,9 +290,19 @@ nav button{white-space:nowrap}#goal{line-height:1.15}@media(max-width:550px){nav
 <nav><button id="to5" hidden>货舱 →</button><button id="to4" hidden>地图 →</button><button id="mapNav">雨林 →</button><button id="back">← 码头</button><button id="audio" aria-label="开启声音" title="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/><path id="mute" d="M2 2l20 20" stroke-width="2.5"/></svg></button><button id="help" aria-label="提示" title="提示">?</button><button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav>
 <div class="bar"><span id="goal" role="status">点按加号开始计算。</span><button id="routes" title="游戏菜单" aria-label="游戏菜单" aria-haspopup="dialog" onclick="document.getElementById('routesBox').showModal()">☰</button><button id="book"><svg viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg><span>航海日志 <b>0/3</b></span></button></div>
 <dialog><button class="round" id="close" aria-label="关闭">×</button><div id="content"></div></dialog><dialog id="routesBox" aria-labelledby="routesTitle"><button class="round" aria-label="关闭" onclick="this.parentNode.close()">×</button>
- <h2 id="routesTitle">游戏菜单 · 一年级</h2><p style="font:500 15px/1.4 system-ui;margin:8px 4px 14px">跟着鹦鹉可可去马提尼克岛寻宝！在五关一年级口算游戏中练习凑十和10以内的加减法，读懂金币数量的变化。可下载练习册和答案。</p><section><a href="/zh/" target="_blank" rel="noopener">首页</a><a href="/zh/grade/cp/mental-arithmetic/" target="_blank" rel="noopener">口算 · 一年级</a></section>
+ <h2 id="printTitle" class="printHeading printPart">练习册与参考答案 PDF · 一年级</h2><h2 id="routesTitle">游戏菜单 · 一年级</h2><p style="font:500 15px/1.4 system-ui;margin:8px 4px 14px">跟着鹦鹉可可去马提尼克岛寻宝！在五关一年级口算游戏中练习凑十和10以内的加减法，读懂金币数量的变化。可下载练习册和答案。</p><section><a href="/zh/" target="_blank" rel="noopener">首页</a><a href="/zh/grade/cp/mental-arithmetic/" target="_blank" rel="noopener">口算 · 一年级</a></section>
  <h3>选择年级</h3><section><span aria-current="page">一年级</span><a href="/zh/games/blackbeard-ce1/" target="_blank" rel="noopener">二年级</a><a href="/zh/games/blackbeard-ce2/" target="_blank" rel="noopener">三年级</a><a href="/zh/games/blackbeard-cm1/" target="_blank" rel="noopener">四年级</a></section><h3>游戏语言</h3><section><a href="/jeux/tresor-barbe-noire-cp/" target="_blank" rel="noopener" lang="fr" hreflang="fr">Français</a><a href="/en/games/blackbeard-cp/" target="_blank" rel="noopener" lang="en" hreflang="en">English</a><a href="/es/games/blackbeard-cp/" target="_blank" rel="noopener" lang="es" hreflang="es">Español</a><span aria-current="page">中文</span></section>
- <h3>巩固练习</h3><section><a href="/zh/games/mission-crossing-ten/" target="_blank" rel="noopener">跨越整十数</a></section><h3>练习册 PDF</h3><section><a href="/pdf/blackbeard/zh-cp-book-color.pdf" target="_blank" rel="noopener">彩色版 A5</a><a href="/pdf/blackbeard/zh-cp-book-eco.pdf" target="_blank" rel="noopener">省墨版 A5</a><a href="/pdf/blackbeard/zh-cp-book-eco-a4.pdf" target="_blank" rel="noopener">省墨版 A4</a></section><details><summary>教师参考答案</summary><section><a href="/pdf/blackbeard/zh-cp-answers-color.pdf" target="_blank" rel="noopener">彩色版 A5</a><a href="/pdf/blackbeard/zh-cp-answers-eco.pdf" target="_blank" rel="noopener">省墨版 A5</a><a href="/pdf/blackbeard/zh-cp-answers-eco-a4.pdf" target="_blank" rel="noopener">省墨版 A4</a></section></details></dialog>
+ <h3>巩固练习</h3><section><a href="/zh/games/mission-crossing-ten/" target="_blank" rel="noopener">跨越整十数</a></section><h3 class="printPart">练习册 PDF</h3><section class="printPart"><a href="/pdf/blackbeard/zh-cp-book-color.pdf" target="_blank" rel="noopener">彩色版 A5</a><a href="/pdf/blackbeard/zh-cp-book-eco.pdf" target="_blank" rel="noopener">省墨版 A5</a><a href="/pdf/blackbeard/zh-cp-book-eco-a4.pdf" target="_blank" rel="noopener">省墨版 A4</a></section><details class="printPart"><summary>教师参考答案</summary><section class="printPart"><a href="/pdf/blackbeard/zh-cp-answers-color.pdf" target="_blank" rel="noopener">彩色版 A5</a><a href="/pdf/blackbeard/zh-cp-answers-eco.pdf" target="_blank" rel="noopener">省墨版 A5</a><a href="/pdf/blackbeard/zh-cp-answers-eco-a4.pdf" target="_blank" rel="noopener">省墨版 A4</a></section></details></dialog><button type="button" class="printTab" aria-haspopup="dialog" aria-controls="routesBox" aria-label="练习册与参考答案 PDF · 一年级" title="练习册与参考答案 PDF · 一年级" onclick="showPrintPanel()"><svg aria-hidden="true" viewBox="0 0 20 22"><path d="M3 1h9l5 5v15H3z M12 1v6h5 M6 11h8 M6 15h6"/></svg>PDF</button><script>
+function showPrintPanel(){
+ const panel=document.getElementById("routesBox");
+ panel.classList.add("printOnly");
+ panel.setAttribute("aria-labelledby","printTitle");
+ panel.showModal();panel.scrollTop=0;
+}
+document.getElementById("routesBox").addEventListener("close",function(){
+ this.classList.remove("printOnly");this.setAttribute("aria-labelledby","routesTitle");
+});
+</script>
 </main><script>
 const $=q=>document.querySelector(q),D=$("dialog"),cv=$("#ponton"),c=cv.getContext("2d"),M=Math,pi=M.PI;
 const images=["/jeux/tresor-barbe-noire-ce1/mer.webp","/jeux/tresor-barbe-noire-ce1/galion.webp","/jeux/tresor-barbe-noire-ce1/ponton.webp","/jeux/tresor-barbe-noire-ce1/diamant.webp","/jeux/tresor-barbe-noire-ce1/ciel.webp"].map(src=>{let i=new Image;i.src=src;return i});
