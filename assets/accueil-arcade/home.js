@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if (/^\/(en|es|zh)\/games\/blackbeard-(cp|ce1|ce2|cm1)\/$/.test(href)) return href;
   if (language === 'fr' && id === 'tresor-barbe-noire-cm1') return '/jeux/tresor-barbe-noire-cm1/';
   if (language === 'fr' && id === 'tresor-barbe-noire-ce2') return '/jeux/tresor-barbe-noire-ce2/';
   if (language === 'fr' && id === 'tresor-barbe-noire-cp') return '/jeux/tresor-barbe-noire-cp/';

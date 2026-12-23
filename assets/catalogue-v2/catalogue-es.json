@@ -1,5 +1,254 @@
 [
   {
+    "id": "es-blackbeard-cp",
+    "sourceId": "tresor-barbe-noire-cp",
+    "slug": "blackbeard-cp",
+    "title": "El tesoro de Barbanegra",
+    "url": "/es/games/blackbeard-cp/",
+    "path": "/es/games/blackbeard-cp/",
+    "description": "Busca el tesoro de Barbanegra en cinco misiones. Completa hasta 10, compara sumas y resuelve problemas con Coco.",
+    "short": "Busca el tesoro de Barbanegra en cinco misiones. Completa hasta 10, compara sumas y resuelve problemas con Coco.",
+    "objective": "Busca el tesoro de Barbanegra en cinco misiones. Completa hasta 10, compara sumas y resuelve problemas con Coco.",
+    "levels": [
+      "CP"
+    ],
+    "level": "CP",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-cp",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "Cálculo mental",
+    "groupName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-cp-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-cp-es.webp",
+    "imageAlt": "La roca del Diamante y el galeón tras encontrar dos pistas",
+    "pdfUrl": "/pdf/blackbeard/es-cp-book-color.pdf",
+    "pdfLabel": "Cuaderno · Color A5",
+    "pdfResources": [
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/blackbeard/es-cp-book-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-cp-book-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-cp-book-eco-a4.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/blackbeard/es-cp-answers-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-cp-answers-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-cp-answers-eco-a4.pdf",
+        "language": "es"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "es-blackbeard-ce1",
+    "sourceId": "tresor-barbe-noire-ce1",
+    "slug": "blackbeard-ce1",
+    "title": "El tesoro de Barbanegra",
+    "url": "/es/games/blackbeard-ce1/",
+    "path": "/es/games/blackbeard-ce1/",
+    "description": "Busca el tesoro de Barbanegra en cinco misiones. Suma y resta mentalmente, sigue rutas en una cuadrícula y resuelve problemas.",
+    "short": "Busca el tesoro de Barbanegra en cinco misiones. Suma y resta mentalmente, sigue rutas en una cuadrícula y resuelve problemas.",
+    "objective": "Busca el tesoro de Barbanegra en cinco misiones. Suma y resta mentalmente, sigue rutas en una cuadrícula y resuelve problemas.",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-ce1",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "Cálculo mental",
+    "groupName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-ce1-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-ce1-es.webp",
+    "imageAlt": "El galeón y la roca del Diamante tras hallar la primera pista",
+    "pdfUrl": "/pdf/blackbeard/es-ce1-book-color.pdf",
+    "pdfLabel": "Cuaderno · Color A5",
+    "pdfResources": [
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/blackbeard/es-ce1-book-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-ce1-book-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-ce1-book-eco-a4.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/blackbeard/es-ce1-answers-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-ce1-answers-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-ce1-answers-eco-a4.pdf",
+        "language": "es"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "es-blackbeard-ce2",
+    "sourceId": "tresor-barbe-noire-ce2",
+    "slug": "blackbeard-ce2",
+    "title": "El tesoro de Barbanegra",
+    "url": "/es/games/blackbeard-ce2/",
+    "path": "/es/games/blackbeard-ce2/",
+    "description": "Explora Martinica en cinco misiones. Usa el cálculo mental y las tablas del 2, 3, 4, 5 y 10 para abrir el cofre.",
+    "short": "Explora Martinica en cinco misiones. Usa el cálculo mental y las tablas del 2, 3, 4, 5 y 10 para abrir el cofre.",
+    "objective": "Explora Martinica en cinco misiones. Usa el cálculo mental y las tablas del 2, 3, 4, 5 y 10 para abrir el cofre.",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-ce2",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "Cálculo mental",
+    "groupName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-ce2-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-ce2-es.webp",
+    "imageAlt": "Anne Bonny en el camarote del capitán tras cinco aciertos",
+    "pdfUrl": "/pdf/blackbeard/es-ce2-book-color.pdf",
+    "pdfLabel": "Cuaderno · Color A5",
+    "pdfResources": [
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/blackbeard/es-ce2-book-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-ce2-book-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-ce2-book-eco-a4.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/blackbeard/es-ce2-answers-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-ce2-answers-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-ce2-answers-eco-a4.pdf",
+        "language": "es"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "es-blackbeard-cm1",
+    "sourceId": "tresor-barbe-noire-cm1",
+    "slug": "blackbeard-cm1",
+    "title": "El tesoro de Barbanegra",
+    "url": "/es/games/blackbeard-cm1/",
+    "path": "/es/games/blackbeard-cm1/",
+    "description": "Explora Martinica con Coco. Usa las tablas, el valor posicional y la propiedad distributiva para abrir el cofre.",
+    "short": "Explora Martinica con Coco. Usa las tablas, el valor posicional y la propiedad distributiva para abrir el cofre.",
+    "objective": "Explora Martinica con Coco. Usa las tablas, el valor posicional y la propiedad distributiva para abrir el cofre.",
+    "levels": [
+      "CM1"
+    ],
+    "level": "CM1",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-cm1",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "Cálculo mental",
+    "groupName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-cm1-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-cm1-es.webp",
+    "imageAlt": "Mary Read y Coco junto a la cascada tras diez aciertos",
+    "pdfUrl": "/pdf/blackbeard/es-cm1-book-color.pdf",
+    "pdfLabel": "Cuaderno · Color A5",
+    "pdfResources": [
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/blackbeard/es-cm1-book-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-cm1-book-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-cm1-book-eco-a4.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/blackbeard/es-cm1-answers-color.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/blackbeard/es-cm1-answers-eco.pdf",
+        "language": "es"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/blackbeard/es-cm1-answers-eco-a4.pdf",
+        "language": "es"
+      }
+    ],
+    "playClicks": 0
+  },
+
+  {
     "title": "Memoria de colores",
     "url": "/es/games/memoria-de-colores/",
     "description": "Memoriza los colores de la pagoda en 10 segundos. Ilumina los pisos de abajo arriba en ocho rondas, desde 3 hasta 10 colores.",

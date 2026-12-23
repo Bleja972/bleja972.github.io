@@ -1,5 +1,254 @@
 [
   {
+    "id": "zh-blackbeard-cp",
+    "sourceId": "tresor-barbe-noire-cp",
+    "slug": "blackbeard-cp",
+    "title": "黑胡子的宝藏",
+    "url": "/zh/games/blackbeard-cp/",
+    "path": "/zh/games/blackbeard-cp/",
+    "description": "和可可一起闯过五关，练习凑十、比较算式和解决金币问题，找到黑胡子的宝藏。",
+    "short": "和可可一起闯过五关，练习凑十、比较算式和解决金币问题，找到黑胡子的宝藏。",
+    "objective": "和可可一起闯过五关，练习凑十、比较算式和解决金币问题，找到黑胡子的宝藏。",
+    "levels": [
+      "CP"
+    ],
+    "level": "CP",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-cp",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-cp-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-cp-zh.webp",
+    "imageAlt": "找到两条线索后的钻石岩和大帆船",
+    "pdfUrl": "/pdf/blackbeard/zh-cp-book-color.pdf",
+    "pdfLabel": "练习册 · 彩色 A5",
+    "pdfResources": [
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-cp-book-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-cp-book-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-cp-book-eco-a4.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-cp-answers-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-cp-answers-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-cp-answers-eco-a4.pdf",
+        "language": "zh"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "zh-blackbeard-ce1",
+    "sourceId": "tresor-barbe-noire-ce1",
+    "slug": "blackbeard-ce1",
+    "title": "黑胡子的宝藏",
+    "url": "/zh/games/blackbeard-ce1/",
+    "path": "/zh/games/blackbeard-ce1/",
+    "description": "完成五项任务，寻找黑胡子的宝藏。练习加减法口算，在方格图上辨认方向，解决金币增减问题。",
+    "short": "完成五项任务，寻找黑胡子的宝藏。练习加减法口算，在方格图上辨认方向，解决金币增减问题。",
+    "objective": "完成五项任务，寻找黑胡子的宝藏。练习加减法口算，在方格图上辨认方向，解决金币增减问题。",
+    "levels": [
+      "CE1"
+    ],
+    "level": "CE1",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-ce1",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-ce1-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-ce1-zh.webp",
+    "imageAlt": "找到第一条线索后的码头、钻石岩和大帆船",
+    "pdfUrl": "/pdf/blackbeard/zh-ce1-book-color.pdf",
+    "pdfLabel": "练习册 · 彩色 A5",
+    "pdfResources": [
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-ce1-book-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-ce1-book-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-ce1-book-eco-a4.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-ce1-answers-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-ce1-answers-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-ce1-answers-eco-a4.pdf",
+        "language": "zh"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "zh-blackbeard-ce2",
+    "sourceId": "tresor-barbe-noire-ce2",
+    "slug": "blackbeard-ce2",
+    "title": "黑胡子的宝藏",
+    "url": "/zh/games/blackbeard-ce2/",
+    "path": "/zh/games/blackbeard-ce2/",
+    "description": "在马提尼克岛完成五项任务，巧用口算和2、3、4、5、10的乘法口诀，打开宝箱。",
+    "short": "在马提尼克岛完成五项任务，巧用口算和2、3、4、5、10的乘法口诀，打开宝箱。",
+    "objective": "在马提尼克岛完成五项任务，巧用口算和2、3、4、5、10的乘法口诀，打开宝箱。",
+    "levels": [
+      "CE2"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-ce2",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-ce2-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-ce2-zh.webp",
+    "imageAlt": "答对五道题后，安妮·邦尼在船长室等你",
+    "pdfUrl": "/pdf/blackbeard/zh-ce2-book-color.pdf",
+    "pdfLabel": "练习册 · 彩色 A5",
+    "pdfResources": [
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-ce2-book-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-ce2-book-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-ce2-book-eco-a4.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-ce2-answers-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-ce2-answers-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-ce2-answers-eco-a4.pdf",
+        "language": "zh"
+      }
+    ],
+    "playClicks": 0
+  },
+  {
+    "id": "zh-blackbeard-cm1",
+    "sourceId": "tresor-barbe-noire-cm1",
+    "slug": "blackbeard-cm1",
+    "title": "黑胡子的宝藏",
+    "url": "/zh/games/blackbeard-cm1/",
+    "path": "/zh/games/blackbeard-cm1/",
+    "description": "和可可一起探索马提尼克岛，运用乘法口诀、数位知识和乘法分配律打开宝箱。",
+    "short": "和可可一起探索马提尼克岛，运用乘法口诀、数位知识和乘法分配律打开宝箱。",
+    "objective": "和可可一起探索马提尼克岛，运用乘法口诀、数位知识和乘法分配律打开宝箱。",
+    "levels": [
+      "CM1"
+    ],
+    "level": "CM1",
+    "subject": "Mathématiques",
+    "category": "calcul-mental-cm1",
+    "group": "mental",
+    "skill": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "thumb": "/assets/catalogue-v2/captures/barbe-noire-cm1-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/barbe-noire-cm1-zh.webp",
+    "imageAlt": "答对十道题后，玛丽·里德和鹦鹉可可在瀑布旁等你",
+    "pdfUrl": "/pdf/blackbeard/zh-cm1-book-color.pdf",
+    "pdfLabel": "练习册 · 彩色 A5",
+    "pdfResources": [
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-cm1-book-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-cm1-book-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-cm1-book-eco-a4.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/blackbeard/zh-cm1-answers-color.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/blackbeard/zh-cm1-answers-eco.pdf",
+        "language": "zh"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/blackbeard/zh-cm1-answers-eco-a4.pdf",
+        "language": "zh"
+      }
+    ],
+    "playClicks": 0
+  },
+
+  {
     "title": "颜色记忆挑战",
     "url": "/zh/games/le-memory-des-couleurs/",
     "description": "用10秒钟从下往上记住宝塔每一层的颜色，再按顺序点亮宝塔。共八轮，从3种颜色逐步增加到10种，锻炼视觉记忆力和专注力。",
