@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucius and the Missing Gold · Roman numerals for Years 4 and 5</title><base href="/jeux/lucius-chiffres-romains/"><link rel="canonical" href="https://bleja972.github.io/en/games/lucius-roman-numerals/"><meta name="description" content="Crack Roman numeral puzzles up to 10,000, question four suspects and track down the stolen gold in ancient Rome."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/lucius-romains-en.webp"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:Imperial;src:url(titre.ttf)}
+@font-face{font-family:Body;src:url(texte.ttf)}
+:root{--gold:#ffda8b}
+*{box-sizing:border-box}body{margin:0;color:#ffefd2;background:#23160e;font:18px Body,Arial,sans-serif;min-height:100svh}body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#1b090456,transparent 30%,#1006030d 60%,#170801c9),url(forum.webp) center center/100% 100%}
+button,select{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button{border:1px solid #c59852;background:#27150eea;border-radius:7px;padding:8px 14px;box-shadow:0 3px 6px #15060080;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.2)}button:active{transform:translateY(2px)}button:focus-visible,select:focus-visible{outline:3px solid #ffe485;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 3vw;background:linear-gradient(100deg,#310d0af5,#681b13ed,#290b08fa);border-bottom:2px solid #c59852;box-shadow:0 4px 18px #12030080}
+.brand{font:26px Imperial;display:flex;align-items:center;gap:12px;color:var(--gold)}.brand small{font:12px Body;display:block;letter-spacing:2px}nav{display:flex;gap:8px}nav button{display:flex;align-items:center;gap:8px;font-size:16px}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#seal{width:48px;height:48px;display:grid;place-items:center;border:3px double #ffdb8d;border-radius:50%;font:16px Imperial;background:#501307}
+main{width:min(650px,57vw);margin:clamp(16px,4vh,58px) auto 22px;text-align:center;background:linear-gradient(120deg,#241913f7,#170e0af5);border:1px solid #ffdc8d;padding:18px 26px 20px;outline:1px solid #ad7d42;outline-offset:-6px;border-radius:13px;box-shadow:0 15px 50px #11060099}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}#rank{padding:5px 10px;font-size:15px;color:var(--gold);background:#562019}#points{color:var(--gold);font-size:16px}.dots{display:flex;gap:9px}.dots i{width:10px;height:10px;border:1px solid #dcb771;transform:rotate(45deg)}.dots .yes{background:var(--gold)}.dots .now{box-shadow:0 0 7px #ffc054;background:#ad3525}
+h1,h2{font:clamp(30px,3vw,43px) Imperial;margin:8px 0 3px;color:var(--gold);line-height:1.05}#task{margin:5px 0 13px;font-size:18px}
+.slab,.key{background:url(pierre.webp) center/100% 100%;color:#392519;border:0;box-shadow:0 4px 0 #715336,0 6px 6px #0007;border-radius:5px}
+.slab{width:100%;height:clamp(98px,17vh,163px);display:block}
+#entry{display:flex;align-items:center;justify-content:center;margin:15px auto 8px;min-height:54px;background:#110d09;border:1px solid #876436;border-radius:6px;color:#ffe8b1;font: bold 32px Georgia,serif;padding:5px 9px;white-space:nowrap}#entry.empty{font:16px Body;color:#cbb596}
+.over{border-top:.08em solid;line-height:1;display:inline-block}#keys{display:grid;gap:9px;margin:10px 0 15px}.key{height:clamp(45px,6.8vh,64px);font: bold 28px Georgia,serif;text-shadow:0 1px 1px #fff,0 -1px 1px #36200e;padding:3px 0}.key small{font:12px Body;display:block}.keysrom .key{height:54px}
+#feedback{font-size:16px;min-height:25px;line-height:1.25;color:#ffdc95;margin-top:8px}#feedback.good{color:#adffbd}#feedback.bad{color:#ffb5a0}
+.primary{background:linear-gradient(#a63222,#69160d);border-color:#f1be68;box-shadow:inset 0 0 0 3px #66140f,0 3px 4px #0006;color:#fff4d8;font-size:19px;flex:1}
+#actions button{min-height:47px}#actions .tool{color:#ffe0a6;font-size:16px}
+dialog{background:linear-gradient(140deg,#35231b,#1c110b);border:2px solid #deb372;color:#ffefd2;max-width:min(94vw,570px);max-height:92svh;padding:24px;border-radius:12px;box-shadow:0 10px 70px black;font-size:17px}dialog::backdrop{background:#100704a8}dialog h2{font-size:32px;margin:0 0 15px}dialog b{color:var(--gold)}dialog p{margin:12px 0}#close{float:right;padding:2px 10px;font-size:23px;margin-left:10px}.levels button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:9px 0;font-size:16px;text-align:left}.levels .active{background:#7a261b}select{width:100%;background:#281609;padding:8px;border:1px solid #c59852;border-radius:5px;margin:6px 0}.legend{display:flex;gap:4px;justify-content:center}.legend div{text-align:center;background:#ffedc9;color:#341e12;padding:6px 2px;border-radius:4px;flex:1;font-size:14px}.legend strong{display:block;font:bold 23px Georgia}.wide{width:100%;margin-top:12px}#info{font-size:14px;color:#e5ca9f;margin:10px 0 0}button[hidden]{display:none}
+@media(max-aspect-ratio:6/5){body:before{background-size:cover,auto 100%;background-position:center,left center}main{width:min(94vw,640px);margin-top:10vh}}
+@media(max-width:760px){header{padding:7px 10px}.brand{font-size:21px;gap:6px}.brand small{font-size:10px;letter-spacing:1px}#seal{display:none}nav button{padding:9px}nav span{display:none}main{width:95vw;padding:15px;margin-top:clamp(16px,9vh,95px)}#rank,#points{font-size:13px}.dots{gap:5px}.dots i{width:7px;height:7px}#task{font-size:16px}.key{font-size:23px}#actions button{padding:6px 9px;font-size:15px}#keys{gap:7px}dialog{padding:18px}#entry{font-size:27px}#info{font-size:13px}}
+@media(max-height:760px){main{margin:12px auto;padding:13px 18px}.slab{height:99px}header{padding-block:5px}#seal{height:42px;width:42px}h1{font-size:31px}#entry{margin:10px 0 5px;min-height:43px}#task{margin:4px 0 8px}#info{margin-top:5px}.key{height:43px}}
+@media(max-height:510px) and (orientation:landscape){main{width:78vw;display:grid;grid-template-columns:42% 56%;gap:5px 2%}header{display:none}main>.row:first-child,#feedback,#info{grid-column:1/3}h1,#task,.slab{grid-column:1}#entry{grid-area:2/2;margin:0}#keys{grid-area:3/2/5/3;margin:0}#actions{grid-column:1/3}.key{height:42px}#task{font-size:14px}h1{font-size:23px}header{display:flex;padding:2px 10px}.brand small,#seal{display:none}nav button{padding:4px}.slab{height:74px}}
+@media(max-aspect-ratio:4/5){body:before{background-size:100% 100%,100% auto;background-position:center,center 53px;background-repeat:no-repeat}main{margin-top:32vw}#entry{font-size:23px}}input{font:20px Body;width:100%;margin:12px 0;padding:9px;background:#ffedc9;color:#241207;border-radius:6px;border:0}
+</style>
+<header><div class="brand"><div id="seal">SPQR</div><div>Lucius and the Missing Gold<small>YEARS 4 & 5 · ROMAN NUMERALS</small></div></div><nav><button id="roomBtn">Palace</button>
+<button id="menu" aria-label="Practice"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16v-6m5 6v-6m4 6v-6m5 6v-6M2 7l10-5 10 5Z"/></svg><span>Levels</span></button>
+<button id="guide" aria-label="Guide"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span>Guide</span></button>
+<button id="sound" aria-label="Sound" aria-pressed="true"></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav></header>
+<style>
+[hidden]{display:none!important}
+#vault{position:relative;isolation:isolate;width:100%;height:calc(100svh - 70px);min-height:500px;display:flex;flex-direction:column;justify-content:space-between}
+#vault:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#13080395,transparent 28%,transparent 73%,#120600b8),url(palais.webp) center /100% 100%}
+#story{text-align:center;padding:12px 14px 18px;pointer-events:none;background:linear-gradient(#1b0803d9,#18060091,transparent);text-shadow:0 2px 4px #000}
+#story h1{margin:0 0 5px;color:#ffe1a0}#story p{margin:0 auto;max-width:820px}
+.pin{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;padding:0;display:grid;justify-items:center;gap:5px}
+.pin:active{transform:translate(-50%,-48%)}
+.pin strong{background:#761e11;border:3px double #ffdf97;border-radius:100%;height:44px;width:44px;font:26px/38px Georgia;color:#ffdf97;box-shadow:0 0 12px #160802,0 0 0 4px #ffc55c64;animation:gleam 2.5s infinite}
+.pin span{background:#1e0f08ed;border:1px solid #d5a661;border-radius:4px;padding:4px 11px;font-size:15px;white-space:nowrap}
+.pin.found strong{background:#17503f;animation:none}.pin.ready strong{background:#ffcf6a;color:#491200}
+@keyframes gleam{50%{box-shadow:0 0 18px #ffbd52,0 0 0 10px #ffc55c24}}
+#bag{background:linear-gradient(#271409ec,#100904fc);border-top:1px solid #d9af66;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;color:var(--gold)}
+#bag button{font-size:15px}#medals{display:flex;gap:8px}.medal{border-radius:50%;border:3px double #cda059;min-width:42px;text-align:center;padding:8px;font: bold 15px Georgia;color:#eac58b;background:#29180d}
+.medal.got{background:linear-gradient(130deg,#fff1ad,#d2943a);color:#441b03;box-shadow:inset 0 1px 5px #7f5418}
+#bag .counter{font-size:16px}
+dialog{width:min(94vw,570px)}dialog section{clear:both}dialog h2{padding-right:34px}#close{position:absolute;right:9px;top:9px;z-index:20;min-width:42px;min-height:42px;touch-action:manipulation}.mint,.mint *{pointer-events:none}
+.etch{display:flex;align-items:center;justify-content:center;min-height:82px;padding:15px;font:bold clamp(23px,4vw,36px) Georgia;letter-spacing:1px;text-shadow:0 2px 1px #ffebc1,0 -1px 1px #201408;margin:14px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.choices button{font-size:clamp(16px,2.4vw,23px)}
+#reply{color:#ffcca5;margin:12px 0;min-height:24px}#reply.win{color:#bcffc3}
+#type{display:grid;gap:6px;margin:12px 0}#type button{height:45px;font-size:21px}
+#given{font:bold 23px Georgia;color:var(--gold);text-align:center;min-height:45px;line-height:45px;background:#120a06;border-radius:4px;overflow-wrap:anywhere}
+#questnav button{font-size:15px;padding:7px 10px}
+#questnav .primary{font-size:18px}.mini{font-size:14px;color:#e9c585;letter-spacing:1px}
+#roomBtn{font-size:15px}
+@media(max-width:760px){#vault{height:calc(100svh - 56px);min-height:510px}#story h1{font-size:27px}#story p{font-size:15px}#bag{gap:7px;flex-wrap:wrap;padding:9px}#bag button{font-size:13px;padding:8px}#medals{gap:4px}.medal{min-width:34px;padding:6px 3px;font-size:13px}.pin span{font-size:12px;padding:4px}#roomBtn{font-size:12px;padding:7px}#questnav button{padding:7px}#bag .counter{font-size:13px}.pin strong{height:37px;width:37px;line-height:31px;font-size:22px}.choices{gap:6px}#vault:before{background-size:100% 100%,100% 74%;background-position:center,center 55%;background-repeat:no-repeat;background-color:#21170f}#story{padding:8px}#type button{font-size:18px}}
+@media(max-height:520px){#vault{min-height:430px}#story h1{font-size:22px}#story p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pin strong{animation:none}}
+</style>
+<style>
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.sus button{padding:8px}.portrait{display:block;width:min(24vw,110px);aspect-ratio:1;border:2px solid #d6ad66;border-radius:50%;margin:0 auto 6px;background:url(portraits.webp) no-repeat;background-size:200% 200%}.sus small{display:block;color:#ecd1a3}.note{font-size:16px;border-left:3px solid #bd8f42;padding-left:9px;text-align:left}.route{text-align:center;color:#ffda8b;font:bold 22px Georgia;margin:12px auto}
+#atlas{display:grid;grid-template-columns:repeat(5,1fr);margin:auto;width:min(100%,46vh);aspect-ratio:1;background:url(port.webp) center/cover;border:3px solid #e6bf78}
+#atlas button{background:#ffde9a12;border:1px solid #502300a6;border-radius:0;font:700 24px Georgia;min-width:0;padding:0;box-shadow:none;color:white;text-shadow:0 1px 3px black}#atlas button.here{background:#891805cf;outline:2px solid gold}#atlas button.past{background:#14423dba}#atlas button:hover{box-shadow:inset 0 0 0 2px gold}
+</style>
+<style>
+#forumAir{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.mint{height:clamp(54px,9vh,84px);position:relative;margin:0 auto 8px;perspective:600px}
+.denarius{height:100%;aspect-ratio:1;margin:auto;filter:drop-shadow(0 3px 0 #794213) drop-shadow(0 6px 6px #0009)}
+.mint:after{content:'';position:absolute;inset:auto 40% -9px;height:7px;background:radial-gradient(ellipse,#0008,transparent 70%)}
+@media(prefers-reduced-motion:no-preference){
+.denarius{animation:landCoin 1.24s both}
+@keyframes landCoin{0%{transform:translate(-95px,-38px) rotateY(-620deg) rotateZ(-150deg)}38%{transform:translate(-26px,3px) rotateY(-320deg) rotateZ(-60deg)}57%{transform:translate(-11px,-10px) rotateY(-140deg) rotateZ(-15deg)}74%{transform:translate(0,2px) rotateY(-35deg)}86%{transform:translateY(-3px) rotateY(18deg)}100%{transform:none}}
+.pin strong{animation:goldLight 5s ease-in-out infinite}
+.pin:nth-child(2n) strong{animation-delay:-2.5s}
+@keyframes goldLight{0%,75%,100%{filter:none}85%{filter:brightness(1.42) drop-shadow(0 0 6px #ffcf74)}}
+.portrait,.got{animation:stampIn .44s both}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.18) rotate(-8deg)}60%{opacity:1;transform:scale(.97)}100%{transform:none}}
+}
+</style><div id="vault"><div id="story"><h1>The missing gold</h1><p id="objective"></p></div><div id="hot"></div><div id="bag"></div></div>
+<main><div class="row"><button id="rank"></button><div class="dots"></div><div id="points"></div></div>
+<h1></h1><p id="task"></p><canvas class="slab" width="1600" height="380" role="img"></canvas>
+<div id="entry" aria-live="polite"></div><div id="keys"></div>
+<div class="row" id="actions"><button class="tool" id="hint">Hint</button><button class="tool" id="erase">⌫ Clear</button><button id="check" class="primary">Check</button></div>
+<div id="feedback" aria-live="polite"></div><div id="info"></div></main>
+<dialog><button id="close" aria-label="Close">×</button><section></section></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),cv=$('canvas'),ctx=cv.getContext('2d');
+const stages=['The Forum','The legionaries','The gladiators','The Senate','Caesar’s triumph'],limits=[20,100,1000,3999,10000],alphabet='IVXLCDM',values=[1,5,10,50,100,500,1000];
+const pairs=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function simple(n){let s='';for(let [v,sym] of pairs)while(n>=v){s+=sym;n-=v}return s}
+function roman(n){return n<4000?simple(n):simple(Math.floor(n/1000)).toLowerCase()+simple(n%1000)}
+function pretty(s){return s.replace(/[ivx]+/g,m=>'<span class="over">'+m.toUpperCase()+'</span>')}
+function fmt(n){return n.toLocaleString('en-GB')}
+function speak(s){return s.replace(/[ivx]+/g,m=>' '+m.toUpperCase()+' with a bar above ')}
+function engrave(s){
+ let rect=cv.getBoundingClientRect(),r=1600/rect.width;cv.height=Math.round(rect.height*r);let h=cv.height;
+ let high=s.match(/^[ivx]+/)?.[0]||'',txt=s.toUpperCase();ctx.font='bold 300px Georgia,"Times New Roman",serif';ctx.font='bold '+Math.floor(Math.min(h*0.88,1330/ctx.measureText(txt).width*300))+'px Georgia,"Times New Roman",serif';
+ let x=(1600-ctx.measureText(txt).width)/2,y=h*.5+ctx.measureText('M').actualBoundingBoxAscent*.5+(high? h*.05:0);
+ let width=ctx.measureText(high.toUpperCase()).width;
+ function ink(dx,dy,c){ctx.fillStyle=c;ctx.fillText(txt,x+dx,y+dy);if(high)ctx.fillRect(x+dx,y-ctx.measureText('M').actualBoundingBoxAscent-h*.113+dy,width,Math.max(7,h*.036))}
+ ink(2,6,'#fff3cf');ink(-2,-3,'#765336');ink(0,0,'#39251b');ctx.globalCompositeOperation='source-atop';ctx.shadowColor='#080301';ctx.shadowBlur=6;ctx.shadowOffsetY=6;ctx.strokeStyle='#170f0b';ctx.lineWidth=5;ctx.strokeText(txt,x,y);ctx.globalCompositeOperation='source-over';cv.setAttribute('aria-label',speak(s))
+}
+let lev=0,mode='mix',questions=[],idx=0,n,write,entry='',locked=false,miss=0,first=0,helped=false,sound=true,audio,finished=false;
+let best=[0,0,0,0,0];try{best=JSON.parse(localStorage.romeDaviden)||best}catch{}
+const soundData=['son0.mp3', 'son1.mp3', 'son2.mp3', 'son3.mp3', 'son4.mp3', 'son5.mp3', 'son6.mp3', 'son7.mp3'];
+const quietMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const effects=['tile','paper','lock','step','coin','stamp','purse','court'];
+const clips={},voices=new Set();let mix,bed;
+function initSound(){
+ if(!sound)return;
+ try{
+ if(!audio){
+ audio=new AudioContext();mix=audio.createGain();mix.connect(audio.destination);
+ effects.forEach((name,i)=>{clips[name]=fetch(soundData[i]).then(r=>r.arrayBuffer()).then(a=>audio.decodeAudioData(a))});
+ clips.court.then(buf=>{bed=audio.createBufferSource();bed.buffer=buf;bed.loop=true;let g=audio.createGain();g.gain.value=.085;bed.connect(g).connect(mix);bed.start()})
+ }
+ audio.resume()
+ }catch{}
+}
+function fx(name){
+ if(!sound)return;initSound();if(!clips[name])return;
+ clips[name].then(buf=>{if(!sound||document.hidden)return;
+ let src=audio.createBufferSource(),g=audio.createGain();src.buffer=buf;src.playbackRate.value=.945+Math.random()*.11;
+ g.gain.value=({tile:.22,paper:.29,lock:.31,step:.42,coin:.35,stamp:.41,purse:.48})[name];
+ src.connect(g).connect(mix);voices.add(src);src.onended=()=>voices.delete(src);src.start()
+ })
+}
+document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend();else if(sound)audio.resume()}});
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||b.id==='sound')return;initSound();
+ let action=b.getAttribute('onclick')||'';
+ if(/journal|talk|helpQuest|guideStep|hintGame/.test(action)||['guide','hint','menu'].includes(b.id)||b.textContent.includes('Start investigating'))fx('paper');
+ if(b.id==='close')fx('tile')
+},true);
+function flying(){
+ let c=document.createElement('canvas');c.id='forumAir';c.setAttribute('aria-hidden','true');vault.append(c);
+ let p=c.getContext('2d'),last=0;
+ function frame(t){
+ requestAnimationFrame(frame);if(quietMotion.matches||vault.hidden||dlg.open||t-last<31)return;last=t;
+ let w=c.clientWidth,h=c.clientHeight,d=Math.min(3,Math.max(1.5,devicePixelRatio),3200/w);
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ p.setTransform(d,0,0,d,0,0);p.clearRect(0,0,w,h);t/=1000;
+ let narrow=matchMedia('(max-aspect-ratio:1/1)').matches;
+ p.save();if(narrow){p.translate(0,h*.143);p.scale(1,.74)}
+ for(let j=0;j<5;j++){
+ let u=((t+2-j*.38)%16)/6;if(u<0||u>1)continue;
+ let x=(.355+.29*u)*w,y=(.199-.075*Math.sin(Math.PI*u)+j*.009+.013*Math.sin(7*u+j))*h;
+ p.save();p.translate(x,y);p.rotate(.21*Math.sin(u*7+j));p.globalAlpha=Math.min(.85,8*u,8*(1-u));let r=w*(.0055+j*.0006);p.scale(r,r);
+ let f=Math.sin(25*t+j*4);p.fillStyle='#372c25';p.beginPath();p.moveTo(-.8,.22);p.quadraticCurveTo(-.18,-.21,.61,0);p.lineTo(.18,.13);p.lineTo(-.7,.4);p.lineTo(-.43,.18);p.fill();
+ for(let side of [-1,1]){p.beginPath();p.moveTo(-.27,.13);p.quadraticCurveTo(-.18,-.5*f,-1+side*.52,-f*1.14+side*.25);p.quadraticCurveTo(.12,-.76*f,.25,0);p.fill()}p.restore()
+ }
+ for(let j=0;j<78;j++){let x=((j*.618+.012*Math.sin(t*.58+j))%1)*w,y=((j*.387+1-t*.018%1)%1)*h;
+ p.fillStyle='rgba(255,230,161,'+(.18+.16*Math.sin(j+t*1.6))+')';p.beginPath();p.arc(x,y,.55+j%4*.29,0,7);p.fill()}
+ for(let [x,y,a] of [[.14,.16,0],[.434,.42,3],[.857,.29,6],[.56,.42,9]]){let b=Math.max(0,Math.cos((t-a)*Math.PI/6))**90;if(b<.01)continue;p.save();p.translate(w*x,h*y);p.globalAlpha=b*.86;let r=w*.023,g=p.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'#ffffe7');g.addColorStop(.24,'#ffe29499');g.addColorStop(1,'#ffb34300');p.fillStyle=g;p.fillRect(-r,-r,r*2,r*2);p.scale(1,.07);p.fillRect(-r,-r,r*2,r*2);p.restore()}
+ p.restore()
+ }requestAnimationFrame(frame)
+}
+function aureus(){return '<div class="mint" aria-hidden="true"><div class="denarius"><img alt="" style="height:100%;width:100%;object-fit:contain" src="piece.webp"></div></div>'}
+function animateDialog(title){
+ if(['The missing purse','Bread for Rome','You found a seal!'].includes(title))$('section h2').insertAdjacentHTML('beforebegin',aureus());
+ if(quietMotion.matches)return;
+ let el=$('#atlas .here');
+ if(el&&state.at){let prev=trail()[state.at-1],curr=trail()[state.at];el.innerHTML='<span style="display:inline-block;color:#ffda70;text-shadow:0 2px 3px #331000">◆</span>';let x=(prev%5-curr%5)*el.offsetWidth,y=(Math.floor(prev/5)-Math.floor(curr/5))*el.offsetHeight;el.firstChild.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate('+x/2+'px,'+(y/2-9)+'px) scale(1.3)'},{transform:'none'}],{duration:340,easing:'ease-out'})}
+ if(!el)$('section').animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:210});
+}
+
+function audioIcon(){$('#sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z '+(sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'M17 9l5 6m0-6-5 6')+'"/></svg>';$('#sound').setAttribute('aria-pressed',sound)}
+$('#sound').onclick=()=>{sound=!sound;audioIcon();if(sound){initSound();if(mix)mix.gain.value=1;fx('tile')}else if(mix){mix.gain.value=0;voices.forEach(v=>v.stop());audio.suspend()}};audioIcon();
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{popup('Full screen','Open the game in a browser to use full screen.')}};
+function popup(title,html){$('section').innerHTML='<h2>'+title+'</h2>'+html;dlg.showModal();dlg.scrollTop=0;animateDialog(title)}
+$('#close').onclick=()=>dlg.close();
+const legend='<div class="legend">'+[...alphabet].map((s,i)=>'<div><strong>'+s+'</strong>'+values[i]+'</div>').join('')+'</div>';
+function lesson(){popup('Reading Roman numerals',legend+
+'<p><b>1. Add the values.</b> For example, VIII = 5 + 1 + 1 + 1 = 8.</p><p><b>2. Spot the pairs.</b> In IV, the I comes before V, so take 1 away from 5. Remember these six pairs.</p><p><b>IV = 4 · IX = 9 · XL = 40 · XC = 90<br>CD = 400 · CM = 900</b></p><p><b>3. Split the number up.</b> Write the thousands, hundreds, tens and ones in order. For 1,949, put M, CM, XL and IX together to make <b>MCMXLIX</b>.</p><p>In this game you can write I, X, C or M up to three times in a row. Never repeat V, L or D.</p><p><b>4. From 4,000 to 10,000.</b> Multiply the whole group under the bar by 1,000. Use the keys with a bar first.</p><p>'+pretty('iv')+' = 4 000 · '+pretty('v')+' = 5 000 · '+pretty('ix')+' = 9 000 · '+pretty('x')+' = 10 000</p><p>'+pretty('viXLII')+' = 6 000 + 40 + 2 = 6 042. For 3,000, use MMM.</p><button class="primary wide" onclick="dlg.close()">Back to the game</button>')}
+$('#guide').onclick=lesson;
+function menu(){popup('Choose a mission','<label for="mode">Practice</label><select id="mode"><option value="mix">Take turns reading and writing</option><option value="read">Read Roman numerals</option><option value="write">Write Roman numerals</option></select><p>Each mission has six challenges. Pick a level to begin.</p><div class="levels">'+stages.map((s,i)=>'<button class="'+(i===lev?'active':'')+'" onclick="start('+i+',document.getElementById(&quot;mode&quot;).value)"><b>'+simple(i+1)+' · '+s+'</b><span>'+fmt(i?limits[i-1]+1:1)+' – '+fmt(limits[i])+(best[i]?' ★ '+best[i]+'/6':'')+'</span></button>').join('')+'</div><button class="wide" onclick="free()">Explore a number from 1 to 10,000</button><small>★ Best score without hints · David Bleja</small>');$('#mode').value=mode}
+$('#rank').onclick=$('#menu').onclick=menu;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function free(){
+ popup('Pick a number',legend+'<form id="explore"><label for="number">Enter a number from 1 to 10,000.</label><input id="number" type="number" inputmode="numeric" min="1" max="10000" required><button class="primary wide">Show the Roman numerals</button></form><p id="result" style="text-align:center;font-size:clamp(18px,4.2vw,29px);font-family:Georgia"></p><small>A bar multiplies the value underneath by 1,000.</small>')
+ $('#explore').onsubmit=e=>{e.preventDefault();let v=Number($('#number').value);$('#result').innerHTML=fmt(v)+' = <b>'+pretty(roman(v))+'</b>'}
+}
+function start(i,m,initial=false){
+ dlg.close();playing=false;vault.hidden=true;training.hidden=false;$('#roomBtn').hidden=false;$('#menu span').textContent='Levels';lev=i;mode=m;idx=first=0;finished=false;
+ let lo=i?limits[i-1]+1:1,hi=limits[i];
+ let pools=[[[14,16,12],[4,9],[3,7,8],[11,13,15],[19,18,17],[20]],[[24,32,36],[40,49],[54,59],[68,76],[90,94,99],[100]],[[124,175],[400,444],[506,549],[740,865],[900,999],[1000]],[[1024,1060],[1453,1492],[1904,1989],[2026,2345],[3050,3444],[3999]],[[4000],[5000,6000],[7254,6543],[8019,8888],[9000,9999],[10000]]];
+ questions=pools[i].map(pick);if(initial)questions[0]=14;
+ for(let j of [2,3])if(!initial||i){let v=lo+Math.floor(Math.random()*(hi-lo+1));if(!questions.includes(v))questions[j]=v}
+ show()
+}
+function inscription(){return write?fmt(n):roman(n)}
+function show(){
+ n=questions[idx];write=mode==='write'||(mode==='mix'&&idx%2===1);entry='';locked=false;miss=0;helped=false;
+ $('#rank').textContent='Level '+simple(lev+1)+' ▾';$('h1').textContent=stages[lev];$('#task').textContent=write?'Carve this number in Roman numerals.':'What number is carved in the stone?';
+ $('#check').textContent='Check';$('#hint').hidden=$('#erase').hidden=false;
+ $('#info').textContent='Challenge '+(idx+1)+' of 6 ·   '+(lev===4?'A bar means multiply by 1,000.':'Up to '+fmt(limits[lev]));
+ engrave(inscription());keys();render();score();feedback(lev===0&&idx===0?'I = 1     ·     V = 5     ·     X = 10':'')
+}
+function score(){
+ $('.dots').innerHTML=questions.map((v,j)=>'<i class="'+(j<idx||j===idx&&locked?'yes':j===idx?'now':'')+'"></i>').join('');
+ $('#points').textContent='★ '+first+' / 6'
+}
+function keys(){
+ let list=write?alphabet.slice(0,[3,5,7,7,7][lev])+(lev===4?'ivx':''):'1234567890';
+ let el=$('#keys');el.className=write?'keysrom':'';el.style.gridTemplateColumns='repeat('+(list.length===10?5: list.length)+',1fr)';el.innerHTML='';
+ for(let s of list){
+  let b=document.createElement('button');b.className='key';
+  let v=values[alphabet.indexOf(s.toUpperCase())]*(s.toLowerCase()===s?1000:1);
+  b.innerHTML=pretty(s)+(write?'<small>'+fmt(v)+'</small>':'');b.setAttribute('aria-label',write?speak(s)+', '+fmt(v):s);b.onclick=()=>add(s);el.append(b)
+ }
+}
+function feedback(s,c=''){$('#feedback').innerHTML=s;$('#feedback').className=c}
+function render(){let e=$('#entry');e.className=entry?'':'empty';e.innerHTML=entry?pretty(entry):'Your answer';e.style.fontSize=entry?'min(32px,'+Math.min(7,95/(entry.length*.9))+'vw)':'';if(entry){let size=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&size>13)e.style.fontSize=--size+'px'}}
+function add(s){if(locked||finished)return;if(s==='del')entry=entry.slice(0,-1);else{
+ if(entry.length>=(write?17:5))return feedback('Remove a symbol to correct your answer.','bad');
+ if(write&&/[ivx]/.test(s)&&/[A-Z]/.test(entry))return feedback('Enter the thousands with a bar first.','bad');entry+=s}
+ feedback('');render();fx('tile')}
+$('#erase').onclick=()=>add('del');
+function detail(){
+ let a=[];for(let p of [10000,1000,100,10,1]){let v=Math.floor(n/p)%10*p;if(v)a.push([roman(v),v])}
+ return a.map(x=>pretty(x[0])+' = '+fmt(x[1])).join(' &nbsp;·&nbsp; ')
+}
+function hint(){
+ helped=true;let s=roman(n),parts=s.match(/^[ivx]+|CM|CD|XC|XL|IX|IV|[MDCLXVI]/g);
+ let h=write?'Start with '+pretty(s[0])+'. Split '+fmt(n)+' into thousands, hundreds, tens and ones.':'Read each group from left to right. <b>'+parts.map(pretty).join(' &nbsp; ')+'</b>.';
+ if(!write&&parts.some(v=>['IV','IX','XL','XC','CD','CM'].includes(v)))h+=' In pairs like IV, subtract the smaller value from the larger one.';
+ if(lev===4)h+=' Only the thousands go under the bar.';
+ popup('A hint from Caesar',legend+'<p>'+h+'</p><p>IV = 4 · IX = 9 · XL = 40 · XC = 90<br>CD = 400 · CM = 900</p><button class="wide" onclick="dlg.close()">Try again</button><button class="wide" onclick="solution()">Show answer</button>')
+}
+function solution(){dlg.close();helped=true;feedback(pretty(roman(n))+' = '+fmt(n)+' · Copy the answer to continue.')}
+$('#hint').onclick=hint;
+function check(){
+ if(finished)return end();
+ if(locked){if(idx===5){finished=true;best[lev]=Math.max(best[lev],first);try{localStorage.romeDaviden=JSON.stringify(best)}catch{}end()}else{idx++;show()}return}
+ if(!entry)return feedback('Tap the symbols on the stones.','bad');
+ if(entry!==(write?roman(n):String(n))){
+ miss++;fx('lock');entry='';render();if(miss>=2)solution();else feedback('Try again. You can ask for a hint.','bad');return
+ }
+ if(!miss&&!helped)first++;locked=true;score();fx('coin');feedback('Well done! '+detail(),'good');$('#hint').hidden=$('#erase').hidden=true;$('#check').textContent=idx===5?'My results':'Next challenge'
+}
+function end(){popup(lev===4?'Caesar’s triumph':'Mission complete!','<p>You solved all six challenges in “'+stages[lev]+'”.</p><p><b>★ '+first+' / 6</b> right first time without a hint.</p>'+(lev<4?'<button class="primary wide" onclick="start(lev+1,mode)">Continue · '+stages[lev+1]+'</button>':'<button class="primary wide" onclick="menu()">Choose a mission</button>')+'<button class="wide" onclick="start(lev,mode)">Play this mission again</button>')}
+$('#check').onclick=check;
+document.addEventListener('keydown',e=>{if(playing||dlg.open||e.altKey||e.ctrlKey||e.metaKey)return;let k=e.key;if(k==='Enter'){e.preventDefault();if(!e.repeat)check()}else if(k==='Backspace'){e.preventDefault();add('del')}else if(!write&&/^\d$/.test(k))add(k);else if(write&&k.length===1){let s=e.shiftKey&&lev===4&&/[IVX]/i.test(k)?k.toLowerCase():k.toUpperCase();if([...$('#keys').children].some(b=>b.firstChild.textContent===s.toUpperCase())&&alphabet.includes(k.toUpperCase()))add(s)}})
+window.addEventListener('resize', ()=>{if(!playing){engrave(inscription());render()}});const vault=$('#vault'),training=$('main'),names=['The scroll','Legionary eagle','The helmet','The sundial','The chest'];
+const xy=[[21,78],[14,33],[87,38],[80,77],[50,51]],saveKey='lucius-en-v1';
+let playing=true,state,place,typed='',task,err;
+function shuffle(list){let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(){return {who:Math.floor(Math.random()*4),route:Math.floor(Math.random()*4),seen:[],progress:[0,0,0,0,0],seals:shuffle([4,7,9,6]),clues:0}}
+try{state=JSON.parse(localStorage.getItem(saveKey))}catch{}if(!state)state=fresh();
+function save(){try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{}}
+function count(){return state.progress.slice(0,4).filter(x=>x===4).length}
+function room(){
+ dlg.close();playing=true;training.hidden=true;vault.hidden=false;$('#roomBtn').hidden=true;$('#menu span').textContent='Practice';$('#guide').onclick=lesson;
+ let complete=count(),won=state.done;
+ $('#objective').textContent=won?'Case closed!':state.progress[4]===2?'Tap the chest to resume the treasure hunt.':complete===4?'Tap the chest to follow the next lead.':'Examine four objects and question the suspects in your casebook. Who took Rome’s gold?';
+ $('#hot').innerHTML=names.map((s,i)=>{let [x,y]=xy[i],ok=i===4?won:state.progress[i]===4;return '<button class="pin '+(ok?'found':i===4&&complete===4?'ready':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="openPlace('+i+')"><strong>'+(ok?'✓':i===4?'◆':simple(i+1))+'</strong><span>'+s+'</span></button>'}).join('');
+ $('#bag').innerHTML='<div class="counter">Seals '+complete+'/4</div><div id="medals">'+state.seals.map((v,i)=>'<div class="medal '+(state.progress[i]===4?'got':'')+'">'+(state.progress[i]===4?roman(v):'·')+'</div>').join('')+'</div><button onclick="journal()">Casebook</button><button onclick="restart()">Restart</button>';
+}
+function resetStory(){let last=lockCode();do{state=fresh()}while(lockCode()===last);save();room();intro()}
+function restart(){popup('Start over?','The seals will be shuffled and you’ll lose your progress.<button class="primary wide" onclick="resetStory()">New game</button><button class="wide" onclick="dlg.close()">Keep playing</button>')}
+
+function lockCode(){return [2,0,3,1].map(i=>state.seals[i]).join('')}
+function puzzles(){return [
+[
+['Which inscription means 14?','14',['XIV','XVI','XII'],'XIV','For 14, add 4 to 10. Write I before V to make 4.','XIV = X + IV = 10 + 4.'],
+['Which page is missing from the register?','VIII · IX · ? · XI',['X','XII','VII'],'X','Count on in ones from 8.','X (10) comes after IX (9).'],
+['Carve the number 19.','19','IXV','XIX','Start with X for 10, then add IX for 9.','XIX = 10 + 9.']
+],[
+['Both rows have the same number of soldiers. How many are there altogether?','XII + XII','digits','24','XII means 10 + 2. Double it.','12 + 12 = 24 soldiers.'],
+['Choose the standard with the smallest number.','XL · LX · XC',['XL','LX','XC'],'XL','X before L means 50 minus 10.','XL = 40, LX = 60 and XC = 90.'],
+['Part of the number has rubbed off. Carve the whole number.','94','IXVLC','XCIV','Split it into 90 and 4. Write XC, then IV.','XCIV = 90 + 4.']
+],[
+['How many coins did the gladiator win?','CDXL','digits','440','CD means 500 minus 100. XL means 50 minus 10.','CDXL = 400 + 40.'],
+['Felix scored more than 600 but less than 650. The last digit is 5. Which score is his?','D = 500',['DCXV','DLXV','DCLV'],'DCXV','D is 500. You need at least one C too. L is 50.','DCXV is 615. The other scores are 565 and 655.'],
+['The smith used four Cs for 400. Rewrite it using just two symbols.','400','CDM','CD','Put the symbol for 100 before the one for 500.','CD = 500 − 100 = 400.']
+],[
+['The numbers go up in hundreds. Which one is missing?','DCCC · ? · M',['CM','MC','DCC'],'CM','DCCC is 800 and M is 1,000. Look for 900.','CM = 1 000 − 100 = 900.'],
+['Read the number beneath the sundial.','MCMXLIV','digits','1944','Read M, CM, XL and IV separately.','1 000 + 900 + 40 + 4 = 1 944.'],
+['Crack the sundial code. Multiply the part under the bar by 1,000.','ivXX','digits','4020','IV under a bar is 4 × 1,000. Add XX.','4 000 + 20 = 4 020.']
+],[
+['Caesar hid the lock behind the stone marked 10,000. Which stone should you push?','10 000',['x','ix','v'],'x','Find the symbol for 10 with a bar over it.','X with a bar means 10 × 1,000.'],
+['Read the seals in this order. Write the four digits side by side. Don’t add them up.','CODE','digits',lockCode(),'Start with the helmet. IV is 4, VI is 6, VII is 7 and IX is 9.','You’ve got the map!']
+]]}
+function openPlace(i){fx(['paper','coin','tile','tile','lock'][i]);
+ place=i;err=0;typed='';let step=state.progress[i];
+ if(i===4&&count()<4){popup('The chest is sealed','Seals still needed: '+(4-count())+'. Find the objects marked with Roman numerals.<button class="wide" onclick="journal()">Open casebook</button>');return}
+ if(i===4&&!state.proved)return trial();if(i===4&&step===2)return state.done?victory():treasure();
+ if(step===4)return rewardSeal();
+ if(step===3)return challenge();
+ task=puzzles()[i][step];let [question,stone,kind]=task;
+ let face=stone==='CODE'?'<div class="levels">'+[2,0,3,1].map(j=>'<div class="row">'+names[j]+'<b>'+roman(state.seals[j])+'</b></div>').join('')+'</div>':'<div class="slab etch"><span>'+pretty(stone)+'</span></div>';
+ let choice=Array.isArray(kind),digits=kind==='digits';
+ popup(names[i],'<div class="mini">RIDDLE '+(step+1)+' / '+(i===4?2:4)+'</div><p style="font-size:1rem">'+tale[i][step]+'</p><p><b>'+question+'</b></p>'+face+'<div id="play">'+(choice?'<div class="choices">'+shuffle(kind).map(v=>'<button class="key" data-answer="'+v+'" aria-label="'+speak(v)+'">'+pretty(v)+'</button>').join('')+'</div>':'<div id="given">?</div><div id="type" style="grid-template-columns:repeat('+(digits?5:kind.length)+',1fr)">'+[...(digits?'1234567890':kind)].map(v=>'<button class="key" data-key="'+v+'">'+v+'</button>').join('')+'</div>')+'</div><div id="reply" aria-live="polite"></div><div class="row" id="questnav"><button onclick="helpQuest()">Hint</button>'+(choice?'':'<button onclick="inputQuest(\'del\')">⌫ Clear</button><button class="primary" onclick="verify(typed)">Check</button>')+'</div>');
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>verify(b.dataset.answer));document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>inputQuest(b.dataset.key))
+}
+function inputQuest(k){if(k==='del')typed=typed.slice(0,-1);else if(typed.length<7)typed+=k;$('#given').textContent=typed||'?';fx('tile')}
+function helpQuest(){state.clues++;save();$('#reply').innerHTML=task[4]+(err>=2?' <br>Answer <b>'+pretty(task[3])+'</b>':'')}
+function verify(v){
+ if(!v){$('#reply').textContent='Enter your answer.';return}
+ if(v!==task[3]){err++;fx('lock');if($('#given')){typed='';$('#given').textContent='?'}$('#reply').textContent='Try again. '+task[4];if(err>=2)$('#reply').innerHTML+=' <button class="wide" onclick="helpQuest()">Show answer</button>';return}
+ fx(state.progress[place]===3?'stamp':'coin');state.progress[place]++;save();room();
+ if(place===4&&state.progress[4]===2)return treasure();
+ let got=state.progress[place]===4;
+ popup(got?'You found a seal!':'Well done!','<p>'+task[5]+'</p>'+(got?'<div class="slab etch">'+roman(state.seals[place])+'</div><p><b>Hint</b> '+facts()[place]+'</p><button class="wide primary" onclick="room()">Back to the palace</button>':'<button class="wide primary" onclick="openPlace(place)">Next riddle</button>'))
+}
+function rewardSeal(){popup(names[place],'<div class="slab etch">'+roman(state.seals[place])+'</div>This seal is already in your casebook.<button class="wide" onclick="room()">Back</button>')}
+
+document.addEventListener('keydown',e=>{if(!dlg.open||!$('#given'))return;let k=e.key.toUpperCase();if(k==='ENTER'){e.preventDefault();if(!e.repeat)verify(typed)}else if(k==='BACKSPACE'){e.preventDefault();inputQuest('del')}else if([...document.querySelectorAll('[data-key]')].some(b=>b.dataset.key===k))inputQuest(k)})
+
+
+const tale=[
+['A scrap of parchment sticks out of a crack in the wall. There’s no signature, just a number for a quay.','A page flies out of the harbour register. Lucius leans out of the window and just manages to catch it.','A blob of wax hides the cart number. Lucius picks it off with his thumbnail.'],
+['Lucius spots two rows of soldiers outside. Will there be enough to guard the gates?','Two of the three standards in the courtyard are fakes. Only one belongs to Caesar’s legion.','Livia, a young soldier, holds up a wax tablet. Before she trusts Lucius, she wants to see if he can read the code.'],
+['A helmet rolls out of an alcove. “Over here!” calls a voice behind the bars. “I’m Felix, the gladiator. Guess what I won yesterday!”','“Spot on! Now look under my helmet.” Lucius sees three identical helmets. Only the scores are different.','The plate under the visor has a mistake. “Fix it and the catch will spring open,” whispers Felix.'],
+['A shadow creeps across the sundial. Someone has turned a paving stone over. There’s mud along one edge.','The stone swings round to reveal a staircase. In the lamplight Lucius makes out a number.','Water is rising at the foot of the stairs. Lucius clambers onto a block of stone. There’s a code above the sluice gate!'],
+['All four seals gleam. Lucius rests his hands on the lid. The harbour map is so close now.','Click! Four bronze wheels slide into view. Hooves clatter on the cobbles outside. Lucius takes a deep breath.']];
+const games=[
+['The torn note','Tap all four scraps in order, from the smallest number to the largest. What does the note say?',[16,4,19,9],['the','Wheat','harbour!','at'],[1,3,0,2],'Start with IV. IX comes just before X.','“Wheat at the harbour!” Lucius slips the note into his pocket. Caesar must see this.'],
+['The eagle trail','Send Livia a signal. Tap X first, then move in tens until you reach L. No diagonal moves.',[10,20,60,15,30,40,25,35,50],[],[0,1,4,5,8],'Start at the top left. Go via 20, 30 and 40 to reach 50.','Livia spots the signal. She gathers her soldiers by the harbour to wait for Caesar’s orders.'],
+['Felix’s scales','Balance the scales. Pick exactly two weights that add up to CDL (450).',[100,250,400,50,150,300],[],[2,3],'Try 400 and 50.','The pan drops. Felix laughs. “Two taps of a finger! And I couldn’t do it with both arms!”'],
+['The sluice gate','Tap each wheel to turn it. Make 2,490 using thousands, hundreds and tens.',[[1000,2000,3000],[900,100,400],[40,90,10]],[],[1,2,1],'Split 2,490 into 2,000 + 400 + 90.','Water rushes down a pipe. Lucius grabs the seal from the bottom of the pool and races upstairs.']];
+let picks=[];
+function challenge(){
+ let [title,q,a,w,ans,h,end]=games[place],wheel=place===3;
+ popup(title,`<div class="mini">PUZZLE · 4 / 4</div><p>${q}</p><div id="tiles" style="display:grid;grid-template-columns:repeat(${place?3:2},1fr);gap:10px"></div><p id="track"></p><div id="reply" aria-live="polite"></div><div class="row"><button onclick="hintGame()">Hint</button><button onclick="clearGame()">Clear</button><button class="primary" onclick="checkGame()">Check</button></div>`);clearGame()
+}
+function clearGame(){picks=place===3?[0,0,0]:[];$('#reply').textContent='';tiles()}
+function tiles(){
+ let [,,a,w]=games[place],wheel=place===3;
+ $('#tiles').innerHTML=a.map((v,i)=>`<button data-tile="${i}" class="key" style="font-size:clamp(16px,4vw,23px);height:60px;${!wheel&&picks.includes(i)?'outline:4px solid #6bce88;filter:brightness(.82)':''}" onclick="pickTile(${i})">${roman(wheel?v[picks[i]]:v)}${w.length?'<br><small>'+w[i]+'</small>':''}</button>`).join('');
+ $('#track').textContent=wheel?'Thousands + hundreds + tens':picks.map(i=>w[i]||roman(a[i])).join(place===2?' + ':' → ')||'Pick a stone.'
+}
+function pickTile(i){
+ $('#reply').textContent='';
+ if(place===3)picks[i]=(picks[i]+1)%3;
+ else if(picks.includes(i))picks.splice(picks.indexOf(i));
+ else if(picks.length<games[place][4].length)picks.push(i);
+ fx('tile');tiles()
+}
+function hintGame(){state.clues++;save();let [,,a,,ans,h]=games[place];$('#reply').textContent=h+(err>=2?' Try '+ans.map((k,j)=>roman(place===3?a[j][k]:a[k])).join(' · ')+'.':'')}
+function checkGame(){
+ let [,,a,,ans,,end]=games[place];
+ let ok=place===2?picks.length===2&&picks.reduce((s,k)=>s+a[k],0)===450:picks.join()==ans.join();
+ if(!ok){err++;fx('lock');$('#reply').textContent='Try again. '+games[place][5]+(err>=2?' Tap Hint to see one solution.':'');return}
+ task=['','','','ok','',end];verify('ok')
+}
+
+const cast=['Rufus','Brutus','Aurelia','Felix'],jobs=['Merchant','Guard','Scribe','Gladiator'],where=['at the market','on the city walls','in the library','in the arena'];
+function shade(i){return i%2?'blue':'red'}
+function shoe(i){return i<2?38:40}
+function faceOf(i){return '<span class="portrait" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></span>'}
+function facts(){return [
+'The note points to the harbour. On the back, the guard recorded the time of the theft. It happened between VIII and IX.',
+'From the tower, Livia saw someone running off with the purse. Their belt was '+shade(state.who)+'.',
+'A gold coin is pressed into a sandal print. The shoemaker measures it. The sandal size is '+roman(shoe(state.who))+'.',
+'A tablet under the sundial confirms that '+cast[state.who^1]+' was '+where[state.who^1]+' from VII to X. Two witnesses signed it.']}
+function intro(){
+popup('The missing purse',`<p>Twelve-year-old Lucius races to the palace. His mother, a baker, has sent him with a warning for Caesar. “Unless the wheat arrives today, Rome will have no bread tomorrow.”</p><p>A shout rings out. The purse of gold for the wheat merchants has vanished! A coin rolls to a stop by his foot. Outside, someone darts away.</p><p>“Four people came in this morning,” says Caesar. “Only one took the gold. Bring me proof before you name anyone.”</p><p><b>Examine the four objects.</b> Each seal reveals a clue. Open your casebook to question the suspects, then follow the treasure map.</p><button class="primary wide" onclick="dlg.close()">Start investigating</button><button class="wide" onclick="journal()">Meet the suspects</button>`)}
+function evidence(){return facts().map((f,i)=>'<p class="note"><b>'+names[i]+' · </b>'+(state.progress[i]===4?f:'Clue still missing')+'</p>').join('')}
+function journal(){
+ popup('Lucius’s casebook',`<div class="mini">SUSPECTS QUESTIONED · ${state.seen.length} / 4</div><div class="sus">${cast.map((v,i)=>`<button onclick="talk(${i})">${faceOf(i)}${v} ${state.seen.includes(i)?'✓':''}<small>${jobs[i]}</small></button>`).join('')}</div>
+ <button class="wide primary" onclick="openPlace(4)">${state.done?'See the ending again':state.progress[4]===2?'Treasure map':state.proved?'Open the chest':'Examine the evidence'}</button>${evidence()}<button class="wide" onclick="intro()">Read the brief again</button><button class="wide" onclick="lesson()">Roman numeral guide</button>`)}
+function talk(i){
+ if(!state.seen.includes(i))state.seen.push(i);save();
+ popup(cast[i]+' · '+jobs[i],faceOf(i)+'<p>“'+['I brought the harbour accounts. A wheel was squeaking in the courtyard. I left by the main gate.','I was on patrol. The side gate was open and I could smell burning wax.','I copied the order for wheat. Wax dripped all over the register. What a mess!','I left my helmet for the festival. As I went out, I heard coins jingling.'][i]+' Where was I? I was '+where[i]+' from VII to X.”</p><p class="note">Lucius notes the belt colour, <b>'+shade(i)+'</b>, and the sandal size, <b>'+shoe(i)+'</b>.</p><p>An alibi tells you where someone says they were when the theft happened. Check their story against the clues.</p><button class="wide primary" onclick="journal()">Add to casebook</button>')}
+function tableCase(){return cast.map((n,i)=>'<div class="row">'+n+'<b>'+shade(i)+' · '+shoe(i)+'</b></div>').join('')}
+function trial(){
+ if(state.seen.length<4)return journalMissing();
+ let phase=state.phase||0;
+ popup(['An alibi that checks out','On the right track','Who stole the gold?'][phase],[
+ 'The gold vanished between VIII and IX. Whose alibi covers that whole hour and has witnesses?',
+ 'The shoemaker used Roman numerals. What sandal size did he record?',
+ 'Whose belt colour and sandal size both match the clues?'][phase] + evidence()+(phase===2?tableCase():'')+'<div class="sus">'+(phase===1?[36,38,40,42]:cast).map((v,i)=>'<button data-proof="'+i+'" onclick="prove('+i+')">'+v+'</button>').join('')+'</div><p id="advice" role="status"></p>')
+}
+function journalMissing(){popup('Who’s left to question?','Question all four suspects before comparing their stories. A tick means you’ve already spoken to them.<button class="primary wide" onclick="journal()">Open casebook</button>')}
+function prove(i){
+ let p=state.phase||0;
+ if(i!==[state.who^1,state.who<2?1:2,state.who][p]){$('#advice').textContent=['Check the signed statement. VII to X includes the whole hour from VIII to IX.','XXX is 30. XL is 50 minus 10.','One clue isn’t enough. Check both the colour and the size.'][p];$('#advice').scrollIntoView({block:'nearest'});return}
+ fx('stamp');state.phase=p+1;state.proved=p===2;save();
+ if(!state.proved)return trial();
+ popup('Caught in a lie',faceOf(i)+'<p>“Belt colour: '+shade(i)+', sandal size '+shoe(i)+'… and a coin right in your footprint!”</p><p>'+cast[i]+' looks down. “I took the gold to pay my debts. I hid it at the harbour. The map is in that chest.”</p><button class="wide primary" onclick="openPlace(4)">Unlock the chest</button>')
+}
+function trail(){return [[20,15,10,11,12,13,8,7],[20,21,22,17,12,7,8,9],[20,15,10,5,6,7,12,13],[20,21,22,23,18,13,12,7,2]][state.route]}
+function treasure(){
+ let path=trail(),at=state.at||0;
+ popup('The harbour treasure',`<div class="mini">HARBOUR MAP · NORTH ↑</div><p>Start at the flag ⚑. Follow each arrow, tapping one square per step. The Roman numeral tells you how many steps to take.</p><div class="route">${['↑ II　→ III　↑ I　← I','→ II　↑ III　→ II','↑ III　→ II　↓ I　→ I','→ III　↑ II　← I　↑ II'][state.route]}</div><div id="atlas">${Array.from({length:25},(_,i)=>`<button aria-label="Row ${1+Math.floor(i/5)}, column ${1+i%5}" data-map="${i}" onclick="walk(${i})" class="${i===path[at]?'here':path.slice(0,at).includes(i)?'past':''}">${i===20?'⚑':i===path[at]?'●':path.slice(0,at).includes(i)?'•':''}</button>`).join('')}</div><p id="way" role="status">Steps taken · ${at} / ${path.length-1}</p><div class="row"><button onclick="state.at=0;save();treasure()">Start again</button><button onclick="guideStep()">Hint</button></div>`)
+}
+function guideStep(){let k=state.at||0;$('#way').textContent='Next step '+({1:'right →','-1':'left ←',5:'down ↓','-5':'up ↑'})[trail()[k+1]-trail()[k]]}
+function walk(i){
+ let k=state.at||0;if(i!==trail()[k+1]){fx('lock');guideStep();return}
+ state.at=k+1;fx('step');state.done=state.at===trail().length-1;save();
+ if(state.done){room();victory()}else treasure()
+}
+function victory(){fx('purse');popup('Bread for Rome',`<div class="route">✦　Treasure found　✦</div><p>Under a loose tile Lucius finds the leather purse. He counts the coins. One short! Then he remembers the coin that rolled to his feet. It’s still in his pocket. Every coin is accounted for.</p><p>“How did you know?” asks Caesar. Lucius opens his casebook. “Only one person matched both clues. A ${shade(state.who)} belt and size ${shoe(state.who)} sandals. It had to be ${cast[state.who]}!”</p><p>The wheat arrives before dark. In the morning his mother hands him a little loaf shaped like a lion. On the table lies a note. “Lucius, I have another case for you…”</p><button class="primary wide" onclick="restart()">New case</button><button class="wide" onclick="journal()">Review the evidence</button>`)}
+
+$('#roomBtn').onclick=room;flying();room();if(!state.progress.some(Boolean))intro()
+</script></html>
+
+<!--Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->

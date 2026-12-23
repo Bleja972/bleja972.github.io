@@ -1,5 +1,34 @@
 [
   {
+    "id": "zh-lucius-roman-numerals",
+    "sourceId": "lucius-chiffres-romains",
+    "slug": "lucius-roman-numerals",
+    "title": "卢修斯探案记",
+    "url": "/zh/games/lucius-roman-numerals/",
+    "path": "/zh/games/lucius-roman-numerals/",
+    "description": "金币失踪了！询问四名嫌疑人，读写10000以内的罗马数字，跟着港口地图找回金币。",
+    "short": "金币失踪了！询问四名嫌疑人，读写10000以内的罗马数字，跟着港口地图找回金币。",
+    "objective": "金币失踪了！询问四名嫌疑人，读写10000以内的罗马数字，跟着港口地图找回金币。",
+    "levels": [
+      "CE2",
+      "CM1"
+    ],
+    "level": "CE2",
+    "subject": "Mathématiques",
+    "category": "numeration",
+    "group": "numeration",
+    "groupName": "数与数位",
+    "skill": "chiffres-romains",
+    "skillName": "罗马数字",
+    "contentLanguage": "zh",
+    "weekly": false,
+    "new": true,
+    "thumb": "/assets/catalogue-v2/captures/lucius-romains-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/lucius-romains-zh.webp",
+    "imageAlt": "卢修斯正在查找港口登记册中IX和XI之间缺失的页码。",
+    "playClicks": 0
+  },
+  {
     "id": "zh-blackbeard-cp",
     "sourceId": "tresor-barbe-noire-cp",
     "slug": "blackbeard-cp",
