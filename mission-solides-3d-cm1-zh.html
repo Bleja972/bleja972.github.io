@@ -1,9 +1,262 @@
-<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>立体图形3D任务 – 四年级</title><link rel="canonical" href="https://bleja972.github.io/mission-solides-3d-cm1-zh.html"><meta name="description" content="免费四年级几何游戏：旋转八种立体图形，包括直三棱柱，识别顶点、棱和面，区分平面和曲面，并完成表格。"><meta property="og:locale" content="zh_CN"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#05070c;color:#f8ed76;font:600 17px system-ui}main{max-width:1100px;margin:auto;padding:16px}h1{text-align:center;font-size:clamp(23px,4vw,36px);letter-spacing:2px}button,a{font:inherit;color:#fff;background:#101521;border:2px solid #53d9ff;border-radius:10px;padding:12px;cursor:pointer;text-decoration:none;box-shadow:0 0 9px #53d9ff44}button.active{background:#26364b;box-shadow:0 0 14px currentColor}nav,.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.panel{border:1px solid #34465c;border-radius:15px;padding:12px;background:#0b1019}svg{width:100%;height:auto;touch-action:none;display:block;background:radial-gradient(ellipse,#18283c,#05070c 75%);border-radius:12px}table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #41536b;padding:4px;overflow-wrap:anywhere;text-align:center}input{width:100%;min-width:32px;background:#080b13;color:#fff36a;border:1px solid #6c849b;border-radius:5px;text-align:center;font:700 19px system-ui;padding:7px 0}td.inactive{background:#242a33;color:#87909c}input.good{border-color:#39e982;background:#103522}input.bad{border-color:#ff536a}#msg{min-height:48px;color:#a9eaff;text-align:center}.hint{font-size:14px;color:#b8c5d5;text-align:center} @media(max-width:750px){.layout{grid-template-columns:1fr}main{padding:8px}}#keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}#keypad button{padding:9px 2px;color:#fff36a;border-color:var(--neon);box-shadow:0 0 7px var(--neon),inset 0 0 8px #ffffff12;background:linear-gradient(#263344,#090d16);font-size:20px;touch-action:manipulation}#keypad button:active{transform:translateY(2px);background:#34445c}#keypad .wide{grid-column:span 2;font-size:14px}input.selected{outline:2px solid #ffdf46;outline-offset:1px;box-shadow:0 0 8px #ffdf46} #missionInstruction{color:#ffff00;font-size:clamp(20px,3vw,28px);font-weight:800;text-align:center;line-height:1.3;margin:10px 0 14px}button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}</style><main><a href="https://bleja972.github.io/zh/">⌂ 首页</a><h1>立体图形3D任务 — 四年级</h1><nav id="nav"></nav><div class="layout"><section class="panel"><div class="tools"><button data-mode="rotate">旋转</button><button data-mode="v" style="border-color:#ff536a;color:#ff536a">顶点</button><button data-mode="e" style="border-color:#459aff;color:#459aff">棱</button><button data-mode="f" style="border-color:#39e982;color:#39e982">面</button><button data-mode="p" style="border-color:#ff9f32;color:#ff9f32">平面</button><button data-mode="c" style="border-color:#d66bff;color:#d66bff">曲面</button></div><p id="missionInstruction" aria-live="polite">点击所有顶点。</p><svg id="scene" viewBox="0 0 420 340" aria-label="可操作的立体图形"></svg><p class="hint">拖动即可旋转图形，即使在标记模式下也可以。点击元素进行标记或取消标记。</p><div class="tools"><button id="reset">清除标记</button><button id="checkMarks">检查图形</button></div><div id="msg" role="status"></div></section><section class="panel"><h2>立体图形表格</h2><p class="hint">只填写可用的格子。对于圆柱、圆锥和球，数出平面和曲面。对于圆锥，还要数出它的顶点。面由棱围成。 直棱柱有两个平行且全等的底面。</p><table><thead><tr><th>立体图形</th><th>顶点</th><th>棱</th><th>面</th><th>平面</th><th>曲面</th></tr></thead><tbody id="rows"></tbody></table><div id="keypad" aria-label="数字键盘"></div><div class="tools"><button id="verify">检查表格</button></div><div id="result" role="status"></div></section></div></main><script>
-const cube=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], cf=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];const ring=(y,r=1)=>Array.from({length:48},(_,i)=>[r*Math.cos(i*Math.PI/24),y,r*Math.sin(i*Math.PI/24)]);const cyl=[...ring(-1),...ring(1)], cone=[...ring(-1),[0,1.3,0]];const shapes=[{name:'正方体',v:cube,f:cf},{name:'长方体',v:cube.map(([x,y,z])=>[x*1.35,y*.75,z*.8]),f:cf},{name:'四棱锥',v:[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,1.3,0]],f:[[0,1,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]]},{name:'三棱锥',v:[[0,-.8,1.3],[-1.126,-.8,-.65],[1.126,-.8,-.65],[0,1.4,0]],f:[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]},{name:'直三棱柱',v:[[0,-1,1.15],[-1,-1,-.575],[1,-1,-.575],[0,1,1.15],[-1,1,-.575],[1,1,-.575]],f:[[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]]},{name:'圆柱',v:cyl,f:[Array.from({length:48},(_,i)=>i),Array.from({length:48},(_,i)=>i+48).reverse(),...Array.from({length:48},(_,i)=>[i,i+48,(i+1)%48+48,(i+1)%48])],curved:2,vertices:[],edges:[]},{name:'圆锥',v:cone,f:[Array.from({length:48},(_,i)=>i),...Array.from({length:48},(_,i)=>[i,48,(i+1)%48])],curved:1,vertices:[48],edges:[]},{name:'球',v:[],f:[],sphere:true,vertices:[],edges:[]}];
-for(const s of shapes){s.vertices??=s.v.map((_,i)=>i);s.edges??=[...new Set(s.f.flatMap(f=>f.map((a,i)=>[a,f[(i+1)%f.length]].sort((a,b)=>a-b).join(','))))].map(e=>e.split(',').map(Number));s.flat=s.curved??s.f.length;s.faceCount=s.curved!==undefined?0:s.f.length;s.m={v:new Set,e:new Set,f:new Set,p:new Set,c:new Set};s.answers=[s.vertices.length,s.edges.length,s.faceCount,s.flat,Number(s.curved!==undefined||s.sphere)]}
-let idx=0,mode='v',ax=.45,ay=-.65,down=null;const svg=document.querySelector('#scene'),ns='http://www.w3.org/2000/svg';function el(tag,attrs,parent=svg){let e=document.createElementNS(ns,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e}function project(v){let [x,y,z]=v;let a=x*Math.cos(ay)+z*Math.sin(ay),b=-x*Math.sin(ay)+z*Math.cos(ay);let c=y*Math.cos(ax)-b*Math.sin(ax),d=y*Math.sin(ax)+b*Math.cos(ax);return [210+a*88,170-c*88,d]}
-function render(){let s=shapes[idx];document.querySelector('#missionInstruction').textContent=mode==='v'?(s.curved===1?'点击顶点。':'点击所有顶点。'):mode==='e'?'点击所有棱。':mode==='f'?'点击所有面。':mode==='p'?(s.sphere?'球有平面吗？':'点击所有平面。'):mode==='c'?'点击曲面。':targets(s).every((n,i)=>s.m[['v','e','f','p','c'][i]].size===n)?'太棒了！你已找出图形的所有元素。':s.sphere?'请选择：平面或曲面。':'旋转图形，观察各个元素。';svg.replaceChildren();let p=s.v.map(project);if(s.sphere){let defs=el('defs',{}),g=el('radialGradient',{id:'ball',cx:'32%',cy:'25%'},defs);el('stop',{offset:'0%','stop-color':'#fff'},g);el('stop',{offset:'100%','stop-color':'#34536e'},g);el('circle',{cx:210,cy:170,r:105,fill:s.m.c.has(0)?'#d66bff':'url(#ball)',stroke:'#9bc9e9','data-c':0});return}let faces=s.f.map((f,i)=>{let a=p[f[0]],b=p[f[1]],c=p[f[2]],cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);return {f,i,z:f.reduce((t,j)=>t+p[j][2],0)/f.length,cross}}); // orient normals using model centroid, then select front-facing polygons
-let visible=faces.filter(o=>{let f=o.f,a=s.v[f[0]],b=s.v[f[1]],c=s.v[f[2]],u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],center=f.reduce((t,j)=>t.map((x,k)=>x+s.v[j][k]/f.length),[0,0,0]);let sign=n.reduce((t,x,k)=>t+x*center[k],0)>=0?1:-1;return o.cross*sign<0}).sort((a,b)=>a.z-b.z);let visV=new Set,visE=new Set;for(let o of visible){o.f.forEach(j=>visV.add(j));o.f.forEach((j,k)=>visE.add([j,o.f[(k+1)%o.f.length]].sort((a,b)=>a-b).join(',')));let flat=o.i<s.flat,face=o.i<s.faceCount||s.curved!==undefined,mark=s.curved!==undefined&&!flat?s.flat:o.i;el('polygon',{points:o.f.map(j=>p[j].slice(0,2).join(',')).join(' '),fill:s.curved!==undefined?(flat&&s.m.p.has(mark)?'#ff9f32':!flat&&s.m.c.has(0)?'#d66bff':`hsl(208 22% ${Math.max(35,Math.min(83,58+o.z*13))}%)`):s.m.f.has(mark)?'#27c96b':`hsl(208 22% ${Math.max(35,Math.min(83,58+o.z*13))}%)`,stroke:s.curved!==undefined&&!flat?'none':'#9db4c6','stroke-width':1,...(s.curved!==undefined?(flat?{'data-p':mark}:{'data-c':0}):face?{'data-f':mark}:{})})}s.edges.forEach(([a,b],i)=>{if(!visE.has([a,b].join(',')))return;let attrs={x1:p[a][0],y1:p[a][1],x2:p[b][0],y2:p[b][1]};el('line',{...attrs,stroke:s.m.e.has(i)?'#2695ff':'#d7e3ed','stroke-width':s.m.e.has(i)?5:2,'pointer-events':'none'});el('line',{...attrs,stroke:'transparent','stroke-width':18,'data-e':i,'pointer-events':mode==='e'?'stroke':'none'})});s.vertices.forEach(i=>{if(!visV.has(i))return;el('circle',{cx:p[i][0],cy:p[i][1],r:s.m.v.has(i)?6:3,fill:s.m.v.has(i)?'#ff354e':'#d7e3ed','pointer-events':'none'});el('circle',{cx:p[i][0],cy:p[i][1],r:13,fill:'transparent','data-v':i,'pointer-events':mode==='v'?'all':'none'})})}
-function sound(ok=true){try{let c=new(window.AudioContext||window.webkitAudioContext),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.setValueAtTime(ok?620:180,c.currentTime);o.frequency.exponentialRampToValueAtTime(ok?950:100,c.currentTime+.13);g.gain.setValueAtTime(.055,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.19);o.onended=()=>c.close()}catch{}}
-svg.onpointerdown=e=>{down={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,target:e.target,moved:false};svg.setPointerCapture(e.pointerId)};svg.onpointermove=e=>{if(!down)return;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)down.moved=true;if(down.moved){ay+=(e.clientX-down.lastX)*.012;ax+=(e.clientY-down.lastY)*.012;render()}down.lastX=e.clientX;down.lastY=e.clientY};svg.onpointerup=()=>{if(down&&!down.moved&&mode!=='rotate'){let k=down.target.getAttribute('data-'+mode);if(shapes[idx].sphere&&mode==='p'&&down.target.getAttribute('data-c')!==null){msg.textContent='再试一次：观察球的表面。';sound(false)}if(k!==null){let set=shapes[idx].m[mode],i=Number(k);set.has(i)?set.delete(i):set.add(i);sound();advanceMode()}}down=null};svg.onpointercancel=()=>down=null;
-const msg=document.querySelector('#msg');function select(i){idx=i;ax=.45;ay=-.65;msg.textContent='';document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('active',i===j));setMode(['v','e','f','p','c'].find((k,j)=>shapes[i].m[k].size<targets(shapes[i])[j])||'rotate')}shapes.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s.name;b.onclick=()=>select(i);document.querySelector('#nav').append(b);let tr=document.createElement('tr');tr.innerHTML='<th>'+s.name+'</th>'+s.answers.map((_,j)=>((s.curved===undefined&&!s.sphere&&j>=3)||((s.sphere||s.curved===2)&&j<3)||(s.curved===1&&(j===1||j===2)))?`<td class="inactive" aria-label="无需填写">—</td>`:`<td><input data-answer-index="${j}" type="text" inputmode="none" maxlength="2" aria-label="${s.name} ${['顶点','棱','面','平面','曲面'][j]}"></td>`).join('');document.querySelector('#rows').append(tr)});function targets(s){return [s.vertices.length,s.edges.length,s.faceCount,s.curved??0,Number(s.curved!==undefined||s.sphere)]}function advanceMode(){let s=shapes[idx],keys=['v','e','f','p','c'],counts=targets(s),j=keys.indexOf(mode);if(j<0||s.m[mode].size<counts[j]){render();return}let next=keys.find((k,i)=>s.m[k].size<counts[i]);if(next){setMode(next)}else{setMode('rotate');document.querySelector('#missionInstruction').textContent='太棒了！你已找出图形的所有元素。';msg.textContent='太棒了！你已标记所有元素。';sound(true)}}function setMode(m){let s=shapes[idx];mode=m;document.querySelectorAll('[data-mode]').forEach(b=>{let k=b.dataset.mode;b.disabled=(k==='v'&&!s.vertices.length)||(k==='e'&&!s.edges.length)||(k==='f'&&(s.curved!==undefined||s.sphere))||(k==='p'&&!(s.curved>0))||(k==='c'&&s.curved===undefined&&!s.sphere);b.classList.toggle('active',k===m)});render()}document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));document.querySelector('#reset').onclick=()=>{Object.values(shapes[idx].m).forEach(s=>s.clear());msg.textContent='';setMode(['v','e','f','p','c'].find((k,j)=>targets(shapes[idx])[j]>0)||'rotate')};document.querySelector('#checkMarks').onclick=()=>{let s=shapes[idx],keys=['v','e','f','p','c'],counts=targets(s),labels=[["个顶点","个顶点"],["条棱","条棱"],["个面","个面"],["个平面","个平面"],["个曲面","个曲面"]],missing=keys.map((k,i)=>({i,n:Math.max(0,counts[i]-s.m[k].size)})).filter(o=>o.n>0),ok=missing.length===0;msg.textContent=ok?"太棒了！你已标记所有元素。":"还需要标记："+missing.map(({i,n})=>n+""+labels[i][n===1?0:1]).join(", ")+"。旋转立体图形来寻找它们。";if(ok)setMode('rotate');else setMode(keys[missing[0].i]);sound(ok)};document.querySelector('#verify').onclick=()=>{let score=0;document.querySelectorAll('#rows tr').forEach((tr,i)=>tr.querySelectorAll('input').forEach((inp,j)=>{let ok=inp.value.trim()!==''&&Number(inp.value)===shapes[i].answers[Number(inp.dataset.answerIndex)];inp.classList.toggle('good',ok);inp.classList.toggle('bad',!ok);score+=Number(ok)}));document.querySelector('#result').textContent=score===(cells.length)?'任务成功！'+score+' / '+score:score+' / '+((cells.length))+' — 请修改红色格子。';sound(score===(cells.length))};const cells=Array.from(document.querySelectorAll('#rows input'));let activeCell=cells[0],fresh=true;function chooseCell(cell){cells.forEach(c=>c.classList.toggle('selected',c===cell));activeCell=cell;fresh=true}cells.forEach(c=>{c.addEventListener('focus',()=>chooseCell(c));c.addEventListener('click',()=>chooseCell(c));c.addEventListener('input',()=>{c.value=c.value.replace(/[^0-9]/g,'').slice(0,2);c.classList.remove('good','bad')})});const keypad=document.querySelector('#keypad');function key(label,action,color,wide=false){let b=document.createElement('button');b.type='button';b.textContent=label;b.style.setProperty('--neon',color);if(wide)b.classList.add('wide');b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=action;keypad.append(b)}function changeValue(v){activeCell.value=v;activeCell.classList.remove('good','bad');sound()}const colors=['#48dfff','#ff55ba','#5aef91','#ffab48','#ad83ff'];for(let d=0;d<=9;d++)key(String(d),()=>{let v=fresh?String(d):(activeCell.value+String(d)).slice(0,2);fresh=false;changeValue(v)},colors[d%5]);key('清除',()=>{changeValue('');fresh=true},'#ff536a',true);key('⌫',()=>{changeValue(activeCell.value.slice(0,-1));fresh=false},'#ffab48');key('下一个 →',()=>chooseCell(cells[(cells.indexOf(activeCell)+1)%cells.length]),'#48dfff',true);chooseCell(cells[0]);select(0);setMode('v');</script></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="在达·芬奇的工坊里旋转八种木制立体图形，观察七种展开图并完成表格。"><script defer src="/assets/onglet-pdf-jeux.js?v=atelierintl"></script><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><title>达·芬奇的工坊 • 四年级几何</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#21160f;color:#ffedc5;font:16px system-ui;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140a0040,#190c0060),url(assets/atelier-cm1/atelier.webp) center/cover;z-index:-1}
+header,nav,.row,.bar{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:10px 2vw;border-bottom:2px solid #bd8846;background:linear-gradient(#2c180eeb,#140b06ed);box-shadow:0 6px 26px #150802aa}
+h1,h2,p{margin:0}h1,h2{font: bold clamp(20px,2.2vw,36px) Georgia}small{font-size:11px;font-weight:800;letter-spacing:2px;color:#edc27a;text-transform:uppercase}
+button,select,input{font:inherit;touch-action:manipulation}button,select{cursor:pointer;border:1px solid #b78a50;border-radius:8px;color:#ffebbe;background:linear-gradient(#49301d,#281509);padding:11px 14px;font-weight:650;box-shadow:inset 0 1px #fff2,0 2px 4px #23100655}button:hover{filter:brightness(1.16)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}
+.gold,.on,button[aria-pressed=true]{color:#311804;background:linear-gradient(#ffe49e,#d99a41);border-color:#ffdc91}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr clamp(314px,30vw,475px);position:relative}
+#stage{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+nav,.bar{justify-content:center;padding:15px 3px;position:relative;z-index:2}nav select{max-width:72%;font:600 clamp(16px,1.5vw,25px) Georgia;text-align:center;background:#29180de8}nav button{font:24px Georgia;line-height:20px}
+#view{flex:1;min-height:0;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;position:relative;z-index:1}canvas:active{cursor:grabbing}
+#view:before{content:"";position:absolute;left:25%;right:25%;bottom:0;height:12%;background:radial-gradient(ellipse,#170900bd,transparent 70%);filter:blur(5px)}
+aside,dialog{background:radial-gradient(ellipse,#fff1cead,#daac6280),repeating-linear-gradient(15deg,#ad713206 0 1px,transparent 1px 4px),#f8dfa7;color:#41230d;border:5px ridge #bb8540;box-shadow:0 10px 34px #100800aa,inset 0 0 28px #85451055;border-radius:12px}
+aside{margin:auto 2vw auto 0;padding:clamp(12px,1.6vw,27px);max-height:96%;overflow:auto;position:relative}
+aside small,dialog small{color:#7b451c}aside h2{margin:6px 0 12px;font-size:clamp(24px,2vw,32px)}#modes{display:grid;gap:7px;margin:12px 0}
+#modes button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff2cf77;color:#402008;border:1px solid #a47745}
+#modes button.on{background:#452a18;color:#fff4d8;border-color:#281105}
+#modes span{margin-left:auto;font-size:20px}i{display:inline-block;width:17px;height:17px;box-shadow:0 1px 3px #371a0a88;border:1px solid #49220866;background:var(--c)}i.v{border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--c) 40%,#660712)}i.e{height:5px;transform:rotate(-30deg)}i.c{border-radius:50%}
+#task{font:bold 20px/1.25 Georgia;min-height:2.5em}#help{font-size:14px;line-height:1.4;margin:8px 0 14px}#msg{font-weight:650;font-size:15px;margin-top:8px;color:#733009}
+aside .row>*{flex:1}aside .row button{padding:10px 4px}#net{width:100%;margin-top:9px}#range{width:100%;accent-color:#7c4219}
+.bar{flex-wrap:wrap;font-size:14px}#gears{position:absolute;left:0;bottom:0;width:19%;pointer-events:none;filter:drop-shadow(3px 4px 4px #150900);opacity:.97}
+dialog{max-width:97vw;width:920px;max-height:96dvh;padding:20px}dialog::backdrop{background:#120c08a8;backdrop-filter:blur(4px)}dialog .row{justify-content:space-between;flex-wrap:wrap}table{width:100%;border-collapse:collapse;text-align:center;font-size:15px;margin:12px 0}th,td{border-bottom:1px solid #94612c88;padding:5px}th:first-child{text-align:left}input[type=text]{width:3ch;min-width:40px;padding:4px 0;border:1px solid #956430;border-radius:5px;background:#fff8df;text-align:center;font-weight:bold;color:#341a06}input.good{background:#b4e8ac}input.bad{background:#ffb69e}#summary{font-weight:bold}#ledger p{margin:10px 0}#ledger h2{font-size:24px}
+@media(max-height:680px),(max-width:880px){header{padding:5px 8px}header small{display:none}button,select{font-size:14px;padding:8px}nav,.bar{padding:6px 0;gap:5px}aside{padding:10px;margin-right:8px}#task{font-size:17px;min-height:0}#help{margin:5px 0;font-size:13px}#modes{gap:4px;margin:6px 0}#modes button{padding:5px 9px}aside h2{margin:2px 0;font-size:20px}main{grid-template-columns:1fr 285px}.bar button{font-size:12px}#gears{width:15%}}
+@media(max-width:700px) and (orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:1fr auto}header h1{font-size:16px}header .row{gap:4px}header button{font-size:12px;padding:8px 6px}aside{margin:0 5px 4px;max-height:44dvh;padding:9px}aside h2,aside small{display:none}#modes{display:flex;margin:0 0 6px;gap:4px}#modes button{flex:1;font-size:12px;gap:3px;padding:6px 3px;justify-content:center}#modes span{font-size:14px;margin:0}i{width:10px;height:10px}#task{font-size:16px}#help{font-size:12px}aside .row{display:inline-flex;width:52%;gap:3px}aside .row button,#net{font-size:12px;padding:9px 2px}#net{width:46%;margin:0}#msg{font-size:13px;margin:3px 0}.bar{gap:4px}#gears{width:22%;bottom:12%}dialog{padding:8px}table{font-size:11px;table-layout:fixed}td,th{padding:4px 1px;overflow-wrap:anywhere}th:first-child{width:23%}input[type=text]{min-width:30px;font-size:16px}thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg)}}
+[hidden]{display:none!important}
+@media(max-width:700px) and (orientation:portrait){#modes button{min-width:0;flex:auto;font-size:11px;overflow-wrap:anywhere}#modes i{display:none}aside .row button,#net{font-size:11px}header h1{font-size:14px}}#pick{max-width:76%}</style>
+<body><header><div><small>几何 &nbsp; / &nbsp; 四年级 &nbsp; • &nbsp; 立体图形</small><h1><a style="color:inherit;text-decoration:none" href="/zh/" aria-label="首页">⌂</a> 达·芬奇的工坊</h1></div><div class="row"><button id="ledgerBtn">表格 <span id="score"></span></button><button id="sound" aria-label="声音" aria-pressed="true">♫</button><button id="full" aria-label="全屏">⛶</button></div></header>
+<main><section id="stage"><nav><button id="prev" aria-label="上一个">❮</button><select id="pick" aria-label="立体图形"></select><button id="next" aria-label="下一个">❯</button></nav>
+<div id="view"><canvas id="scene" aria-label="旋转木制模型并标记各部分"></canvas></div>
+<svg id="gears" viewBox="0 0 230 220"><defs><linearGradient id="brass" x2=".8" y2="1"><stop stop-color="#613315"/><stop offset=".28" stop-color="#ffdc84"/><stop offset=".48" stop-color="#a55e21"/><stop offset=".7" stop-color="#f0bd5a"/><stop offset="1" stop-color="#50250c"/></linearGradient></defs></svg>
+<div class="bar"><button id="spin">↻ 自动旋转</button><button id="xray">透明模式</button><button id="center">视角复位</button></div></section>
+<aside><small id="folio"></small><h2 id="heading">观察笔记</h2><div id="modes"></div><p id="task"></p><p id="help"></p>
+<div class="row"><button id="reset">清除</button><button class="gold" id="check">检查</button></div>
+<button id="net"></button><div id="scrub" hidden><input aria-label="展开程度" type="range" min="0" max="1000" id="range"></div><p id="msg" role="status"></p></aside></main>
+<dialog id="ledger"><div class="row"><h2>立体图形记录表</h2><button id="close">关闭 ✕</button></div><p>数一数每种立体图形的各个部分。对于圆柱、圆锥和球，分别数出平面和曲面的个数。</p><table id="table"></table><div class="row"><button id="correct">检查表格</button><button id="fresh">重新填写</button></div><p role="status" id="summary"></p></dialog>
+<script>
+
+const cube=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], cf=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];const ring=(y,r=1)=>Array.from({length:48},(_,i)=>[r*Math.cos(i*Math.PI/24),y,r*Math.sin(i*Math.PI/24)]);const cyl=[...ring(-1),...ring(1)], cone=[...ring(-1),[0,1.3,0]];const shapes=[{name:'正方体',v:cube,f:cf},{name:'长方体',v:cube.map(([x,y,z])=>[x*1.35,y*.75,z*.8]),f:cf},{name:'正四棱锥',v:[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,1.3,0]],f:[[0,1,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]]},{name:'三棱锥',v:[[0,-.8,1.3],[-1.126,-.8,-.65],[1.126,-.8,-.65],[0,1.4,0]],f:[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]},{name:'直三棱柱',v:[[0,-1,1.15],[-1,-1,-.575],[1,-1,-.575],[0,1,1.15],[-1,1,-.575],[1,1,-.575]],f:[[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]]},{name:'圆柱',v:cyl,f:[Array.from({length:48},(_,i)=>i),Array.from({length:48},(_,i)=>i+48).reverse(),...Array.from({length:48},(_,i)=>[i,i+48,(i+1)%48+48,(i+1)%48])],curved:2,vertices:[],edges:[]},{name:'圆锥',v:cone,f:[Array.from({length:48},(_,i)=>i),...Array.from({length:48},(_,i)=>[i,48,(i+1)%48])],curved:1,vertices:[48],edges:[]},{name:'球',v:[],f:[],sphere:true,vertices:[],edges:[]}];
+
+const $=id=>document.getElementById(id),C=$('scene'),ctx=C.getContext('2d'),PI=Math.PI,cos=Math.cos,sin=Math.sin
+const add=(a,b)=>a.map((v,k)=>v+b[k]),sub=(a,b)=>a.map((v,k)=>v-b[k]),mul=(a,m)=>a.map(v=>v*m),dot=(a,b)=>a.reduce((s,v,k)=>s+v*b[k],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],norm=a=>mul(a,1/(Math.hypot(...a)||1)),avg=a=>mul(a.reduce(add),1/a.length)
+const rot=(p,u,t)=>add(add(mul(p,cos(t)),mul(cross(u,p),sin(t))),mul(u,dot(p,u)*(1-cos(t))))
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],labels=['顶点','棱','面','平面','曲面'],colors=['#f23247','#39afff','#25bd87','#ff9b27','#c48bff']
+let idx=0,s,mode=0,pitch,yaw,t=0,goal=0,auto=false,ghost=false,dirty=true,drag=null,flash=0,focusId=-1,folding=false,origin,scale,points,faces,lines,handles,ratio,W,H,tex,depth,hit,pic,last=0,spinTime=0
+for(let [i,o] of shapes.entries()){
+ o.m=labels.map(()=>new Set);o.done=false;o.edges=[];o.vals=[]
+ if(i<5){
+ if(i===2||i===3)o.v=o.v.map(([x,y,z])=>[x,-y,z])
+ let centre=avg(o.v)
+ o.ns=o.f.map(f=>{
+ let a=f.map(k=>o.v[k]),n=norm(cross(sub(a[1],a[0]),sub(a[2],a[0])))
+ f.forEach((v,j)=>{let b=f[(j+1)%f.length];if(!o.edges.some(e=>e.includes(v)&&e.includes(b)))o.edges.push([v,b])})
+ return dot(n,sub(avg(a),centre))<0?mul(n,-1):n})
+ o.count=[o.v.length,o.edges.length,o.f.length,null,null]
+ }else o.count=[i===6?1:null,null,null,7-i,1]
+ $('pick').add(new Option(o.name,i))
+}
+function panels(){
+ let root=idx<2?1:0,order=[root],maps=[];maps[root]=p=>p
+ for(let parent of order)for(let [j,f] of s.f.entries()){
+ if(maps[j])continue
+ let e=f.filter(x=>s.f[parent].includes(x));if(e.length!==2)continue
+ let a=s.v[e[0]],u=norm(sub(s.v[e[1]],a)),n=s.ns[j],m=s.ns[parent],angle=Math.atan2(dot(u,cross(n,m)),dot(n,m))
+ maps[j]=p=>maps[parent](add(a,rot(sub(p,a),u,angle*t)))
+ order.push(j)
+ }
+ s.f.forEach((f,j)=>{
+ let a=f.map(k=>s.v[k]),v=a.map(maps[j]),u=norm(sub(a[1],a[0])),b=cross(s.ns[j],u),uv=a.map(p=>[.5+.18*dot(p,u),.5+.18*dot(p,b)])
+ let n=norm(cross(sub(v[1],v[0]),sub(v[2],v[0])))
+ if(dot(cross(sub(a[1],a[0]),sub(a[2],a[0])),s.ns[j])<0)n=mul(n,-1)
+ faces.push({v,n:v.map(()=>n),uv,id:j,k:2})
+ if(t)for(let h=0;h<v.length;h++)lines.push([v[h],v[(h+1)%v.length]])
+ })
+ if(!t){lines=s.edges.map(e=>e.map(k=>s.v[k]));handles=s.v}
+}
+function roundBody(){
+ const N=80,L=Math.hypot(1,2.3),A=Math.asin(1/L),angle=A+(PI/2-A)*t
+ if(idx===7){
+ let ring=(i,j)=>{let a=2*PI*i/N,b=PI*(j/40-.5);return [cos(b)*sin(a),sin(b),cos(b)*cos(a)]}
+ for(let i=0;i<N;i++)for(let j=0;j<40;j++){
+ let v=[ring(i,j),ring(i+1,j),ring(i+1,j+1),ring(i,j+1)]
+ faces.push({v,n:v,id:0,k:4,uv:v.map(([x,y,z])=>[.5+x*.34+z*.14,.5+y*.36+z*.09])})
+ }return}
+ const cone=idx===6
+ function point(i){
+ let a=PI*(2*i/N-1),q=cone?a/(L*sin(angle)):a*(1-t),u=(.5+.13*a)
+ if(cone)return {v:[L*sin(angle)*sin(q),-1+L*cos(angle),L*sin(angle)*cos(q)],n:[cos(angle)*sin(q),-sin(angle),cos(angle)*cos(q)],u}
+ return {v:[t===1?a:sin(q)/(1-t),1,t===1?1:1+(cos(q)-1)/(1-t)],n:[sin(q),0,cos(q)],u}
+ }
+ let apex=[0,-1,0];if(cone&&!t)handles=[apex]
+ for(let i=0;i<N;i++){
+ let a=point(i),b=point(i+1),v=cone?[a.v,b.v,apex]:[a.v,b.v,add(b.v,[0,-2,0]),add(a.v,[0,-2,0])]
+ faces.push({v,n:cone?[a.n,b.n,norm(add(a.n,b.n))]:[a.n,b.n,b.n,a.n],uv:cone?[[a.u,.88],[b.u,.88],[.5,.1]]:[[a.u,.9],[b.u,.9],[b.u,.1],[a.u,.1]],id:0,k:4})
+ if(t){lines.push([v[0],v[1]]);if(!cone)lines.push([v[2],v[3]]);if(!i)lines.push([v[0],v.at(-1)]);if(i===N-1)lines.push([v[1],v[2]])}
+ }
+ for(let d of cone?[1]:[-1,1]){
+ let hinge=cone?point(N/2).v:[0,d,1],alpha=d*t*(cone?PI:PI/2),n=rot([0,d,0],X,alpha),v=[],uv=[]
+ for(let i=0;i<N;i++){let a=2*PI*i/N;v.push(add(hinge,rot([sin(a),0,cos(a)-1],X,alpha)));uv.push([.5+.42*sin(a),.5+.42*cos(a)])}
+ faces.push({v,n:v.map(()=>n),uv,id:d===1?0:1,k:3})
+ v.forEach((a,i)=>lines.push([a,v[(i+1)%N]]))
+ }
+}
+const wood=new Image;wood.onload=()=>{let a=document.createElement('canvas');a.width=a.height=1024;let c=a.getContext('2d');c.drawImage(wood,0,0,1024,1024);tex=c.getImageData(0,0,1024,1024).data;dirty=true};wood.src='assets/atelier-cm1/noyer.webp'
+function tri(a,b,c,id,tint){
+ let x=a[0],y=a[1],u=b[0]-x,v=b[1]-y,m=c[0]-x,n=c[1]-y,D=u*n-v*m;if(Math.abs(D)<.001)return
+ let l=Math.max(0,Math.floor(Math.min(x,b[0],c[0]))),r=Math.min(W-1,Math.ceil(Math.max(x,b[0],c[0]))),lo=Math.max(0,Math.floor(Math.min(y,b[1],c[1]))),hi=Math.min(H-1,Math.ceil(Math.max(y,b[1],c[1]))),buf=pic.data
+ for(let j=lo;j<=hi;j++)for(let i=l;i<=r;i++){
+ let B=((i-x)*n-(j-y)*m)/D,F=((j-y)*u-(i-x)*v)/D,A=1-B-F
+ if(A<-.00001||B<-.00001||F<-.00001)continue
+ let z=A*a[2]+B*b[2]+F*c[2],p=j*W+i;if(z<depth[p])continue
+ depth[p]=z;hit[p]=id
+ let tx=((A*a[3]+B*b[3]+F*c[3])*1023|0)&1023,ty=((A*a[4]+B*b[4]+F*c[4])*1023|0)&1023,k=(ty*1024+tx)*4,h=A*a[5]+B*b[5]+F*c[5],g=A*a[6]+B*b[6]+F*c[6],q=p*4
+ buf[q]=(tex[k]*tint[0]+tint[3])*h+g;buf[q+1]=(tex[k+1]*tint[1]+tint[4])*h+g*.87;buf[q+2]=(tex[k+2]*tint[2]+tint[5])*h+g*.63;buf[q+3]=255
+ }}
+function draw(){
+ if(!tex||!C.clientWidth)return;dirty=false
+ let w=C.clientWidth,h=C.clientHeight;ratio=Math.min(2,Math.max(1,devicePixelRatio),1400/w,1050/h)
+ W=Math.round(w*ratio);H=Math.round(h*ratio)
+ if(C.width!==W||C.height!==H||!pic){C.width=W;C.height=H;pic=ctx.createImageData(W,H);depth=new Float32Array(W*H);hit=new Int16Array(W*H)}
+ depth.fill(-1e5);hit.fill(-1);pic.data.fill(0);faces=[];handles=[];lines=[]
+ idx<5?panels():roundBody()
+ let ax=pitch,ay=yaw
+ const rotate=p=>rot(rot(p,Y,ay),X,ax)
+ let min=[1e6,1e6],max=[-1e6,-1e6]
+ for(let f of faces)for(let pt of f.v){let p=rotate(pt);for(let i=0;i<2;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i])}}
+ let radius=[1.74,1.77,1.74,1.55,1.55,1.42,1.65,1][idx]
+ scale=Math.min(W*.78/Math.max(max[0]-min[0],2*radius*(1-t)),H*.87/Math.max(max[1]-min[1],2*radius*(1-t)))
+ const project=p=>{let [x,y,z]=rotate(p);return [W/2+(x-(min[0]+max[0])*t/2)*scale,H/2+(y-(min[1]+max[1])*t/2)*scale,z]}
+ let light=norm([-.64,-.83,.62]),shine=norm([-.4,-.54,1])
+ for(let [id,f] of faces.entries()){
+ let sel=s.m[f.k].has(f.id),glow=flash>performance.now()&&mode===f.k&&focusId===f.id
+ let tint=glow?[.5,.6,.4,188,140,30]:sel?({2:[.14,.86,.75,0,65,58],3:[.9,.8,.2,78,40,0],4:[.42,.24,1,80,40,146]})[f.k]:[1,1,1,0,0,0]
+ let a=f.v.map((p,i)=>{let n=rotate(f.n[i]);if(t&&n[2]<0)n=mul(n,-1);return [...project(p),...f.uv[i],.6+.66*Math.max(0,dot(n,light)),62*Math.pow(Math.max(0,dot(n,shine)),22)]})
+ for(let i=1;i<a.length-1;i++)tri(a[0],a[i],a[i+1],id,tint)
+ }
+ ctx.putImageData(pic,0,0);C.style.opacity=ghost?'.75':'1'
+ function seen(p){let i=Math.round(p[1])*W+Math.round(p[0]);return p[2]>=depth[i]-.035}
+ function stroke(a,b,color,size,dash=false){ctx.beginPath();ctx.setLineDash(dash?[5*ratio,5*ratio]:[]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=size*ratio;ctx.lineCap='round';ctx.stroke();ctx.setLineDash([])}
+ points=handles.map(project);lines=lines.map(e=>e.map(project))
+ for(let back of [true,false])lines.forEach(([a,b],i)=>{
+ let visible=seen(mul(add(a,b),.5));if(visible===back||!visible&&!ghost)return
+ let chosen=!t&&idx<5&&s.m[1].has(i),hot=!t&&mode===1&&focusId===i&&flash>performance.now()
+ stroke(a,b,chosen?'#062e52':visible?'#301204':'#ffdf96',chosen?7:t?4:idx>=5?1.4:3,!visible)
+ if(chosen||hot){stroke(a,b,hot?'#ffcd32':'#1585dd',5,!visible);stroke(a,b,'#d9faff',1.4,!visible)}
+ else if(visible)stroke(a,b,t?'#ffe9a8':'#f9cd84',t?1.8:1)
+ })
+ points.forEach((p,i)=>{
+ if(!seen(p)&&!ghost)return
+ let [x,y]=p,sel=s.m[0].has(i),hot=mode===0&&focusId===i&&flash>performance.now()
+ if(!sel&&mode!==0)return
+ let r=ratio*(sel?10:6),g=ctx.createRadialGradient(x-r*.32,y-r*.42,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.38,sel?'#ff3a52':'#f9d182');g.addColorStop(1,sel?'#67031a':'#633814')
+ ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=hot?'yellow':'#f5cb80';ctx.lineWidth=ratio*(hot?5:1);ctx.stroke()
+ })
+}
+
+let audio,noise=true,from=[0,0],target=[0,0],begin=0,base=0
+function clickSound(high=false){
+ if(!noise)return
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();let a=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime;a.type=high?'sine':'triangle';a.frequency.setValueAtTime(high?660:240,now);a.frequency.exponentialRampToValueAtTime(high?990:70,now+.06);g.gain.setValueAtTime(.09,now);g.gain.exponentialRampToValueAtTime(.0001,now+(high?.44:.09));a.connect(g).connect(audio.destination);a.start();a.stop(now+.46)}catch{}
+}
+function gear(x,y,r,n,speed,offset){
+ let teeth='',spokes=''
+ for(let i=0;i<n;i++)teeth+='<path d="M-5 -'+(r-2)+'l1 -9h8l1 9" transform="rotate('+360*i/n+')"/>'
+ for(let i=0;i<6;i++)spokes+='<path d="M-4 0L-7 -'+(r-10)+'h14L4 0Z" transform="rotate('+60*i+')"/>'
+ $('gears').innerHTML+='<g transform="translate('+x+' '+y+')"><g fill="url(#brass)" stroke="#4f2a0a" stroke-width="1.5"><animateTransform attributeName="transform" type="rotate" from="'+offset+'" to="'+(offset+Math.sign(speed)*360)+'" dur="'+Math.abs(speed)+'s" repeatCount="indefinite"/>'+teeth+spokes+'<circle r="'+(r-6)+'" fill="none" stroke="url(#brass)" stroke-width="13"/><circle r="'+(r-12)+'" fill="none"/><circle r="14"/><circle r="7" fill="#4a240d"/><path d="M-5 0H5" stroke="#fdd388"/></g></g>'
+}
+gear(58,162,63,24,24,0);gear(136,88,40,16,-16,11);gear(69,45,29,12,12,0)
+const tasks=['点出所有顶点。','标出所有的棱。','给每个面涂色。','标出所有平面。','标出曲面。']
+function home(){pitch=-.42;yaw=idx===6?-.24:-.59;dirty=true}
+function netView(){return [idx===2||idx===3?PI/2:idx===4||idx===6?-PI/2:0,0]}
+function turnOff(){auto=false;$('spin').setAttribute('aria-pressed',false)}
+function select(i){
+ idx=(i+8)%8;s=shapes[idx];$('pick').value=idx;mode=s.count.findIndex((n,k)=>n!==null&&s.m[k].size<n)
+ if(mode<0)mode=s.count.findIndex(n=>n!==null)
+ turnOff();ghost=folding=false;t=goal=0;flash=0;$('xray').setAttribute('aria-pressed',false);$('msg').textContent='';home();ui()
+}
+function ui(){
+ let open=t>0||folding
+ $('score').textContent=shapes.filter(o=>o.done).length+'/8'
+ $('folio').textContent='模型 '+(idx+1)+' / 8'+(s.done?'  •  已完成':'')
+ $('heading').textContent=open?'观察展开图':'观察笔记'
+ $('modes').replaceChildren()
+ s.count.forEach((v,k)=>{
+ if(v===null)return
+ let b=document.createElement('button');b.innerHTML='<i class="'+['v','e','f','p','c'][k]+'" style="--c:'+colors[k]+'"></i>'+(v===1&&k===0?'顶点':v===1&&k===3?'平面':labels[k])+'<span>'+s.m[k].size+'</span>';b.className=k===mode?'on':'';b.disabled=open
+ b.onclick=()=>{mode=k;flash=0;dirty=true;$('msg').textContent='';ui()};$('modes').append(b)
+ })
+ $('task').textContent=open?['六个相同的正方形。','三对长方形，每对大小相同。','一个正方形和四个三角形。','四个三角形。','两个三角形和三个长方形。','两个圆和一个长方形。','一个圆和一个扇形。'][idx]:s.done?'太棒了，标记全部正确！':idx===6&&mode===0?'点击圆锥的顶点。':idx===6&&mode===3?'标出底面。':tasks[mode]
+ $('help').textContent=open?'拖动滑块展开或折叠模型。拖动展开图可以旋转它。':'拖动模型查看另一侧。点击可添加或取消标记。'
+ $('net').textContent=idx===7?'为什么球没有展开图？':open&&goal>0?'折回立体图形':'查看展开图'
+ $('scrub').hidden=!open;$('range').value=t*1000;$('reset').disabled=open;$('check').disabled=open;$('check').textContent=s.done?'下一个 ›':'检查'
+}
+function fold(to){
+ if(idx===7){$('msg').textContent='球面不拉伸、不撕裂就无法完全铺平，所以球没有平面展开图。';return}
+ turnOff();base=t;goal=to;begin=performance.now();from=[pitch,yaw].map(a=>Math.atan2(sin(a),cos(a)));target=to?netView():[-.42,-.59];folding=true;$('msg').textContent='';ui();clickSound()
+}
+$('range').oninput=e=>{folding=false;turnOff();t=+e.target.value/1000;goal=1;let a=netView();pitch=-.42+(a[0]+.42)*t;yaw=-.59*(1-t);dirty=true;if(!t){goal=0;ui()}}
+$('net').onclick=()=>fold(goal>0?0:1)
+$('next').onclick=()=>select(idx+1);$('prev').onclick=()=>select(idx-1);$('pick').onchange=e=>select(+e.target.value)
+$('spin').onclick=()=>{if(folding)return;auto=!auto;$('spin').setAttribute('aria-pressed',auto)}
+$('xray').onclick=()=>{ghost=!ghost;$('xray').setAttribute('aria-pressed',ghost);dirty=true}
+$('center').onclick=()=>{turnOff();if(t)[pitch,yaw]=netView();else home();dirty=true}
+$('reset').onclick=()=>{s.m.forEach(m=>m.clear());s.done=false;select(idx)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('msg').textContent='在电脑浏览器中打开游戏，按 F11 键即可全屏显示。'}}
+$('sound').onclick=()=>{noise=!noise;$('sound').setAttribute('aria-pressed',noise);$('sound').textContent=noise?'♫':'× ♫';clickSound()}
+function missing(){return s.count.findIndex((n,k)=>n!==null&&s.m[k].size<n)}
+function mark(x,y){
+ if(t||folding||!pic)return
+ x=Math.round(x*ratio);y=Math.round(y*ratio);let id=-1,best=22*ratio
+ const visible=p=>ghost||p[2]>=depth[Math.round(p[1])*W+Math.round(p[0])]-.035
+ function near(p,i){let d=Math.hypot(p[0]-x,p[1]-y);if(d<best&&visible(p)){best=d;id=i}}
+ if(mode===0)points.forEach(near)
+ else if(mode===1)lines.forEach(([a,b],i)=>{
+ let u=sub(b,a),den=u[0]**2+u[1]**2;if(den<1)return
+ near(add(a,mul(u,Math.max(0,Math.min(1,((x-a[0])*u[0]+(y-a[1])*u[1])/den)))),i)
+ })
+ else {let f=faces[hit[y*W+x]];if(f&&f.k===mode)id=f.id}
+ if(id<0){$('msg').textContent='请点击指定的部分，或转动模型再试。';return}
+ let set=s.m[mode];if(set.has(id))set.delete(id);else set.add(id)
+ s.done=false;flash=0;dirty=true;$('msg').textContent='';let m=missing()
+ if(set.size===s.count[mode]&&m>=0)mode=m
+ clickSound(m<0);ui();if(m<0)$('msg').textContent='现在可以检查了。'
+}
+C.onpointerdown=e=>{if(folding)return;turnOff();C.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,pitch,yaw,false]}
+C.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>4)drag[4]=true;if(drag[4]){pitch=drag[2]-dy*.012;yaw=drag[3]+dx*.012;dirty=true}}
+C.onpointerup=e=>{if(drag&&!drag[4]){let r=C.getBoundingClientRect();mark(e.clientX-r.left,e.clientY-r.top)}drag=null}
+C.onpointercancel=()=>drag=null
+$('check').onclick=()=>{
+ if(s.done){select(idx+1);return}
+ let m=missing()
+ if(m>=0){mode=m;focusId=Array.from({length:s.count[m]},(_,i)=>i).find(i=>!s.m[m].has(i));flash=performance.now()+2400
+ if(m===0||m===1){ghost=true;$('xray').setAttribute('aria-pressed',true)}
+ if(m===2||m===3){let n=m===2?s.ns[focusId]:[0,focusId===0?1:-1,0];yaw=Math.atan2(-n[0],n[2]);pitch=Math.asin(n[1])+.15}
+ turnOff();dirty=true;ui();$('msg').textContent='还有未标记的部分，请观察金色区域。';return}
+ s.done=true;clickSound(true);ui();if(idx!==7)fold(1);else $('msg').textContent='球只有一个曲面。请完成表格。'
+}
+function ledger(){
+ $('table').innerHTML='<thead><tr><th>立体图形</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody></tbody>'
+ shapes.forEach((o,i)=>{
+ let tr=$('table').tBodies[0].insertRow();tr.innerHTML='<th>'+(o.done?'✓ ':'')+o.name+'</th>'
+ o.count.forEach((n,j)=>{let td=tr.insertCell();if(n===null){td.textContent='—';return}
+ let a=document.createElement('input');a.type='text';a.inputMode='numeric';a.maxLength=2;a.value=o.vals[j]??'';a.setAttribute('aria-label',o.name+' '+labels[j]);a.oninput=()=>{a.value=a.value.replace(/\D/g,'');o.vals[j]=a.value;a.className='';$('summary').textContent=''};a.dataset.n=n;td.append(a)})
+ });$('summary').textContent='已完成的模型：'+shapes.filter(x=>x.done).length+' / 8。'
+}
+$('ledgerBtn').onclick=()=>{ledger();$('ledger').showModal()}
+$('close').onclick=()=>$('ledger').close()
+$('correct').onclick=()=>{let inputs=[...$('table').querySelectorAll('input')],ok=0;for(let a of inputs){let right=a.value!==''&&+a.value===+a.dataset.n;a.className=right?'good':'bad';if(right)ok++}
+ $('summary').textContent=(ok===inputs.length?'太棒了！':'')+ok+' 个正确，表格总格数：'+inputs.length+' • '+shapes.filter(x=>x.done).length+' / 8 个模型已完成。';clickSound(ok===inputs.length)}
+$('fresh').onclick=()=>{shapes.forEach(o=>o.vals=[]);ledger()}
+function loop(now){
+ if(auto&&!$('ledger').open){yaw+=Math.min(60,now-last)*.00065;dirty=true}
+ if(folding){
+ let f=Math.min(1,(now-begin)/1800),q=f*f*(3-2*f);t=base+(goal-base)*q;pitch=from[0]+(target[0]-from[0])*q;yaw=from[1]+(target[1]-from[1])*q;$('range').value=t*1000;dirty=true
+ if(now-spinTime>180){spinTime=now;clickSound()}
+ if(f===1){t=goal;folding=false;ui()}
+ }
+ if(flash&&now>flash){flash=0;dirty=true}
+ if(dirty)draw();last=now;requestAnimationFrame(loop)
+}
+new ResizeObserver(()=>dirty=true).observe(C);select(0);requestAnimationFrame(loop)
+</script></body></html>
