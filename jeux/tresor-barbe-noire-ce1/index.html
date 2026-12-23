@@ -416,7 +416,7 @@ function guide(){
  cabinPanel('Un indice','<p>'+['Touche le registre en cuir, à gauche sur le bureau. Cherche la dizaine suivante.','Touche la balance en laiton. Lis les indices pour calculer par étapes.','Lis les deux chiffres dans le carnet. Place celui du registre à gauche et celui de la balance à droite.'][active()]+'</p>'+btn('Carnet','logCabin()'))
 }
 function logCabin(){
- cabinPanel('Carnet de bord','<div class="rows">'+[0,1].map(i=>'<div>'+obj[i]+' · '+steps[i]+'/5 <b>'+(steps[i]===5?'Chiffre '+keyDigit(i):'À trouver')+'</b></div>').join('')+'</div><p>Le registre donne le premier chiffre et la balance le second.</p>'+btn('Continuer','explore(active())'),'Mission 2')
+ cabinPanel('Carnet de bord','<div class="rows">'+[0,1].map(i=>'<div>'+obj[i]+' · '+steps[i]+'/5 <b>'+(steps[i]===5?'Chiffre '+keyDigit(i):'À trouver')+'</b></div>').join('')+'</div><p>Registre à gauche pour les dizaines, balance à droite pour les unités.</p>'+btn('Continuer','explore(active())'),'Mission 2')
 }
 function explore(i){
  if(busy)return;
@@ -444,10 +444,10 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane('Un chiffre trouvé !','<div id="stage">'+q[0].replace('?',q[1])+'</div><p>Le chiffre des unités du résultat est <strong>'+keyDigit(i)+'</strong>. Il est dans ton carnet.</p>'+btn('Retour à la cabine','D.close()'),obj[i]+' ◆ 5 sur 5')
+ let q=sets[i][4];pane('Un chiffre trouvé !','<div id="stage">'+q[0].replace('?',q[1])+'</div><p>'+(i===0?"Le registre donne les dizaines du code, à gauche.":"La balance donne les unités du code, à droite.")+' <strong>'+keyDigit(i)+'</strong></p>'+btn('Retour à la cabine','D.close()'),obj[i]+' ◆ 5 sur 5')
 }
 function cabinLock(){
- cabinPanel('Le coffre de la cabine','<p>Entre les deux chiffres du carnet.</p><div class="wheels">'+pins.map((v,i)=>'<div><button aria-label="Augmenter le chiffre '+(i+1)+'" onclick="spin('+i+',1)">▲</button><output>'+v+'</output><button aria-label="Diminuer le chiffre '+(i+1)+'" onclick="spin('+i+',-1)">▼</button></div>').join('')+'</div><div id="feedback" role="status"></div>'+btn('Ouvrir le coffre','unlock()')+btn('Lire le carnet','logCabin()','secondary'),'Le code à 2 chiffres')
+ cabinPanel('Le coffre de la cabine','<p>Entre les deux chiffres du carnet.</p><div class="wheels">'+pins.map((v,i)=>'<div><small>'+(i===0?"Dizaines":"Unités")+'</small><button aria-label="Augmenter le chiffre '+(i+1)+'" onclick="spin('+i+',1)">▲</button><output>'+v+'</output><button aria-label="Diminuer le chiffre '+(i+1)+'" onclick="spin('+i+',-1)">▼</button></div>').join('')+'</div><div id="feedback" role="status"></div>'+btn('Ouvrir le coffre','unlock()')+btn('Lire le carnet','logCabin()','secondary'),'Le code à 2 chiffres')
 }
 function spin(i,d){pins[i]=(pins[i]+d+10)%10;document.querySelectorAll('output')[i].textContent=pins[i];$('#feedback').textContent='';tone(320,.07)}
 function unlock(){if(pins.some((x,i)=>x!==keyDigit(i))){$('#feedback').textContent='Le cadenas résiste. Relis le carnet.';tone(155);return}
