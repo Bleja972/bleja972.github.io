@@ -1313,10 +1313,10 @@
   {
     "id": "cartons-montessori-ce2",
     "sourceId": "cartons-montessori-ce2",
-    "title": "轨道数字 — 蒙台梭利数字卡 三年级",
-    "url": "/zh/games/cartons-montessori-ce2/",
-    "path": "/zh/games/cartons-montessori-ce2/",
-    "description": "用数字卡片组合和拆分多位数。",
+    "title": "复活节岛的秘密",
+    "url": "/zh/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "path": "/zh/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "description": "用石板练习9999以内数的组成与分解。七个关卡任选，答对十道题，唤醒复活节岛上的十尊摩艾石像。",
     "skill": "composer-decomposer",
     "skillName": "数与数位",
     "levels": [
@@ -1328,19 +1328,24 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/zh/%E8%BD%A8%E9%81%93%E6%95%B0%E5%AD%97-%E8%92%99%E5%8F%B0%E6%A2%AD%E5%88%A9%E6%95%B0%E5%AD%97%E5%8D%A1-%E4%B8%89%E5%B9%B4%E7%BA%A7.webp",
-    "imageAlt": "学习游戏：轨道数字 — 蒙台梭利数字卡 三年级 — 用数字卡片组合和拆分多位数。",
+    "thumb": "/zh/games/cartons-montessori-ce2/part.webp",
+    "imageAlt": "五尊摩艾石像已醒来，四块石板把4357拆成4000、300、50和7。",
     "playClicks": 2,
-    "short": "用数字卡片组合和拆分多位数。",
+    "short": "用石板练习9999以内数的组成与分解。七个关卡任选，答对十道题，唤醒复活节岛上的十尊摩艾石像。",
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
-        "language": "fr"
+        "label": "7张练习单及参考答案（PDF）",
+        "url": "/zh/games/cartons-montessori-ce2/exercises.pdf",
+        "language": "zh",
+        "level": "CE2"
       }
     ],
-    "ficheUrl": "/zh/fiches/les-nombres-en-orbite-cartons-montessori-ce2/"
+    "ficheUrl": "/zh/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
+    "objective": "理解9999以内各数位上数字的含义。",
+    "screenshotUrl": "/zh/games/cartons-montessori-ce2/part.webp",
+    "pdfUrl": "/zh/games/cartons-montessori-ce2/exercises.pdf",
+    "pdfLabel": "7张练习单及参考答案（PDF）"
   },
   {
     "id": "cartons-montessori-cp",

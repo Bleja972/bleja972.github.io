@@ -1596,10 +1596,10 @@
   {
     "id": "cartons-montessori-ce2",
     "sourceId": "cartons-montessori-ce2",
-    "title": "Los números en órbita — Tarjetas Montessori de 3.º de Primaria",
-    "url": "/es/games/cartons-montessori-ce2/",
-    "path": "/es/games/cartons-montessori-ce2/",
-    "description": "Compón y descompón números de hasta cuatro cifras con tarjetas Montessori.",
+    "title": "El secreto de la isla de Pascua",
+    "url": "/es/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "path": "/es/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "description": "Forma y descompón números hasta 9 999. Elige entre siete niveles y supera diez retos para despertar a los moáis.",
     "group": "numeration",
     "skill": "composer-decomposer",
     "skillName": "Numeración",
@@ -1611,19 +1611,24 @@
     "groupName": "Numeración",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/los-numeros-en-orbita-tarjetas-montessori-tercero-primaria.webp",
-    "imageAlt": "Juego educativo: Los números en órbita — Tarjetas Montessori CE2 — Compón y descompón números de hasta cuatro cifras con tarjetas Montessori.",
+    "thumb": "/es/games/cartons-montessori-ce2/part.webp",
+    "imageAlt": "Cinco moáis despiertos y el número 4 357 descompuesto en 4 000, 300, 50 y 7.",
     "playClicks": 2,
-    "short": "Compón y descompón números de hasta cuatro cifras con tarjetas Montessori.",
+    "short": "Forma y descompón números hasta 9 999. Elige entre siete niveles y supera diez retos para despertar a los moáis.",
     "contentLanguage": "es",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-        "label": "4 fichas con soluciones (en francés)",
-        "language": "fr"
+        "label": "7 fichas con soluciones (PDF)",
+        "url": "/es/games/cartons-montessori-ce2/exercises.pdf",
+        "language": "es",
+        "level": "CE2"
       }
     ],
-    "ficheUrl": "/es/fiches/les-nombres-en-orbite-cartons-montessori-ce2/"
+    "ficheUrl": "/es/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
+    "objective": "Identificar el valor de cada cifra en números hasta 9 999.",
+    "screenshotUrl": "/es/games/cartons-montessori-ce2/part.webp",
+    "pdfUrl": "/es/games/cartons-montessori-ce2/exercises.pdf",
+    "pdfLabel": "7 fichas con soluciones (PDF)"
   },
   {
     "id": "cartons-montessori-cp",

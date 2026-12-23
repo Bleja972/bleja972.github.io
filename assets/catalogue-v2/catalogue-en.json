@@ -1600,9 +1600,9 @@
   },
   {
     "id": "en-cartons-montessori-ce2",
-    "title": "Numbers in Orbit — Montessori Cards",
-    "url": "/en/games/cartons-montessori-ce2/",
-    "description": "Use place-value cards to build and partition numbers.",
+    "title": "The Secret of Easter Island",
+    "url": "/en/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "description": "Build and split numbers up to 9,999. Choose from seven levels and solve ten puzzles to wake the moai on Easter Island.",
     "levels": [
       "CE2"
     ],
@@ -1612,22 +1612,27 @@
     "groupName": "Number skills",
     "skill": "numeration",
     "skillName": "Number skills",
-    "objective": "Use place-value cards to build and partition numbers.",
+    "objective": "Identify the value of each digit in numbers up to 9,999.",
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-ce2",
     "contentLanguage": "en",
-    "thumb": "/assets/seo-images/en/cartons-montessori-ce2-number-skills-gameplay.a50367b7c11c.webp",
-    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-ce2-number-skills-gameplay.a50367b7c11c.webp",
-    "imageAlt": "Educational game: Numbers in Orbit — Montessori Cards — Use place-value cards to build and partition numbers.",
+    "thumb": "/en/games/cartons-montessori-ce2/part.webp",
+    "screenshotUrl": "/en/games/cartons-montessori-ce2/part.webp",
+    "imageAlt": "Five moai are awake. The stones split 4,357 into 4,000, 300, 50 and 7.",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
-        "language": "fr"
+        "label": "7 worksheets and answers (PDF)",
+        "url": "/en/games/cartons-montessori-ce2/exercises.pdf",
+        "language": "en",
+        "level": "CE2"
       }
     ],
-    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/"
+    "ficheUrl": "/en/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
+    "path": "/en/games/cartons-montessori-ce2/?v=rapanui-2312",
+    "short": "Build and split numbers up to 9,999. Choose from seven levels and solve ten puzzles to wake the moai on Easter Island.",
+    "pdfUrl": "/en/games/cartons-montessori-ce2/exercises.pdf",
+    "pdfLabel": "7 worksheets and answers (PDF)"
   },
   {
     "id": "en-cartons-montessori-cp",
