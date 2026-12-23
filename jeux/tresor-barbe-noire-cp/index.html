@@ -606,7 +606,7 @@ function next4(title,msg){
 function target4(){return stage4<4?goals4[stage4-1]:ways4[stage4-4][step4+1]}
 function hint4(){
  let s=$('#status4');
- if(!stage4){let i=tiles4.findIndex((v,j)=>v!==j);s.textContent='Échange les morceaux '+(i+1)+' et '+(tiles4.indexOf(i)+1)+' en comptant de gauche à droite.';return}
+ if(!stage4){sel4=-1;document.querySelectorAll("#tiles4 .chosen").forEach(el=>el.classList.remove("chosen"));let i=tiles4.findIndex((v,j)=>v!==j);s.textContent='Échange les morceaux '+(i+1)+' et '+(tiles4.indexOf(i)+1)+' en comptant de gauche à droite.';return}
  let k=target4(),c=loc4(k);s.textContent='Colonne '+c[0]+', ligne '+c[1]+'.';$('#sq4_'+k).classList.add('focus4')
 }
 function pick4(n){
@@ -699,7 +699,7 @@ function refreshT(){
  if(index5===9&&countT<5){$('#goal').textContent='Ouvre le registre du coffre.';let chest=$('#hold5 button:last-child');chest.classList.add('ready');chest.querySelector('span').textContent='Registre'}
 }
 function log5(){
- pane('Journal de bord','<div class="rows"><div>Calcul mental <b>'+index5+' / 9</b></div><div>Problèmes <b>'+countT+' / 5</b></div></div><p>Termine les deux parcours pour ouvrir le coffre.</p>'+btn(index5===9?'Calculs terminés':'Calcul mental','ask5()')+btn(countT===5?'Registre terminé':'Registre des pirates','storyT()')+(index5===9&&countT===5?btn('Voir le trésor','finish5()'):''),'Mission 5');
+ pane('Journal de bord','<div class="rows"><div>Calcul mental <b>'+index5+' / 9</b></div><div>Problèmes <b>'+countT+' / 5</b></div></div><p>'+(index5===9&&countT===5?"Bravo, les 14 énigmes sont résolues !":"Termine les deux parcours pour ouvrir le coffre.")+'</p>'+btn(index5===9?'Calculs terminés':'Calcul mental','ask5()')+btn(countT===5?'Registre terminé':'Registre des pirates','storyT()')+(index5===9&&countT===5?btn('Voir le trésor','finish5()'):''),'Mission 5');
  if(index5===9)$('#content .gold').disabled=true;if(countT===5)document.querySelectorAll('#content .gold')[1].disabled=true
 }
 function storyT(){
@@ -750,7 +750,7 @@ function fitBarrels(){
  const pad=document.createElement('div');pad.id='kegs';pad.setAttribute('role','group');pad.setAttribute('aria-label','Pavé numérique');
  if(field){field.inputMode='none';field.setAttribute('enterkeyhint','done')}
  else {
-  wheels.forEach((v,i)=>{v.onclick=()=>{pos=i;mark()};if(v.tagName==='BUTTON')v.removeAttribute('onclick')});
+  wheels.forEach((v,i)=>{if(v.tagName==="BUTTON")v.removeAttribute("onclick");v.onclick=()=>{pos=i;mark()}});
  }
  let pos=0;
  function mark(){wheels.forEach((v,i)=>v.classList.toggle('editingKeg',i===pos))}
