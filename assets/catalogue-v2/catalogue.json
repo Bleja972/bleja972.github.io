@@ -1625,12 +1625,12 @@
   {
     "id": "jeu-104",
     "slug": "mission-negation-ce1",
-    "title": "Mission Négation — CE1",
+    "title": "Le grimoire du magicien — CE1",
     "url": "/jeux/mission-negation-ce1/",
     "path": "/jeux/mission-negation-ce1/",
-    "description": "Transforme 8 phrases au présent en phrases négatives en plaçant ne, n’ et pas entre les mots.",
-    "short": "Transformer une phrase affirmative en phrase négative en plaçant ne, n’ et pas.",
-    "objective": "Transformer une phrase affirmative en phrase négative en plaçant ne, n’ et pas.",
+    "description": "Transforme huit phrases à la forme négative ou affirmative et observe les animaux du grimoire. Trois niveaux pour apprendre à placer ou à retirer ne, n’ et pas.",
+    "short": "Transforme les phrases du grimoire et observe les animaux.",
+    "objective": "Passer de la forme affirmative à la forme négative et inversement.",
     "skill": "grammaire",
     "skillName": "Construire une phrase négative",
     "category": "grammaire",
@@ -1643,11 +1643,20 @@
     "subject": "Français",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/mission-negation-ce1-en-partie.webp",
-    "imageAlt": "Phrase à transformer avec les mots de la négation.",
+    "thumb": "/jeux/mission-negation-ce1/Grimoire-CE1.webp",
+    "imageAlt": "Le dragon crache du feu pendant que l’élève place ne et pas autour du verbe.",
     "playClicks": 0,
     "ficheUrl": "/fiches/mission-negation-ce1/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-negation-ce1-en-partie.webp"
+    "screenshotUrl": "/jeux/mission-negation-ce1/Grimoire-CE1.webp",
+    "pdfUrl": "/jeux/mission-negation-ce1/Grimoire-CE1.pdf",
+    "pdfLabel": "Deux fiches et corrigé",
+    "pdfResources": [
+      {
+        "url": "/jeux/mission-negation-ce1/Grimoire-CE1.pdf",
+        "label": "Deux fiches et corrigé",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-calcul-cm1-livret-1",

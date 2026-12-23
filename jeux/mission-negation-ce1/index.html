@@ -1,163 +1,65 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06070f">
-<title>Mission Négation – CE1 : phrases affirmatives et négatives</title>
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Le grimoire du magicien • CE1</title>
 <style>
-:root{--bg:#06070f;--text:#f5f7ff;--cyan:#29eaff;--pink:#ff51c8;--gold:#ffde4b;--danger:#ff637f;--ok:#68f5cc}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Trebuchet MS,Arial,sans-serif;color:var(--text)}
-body{background:radial-gradient(ellipse at 13% 11%,#19204380 0,transparent 37%),radial-gradient(ellipse at 91% 80%,#35134870 0,transparent 42%),linear-gradient(150deg,#03050a,#0a0916 54%,#020409);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#6ae7ff07 1px,transparent 1px),linear-gradient(90deg,#6ae7ff07 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,transparent,#000 26%,#000 75%,transparent)}
-.glow{position:fixed;z-index:0;pointer-events:none;border-radius:100%;filter:blur(65px);opacity:.24}.glow.one{width:370px;height:370px;background:#00baff;top:10%;left:-240px}.glow.two{width:410px;height:410px;background:#ff2bb9;bottom:-230px;right:-230px}
-.wrap{position:relative;z-index:1;max-width:1060px;margin:auto;padding:22px 18px 40px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.eyebrow{font-size:13px;font-weight:900;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 12px #00dfff}.main-title{font-weight:1000;font-size:clamp(33px,6vw,59px);line-height:1.04;margin:9px 0 7px;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 18px #29eaff69,0 5px 1px #182340}.lead{margin:0;font-size:16px;color:#d2dcff;line-height:1.5}.top-actions{display:flex;gap:10px;align-items:center}
-.sound,.restart{appearance:none;cursor:pointer;color:#edf7ff;background:#151b34;border:2px solid #5d6fb8;border-radius:14px;font-weight:900;padding:10px 13px;box-shadow:0 5px 0 #080b1c,0 0 12px #4765b95b}.sound:focus-visible,.restart:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.panel{margin-top:23px;position:relative;border:2px solid #3deaff;border-radius:26px;background:linear-gradient(160deg,#101629ef,#0b0c1be8);box-shadow:0 0 25px #25deff45,inset 0 0 26px #1dbefb14,0 18px 45px #0009;overflow:hidden}
-.panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),var(--gold),transparent)}
-.panel-inner{padding:clamp(15px,3.7vw,38px)}.status{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}.chip{font-size:14px;font-weight:900;color:#f6fcff;border:1px solid #4da6bc;background:#121d35;border-radius:100px;padding:9px 15px;letter-spacing:.3px}.score{color:#ffe46b;border-color:#b89422}.progress{height:11px;background:#11192f;border:1px solid #526494;border-radius:20px;margin:19px 0 28px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#23eaff,#ff53c7,#ffe449);border-radius:20px;box-shadow:0 0 15px #29eaff;transition:width .25s}
-.prompt{font-weight:900;text-align:center;color:#ecf4ff;font-size:clamp(17px,2.6vw,22px);margin:2px 0 4px}.hint{text-align:center;color:#b5c9de;font-size:14px;line-height:1.55;margin:0 auto 26px;max-width:710px}
-.button-heading{text-align:center;font-size:15px;font-weight:900;color:#bcd4f0;margin:0 0 18px}.choices{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,30px);flex-wrap:wrap;margin:10px 0 23px}
-.word-button{min-width:116px;min-height:68px;appearance:none;cursor:pointer;position:relative;user-select:none;border-radius:17px;font-size:clamp(24px,4vw,32px);font-weight:1000;letter-spacing:1px;color:white;text-shadow:0 2px 0 #17172a;transform:translateY(0);transition:transform .13s,filter .13s,box-shadow .13s}.word-button:focus-visible{outline:3px solid white;outline-offset:5px}.word-button:hover:not(:disabled){transform:translateY(-4px);filter:brightness(1.17)}.word-button:active:not(:disabled){transform:translateY(5px)}.word-button:disabled{cursor:default;opacity:.66}
-.word-button.cyan{--glow:#24e6ff;--edge:#085988;background:linear-gradient(140deg,#077fae,#073459 60%,#04192f);border:3px solid #5de9ff;box-shadow:0 7px 0 #03466a,0 10px 0 #02253d,0 0 19px #24e6ff99,inset 0 1px 16px #9cf5ff3a}
-.word-button.pink{--glow:#ff52d0;--edge:#782059;background:linear-gradient(140deg,#c02b97,#631c5a 62%,#3b103a);border:3px solid #ff85dc;box-shadow:0 7px 0 #782059,0 10px 0 #3d1532,0 0 19px #ff52d099,inset 0 1px 16px #ffcbff45}
-.word-button.gold{--glow:#ffdf43;--edge:#815516;background:linear-gradient(140deg,#c6910b,#85520e 62%,#50310c);border:3px solid #ffe575;box-shadow:0 7px 0 #805313,0 10px 0 #4d310b,0 0 19px #ffdc4799,inset 0 1px 16px #ffdf9055}
-.word-button.selected{transform:translateY(4px);outline:3px solid #fff;outline-offset:4px;box-shadow:0 2px 0 var(--edge),0 0 32px var(--glow),inset 0 0 18px #fff7}.word-button.selected:hover{transform:translateY(4px)}
-.sentence-label{font-size:13px;color:#b8d5e6;font-weight:900;letter-spacing:1px;text-transform:uppercase;text-align:center;margin:5px 0 14px}.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:16px;column-gap:2px;padding:25px 8px;min-height:115px;border:1px solid #32436a;border-radius:16px;background:linear-gradient(#040a19a3,#121a34ac);box-shadow:inset 0 0 35px #111a3c;line-height:1.7}
-.token{font-weight:900;font-size:clamp(19px,3.5vw,29px);white-space:nowrap}.token.last{margin-right:5px}
-.slot{cursor:pointer;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:29px;width:29px;height:46px;color:#3fe6fa;background:#102840;border:2px dashed #24bff5;box-shadow:0 0 12px #21e2ff31;transition:all .13s;font-size:21px;font-weight:1000;vertical-align:middle}
-.slot:not(.filled):after{content:'+';opacity:.62}.slot:hover:not(:disabled),.slot:focus-visible{background:#19456b;border-color:#fff;box-shadow:0 0 15px #26eaff;outline:0}.slot.filled{width:auto;min-width:57px;padding:0 8px;border-style:solid;color:#fff;background:#132a41;border-color:#51eaff;box-shadow:0 0 15px #36eaff80;text-shadow:0 0 9px #20e4ff}.slot.filled[data-word="pas"]{border-color:#ff82dd;background:#3c193f;box-shadow:0 0 12px #ff4dcc76}.slot:disabled{cursor:default}
-.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:23px}.control{appearance:none;cursor:pointer;border-radius:13px;min-height:53px;padding:12px 20px;font-size:17px;font-weight:1000;transition:transform .13s,filter .13s}.control:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-2px)}.control:disabled{opacity:.46;cursor:not-allowed}.verify{color:#161322;background:linear-gradient(130deg,#faff65,#ffc751);border:2px solid #fffa9f;box-shadow:0 5px 0 #886116,0 0 13px #ffe94f75}.clear{color:#f6eaff;background:linear-gradient(130deg,#503a84,#221848);border:2px solid #bfa6ff;box-shadow:0 5px 0 #21113d,0 0 13px #8e65e066}.next{color:#071e2a;background:linear-gradient(130deg,#52e9ff,#42f4bd);border:2px solid #9effff;box-shadow:0 5px 0 #07556a,0 0 15px #45ffefaa}
-.feedback{text-align:center;min-height:58px;margin:17px auto 3px;max-width:780px;font-size:17px;line-height:1.5;font-weight:900}.feedback.error{color:#ff9ba9;text-shadow:0 0 9px #ef275d55}.feedback.good{color:#96ffdf;text-shadow:0 0 9px #3fffbb66}.feedback.info{color:#fce78d}.pulse-error{animation:shake .28s linear 1}.pulse-good{animation:flash .45s ease 1}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes flash{45%{filter:drop-shadow(0 0 24px #6bffcf)}}
-.end{display:none;text-align:center;padding:30px 12px}.end h2{font-size:clamp(26px,4vw,46px);margin:8px 0;color:#ffe660;text-shadow:0 0 20px #ffca5266}.final-score{font-size:clamp(46px,8vw,85px);font-weight:1000;color:#86fff4;text-shadow:0 0 30px #22efff}.end p{font-size:19px;color:#d6e4fb}.footer-note{text-align:center;font-size:12px;color:#93aac5;margin:19px auto 0}.muted{opacity:.7}
-@media(max-width:560px){.wrap{padding:14px 9px 32px}.panel-inner{padding:16px 11px}.choices{gap:10px}.word-button{min-width:90px;min-height:60px}.sentence{padding:18px 4px;row-gap:12px}.slot{min-width:25px;width:25px;height:42px}.token{font-size:20px}.control{font-size:16px;padding:11px 14px}.top-actions{width:100%;justify-content:flex-end}.feedback{font-size:15px}.chip{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-[hidden]{display:none!important}
-.level-menu{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.level-choice{flex:1 1 270px;cursor:pointer;border:2px solid #536a9d;border-radius:14px;background:#111b34;color:#dce7ff;padding:13px 15px;text-align:left;font:900 15px Trebuchet MS,Arial,sans-serif;box-shadow:0 4px 0 #080b1c}
-.level-choice[aria-pressed="true"]{border-color:var(--cyan);color:#fff;background:#12334a;box-shadow:0 4px 0 #03466a,0 0 15px #29eaff66}
-.level-choice:focus-visible,.remove-word:focus-visible{outline:3px solid white;outline-offset:3px}
-.level-choice span{display:block;color:#a8cee6;font-size:12px;margin-bottom:4px}
-.sentence.removal{column-gap:9px}
-.word-group{display:inline-flex;align-items:center;gap:0;white-space:nowrap}
-.remove-word{appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(19px,3.5vw,29px);color:var(--text);background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 3px;white-space:nowrap;line-height:1.55}
-.remove-word:hover:not(:disabled){background:#18344d;border-color:#536b8e}
-.remove-word.removed{color:#ff9ba9;background:#44203b;border-color:#ff637f;text-decoration:line-through;text-decoration-thickness:3px}
-.remove-word:disabled{cursor:default}
-.remove-word.elision{padding-right:0;margin-right:0;border-right-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
-.word-group .remove-word:not(.elision){padding-left:0;border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0}
+*{box-sizing:border-box}body{margin:0;background:#100e21 url(atelier.png) center/cover fixed;color:#ffe4a0;text-align:center;font: bold clamp(15px,2.2vh,21px) system-ui}main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:7px;padding:8px}header,nav,footer,#line,#stones{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{width:100%;justify-content:space-between}h1{font:small-caps bold clamp(21px,3vw,44px) Georgia;margin:0;text-shadow:0 2px 6px black,0 0 16px black}
+button,select,#score{font:inherit;color:#ffe7ae;background:linear-gradient(#26345c,#100f26);border:1px solid #deb86c;border-radius:12px;padding:8px 13px;cursor:pointer;box-shadow:0 3px 6px #16061988;touch-action:manipulation}option{background:#121732}button:hover,button:focus-visible,.on{outline:2px solid #ffdc72;filter:brightness(1.3)}#score{cursor:default;letter-spacing:2px}
+figure{margin:0;width:min(88vw,76vh,820px);aspect-ratio:2;position:relative;overflow:hidden;border:5px double #f1c57a;border-radius:50% 50% 8% 8% / 15% 15% 8% 8%;box-shadow:0 0 0 4px #48261c,0 8px 28px black;background:#150d19}
+figure div,canvas{position:absolute;inset:0;width:100%;height:100%}figure div{background-size:202% 406%}
+section{width:min(97vw,1050px);background:radial-gradient(ellipse,#fff5d9 20%,#f4d295 73%,#b07235);color:#392019;border:6px double #78421f;outline:4px solid #321719;border-radius:24px 24px 12px 12px;box-shadow:0 5px #cb9455,0 11px #421d11,0 16px 25px black,inset 0 0 22px #77360980;padding:clamp(8px,1.8vh,22px) 6px;margin:6px auto 13px}
+#task{font: bold clamp(19px,3vh,32px) Georgia;color:#65251b}#line{font-size:clamp(21px,3vw,36px);margin:1.6vh 0;gap:5px}#line button{padding:3px 9px;font-size:.86em}#line .slot{background:#fff4d180;border:1px dashed #8b5a35;color:#76431c;box-shadow:none;min-width:34px}#stones button,.stone{background:linear-gradient(145deg,#266775,#123047 58%,#185565);font-size:1.4em;border:2px ridge #f8d894;min-width:76px}#stones .on{background:#67337c}#msg{min-height:1.5em;margin:8px 0;color:#663426}#go{background:linear-gradient(#326347,#123e32);color:white}mark{background:#ffdf72;color:#5a2014;border-bottom:3px solid #ad4629}small{font-size:.85em}#line b{color:#00634c}button:disabled{opacity:.5}
+@media(max-width:740px){header{justify-content:center}h1{width:100%}button,select,#score{padding:7px 9px}#line{gap:4px}#line button{min-height:36px}figure{width:95vw}}
+@media(max-height:520px) and (orientation:landscape){main{display:grid;grid-template-columns:34% 64%;align-content:center}header{grid-column:span 2}figure,section{width:100%}section{margin:0}body{font-size:14px}#line{font-size:20px}button,#stones button{padding:5px 8px}#msg{margin:4px}}
 </style>
-</head>
-<body>
-<div class="glow one"></div><div class="glow two"></div>
-<div class="wrap">
-<header class="top"><div><div class="eyebrow">MISSION GRAMMAIRE · CE1</div><h1 class="main-title">⚡ La phrase négative</h1><p class="lead" id="lead">Place <strong>ne</strong> ou <strong>n’</strong> avant le verbe, et <strong>pas</strong> après le verbe.</p></div><div class="top-actions"><button class="sound" type="button" id="sound" aria-pressed="true">🔊 Sons : OUI</button><button class="restart" type="button" id="restart">↻ Recommencer</button></div></header>
-<nav class="level-menu" aria-label="Choisir le niveau"><button type="button" class="level-choice" id="mode1" aria-pressed="true"><span>NIVEAU 1</span>Phrase affirmative → phrase négative</button><button type="button" class="level-choice" id="mode2" aria-pressed="false"><span>NIVEAU 2</span>Phrase négative → phrase affirmative</button></nav>
-<section class="panel" aria-label="Jeu de grammaire"><div class="panel-inner">
-<div id="game"><div class="status"><span class="chip" id="level">PHRASE 1 / 8</span><span class="chip score" id="score">⭐ 0 point</span></div><div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
-<p class="prompt" id="prompt">Transforme cette phrase affirmative en phrase négative.</p><p class="hint" id="hint">1. Choisis un bouton. &nbsp; 2. Clique sur un <strong>+</strong> entre les mots. &nbsp; 3. Clique sur <strong>Vérifier</strong>.<br>Tu peux cliquer sur un mot ajouté pour l’enlever.</p>
-<p class="button-heading" id="button-heading">CHOISIS LE MOT À PLACER</p><div class="choices" id="choices" role="group" aria-label="Mots de la négation"><button type="button" class="word-button cyan" data-word="ne">ne</button><button type="button" class="word-button pink" data-word="n’">n’</button><button type="button" class="word-button gold" data-word="pas">pas</button></div>
-<p class="sentence-label" id="sentence-label">Clique dans la phrase pour placer les mots de la négation</p><div class="sentence" id="sentence" aria-live="polite"></div>
-<div class="controls"><button class="control clear" type="button" id="clear">✕ Effacer</button><button class="control verify" type="button" id="verify">✓ Vérifier</button><button class="control next" type="button" id="next" hidden>Suivant ➜</button></div>
-<div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
-<div class="end" id="end"><div class="eyebrow">MISSION TERMINÉE</div><h2>Bravo, explorateur des phrases !</h2><div class="final-score" id="final-score">0 / 8</div><p id="final-message"></p><button class="control next" type="button" id="again">↻ Rejouer les 8 phrases</button><button class="control verify" type="button" id="next-level" hidden>Passer au niveau 2 ➜</button></div>
-</div></section><p class="footer-note">Jeu CE1 · Présent · Verbes usuels, être et avoir · Fonctionne sans connexion une fois ouvert</p></div>
+<main><header><h1>✧ Le grimoire du magicien ✧</h1><nav><select id=mode aria-label="Niveau"><option>1 · Rendre négative</option><option>2 · Rendre affirmative</option><option>3 · Mélanger</option></select><button id=reset aria-label="Recommencer">↻</button><button id=full aria-label="Plein écran">⛶</button></nav><span id=score></span></header>
+<figure><div id=pic></div><canvas width=900 height=450></canvas></figure>
+<section><div id=task></div><div id=line></div><div id=stones></div><div role=status id=msg></div><footer><button id=hear>Écouter</button><button id=help>Aide</button><button id=clear>Effacer</button><button id=go>✧ Vérifier</button></footer></section></main><script defer src="/assets/partager-jeu.js?v=share-v1"></script>
 <script>
-'use strict';
-// Le sujet et le groupe verbal restent visibles. L’élève place les deux éléments de la négation.
-// before = position avant le verbe ; after = position juste après le verbe.
-const EXERCISES=[
- {tokens:['La','souris','grignote','le','fromage.'],before:2,after:3,first:'ne',answer:'La souris ne grignote pas le fromage.'},
- {tokens:['Les','colibris','visitent','les','fleurs.'],before:2,after:3,first:'ne',answer:'Les colibris ne visitent pas les fleurs.'},
- {tokens:['La','mangouste','a','une','longue','queue.'],before:2,after:3,first:'n’',answer:'La mangouste n’a pas une longue queue.'},
- {tokens:['Les','chauves-souris','sont','dans','la','grotte.'],before:2,after:3,first:'ne',answer:'Les chauves-souris ne sont pas dans la grotte.'},
- {tokens:['Le','colibri','est','fatigué.'],before:2,after:3,first:'n’',answer:'Le colibri n’est pas fatigué.'},
- {tokens:['Les','souris','jouent','dans','le','jardin.'],before:2,after:3,first:'ne',answer:'Les souris ne jouent pas dans le jardin.'},
- {tokens:['La','chauve-souris','attrape','des','insectes.'],before:2,after:3,first:'n’',answer:'La chauve-souris n’attrape pas des insectes.'},
- {tokens:['Les','mangoustes','ont','faim.'],before:2,after:3,first:'n’',answer:'Les mangoustes n’ont pas faim.'}
-];
-// Niveau 2 : indices exacts des deux éléments à supprimer. n’ est un élément distinct du verbe.
-const REVERSE=[
- {tokens:['Le','colibri','ne','chante','pas','dans','le','jardin.'],remove:[2,4],answer:'Le colibri chante dans le jardin.'},
- {tokens:['La','souris','n’','aime','pas','le','fromage.'],remove:[2,4],answer:'La souris aime le fromage.'},
- {tokens:['Les','enfants','ne','jouent','pas','dans','la','cour.'],remove:[2,4],answer:'Les enfants jouent dans la cour.'},
- {tokens:['Le','chat','n’','est','pas','sur','le','tapis.'],remove:[2,4],answer:'Le chat est sur le tapis.'},
- {tokens:['Les','mangoustes','ne','dorment','pas','sous','l’arbre.'],remove:[2,4],answer:'Les mangoustes dorment sous l’arbre.'},
- {tokens:['La','chauve-souris','n’','observe','pas','la','lune.'],remove:[2,4],answer:'La chauve-souris observe la lune.'},
- {tokens:['Les','oiseaux','ne','sont','pas','dans','le','nid.'],remove:[2,4],answer:'Les oiseaux sont dans le nid.'},
- {tokens:['Les','tortues','n’','ont','pas','faim.'],remove:[2,4],answer:'Les tortues ont faim.'}
-];
-let mode=1,removed=new Set();
-const exercises=()=>mode===1?EXERCISES:REVERSE;
-const $=id=>document.getElementById(id);
-const buttons=[...document.querySelectorAll('[data-word]')];
-let idx=0,score=0,selected=null,placed={},completed=false,soundOn=true,ctx=null;
-// Audio synthétisé : aucun fichier externe, aucune autorisation de lecture automatique nécessaire.
-function tone(freq=440,duration=.12,type='sine',volume=.07,delay=0){if(!soundOn)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();const now=ctx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration+.03)}catch(_){}}
-function fx(type){if(type==='select'){tone(430,.07,'triangle',.045)}else if(type==='place'){tone(600,.09,'sine',.055);tone(810,.11,'sine',.04,.055)}else if(type==='error'){tone(230,.14,'sawtooth',.045);tone(160,.19,'triangle',.04,.12)}else if(type==='good'){tone(500,.12,'triangle',.05);tone(690,.14,'triangle',.055,.12);tone(920,.23,'sine',.06,.24)}else if(type==='finish'){[490,620,740,980].forEach((f,i)=>tone(f,.26,'triangle',.045,i*.13))}}
-function feedback(text='',kind=''){const e=$('feedback');e.textContent=text;e.className='feedback '+kind}
-function clearSelection(){selected=null;buttons.forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})}
-function refresh(){const e=exercises()[idx];$('sentence').replaceChildren();$('sentence').classList.toggle('removal',mode===2);
- if(mode===2){renderRemoval(e)}else{
- for(let pos=0;pos<=e.tokens.length;pos++){
-  if(pos>0){const space=document.createTextNode(' ');$('sentence').append(space)}
-  const slot=document.createElement('button');slot.type='button';slot.className='slot'+(placed[pos]?' filled':'');slot.setAttribute('aria-label',placed[pos]?`Retirer ${placed[pos]} à cet endroit`:`Placer un mot avant ${e.tokens[pos]||'la fin de la phrase'}`);slot.title=placed[pos]?'Clique pour retirer ce mot':'Clique pour insérer le mot choisi';slot.dataset.position=pos;
-  if(placed[pos]){slot.dataset.word=placed[pos];slot.textContent=placed[pos]}
-  slot.disabled=completed;
-  slot.addEventListener('click',()=>onSlot(pos));$('sentence').append(slot);
-  if(pos<e.tokens.length){const token=document.createElement('span');token.className='token';token.textContent=e.tokens[pos];$('sentence').append(token)}
- }
- }
- $('level').textContent=`NIVEAU ${mode} · PHRASE ${idx+1} / ${exercises().length}`;$('score').textContent=`⭐ ${score} point${score>1?'s':''}`;
- $('bar').style.width=`${(idx+(completed?1:0))/exercises().length*100}%`;$('progress').setAttribute('aria-valuenow',String(idx+(completed?1:0)));
- $('verify').disabled=completed;buttons.forEach(b=>b.disabled=completed);
-}
-function renderRemoval(e){
- const sentence=$('sentence');
- if(completed){const result=document.createElement('span');result.className='token';result.style.whiteSpace='normal';result.textContent=e.answer;sentence.append(result);return}
- const makeWord=i=>{
-  const word=document.createElement('button');word.type='button';word.className='remove-word'+(removed.has(i)?' removed':'')+(e.tokens[i]==='n’'?' elision':'');
-  word.textContent=e.tokens[i];word.dataset.removeIndex=i;word.setAttribute('aria-pressed',String(removed.has(i)));word.setAttribute('aria-label',(removed.has(i)?'Rétablir ':'Supprimer ')+e.tokens[i]);
-  word.addEventListener('click',()=>{if(completed)return;if(removed.has(i))removed.delete(i);else removed.add(i);fx('select');feedback();refresh();const updated=sentence.querySelector('[data-remove-index="'+i+'"]');if(updated)updated.focus()});return word;
- };
- for(let i=0;i<e.tokens.length;i++){
-  if(e.tokens[i]==='n’'){const group=document.createElement('span');group.className='word-group';group.append(makeWord(i),makeWord(i+1));sentence.append(group);i++}
-  else sentence.append(makeWord(i));
- }
-}
-function choose(word){if(completed)return;selected=selected===word?null:word;buttons.forEach(b=>{const v=b.dataset.word===selected;b.classList.toggle('selected',v);b.setAttribute('aria-pressed',String(v))});fx('select');if(selected)feedback('Clique maintenant sur un + à l’endroit voulu.','info');else feedback()}
-function onSlot(pos){if(completed)return;if(placed[pos]){delete placed[pos];fx('select');feedback('Mot retiré. Tu peux choisir un autre emplacement.','info');refresh();return}if(!selected){feedback('Choisis d’abord le bouton ne, n’ ou pas.','info');fx('error');return}if(Object.values(placed).includes(selected)){feedback(`Tu as déjà placé « ${selected} ». Clique dessus pour le déplacer.`,'info');fx('error');return}if(Object.keys(placed).length>=2){feedback('Deux mots suffisent. Clique sur un mot déjà placé pour le changer.','info');fx('error');return}placed[pos]=selected;fx('place');clearSelection();feedback();refresh()}
-function verify(){if(completed)return;if(mode===2){verifyRemoval();return}const e=EXERCISES[idx];const expected={[e.before]:e.first,[e.after]:'pas'};
- const keys=Object.keys(placed);const correct=keys.length===2&&keys.every(k=>placed[k]===expected[k]);
- if(correct){score++;completed=true;fx('good');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-good');feedback('✅ BRAVO ! La négation est bien placée.','good');$('verify').hidden=true;$('clear').hidden=true;$('next').hidden=false;$('next').textContent=idx===EXERCISES.length-1?'Voir mon score 🏆':'Phrase suivante ➜';refresh()}
- else{fx('error');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-error');
-  let msg='❌ Regarde bien : ';if(keys.length!==2)msg+='il faut placer deux mots.';else if(placed[e.before]!==e.first)msg+=`place « ${e.first} » juste avant le verbe.`;else msg+='place « pas » juste après le verbe.';feedback(msg+' Essaie encore !','error')}
-}
-function verifyRemoval(){
- const e=exercises()[idx],correct=removed.size===2&&e.remove.every(i=>removed.has(i));
- if(correct){score++;completed=true;fx('good');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-good');feedback('✅ BRAVO ! La phrase est affirmative.','good');$('verify').hidden=true;$('clear').hidden=true;$('next').hidden=false;$('next').textContent=idx===exercises().length-1?'Voir mon score 🏆':'Phrase suivante ➜';refresh()}
- else{fx('error');$('sentence').classList.remove('pulse-error');void $('sentence').offsetWidth;$('sentence').classList.add('pulse-error');feedback('❌ Supprime seulement « ne » ou « n’ » et « pas ». Garde tous les autres mots. Essaie encore !','error')}
-}
-function next(){if(!completed)return;if(idx===exercises().length-1){$('game').hidden=true;$('end').style.display='block';$('final-score').textContent=`${score} / ${exercises().length}`;$('final-message').textContent=mode===1?'Tu as réussi les 8 phrases ! Tu sais former une phrase négative.':'Tu as réussi les 8 phrases ! Tu sais transformer une phrase négative en phrase affirmative.';$('next-level').hidden=mode!==1;fx('finish');return}
- idx++;placed={};removed=new Set();completed=false;$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
-function reset(){idx=0;score=0;placed={};removed=new Set();completed=false;$('game').hidden=false;$('end').style.display='none';$('next').hidden=true;$('clear').hidden=false;$('verify').hidden=false;clearSelection();feedback();$('sentence').classList.remove('pulse-good','pulse-error');refresh()}
-function setMode(value){
- mode=value;
- $('mode1').setAttribute('aria-pressed',String(mode===1));$('mode2').setAttribute('aria-pressed',String(mode===2));
- $('lead').innerHTML=mode===1?'Place <strong>ne</strong> ou <strong>n’</strong> avant le verbe, et <strong>pas</strong> après le verbe.':'Supprime <strong>ne</strong> ou <strong>n’</strong> et <strong>pas</strong> pour retrouver la phrase affirmative.';
- $('prompt').textContent=mode===1?'Transforme cette phrase affirmative en phrase négative.':'Transforme cette phrase négative en phrase affirmative.';
- $('hint').innerHTML=mode===1?'1. Choisis un bouton. &nbsp; 2. Clique sur un <strong>+</strong> entre les mots. &nbsp; 3. Clique sur <strong>Vérifier</strong>.<br>Tu peux cliquer sur un mot ajouté pour l’enlever.':'Clique directement sur les deux mots de la négation pour les barrer, puis sur <strong>Vérifier</strong>.<br>Clique de nouveau sur un mot barré pour le rétablir.';
- $('button-heading').hidden=mode===2;$('choices').hidden=mode===2;
- $('sentence-label').textContent=mode===1?'Clique dans la phrase pour placer les mots de la négation':'Clique sur les mots à supprimer';
- $('clear').textContent=mode===1?'✕ Effacer':'↺ Rétablir les mots';reset();
-}
-$('mode1').addEventListener('click',()=>setMode(1));$('mode2').addEventListener('click',()=>setMode(2));$('next-level').addEventListener('click',()=>setMode(2));
-buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.word)));
-$('verify').addEventListener('click',verify);$('next').addEventListener('click',next);$('restart').addEventListener('click',reset);$('again').addEventListener('click',reset);
-$('clear').addEventListener('click',()=>{if(completed)return;placed={};removed=new Set();clearSelection();fx('select');feedback(mode===1?'Les mots de la négation ont été effacés.':'Tous les mots ont été rétablis.','info');refresh()});
-$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sons : OUI':'🔇 Sons : NON';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn)fx('select')});
-setMode(1);
+const $=s=>document.getElementById(s),images=['animaux.png','dragon.png'],data=[
+['Le chaton','dort','sur le livre.'],['La souris','grignote','le fromage.'],['La chouette','ouvre','les ailes.'],['Le lapin','croque','la carotte.'],['Le chiot','boit','dans sa gamelle.'],['Le perroquet','ouvre','le bec.'],['L’écureuil','a','la noix dans les pattes.'],['Le dragon','crache','du feu.']]
+let i,k,neg,words,v,n,slots,sel,done,hint,order,active,start,ctx,first,errors,dirs
+const mix=a=>{for(let j=a.length-1;j;j--){let r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(){i=first=0;order=[0,...mix([1,2,3,4,5,6]),7];dirs=mix([0,1,0,1,0,1,0,1]);load()}
+function load(){window.speechSynthesis?.cancel();k=order[i];neg=[$('mode').selectedIndex===0,false,dirs[i]][$('mode').selectedIndex];let [a,b,c]=data[k];v=a.split(' ').length;words=(a+' '+b+' '+c).split(' ');n=/^[aeiou]/.test(b)?'n’':'ne';done=hint=false;errors=0;scene(neg);resetLine()}
+function resetLine(){slots=neg?{}:{[v]:n,[v+1]:'pas'};sel='';render();say(neg?'Choisis un mot, puis touche un + pour le placer.':'Touche les deux mots de la négation pour les retirer.')}
+function say(t){$('msg').textContent=t}
+function scene(a){active=a;let p=$('pic');p.style.backgroundImage='url('+images[k>>2]+')';p.style.backgroundPosition=(a?0.5:99.5)+'% '+(1+(k%4)*101.3)/306*100+'%'}
+function sentence(){return words.flatMap((w,j)=>[slots[j],w]).concat(slots[words.length]).filter(Boolean).join(' ').replaceAll('’ ','’').replace(' .','.').replace('pas du feu','pas de feu')}
+function render(){
+$('score').textContent='✦ '+(i+Number(done))+' / 8'
+$('task').textContent=done?(i===7?'Le grimoire est enchanté !':'Sortilège réussi !'):'Mets la phrase à la forme '+(neg?'négative.':'affirmative.')
+$('go').textContent=done?(i===7?'Rejouer':'Page suivante ›'):'✧ Vérifier'
+for(let x of ['help','clear'])$(x).hidden=done
+$('stones').innerHTML=neg&&!done?['ne','n’','pas'].map(w=>'<button class="'+(sel===w?'on':'')+'">'+w+'</button>').join(''):''
+for(let b of $('stones').children)b.onclick=()=>{sel=b.textContent;render();say('Place « '+sel+' » dans la phrase.')}
+let l=$('line');l.replaceChildren()
+if(done){l.innerHTML='<b>'+sentence()+'</b>';return}
+for(let j=0;j<=words.length;j++){
+if(slots[j]||neg){let b=document.createElement('button');b.textContent=slots[j]||'+';b.className=slots[j]?'stone':'slot';b.ariaLabel=slots[j]?'Retirer '+slots[j]:'Placer '+(words[j]?'avant '+words[j]:'à la fin');b.onclick=()=>{if(slots[j])delete slots[j];else if(sel){for(let z in slots)if(slots[z]===sel||sel!=='pas'&&slots[z]!=='pas')delete slots[z];slots[j]=sel;sel=''}else return say('Choisis d’abord ne, n’ ou pas.');render();say('Touche un mot bleu pour le retirer.')} ;l.append(b)}
+if(words[j]){if(slots[j]==='n’')l.lastChild.style.marginRight='-5px';let el=document.createElement(hint&&j===v?'mark':'span');el.textContent=k===7&&j===v+1&&slots[j]==='pas'?'de':words[j];l.append(el)}
+}}
+$('go').onclick=()=>{if(done){if(i===7)begin();else{i++;load()}return}
+if(neg?slots[v]!==n||slots[v+1]!=='pas':Object.keys(slots).length){errors++;hint=errors>1;render();say(!neg?'Retire encore un mot de la négation.':slots[v]&&slots[v]!==n&&slots[v]!=='pas'?'Devant « '+words[v]+' », utilise « '+n+' ».':'Entoure le verbe avec '+n+' et pas.');return}
+if(!errors)first++;done=true;scene(!neg);start=performance.now();render();say(i===7?'8 sorts réussis, dont '+first+' du premier coup !':'Observe ce qui a changé.');chime()}
+$('reset').onclick=$('mode').onchange=begin;$('clear').onclick=resetLine;$('help').onclick=()=>{hint=true;render();say('Le verbe est « '+words[v]+' ». '+(neg?'Place '+n+' avant et pas après.':'Enlève '+n+' et pas.'))}
+$('hear').onclick=()=>{if(!window.speechSynthesis)return say('Lecture vocale indisponible.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sentence());u.lang='fr-FR';u.rate=.83;speechSynthesis.speak(u)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{say('Ouvre le jeu dans un navigateur pour le plein écran.')}} 
+function chime(){try{ctx??=new AudioContext();[523,659,784,1047].forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.09;o.frequency.value=f;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.start(t);o.stop(t+.71)})}catch{}}
 </script>
-</body>
-</html>
+<script>
+let c=document.querySelector('canvas').getContext('2d')
+function frame(t){c.clearRect(0,0,900,450);c.save();c.fillStyle='#ffec97';c.shadowColor='#ffad20';c.shadowBlur=9
+let d=(t-start)/1100
+if(done&&d<1){c.globalAlpha=(1-d)**2;c.fillRect(0,0,900,450);c.globalAlpha=1-d;for(let j=0;j<90;j++){let r=d*620*(.4+j%9/10);c.font='28px serif';c.fillText('✦',450+r*Math.cos(j*7),225+r*Math.sin(j*7))}}
+c.globalAlpha=1
+if(active)for(let j=0;j<60;j++){let p=(t/1700+j*.371)%1,x=Math.sin(j*242),y=Math.cos(j*91);c.globalAlpha=Math.sin(p*Math.PI);c.font='bold '+(18+p*26)+'px Georgia'
+switch(k){
+case 0:if(j<3)c.fillText('z',540+90*p,210-160*p);break
+case 1:case 3:if(j<15)c.fillStyle=k===3?'orange':'#ffce61',c.fillRect((k===3?490:405)+x*p*58,(k===3?336:362)+62*p*p,5,4);break
+case 2:if(j<8)c.fillText('﹏',420+340*x,220-150*p);break
+case 4:if(j<3){c.beginPath();c.strokeStyle='#ffedb7';c.lineWidth=2;c.ellipse(510,381,12+p*132,2+14*p,0,0,7);c.stroke()}break
+case 5:if(j<4)c.fillText('♫',540+p*190,222-p*170+25*y);break
+case 6:if(j<5)c.fillText('✧',360+90*x,249+54*y);break
+case 7:c.fillStyle=j%2?'#ff8e27':'#ffff9a';c.fillRect(360-370*p,162+95*p*y-60*p*p,12,4)
+}}
+c.restore();requestAnimationFrame(frame)}
+begin();requestAnimationFrame(frame)
+</script></html>
