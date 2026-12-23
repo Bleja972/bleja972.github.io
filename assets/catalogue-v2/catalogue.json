@@ -1840,11 +1840,11 @@
   {
     "id": "cartons-montessori-cp",
     "slug": "cartons-montessori-cp",
-    "title": "La magie des nombres · CP",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-cp/?v=unites-20261113",
-    "path": "/jeux/cartons-montessori-cp/?v=unites-20261113",
-    "description": "Décompose et recompose les nombres de 11 à 99 avec les cartons Montessori animés. Deux niveaux : 11 à 59, puis 60 à 99 ; le chiffre des unités est toujours différent de zéro.",
-    "short": "Recompose les nombres de 11 à 99 avec deux cartons, parfois inversés.",
+    "title": "Le Secret des pierres mayas · CP",
+    "url": "https://bleja972.github.io/jeux/cartons-montessori-cp/?v=maya-2312",
+    "path": "/jeux/cartons-montessori-cp/?v=maya-2312",
+    "description": "Au CP, compose et décompose les nombres de 11 à 99 en dizaines et unités avec les plaques du temple maya. Réussis 10 défis pour découvrir le trésor.",
+    "short": "Sépare ou superpose les plaques de dizaines et d’unités. Après 10 réussites, la porte du temple s’ouvre !",
     "objective": "Comprendre les dizaines et les unités en décomposant et recomposant des nombres à deux chiffres.",
     "skill": "composer-decomposer",
     "skillName": "Composer et décomposer les nombres",
@@ -1858,11 +1858,20 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/catalogue-v2/captures/apercu-cartons-montessori-cp-en-partie.webp",
-    "imageAlt": "La magie des nombres · CP — Exercice en cours",
+    "thumb": "/jeux/cartons-montessori-cp/partie.webp",
+    "imageAlt": "Après cinq réussites, deux plaques indiquent 10 et 1 devant le temple maya.",
     "playClicks": 9,
     "ficheUrl": "/fiches/la-magie-des-nombres-cp/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/apercu-cartons-montessori-cp-en-partie.webp"
+    "screenshotUrl": "/jeux/cartons-montessori-cp/partie.webp",
+    "pdfUrl": "/jeux/cartons-montessori-cp/exercices.pdf",
+    "pdfResources": [
+      {
+        "level": "CP",
+        "language": "fr",
+        "url": "/jeux/cartons-montessori-cp/exercices.pdf",
+        "label": "PDF CP"
+      }
+    ]
   },
   {
     "id": "cartons-montessori-ce1",
