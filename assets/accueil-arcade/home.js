@@ -95,8 +95,12 @@ function activateCatalogue(source) {
   function isPdfLink(link) {
     return /\.pdf(?:[?#]|$)/i.test(link.getAttribute('href') || '') || link.dataset.kind === 'pdf' || link.classList.contains('pdf');
   }
+  function gradePdfs(game) {
+    return (game.pdfResources || []).filter(r => (!r.language || r.language === language) && (!r.level || state.niveau === 'tous' || r.level === state.niveau))
+      .map(r => r.level && state.niveau === 'tous' ? {...r,label:levelLabel(r.level)+' · '+r.label} : r);
+  }
   function cardPdfLinks(game) {
-    const resources = [...(game.pdfResources || []).filter(r => !r.language || r.language === language)];
+    const resources = gradePdfs(game);
     if (game.pdf && !game.pdfResources?.length) resources.push({url:game.pdf});
     for (const link of game.extras.filter(isPdfLink)) resources.push({url:link.getAttribute('href')});
     const seen = new Set();
@@ -490,7 +494,7 @@ function activateCatalogue(source) {
       delete play.dataset.goatcounterClick;
       delete play.dataset.goatcounterTitle;
     }
-    setOptionalLink($('#preview-pdf'), game.pdf);
+    setOptionalLink($('#preview-pdf'), game.pdf || (state.niveau !== 'tous' && gradePdfs(game).find(r=>r.level)?.url));
     setOptionalLink($('#preview-original'), game.capture && game.capture !== game.image ? game.capture : '');
     window.goatcounter?.bind_events?.();
     if (typeof dialog.showModal === 'function') dialog.showModal();

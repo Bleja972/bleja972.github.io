@@ -26,7 +26,81 @@
     "thumb": "/assets/catalogue-v2/captures/lucius-romains-es.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/lucius-romains-es.webp",
     "imageAlt": "Lucio busca la página que falta entre IX y XI en el registro del puerto.",
-    "playClicks": 0
+    "playClicks": 0,
+    "pdfResources": [
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/Lucius-CE2-ES-Livret-Couleur.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/Lucius-CE2-ES-Livret-Eco.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/Lucius-CE2-ES-Livret-Eco-A4.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/Lucius-CE2-ES-Corrige-Couleur.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/Lucius-CE2-ES-Corrige-Eco.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/Lucius-CE2-ES-Corrige-Eco-A4.pdf",
+        "language": "es",
+        "level": "CE2"
+      },
+      {
+        "label": "Cuaderno · Color A5",
+        "url": "/pdf/Lucius-CM1-ES-Livret-Couleur.pdf",
+        "language": "es",
+        "level": "CM1"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A5",
+        "url": "/pdf/Lucius-CM1-ES-Livret-Eco.pdf",
+        "language": "es",
+        "level": "CM1"
+      },
+      {
+        "label": "Cuaderno · Ahorro de tinta A4",
+        "url": "/pdf/Lucius-CM1-ES-Livret-Eco-A4.pdf",
+        "language": "es",
+        "level": "CM1"
+      },
+      {
+        "label": "Soluciones · Color A5",
+        "url": "/pdf/Lucius-CM1-ES-Corrige-Couleur.pdf",
+        "language": "es",
+        "level": "CM1"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A5",
+        "url": "/pdf/Lucius-CM1-ES-Corrige-Eco.pdf",
+        "language": "es",
+        "level": "CM1"
+      },
+      {
+        "label": "Soluciones · Ahorro de tinta A4",
+        "url": "/pdf/Lucius-CM1-ES-Corrige-Eco-A4.pdf",
+        "language": "es",
+        "level": "CM1"
+      }
+    ]
   },
   {
     "id": "es-blackbeard-cp",
@@ -276,7 +350,6 @@
     ],
     "playClicks": 0
   },
-
   {
     "title": "Memoria de colores",
     "url": "/es/games/memoria-de-colores/",

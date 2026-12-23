@@ -26,7 +26,81 @@
     "thumb": "/assets/catalogue-v2/captures/lucius-romains-en.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/lucius-romains-en.webp",
     "imageAlt": "Lucius looks for the missing page between IX and XI in the harbour register.",
-    "playClicks": 0
+    "playClicks": 0,
+    "pdfResources": [
+      {
+        "label": "Workbook · Colour A5",
+        "url": "/pdf/Lucius-CE2-EN-Livret-Couleur.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Workbook · Low ink A5",
+        "url": "/pdf/Lucius-CE2-EN-Livret-Eco.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Workbook · Low ink A4",
+        "url": "/pdf/Lucius-CE2-EN-Livret-Eco-A4.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Answers · Colour A5",
+        "url": "/pdf/Lucius-CE2-EN-Corrige-Couleur.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Answers · Low ink A5",
+        "url": "/pdf/Lucius-CE2-EN-Corrige-Eco.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Answers · Low ink A4",
+        "url": "/pdf/Lucius-CE2-EN-Corrige-Eco-A4.pdf",
+        "language": "en",
+        "level": "CE2"
+      },
+      {
+        "label": "Workbook · Colour A5",
+        "url": "/pdf/Lucius-CM1-EN-Livret-Couleur.pdf",
+        "language": "en",
+        "level": "CM1"
+      },
+      {
+        "label": "Workbook · Low ink A5",
+        "url": "/pdf/Lucius-CM1-EN-Livret-Eco.pdf",
+        "language": "en",
+        "level": "CM1"
+      },
+      {
+        "label": "Workbook · Low ink A4",
+        "url": "/pdf/Lucius-CM1-EN-Livret-Eco-A4.pdf",
+        "language": "en",
+        "level": "CM1"
+      },
+      {
+        "label": "Answers · Colour A5",
+        "url": "/pdf/Lucius-CM1-EN-Corrige-Couleur.pdf",
+        "language": "en",
+        "level": "CM1"
+      },
+      {
+        "label": "Answers · Low ink A5",
+        "url": "/pdf/Lucius-CM1-EN-Corrige-Eco.pdf",
+        "language": "en",
+        "level": "CM1"
+      },
+      {
+        "label": "Answers · Low ink A4",
+        "url": "/pdf/Lucius-CM1-EN-Corrige-Eco-A4.pdf",
+        "language": "en",
+        "level": "CM1"
+      }
+    ]
   },
   {
     "id": "en-blackbeard-cp",
@@ -276,7 +350,6 @@
     ],
     "playClicks": 0
   },
-
   {
     "title": "Colour Memory",
     "url": "/en/games/colour-memory/",

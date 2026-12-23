@@ -26,7 +26,81 @@
     "thumb": "/assets/catalogue-v2/captures/lucius-romains-zh.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/lucius-romains-zh.webp",
     "imageAlt": "卢修斯正在查找港口登记册中IX和XI之间缺失的页码。",
-    "playClicks": 0
+    "playClicks": 0,
+    "pdfResources": [
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/Lucius-CE2-ZH-Livret-Couleur.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/Lucius-CE2-ZH-Livret-Eco.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/Lucius-CE2-ZH-Livret-Eco-A4.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/Lucius-CE2-ZH-Corrige-Couleur.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/Lucius-CE2-ZH-Corrige-Eco.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/Lucius-CE2-ZH-Corrige-Eco-A4.pdf",
+        "language": "zh",
+        "level": "CE2"
+      },
+      {
+        "label": "练习册 · 彩色 A5",
+        "url": "/pdf/Lucius-CM1-ZH-Livret-Couleur.pdf",
+        "language": "zh",
+        "level": "CM1"
+      },
+      {
+        "label": "练习册 · 省墨 A5",
+        "url": "/pdf/Lucius-CM1-ZH-Livret-Eco.pdf",
+        "language": "zh",
+        "level": "CM1"
+      },
+      {
+        "label": "练习册 · 省墨 A4",
+        "url": "/pdf/Lucius-CM1-ZH-Livret-Eco-A4.pdf",
+        "language": "zh",
+        "level": "CM1"
+      },
+      {
+        "label": "参考答案 · 彩色 A5",
+        "url": "/pdf/Lucius-CM1-ZH-Corrige-Couleur.pdf",
+        "language": "zh",
+        "level": "CM1"
+      },
+      {
+        "label": "参考答案 · 省墨 A5",
+        "url": "/pdf/Lucius-CM1-ZH-Corrige-Eco.pdf",
+        "language": "zh",
+        "level": "CM1"
+      },
+      {
+        "label": "参考答案 · 省墨 A4",
+        "url": "/pdf/Lucius-CM1-ZH-Corrige-Eco-A4.pdf",
+        "language": "zh",
+        "level": "CM1"
+      }
+    ]
   },
   {
     "id": "zh-blackbeard-cp",
@@ -276,7 +350,6 @@
     ],
     "playClicks": 0
   },
-
   {
     "title": "颜色记忆挑战",
     "url": "/zh/games/le-memory-des-couleurs/",
