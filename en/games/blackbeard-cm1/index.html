@@ -436,7 +436,7 @@ function guide(){
  cabinPanel("Hint","<p>"+["Tap the ledger on the left of the desk. Add or subtract tens and hundreds.","Tap the brass scales. Use the hints to work in steps.","Read the logbook. Put the ledger digit on the left and the scales digit on the right."][active()]+"</p>"+btn("Logbook","logCabin()"))
 }
 function logCabin(){
- cabinPanel("Logbook","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Digit "+keyDigit(i):"Missing")+"</b></div>").join("")+"</div><p>Ledger first, scales second.</p>"+btn("Continue","explore(active())"),"Mission 2")
+ cabinPanel("Logbook","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Digit "+keyDigit(i):"Missing")+"</b></div>").join("")+"</div><p>Ledger on the left (tens), scales on the right (ones).</p>"+btn("Continue","explore(active())"),"Mission 2")
 }
 function explore(i){
  if(busy)return;
@@ -459,10 +459,10 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("You found a digit!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>The ones digit of the answer is <strong>"+keyDigit(i)+"</strong>. It’s in your logbook.</p>"+btn("Back to the cabin","D.close()"),obj[i]+" ◆ 5 of 5")
+ let q=sets[i][4];pane("You found a digit!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"The ledger gives you the tens digit on the left.":"The scales give you the ones digit on the right.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Back to the cabin","D.close()"),obj[i]+" ◆ 5 of 5")
 }
 function cabinLock(){
- cabinPanel("The cabin chest","<p>Enter the two digits from your logbook.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><button aria-label=\"Increase digit "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Decrease digit "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Open the chest","unlock()")+btn("Read the logbook","logCabin()","secondary"),"2-digit code")
+ cabinPanel("The cabin chest","<p>Enter the two digits from your logbook.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"Tens":"Ones")+"</small><button aria-label=\"Increase digit "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Decrease digit "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Open the chest","unlock()")+btn("Read the logbook","logCabin()","secondary"),"2-digit code")
 }
 function spin(i,d){pins[i]=(pins[i]+d+10)%10;document.querySelectorAll("output")[i].textContent=pins[i];$("#feedback").textContent="";tone(320,.07)}
 function unlock(){if(pins.some((x,i)=>x!==keyDigit(i))){$("#feedback").textContent="Still locked. Check your logbook.";tone(155);return}
