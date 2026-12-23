@@ -413,7 +413,7 @@ function meet(){
  cabinPanel("Anne Bonny","<p class=\"tale\">¡Bienvenido a bordo! Barbanegra escondió un mapa en el cofre. Ayúdame a contar las monedas para hallar las dos cifras.</p><p>Resuelve cinco cálculos en el libro y cinco en la balanza.</p>"+btn(solved?"Ver el mapa":["Abrir el libro","Ver la balanza","Abrir el cofre"][active()],"explore(active())"),"Misión 2")
 }
 function guide(){
- cabinPanel("Pista","<p>"+["Toca el libro a la izquierda del escritorio. Busca la decena siguiente.","Toca la balanza de latón. Usa las pistas para calcular paso a paso.","Lee el diario. Pon la cifra del libro a la izquierda y la de la balanza a la derecha."][active()]+"</p>"+btn("Diario","logCabin()"))
+ cabinPanel("Pista","<p>"+["Toca el libro a la izquierda del escritorio. Resuelve los cinco retos en orden.","Toca la balanza de latón. Usa las pistas para calcular paso a paso.","Lee el diario. Pon la cifra del libro a la izquierda y la de la balanza a la derecha."][active()]+"</p>"+btn("Diario","logCabin()"))
 }
 function logCabin(){
  cabinPanel("Diario de a bordo","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Cifra "+keyDigit(i):"Por hallar")+"</b></div>").join("")+"</div><p>Libro a la izquierda (decenas), balanza a la derecha (unidades).</p>"+btn("Continuar","explore(active())"),"Misión 2")
@@ -439,7 +439,7 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("¡Encontraste una cifra!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"El libro te da la cifra de las decenas, a la izquierda.":"La balanza te da la cifra de las unidades, a la derecha.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Volver al camarote","D.close()"),obj[i]+" ◆ 5 de 5")
+ let q=sets[i][4];pane("¡Encontraste una cifra!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"Libro • Coloca la última cifra de tu respuesta a la izquierda.":"Balanza • Coloca la última cifra de tu respuesta a la derecha.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Volver al camarote","D.close()"),obj[i]+" ◆ 5 de 5")
 }
 function cabinLock(){
  cabinPanel("El cofre del camarote","<p>Escribe las dos cifras del diario.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"Decenas":"Unidades")+"</small><button aria-label=\"Aumentar cifra "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Reducir cifra "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Abrir el cofre","unlock()")+btn("Leer el diario","logCabin()","secondary"),"Código de 2 cifras")
@@ -639,7 +639,7 @@ function pick4(n){
  if(n!==k){$("#status4").textContent=stage4<4?"Mira la letra de arriba y el número de la izquierda.":"Desde el punto verde, avanza una sola casilla.";tone(165,.15);return}
  if(stage4<4){next4("Casilla "+loc4(k)+" encontrada","Has encontrado la columna "+loc4(k)[0]+" y la fila "+loc4(k)[1]+".");return}
  let path=ways4[stage4-4];step4++;
- if(step4===path.length-1){digits4.push(+loc4(n)[1]);next4("Escala en "+loc4(n),"El número de la fila te da la cifra <b>"+loc4(n)[1]+"</b>. Está en tu diario.")}
+ if(step4===path.length-1){digits4.push(+loc4(n)[1]);next4("Has llegado a "+loc4(n),"El número de la fila te da la cifra <b>"+loc4(n)[1]+"</b>. Está en tu diario.")}
  else{tone(440+step4*50);play4()}
 }
 function play4(){
@@ -695,11 +695,11 @@ function reset5(){drawT();countT=scoreT=0;missT=false;
  ["Los doblones","La bolsa contiene "+c+" doblones. Anne añade "+b+". ¿Cuántos hay ahora?",c+b,"Primero suma "+(10-c%10)+" para llegar a "+(c+10-c%10)+". Después suma lo que queda de "+b+"."],
  ["Las perlas","Mary tiene "+i+" perlas. Le da "+h+" a Jack. ¿Cuántas le quedan?",i-h,"Primero resta "+i%10+" para llegar a "+(i-i%10)+". ¿Cuánto te falta por restar?"],
  ["Los lingotes","Un lingote pesa "+d+" g y otro pesa "+e+" g. ¿Cuántos gramos pesan juntos?",d+e,"Suma "+e/10+" decenas. Cambia diez decenas por una centena."],
- ["El barril de pólvora","El barril lleno pesa "+(g+f)+" g. Vacío pesa "+f+" g. ¿Cuántos gramos de pólvora contiene?",g,"Resta "+f/100+" centenas. Conserva las decenas y las unidades."],
+ ["El barril de pólvora","El barril lleno pesa "+(g+f)+" g. Vacío pesa "+f+" g. ¿Cuántos gramos de pólvora contiene?",g,"Resta "+f+". Conserva las decenas y las unidades."],
  ["El contrapeso","Jack quita 9 g de un platillo que contenía "+l+" g. ¿Cuántos gramos quedan en ese platillo?",l-9,"Resta 10 g y vuelve a sumar 1 g."],
  ["Primer candado","El cofre contiene "+j+" monedas. Un marinero añade "+k+". ¿Qué total abre el candado?",j+k,"Suma "+(k+1)+"y después resta 1."],
  ["Segundo candado","Jack encuentra "+m+" monedas. Gasta "+n+" y gana 9. ¿Cuántas monedas tiene al final?",m-n+9,"Resta "+n/10+" decenas. Para sumar 9, suma 10 y resta 1."],
- ["Último candado","El tesoro contiene "+p+" monedas. Anne añade "+r+" monedas. Mary se lleva 9. ¿Cuántas quedan en el cofre?",p+r-9,"Suma "+r/100+" centenas. Después resta 10 y suma 1."]
+ ["Último candado","El tesoro contiene "+p+" monedas. Anne añade "+r+" monedas. Mary se lleva 9. ¿Cuántas quedan en el cofre?",p+r-9,"Suma "+r+". Después resta 10 y suma 1."]
  ]
 }
 function submitP2(){
@@ -742,14 +742,14 @@ function storyT(){
  if(countT===5)return index5===9?finish5():log5();
  let [name,a,d]=storiesT[drawListT[countT]],b=Math.abs(d),c=a+d,g=d>0,verb=g?"gana":"pierde",unknown=[2,0,1][Math.floor(drawListT[countT]/4)],values=[a,b,c],answer=values[unknown];
  values[unknown]="?";
- let text=unknown===2?"Al principio, "+name+" tiene "+a+" monedas de oro y "+verb+" "+b+". ¿Cuántas monedas tiene al final?":unknown===0?name+" "+verb+" "+b+" monedas de oro. Ahora tiene "+c+" monedas. ¿Cuántas tenía al principio?":name+" tenía "+a+" monedas. Ahora hay "+c+". ¿Cuántas monedas se han "+(g?"ganado":"perdido")+"?";
+ let text=unknown===2?`${name} tiene ${a} monedas de oro y ${verb} ${b}. ¿Cuántas monedas tiene ahora?`:unknown===0?`${name} ${verb} ${b} monedas de oro. Ahora tiene ${c}. ¿Cuántas tenía al principio?`:`${name} tenía ${a} monedas de oro y ahora tiene ${c}. ¿Cuántas monedas ha ${g?"ganado":"perdido"}?`;
  let pool=mix3(values.slice()),select=(id,arr,label)=>"<select id=\""+id+"\" aria-label=\""+label+"\"><option value=\"\">…</option>"+arr.map(x=>"<option>"+x+"</option>").join("")+"</select>";
- pane(name,"<form id=\"transT\"><p>"+text+"</p><small>Coloca los dos números en el esquema.<br><b>El signo de interrogación (?) indica lo que tienes que averiguar.</b></small><div class=\"diagramT\">"+["Inicio","Cambio","Final"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>El pirata "+select("signT",["+ gana","− pierde"],"Ganancia o pérdida")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"Primer número")+select("opT",["+","−"],"Operación")+select("rightT",pool.filter(x=>x!=="?"),"Segundo número")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"Respuesta en monedas\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">Comprobar</button><button type=\"button\" class=\"secondary\" id=\"hintT\">Pista</button></form>","Libro ◆ "+(countT+1)+" de 5");
+ pane(name,"<form id=\"transT\"><p>"+text+"</p><small>Coloca los dos números y el signo de interrogación (?) en el esquema.<br><b>El signo de interrogación (?) indica lo que tienes que averiguar.</b></small><div class=\"diagramT\">"+["Inicio","Cambio","Final"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>El pirata "+select("signT",["+ gana","− pierde"],"Ganancia o pérdida")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"Primer número")+select("opT",["+","−"],"Operación")+select("rightT",pool.filter(x=>x!=="?"),"Segundo número")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"Respuesta en monedas\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">Comprobar</button><button type=\"button\" class=\"secondary\" id=\"hintT\">Pista</button></form>","Libro ◆ "+(countT+1)+" de 5");
  let feedback=$("#feedbackT"),hint=["Piensa al revés. Deshaz la ganancia o la pérdida.","Calcula la diferencia entre las dos cantidades.","Parte de la cantidad inicial. Suma lo ganado o resta lo perdido."][unknown];
  $("#hintT").onclick=()=>feedback.textContent=hint;
  $("#transT").onsubmit=e=>{
  e.preventDefault();let val=id=>$("#"+id).value,fail=msg=>{missT=true;feedback.textContent=msg;tone(170,.15)};
- if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("¿Qué tenía al principio? Coloca el signo ? donde falta un número.");
+ if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("Revisa el inicio, el cambio y el final. Pon el signo ? en la casilla del dato que buscas.");
  if(val("signT")!==(g?"+ gana":"− pierde"))return fail("¿Aumenta o disminuye el tesoro?");
  let x=+val("leftT"),y=+val("rightT"),op=val("opT");
  if(!x||!y||x===y||!op||(op==="+"?x+y:x-y)!==answer)return fail(hint);

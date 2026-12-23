@@ -457,7 +457,7 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("找到一个数字！","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"账本给出密码的十位数字，填在左边。":"天平给出密码的个位数字，填在右边。")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("返回船长室","D.close()"),obj[i]+" ◆ 5 / 5")
+ let q=sets[i][4];pane("找到一个数字！","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"账本：把答案的个位数字填在密码锁左边。":"天平：把答案的个位数字填在密码锁右边。")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("返回船长室","D.close()"),obj[i]+" ◆ 5 / 5")
 }
 function cabinLock(){
  cabinPanel("船长室的宝箱","<p>输入日志里的两个数字。</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"十位":"个位")+"</small><button aria-label=\"增大数字 "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"减小数字 "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("打开宝箱","unlock()")+btn("查看日志","logCabin()","secondary"),"两位密码")
@@ -549,7 +549,7 @@ function visit(i){
  else visit(i)
  },()=>wrong=true,true)
 }
-function codePanel(){pane("可可的盒子","<p>依次输入三个谜题的答案。</p><div class=\"wheels\">"+dials.map((v,i)=>"<div><button aria-label=\"增大数字 "+(i+1)+"\" onclick=\"wheel3("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"减小数字 "+(i+1)+"\" onclick=\"wheel3("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("打开盒子","try3()")+btn("查看日志","journal()","secondary"),"秘密密码")}
+function codePanel(){pane("可可的盒子","<p>依次输入三个谜题的答案。</p><div class=\"wheels\">"+dials.map((v,i)=>"<div><button aria-label=\"增大数字 "+(i+1)+"\" onclick=\"wheel3("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"减小数字 "+(i+1)+"\" onclick=\"wheel3("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("打开盒子","try3()")+btn("查看日志","journal()","secondary"),"密码")}
 function wheel3(i,n){dials[i]=(dials[i]+10+n)%10;document.querySelectorAll("output")[i].textContent=dials[i];$("#feedback").textContent="";tone(342,.08)}
 function try3(){if(dials.join("")!==secret.join("")){$("#feedback").textContent="看看日志里数字的顺序。";tone(156);return}
 done=true;refresh3();[523,659,784,1046].forEach((f,i)=>tone(f,.5,i*.14));win3()}
@@ -637,12 +637,12 @@ function target4(){return stage4<4?goals4[stage4-1]:ways4[stage4-4][step4+1]}
 function hint4(){
  let s=$("#status4");
  if(!stage4){sel4=-1;document.querySelectorAll("#tiles4 .chosen").forEach(el=>el.classList.remove("chosen"));let i=tiles4.findIndex((v,j)=>v!==j);s.textContent="交换第 "+(i+1)+" 和第 "+(tiles4.indexOf(i)+1)+" 块。每行从左往右数。";return}
- let k=target4(),c=loc4(k);s.textContent="列 "+c[0]+"，行 "+c[1]+".";$("#sq4_"+k).classList.add("focus4")
+ let k=target4(),c=loc4(k);s.textContent=c[0]+" 列第 "+c[1]+" 行。";$("#sq4_"+k).classList.add("focus4")
 }
 function pick4(n){
  let k=target4();
  if(n!==k){$("#status4").textContent=stage4<4?"看上方的字母和左边的数字。":"从绿色圆点出发，每次只走一格。";tone(165,.15);return}
- if(stage4<4){next4("方格 "+loc4(k)+" 找到了！","你找到了列 "+loc4(k)[0]+" 和行 "+loc4(k)[1]+".");return}
+ if(stage4<4){next4("方格 "+loc4(k)+" 找到了！","这个方格在 "+loc4(k)[0]+" 列第 "+loc4(k)[1]+" 行。");return}
  let path=ways4[stage4-4];step4++;
  if(step4===path.length-1){digits4.push(+loc4(n)[1]);next4("到达 "+loc4(n),"行号就是密码数字 <b>"+loc4(n)[1]+"</b>。已记入日志。")}
  else{tone(440+step4*50);play4()}
@@ -665,9 +665,9 @@ function play4(){
  board+="</div>";
  if(path){
  let dirs=path.slice(1).map((n,i)=>dir4[n-path[i]]);
- info="<p>起点是 <b>"+loc4(path[0])+"</b>。沿着路线逐格点按。</p><div id=\"steps4\">"+dirs.map((d,i)=>"<b class=\""+(i<step4?"passed4":i===step4?"next4":"")+"\">"+d.slice(-1)+"</b>").join("")+"</div><p>走一格，方向是 "+"<b>"+dirs[step4].toLowerCase()+"</b></p>";
+ info="<p>起点是 <b>"+loc4(path[0])+"</b>。沿着路线逐格点按。</p><div id=\"steps4\">"+dirs.map((d,i)=>"<b class=\""+(i<step4?"passed4":i===step4?"next4":"")+"\">"+d.slice(-1)+"</b>").join("")+"</div><p>向<b>"+dirs[step4]+"</b>走一格。</p>";
  }else if(stage4===2)info="<p>红叉在哪一格？</p><div id=\"answer4\">"+choices4.map(n=>btn(loc4(n),"pick4("+n+")","seaBtn")).join("")+"</div>";
- else{let c=loc4(target4());info="<p>"+(stage4===1?"点按方格 <b>"+c+"</b>.":"找出这个方格：列 <b>"+c[0]+"</b> ，行 <b>"+c[1]+"</b>.")+"</p>"}
+ else{let c=loc4(target4());info="<p>"+(stage4===1?"点按 <b>"+c+"</b> 格。":"找出 <b>"+c[0]+"</b> 列第 <b>"+c[1]+"</b> 行的方格。")+"</p>"}
  }
  pane(title,"<div id=\"play4\"><div id=\"board4\">"+board+"</div><div id=\"tools4\"><div class=\"kicker\">第4关 ◆ 杰克</div><h3>"+title+"</h3>"+info+"<div role=\"status\" id=\"status4\"></div>"+btn("提示","hint4()","secondary")+btn("放大地图","zoomRelief()","secondary")+"</div></div>","第4关");D.classList.add("mapopen");if(!stage4)paintParts()
 }
@@ -734,14 +734,14 @@ function storyT(){
  if(countT===5)return index5===9?finish5():log5();
  let [name,a,d]=storiesT[drawListT[countT]],b=Math.abs(d),c=a+d,g=d>0,verb=g?"得到":"失去",unknown=[2,0,1][Math.floor(drawListT[countT]/4)],values=[a,b,c],answer=values[unknown];
  values[unknown]="?";
- let text=unknown===2?"起初， "+name+" 有 "+a+" 枚金币，后来 "+verb+" "+b+" 枚。最后有多少枚金币？":unknown===0?name+" "+verb+" "+b+" 枚金币。现在有 "+c+" 枚金币。原来有多少枚？":name+" 原来有 "+a+" 枚金币，现在有 "+c+" 枚金币。一共 "+(g?"得到":"失去")+"了多少枚金币？";
+ let text=unknown===2?`${name}原来有 ${a} 枚金币，后来${verb}了 ${b} 枚。现在有多少枚金币？`:unknown===0?`${name}${verb}了 ${b} 枚金币，现在有 ${c} 枚。原来有多少枚金币？`:`${name}原来有 ${a} 枚金币，现在有 ${c} 枚。一共${verb}了多少枚金币？`;
  let pool=mix3(values.slice()),select=(id,arr,label)=>"<select id=\""+id+"\" aria-label=\""+label+"\"><option value=\"\">…</option>"+arr.map(x=>"<option>"+x+"</option>").join("")+"</select>";
- pane(name,"<form id=\"transT\"><p>"+text+"</p><small>把两个数填进图中。<br><b>问号（?）表示要求的数。</b></small><div class=\"diagramT\">"+["原来","变化","现在"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>海盗 "+select("signT",["+ 得到","− 失去"],"增加或减少")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"第一个数")+select("opT",["+","−"],"运算符号")+select("rightT",pool.filter(x=>x!=="?"),"第二个数")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"金币数\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">检查</button><button type=\"button\" class=\"secondary\" id=\"hintT\">提示</button></form>","账本 ◆ "+(countT+1)+" / 5");
+ pane(name,"<form id=\"transT\"><p>"+text+"</p><small>把两个已知数和一个问号填入图中。<br><b>问号（?）表示你要找的数。</b></small><div class=\"diagramT\">"+["原来","变化","现在"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>海盗 "+select("signT",["+ 得到","− 失去"],"增加或减少")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"第一个数")+select("opT",["+","−"],"运算符号")+select("rightT",pool.filter(x=>x!=="?"),"第二个数")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"金币数\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">检查</button><button type=\"button\" class=\"secondary\" id=\"hintT\">提示</button></form>","账本 ◆ "+(countT+1)+" / 5");
  let feedback=$("#feedbackT"),hint=["倒着想，得到的要减去，失去的要加回。","求两个数相差多少。","从原来的数量算起，加上得到的或减去失去的。"][unknown];
  $("#hintT").onclick=()=>feedback.innerHTML=hint+'<div style="display:flex;justify-content:center;margin:5px auto">'+Array.from({length:11},(_,n)=>'<b style="padding:3px;width:9%;border:1px solid">'+n+'</b>').join('')+'</div>';
  $("#transT").onsubmit=e=>{
  e.preventDefault();let val=id=>$("#"+id).value,fail=msg=>{missT=true;feedback.textContent=msg;tone(170,.15)};
- if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("想一想原来有多少。把问号放在要求的位置。");
+ if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("检查原来的数量、变化的数量和现在的数量。把问号放在未知数所在的格子里。");
  if(val("signT")!==(g?"+ 得到":"− 失去"))return fail("金币变多了还是变少了？");
  let x=+val("leftT"),y=+val("rightT"),op=val("opT");
  if(!x||!y||x===y||!op||(op==="+"?x+y:x-y)!==answer)return fail(hint);

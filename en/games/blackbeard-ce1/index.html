@@ -359,7 +359,7 @@ function dockQuiz(i){
 }
 
 function reset(){freshDock();digits=[2+M.floor(M.random()*8),2+M.floor(M.random()*8),2+M.floor(M.random()*8)];while(new Set(digits).size<3)digits=digits.map(()=>2+M.floor(M.random()*8));found=[false,false,false];answer=[0,0,0];won=false;attempts=0;update()}
-function update(){let n=found.filter(Boolean).length;$("#book b").textContent=n+"/3";$("#goal").textContent=won?"Well done! You found the key.":n===3?"Open the chest on the pier.":"Find the 3 clues.";spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle("found",ok);b.querySelector("span").innerHTML=ok?"✓":i===3?"<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3M12 15v3\"/></svg>":"+"})}
+function update(){let n=found.filter(Boolean).length;$("#book b").textContent=n+"/3";$("#goal").textContent=won?"Well done! You found the key.":n===3?"Open the chest on the jetty.":"Find the 3 clues.";spots.forEach((b,i)=>{let ok=i<3?found[i]:won;b.classList.toggle("found",ok);b.querySelector("span").innerHTML=ok?"✓":i===3?"<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3M12 15v3\"/></svg>":"+"})}
 function pane(title,html,tag="Diamond Rock Pier"){
  if(typeof stopC==="function")stopC();D.classList.remove("mapopen");$("#content").innerHTML="<div class=\"kicker\">"+tag+"</div><h2 id=\"heading\">"+title+"</h2>"+html;D.setAttribute("aria-labelledby","heading");fitBarrels();if(!D.open)D.showModal();D.scrollTop=0;$("#close").focus()
 }
@@ -371,12 +371,12 @@ function clue(i){if(dockStep[i]<4)return dockQuiz(i);found[i]=true;update();tone
 function rows(){return "<div class=\"rows\">"+units.map((u,i)=>"<div><span>"+["Rock","Galleon","Barrel"][i]+"</span><b>"+(found[i]?words[digits[i]]+" "+u:"Unexplored")+"</b></div>").join("")+"</div>"}
 function book(){pane("Logbook",rows()+btn(won?"See the key":found.every(Boolean)?"Unlock":"Continue",won?"victory()":found.every(Boolean)?"lock()":"D.close()"))}
 function hint(){let i=found.indexOf(false);pane("A little help",won?"<p>You have the cabin key!</p>":i>=0?"<p>Tap the + "+["on Diamond Rock on the left.","on the galleon on the right.","on the barrel by the lantern."][i]+"</p>":"<p>Put hundreds on the left, tens in the middle and ones on the right.</p><p>For example, 1 hundred, 2 tens and 3 ones make <strong>123</strong>.</p>", "Hint") }
-function lock(){if(won)return victory();if(!found.every(Boolean))return pane("The chest is locked","<p>Blackbeard hid three clues. Look for the + signs.</p>"+rows()+btn("Explore the pier","D.close()"));
+function lock(){if(won)return victory();if(!found.every(Boolean))return pane("The chest is locked","<p>Blackbeard hid three clues. Look for the + signs.</p>"+rows()+btn("Explore the jetty","D.close()"));
  pane("The lock","<p>How many coins are in the chest?</p>"+rows()+"<div class=\"wheels\">"+answer.map((v,i)=>"<div><button aria-label=\"Increase "+units[i]+"\" onclick=\"turn("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Decrease "+units[i]+"\" onclick=\"turn("+i+",-1)\">▼</button></div>").join("")+"</div><div role=\"status\" id=\"feedback\"></div>"+btn("Open the chest","check()")+btn("Hint","lockHelp()","secondary"),"3-digit code")}
 function lockHelp(){hint();$("#content").insertAdjacentHTML("beforeend",btn("Back to the lock","lock()"))}
 function turn(i,d){answer[i]=(answer[i]+d+10)%10;document.querySelectorAll("output")[i].textContent=answer[i];$("#feedback").textContent="";tone(320,.07)}
 function check(){attempts++;if(answer.join("")!==digits.join("")){$("#feedback").textContent="Still locked. Check the "+units[answer.findIndex((v,i)=>v!==digits[i])]+".";tone(162);return}won=true;update();[392,494,587,784].forEach((f,i)=>tone(f,.58,i*.14));victory()}
-function victory(){pane("The chest is open!","<div id=\"medal\"><svg style=\"width:82px;height:60px\" viewBox=\"0 0 84 54\"><g stroke-width=\"6\" stroke=\"#9e640c\" transform=\"rotate(-25 42 27)\"><circle cx=\"18\" cy=\"27\" r=\"13\"/><path d=\"M31 27H76M60 28V39M72 28V36\"/></g></svg></div><p>Well done, sailor!<br>You found <strong>"+digits.join("")+" gold coins</strong> and the key to the captain’s cabin.</p><p>"+digits[0]+"00 + "+digits[1]+"0 + "+digits[2]+" = "+digits.join("")+"</p>"+btn("Enter the cabin","route(true)")+btn("Replay the pier","reset();D.close()","secondary")+btn("Back to the pier","D.close()","secondary"),"Mission 1 complete")}
+function victory(){pane("The chest is open!","<div id=\"medal\"><svg style=\"width:82px;height:60px\" viewBox=\"0 0 84 54\"><g stroke-width=\"6\" stroke=\"#9e640c\" transform=\"rotate(-25 42 27)\"><circle cx=\"18\" cy=\"27\" r=\"13\"/><path d=\"M31 27H76M60 28V39M72 28V36\"/></g></svg></div><p>Well done, sailor!<br>You found <strong>"+digits.join("")+" gold coins</strong> and the key to the captain’s cabin.</p><p>"+digits[0]+"00 + "+digits[1]+"0 + "+digits[2]+" = "+digits.join("")+"</p>"+btn("Enter the cabin","route(true)")+btn("Replay the jetty","reset();D.close()","secondary")+btn("Back to the jetty","D.close()","secondary"),"Mission 1 complete")}
 names.forEach((n,i)=>{let b=document.createElement("button");b.className="hot";b.ariaLabel=n;b.innerHTML="<span></span><small>"+n+"</small>";b.onclick=()=>i===3?lock():clue(i);$("main").insertBefore(b,$(".bar"));spots.push(b)});
 $("#book").onclick=book;$("#close").onclick=()=>D.close();$("#help").onclick=hint;
 reset();layout();addEventListener("resize",layout);requestAnimationFrame(paint)
@@ -413,7 +413,7 @@ function meet(){
  cabinPanel("Anne Bonny","<p class=\"tale\">Welcome aboard! Blackbeard hid a map in this chest. Help me count the coins to find the two digits.</p><p>Solve five sums in the ledger and five on the scales.</p>"+btn(solved?"See the map":["Open the ledger","See the scales","Open the chest"][active()],"explore(active())"),"Mission 2")
 }
 function guide(){
- cabinPanel("Hint","<p>"+["Tap the ledger on the left of the desk. Look for the next multiple of ten.","Tap the brass scales. Use the hints to work in steps.","Read the logbook. Put the ledger digit on the left and the scales digit on the right."][active()]+"</p>"+btn("Logbook","logCabin()"))
+ cabinPanel("Hint","<p>"+["Tap the ledger on the left of the desk. Solve the five puzzles in order.","Tap the brass scales. Use the hints to work in steps.","Read the logbook. Put the ledger digit on the left and the scales digit on the right."][active()]+"</p>"+btn("Logbook","logCabin()"))
 }
 function logCabin(){
  cabinPanel("Logbook","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Digit "+keyDigit(i):"Missing")+"</b></div>").join("")+"</div><p>Ledger on the left (tens), scales on the right (ones).</p>"+btn("Continue","explore(active())"),"Mission 2")
@@ -439,7 +439,7 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("You found a digit!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"The ledger gives you the tens digit on the left.":"The scales give you the ones digit on the right.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Back to the cabin","D.close()"),obj[i]+" ◆ 5 of 5")
+ let q=sets[i][4];pane("You found a digit!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"Ledger • Take the last digit of your answer. Put it on the left.":"Scales • Take the last digit of your answer. Put it on the right.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Back to the cabin","D.close()"),obj[i]+" ◆ 5 of 5")
 }
 function cabinLock(){
  cabinPanel("The cabin chest","<p>Enter the two digits from your logbook.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"Tens":"Ones")+"</small><button aria-label=\"Increase digit "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Decrease digit "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Open the chest","unlock()")+btn("Read the logbook","logCabin()","secondary"),"2-digit code")
@@ -695,11 +695,11 @@ function reset5(){drawT();countT=scoreT=0;missT=false;
  ["Doubloons","A bag holds "+c+" doubloons. Anne adds "+b+". How many are there now?",c+b,"First add "+(10-c%10)+" to reach "+(c+10-c%10)+". Then add the rest of "+b+"."],
  ["Pearls","Mary has "+i+" pearls. She gives "+h+" to Jack. How many does she have left?",i-h,"First subtract "+i%10+" to reach "+(i-i%10)+". How many more must you take away?"],
  ["Gold bars","One bar weighs "+d+" g and another weighs "+e+" g. How many grams do they weigh together?",d+e,"Add "+e/10+" tens. Trade ten tens for a hundred."],
- ["The powder keg","A full keg weighs "+(g+f)+" g. The empty keg weighs "+f+" g. How many grams of powder are inside?",g,"Subtract "+f/100+" hundreds. Keep the tens and ones."],
+ ["The powder keg","A full keg weighs "+(g+f)+" g. The empty keg weighs "+f+" g. How many grams of powder are inside?",g,"Subtract "+f+". Keep the tens and ones."],
  ["The counterweight","Jack takes 9 g off a scale pan that held "+l+" g. How many grams are left on it?",l-9,"Subtract 10 g, then add 1 g back."],
  ["First lock","The chest holds "+j+" coins. A sailor adds "+k+". What total will unlock the chest?",j+k,"Add "+(k+1)+", then subtract 1."],
  ["Second lock","Jack finds "+m+" coins. He spends "+n+" and earns 9. How many coins does he have now?",m-n+9,"Subtract "+n/10+" tens. To add 9, add 10 and subtract 1."],
- ["Final lock","The treasure contains "+p+" coins. Anne adds "+r+" coins. Mary takes 9. How many coins are left in the chest?",p+r-9,"Add "+r/100+" hundreds. Then subtract 10 and add 1."]
+ ["Final lock","The treasure contains "+p+" coins. Anne adds "+r+" coins. Mary takes 9. How many coins are left in the chest?",p+r-9,"Add "+r+". Then subtract 10 and add 1."]
  ]
 }
 function submitP2(){
@@ -742,14 +742,14 @@ function storyT(){
  if(countT===5)return index5===9?finish5():log5();
  let [name,a,d]=storiesT[drawListT[countT]],b=Math.abs(d),c=a+d,g=d>0,verb=g?"gains":"loses",unknown=[2,0,1][Math.floor(drawListT[countT]/4)],values=[a,b,c],answer=values[unknown];
  values[unknown]="?";
- let text=unknown===2?"At first, "+name+" has "+a+" gold coins and "+verb+" "+b+". How many coins are there at the end?":unknown===0?name+" "+verb+" "+b+" gold coins. The treasure now holds "+c+" coins. How many did the pirate start with?":name+" had "+a+" coins. The chest now holds "+c+". How many coins were "+(g?"gained":"lost")+"?";
+ let text=unknown===2?`${name} starts with ${a} gold coins and ${verb} ${b}. How many coins does ${name} have now?`:unknown===0?`${name} ${verb} ${b} gold coins and now has ${c}. How many coins did ${name} have at the start?`:`${name} had ${a} gold coins and now has ${c}. How many coins did ${name} ${g?"gain":"lose"}?`;
  let pool=mix3(values.slice()),select=(id,arr,label)=>"<select id=\""+id+"\" aria-label=\""+label+"\"><option value=\"\">…</option>"+arr.map(x=>"<option>"+x+"</option>").join("")+"</select>";
- pane(name,"<form id=\"transT\"><p>"+text+"</p><small>Put both numbers in the diagram.<br><b>The question mark (?) shows what you need to find.</b></small><div class=\"diagramT\">"+["Start","Change","End"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>The pirate "+select("signT",["+ gains","− loses"],"Gain or loss")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"First number")+select("opT",["+","−"],"Operation")+select("rightT",pool.filter(x=>x!=="?"),"Second number")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"Answer in coins\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">Check</button><button type=\"button\" class=\"secondary\" id=\"hintT\">Hint</button></form>","Ledger ◆ "+(countT+1)+" of 5");
+ pane(name,"<form id=\"transT\"><p>"+text+"</p><small>Fill in the diagram with the two numbers and a question mark (?).<br><b>The question mark (?) shows what you need to find.</b></small><div class=\"diagramT\">"+["Start","Change","End"].map((l,i)=>"<label>"+l+select("slotT"+i,pool,l)+"</label>").join("")+"</div><div>The pirate "+select("signT",["+ gains","− loses"],"Gain or loss")+"</div><div class=\"exprT\">"+select("leftT",pool.filter(x=>x!=="?"),"First number")+select("opT",["+","−"],"Operation")+select("rightT",pool.filter(x=>x!=="?"),"Second number")+" = <input inputmode=\"numeric\" id=\"ansT\" aria-label=\"Answer in coins\" maxlength=\"3\"></div><div role=\"status\" id=\"feedbackT\"></div><button class=\"gold\">Check</button><button type=\"button\" class=\"secondary\" id=\"hintT\">Hint</button></form>","Ledger ◆ "+(countT+1)+" of 5");
  let feedback=$("#feedbackT"),hint=["Work backwards. Undo the gain or loss.","Find the difference between the two amounts.","Start with the first amount. Add the gain or subtract the loss."][unknown];
  $("#hintT").onclick=()=>feedback.textContent=hint;
  $("#transT").onsubmit=e=>{
  e.preventDefault();let val=id=>$("#"+id).value,fail=msg=>{missT=true;feedback.textContent=msg;tone(170,.15)};
- if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("What did the pirate start with? Put ? where the missing number goes.");
+ if(values.some((x,i)=>String(x)!==val("slotT"+i)))return fail("Check the start, the change and the end. Put ? in the box for the unknown number.");
  if(val("signT")!==(g?"+ gains":"− loses"))return fail("Does the treasure grow or shrink?");
  let x=+val("leftT"),y=+val("rightT"),op=val("opT");
  if(!x||!y||x===y||!op||(op==="+"?x+y:x-y)!==answer)return fail(hint);
@@ -772,7 +772,7 @@ function try5(el,n){
 }
 function finish5(){if(countT<5)return storyT();
  [392,494,588,784,988].forEach((n,i)=>tone(n,.35,i*.14));
- pane("Blackbeard’s Treasure","<img id=\"prize5\" alt=\"Chest full of gold\" src=\""+$("#loot5").src+"\"><p>You solved all 14 puzzles! The treasure is yours.</p><b>"+(first5+scoreT)+" out of 14 right first time</b>"+btn("Replay mission","reset5();enter5()","secondary")+btn("Back to the pier","dock5()"),"Mission 5 complete")
+ pane("Blackbeard’s Treasure","<img id=\"prize5\" alt=\"Chest full of gold\" src=\""+$("#loot5").src+"\"><p>You solved all 14 puzzles! The treasure is yours.</p><b>"+(first5+scoreT)+" out of 14 right first time</b>"+btn("Replay mission","reset5();enter5()","secondary")+btn("Back to the jetty","dock5()"),"Mission 5 complete")
 }
 function dock5(){D.close();for(let i=0;i<4;i++)$("#back").click()}
 reset5();enter5();dock5()
