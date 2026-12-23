@@ -416,7 +416,7 @@ function guide(){
  cabinPanel("Pista","<p>"+["Toca el libro a la izquierda del escritorio. Busca la decena siguiente.","Toca la balanza de latón. Usa las pistas para calcular paso a paso.","Lee el diario. Pon la cifra del libro a la izquierda y la de la balanza a la derecha."][active()]+"</p>"+btn("Diario","logCabin()"))
 }
 function logCabin(){
- cabinPanel("Diario de a bordo","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Cifra "+keyDigit(i):"Por hallar")+"</b></div>").join("")+"</div><p>Primero la cifra del libro y luego la de la balanza.</p>"+btn("Continuar","explore(active())"),"Misión 2")
+ cabinPanel("Diario de a bordo","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"Cifra "+keyDigit(i):"Por hallar")+"</b></div>").join("")+"</div><p>Libro a la izquierda (decenas), balanza a la derecha (unidades).</p>"+btn("Continuar","explore(active())"),"Misión 2")
 }
 function explore(i){
  if(busy)return;
@@ -439,10 +439,10 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("¡Encontraste una cifra!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>La cifra de las unidades es <strong>"+keyDigit(i)+"</strong>. Está en tu diario.</p>"+btn("Volver al camarote","D.close()"),obj[i]+" ◆ 5 de 5")
+ let q=sets[i][4];pane("¡Encontraste una cifra!","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"El libro te da la cifra de las decenas, a la izquierda.":"La balanza te da la cifra de las unidades, a la derecha.")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("Volver al camarote","D.close()"),obj[i]+" ◆ 5 de 5")
 }
 function cabinLock(){
- cabinPanel("El cofre del camarote","<p>Escribe las dos cifras del diario.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><button aria-label=\"Aumentar cifra "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Reducir cifra "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Abrir el cofre","unlock()")+btn("Leer el diario","logCabin()","secondary"),"Código de 2 cifras")
+ cabinPanel("El cofre del camarote","<p>Escribe las dos cifras del diario.</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"Decenas":"Unidades")+"</small><button aria-label=\"Aumentar cifra "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"Reducir cifra "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("Abrir el cofre","unlock()")+btn("Leer el diario","logCabin()","secondary"),"Código de 2 cifras")
 }
 function spin(i,d){pins[i]=(pins[i]+d+10)%10;document.querySelectorAll("output")[i].textContent=pins[i];$("#feedback").textContent="";tone(320,.07)}
 function unlock(){if(pins.some((x,i)=>x!==keyDigit(i))){$("#feedback").textContent="Sigue cerrado. Revisa el diario.";tone(155);return}
