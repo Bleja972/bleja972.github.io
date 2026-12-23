@@ -1631,9 +1631,9 @@
   },
   {
     "id": "en-cartons-montessori-cp",
-    "title": "Number Magic — Montessori Cards",
-    "url": "/en/games/cartons-montessori-cp/",
-    "description": "Build and partition two-digit numbers with place-value cards.",
+    "title": "The Secret of the Maya Stones",
+    "url": "/en/games/cartons-montessori-cp/?v=maya-2312",
+    "description": "Split numbers from 11 to 99 into tens and ones, then put the stones together. Solve 10 puzzles to open the temple and find the treasure!",
     "levels": [
       "CP"
     ],
@@ -1643,15 +1643,26 @@
     "groupName": "Number skills",
     "skill": "numeration",
     "skillName": "Number skills",
-    "objective": "Build and partition two-digit numbers with place-value cards.",
+    "objective": "Identify the value of each digit in a two-digit number.",
     "weekly": false,
     "new": true,
     "sourceId": "cartons-montessori-cp",
     "contentLanguage": "en",
-    "thumb": "/assets/seo-images/en/cartons-montessori-cp-number-skills-gameplay.ebfed73d1635.webp",
-    "screenshotUrl": "/assets/seo-images/en/cartons-montessori-cp-number-skills-gameplay.ebfed73d1635.webp",
-    "imageAlt": "Educational game: Number Magic — Montessori Cards — Build and partition two-digit numbers with place-value cards.",
-    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/"
+    "thumb": "/en/games/cartons-montessori-cp/game.webp",
+    "screenshotUrl": "/en/games/cartons-montessori-cp/game.webp",
+    "imageAlt": "Five gems lit. The stones show 40 + 7 in front of the Maya temple.",
+    "ficheUrl": "/en/fiches/la-magie-des-nombres-cp/",
+    "path": "/en/games/cartons-montessori-cp/?v=maya-2312",
+    "short": "Split numbers from 11 to 99 into tens and ones, then put the stones together. Solve 10 puzzles to open the temple and find the treasure!",
+    "pdfUrl": "/en/games/cartons-montessori-cp/exercises.pdf",
+    "pdfResources": [
+      {
+        "label": "Worksheets (PDF)",
+        "url": "/en/games/cartons-montessori-cp/exercises.pdf",
+        "language": "en",
+        "level": "CP"
+      }
+    ]
   },
   {
     "id": "en-montessori-number-cards",

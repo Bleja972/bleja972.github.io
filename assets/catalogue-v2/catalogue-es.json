@@ -1628,10 +1628,10 @@
   {
     "id": "cartons-montessori-cp",
     "sourceId": "cartons-montessori-cp",
-    "title": "La magia de los números — 1.º de Primaria",
-    "url": "/es/games/cartons-montessori-cp/",
-    "path": "/es/games/cartons-montessori-cp/",
-    "description": "Forma números de dos cifras combinando tarjetas de decenas y unidades.",
+    "title": "El secreto de las piedras mayas",
+    "url": "/es/games/cartons-montessori-cp/?v=maya-2312",
+    "path": "/es/games/cartons-montessori-cp/?v=maya-2312",
+    "description": "Forma y descompón números del 11 al 99 con piedras de decenas y unidades. ¡Supera 10 retos para abrir el templo y encontrar el tesoro!",
     "group": "numeration",
     "skill": "composer-decomposer",
     "skillName": "Numeración",
@@ -1643,13 +1643,23 @@
     "groupName": "Numeración",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/la-magia-de-los-numeros-primero-primaria-cartons-montessori-cp-gameplay.webp",
-    "imageAlt": "La magia de los números — CP — Ejercicio en curso",
+    "thumb": "/es/games/cartons-montessori-cp/game.webp",
+    "imageAlt": "Cinco gemas encendidas y dos piedras con 40 + 7 frente al templo maya.",
     "playClicks": 0,
-    "short": "Forma números de dos cifras combinando tarjetas de decenas y unidades.",
+    "short": "Forma y descompón números del 11 al 99 con piedras de decenas y unidades. ¡Supera 10 retos para abrir el templo y encontrar el tesoro!",
     "contentLanguage": "es",
-    "screenshotUrl": "/assets/seo-images/es/la-magia-de-los-numeros-primero-primaria-cartons-montessori-cp-gameplay.webp",
-    "ficheUrl": "/es/fiches/la-magie-des-nombres-cp/"
+    "screenshotUrl": "/es/games/cartons-montessori-cp/game.webp",
+    "ficheUrl": "/es/fiches/la-magie-des-nombres-cp/",
+    "objective": "Reconocer el valor de cada cifra en un número de dos cifras.",
+    "pdfUrl": "/es/games/cartons-montessori-cp/exercises.pdf",
+    "pdfResources": [
+      {
+        "label": "Fichas PDF",
+        "url": "/es/games/cartons-montessori-cp/exercises.pdf",
+        "language": "es",
+        "level": "CP"
+      }
+    ]
   },
   {
     "id": "cartons-montessori-ce1",

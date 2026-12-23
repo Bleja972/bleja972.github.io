@@ -1345,10 +1345,10 @@
   {
     "id": "cartons-montessori-cp",
     "sourceId": "cartons-montessori-cp",
-    "title": "数字的魔法 — 一年级",
-    "url": "/zh/games/cartons-montessori-cp/",
-    "path": "/zh/games/cartons-montessori-cp/",
-    "description": "用十位与个位卡片组合两位数。",
+    "title": "玛雅石板的秘密",
+    "url": "/zh/games/cartons-montessori-cp/?v=maya-2312",
+    "path": "/zh/games/cartons-montessori-cp/?v=maya-2312",
+    "description": "用玛雅石板练习把11到99之间的两位数拆成整十数和个位数，再合起来。答对10道题，打开神庙大门，找到宝藏！",
     "skill": "composer-decomposer",
     "skillName": "数与数位",
     "levels": [
@@ -1360,12 +1360,23 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/zh/%E6%95%B0%E5%AD%97%E7%9A%84%E9%AD%94%E6%B3%95-%E4%B8%80%E5%B9%B4%E7%BA%A7.webp",
-    "imageAlt": "学习游戏：数字的魔法 — 一年级 — 用十位与个位卡片组合两位数。",
+    "thumb": "/zh/games/cartons-montessori-cp/game.webp",
+    "imageAlt": "五颗宝石已点亮，玛雅神庙前的两块石板上写着40和7。",
     "playClicks": 0,
-    "short": "用十位与个位卡片组合两位数。",
+    "short": "用玛雅石板练习把11到99之间的两位数拆成整十数和个位数，再合起来。答对10道题，打开神庙大门，找到宝藏！",
     "contentLanguage": "zh",
-    "ficheUrl": "/zh/fiches/la-magie-des-nombres-cp/"
+    "ficheUrl": "/zh/fiches/la-magie-des-nombres-cp/",
+    "objective": "理解两位数中十位和个位上数字的含义。",
+    "screenshotUrl": "/zh/games/cartons-montessori-cp/game.webp",
+    "pdfUrl": "/zh/games/cartons-montessori-cp/exercises.pdf",
+    "pdfResources": [
+      {
+        "label": "练习单 PDF",
+        "url": "/zh/games/cartons-montessori-cp/exercises.pdf",
+        "language": "zh",
+        "level": "CP"
+      }
+    ]
   },
   {
     "id": "cartons-montessori-ce1",
