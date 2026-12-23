@@ -2656,10 +2656,10 @@
   },
   {
     "id": "jeu-79",
-    "title": "Los cuerpos geométricos que nos rodean",
-    "url": "/es/games/solides-autour-de-nous/?v=es-repair-3",
-    "path": "/es/games/solides-autour-de-nous/?v=es-repair-3",
-    "description": "Identifica cubos, prismas rectangulares, pirámides, esferas, cilindros y conos en 54 objetos.",
+    "title": "El desván extraordinario",
+    "url": "/es/games/solides-autour-de-nous/",
+    "path": "/es/games/solides-autour-de-nous/",
+    "description": "Abre el baúl y relaciona 54 objetos cotidianos con seis cuerpos geométricos.",
     "weekly": true,
     "new": true,
     "category": "geometrie",
@@ -2675,23 +2675,24 @@
     "skill": "reconnaitre-solides",
     "skillName": "Reconocer los sólidos",
     "slug": "solides-autour-de-nous",
-    "objective": "Reconocer los sólidos en los objetos cotidianos.",
-    "short": "Identifica cubos, prismas rectangulares, pirámides, esferas, cilindros y conos en 54 objetos.",
-    "thumb": "/assets/seo-images/es/los-cuerpos-geometricos-que-nos-rodean-primero-primaria-segundo-primaria.webp",
-    "imageAlt": "Juego educativo: Los cuerpos geométricos que nos rodean — Identifica cubos, prismas rectangulares, pirámides, esferas, cilindros y conos en 54 objetos.",
+    "objective": "Abre el baúl y relaciona 54 objetos cotidianos con seis cuerpos geométricos.",
+    "short": "Abre el baúl y relaciona 54 objetos cotidianos con seis cuerpos geométricos.",
+    "thumb": "/assets/catalogue-v2/captures/grenier-ce1-es.webp",
+    "imageAlt": "El desván extraordinario · Abre el baúl y relaciona 54 objetos cotidianos con seis cuerpos geométricos.",
     "sourceId": "jeu-79",
     "playClicks": 1,
     "contentLanguage": "es",
     "ficheUrl": "/es/fiches/les-solides-autour-de-nous/",
-    "pdfUrl": "/en/games/solides-autour-de-nous/solides-ES%20%283%29.pdf",
+    "pdfUrl": "/es/games/solides-autour-de-nous/grenier-ce1-es.pdf",
     "pdfResources": [
       {
-        "url": "/en/games/solides-autour-de-nous/solides-ES%20%283%29.pdf",
-        "label": "Ejercicios de cuerpos geométricos cotidianos",
+        "url": "/es/games/solides-autour-de-nous/grenier-ce1-es.pdf",
+        "label": "Fichas y soluciones",
         "language": "es"
       }
     ],
-    "pdfLabel": "Ejercicios de cuerpos geométricos cotidianos"
+    "pdfLabel": "Fichas y soluciones",
+    "screenshotUrl": "/assets/catalogue-v2/captures/grenier-ce1-es.webp"
   },
   {
     "id": "jeu-78",

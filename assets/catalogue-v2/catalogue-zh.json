@@ -2351,10 +2351,10 @@
   },
   {
     "id": "jeu-79",
-    "title": "身边的立体图形",
-    "url": "/zh/games/solides-autour-de-nous/?v=20261028-zh-motion",
-    "path": "/zh/games/solides-autour-de-nous/?v=20261028-zh-motion",
-    "description": "通过54个生活物品辨认正方体、长方体、棱锥、球、圆柱和圆锥。",
+    "title": "奇妙阁楼",
+    "url": "/zh/games/solides-autour-de-nous/",
+    "path": "/zh/games/solides-autour-de-nous/",
+    "description": "打开宝箱，看看54件日常物品分别像哪一种立体图形。",
     "weekly": true,
     "new": true,
     "category": "geometrie",
@@ -2368,25 +2368,26 @@
     "group": "geometrie",
     "groupName": "几何",
     "skill": "reconnaitre-solides",
-    "skillName": "承认固体",
+    "skillName": "认识立体图形",
     "slug": "solides-autour-de-nous",
-    "objective": "在日常物体中识别固体。",
-    "short": "通过54个生活物品辨认正方体、长方体、棱锥、球、圆柱和圆锥。",
-    "thumb": "/assets/seo-images/zh/solides-autour-de-nous-gameplay.webp",
-    "imageAlt": "身边的立体图形 — 游戏进行中",
+    "objective": "打开宝箱，看看54件日常物品分别像哪一种立体图形。",
+    "short": "打开宝箱，看看54件日常物品分别像哪一种立体图形。",
+    "thumb": "/assets/catalogue-v2/captures/grenier-ce1-zh.webp",
+    "imageAlt": "奇妙阁楼 · 打开宝箱，看看54件日常物品分别像哪一种立体图形。",
     "sourceId": "jeu-79",
     "playClicks": 1,
     "contentLanguage": "zh",
-    "screenshotUrl": "/assets/seo-images/zh/solides-autour-de-nous-gameplay.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/grenier-ce1-zh.webp",
     "ficheUrl": "/zh/fiches/les-solides-autour-de-nous/",
-    "pdfUrl": "/en/games/solides-autour-de-nous/solides-ZH%20%283%29.pdf",
+    "pdfUrl": "/zh/games/solides-autour-de-nous/grenier-ce1-zh.pdf",
     "pdfResources": [
       {
-        "url": "/en/games/solides-autour-de-nous/solides-ZH%20%283%29.pdf",
-        "label": "PDF",
+        "url": "/zh/games/solides-autour-de-nous/grenier-ce1-zh.pdf",
+        "label": "练习与参考答案",
         "language": "zh"
       }
-    ]
+    ],
+    "pdfLabel": "练习与参考答案"
   },
   {
     "id": "jeu-78",
