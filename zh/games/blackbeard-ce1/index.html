@@ -416,7 +416,7 @@ function guide(){
  cabinPanel("提示","<p>"+["点按书桌左侧的账本。想想下一个整十数是多少。","点按铜天平，根据提示分步计算。","查看日志。左边填账本的数字，右边填天平的数字。"][active()]+"</p>"+btn("航海日志","logCabin()"))
 }
 function logCabin(){
- cabinPanel("航海日志","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"数字 "+keyDigit(i):"待寻找")+"</b></div>").join("")+"</div><p>先填账本的数字，再填天平的数字。</p>"+btn("继续","explore(active())"),"第2关")
+ cabinPanel("航海日志","<div class=\"rows\">"+[0,1].map(i=>"<div>"+obj[i]+" · "+steps[i]+"/5 <b>"+(steps[i]===5?"数字 "+keyDigit(i):"待寻找")+"</b></div>").join("")+"</div><p>左边是账本给出的十位数字，右边是天平给出的个位数字。</p>"+btn("继续","explore(active())"),"第2关")
 }
 function explore(i){
  if(busy)return;
@@ -439,10 +439,10 @@ function challenge(i){
  },()=>firstTry[i]=false)
 }
 function reward(i){
- let q=sets[i][4];pane("找到一个数字！","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>答案的个位数字是 <strong>"+keyDigit(i)+"</strong>. 已记入日志。</p>"+btn("返回船长室","D.close()"),obj[i]+" ◆ 5 / 5")
+ let q=sets[i][4];pane("找到一个数字！","<div id=\"stage\">"+q[0].replace("?",q[1])+"</div><p>"+(i===0?"账本给出密码的十位数字，填在左边。":"天平给出密码的个位数字，填在右边。")+" <strong>"+keyDigit(i)+"</strong></p>"+btn("返回船长室","D.close()"),obj[i]+" ◆ 5 / 5")
 }
 function cabinLock(){
- cabinPanel("船长室的宝箱","<p>输入日志里的两个数字。</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><button aria-label=\"增大数字 "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"减小数字 "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("打开宝箱","unlock()")+btn("查看日志","logCabin()","secondary"),"两位密码")
+ cabinPanel("船长室的宝箱","<p>输入日志里的两个数字。</p><div class=\"wheels\">"+pins.map((v,i)=>"<div><small>"+(i===0?"十位":"个位")+"</small><button aria-label=\"增大数字 "+(i+1)+"\" onclick=\"spin("+i+",1)\">▲</button><output>"+v+"</output><button aria-label=\"减小数字 "+(i+1)+"\" onclick=\"spin("+i+",-1)\">▼</button></div>").join("")+"</div><div id=\"feedback\" role=\"status\"></div>"+btn("打开宝箱","unlock()")+btn("查看日志","logCabin()","secondary"),"两位密码")
 }
 function spin(i,d){pins[i]=(pins[i]+d+10)%10;document.querySelectorAll("output")[i].textContent=pins[i];$("#feedback").textContent="";tone(320,.07)}
 function unlock(){if(pins.some((x,i)=>x!==keyDigit(i))){$("#feedback").textContent="还没打开，再看看日志。";tone(155);return}
