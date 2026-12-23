@@ -1,5 +1,44 @@
 [
   {
+    "id": "zh-mission-pirates",
+    "sourceId": "mission-pirates",
+    "title": "钻石岩的秘密",
+    "url": "/zh/games/mission-pirates/",
+    "path": "/zh/games/mission-pirates/",
+    "description": "填出100道加法题中缺少的数，按东、南、西、北四个方向驾驶海盗船，找到五件宝藏。",
+    "weekly": false,
+    "new": true,
+    "category": "calculs",
+    "level": "CE1",
+    "levels": [
+      "CP",
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "group": "mental",
+    "groupName": "口算",
+    "skill": "calcul-mental",
+    "skillName": "口算",
+    "slug": "mission-pirates",
+    "objective": "填出100道加法题中缺少的数，按东、南、西、北四个方向驾驶海盗船，找到五件宝藏。",
+    "short": "填出100道加法题中缺少的数，按东、南、西、北四个方向驾驶海盗船，找到五件宝藏。",
+    "thumb": "/assets/catalogue-v2/captures/secret-du-diamant-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/secret-du-diamant-zh.webp",
+    "imageAlt": "答对八道题后，海盗船和金色航线出现在海图上。",
+    "playClicks": 0,
+    "ficheUrl": "/zh/fiches/mission-pirates/",
+    "pdfUrl": "/zh/games/mission-pirates/Diamant-zh.pdf",
+    "pdfLabel": "5个任务及参考答案",
+    "pdfResources": [
+      {
+        "url": "/zh/games/mission-pirates/Diamant-zh.pdf",
+        "label": "5个任务及参考答案",
+        "language": "zh"
+      }
+    ],
+    "contentLanguage": "zh"
+  },
+  {
     "id": "zh-lucius-roman-numerals",
     "sourceId": "lucius-chiffres-romains",
     "slug": "lucius-roman-numerals",

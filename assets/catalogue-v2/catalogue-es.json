@@ -1,5 +1,44 @@
 [
   {
+    "id": "es-mission-pirates",
+    "sourceId": "mission-pirates",
+    "title": "El secreto de la roca del Diamante",
+    "url": "/es/games/mission-pirates/",
+    "path": "/es/games/mission-pirates/",
+    "description": "Completa 100 sumas y usa los puntos cardinales para guiar tu barco hasta los cinco tesoros.",
+    "weekly": false,
+    "new": true,
+    "category": "calculs",
+    "level": "CE1",
+    "levels": [
+      "CP",
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "group": "mental",
+    "groupName": "Cálculo mental",
+    "skill": "calcul-mental",
+    "skillName": "Cálculo mental",
+    "slug": "mission-pirates",
+    "objective": "Completa 100 sumas y usa los puntos cardinales para guiar tu barco hasta los cinco tesoros.",
+    "short": "Completa 100 sumas y usa los puntos cardinales para guiar tu barco hasta los cinco tesoros.",
+    "thumb": "/assets/catalogue-v2/captures/secret-du-diamant-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/secret-du-diamant-es.webp",
+    "imageAlt": "El barco y su ruta dorada después de ocho aciertos.",
+    "playClicks": 0,
+    "ficheUrl": "/es/fiches/mission-pirates/",
+    "pdfUrl": "/es/games/mission-pirates/Diamant-es.pdf",
+    "pdfLabel": "5 misiones y soluciones",
+    "pdfResources": [
+      {
+        "url": "/es/games/mission-pirates/Diamant-es.pdf",
+        "label": "5 misiones y soluciones",
+        "language": "es"
+      }
+    ],
+    "contentLanguage": "es"
+  },
+  {
     "id": "es-lucius-roman-numerals",
     "sourceId": "lucius-chiffres-romains",
     "slug": "lucius-roman-numerals",

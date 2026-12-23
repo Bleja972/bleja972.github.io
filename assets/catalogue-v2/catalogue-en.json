@@ -1,5 +1,44 @@
 [
   {
+    "id": "en-mission-pirates",
+    "sourceId": "mission-pirates",
+    "title": "The Secret of Diamond Rock",
+    "url": "/en/games/mission-pirates/",
+    "path": "/en/games/mission-pirates/",
+    "description": "Find the missing numbers in 100 additions and steer your pirate ship to five treasures using compass directions.",
+    "weekly": false,
+    "new": true,
+    "category": "calculs",
+    "level": "CE1",
+    "levels": [
+      "CP",
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "group": "mental",
+    "groupName": "Mental maths",
+    "skill": "calcul-mental",
+    "skillName": "Mental maths",
+    "slug": "mission-pirates",
+    "objective": "Find the missing numbers in 100 additions and steer your pirate ship to five treasures using compass directions.",
+    "short": "Find the missing numbers in 100 additions and steer your pirate ship to five treasures using compass directions.",
+    "thumb": "/assets/catalogue-v2/captures/secret-du-diamant-en.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/secret-du-diamant-en.webp",
+    "imageAlt": "The ship and its golden route after eight correct answers.",
+    "playClicks": 0,
+    "ficheUrl": "/en/fiches/mission-pirates/",
+    "pdfUrl": "/en/games/mission-pirates/Diamant-en.pdf",
+    "pdfLabel": "5 missions and answer keys",
+    "pdfResources": [
+      {
+        "url": "/en/games/mission-pirates/Diamant-en.pdf",
+        "label": "5 missions and answer keys",
+        "language": "en"
+      }
+    ],
+    "contentLanguage": "en"
+  },
+  {
     "id": "en-lucius-roman-numerals",
     "sourceId": "lucius-chiffres-romains",
     "slug": "lucius-roman-numerals",
