@@ -1805,11 +1805,11 @@
   {
     "id": "cartons-montessori-ce2",
     "slug": "cartons-montessori-ce2",
-    "title": "Les nombres en orbite — Cartons Montessori CE2",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce2/",
-    "path": "/jeux/cartons-montessori-ce2/",
-    "description": "Décompose et recompose les nombres jusqu’à 9 999 avec quatre cartons Montessori, dans un système solaire réaliste. Dix défis, sons, animations et top 10 par activité sur ce navigateur, avec pseudo proposé et pays facultatif.",
-    "short": "Explore le système solaire et décompose les nombres jusqu’à 9 999 avec les cartons Montessori.",
+    "title": "Le secret de l’île de Pâques",
+    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce2/?v=rapanui-2312",
+    "path": "/jeux/cartons-montessori-ce2/?v=rapanui-2312",
+    "description": "Au CE2, compose et décompose les nombres jusqu’à 9 999 avec les plaques de Rapa Nui. Choisis parmi sept niveaux et réveille les dix moaï de l’île de Pâques.",
+    "short": "Superpose les plaques de pierre et décompose les nombres jusqu’à 9 999. Relève dix défis pour réveiller les moaï !",
     "objective": "Décomposer et recomposer les nombres en milliers, centaines, dizaines et unités.",
     "skill": "composer-decomposer",
     "skillName": "Composer et décomposer les nombres",
@@ -1823,19 +1823,21 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/jeux/cartons-montessori-ce2/apercu.webp",
-    "imageAlt": "Quatre cartons Montessori lumineux : 4 000 + 500 + 80 + 8 devant la Terre et Saturne.",
-    "pdfUrl": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-    "pdfLabel": "4 fiches élèves + corrigé (PDF)",
+    "thumb": "/jeux/cartons-montessori-ce2/rapa-nui-ce2.webp",
+    "imageAlt": "Cinq moaï éveillés et quatre plaques pour décomposer 4 357 en 4 000 + 300 + 50 + 7.",
+    "pdfUrl": "/pdf/rapa-nui-ce2.pdf",
+    "pdfLabel": "7 fiches élèves et 3 pages de corrigés (PDF)",
     "playClicks": 7,
     "ficheUrl": "/fiches/les-nombres-en-orbite-cartons-montessori-ce2/",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE2_systeme_solaire_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
-        "language": "fr"
+        "url": "/pdf/rapa-nui-ce2.pdf",
+        "label": "7 fiches élèves et 3 pages de corrigés (PDF)",
+        "language": "fr",
+        "level": "CE2"
       }
-    ]
+    ],
+    "screenshotUrl": "/jeux/cartons-montessori-ce2/rapa-nui-ce2.webp"
   },
   {
     "id": "cartons-montessori-cp",
