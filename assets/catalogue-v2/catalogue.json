@@ -1,5 +1,42 @@
 [
   {
+    "id": "mission-pirates",
+    "title": "Le secret du Diamant",
+    "url": "/jeux/mission-pirates/",
+    "path": "/jeux/mission-pirates/",
+    "description": "Complète 100 additions à trous et guide ton bateau vers cinq trésors en suivant les points cardinaux.",
+    "weekly": false,
+    "new": true,
+    "category": "calculs",
+    "level": "CE1",
+    "levels": [
+      "CP",
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "skill": "calcul-mental",
+    "skillName": "Additions à trous",
+    "slug": "mission-pirates",
+    "objective": "Trouver un terme manquant dans une addition et se déplacer sur un quadrillage.",
+    "short": "Complète 100 additions à trous et guide ton bateau vers cinq trésors en suivant les points cardinaux.",
+    "thumb": "/assets/catalogue-v2/captures/secret-du-diamant.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/secret-du-diamant.webp",
+    "imageAlt": "Le secret du Diamant en pleine partie avec le bateau, les îles et le trajet doré.",
+    "playClicks": 0,
+    "ficheUrl": "/fiches/mission-pirates/",
+    "pdfUrl": "/jeux/mission-pirates/Le-secret-du-Diamant.pdf",
+    "pdfLabel": "5 missions et corrigés",
+    "pdfResources": [
+      {
+        "url": "/jeux/mission-pirates/Le-secret-du-Diamant.pdf",
+        "label": "5 missions et corrigés",
+        "language": "fr"
+      }
+    ]
+  },
+  {
     "id": "lucius-chiffres-romains",
     "slug": "lucius-chiffres-romains",
     "title": "Lucius mène l’enquête",
