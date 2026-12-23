@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if (language === 'fr' && id === 'tresor-barbe-noire-cm1') return '/jeux/tresor-barbe-noire-cm1/';
   if (language === 'fr' && id === 'tresor-barbe-noire-ce2') return '/jeux/tresor-barbe-noire-ce2/';
   if (language === 'fr' && id === 'tresor-barbe-noire-cp') return '/jeux/tresor-barbe-noire-cp/';
   if ((language === 'en' && id === 'en-1') || (hasMathsOnly && id === 'jeu-15')) return ({"en":"/en/games/complements1_a_10/?v=hibiscus","es":"/es/games/complements-a-10-le-defi-de-laraignee/?v=hibiscus","zh":"/zh/games/complements-a-10-le-defi-de-laraignee/?v=hibiscus"})[language];
