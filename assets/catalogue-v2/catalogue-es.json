@@ -1664,10 +1664,10 @@
   {
     "id": "cartons-montessori-ce1",
     "sourceId": "cartons-montessori-ce1",
-    "title": "La magia de los números — 2.º de Primaria",
-    "url": "/es/games/cartons-montessori-ce1/",
-    "path": "/es/games/cartons-montessori-ce1/",
-    "description": "Compón y descompón números hasta 999 con tarjetas de centenas, decenas y unidades.",
+    "title": "El misterio de la pirámide de Keops",
+    "url": "/es/games/cartons-montessori-ce1/?v=khufu-2312",
+    "path": "/es/games/cartons-montessori-ce1/?v=khufu-2312",
+    "description": "Forma y descompón números hasta 999. Superpón las piedras e ilumina diez escarabajos para abrir la pirámide de Keops.",
     "group": "numeration",
     "skill": "composer-decomposer",
     "skillName": "Numeración",
@@ -1679,19 +1679,24 @@
     "groupName": "Numeración",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/la-magia-de-los-numeros-segundo-primaria.webp",
-    "imageAlt": "Juego educativo: La magia de los números — CE1 — Compón y descompón números hasta 999 con tarjetas de centenas, decenas y unidades.",
+    "thumb": "/es/games/cartons-montessori-ce1/part.webp",
+    "imageAlt": "Cinco escarabajos iluminados y el número 354 descompuesto en 300, 50 y 4.",
     "playClicks": 4,
-    "short": "Compón y descompón números hasta 999 con tarjetas de centenas, decenas y unidades.",
+    "short": "Forma y descompón números hasta 999. Superpón las piedras e ilumina diez escarabajos para abrir la pirámide de Keops.",
     "contentLanguage": "es",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf",
-        "label": "4 fichas con soluciones (en francés)",
-        "language": "fr"
+        "label": "5 fichas con soluciones (PDF)",
+        "url": "/es/games/cartons-montessori-ce1/exercises.pdf",
+        "language": "es",
+        "level": "CE1"
       }
     ],
-    "ficheUrl": "/es/fiches/la-magie-des-nombres-cartons-montessori/"
+    "ficheUrl": "/es/fiches/la-magie-des-nombres-cartons-montessori/",
+    "objective": "Identificar el valor de cada cifra en números hasta 999.",
+    "screenshotUrl": "/es/games/cartons-montessori-ce1/part.webp",
+    "pdfUrl": "/es/games/cartons-montessori-ce1/exercises.pdf",
+    "pdfLabel": "5 fichas con soluciones (PDF)"
   },
   {
     "id": "ours-de-la-banquise",

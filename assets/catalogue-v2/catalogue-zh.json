@@ -1381,10 +1381,10 @@
   {
     "id": "cartons-montessori-ce1",
     "sourceId": "cartons-montessori-ce1",
-    "title": "数字的魔法 — 二年级",
-    "url": "/zh/games/cartons-montessori-ce1/",
-    "path": "/zh/games/cartons-montessori-ce1/",
-    "description": "用数字卡片组合和拆分1000以内的数。",
+    "title": "胡夫金字塔之谜",
+    "url": "/zh/games/cartons-montessori-ce1/?v=khufu-2312",
+    "path": "/zh/games/cartons-montessori-ce1/?v=khufu-2312",
+    "description": "用石板练习999以内数的组成与分解。点亮十只圣甲虫，打开胡夫金字塔！",
     "skill": "composer-decomposer",
     "skillName": "数与数位",
     "levels": [
@@ -1396,19 +1396,24 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/zh/%E6%95%B0%E5%AD%97%E7%9A%84%E9%AD%94%E6%B3%95-%E4%BA%8C%E5%B9%B4%E7%BA%A7.webp",
-    "imageAlt": "学习游戏：数字的魔法 — 二年级 — 用数字卡片组合和拆分1000以内的数。",
+    "thumb": "/zh/games/cartons-montessori-ce1/part.webp",
+    "imageAlt": "五只圣甲虫已点亮，三块石板把354拆成300、50和4。",
     "playClicks": 4,
-    "short": "用数字卡片组合和拆分1000以内的数。",
+    "short": "用石板练习999以内数的组成与分解。点亮十只圣甲虫，打开胡夫金字塔！",
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
-        "language": "fr"
+        "label": "5张练习单及参考答案（PDF）",
+        "url": "/zh/games/cartons-montessori-ce1/exercises.pdf",
+        "language": "zh",
+        "level": "CE1"
       }
     ],
-    "ficheUrl": "/zh/fiches/la-magie-des-nombres-cartons-montessori/"
+    "ficheUrl": "/zh/fiches/la-magie-des-nombres-cartons-montessori/",
+    "objective": "理解999以内各数位上数字的含义。",
+    "screenshotUrl": "/zh/games/cartons-montessori-ce1/part.webp",
+    "pdfUrl": "/zh/games/cartons-montessori-ce1/exercises.pdf",
+    "pdfLabel": "5张练习单及参考答案（PDF）"
   },
   {
     "id": "ours-de-la-banquise",
