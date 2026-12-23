@@ -1876,11 +1876,11 @@
   {
     "id": "cartons-montessori-ce1",
     "slug": "cartons-montessori-ce1",
-    "title": "La magie des nombres — Cartons Montessori",
-    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce1/",
-    "path": "/jeux/cartons-montessori-ce1/",
-    "description": "Décompose et recompose les nombres de 10 à 999 avec les cartons Montessori fléchés. Observe les cartons se séparer ou se superposer dans un laboratoire spatial lumineux.",
-    "short": "Décompose et recompose les nombres avec des cartons Montessori animés.",
+    "title": "Le mystère de la pyramide de Khéops",
+    "url": "https://bleja972.github.io/jeux/cartons-montessori-ce1/?v=kheops-2312",
+    "path": "/jeux/cartons-montessori-ce1/?v=kheops-2312",
+    "description": "Au CE1, compose et décompose les nombres jusqu’à 999 avec les plaques de Khéops. Cinq niveaux et dix défis pour découvrir le trésor de la pyramide.",
+    "short": "Superpose les plaques de pierre et décompose les nombres jusqu’à 999. Gagne dix scarabées pour ouvrir la pyramide !",
     "objective": "Comprendre la valeur de chaque chiffre et décomposer un nombre en centaines, dizaines et unités.",
     "skill": "composer-decomposer",
     "skillName": "Composer et décomposer les nombres",
@@ -1894,19 +1894,21 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/jeux/cartons-montessori-ce1/apercu.webp",
-    "imageAlt": "Cartons Montessori lumineux montrant 400 + 50 + 1 dans un laboratoire spatial.",
-    "pdfUrl": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf",
-    "pdfLabel": "4 fiches élèves + corrigé (PDF)",
+    "thumb": "/jeux/cartons-montessori-ce1/apercu.webp?v=kheops-2312",
+    "imageAlt": "Devant la pyramide de Khéops, les plaques 300, 50 et 4 décomposent 354. Cinq scarabées sont allumés.",
+    "pdfUrl": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf?v=kheops-2312",
+    "pdfLabel": "5 fiches élèves et 2 pages de corrigés (PDF)",
     "playClicks": 7,
     "ficheUrl": "/fiches/la-magie-des-nombres-cartons-montessori/",
     "pdfResources": [
       {
-        "url": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf",
-        "label": "4 fiches élèves + corrigé (PDF)",
-        "language": "fr"
+        "url": "/pdf/Cartons_Montessori_CE1_exercices_et_correction.pdf?v=kheops-2312",
+        "label": "5 fiches élèves et 2 pages de corrigés (PDF)",
+        "language": "fr",
+        "level": "CE1"
       }
-    ]
+    ],
+    "screenshotUrl": "/jeux/cartons-montessori-ce1/apercu.webp?v=kheops-2312"
   },
   {
     "id": "genre-des-noms-ce1",
