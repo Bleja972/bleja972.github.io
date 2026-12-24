@@ -746,3 +746,14 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (min-width:1024px) { .level-grid:has(.level-button--all-ages) { grid-template-columns:repeat(4,minmax(0,1fr)) minmax(170px,1.15fr); } }
 @media (max-width:1023px) { .level-button--all-ages { grid-column:1/-1; } }
 @media (max-width:760px) { .level-button--all-ages { grid-template-columns:31px minmax(0,1fr); } }
+
+/* Liens PDF secondaires */
+body :is(.card-actions,.rank-card,.game-card) a:is(.card-pdf,.rank-pdf,.pdf,[data-kind="pdf"],[href*=".pdf" i]),body a:is(.card-pdf,.rank-pdf){
+ background:transparent!important;color:#c4d2df!important;border:1px solid #66788a!important;
+ box-shadow:none!important;text-shadow:none!important;border-radius:8px!important;
+ font-weight:600!important;min-height:38px;white-space:normal!important;line-height:1.3;
+}
+body :is(.card-actions,.rank-card,.game-card) a:is(.card-pdf,.rank-pdf,.pdf,[data-kind="pdf"],[href*=".pdf" i]):is(:hover,:focus-visible),body a:is(.card-pdf,.rank-pdf):is(:hover,:focus-visible){
+ background:rgba(134,191,224,.1)!important;border-color:#94d8ed!important;color:#fff!important
+}
+body a:is(.card-pdf,.rank-pdf,[href*=".pdf" i]):focus-visible{outline:2px solid #94d8ed!important;outline-offset:3px}
