@@ -530,6 +530,80 @@
     ]
   },
   {
+    "id": "zh-le-billard-ce2",
+    "slug": "le-billard-ce2",
+    "title": "台球冠军挑战赛 – 三年级",
+    "url": "/le-billard-ce2-zh.html",
+    "path": "/le-billard-ce2-zh.html",
+    "description": "通过至少三步运算得到不超过 500 的目标数。 六个级别，三种模式，练习 1 到 10 的乘法表和整除运算。",
+    "short": "通过至少三步运算得到不超过 500 的目标数。",
+    "objective": "通过至少三步运算得到不超过 500 的目标数。",
+    "skill": "calcul-mental",
+    "skillName": "心算",
+    "group": "mental",
+    "groupName": "心算",
+    "level": "CE2",
+    "levels": [
+      "CE2"
+    ],
+    "subject": "Mathématiques",
+    "contentLanguage": "zh",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/zh/fiches/le-billard-ce2/",
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-ce2-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-ce2-zh.webp",
+    "imageAlt": "台球冠军挑战赛 · 三年级 · 红色台球桌上的数字球、目标数和正在进行的计算",
+    "pdfUrl": "/pdf/billard-champions-ce2-zh.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/billard-champions-ce2-zh.pdf",
+        "label": "30 道挑战题及参考答案",
+        "language": "zh"
+      }
+    ],
+    "category": "calcul-mental-ce2"
+  },
+  {
+    "id": "zh-le-billard-cm1",
+    "slug": "le-billard-cm1",
+    "title": "台球冠军挑战赛 – 四年级",
+    "url": "/le-billard-cm1-zh.html",
+    "path": "/le-billard-cm1-zh.html",
+    "description": "通过至少三步运算得到不超过 500 的目标数。 六个级别，三种模式，练习 1 到 10 的乘法表和整除运算。",
+    "short": "通过至少三步运算得到不超过 500 的目标数。",
+    "objective": "通过至少三步运算得到不超过 500 的目标数。",
+    "skill": "calcul-mental",
+    "skillName": "心算",
+    "group": "mental",
+    "groupName": "心算",
+    "level": "CM1",
+    "levels": [
+      "CM1"
+    ],
+    "subject": "Mathématiques",
+    "contentLanguage": "zh",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/zh/fiches/le-billard-cm1/",
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-cm1-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-cm1-zh.webp",
+    "imageAlt": "台球冠军挑战赛 · 四年级 · 红色台球桌上的数字球、目标数和正在进行的计算",
+    "pdfUrl": "/pdf/billard-champions-cm1-zh.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/billard-champions-cm1-zh.pdf",
+        "label": "30 道挑战题及参考答案",
+        "language": "zh"
+      }
+    ],
+    "category": "calcul-mental-cm1"
+  },
+  {
     "id": "zh-mission-solides-3d-ce1",
     "sourceId": "jeu-96",
     "title": "达·芬奇的工坊 · 二、三年级",
