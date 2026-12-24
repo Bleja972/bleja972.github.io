@@ -2542,9 +2542,9 @@
   },
   {
     "id": "en-23",
-    "title": "The Valley of Halves",
+    "title": "Dinosaur Egg Valley",
     "url": "/en/games/vallee-des-moities/",
-    "description": "Find halves and free the bubbles.",
+    "description": "Find doubles and halves to hatch 10 eggs and discover six dinosaurs.",
     "levels": [
       "CE1",
       "CE2"
@@ -2554,25 +2554,26 @@
     "group": "mental",
     "groupName": "Mental maths",
     "skill": "mental",
-    "skillName": "Mental maths",
-    "objective": "Find halves and free the bubbles.",
+    "skillName": "Doubles and halves",
+    "objective": "Double numbers from 1 to 100 and halve even numbers from 2 to 200.",
     "weekly": true,
     "new": true,
-    "thumb": "/assets/seo-images/en/the-valley-of-halves-grade-2-grade-3-gameplay-gameplay-gameplay.webp",
-    "imageAlt": "The Valley of Halves — Mental maths game in progress",
+    "thumb": "/assets/catalogue-v2/captures/oeufs-ce1-en.webp",
+    "imageAlt": "Dinosaur Egg Valley — a Stegosaurus hatches",
     "sourceId": "jeu-84",
     "contentLanguage": "en",
-    "screenshotUrl": "/assets/seo-images/en/the-valley-of-halves-grade-2-grade-3-gameplay-gameplay-gameplay.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/oeufs-ce1-en.webp",
     "pdfUrl": "/pdf/vallee-des-moities-exercices-4-pages-en.pdf",
     "pdfLabel": "Printable PDF",
     "pdfResources": [
       {
         "url": "/pdf/vallee-des-moities-exercices-4-pages-en.pdf",
-        "label": "Printable PDF",
+        "label": "Doubles and halves",
         "language": "en"
       }
     ],
-    "ficheUrl": "/en/fiches/la-vallee-des-moities/"
+    "ficheUrl": "/en/fiches/la-vallee-des-moities/",
+    "short": "Find doubles and halves to hatch 10 eggs and discover six dinosaurs."
   },
   {
     "id": "en-24",

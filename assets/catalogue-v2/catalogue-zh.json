@@ -2303,10 +2303,10 @@
   },
   {
     "id": "jeu-84",
-    "title": "一半的山谷",
+    "title": "恐龙蛋谷",
     "url": "/zh/games/vallee-des-moities/?v=20261028-zh-motion",
     "path": "/zh/games/vallee-des-moities/?v=20261028-zh-motion",
-    "description": "计算偶数的一半，在奇幻山谷中释放发光的泡泡。",
+    "description": "练习求两倍和一半，孵出10只小恐龙，认识6种恐龙。",
     "weekly": true,
     "new": true,
     "category": "calcul",
@@ -2319,12 +2319,12 @@
     "group": "mental",
     "groupName": "口算",
     "skill": "moities-pairs-4-200",
-    "skillName": "减半",
+    "skillName": "两倍与一半",
     "slug": "vallee-des-moities",
-    "objective": "计算偶数的半数,从4到50,从100到200。",
-    "short": "计算偶数的一半，在奇幻山谷中释放发光的泡泡。",
-    "thumb": "/assets/seo-images/zh/%E4%B8%80%E5%8D%8A%E7%9A%84%E5%B1%B1%E8%B0%B7-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7.webp",
-    "imageAlt": "学习游戏：一半的山谷 — 计算偶数的一半，在奇幻山谷中释放发光的泡泡。",
+    "objective": "求1至100各数的两倍和2至200偶数的一半。",
+    "short": "练习求两倍和一半，孵出10只小恐龙，认识6种恐龙。",
+    "thumb": "/assets/catalogue-v2/captures/oeufs-ce1-zh.webp",
+    "imageAlt": "恐龙蛋谷 — 小剑龙出壳",
     "sourceId": "jeu-84",
     "playClicks": 4,
     "contentLanguage": "zh",
@@ -2333,11 +2333,12 @@
     "pdfResources": [
       {
         "url": "/pdf/vallee-des-moities-exercices-4-pages-zh.pdf",
-        "label": "打印练习 PDF",
+        "label": "两倍与一半",
         "language": "zh"
       }
     ],
-    "ficheUrl": "/zh/fiches/la-vallee-des-moities/"
+    "ficheUrl": "/zh/fiches/la-vallee-des-moities/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/oeufs-ce1-zh.webp"
   },
   {
     "id": "jeu-83",

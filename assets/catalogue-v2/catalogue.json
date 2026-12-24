@@ -3013,10 +3013,10 @@
   },
   {
     "id": "jeu-84",
-    "title": "La vallée des moitiés — Moitiés",
+    "title": "La vallée des œufs de dinosaures",
     "url": "https://bleja972.github.io/jeux/vallee-des-moities/",
     "path": "/jeux/vallee-des-moities/",
-    "description": "Trouve les moitiés des nombres pairs de 4 à 10, de 10 à 20, de 20 à 50 et de 100 à 200. Des bulles sortent d’un chaudron fluorescent dans une vallée elfique.",
+    "description": "Calcule des doubles et des moitiés pour faire éclore 10 œufs et découvrir six dinosaures.",
     "weekly": false,
     "new": true,
     "category": "calcul",
@@ -3030,12 +3030,12 @@
     "group": "mental",
     "groupName": "Calcul mental",
     "skill": "moities-pairs-4-200",
-    "skillName": "Calculer des moitiés",
+    "skillName": "Doubles et moitiés",
     "slug": "vallee-des-moities",
-    "objective": "Calculer les moitiés des nombres pairs de 4 à 50 et de 100 à 200.",
-    "short": "Quatre niveaux de moitiés, uniquement des nombres pairs, des bulles qui accélèrent et une musique féerique. Au CP : choisir les niveaux 1 à 3 (nombres pairs de 4 à 50).",
-    "thumb": "/assets/catalogue-v2/captures/vallee-des-moities-en-partie.webp",
-    "imageAlt": "La vallée des moitiés : calcul et score en cours de partie.",
+    "objective": "Calculer le double des nombres de 1 à 100 et la moitié des nombres pairs de 2 à 200.",
+    "short": "Calcule des doubles et des moitiés pour faire éclore 10 œufs et découvrir six dinosaures.",
+    "thumb": "/assets/catalogue-v2/captures/oeufs-ce1-fr.webp",
+    "imageAlt": "La vallée des œufs de dinosaures — éclosion du stégosaure",
     "playClicks": 6,
     "ficheUrl": "/fiches/la-vallee-des-moities/",
     "pdfUrl": "/vallee-des-moities-exercices-4-pages.pdf",
@@ -3043,11 +3043,11 @@
     "pdfResources": [
       {
         "url": "/vallee-des-moities-exercices-4-pages.pdf",
-        "label": "Exercices sur les moitiés",
+        "label": "Doubles et moitiés",
         "language": "fr"
       }
     ],
-    "screenshotUrl": "/assets/catalogue-v2/captures/vallee-des-moities-en-partie.webp"
+    "screenshotUrl": "/assets/catalogue-v2/captures/oeufs-ce1-fr.webp"
   },
   {
     "id": "jeu-83",

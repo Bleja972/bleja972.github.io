@@ -2582,10 +2582,10 @@
   },
   {
     "id": "jeu-84",
-    "title": "El valle de las mitades",
+    "title": "El valle de los huevos de dinosaurio",
     "url": "/es/games/vallee-des-moities/?v=es-repair-3",
     "path": "/es/games/vallee-des-moities/?v=es-repair-3",
-    "description": "Encuentra la mitad de números pares y libera burbujas luminosas en un valle fantástico.",
+    "description": "Calcula dobles y mitades para que nazcan 10 crías y descubre seis dinosaurios.",
     "weekly": true,
     "new": true,
     "category": "calcul",
@@ -2598,12 +2598,12 @@
     "group": "mental",
     "groupName": "Cálculo mental",
     "skill": "moities-pairs-4-200",
-    "skillName": "Calcular mitades",
+    "skillName": "Dobles y mitades",
     "slug": "vallee-des-moities",
-    "objective": "Calcular las mitades de los números pares de 4 a 50 y de 100 a 200.",
-    "short": "Encuentra la mitad de números pares y libera burbujas luminosas en un valle fantástico.",
-    "thumb": "/assets/seo-images/es/el-valle-de-las-mitades-segundo-primaria-tercero-primaria.webp",
-    "imageAlt": "Juego educativo: El valle de las mitades — Encuentra la mitad de números pares y libera burbujas luminosas en un valle fantástico.",
+    "objective": "Calcular el doble de los números del 1 al 100 y la mitad de los números pares del 2 al 200.",
+    "short": "Calcula dobles y mitades para que nazcan 10 crías y descubre seis dinosaurios.",
+    "thumb": "/assets/catalogue-v2/captures/oeufs-ce1-es.webp",
+    "imageAlt": "El valle de los huevos de dinosaurio — nace un estegosaurio",
     "sourceId": "jeu-84",
     "playClicks": 4,
     "contentLanguage": "es",
@@ -2612,11 +2612,12 @@
     "pdfResources": [
       {
         "url": "/pdf/vallee-des-moities-exercices-4-pages-es.pdf",
-        "label": "PDF para imprimir",
+        "label": "Dobles y mitades",
         "language": "es"
       }
     ],
-    "ficheUrl": "/es/fiches/la-vallee-des-moities/"
+    "ficheUrl": "/es/fiches/la-vallee-des-moities/",
+    "screenshotUrl": "/assets/catalogue-v2/captures/oeufs-ce1-es.webp"
   },
   {
     "id": "jeu-83",
