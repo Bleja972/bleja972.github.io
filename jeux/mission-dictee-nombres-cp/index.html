@@ -20,7 +20,36 @@ dialog{background:#21242d;color:white;border:1px solid #737985;border-radius:21p
 @media(max-width:550px){#sky{height:22vh}#photo{background-position:center 55%}header{justify-content:center;gap:8px}h1{display:flex;align-items:center;gap:.5em}h1 small{order:3;letter-spacing:.05em;margin:0}#robot{height:40%}#score{display:block;margin:0}#radio #step{font-size:12px}.pieces img.ghost{height:50%}#note{max-width:48%}}
 @media(orientation:landscape) and (max-height:680px){body{font-size:12px}#sky{height:24vh;min-height:92px}header{padding:4px 2%}h1{font-size:21px}h1 small{font-size:9px}#radio{padding:4px 2%}#work{padding:6px 2%}article,aside{padding:6px;gap:5px}.pieces{min-height:17vh}#digits{min-height:30px;font-size:22px}#pad button{min-height:26px;font-size:16px}#pad{gap:4px}#check{padding:5px}.col{padding:4px}footer button,nav button,nav select{padding:5px}#robot{height:48%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-nav a{font:bold .92em Arial;text-decoration:none;color:white;background:#202632df;border:1px solid #838894;border-radius:10px;padding:.7em}nav a:first-child{font-size:1.35em;padding:.35em .52em}@media(max-width:550px){nav{gap:4px}nav button,nav select,nav a,nav a:first-child{font-size:11px;padding:6px 4px}}@media(orientation:landscape) and (max-height:680px){nav a{padding:5px}}</style>
+nav a{font:bold .92em Arial;text-decoration:none;color:white;background:#202632df;border:1px solid #838894;border-radius:10px;padding:.7em}nav a:first-child{font-size:1.35em;padding:.35em .52em}@media(max-width:550px){nav{gap:4px}nav button,nav select,nav a,nav a:first-child{font-size:11px;padding:6px 4px}}@media(orientation:landscape) and (max-height:680px){nav a{padding:5px}}:root{--surface:url("regolithe.webp")}
+article,aside,dialog,#radio,.col,#digits,.decimal{
+ background-color:#202126;
+ background-image:linear-gradient(120deg,var(--shade1,#191b22a8),var(--shade2,#121318b8)),var(--surface);
+ background-size:cover,cover;background-position:center,var(--zone,center);
+ border-color:#84868b;
+}
+article,aside,dialog{box-shadow:inset 0 2px 2px #fff5,inset 0 -3px 4px #000b,0 6px 12px #0006;text-shadow:0 1px 3px #000}
+aside{--zone:80% 75%}
+#radio{--shade1:#141418c9;--shade2:#171719ba;background-size:cover,530px auto;text-shadow:0 1px 3px black}
+.col,#digits,.decimal{--shade1:#09090eb8;--shade2:#05060ac9;box-shadow:inset 0 4px 13px #000c,0 1px 0 #ffffff66}
+.col:nth-child(1){--zone:5% 50%}.col:nth-child(2){--zone:52% 50%}.col:nth-child(3){--zone:98% 50%}
+.pieces{background:transparent}.pieces img{filter:drop-shadow(0 2px 2px black)}.pieces img.ghost{filter:grayscale(.4);opacity:.55}.pieces span,.col small,footer span{color:#f5f5f6}
+#digits{--zone:50% 74%;text-shadow:0 2px 4px #000}
+button,select,nav a,#listen,#check,#check.go,.ops button:last-child,.hot{
+ --top:#2829316e;--bottom:#15161ad1;
+ background-image:linear-gradient(178deg,var(--top),var(--bottom)),var(--surface);
+ background-size:cover,155% auto;background-position:center,var(--spot,42% 34%);
+ background-color:#303136;color:#fff;text-shadow:0 2px 3px #000,0 0 5px #000a;
+ border:1px solid #aaacb2;box-shadow:inset 0 2px 1px #fff6,inset 0 -2px 2px #0008,0 3px 0 #090a0d,0 5px 7px #0004
+}
+button:nth-child(2n),nav a:first-child{--spot:100% 83%}
+button:nth-child(3n),select{--spot:6% 6%}
+button:nth-child(5n){--spot:31% 57%}
+button:nth-child(7n){--spot:0% 95%}
+#listen,#check,.hot,.ops button:last-child,#check.go{--top:#ffc0718c;--bottom:#d57623b3;color:#170e06;text-shadow:0 1px 2px #fff9;border-color:#ffc17e;background-color:#ee973e;background-blend-mode:normal,luminosity}
+.ops button:last-child,#check.go{--top:color-mix(in srgb,var(--t,#92f0ca) 66%,transparent);--bottom:color-mix(in srgb,var(--t,#92f0ca) 76%,transparent);border-color:var(--t,#92f0ca)}
+button:disabled{opacity:.64}button:active{box-shadow:inset 0 2px 6px #000b}
+#check.go{background-color:#92f0ca}
+</style>
 <main><div id="sky"><div id="photo"></div><header><h1><small>CP &nbsp; / &nbsp; Dictée des nombres</small>Mission <em>Lune</em></h1><nav><a href="/catalogue/?niveau=CP#catalogue" aria-label="Accueil">⌂</a><a href="/pdf/Mission-Lune-CP.pdf" target="_blank" rel="noopener">PDF</a><select id="level" aria-label="Nombres à dicter"><option value="19">10 à 19</option><option value="39">10 à 39</option><option value="59">10 à 59</option><option value="79">10 à 79</option><option value="100" selected>10 à 100</option><option value="0">60 à 99</option></select><select id="mode" aria-label="Mode de jeu"><option>Avec matériel</option><option>Dictée seule</option></select><button id="restart" aria-label="Recommencer" title="Recommencer">↻</button><button id="full" aria-label="Plein écran" title="Plein écran">⛶</button></nav></header><div id="robot"></div><div id="track"></div></div>
 <div class="row" id="radio"><button id="listen"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm13-1a6 6 0 0 1 0 8l-1-2a3.5 3.5 0 0 0 0-4zm3-4a11 11 0 0 1 0 16l-1.4-1.7a9 9 0 0 0 0-12.6z"/></svg><span>Écouter</span></button><div id="msg" role="status"></div><div id="step"></div></div>
 <div id="work"><article><h2><b>1</b> Construis le nombre<button id="clear">Effacer</button></h2><div id="cols"></div><footer><button id="undo">↶ Annuler</button><span id="note">Utilise les touches + et −.</span><button id="help">Indice</button></footer></article><aside><h2><b id="stage">2</b> Écris le nombre</h2><div id="digits" role="status" aria-label="Nombre écrit"></div><div id="pad"></div><button id="check" class="hot">Vérifier</button></aside></div></main>
