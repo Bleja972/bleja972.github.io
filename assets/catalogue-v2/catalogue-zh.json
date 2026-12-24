@@ -489,11 +489,11 @@
     "id": "le-compte-est-bon-ce2",
     "sourceId": "le-compte-est-bon-ce2",
     "slug": "le-compte-est-bon-ce2",
-    "title": "数字挑战 — 三年级",
+    "title": "神奇计算机工坊 — 三年级",
     "url": "/zh/games/le-compte-est-bon-ce2/",
     "path": "/zh/games/le-compte-est-bon-ce2/",
-    "description": "使用给出的数字和运算达到目标数。",
-    "short": "20个挑战 · 每关3分钟",
+    "description": "选两个圆片和一个运算符号，用算出的结果继续计算，至少用三步算出目标数。大师级至少需要四步。",
+    "short": "数字挑战 · 80道题 · 4个难度等级",
     "levels": [
       "CE2"
     ],
@@ -505,18 +505,30 @@
     "skillName": "口算",
     "new": true,
     "contentLanguage": "zh",
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce2-zh.webp",
-    "imageAlt": "数字挑战 — 三年级"
+    "thumb": "/zh/games/le-compte-est-bon-ce2/Machine-CE2-zh.webp",
+    "imageAlt": "达·芬奇工坊，最后一步 · 320 − 15 = 305",
+    "objective": "选两个圆片和一个运算符号，用算出的结果继续计算，至少用三步算出目标数。大师级至少需要四步。",
+    "screenshotUrl": "/zh/games/le-compte-est-bon-ce2/Machine-CE2-zh.webp",
+    "pdfUrl": "/zh/games/le-compte-est-bon-ce2/Machine-CE2-zh.pdf",
+    "pdfLabel": "80道练习及参考答案",
+    "pdfResources": [
+      {
+        "url": "/zh/games/le-compte-est-bon-ce2/Machine-CE2-zh.pdf",
+        "label": "80道练习及参考答案",
+        "language": "zh"
+      }
+    ],
+    "ficheUrl": "/zh/fiches/le-compte-est-bon-ce2/"
   },
   {
     "id": "le-compte-est-bon-ce1",
     "sourceId": "le-compte-est-bon-ce1",
     "slug": "le-compte-est-bon-ce1",
-    "title": "数字挑战 — 二年级",
+    "title": "神奇计算机工坊 — 二年级",
     "url": "/zh/games/le-compte-est-bon-ce1/",
     "path": "/zh/games/le-compte-est-bon-ce1/",
-    "description": "使用给出的数字和运算达到目标数。",
-    "short": "20个挑战 · 每关3分钟",
+    "description": "选两个圆片和一个运算符号，用算出的结果继续计算，至少用三步算出目标数。大师级至少需要四步。",
+    "short": "数字挑战 · 80道题 · 4个难度等级",
     "levels": [
       "CE1"
     ],
@@ -528,8 +540,20 @@
     "skillName": "口算",
     "new": true,
     "contentLanguage": "zh",
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce1-zh.webp",
-    "imageAlt": "数字挑战 — 二年级"
+    "thumb": "/zh/games/le-compte-est-bon-ce1/Machine-CE1-zh.webp",
+    "imageAlt": "达·芬奇工坊，最后一步 · 35 + 32 = 67",
+    "objective": "选两个圆片和一个运算符号，用算出的结果继续计算，至少用三步算出目标数。大师级至少需要四步。",
+    "screenshotUrl": "/zh/games/le-compte-est-bon-ce1/Machine-CE1-zh.webp",
+    "pdfUrl": "/zh/games/le-compte-est-bon-ce1/Machine-CE1-zh.pdf",
+    "pdfLabel": "80道练习及参考答案",
+    "pdfResources": [
+      {
+        "url": "/zh/games/le-compte-est-bon-ce1/Machine-CE1-zh.pdf",
+        "label": "80道练习及参考答案",
+        "language": "zh"
+      }
+    ],
+    "ficheUrl": "/zh/fiches/le-compte-est-bon-ce1/"
   },
   {
     "id": "grille-mystere-ce1",

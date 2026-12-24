@@ -767,12 +767,12 @@
     "id": "le-compte-est-bon-ce2",
     "sourceId": "le-compte-est-bon-ce2",
     "slug": "le-compte-est-bon-ce2",
-    "title": "Las Cifras — 3.º de Primaria",
+    "title": "La máquina extraordinaria — 3.º de Primaria",
     "url": "/es/games/le-compte-est-bon-ce2/",
     "path": "/es/games/le-compte-est-bon-ce2/",
-    "description": "Alcanza el número objetivo con los números y las operaciones disponibles.",
-    "short": "20 retos · 3 minutos por reto",
-    "objective": "Alcanza el número objetivo con los números y las operaciones disponibles.",
+    "description": "Elige dos discos y un signo. Usa el resultado como un nuevo disco para alcanzar la meta en tres pasos o más. En el nivel Maestro necesitas al menos cuatro.",
+    "short": "Las cifras · 80 retos · 4 niveles",
+    "objective": "Elige dos discos y un signo. Usa el resultado como un nuevo disco para alcanzar la meta en tres pasos o más. En el nivel Maestro necesitas al menos cuatro.",
     "levels": [
       "CE2"
     ],
@@ -785,19 +785,30 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce2-es.webp",
-    "imageAlt": "Las Cifras — 3.º de Primaria"
+    "thumb": "/es/games/le-compte-est-bon-ce2/Machine-CE2-es.webp",
+    "imageAlt": "Taller de Leonardo antes del último paso · 320 − 15 = 305",
+    "screenshotUrl": "/es/games/le-compte-est-bon-ce2/Machine-CE2-es.webp",
+    "pdfUrl": "/es/games/le-compte-est-bon-ce2/Machine-CE2-es.pdf",
+    "pdfLabel": "80 retos con soluciones",
+    "pdfResources": [
+      {
+        "url": "/es/games/le-compte-est-bon-ce2/Machine-CE2-es.pdf",
+        "label": "80 retos con soluciones",
+        "language": "es"
+      }
+    ],
+    "ficheUrl": "/es/fiches/le-compte-est-bon-ce2/"
   },
   {
     "id": "le-compte-est-bon-ce1",
     "sourceId": "le-compte-est-bon-ce1",
     "slug": "le-compte-est-bon-ce1",
-    "title": "Las Cifras — 2.º de Primaria",
+    "title": "La máquina extraordinaria — 2.º de Primaria",
     "url": "/es/games/le-compte-est-bon-ce1/",
     "path": "/es/games/le-compte-est-bon-ce1/",
-    "description": "Alcanza el número objetivo con los números y las operaciones disponibles.",
-    "short": "20 retos · 3 minutos por reto",
-    "objective": "Alcanza el número objetivo con los números y las operaciones disponibles.",
+    "description": "Elige dos discos y un signo. Usa el resultado como un nuevo disco para alcanzar la meta en tres pasos o más. En el nivel Maestro necesitas al menos cuatro.",
+    "short": "Las cifras · 80 retos · 4 niveles",
+    "objective": "Elige dos discos y un signo. Usa el resultado como un nuevo disco para alcanzar la meta en tres pasos o más. En el nivel Maestro necesitas al menos cuatro.",
     "levels": [
       "CE1"
     ],
@@ -810,8 +821,19 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce1-es.webp",
-    "imageAlt": "Las Cifras — 2.º de Primaria"
+    "thumb": "/es/games/le-compte-est-bon-ce1/Machine-CE1-es.webp",
+    "imageAlt": "Taller de Leonardo antes del último paso · 35 + 32 = 67",
+    "screenshotUrl": "/es/games/le-compte-est-bon-ce1/Machine-CE1-es.webp",
+    "pdfUrl": "/es/games/le-compte-est-bon-ce1/Machine-CE1-es.pdf",
+    "pdfLabel": "80 retos con soluciones",
+    "pdfResources": [
+      {
+        "url": "/es/games/le-compte-est-bon-ce1/Machine-CE1-es.pdf",
+        "label": "80 retos con soluciones",
+        "language": "es"
+      }
+    ],
+    "ficheUrl": "/es/fiches/le-compte-est-bon-ce1/"
   },
   {
     "id": "grille-mystere-ce1",
