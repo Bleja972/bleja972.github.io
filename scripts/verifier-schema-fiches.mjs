@@ -16,7 +16,7 @@ const failures = [];
 let checked = 0;
 
 const report = (page, error) => failures.push(page + ' : ' + error);
-const validLevels = new Set(['CP', 'CE1', 'CE2', 'CM1']);
+const validLevels = new Set(['CP', 'CE1', 'CE2', 'CM1', 'CM2']);
 const asArray = value => Array.isArray(value) ? value : [value];
 
 for (const url of uniqueUrls) {
