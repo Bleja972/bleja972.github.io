@@ -1196,11 +1196,11 @@
   {
     "id": "mission-dictee-nombres-ce2",
     "slug": "mission-dictee-nombres-ce2",
-    "title": "Mission Dictée des nombres — CE2",
+    "title": "Mission Lune — CE2",
     "url": "/jeux/mission-dictee-nombres-ce2/",
     "path": "/jeux/mission-dictee-nombres-ce2/",
-    "description": "Écoute 15 nombres à quatre chiffres, construis-les avec les milliers, centaines, dizaines et unités, puis écris-les en chiffres.",
-    "short": "Écoute 15 nombres à quatre chiffres, construis-les avec les milliers, centaines, dizaines et unités, puis écris-les en chiffres.",
+    "description": "Mission Lune CE2 propose des dictées de nombres de 1 000 à 9 999, avec ou sans matériel, et des exercices de lecture du matériel rangé ou mélangé. PDF corrigé inclus.",
+    "short": "Guide le robot jusqu’à la base lunaire en écrivant les nombres de 1 000 à 9 999 dictés ou représentés avec du matériel.",
     "objective": "Écouter, composer et écrire les nombres de 1 000 à 9 999.",
     "skill": "nombres",
     "skillName": "Composer et écrire les nombres",
@@ -1215,19 +1215,28 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp",
-    "imageAlt": "Mission Dictée des nombres — CE2 — Exercice en cours",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce2-mission-dictee-nombres-ce2-en-partie.webp",
-    "ficheUrl": "/fiches/mission-dictee-nombres-ce2/"
+    "thumb": "/assets/catalogue-v2/captures/Mission-Lune-CE2.webp",
+    "imageAlt": "Mission Lune CE2 à l’étape 7 avec le matériel représentant 4 168.",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Mission-Lune-CE2.webp",
+    "ficheUrl": "/fiches/mission-dictee-nombres-ce2/",
+    "pdfUrl": "/pdf/Mission-Lune-CE2.pdf",
+    "pdfLabel": "Mission Lune CE2 · Dictées, matériel et corrigés",
+    "pdfResources": [
+      {
+        "url": "/pdf/Mission-Lune-CE2.pdf",
+        "label": "Mission Lune CE2 · Dictées, matériel et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-dictee-nombres-ce1",
     "slug": "mission-dictee-nombres-ce1",
-    "title": "Mission Dictée des nombres — CE1",
-    "url": "/jouer/numeration-ce1/?jeu=mission-dictee-nombres-ce1",
+    "title": "Mission Lune — CE1",
+    "url": "/jeux/mission-dictee-nombres-ce1/",
     "path": "/jeux/mission-dictee-nombres-ce1/",
-    "description": "Trois niveaux : dictée audio avec construction du nombre, lecture du matériel rangé en centaines, dizaines et unités, puis matériel mélangé. 15 nombres de 100 à 999 par niveau.",
-    "short": "Écouter, construire et écrire les nombres ou lire le matériel rangé et mélangé.",
+    "description": "Mission Lune CE1 propose des dictées de nombres de 100 à 999, avec ou sans matériel, et des exercices de lecture du matériel rangé ou mélangé. PDF corrigé inclus.",
+    "short": "Guide le robot jusqu’à la base lunaire en écrivant les nombres de 100 à 999 dictés ou représentés avec du matériel.",
     "objective": "Composer, dénombrer et écrire les nombres de 100 à 999.",
     "skill": "nombres",
     "skillName": "Composer et écrire les nombres",
@@ -1242,10 +1251,19 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1-mission-dictee-nombres-ce1-en-partie.webp",
-    "imageAlt": "Mission Dictée des nombres — CE1 — Exercice en cours",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-ce1-mission-dictee-nombres-ce1-en-partie.webp",
-    "ficheUrl": "/fiches/mission-dictee-nombres-ce1/"
+    "thumb": "/assets/catalogue-v2/captures/Mission-Lune-CE1.webp",
+    "imageAlt": "Mission Lune CE1 à l’étape 7 avec le matériel représentant 253.",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Mission-Lune-CE1.webp",
+    "ficheUrl": "/fiches/mission-dictee-nombres-ce1/",
+    "pdfUrl": "/pdf/Mission-Lune-CE1.pdf",
+    "pdfLabel": "Mission Lune CE1 · Dictées, matériel et corrigés",
+    "pdfResources": [
+      {
+        "url": "/pdf/Mission-Lune-CE1.pdf",
+        "label": "Mission Lune CE1 · Dictées, matériel et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-tables-multiplication-ce1",
