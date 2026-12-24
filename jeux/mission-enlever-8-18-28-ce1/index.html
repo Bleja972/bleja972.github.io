@@ -1,1438 +1,250 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mission −8, −18, −28 — CE1 · Jusqu’à 999</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La chocolaterie extraordinaire · CE1 · −8, −18, −28</title><meta name="description" content="Prépare des coffrets de chocolats en six niveaux. Retire les dizaines puis ajoute 2 carrés."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/chocolaterie-soustractions-fr.webp">
 <style>
-:root {
-  --bg:#060d23;
-  --panel:#0a1932;
-  --ice:#b2f7ff;
-  --cyan:#32eaff;
-  --gold:#ffd45f;
-  --pink:#fa72bb;
-  --ok:#6bffbe;
-  --bad:#ff6888;
-  --edge:#397e9b;
-  color-scheme:dark;
-  font-family:system-ui,"Segoe UI",Arial,sans-serif;
-}
-* {
-  box-sizing:border-box;
-}
-html {
-  min-height:100%;
-  background:#030c1e;
-}
-body {
-  margin:0;
-  min-height:100vh;
-  color:#f1f9ff;
-  background:radial-gradient(ellipse 90% 80% at 50% 0%,#143662 0%,#07152f 45%,#030c1e 95%);
-  overflow-x:hidden;
-}
-button,input {
-  font:inherit;
-}
-button {
-  cursor:pointer;
-  touch-action:manipulation;
-}
-button:focus-visible,input:focus-visible {
-  outline:3px solid #fff69f;
-  outline-offset:4px;
-}
-button:disabled {
-  opacity:.43;
-  cursor:not-allowed;
-  filter:grayscale(.7);
-}
-canvas#stars {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:0;
-  pointer-events:none;
-  opacity:.58;
-}
-body::after {
-  content:"";
-  position:fixed;
-  inset:0;
-  background:repeating-linear-gradient(transparent 0px,transparent 4px,#a5f8ff05 5px);
-  pointer-events:none;
-  z-index:1;
-}
-.wrap {
-  max-width:1180px;
-  margin:0 auto;
-  padding:18px clamp(12px,3vw,32px) 32px;
-  position:relative;
-  z-index:2;
-}
-.mast {
-  position:relative;
-  overflow:hidden;
-  border:1px solid #40dfff8c;
-  background:linear-gradient(110deg,#092540de,#081b32ee 55%,#1a1744e8);
-  padding:19px clamp(17px,4vw,33px);
-  border-radius:23px;
-  box-shadow:0 5px 0 #001121,0 12px 45px #21d5ff19,inset 0 1px #9bfbff80;
-}
-.mast::after {
-  content:"";
-  position:absolute;
-  right:-95px;
-  top:-65px;
-  width:280px;
-  height:280px;
-  border:2px solid #40efff29;
-  border-radius:50%;
-  box-shadow:0 0 0 36px #31c7ff0d,0 0 0 68px #31c7ff0a;
-  pointer-events:none;
-}
-.eyebrow {
-  display:block;
-  color:#81eaff;
-  font-size:.76rem;
-  letter-spacing:.22em;
-  font-weight:900;
-}
-.mast h1 {
-  font-size:clamp(27px,4.8vw,48px);
-  margin:5px 0 3px;
-  line-height:1.08;
-  text-transform:uppercase;
-  letter-spacing:.03em;
-  text-shadow:0 0 14px #1ebffb76,0 4px 0 #00182b;
-}
-.mast h1 em {
-  font-style:normal;
-  color:var(--gold);
-  text-shadow:0 0 15px #ffc95784;
-}
-.mast p {
-  margin:5px 0 0;
-  color:#d2e9fa;
-  font-size:.93rem;
-}
-.mastbar {
-  display:flex;
-  gap:8px;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  justify-content:space-between;
-}
-.masttext {
-  flex:1;
-}
-.status-pill {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:7px 12px;
-  background:#0a2f51ab;
-  border:1px solid #2a97bd;
-  border-radius:99px;
-  color:#b5f4ff;
-  font-size:.78rem;
-  font-weight:800;
-}
-.status-pill i {
-  display:block;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#77ffc9;
-  box-shadow:0 0 12px #77ffc9;
-  animation:pulse 1.7s infinite;
-}
-@keyframes pulse {
-  50% {
-    opacity:.3;
-    transform:scale(.7);
-  }
-}
-.layout {
-  display:grid;
-  grid-template-columns:254px minmax(0,1fr);
-  gap:17px;
-  margin-top:18px;
-  align-items:start;
-}
-.menu,.arena {
-  border:1px solid #28698f;
-  background:linear-gradient(165deg,#071a31eb,#081126f0);
-  border-radius:22px;
-  box-shadow:0 6px 0 #020b17,0 9px 25px #02091488,inset 0 1px 0 #65b7e030;
-  overflow:hidden;
-}
-.menu {
-  padding:15px;
-  position:sticky;
-  top:14px;
-}
-.menu h2 {
-  font-size:12px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:#8fd9fa;
-  margin:4px 5px 13px;
-}
-.seq-list {
-  display:grid;
-  gap:9px;
-}
-.seq-btn {
-  display:grid;
-  grid-template-columns:36px 1fr;
-  gap:10px;
-  align-items:center;
-  width:100%;
-  text-align:left;
-  min-height:61px;
-  border-radius:13px;
-  padding:8px 10px;
-  color:#deefff;
-  border:1px solid #2b5575;
-  background:linear-gradient(160deg,#173651,#071d34);
-  box-shadow:0 4px 0 #041023,inset 0 1px #b9f4ff12;
-  transition:transform .14s,box-shadow .14s,border-color .14s;
-}
-.seq-btn:hover {
-  border-color:#58efff;
-  transform:translateY(-2px);
-  box-shadow:0 6px 0 #041023,0 0 20px #1ce9ff2b;
-}
-.seq-btn.active {
-  border-color:var(--gold);
-  background:linear-gradient(140deg,#26334e,#092f49);
-  box-shadow:0 3px 0 #7e571e,0 0 19px #e3b84b45;
-}
-.seq-num {
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  height:37px;
-  background:#0b4261;
-  color:#79f5ff;
-  font-weight:1000;
-  font-size:18px;
-  border:1px solid #328fc0;
-}
-.seq-btn.active .seq-num {
-  background:#74562e;
-  color:#fff1a1;
-  border-color:#d7ad45;
-}
-.seq-title {
-  font-size:12px;
-  font-weight:750;
-  line-height:1.35;
-}
-.seq-title small {
-  display:block;
-  font-size:10px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:#81cbde;
-  margin-bottom:3px;
-}
-.arena {
-  min-height:550px;
-}
-.arena-head {
-  padding:18px 19px 14px;
-  border-bottom:1px solid #32738a;
-  background:linear-gradient(115deg,#0a3754c4,#121638e3);
-}
-.arena-top {
-  display:flex;
-  gap:12px;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-}
-.arena h2 {
-  margin:0;
-  font-size:clamp(19px,3vw,27px);
-  line-height:1.25;
-  color:#effbff;
-}
-.arena .sub {
-  color:#a5dbe9;
-  font-size:.83rem;
-  margin:7px 0 0;
-}
-.hud {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  align-items:stretch;
-  margin-top:15px;
-}
-.hud-box {
-  min-width:97px;
-  flex:1;
-  padding:9px 12px;
-  background:#041b33;
-  border:1px solid #277f9c;
-  border-radius:11px;
-  box-shadow:inset 0 0 13px #01d4ee0c;
-}
-.hud-box span {
-  display:block;
-  text-transform:uppercase;
-  letter-spacing:.12em;
-  font-size:10px;
-  color:#97d5e7;
-  font-weight:850;
-}
-.hud-box strong {
-  font-size:23px;
-  font-weight:950;
-  font-variant-numeric:tabular-nums;
-  display:block;
-  color:#f9feff;
-}
-.hud-box.timer strong {
-  color:var(--gold);
-  text-shadow:0 0 13px #eeca4160;
-}
-.hud-box.timer.danger {
-  border-color:#ff5779;
-  box-shadow:0 0 14px #ff577933;
-}
-.hud-box.timer.danger strong {
-  color:#ff7391;
-}
-.progressrail {
-  height:7px;
-  background:#042137;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:13px;
-  border:1px solid #27566f;
-}
-.progressbar {
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#21bcfc,#43ffdd);
-  box-shadow:0 0 15px #28e0f4;
-  transition:width .25s;
-}
-.panel {
-  padding:19px;
-}
-.tabs {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-.tab {
-  padding:11px 13px;
-  flex:1;
-  border:1px solid #237c95;
-  border-radius:13px;
-  color:#cde9ff;
-  font-weight:850;
-  background:linear-gradient(#0f354d,#092036);
-  box-shadow:0 4px 0 #021324;
-  min-width:130px;
-  transition:.13s;
-}
-.tab:hover {
-  filter:brightness(1.25);
-}
-.tab.active {
-  border-color:#ffe795;
-  color:#241b07;
-  background:linear-gradient(#fff5ad,#ffcf5a 55%,#d68f2d);
-  box-shadow:0 4px 0 #86500f,0 0 18px #ffe08347;
-}
-.tab small {
-  font-size:10px;
-  display:block;
-  opacity:.82;
-  margin-top:3px;
-}
-.mission {
-  padding:12px 13px;
-  background:#072b40a6;
-  border:1px solid #2a7896;
-  border-radius:12px;
-  color:#d2f1ff;
-  font-size:14px;
-  line-height:1.6;
-  margin-bottom:16px;
-}
-.mission strong {
-  color:var(--gold);
-}
-.equations {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-.problem {
-  position:relative;
-  min-width:0;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-  min-height:79px;
-  padding:15px 12px;
-  border:1px solid #2a607e;
-  border-radius:13px;
-  background:linear-gradient(135deg,#102b48aa,#0d1934b2);
-  box-shadow:inset 0 1px #befbff10,0 3px 0 #041025;
-  transition:border-color .15s,background .15s;
-}
-.problem .n {
-  font-size:11px;
-  display:grid;
-  place-items:center;
-  align-self:center;
-  flex:none;
-  width:25px;
-  height:25px;
-  border-radius:50%;
-  border:1px solid #317c9e;
-  background:#062944;
-  color:#a6eaff;
-  font-weight:950;
-}
-.formula {
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  align-items:center;
-  min-width:0;
-  font-size:clamp(15px,2.3vw,22px);
-  font-weight:850;
-  letter-spacing:.025em;
-}
-.formula .symbol {
-  color:#f2f7ff;
-  white-space:pre-wrap;
-}
-.formula .symbol.op {
-  color:#f8d671;
-}
-.formula input {
-  color:#fffac5;
-  background:#041d38;
-  border:2px solid #4bcbeb;
-  border-radius:9px;
-  width:clamp(75px,12vw,106px);
-  height:45px;
-  text-align:center;
-  font-size:20px;
-  font-weight:900;
-  box-shadow:inset 0 2px 12px #062235,0 0 10px #30e9ff24;
-  font-variant-numeric:tabular-nums;
-}
-.formula input:focus {
-  background:#123a5f;
-  border-color:#ffe18b;
-  box-shadow:0 0 18px #f7c84855;
-}
-.problem.good {
-  border-color:#5cffb1;
-  background:#0d44344d;
-  box-shadow:0 0 19px #39ffc03a,inset 0 1px #8dffe222;
-}
-.problem.good input {
-  border-color:#68ffbc;
-  background:#073a32;
-  color:#9dffd5;
-}
-.problem.bad {
-  border-color:#ff718e;
-  background:#4d112c61;
-  box-shadow:0 0 19px #ff5f9633;
-}
-.problem.bad input {
-  border-color:#ff748e;
-  background:#3f1226;
-  color:#ffd6df;
-}
-.problem.skip {
-  border-color:#c48d36;
-}
-.answer-note {
-  width:100%;
-  font-size:12px;
-  line-height:1.4;
-  color:#ffe58d;
-  margin:4px 0 0 32px;
-  display:none;
-}
-.problem.bad .answer-note,.problem.skip .answer-note {
-  display:block;
-}
-.actions {
-  display:flex;
-  gap:11px;
-  margin-top:20px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-.btn {
-  min-height:49px;
-  border:1px solid #b9faff;
-  border-radius:13px;
-  padding:11px 18px;
-  font-weight:950;
-  letter-spacing:.01em;
-  color:#062338;
-  box-shadow:0 5px 0 #095a7d,0 9px 18px #00d8ff27,inset 0 2px #fff9;
-  transition:transform .13s,box-shadow .13s,filter .13s;
-}
-.btn:hover:not(:disabled) {
-  transform:translateY(-2px);
-  filter:brightness(1.08);
-  box-shadow:0 7px 0 #095a7d,0 10px 22px #00d8ff3c;
-}
-.btn:active:not(:disabled) {
-  transform:translateY(4px);
-  box-shadow:0 1px 0 #095a7d,0 3px 8px #00d8ff30;
-}
-.btn.primary {
-  background:linear-gradient(160deg,#b5ffff,#38e8ff 50%,#0e98cd);
-}
-.btn.orange {
-  border-color:#fff0a8;
-  background:linear-gradient(#fff8ba,#ffce5a 60%,#ef9037);
-  color:#382006;
-  box-shadow:0 5px 0 #805017,0 10px 15px #ffb04828;
-}
-.btn.ghost {
-  background:linear-gradient(#244963,#11293e);
-  color:#ebf9ff;
-  border-color:#588aa5;
-  box-shadow:0 5px 0 #061627;
-}
-.btn.pink {
-  background:linear-gradient(#ffb7ef,#fa70c7 60%,#a83b9e);
-  color:#350f2d;
-  border-color:#ffd1f5;
-  box-shadow:0 5px 0 #7e2863;
-}
-.feedback {
-  font-size:15px;
-  font-weight:750;
-  margin:13px 0 0;
-  min-height:25px;
-  color:#b7ebf4;
-}
-.feedback.success {
-  color:#a3ffd1;
-}
-.feedback.error {
-  color:#ffa4b4;
-}
-.tiny {
-  font-size:12px;
-  color:#92c6da;
-  line-height:1.6;
-}
-.results {
-  border:1px solid #3bb6cf;
-  border-radius:17px;
-  background:#092c42a8;
-  padding:21px;
-  text-align:center;
-  box-shadow:0 0 22px #11bad82a;
-}
-.results h3 {
-  font-size:24px;
-  color:#ffe38a;
-  margin:0 0 8px;
-}
-.results .big {
-  font-size:clamp(42px,8vw,70px);
-  font-weight:1000;
-  color:#99ffe9;
-  text-shadow:0 0 20px #35ffad99;
-  font-variant-numeric:tabular-nums;
-}
-.results p {
-  margin:5px 0 15px;
-  color:#cbecff;
-}
-.results .actions {
-  justify-content:center;
-}
-footer {
-  margin-top:22px;
-  font-size:12px;
-  color:#82a8bd;
-  text-align:center;
-}
-.spark {
-  position:fixed;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  box-shadow:0 0 10px currentColor;
-  pointer-events:none;
-  z-index:10;
-  animation:spark 600ms ease-out forwards;
-}
-@keyframes spark {
-  to {
-    opacity:0;
-    transform:translate(var(--dx),var(--dy)) scale(.2);
-  }
-}
-@media(max-width:910px) {
-  .layout {
-    grid-template-columns:1fr;
-  }
-  .menu {
-    position:static;
-  }
-  .seq-list {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:7px;
-  }
-  .seq-btn {
-    grid-template-columns:28px 1fr;
-    min-height:57px;
-    gap:6px;
-    padding:8px 5px;
-  }
-  .seq-num {
-    width:26px;
-    height:31px;
-    font-size:14px;
-  }
-  .seq-title {
-    font-size:10px;
-  }
-}
-@media(max-width:680px) {
-  .wrap {
-    padding:8px 9px 20px;
-  }
-  .mast {
-    border-radius:15px;
-    padding:14px 13px;
-  }
-  .mast h1 {
-    font-size:27px;
-  }
-  .menu,.arena {
-    border-radius:15px;
-  }
-  .menu {
-    padding:11px;
-  }
-  .seq-list {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .seq-btn {
-    min-height:50px;
-  }
-  .arena-head {
-    padding:12px;
-  }
-  .panel {
-    padding:12px;
-  }
-  .equations {
-    grid-template-columns:1fr;
-    gap:10px;
-  }
-  .problem {
-    min-height:72px;
-    padding:9px 10px;
-  }
-  .formula {
-    font-size:19px;
-  }
-  .formula input {
-    width:100px;
-    height:45px;
-  }
-  .tabs {
-    gap:6px;
-  }
-  .tab {
-    min-width:90px;
-    padding:10px 8px;
-    font-size:13px;
-  }
-  .actions .btn {
-    flex:1 1 43%;
-    padding:12px 8px;
-  }
-  .hud-box {
-    min-width:79px;
-    padding:7px;
-  }
-  .hud-box strong {
-    font-size:19px;
-  }
-  .mast p {
-    font-size:12px;
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition:none!important;
-  }
-  canvas#stars {
-    display:none;
-  }
-}
-/* ÉDITION : fond noir profond et halo néon plus intense sur tous les boutons */
-:root {
-  --bg:#000;
-  --panel:#050507;
-}
-html,body {
-  background:#000!important;
-}
-body {
-  background:#000!important;
-}
-canvas#stars {
-  opacity:.37;
-}
-body::after {
-  background:repeating-linear-gradient(transparent 0px,transparent 5px,#7ceeff04 6px);
-}
-.mast {
-  background:linear-gradient(120deg,#08080edc,#030307ee 60%,#0e0818d8);
-  box-shadow:0 5px 0 #000,0 0 26px #26dfff38,0 0 65px #12abff24,inset 0 0 24px #4bceff14;
-}
-.menu,.arena {
-  background:linear-gradient(155deg,#07070aef,#010104f5);
-  border-color:#297c9e;
-  box-shadow:0 5px 0 #000,0 0 28px #08d3ff29,inset 0 0 16px #34eeff0d;
-}
-.arena-head {
-  background:linear-gradient(105deg,#080d14ee,#05050cec);
-}
-.mission,.problem {
-  background:#070b12d9;
-}
-.hud-box {
-  background:#05070b;
-}
-.seq-btn,.tab,.btn {
-  position:relative;
-  isolation:isolate;
-  overflow:visible;
-  will-change:box-shadow;
-}
-.seq-btn {
-  background:linear-gradient(155deg,#07121e,#02050a);
-  border-color:#2bafd0;
-  box-shadow:0 5px 0 #00121a,0 0 9px #04dfff8c,0 0 24px #02d6ff50,0 0 42px #00beff20,inset 0 1px 0 #dfffff57;
-}
-.seq-btn:hover {
-  border-color:#baffff;
-  box-shadow:0 7px 0 #00121a,0 0 16px #42f6ff,0 0 35px #00d9ff8c,0 0 60px #00c4ff48,inset 0 1px #fff8;
-}
-.seq-btn.active {
-  border-color:#ffe36c;
-  box-shadow:0 4px 0 #69410b,0 0 15px #ffc84a,0 0 33px #ffbd2099,0 0 57px #ffc5344d,inset 0 1px #fff6;
-}
-.tab {
-  border-color:#59e6ff;
-  box-shadow:0 5px 0 #04121a,0 0 13px #15eaff80,0 0 30px #00cfff4b,inset 0 1px #cfffff6b;
-}
-.tab:hover {
-  box-shadow:0 5px 0 #04121a,0 0 20px #47f4ffb5,0 0 42px #12d9ff6e;
-}
-.tab.active {
-  box-shadow:0 5px 0 #75400a,0 0 17px #ffe272c9,0 0 38px #ffc82e85,0 0 60px #ffb81240;
-}
-.btn {
-  border-width:2px;
-  box-shadow:0 5px 0 #075577,0 0 14px #28eaffb5,0 0 32px #1ceaff80,0 0 60px #06dfff3d,inset 0 2px #fff9;
-}
-.btn.primary {
-  box-shadow:0 5px 0 #075577,0 0 15px #2deeffdc,0 0 36px #13e7ffa6,0 0 72px #00cfff67,inset 0 2px #fff9;
-}
-.btn.orange {
-  box-shadow:0 5px 0 #805017,0 0 16px #ffde65d6,0 0 34px #ffc32d9c,0 0 66px #ff9a3060,inset 0 2px #fff9;
-}
-.btn.ghost {
-  box-shadow:0 5px 0 #061627,0 0 14px #65dfff98,0 0 33px #38d6ff68,0 0 58px #1cabff34,inset 0 1px #d7ffff48;
-}
-.btn.pink {
-  box-shadow:0 5px 0 #7e2863,0 0 16px #ff90e2d4,0 0 36px #ff67db90,0 0 65px #ff37c449,inset 0 2px #fff9;
-}
-.btn:hover:not(:disabled) {
-  filter:brightness(1.13);
-  transform:translateY(-2px);
-  box-shadow:0 7px 0 #095a7d,0 0 24px #bcfaff,0 0 48px #24e9ffbc,0 0 80px #18dfff7b,inset 0 2px #fff9;
-}
-.btn.orange:hover:not(:disabled) {
-  box-shadow:0 7px 0 #805017,0 0 24px #fff3aa,0 0 46px #ffc841c4,0 0 80px #ffab4282;
-}
-.btn.pink:hover:not(:disabled) {
-  box-shadow:0 7px 0 #7e2863,0 0 24px #ffd1f4,0 0 46px #ff82eac8,0 0 80px #ff41d480;
-}
-.btn:active:not(:disabled) {
-  transform:translateY(4px);
-  box-shadow:0 1px 0 #095a7d,0 0 12px #5efbffbd,0 0 27px #30dfff7b;
-}
-@media(prefers-reduced-motion:reduce) {
-  .seq-btn,.tab,.btn {
-    will-change:auto;
-  }
-}
-/* Sept couleurs de néons différentes pour les sept boutons de compétences. */
-.seq-btn:nth-child(7n+1) {
-  --mission-neon:#24eaff;
-  --mission-rgb:36,234,255;
-}
-.seq-btn:nth-child(7n+2) {
-  --mission-neon:#ff72cf;
-  --mission-rgb:255,114,207;
-}
-.seq-btn:nth-child(7n+3) {
-  --mission-neon:#c68aff;
-  --mission-rgb:198,138,255;
-}
-.seq-btn:nth-child(7n+4) {
-  --mission-neon:#ffb44d;
-  --mission-rgb:255,180,77;
-}
-.seq-btn:nth-child(7n+5) {
-  --mission-neon:#8cff54;
-  --mission-rgb:140,255,84;
-}
-.seq-btn:nth-child(7n+6) {
-  --mission-neon:#ff687e;
-  --mission-rgb:255,104,126;
-}
-.seq-btn:nth-child(7n+7) {
-  --mission-neon:#ffe15c;
-  --mission-rgb:255,225,92;
-}
-.seq-btn {
-  border-color:var(--mission-neon);
-  box-shadow:0 5px 0 #020409,0 0 9px rgba(var(--mission-rgb),.67),0 0 23px rgba(var(--mission-rgb),.37),0 0 43px rgba(var(--mission-rgb),.16),inset 0 1px 0 #ffffff38;
-}
-.seq-btn .seq-num {
-  border-color:var(--mission-neon);
-  color:var(--mission-neon);
-  text-shadow:0 0 9px rgba(var(--mission-rgb),.7);
-  background:#03060c;
-}
-.seq-btn:hover {
-  border-color:var(--mission-neon);
-  transform:translateY(-2px);
-  box-shadow:0 7px 0 #020409,0 0 17px rgba(var(--mission-rgb),.95),0 0 36px rgba(var(--mission-rgb),.66),0 0 66px rgba(var(--mission-rgb),.34),inset 0 1px 0 #fff8;
-}
-.seq-btn.active,.seq-btn.active:hover {
-  border-color:var(--mission-neon);
-  background:linear-gradient(150deg,rgba(var(--mission-rgb),.23),#020610 80%);
-  box-shadow:0 4px 0 #020409,0 0 17px rgba(var(--mission-rgb),1),0 0 38px rgba(var(--mission-rgb),.72),0 0 68px rgba(var(--mission-rgb),.39),inset 0 1px 0 #ffffff80;
-}
-.seq-btn.active .seq-num {
-  background:rgba(var(--mission-rgb),.16);
-  color:#fff;
-  border-color:var(--mission-neon);
-  text-shadow:0 0 10px var(--mission-neon);
-}
-/* Trois néons distincts autour des boutons EXERCICE 1, 2 et 3. */
-.tabs .tab:nth-child(3n+1) {
-  --calc-neon:#00f0ff;
-  --calc-rgb:0,240,255;
-}
-.tabs .tab:nth-child(3n+2) {
-  --calc-neon:#ff61c9;
-  --calc-rgb:255,97,201;
-}
-.tabs .tab:nth-child(3n+3) {
-  --calc-neon:#a4ff44;
-  --calc-rgb:164,255,68;
-}
-.tabs .tab {
-  border:2px solid var(--calc-neon);
-  background:linear-gradient(160deg,rgba(var(--calc-rgb),.17),#05080f 75%);
-  color:#fff;
-  font-weight:900;
-  text-shadow:0 0 7px rgba(var(--calc-rgb),.56);
-  box-shadow:0 5px 0 #02040a,0 0 10px rgba(var(--calc-rgb),.7),0 0 24px rgba(var(--calc-rgb),.46),0 0 43px rgba(var(--calc-rgb),.21),inset 0 1px 0 #ffffff55;
-  transition:transform .15s,box-shadow .15s,background .15s;
-}
-.tabs .tab:hover {
-  border-color:var(--calc-neon);
-  transform:translateY(-2px);
-  box-shadow:0 7px 0 #02040a,0 0 17px rgba(var(--calc-rgb),.95),0 0 35px rgba(var(--calc-rgb),.7),0 0 62px rgba(var(--calc-rgb),.38),inset 0 1px #fff9;
-}
-.tabs .tab.active,.tabs .tab.active:hover {
-  color:#fff;
-  border-color:var(--calc-neon);
-  background:linear-gradient(150deg,rgba(var(--calc-rgb),.39),#040710 85%);
-  text-shadow:0 0 13px var(--calc-neon);
-  box-shadow:0 4px 0 #02040a,0 0 18px rgba(var(--calc-rgb),1),0 0 40px rgba(var(--calc-rgb),.81),0 0 72px rgba(var(--calc-rgb),.41),inset 0 1px #fff9;
-}
-.tabs .tab:active {
-  transform:translateY(3px);
-  box-shadow:0 1px 0 #02040a,0 0 19px rgba(var(--calc-rgb),.85);
-}
-.tabs .tab:focus-visible {
-  outline:2px solid #fff;
-  outline-offset:4px;
-}
-
-[hidden] { display: none !important; }
-
-.seq-list {
-  padding: 6px;
-  margin: -6px;
-  max-height: min(560px, calc(100dvh - 90px));
-  overflow-y: auto;
-  scrollbar-color: #317c9e #080d14;
-}
-
-.tab small {
-  overflow-wrap: anywhere;
-  line-height: 1.3;
-}
-
-.formula input,
-.keypad button {
-  touch-action: manipulation;
-}
-
-.problem:focus-within {
-  border-color: var(--gold);
-}
-
-.problem.good:focus-within { border-color: var(--ok); }
-.problem.bad:focus-within { border-color: var(--bad); }
-
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  max-width: 380px;
-  padding-top: 12px;
-}
-
-.keypad .btn {
-  min-height: 43px;
-  padding: 5px;
-}
-
-.hint { margin: 14px 0 0; }
-
-.results { margin-top: 18px; }
-.results a { color: var(--ice); text-underline-offset: 3px; }
-
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 16px;
-  margin-top: 12px;
-}
-
-.bleja-share-widget { margin-inline: auto; }
-body .bleja-share-widget .bleja-share {
-  color: #dbfaff;
-  background: linear-gradient(#244963, #11293e);
-  border-color: #588aa5;
-  box-shadow: 0 4px #061627, 0 0 14px #65dfff6b;
-}
-
-@media (max-width: 910px) {
-  .seq-list { max-height: 145px; }
-}
-
-@media (max-width: 680px) {
-  .seq-list { max-height: 120px; }
-  .keypad .btn { min-height: 44px; }
-}
-
-</style>
-<style>
-.wrap .layout{grid-template-columns:1fr}
-#game .arena-top{flex-wrap:wrap;gap:16px}
-.modes,.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.modes button[aria-pressed="true"]{outline:2px solid #ffe675;outline-offset:3px}
-.equation{display:flex;justify-content:center;align-items:center;gap:clamp(5px,2vw,18px);font-size:clamp(1.65rem,6vw,4.2rem);font-weight:900;color:#ffe675;white-space:nowrap;margin:0 auto 18px}
-#answer{width:2.25em;min-width:0;font:inherit;text-align:center;color:#ffe675;background:#061727;border:2px solid #55ecff;border-radius:12px;padding:.1em;box-shadow:0 0 13px #37eaff50}
-#game .mission{text-align:center}
-#game .grouped-material{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.tray{border:1px solid #34788f;border-radius:15px;background:#090e19;padding:10px;min-width:0}
-.tray h3{text-align:center;color:#ffe675;margin:0 0 10px}
-.pieces{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:5px;min-height:clamp(65px,14vw,135px)}
-.bundle{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:4px}
-.bundle + .bundle{margin-inline-start:10px}
-.pieces .block10,.pieces .block1{position:relative}
-/* Les dizaines isolées réutilisent exactement le visuel des dizaines de la centaine. */
-#tens .hundred-ten{display:block;flex:none;width:calc((clamp(100px,20vw,156px) - 30px)/10);min-width:0;position:relative}
-.unit-removed::after{content:"";position:absolute;inset:45% -12% auto;height:3px;background:#fff;box-shadow:0 0 4px #ff395d,0 0 8px #ff395d;transform:rotate(-45deg)}
-.pieces .arriving{animation:arrive .52s ease-out both}
-@keyframes arrive{0%{opacity:0;transform:translateY(-36px) scale(.7);filter:brightness(2.5)}70%{transform:translateY(3px) scale(1.06)}100%{opacity:1;transform:none}}
-#game .feedback{min-height:2.2em;text-align:center;color:#eefaff;margin:14px 0 0}
-#game .feedback.good{color:#a3ffd1}
-#game .feedback.bad{color:#ffacbb}
-.controls button:disabled{opacity:.6}
+*{box-sizing:border-box}body{margin:0;color:#fff4d6;background:#351904;font:600 clamp(13px,1.22vw,22px) Arial,sans-serif;user-select:none}main{isolation:isolate;position:relative;height:100dvh;min-height:320px;overflow:hidden;background:linear-gradient(#1b080590,transparent 23%,transparent 69%,#1f090794),url(/assets/chocolaterie-ce1/bg.webp) center/cover;display:grid;grid-template-rows:auto 1fr auto;gap:1.6vh;padding:2.1vh 3vw}
+h1,h2,p{margin:0}h1,h2,.sum,.digit{font-family:Georgia,serif}h1{font-size:clamp(23px,3.05vw,58px);letter-spacing:-.04em;text-shadow:0 2px 3px #200905,0 1px 14px #230802;line-height:1.04}h1 em{color:#ffdc91}small,.label{font:bold .73em Arial;letter-spacing:.14em;text-transform:uppercase;color:#ffd88d}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.55em}header{min-height:8vh}header>div:first-child{filter:drop-shadow(0 1px 2px #321003)}
+button,select{cursor:pointer;touch-action:manipulation;color:#fff0d3;background:linear-gradient(#663519,#371709 78%,#47230c);border:1px solid #e8ad69;padding:.68em .88em;font:inherit;border-radius:.74em;box-shadow:inset 0 1px #ffefbf52,0 3px #240e05,0 5px 10px #24110555}button:hover,select:hover{filter:brightness(1.13)}button:active{translate:0 2px}button:disabled{opacity:.48;cursor:default;filter:saturate(.6)}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}
+.gold,button[aria-pressed=true]{color:#371902;background:linear-gradient(#fff0b0,#ffcd69 55%,#e59637);border-color:#ffeab3;box-shadow:inset 0 2px #fffffa61,0 3px #844012,0 5px 10px #210c0455}option{background:#391909}
+#bench{display:grid;grid-template-columns:1fr minmax(222px,23%);gap:2vw;min-height:0;align-items:center}#left{display:grid;grid-template-rows:1fr minmax(0,39vh) auto;gap:1.7vh;align-self:stretch;min-height:0;min-width:0}
+#sign{align-self:center;justify-self:center;position:relative;min-width:48%;text-align:center;background:radial-gradient(ellipse at top,#612c19,#2a100a);box-shadow:inset 0 0 0 4px #39180a,inset 0 0 0 5px #c38951,0 8px 18px #24100780;border:2px solid #ffdb90;padding:.52em 2.4em;border-radius:1.7em}
+#sign:before,#sign:after{content:'✦';position:absolute;left:4%;top:43%;color:#e6ac63}#sign:after{left:auto;right:4%}.sum{font-weight:bold;font-size:min(7.5vh,5.4vw);line-height:1.11;color:#fff5da;text-shadow:0 3px #2c0c06}.sum span{color:#ffd579}
+#machine,.case,dialog{background:linear-gradient(125deg,#df974c,#7b3818 14%,#fedc92 30%,#934a23 52%,#e6a966 70%,#793610 94%,#f2b764);padding:.45em;border-radius:1.45em;border:1px solid #ffe4a0;box-shadow:0 5px 0 #52240c,0 12px 24px #17080588}
+#machine{position:relative;display:flex;min-height:0;flex-direction:column;gap:.32em;overflow:hidden}
+#trays{display:flex;flex:1;min-height:0;gap:.28em}
+.tray{display:flex;flex-direction:column;flex:1;min-width:0;background:linear-gradient(#34170e,#562715);border-radius:1em;box-shadow:inset 0 0 0 1px #4d1f0e;overflow:hidden}
+.tray h2{font-size:1.13em;line-height:2;color:#fff1ce;text-align:center}.tray h2 span{color:#ffd38b;font:600 .72em Arial;margin-left:.5em}
+.mat{flex:1;position:relative;border-radius:.72em;min-height:0;margin:0 .28em .28em;background:radial-gradient(ellipse,#fff1ce,#d8a46d);box-shadow:inset 0 4px 12px #5d300d9c;overflow:hidden}
+#belt{height:1.1em;background:repeating-linear-gradient(90deg,#1d0b06 0 2px,#613323 3px,#95664b 8px,#301a10 15px,#170802 18px);border:2px solid #451d0d;border-radius:12px;animation:belt 1.8s linear infinite}
+@keyframes belt{to{background-position:72px 0}}
+.choc{position:absolute;background-image:url(/assets/chocolaterie-ce1/square.webp);background-size:100% 100%;filter:drop-shadow(0 2px 1px #471d08ab);cursor:default}
+.tens{background-size:100% 10%}.hundreds{background-size:10% 10%}.hot{cursor:pointer;outline:2px solid #fffbcb;outline-offset:1px;border-radius:4px}
+#instruction{padding:.68em .9em;text-align:center;font-size:1.06em;line-height:1.25;color:#fff4ce;background:#2c1109ed;border:1px solid #dfaa61;border-radius:14px;min-height:2.55em;display:grid;place-items:center}
+#actions{display:flex;gap:.5em;justify-content:center}#actions button{flex:1;padding:.8em .23em}
+.case{width:100%;position:relative}.inner{background:radial-gradient(ellipse at top,#592710,#280e08);padding:1em;border-radius:1.03em;text-align:center}
+#answer{margin:.5em auto .3em;display:block;background:#1f0a05;border:1px solid #b37943;border-radius:.4em;font:bold min(6vh,4.2vw) Georgia;color:#ffdc83;line-height:1.35;box-shadow:inset 0 2px 9px #000b}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}#keys button{font-size:min(3.65vh,2.4vw);padding:.31em 0;border-radius:.42em;color:#3a1909;background:linear-gradient(#fff3cb,#edbd79);border:1px solid #fff0c8;box-shadow:0 3px #965020}
+#check{width:100%;margin-top:.7em;padding:.72em .1em;background:linear-gradient(#b4422e,#7c1d16);border-color:#ffb689}#check.next{background:linear-gradient(#648a3c,#3d6223)}
+#dots{display:flex;gap:4px;max-width:36vw;flex-wrap:wrap;justify-content:center}
+#dots i{display:block;width:1em;height:1em;background:#1b0904aa;border:1px solid #ebbd7a;border-radius:25%}#dots i.y{background:linear-gradient(135deg,#fff1b1,#e19734)}#dots i.n{background:#c26a4c}#dots i.here{outline:2px solid #fff5c8;outline-offset:1px}
+#progress{padding:.65em 1em;border-radius:16px;background:#281108ed;color:#ffe4aa;border:1px solid #bc8446}footer{min-height:6vh}#setup{max-width:40vw}#setup span{color:#ffd990}
+#claw{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-92%);height:46%;filter:drop-shadow(0 3px 4px #26100466)}
+#gift,#mental{position:absolute;inset:.45em;border-radius:1em;background:radial-gradient(ellipse,#743b1c,#261006);color:#ffe7b0;display:grid;place-items:center;text-align:center;align-content:center;gap:.65em}
+#gift img{max-height:23vh;max-width:70%;filter:drop-shadow(0 6px 8px #1c0806aa)}
+#gift h2,#mental h2{font-size:1.55em}#mental{background:linear-gradient(#240901cf,#240901bf),url(/assets/chocolaterie-ce1/bg.webp) center 60%/cover}
+dialog{max-width:min(94vw,560px);max-height:94dvh;color:#fff2d6;width:95%;padding:.4em}dialog::backdrop{background:#1b0906a1;backdrop-filter:blur(4px)}dialog .inner{padding:1.25em}dialog h2{font-size:1.65em;color:#ffd580;margin-bottom:.6em}dialog p{margin:.7em 0;line-height:1.5}dialog .row{justify-content:center;flex-wrap:wrap}label{display:block;text-align:left;margin:.86em 0;color:#ffdfaa}select{display:block;width:100%;margin-top:.34em}#choice button{flex:1}#printSheet{display:none}#results{overflow:auto;max-height:40vh}table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.42em;border-bottom:1px solid #dfab645e}#marks{color:#ffe1a0}
 [hidden]{display:none!important}
-@media(max-width:520px){#game .grouped-material{grid-template-columns:1fr}.pieces{min-height:50px}.controls button{flex:1 1 135px}}
-
-#game .btn[data-add="8"], #game #add { --button-neon:#24eaff; }
-#game .btn[data-add="18"], #game #remove { --button-neon:#ff72cf; }
-#game .btn[data-add="28"] { --button-neon:#c68aff; }
-#game #check { --button-neon:#ffe15c; }
-#game #next { --button-neon:#8cff54; }
-#game #sound { --button-neon:#ffb44d; }
-#game :is(.modes,.controls,.arena-top) .btn {
-  border:2px solid var(--button-neon);
-  background:linear-gradient(155deg,color-mix(in srgb,var(--button-neon) 26%,#07111e),#060913 82%);
-  color:#fff;
-  text-shadow:0 0 8px color-mix(in srgb,var(--button-neon) 65%,transparent);
-  box-shadow:0 5px 0 #020409,0 0 12px color-mix(in srgb,var(--button-neon) 62%,transparent),inset 0 1px #fff5;
-}
-#game :is(.modes,.controls,.arena-top) .btn:is(:hover,[aria-pressed="true"]):not(:disabled) {
-  box-shadow:0 5px 0 #020409,0 0 19px color-mix(in srgb,var(--button-neon) 80%,transparent),inset 0 1px #fff8;
-}
-#game :is(.modes,.controls,.arena-top) .btn:disabled {box-shadow:none;opacity:.52}
-
-#game .game-display.bleja-landscape-tools {position:static;width:auto;padding:0;max-width:100%}
-#game .game-display #horizontal-toggle {
-  border-color:#c68aff;background:#211536;color:#fff;box-shadow:0 0 11px #c68aff80,0 4px #0c0616;
-}
-#game #horizontal-status {background:#111c30;color:#eefaff;border-color:#537f9e}
-#game .keypad {
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;
-  width:min(100%,32rem);margin:0 auto 16px;
-}
-#game .keypad button {
-  min-height:44px;padding:3px;border:2px solid var(--key-neon);border-radius:11px;
-  background:linear-gradient(#17243a,#070b15);color:#fff;font-size:1.32rem;font-weight:900;
-  box-shadow:0 4px #030409,0 0 9px color-mix(in srgb,var(--key-neon) 65%,transparent);
-}
-#game .keypad button:active {transform:translateY(2px)}
-#game .keypad .erase {grid-column:span 2;font-size:1rem}
-@media(max-width:420px){#game .keypad{gap:6px}}
-@media(orientation:landscape) and (max-height:550px) {
-  .wrap .mast {padding-block:8px}
-  .mast h1{font-size:clamp(1.05rem,4vw,1.7rem);margin:0}
-  #game .arena-head,#game .panel{padding-block:8px}
-  #game .equation{font-size:clamp(1.5rem,5vw,2.45rem);margin-bottom:9px}
-  #game .grouped-material{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
-  #game .pieces{min-height:60px}
-  #game .keypad{grid-template-columns:repeat(12,minmax(0,1fr));width:min(100%,42rem)}
-}
-
-#game .level-two {--button-neon:#66dbff}
-#game .level-three {--button-neon:#ff79cf}
-#game #answer {width:2.8em}
-#game #hundredsTray {grid-column:1/-1}
-#game #hundreds {gap:12px;justify-content:center}
-.hundred {
-  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;
-  width:clamp(100px,20vw,156px);padding:5px;border:1px solid #6786a4;
-  border-radius:8px;background:#101b29;
-}
-.hundred-ten {
-  height:clamp(53px,9vw,92px);border-radius:2px;
-  background:repeating-linear-gradient(to bottom,#0006 0 1px,transparent 1px 10%),var(--rod);
-}
-@media(max-width:390px){#game .equation{font-size:clamp(1.25rem,7vw,1.65rem)}}
-.mast .print-pdf {
-  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
-  padding:9px 20px;border:2px solid #fff29b;border-radius:12px;
-  background:linear-gradient(#fff384 0%,#ffc83c 49%,#ffa824 51%,#f48a15 100%);
-  color:#241200;font-weight:900;text-decoration:none;text-shadow:0 1px #fff8;
-  box-shadow:inset 0 2px 0 #fff9,0 6px 0 #8c4307,0 0 17px #ffbd527d;
-  transition:transform .12s,box-shadow .12s;
-}
-.mast .print-pdf:hover {filter:brightness(1.09)}
-.mast .print-pdf:active {transform:translateY(4px);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #8c4307,0 0 12px #ffbd527d}
-.mast .print-pdf:focus-visible {outline:2px solid #fff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
-.mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-</style>
+@media(min-aspect-ratio:2/1),(max-height:580px) and (orientation:landscape){body{font-size:min(2.9vh,1.65vw)}main{padding:1.6vh 2vw;gap:1.2vh}#left{gap:1.25vh;grid-template-rows:1fr 40vh auto}h1{font-size:5.6vh}#bench{grid-template-columns:1fr 24%}.inner{padding:.65em}#answer{font-size:5.5vh}#keys button{font-size:4.7vh}#actions button{padding:.58em .16em}#instruction{padding:.45em .2em;min-height:2.2em}#sign{padding:.35em 2.5em}.sum{font-size:7.8vh}button{padding:.55em .6em}}
+@media(max-aspect-ratio:1/1){body{font-size:min(3.4vw,1.95dvh)}main{padding:1.5dvh 2.6vw;gap:1.1dvh}header{min-height:0}h1{font-size:5.35vw;max-width:47vw}header small{display:none}header button,footer button{padding:.6em .47em}#bench{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:1.5dvh}#left{grid-template-rows:1fr 27dvh auto;gap:1dvh}#sign{padding:.4em 2em}.sum{font-size:min(8.7vw,5.4dvh)}#instruction{min-height:3.4em;padding:.36em}#actions button{font-size:.92em;padding:.68em .1em}#actions{gap:.35em}.tray h2{font-size:.95em}.tray h2 span{display:none}#belt{height:.68em}.case .inner{display:grid;grid-template-columns:27% 1fr;grid-template-rows:auto 1fr auto;gap:.34em;padding:.68em}#answer{margin:0;align-self:center;font-size:6.4vw}.case .label{align-self:center}#keys{grid-area:1/2/4/3;gap:.4em}#keys button{font-size:min(4.5vw,2.7vh);padding:.26em 0}#check{font-size:.92em;margin:0;padding:.6em 0}#progress{flex-direction:column;padding:.44em .55em;gap:.32em}#dots{max-width:34vw;gap:2px}#dots i{width:.68em;height:.68em}footer{min-height:0}#setup{max-width:38vw}#gift img{max-height:14dvh}#claw{height:27%}#gift h2,#mental h2{font-size:1.22em}}
+@media print{@page{size:A4;margin:13mm}body{background:white;color:black;font:13pt Arial}main,dialog,dialog::backdrop{display:none!important}#printSheet{display:block}#printSheet h2{margin-bottom:1em}#printSheet p{margin:1em 0}td,th{padding:4px;border-bottom:1px solid #aaa;text-align:center}}
+.pdf{color:#ffdc95;text-decoration:none;background:#26140ce6;border-radius:.6em;border:1px solid #deb776;padding:.55em .6em}
+ @media(max-width:520px){header .row,footer .row{gap:.3em}footer,header button{font-size:.9em}#actions button{font-size:.86em}h1{font-size:4.85vw}#setup{max-width:31vw}#progress{max-width:33vw}#dots{max-width:30vw}}
+ </style></head>
+<body><main>
+<header><div><small>Atelier de calcul mental　·　CE1</small><h1>La chocolaterie <em>extraordinaire</em></h1></div><div class=row><button id=sound>Son activé</button><button id=help>Aide</button><button id=full aria-label="Plein écran" title="Plein écran">⛶</button></div></header>
+<div id=bench><div id=left>
+<div id=sign><div id=order class=label></div><div class=sum id=question></div></div>
+<section id=machine><div id=trays>
+<div class=tray id=hundredTray><h2>Centaines<span>100</span></h2><div class=mat id=hundreds></div></div>
+<div class=tray><h2>Dizaines<span>10</span></h2><div class=mat id=tens></div></div>
+<div class=tray><h2>Unités<span>1</span></h2><div class=mat id=units></div></div>
+</div><div id=belt></div>
+<div id=mental hidden><h2>À toi de calculer !</h2><button id=show>Voir les chocolats</button></div>
+<div id=gift hidden><img src="/assets/chocolaterie-ce1/box.webp" alt="Coffret de chocolats"><h2 id=reward></h2></div></section>
+<div><div id=instruction role=status></div><div id=actions style="margin-top:.62em"><button id=add>− 10 · Retirer</button><button id=split>Ouvrir une tablette</button><button id=take>+ 1 · Ajouter</button></div></div>
+</div>
+<section class=case><div class=inner><div class=label>Ta réponse</div><output id=answer>?</output><div id=keys></div><button id=check>Vérifier</button></div></section></div>
+<footer><button id=setup></button><div id=progress class=row><span id=marks></span><div id=dots></div></div><div class=row><a class=pdf href="/pdf/chocolaterie-soustractions-fr.pdf" target="_blank" rel="noopener">PDF</a><button id=restart>Réglages</button></div></footer>
+<img id=claw src="/assets/chocolaterie-ce1/claw.webp" hidden alt="">
+</main><dialog id=modal></dialog><div id=printSheet></div>
 <script>
-/* Export des séries de calcul mental CE1, sans réponses. */
-(()=>{"use strict";
-window.exportCalculCE1=function(title,items,options={}){
- const locale=(options.lang||document.documentElement.lang||"fr").toLowerCase().split("-")[0];
- const labels={
- fr:["Commence une série avant de l’exporter.","Autorise les fenêtres contextuelles pour exporter la fiche.","CE1","Imprimer / Enregistrer en PDF","MATHÉMATIQUES • CE1 • CALCUL MENTAL","Prénom : __________________    Date : ______________","Calcule et complète les réponses.","Calcul mental CE1"],
- en:["Start a set before exporting.","Allow pop-ups to export the worksheet.","Year 3","Print / Save as PDF","MATHEMATICS • YEAR 3 • MENTAL MATHS","Name: __________________    Date: ______________","Calculate and fill in the answers.","Year 3 mental maths"],
- es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","2.º de Primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 2.º DE PRIMARIA • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 2.º de Primaria"],
- zh:["请先开始一组练习，再导出。","请允许弹出窗口以导出练习。","二年级","打印 / 保存为 PDF","数学 • 二年级 • 心算","姓名：__________________    日期：______________","请计算并填写答案。","二年级心算"]
- };
- const t=(labels[locale]||labels.fr).slice();
- if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
-
- const perPage=options.chain?5:options.compact?20:16;
- const rows=items.map(x=>typeof x==="string"?x:x.text).filter(x=>typeof x==="string"&&x.includes("_"));
- if(!rows.length){alert(t[0]);return;}
- const w=window.open("","_blank");if(!w){alert(t[1]);return;}
- const d=w.document;d.documentElement.lang=locale;d.title=title+" – "+t[2];
- const st=d.createElement("style");st.textContent="@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;background:white;margin:0}h1{font-size:25pt;margin:5mm 0 2mm}header{border-bottom:2px solid #222;padding-bottom:5mm}.meta{display:flex;justify-content:space-between;font-size:13pt;margin:7mm 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm 7mm}.q{border-bottom:1px solid #bbb;min-height:19mm;display:flex;align-items:center;gap:3mm;break-inside:avoid;font-size:25pt;font-variant-numeric:tabular-nums}.n{font-size:10pt;color:#555;align-self:flex-start;margin-top:3mm}.blank{display:inline-block;border-bottom:1.5px solid #111;min-width:17mm;height:9mm;vertical-align:baseline}.formula{font-size:clamp(18pt,3vw,25pt)}footer{margin-top:7mm;font-size:10pt;border-top:1px solid #bbb;padding-top:3mm}.sheet{break-after:page}.sheet:last-child{break-after:auto}@media print{.tools{display:none}.formula{font-size:24pt}}@media screen{body{max-width:210mm;margin:15px auto;padding:10mm}.tools{margin-bottom:8mm}}";d.head.append(st);
- const button=d.createElement("button");button.className="tools";button.textContent=t[3];button.onclick=()=>w.print();d.body.append(button);
- for(let start=0;start<rows.length;start+=perPage){const sheet=d.createElement("section");sheet.className="sheet";const h=d.createElement("header");const label=d.createElement("small");label.textContent=t[4];const heading=d.createElement("h1");heading.textContent=title;h.append(label,heading);sheet.append(h);const meta=d.createElement("div");meta.className="meta";meta.textContent=t[5];sheet.append(meta);const p=d.createElement("p");p.textContent=t[6];sheet.append(p);const grid=d.createElement("div");grid.className="grid";if(options.chain){grid.style.gridTemplateColumns="1fr";grid.style.gap="7mm";}rows.slice(start,start+perPage).forEach((q,i)=>{const el=d.createElement("div");el.className="q";if(options.compact)el.style.minHeight='15mm';const f=d.createElement("span");f.className="formula";if(options.chain){f.style.fontSize="19pt";el.style.minHeight="27mm";}q.split(/(_+)/).forEach(part=>{if(/^_+$/.test(part)){const b=d.createElement("span");b.className="blank";if(options.chain){b.style.minWidth="12mm";b.style.height="7mm";}f.append(b)}else f.append(d.createTextNode(part))});el.append(f);grid.append(el)});sheet.append(grid);const footer=d.createElement("footer");footer.textContent=t[7]+" — bleja972.github.io   •   "+(Math.floor(start/perPage)+1)+" / "+Math.ceil(rows.length/perPage);sheet.append(footer);d.body.append(sheet)}
- w.focus();
-};
-})();
-/* Shared mental maths home navigation. */
-(function(){if(document.querySelector('script[data-mental-home-loader]'))return;var s=document.createElement('script');s.src='/assets/mental-home.js?v=20261206';s.setAttribute('data-mental-home-loader','');document.head.appendChild(s);})();
-
-</script><script>/* iPad DOM compatibility */if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}</script><style>@media(pointer:coarse){#game #answer,#game .keypad button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game #answer{scroll-margin-block:20px}#game .keypad button{min-height:44px}}</style><style id="material-visibility">
-#game .pieces .block1{display:inline-block;flex:0 0 auto;width:clamp(18px,4vw,27px);height:clamp(18px,4vw,27px);border:1px solid #ffe6a0;border-radius:4px;background:linear-gradient(145deg,#fff1ad,#e4a126 65%,#a56b13);box-shadow:inset 2px 2px #fff5,2px 3px #8b591a}
-#game .pieces .hundred-ten{display:block;min-width:0;height:clamp(53px,9vw,92px);border:1px solid #ffffff35;background:repeating-linear-gradient(to bottom,#0008 0 1px,transparent 1px 10%),linear-gradient(90deg,#ffffff22,transparent 55%,#0004),var(--rod,#24eaff);box-shadow:inset 1px 0 #fff4,1px 2px #0006}
-#game #tens .hundred-ten{width:calc((clamp(100px,20vw,156px) - 30px)/10);flex:none}
-#game #hundreds .hundred{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;flex:none;width:clamp(100px,20vw,156px);padding:5px;border:1px solid #6786a4;background:#101b29;border-radius:8px}
-#game .pieces{min-height:clamp(65px,14vw,135px)}
-</style><meta name="description" content="Calcul mental CE1 : enlever 8, 18 ou 28 en retirant des dizaines puis en ajoutant deux unités. Deux niveaux, matériel de numération et pavé numérique."><link rel="canonical" href="https://bleja972.github.io/jeux/mission-enlever-8-18-28-ce1/"><meta name="robots" content="index,follow"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/mission-enlever-8-18-28-ce1/">
-<link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/subtraction-mission-8-18-28-up-to-999/">
-<link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/mision-restar-8-18-28-hasta-999/">
-</head>
-<body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="wrap">
-<header class="mast"><div class="mastbar"><div class="masttext">
-<span class="eyebrow">LABORATOIRE ORBITAL · CE1 · CALCUL MENTAL</span>
-<h1>MISSION <em>−8, −18, −28</em></h1>
-<p>Deux niveaux · Enlève des dizaines, puis ajoute deux unités.</p>
-</div><div class="mast-actions"><a href="https://bleja972.github.io/?lang=fr#catalogue" target="_top" class="status-pill"><i></i> Tous les jeux</a></div></div></header>
-<div class="layout"><main id="game" class="arena">
-<div class="arena-head"><div class="arena-top">
-<div class="horizontal-tools game-display" data-landscape-in-flow><button id="horizontal-toggle" type="button">↻ Affichage horizontal</button></div>
-<div class="modes" role="group" aria-label="Niveau">
-<button class="btn ghost level-two" type="button" data-size="2" aria-pressed="true">Niveau 1 · 2 chiffres</button>
-<button class="btn pink level-three" type="button" data-size="3" aria-pressed="false">Niveau 2 · 3 chiffres</button>
-</div>
-<div class="modes" aria-label="Soustraction à travailler">
-<button type="button" class="btn ghost" data-add="8" aria-pressed="true">−8</button>
-<button type="button" class="btn pink" data-add="18" aria-pressed="false">−18</button>
-<button type="button" class="btn orange" data-add="28" aria-pressed="false">−28</button>
-</div><button id="sound" type="button" class="btn ghost" aria-pressed="true">♫ Sons : ON</button>
-</div></div>
-<div class="panel">
-
-<section id="exercise" aria-label="Exercice de calcul">
-<div class="equation"><span id="operation"></span><input id="answer" aria-label="Résultat de la soustraction" type="text" inputmode="none" autocomplete="off" maxlength="3"></div>
-<div class="keypad" id="keypad" role="group" aria-label="Pavé numérique">
-<button type="button" data-digit="1" style="--key-neon:#24eaff">1</button>
-<button type="button" data-digit="2" style="--key-neon:#ff72cf">2</button>
-<button type="button" data-digit="3" style="--key-neon:#c68aff">3</button>
-<button type="button" data-digit="4" style="--key-neon:#ffb44d">4</button>
-<button type="button" data-digit="5" style="--key-neon:#8cff54">5</button>
-<button type="button" data-digit="6" style="--key-neon:#ff687e">6</button>
-<button type="button" data-digit="7" style="--key-neon:#ffe15c">7</button>
-<button type="button" data-digit="8" style="--key-neon:#66dbff">8</button>
-<button type="button" data-digit="9" style="--key-neon:#ed66f6">9</button>
-<button type="button" data-digit="0" style="--key-neon:#a3ffbc">0</button>
-<button type="button" class="erase" data-digit="erase" style="--key-neon:#ff9865">Effacer</button>
-</div>
-<p class="mission" id="instruction"></p>
-<div class="grouped-material">
-<section class="tray" id="hundredsTray" hidden><h3>Centaines</h3><div class="pieces" id="hundreds"></div></section>
-<section class="tray"><h3>Dizaines</h3><div class="pieces" id="tens"></div></section>
-<section class="tray"><h3>Unités</h3><div class="pieces" id="ones"></div></section>
-</div>
-<div class="controls">
-<button class="btn primary" id="add" type="button">Enlever 1 dizaine</button>
-<button class="btn pink" id="remove" type="button">Ajouter 1 unité</button>
-<button class="btn orange" id="check" type="button">Vérifier</button>
-<button class="btn primary" id="next" type="button" hidden>Suivant →</button>
-</div>
-<p class="feedback" id="feedback" role="status"></p>
-</section>
-<nav aria-label="Ressources pédagogiques" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px"><a style="color:#a6eaff" href="/fiches/mission-enlever-8-18-28-ce1/">Fiche pédagogique : enlever 8, 18 et 28</a><a style="color:#a6eaff" href="/niveau/ce1/calcul-mental/">Jeux de calcul mental CE1</a></nav></div></main></div></div>
-<script data-numeric-pad>
-'use strict';
-const get = id => document.getElementById(id);
-const buttons = [...document.querySelectorAll('[data-add]')];
-const answer = get('answer'), feedback = get('feedback');
-const levels=[...document.querySelectorAll('[data-size]')];
-const rodColors=['#24eaff','#ff72cf','#b384ff','#ffac4d','#85fa58','#ff5b73','#ffe75b','#5ea2ff','#32f0bc','#ff884f'];
-let digits=2;
-function eligibleNumbers(digitCount, add) {
-  const min=Math.max(digitCount===2?10:100,add+2);
-  const max=digitCount===2?99:999;
-  return Array.from({length:max-min+1},(_,i)=>min+i).filter(n=>n%10<=7 && n>=add+2);
-}
-let addend=8, number=0, added=0, restored=0, complete=false;
-let muted=false, audio;
-
-function sound(kind) {
-  if(muted)return;
-  try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if(audio.state==='suspended')audio.resume().catch(()=>{});
-    const frequencies = kind==='good'?[440,660,880,1320]:kind==='bad'?[230,150]:[450];
-    frequencies.forEach((frequency,index)=>{
-      const success=kind==='good';
-      const oscillator=audio.createOscillator(), gain=audio.createGain(), t=audio.currentTime+index*(success ? .075:.09);
-      const duration=success&&index===frequencies.length-1 ? .28 : .15;
-      oscillator.type=success&&index%2===0?'sine':'triangle';
-      oscillator.frequency.setValueAtTime(success?frequency*.78:frequency,t);
-      if(success)oscillator.frequency.exponentialRampToValueAtTime(frequency,t+.05);
-      gain.gain.setValueAtTime(.0001,t);
-      gain.gain.exponentialRampToValueAtTime(success ? .065:.04,t+.012);
-      gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-      oscillator.connect(gain).connect(audio.destination);
-      oscillator.start(t);
-      oscillator.stop(t+duration+.01);
-    });
-  } catch {}
-}
-function showFeedback(message='', kind='') {
-  feedback.textContent=message;
-  feedback.className='feedback '+kind;
-}
-function pieces(id, type, count, decorate='') {
-  const holder=get(id);
-  holder.replaceChildren();
-  let group;
-  for(let index=0;index<count;index++){
-    if(index%5===0){
-      group=document.createElement('div');
-      group.className='bundle';
-      holder.append(group);
-    }
-    const block=document.createElement('span');
-    const extra=decorate==='arriving' && id==='tens' ? decorate : index===count-1?decorate:'';
-    block.className=(type==='block10'?'hundred-ten':type)+(extra?' '+extra:'');
-    if(type==='block10')block.style.setProperty('--rod',rodColors[index%rodColors.length]);
-    block.setAttribute('role','img');
-    block.setAttribute('aria-label',type==='block10'?'Une dizaine':extra==='unit-removed'?'Une unité barrée':'Une unité');
-    group.append(block);
-  }
-}
-function updateButtons() {
-  const required=(addend+2)/10;
-  get('add').disabled=complete||added===required;
-  get('remove').disabled=complete||added!==required||restored===2;
-  const remaining=required-added;
-  get('instruction').textContent=remaining
-    ? 'Enlève '+remaining+(remaining===1?' dizaine.':' dizaines, une à une.')
-    : restored===2?'Compte les centaines, les dizaines et les unités.':restored===1?'Ajoute encore une unité.':'Ajoute deux unités, une à une.';
-}
-const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-let savedStart=null,savedEnd=null;
-answer.addEventListener('select',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
-answer.addEventListener('click',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
-answer.addEventListener('input',()=>{savedStart=answer.selectionStart;savedEnd=answer.selectionEnd});
-get('keypad').addEventListener('click',event=>{
-  const key=event.target.closest('[data-digit]')?.dataset.digit;
-  if(!key||answer.readOnly)return;
-  const old=answer.value;
-  let start=Math.min(old.length,savedStart??answer.selectionStart??old.length);
-  const end=Math.min(old.length,savedEnd??answer.selectionEnd??start);
-  let insert=key;
-  if(key==='erase'){insert='';if(start===end)start=Math.max(0,start-1);}
-  else if(old.length-(end-start)>=answer.maxLength)return;
-  answer.value=old.slice(0,start)+insert+old.slice(end);
-  savedStart=savedEnd=start+insert.length;
-  try{answer.setSelectionRange(savedStart,savedEnd)}catch(e){}
-  answer.dispatchEvent(new Event('input',{bubbles:true}));
-  if(!touchDevice())answer.focus({preventScroll:true});
-});
-function renderTens(animate=false) {
-  const tens=Math.floor(number/10)-added;
-  const hundreds=Math.floor(tens/10);
-  const exchanged=animate&&tens%10===9;
-  const holder=get('hundreds');
-  get('hundredsTray').hidden=hundreds===0;
-  holder.innerHTML=Array.from({length:hundreds},(_,i)=>{
-    const arrival='';
-    const rods=rodColors.map(color=>'<span class="hundred-ten" style="--rod:'+color+'"></span>').join('');
-    return '<span class="hundred'+arrival+'" role="img" aria-label="Une centaine composée de dix dizaines">'+rods+'</span>';
-  }).join('');
-  pieces('tens','block10',tens%10,exchanged?'arriving':'');
-  return exchanged;
-}
-let pdfRows=[];
-function newExercise() {
-  const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
-  number=candidates[Math.floor(Math.random()*candidates.length)];
-  added=0;
-  restored=0;
-  complete=false;
-  get('operation').textContent=number+' − '+addend+' =';
-  pdfRows.push(number+' − '+addend+' = _');
-  answer.value='';
-  savedStart=savedEnd=null;
-  answer.readOnly=false;
-  get('keypad').hidden=false;
-  get('check').hidden=false;
-  get('next').hidden=true;
-  renderTens();
-  pieces('ones','block1',number%10);
-  showFeedback();
-  updateButtons();
-}
-get('add').onclick=()=>{
-  if(get('add').disabled)return;
-  added++;
-  const exchanged=renderTens(true);
-  showFeedback(exchanged?'Une centaine est échangée contre 10 dizaines ; une dizaine est enlevée.':'');
-  sound('tap');
-  updateButtons();
-  if(get('add').disabled){if(!touchDevice())get('remove').focus();}
-};
-get('remove').onclick=()=>{
-  if(get('remove').disabled)return;
-  restored++;
-  pieces('ones','block1',number%10+restored,'arriving');
-  showFeedback();
-  sound('tap');
-  updateButtons();
-  if(!touchDevice()){if(restored===2)answer.focus();else get('remove').focus();}
-};
-function verifyAnswer(){
-  if(complete)return;
-  if(added<(addend+2)/10){const left=(addend+2)/10-added;showFeedback('Enlève encore '+left+(left===1?' dizaine.':' dizaines.'),'bad');return;}
-  if(restored!==2){const left=2-restored;showFeedback('Ajoute encore '+left+(left===1?' unité.':' unités.'),'bad');return;}
-  if(!answer.value.trim()){showFeedback('Écris le résultat dans la case en haut.','bad');if(!touchDevice())answer.focus();return;}
-  if(!/^\d{1,3}$/.test(answer.value.trim())||Number(answer.value)!==number-addend){
-    showFeedback('Essaie encore. Compte toutes les unités, y compris les deux unités ajoutées.','bad');
-    sound('bad');
-    answer.select();
-    return;
-  }
-  complete=true;
-  answer.readOnly=true;
-  get('keypad').hidden=true;
-  showFeedback('Bravo ! '+number+' − '+addend+' = '+(number-addend)+'.','good');
-  sound('good');
-  updateButtons();
-  get('check').hidden=true;
-  get('next').hidden=false;
-  if(!touchDevice())get('next').focus();
-}
-get('check').onclick=verifyAnswer;
-answer.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(complete)get('next').click();else verifyAnswer();}});
-buttons.forEach(button=>{button.onclick=()=>{
-  pdfRows=[];
-  addend=Number(button.dataset.add);
-  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
-};});
-levels.forEach(button=>{button.onclick=()=>{
-  pdfRows=[];
-  digits=Number(button.dataset.size);
-  levels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
-};});
-get('next').onclick=()=>{newExercise();if(!touchDevice())get('add').focus();};
-const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=get('sound').className;pdfExport.textContent='Exporter les calculs en PDF';pdfExport.onclick=()=>window.exportCalculCE1("Mission — Enlever 8, 18 ou 28",pdfRows);get('sound').after(pdfExport);
-get('sound').onclick=()=>{
-  muted=!muted;
-  get('sound').textContent=muted?'♫ Sons : OFF':'♫ Sons : ON';
-  get('sound').setAttribute('aria-pressed',String(!muted));
-  if(!muted)sound('tap');
-};
-const canvas=get('stars'),ctx=canvas.getContext('2d');
-if(ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let stars=[];
-  function resize(){
-    canvas.width=innerWidth;
-    canvas.height=innerHeight;
-    stars=Array.from({length:70},()=>[Math.random()*canvas.width,Math.random()*canvas.height,Math.random()*1.2+.4]);
-  }
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#80daff70';
-    for(const star of stars){
-      star[1]=(star[1]+.3)%canvas.height;
-      ctx.beginPath();
-      ctx.arc(...star,0,2*Math.PI);
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  resize();
-  addEventListener('resize',resize);
-  requestAnimationFrame(draw);
-}
-newExercise();
-</script>
-<script>
-(()=>{
-'use strict';
-if(window.__blejaLandscapeLoaded)return;
-window.__blejaLandscapeLoaded=true;
-function init(){
- const language=(document.documentElement.lang||'fr').toLowerCase().split('-')[0];
- const translations={
-  fr:{enter:'↻ Affichage horizontal',exit:'↙ Quitter le plein écran',label:'Affichage du jeu',help:'Sur Android, active « Rotation auto » dans les réglages rapides, puis tourne le téléphone. Sur iPhone ou iPad, désactive le verrouillage de l’orientation, puis tourne l’appareil. Si nécessaire, ouvre ce jeu directement dans Chrome ou Safari plutôt que dans l’ENT.',fallback:'Active la rotation automatique, puis tourne ton appareil. Tu peux aussi continuer à jouer en portrait.'},
-  en:{enter:'↻ Landscape view',exit:'↙ Exit full screen',label:'Game display',help:'On Android, turn on Auto-rotate in quick settings, then turn your phone. On iPhone or iPad, turn off orientation lock, then turn the device. If needed, open this game directly in Chrome or Safari rather than in the school portal.',fallback:'Turn on auto-rotate, then turn your device. You can also keep playing in portrait view.'},
-  es:{enter:'↻ Vista horizontal',exit:'↙ Salir de pantalla completa',label:'Vista del juego',help:'En Android, activa «Girar automáticamente» en los ajustes rápidos y gira el teléfono. En iPhone o iPad, desactiva el bloqueo de orientación y gira el dispositivo. Si es necesario, abre el juego directamente en Chrome o Safari en lugar del portal escolar.',fallback:'Activa la rotación automática y gira el dispositivo. También puedes seguir jugando en vertical.'},
-  zh:{enter:'↻ 横屏显示',exit:'↙ 退出全屏',label:'游戏显示',help:'在安卓设备上，请在快捷设置中开启“自动旋转”，然后横放手机。在 iPhone 或 iPad 上，请关闭屏幕方向锁定，然后横放设备。如有需要，请直接使用 Chrome 或 Safari 打开游戏，而不是通过学校平台打开。',fallback:'请开启自动旋转，然后横放设备。你也可以继续使用竖屏玩游戏。'}
- };
- const text=translations[language]||translations.fr;
- let button=document.getElementById('horizontal-toggle');
- let tools=button?.closest('.horizontal-tools');
- if(!tools){tools=document.createElement('div');tools.className='horizontal-tools';document.body.prepend(tools);}
- tools.classList.add('bleja-landscape-tools','notranslate');tools.setAttribute('translate','no');tools.setAttribute('role','group');tools.setAttribute('aria-label',text.label);
- if(!button){button=document.createElement('button');button.id='horizontal-toggle';button.type='button';tools.prepend(button);}
- let status=document.getElementById('horizontal-status');
- if(!status){status=document.createElement('p');status.id='horizontal-status';tools.append(status);}
- status.hidden=true;status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- button.type='button';button.setAttribute('aria-controls',status.id);
- const style=document.createElement('style');style.dataset.blejaLandscape='';
- style.textContent=`
- .bleja-landscape-tools{box-sizing:border-box;position:fixed;z-index:2147483000;top:0;left:0;right:0;flex:none;max-width:none;width:100%;margin:0;pointer-events:none;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:9px}
- .bleja-landscape-tools>*{pointer-events:auto}
- .bleja-landscape-tools #horizontal-toggle{box-sizing:border-box;position:static;display:inline-flex;align-items:center;justify-content:center;max-width:100%;width:auto;min-height:44px;padding:10px 16px;border:2px solid #16706c;border-radius:12px;color:#fff;background:linear-gradient(#258f86,#12615f);box-shadow:0 4px 0 #093e3d;font:700 14px/1.3 system-ui,sans-serif;text-align:center;text-transform:none;letter-spacing:normal;white-space:normal;cursor:pointer;touch-action:manipulation}
- .bleja-landscape-tools #horizontal-toggle:focus-visible{outline:3px solid #efb34f;outline-offset:3px}
- .bleja-landscape-tools #horizontal-toggle:disabled{opacity:.65;cursor:wait}
- .bleja-landscape-tools #horizontal-status{box-sizing:border-box;flex-basis:100%;background:#fff8dc;border:1px solid #c4a864;border-radius:10px;color:#3e3420;padding:9px 12px;margin:0;font:14px/1.5 system-ui,sans-serif;text-shadow:none;letter-spacing:normal;max-height:35vh;overflow:auto}
- .bleja-landscape-tools #horizontal-status[hidden]{display:none!important}
- html:fullscreen{overflow:auto}html:fullscreen body{min-height:100%;overflow:auto}
- @media(orientation:landscape) and (max-height:600px){.bleja-landscape-tools{padding-top:6px;padding-bottom:6px}.bleja-landscape-tools #horizontal-toggle{min-height:36px;padding:6px 12px;font-size:12px}.bleja-landscape-tools #horizontal-status{font-size:12px}}
- `;document.head.append(style);
- // Fixed game menus and flex-based bodies must not hide or push this control off screen.
- if(!tools.hasAttribute('data-landscape-in-flow')){
-  const body=document.body,originalPadding=parseFloat(getComputedStyle(body).paddingTop)||0;
-  body.style.boxSizing='border-box';
-  function reserveSpace(){body.style.paddingTop=(originalPadding+tools.getBoundingClientRect().height)+'px';}
-  reserveSpace();
-  if(window.ResizeObserver)new ResizeObserver(reserveSpace).observe(tools);
-  else addEventListener('resize',reserveSpace);
+const $=x=>document.getElementById(x),on=(x,f)=>$(x).onclick=f, modes=['Apprentissage guidé','Entraînement','Évaluation'],levels=['Deux chiffres · sans échange','Deux chiffres · former une dizaine','Repasser sous 100','Trois chiffres · sans échange','Trois chiffres · avec échanges','Défi mélangé']
+const sounds=['/assets/chocolaterie-ce1/amb.mp3','/assets/chocolaterie-ce1/lever.mp3','/assets/chocolaterie-ce1/snap.mp3','/assets/chocolaterie-ce1/ding.mp3'].map(src=>new Audio(src))
+sounds[0].loop=true;sounds[0].volume=.24;sounds.slice(1).forEach(a=>a.volume=.7)
+let opened=false,muted=false,lv=1,mode=0,total=10,adds=[18],deck=[],index=0,records=[],n,a,added,removed,broken,typed,attempts,assist,done,busy,visible,epoch=0
+const pick=xs=>xs[Math.floor(Math.random()*xs.length)]
+function shuffle(xs){for(let i=xs.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs}
+function play(i){if(muted||document.hidden)return;let s=sounds[i];if(i)s.currentTime=0;if(s.paused)s.play().catch(()=>{})}
+function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}
+document.addEventListener('pointerdown',()=>play(0));document.addEventListener('keydown',()=>play(0))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sounds.forEach(s=>s.pause());else play(0)})
+on('full',()=>document.fullscreenElement?document.exitFullscreen():full())
+on('sound',()=>{muted=!muted;$('sound').textContent=muted?'Son coupé':'Son activé';if(muted)sounds.forEach(s=>s.pause());else play(0)})
+function pool(l,k){
+ const list=[]
+ for(let x=k+2;x<=999;x++){
+ const low=x<100,carry=x%10>=8,borrow=x%100<k+2
+ const tier=low?(carry?2:1):x-k<100?3:(borrow||carry?5:4)
+ if(tier===l)list.push(x)
  }
- const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
- const landscape=()=>matchMedia('(orientation:landscape)').matches;
- function message(value){status.textContent=value;status.hidden=!value;}
- function sync(){const full=isFull();button.textContent=full?text.exit:text.enter;button.setAttribute('aria-pressed',String(full));}
- button.addEventListener('click',async()=>{
-  button.disabled=true;
-  try{
-   if(isFull()){
-    if(screen.orientation?.unlock)screen.orientation.unlock();
-    if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-    message('');return;
-   }
-   const root=document.documentElement,enter=root.requestFullscreen||root.webkitRequestFullscreen;
-   if(enter){try{await enter.call(root);}catch{}}
-   let locked=false;
-   if(screen.orientation?.lock){try{await screen.orientation.lock('landscape');locked=true;}catch{}}
-   message(locked||landscape()?'':text.help);
-  }catch{message(landscape()?'':text.fallback);}
-  finally{button.disabled=false;sync();}
- });
- document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
- addEventListener('orientationchange',()=>{if(landscape())message('');});
- sync();
+ return list
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-
-
-</script>
-</body></html>
+function series(){
+ let group=[],ks=[],seen=new Set(),out=[]
+ for(let i=0;i<total;i++){
+ if(!group.length)group=shuffle([1,2,3,4,5]);if(!ks.length)ks=shuffle([...adds])
+ let l=lv===6?group.pop():lv,k=ks.pop(),list=pool(l,k),unused=list.filter(x=>!seen.has(x+':'+k)),x=pick(unused.length?unused:list)
+ if(i===0&&lv===1&&k===18&&mode===0)x=46
+ seen.add(x+':'+k);out.push([x,k])
+ }return out
+}
+function begin(){deck=series();index=0;records=[];exercise()}
+function exercise(){
+ epoch++;opened=false;busy=done=broken=assist=false;added=removed=attempts=0;typed='';[n,a]=deck[index];visible=mode===0
+ $('claw').hidden=true;$('gift').hidden=true;$('check').textContent='Vérifier';$('check').className=''
+ $('order').textContent='Commande '+(index+1)+' / '+total
+ $('question').innerHTML=n+' <span>− '+a+'</span> = ?'
+ $('setup').innerHTML='<span>Niveau '+lv+'</span> · '+['Guidé','Entraînement','Évaluation'][mode]+' ▾'
+ $('hundredTray').hidden=n<100
+ $('show').hidden=mode===2
+ $('mental').querySelector('h2').textContent=mode===2?'Calcule sans aide.':'À toi de calculer !'
+ update();draw();guide();progress()
+}
+function parts(){
+ const v=n-added*10+removed
+ return [Math.floor(v/100)-Number(opened),Math.floor(v/10)%10+10*Number(opened),v%10]
+}
+function needOpen(){return added<(a+2)/10&&parts()[1]===0}
+function stage(){return needOpen()?'split':added<(a+2)/10?'add':removed<2?'take':'answer'}
+function guide(){
+ let k=stage(),left=(a+2)/10-added
+ let str=!visible?(mode===1?'Calcule de tête ou utilise les chocolats.':'Écris le résultat puis valide.') :
+ k==='add'?(added===0?'Pour retirer '+a+', retire '+(a+2)+' puis ajoute 2.':'Retire encore '+left+' barre'+(left>1?'s':'')+' de dix.') :
+ needOpen()?'Ouvre une tablette de 100 pour obtenir dix barres.':k==='split'?'Il manque des carrés. Casse une barre de dix.' :
+ k==='take'?(removed?'Ajoute encore un carré.':'Ajoute deux carrés, un à un.') :
+ 'Compte les chocolats qui restent et écris le résultat.'
+ $('instruction').textContent=str
+}
+function progress(){
+ $('marks').textContent=mode===2?records.length+' / '+total:records.filter(r=>r.ok).length+' / '+total
+ $('dots').innerHTML=deck.map((_,i)=>'<i class="'+(records[i]?(mode===2||records[i].ok?'y':'n'):i===index?'here':'')+'"></i>').join('')
+}
+function update(){
+ $('split').textContent=needOpen()?'Ouvrir une tablette':'Ouvrir une tablette';$('mental').hidden=visible||done
+ $('actions').hidden=!visible||done
+ for(let k of ['add','split','take']){let active=k===stage()&&!busy&&!done;$(k).disabled=!active;$(k).className=active?'gold':''}
+ $('answer').textContent=typed||'?'
+ $('check').disabled=busy||(!done&&visible&&stage()!=='answer')
+ $('keys').querySelectorAll('button').forEach(b=>b.disabled=busy||done)
+}
+const ids=['hundreds','tens','units']
+function draw(){
+ let arr=parts()
+ ids.forEach((id,j)=>{
+ let mat=$(id),m=arr[j],w=mat.clientWidth,h=mat.clientHeight;mat.replaceChildren()
+ if(!m||!w||!h)return
+ let cols=1,size=0,ratio=j===1?10:1
+ for(let c=1;c<=m;c++){let d=Math.min(w/(c+.12),h/((ratio+.09)*Math.ceil(m/c)));if(d>size){cols=c;size=d}}
+ if(j===1){cols=m;size=Math.min(w/(m*1.14+.15),h/10.5)}
+ let rows=Math.ceil(m/cols),gap=size*(j===1?.13:.07)
+ if(j===2)size=Math.min(size,Math.min(w,h)*.31)
+ gap=size*(j===1?.13:.07)
+ let dx=size+gap,dy=size*ratio+gap
+ for(let i=0;i<m;i++){
+ let el=document.createElement('div'),action=j===1?'add':j===0?'split':''
+ el.className='choc '+id+(action&&stage()===action&&!busy&&!done?' hot':'')
+ el.style.cssText='width:'+size+'px;height:'+size*ratio+'px;left:'+((w-cols*dx+gap)/2+i%cols*dx)+'px;top:'+((h-rows*dy+gap)/2+Math.floor(i/cols)*dy)+'px'
+ if(action)el.onclick=()=>move(action,el)
+ mat.append(el)
+ }
+ })
+}
+new ResizeObserver(draw).observe($('machine'))
+function fly(el,from,duration){
+ let r=el.getBoundingClientRect()
+ return el.animate([{transform:'translate('+(from.x-r.x)+'px,'+(from.y-r.y)+'px) scale(.5)',opacity:.4},{transform:'none',opacity:1}],{duration,easing:'ease-out'}).finished.catch(()=>{})
+}
+async function move(k,el){
+ if(!visible||done||busy||k!==stage()||$('modal').open)return
+ let token=epoch,old=parts();busy=true;update()
+ if(k==='take'){
+ play(1);removed++;draw()
+ const carry=old[2]===9,large=carry&&old[1]===9
+ const target=$(large?'hundreds':carry?'tens':'units').lastElementChild
+ if(carry)$('instruction').textContent=large?'10 barres de dix forment une tablette de 100.':'10 carrés forment une barre de dix.'
+ if(target)await fly(target,{x:innerWidth,y:target.getBoundingClientRect().y},carry?920:470)
+ }else if(k==='split'&&needOpen()){
+ play(2);let origin=(el||$('hundreds').lastElementChild).getBoundingClientRect();opened=true;draw()
+ $('instruction').textContent='100 carrés = 10 barres de dix.'
+ await Promise.all([...$('tens').children].map((u,i)=>fly(u,{x:origin.x+i*origin.width/10,y:origin.y},520+i*43)))
+ }else{
+ play(1);let block=el||$('tens').lastElementChild,r=block.getBoundingClientRect(),cl=$('claw')
+ cl.hidden=false;cl.style.left=r.x+r.width/2+'px';cl.style.top=r.y+r.height*.42+'px'
+ cl.animate([{translate:'0 -85vh'},{translate:'0 0',offset:.42},{translate:'0 0',offset:.56},{translate:'0 -85vh'}],{duration:790,easing:'ease-in-out'})
+ await block.animate([{translate:'0 0'},{translate:'0 0',offset:.56},{translate:'0 -85vh'}],{duration:790,easing:'ease-in-out'}).finished.catch(()=>{})
+ if(token!==epoch)return
+ cl.hidden=true;added++;opened=false
+ }
+ if(token!==epoch)return
+ busy=false;update();draw();guide()
+}
+for(let id of ['add','split','take'])on(id,()=>move(id))
+on('show',()=>{assist=visible=true;update();draw();guide()})
+function type(k){
+ if($('modal').open||busy)return
+ if(k==='✓'){check();return}
+ if(done)return
+ if(k==='⌫')typed=typed.slice(0,-1)
+ else if(typed.length<3)typed=String(+(typed+k))
+ $('answer').textContent=typed||'?'
+}
+for(let k of '123456789⌫0✓'){let button=document.createElement('button');button.textContent=k;button.onclick=()=>type(k);if(k==='✓')button.ariaLabel='Valider';if(k==='⌫')button.ariaLabel='Effacer';$('keys').append(button)}
+on('check',check)
+document.addEventListener('keydown',e=>{if($('modal').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;let k=/^\d$/.test(e.key)?e.key:({Backspace:'⌫',Delete:'⌫',Enter:'✓'})[e.key];if(k){e.preventDefault();type(k)}})
+function check(){
+ if(busy||$('modal').open)return
+ if(done){if(index+1===total)report();else{index++;exercise()}return}
+ if(visible&&stage()!=='answer'){guide();return}
+ if(!typed){$('instruction').textContent='Écris ta réponse avec le pavé numérique.';return}
+ let ok=+typed===n-a
+ if(!ok&&mode!==2){
+ attempts++;typed='';update();$('instruction').textContent=visible?'Compte à nouveau les tablettes, les barres et les carrés.':'Retire '+(a+2)+' puis ajoute 2. Essaie encore !'
+ $('answer').animate([{translate:'-6px'},{translate:'6px'},{translate:'0'}],{duration:220});return
+ }
+ records.push({n,a,ok,typed,attempts,assist});done=true;update();progress()
+ $('check').textContent=index+1===total?'Voir le bilan':'Suivant →';$('check').className='next'
+ if(mode===2){$('instruction').textContent='Réponse enregistrée.';$('mental').hidden=false;return}
+ $('question').innerHTML=n+' − '+a+' = <span>'+(n-a)+'</span>'
+ $('instruction').textContent=n+' − '+(a+2)+' = '+(n-a-2)+'　puis　'+(n-a-2)+' + 2 = '+(n-a)
+ $('reward').textContent='Bravo ! '+(n-a)+' chocolats emballés.'
+ $('gift').hidden=false;play(3)
+ $('gift').animate([{opacity:0},{opacity:1}],{duration:350})
+ $('gift').querySelector('img').animate([{translate:'-80% 0',opacity:0},{translate:'3% 0',opacity:1,offset:.77},{translate:'0 0'}],{duration:730,easing:'ease-out'})
+}
+function modal(html){
+ let d=$('modal');d.innerHTML='<div class=inner>'+html+'</div>';if(!d.open)d.showModal()
+}
+function setup(){
+ let choices=adds.slice()
+ modal('<h2>Choisis ta série</h2><label>Niveau<select id=level>'+levels.map((x,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+x+'</option>').join('')+'</select></label><div class=row id=choice></div><label>Mode<select id=mode>'+modes.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></label><label>Longueur<select id=len><option value=10>10 calculs</option><option value=20>20 calculs</option></select></label><p>Choisis une ou plusieurs soustractions.</p><div class=row><button id=back>Retour</button><button class=gold id=go>Commencer</button></div>')
+ $('level').value=lv;$('mode').value=mode;$('len').value=total
+ for(let k of [8,18,28]){
+ let b=document.createElement('button');b.textContent='−'+k;b.setAttribute('aria-pressed',choices.includes(k))
+ b.onclick=()=>{if(choices.includes(k))choices=choices.filter(x=>x!==k);else choices.push(k);b.setAttribute('aria-pressed',choices.includes(k));$('go').disabled=!choices.length};$('choice').append(b)
+ }
+ on('back',()=>$('modal').close())
+ on('go',()=>{lv=+$('level').value;mode=+$('mode').value;total=+$('len').value;adds=choices;$('modal').close();full();begin()})
+}
+on('setup',setup);on('restart',setup)
+on('help',()=>{
+ modal('<h2>Le secret du chocolatier</h2><p>1 tablette = 100 carrés<br>1 barre = 10 carrés</p><p><b>− 8</b>　→　− 10 puis + 2<br><b>− 18</b>　→　− 20 puis + 2<br><b>− 28</b>　→　− 30 puis + 2</p><p>Retire les barres une par une. Si tu manques de barres, ouvre une tablette. Puis ajoute deux carrés. Dix carrés forment une barre.</p><p>Touche les barres à retirer ou utilise les boutons. Tape le résultat puis valide avec ✓ ou Entrée.</p><button id=worksheet>Série à imprimer</button> <button class=gold id=back>Retour</button>')
+ on('back',()=>$('modal').close())
+})
+function summary(){return '<p>'+modes[mode]+' · Niveau '+lv+' · '+records.filter(r=>r.ok&&!r.attempts).length+' / '+total+' réussis du premier coup</p>'}
+function table(bilan){
+ return '<table><thead><tr><th>Nº</th><th>Calcul</th>'+(bilan?'<th>Réponse</th><th>Résultat</th><th>Bilan</th>':'<th>Réponse</th>')+'</tr></thead><tbody>'+deck.map(([x,k],i)=>{
+ let r=records[i];return '<tr><td>'+(i+1)+'</td><td>'+x+' − '+k+'</td>'+(bilan?'<td>'+r.typed+'</td><td>'+(x-k)+'</td><td>'+(!r.ok?'À revoir':r.attempts?'Après correction':r.assist?'Avec aide':'Réussi')+'</td>':'<td>____________</td>')+'</tr>'}).join('')+'</tbody></table>'
+}
+function printPage(bilan){
+ $('printSheet').innerHTML='<h2>La chocolaterie extraordinaire · CE1</h2><p>Prénom ____________________　 Date ___________</p>'+(bilan?summary():'<p>Calcule en retirant des dizaines puis en ajoutant 2.</p>')+table(bilan)
+ let was=$('modal').open;if(was)$('modal').close();window.print();if(was)report()
+}
+document.addEventListener('click',e=>{if(e.target.id==='worksheet'){$('modal').close();printPage(false)}})
+function report(){
+ modal('<h2>Bilan de la série</h2>'+summary()+'<div id=results>'+table(true)+'</div><p></p><div class=row><button id=export>Imprimer</button><button id=again>Rejouer</button><button id=change class=gold>Autre série</button></div>')
+ on('export',()=>printPage(true));on('again',()=>{$('modal').close();begin()});on('change',setup)
+}
+const opts=new URLSearchParams(location.search)
+mode=Math.max(0,['learn','practice','test'].indexOf(opts.get('mode')))
+total=opts.get('questions')==='20'?20:10
+begin()
+</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>

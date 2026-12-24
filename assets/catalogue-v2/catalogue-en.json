@@ -425,12 +425,12 @@
     "id": "en-mission-ajouter-8-18-28-ce1",
     "sourceId": "mission-ajouter-8-18-28-ce1",
     "slug": "addition-mission-8-18-28-up-to-999",
-    "title": "Mission +8, +18, +28 — Up to 999",
+    "title": "The Amazing Chocolate Factory — +8, +18, +28",
     "url": "/en/games/addition-mission-8-18-28-up-to-999/",
     "path": "/en/games/addition-mission-8-18-28-up-to-999/",
-    "description": "Practise adding 8, 18 or 28 to two- and three-digit numbers by adding tens, then taking away two ones.",
-    "short": "Practise adding 8, 18 or 28 to two- and three-digit numbers by adding tens, then taking away two ones.",
-    "objective": "Use compensation to add 8, 18 or 28: add one, two or three tens, then subtract two ones.",
+    "description": "Pack boxes of chocolates across six levels. Add the tens, then remove 2 squares.",
+    "short": "Pack boxes of chocolates across six levels. Add the tens, then remove 2 squares.",
+    "objective": "Add the tens, then remove 2 squares.",
     "levels": [
       "CE1"
     ],
@@ -443,21 +443,30 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "en",
-    "thumb": "/assets/catalogue-v2/captures/addition-mission-8-18-28-up-to-999.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/addition-mission-8-18-28-up-to-999.webp",
-    "imageAlt": "Mission +8, +18, +28 — Up to 999 — Illustrated preview of the place-value blocks",
-    "ficheUrl": "/en/fiches/mission-ajouter-8-18-28-ce1/"
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-additions-en.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-additions-en.webp",
+    "imageAlt": "The Amazing Chocolate Factory · 41 + 18",
+    "ficheUrl": "/en/fiches/mission-ajouter-8-18-28-ce1/",
+    "pdfUrl": "/pdf/chocolaterie-additions-en.pdf",
+    "pdfLabel": "Worksheets and answers",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-additions-en.pdf",
+        "label": "Worksheets and answers",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-mission-enlever-8-18-28-ce1",
     "sourceId": "mission-enlever-8-18-28-ce1",
     "slug": "subtraction-mission-8-18-28-up-to-999",
-    "title": "Mission −8, −18, −28 — Up to 999",
+    "title": "The Amazing Chocolate Factory — −8, −18, −28",
     "url": "/en/games/subtraction-mission-8-18-28-up-to-999/",
     "path": "/en/games/subtraction-mission-8-18-28-up-to-999/",
-    "description": "Practise subtracting 8, 18 or 28 from two- and three-digit numbers by taking away tens, then adding two ones.",
-    "short": "Practise subtracting 8, 18 or 28 from two- and three-digit numbers by taking away tens, then adding two ones.",
-    "objective": "Use compensation to subtract 8, 18 or 28: subtract one, two or three tens, then add two ones.",
+    "description": "Pack boxes of chocolates across six levels. Take away the tens, then add 2 squares.",
+    "short": "Pack boxes of chocolates across six levels. Take away the tens, then add 2 squares.",
+    "objective": "Take away the tens, then add 2 squares.",
     "levels": [
       "CE1"
     ],
@@ -470,10 +479,19 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "en",
-    "thumb": "/assets/catalogue-v2/captures/subtraction-mission-8-18-28-up-to-999.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/subtraction-mission-8-18-28-up-to-999.webp",
-    "imageAlt": "Mission −8, −18, −28 — Up to 999 — Illustrated preview of the place-value blocks",
-    "ficheUrl": "/en/fiches/mission-enlever-8-18-28-ce1/"
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-soustractions-en.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-soustractions-en.webp",
+    "imageAlt": "The Amazing Chocolate Factory · 118 − 18",
+    "ficheUrl": "/en/fiches/mission-enlever-8-18-28-ce1/",
+    "pdfUrl": "/pdf/chocolaterie-soustractions-en.pdf",
+    "pdfLabel": "Worksheets and answers",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-soustractions-en.pdf",
+        "label": "Worksheets and answers",
+        "language": "en"
+      }
+    ]
   },
   {
     "id": "en-mission-demineur",

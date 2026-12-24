@@ -425,12 +425,12 @@
     "id": "mission-ajouter-8-18-28-ce1",
     "sourceId": "mission-ajouter-8-18-28-ce1",
     "slug": "mision-sumar-8-18-28-hasta-999",
-    "title": "Misión +8, +18, +28 — Hasta 999",
+    "title": "La chocolatería extraordinaria — +8, +18, +28",
     "url": "/es/games/mision-sumar-8-18-28-hasta-999/",
     "path": "/es/games/mision-sumar-8-18-28-hasta-999/",
-    "description": "Practica la suma de 8, 18 o 28 a números de dos y tres cifras: primero añade decenas y después quita dos unidades.",
-    "short": "Practica la suma de 8, 18 o 28 a números de dos y tres cifras: primero añade decenas y después quita dos unidades.",
-    "objective": "Sumar 8, 18 o 28 por compensación: añadir una, dos o tres decenas y quitar dos unidades.",
+    "description": "Prepara cajas de bombones en seis niveles. Añade las decenas y quita 2 cuadraditos.",
+    "short": "Prepara cajas de bombones en seis niveles. Añade las decenas y quita 2 cuadraditos.",
+    "objective": "Añade las decenas y quita 2 cuadraditos.",
     "levels": [
       "CE1"
     ],
@@ -443,21 +443,30 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/catalogue-v2/captures/mision-sumar-8-18-28-hasta-999.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mision-sumar-8-18-28-hasta-999.webp",
-    "imageAlt": "Misión +8, +18, +28 — Hasta 999 — Vista previa ilustrada de los bloques de base diez",
-    "ficheUrl": "/es/fiches/mission-ajouter-8-18-28-ce1/"
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-additions-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-additions-es.webp",
+    "imageAlt": "La chocolatería extraordinaria · 41 + 18",
+    "ficheUrl": "/es/fiches/mission-ajouter-8-18-28-ce1/",
+    "pdfUrl": "/pdf/chocolaterie-additions-es.pdf",
+    "pdfLabel": "Ejercicios y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-additions-es.pdf",
+        "label": "Ejercicios y soluciones",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "mission-enlever-8-18-28-ce1",
     "sourceId": "mission-enlever-8-18-28-ce1",
     "slug": "mision-restar-8-18-28-hasta-999",
-    "title": "Misión −8, −18, −28 — Hasta 999",
+    "title": "La chocolatería extraordinaria — −8, −18, −28",
     "url": "/es/games/mision-restar-8-18-28-hasta-999/",
     "path": "/es/games/mision-restar-8-18-28-hasta-999/",
-    "description": "Practica la resta de 8, 18 o 28 a números de dos y tres cifras: primero quita decenas y después añade dos unidades.",
-    "short": "Practica la resta de 8, 18 o 28 a números de dos y tres cifras: primero quita decenas y después añade dos unidades.",
-    "objective": "Restar 8, 18 o 28 por compensación: quitar una, dos o tres decenas y añadir dos unidades.",
+    "description": "Prepara cajas de bombones en seis niveles. Quita las decenas y añade 2 cuadraditos.",
+    "short": "Prepara cajas de bombones en seis niveles. Quita las decenas y añade 2 cuadraditos.",
+    "objective": "Quita las decenas y añade 2 cuadraditos.",
     "levels": [
       "CE1"
     ],
@@ -470,10 +479,19 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/catalogue-v2/captures/mision-restar-8-18-28-hasta-999.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mision-restar-8-18-28-hasta-999.webp",
-    "imageAlt": "Misión −8, −18, −28 — Hasta 999 — Vista previa ilustrada de los bloques de base diez",
-    "ficheUrl": "/es/fiches/mission-enlever-8-18-28-ce1/"
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-soustractions-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-soustractions-es.webp",
+    "imageAlt": "La chocolatería extraordinaria · 118 − 18",
+    "ficheUrl": "/es/fiches/mission-enlever-8-18-28-ce1/",
+    "pdfUrl": "/pdf/chocolaterie-soustractions-es.pdf",
+    "pdfLabel": "Ejercicios y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-soustractions-es.pdf",
+        "label": "Ejercicios y soluciones",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "mission-demineur",

@@ -1,5 +1,77 @@
 [
   {
+    "id": "mission-enlever-8-18-28-ce1",
+    "slug": "chocolaterie-jianfa-ce1",
+    "sourceId": "mission-enlever-8-18-28-ce1",
+    "url": "/zh/games/chocolaterie-jianfa-ce1/",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "skill": "mental",
+    "group": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "title": "奇妙巧克力工厂 — −8, −18, −28",
+    "description": "完成六关巧克力装盒挑战。先减整十数，再加两小块。",
+    "short": "完成六关巧克力装盒挑战。先减整十数，再加两小块。",
+    "objective": "先减整十数，再加两小块。",
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-soustractions-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-soustractions-zh.webp",
+    "imageAlt": "奇妙巧克力工厂 · 118 − 18",
+    "pdfUrl": "/pdf/chocolaterie-soustractions-zh.pdf",
+    "pdfLabel": "练习与答案",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-soustractions-zh.pdf",
+        "label": "练习与答案",
+        "language": "zh"
+      }
+    ],
+    "ficheUrl": "/zh/fiches/mission-enlever-8-18-28-ce1/",
+    "path": "/zh/games/chocolaterie-jianfa-ce1/"
+  },
+  {
+    "id": "mission-ajouter-8-18-28-ce1",
+    "slug": "chocolaterie-jiafa-ce1",
+    "sourceId": "mission-ajouter-8-18-28-ce1",
+    "url": "/zh/games/chocolaterie-jiafa-ce1/",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "skill": "mental",
+    "group": "mental",
+    "skillName": "口算",
+    "groupName": "口算",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "zh",
+    "title": "奇妙巧克力工厂 — +8, +18, +28",
+    "description": "完成六关巧克力装盒挑战。先加整十数，再减两小块。",
+    "short": "完成六关巧克力装盒挑战。先加整十数，再减两小块。",
+    "objective": "先加整十数，再减两小块。",
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-additions-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-additions-zh.webp",
+    "imageAlt": "奇妙巧克力工厂 · 41 + 18",
+    "pdfUrl": "/pdf/chocolaterie-additions-zh.pdf",
+    "pdfLabel": "练习与答案",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-additions-zh.pdf",
+        "label": "练习与答案",
+        "language": "zh"
+      }
+    ],
+    "ficheUrl": "/zh/fiches/mission-ajouter-8-18-28-ce1/",
+    "path": "/zh/games/chocolaterie-jiafa-ce1/"
+  },
+  {
     "id": "zh-mission-pirates",
     "sourceId": "mission-pirates",
     "title": "钻石岩的秘密",

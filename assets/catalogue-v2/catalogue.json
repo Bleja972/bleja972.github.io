@@ -431,12 +431,12 @@
   {
     "id": "mission-enlever-8-18-28-ce1",
     "slug": "mission-enlever-8-18-28-ce1",
-    "title": "Mission −8, −18, −28 — CE1 jusqu’à 999",
+    "title": "La chocolaterie extraordinaire — −8, −18, −28",
     "url": "/jeux/mission-enlever-8-18-28-ce1/",
-    "path": "/fiches/mission-enlever-8-18-28-ce1/",
-    "description": "Jeu gratuit de calcul mental CE1 : enlever 8, 18 ou 28 en retirant des dizaines puis en ajoutant deux unités. Deux niveaux, matériel de numération.",
-    "short": "Enlever 8, 18 ou 28 par compensation, avec des dizaines et des unités.",
-    "objective": "Soustraire 8, 18 ou 28 à un nombre de deux ou trois chiffres en retirant 1, 2 ou 3 dizaines puis en ajoutant 2 unités.",
+    "path": "/jeux/mission-enlever-8-18-28-ce1/",
+    "description": "Prépare des coffrets de chocolats en six niveaux. Retire les dizaines puis ajoute 2 carrés.",
+    "short": "Prépare des coffrets de chocolats en six niveaux. Retire les dizaines puis ajoute 2 carrés.",
+    "objective": "Retire les dizaines puis ajoute 2 carrés.",
     "skill": "mental",
     "skillName": "Calcul mental",
     "category": "mental",
@@ -451,19 +451,28 @@
     "new": true,
     "playClicks": 0,
     "ficheUrl": "/fiches/mission-enlever-8-18-28-ce1/",
-    "thumb": "/assets/catalogue-v2/captures/mission-enlever-8-18-28-ce1.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-enlever-8-18-28-ce1.webp",
-    "imageAlt": "Mission −8, −18, −28 CE1 : matériel de numération pour retirer des dizaines et ajouter deux unités."
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-soustractions-fr.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-soustractions-fr.webp",
+    "imageAlt": "La chocolaterie extraordinaire · 118 − 18",
+    "pdfUrl": "/pdf/chocolaterie-soustractions-fr.pdf",
+    "pdfLabel": "Exercices et corrigés",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-soustractions-fr.pdf",
+        "label": "Exercices et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-ajouter-8-18-28-ce1",
     "slug": "mission-ajouter-8-18-28-ce1",
-    "title": "Mission +8, +18, +28 — CE1 jusqu’à 999",
+    "title": "La chocolaterie extraordinaire — +8, +18, +28",
     "url": "/jeux/mission-ajouter-8-18-28-ce1/",
-    "path": "/fiches/mission-ajouter-8-18-28-ce1/",
-    "description": "Jeu gratuit de calcul mental CE1 : ajouter 8, 18 ou 28 en ajoutant des dizaines puis en retirant 2 unités. Trois modes et deux niveaux jusqu’à 999.",
-    "short": "Ajouter 8, 18 ou 28 par compensation, avec des dizaines et des unités.",
-    "objective": "Ajouter 8, 18 ou 28 à un nombre de deux ou trois chiffres en ajoutant 1, 2 ou 3 dizaines puis en retirant 2 unités.",
+    "path": "/jeux/mission-ajouter-8-18-28-ce1/",
+    "description": "Prépare des coffrets de chocolats en six niveaux. Ajoute les dizaines puis retire 2 carrés.",
+    "short": "Prépare des coffrets de chocolats en six niveaux. Ajoute les dizaines puis retire 2 carrés.",
+    "objective": "Ajoute les dizaines puis retire 2 carrés.",
     "skill": "mental",
     "skillName": "Calcul mental",
     "category": "mental",
@@ -478,9 +487,18 @@
     "new": true,
     "playClicks": 0,
     "ficheUrl": "/fiches/mission-ajouter-8-18-28-ce1/",
-    "thumb": "/assets/catalogue-v2/captures/mission-ajouter-8-18-28-ce1.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-ajouter-8-18-28-ce1.webp",
-    "imageAlt": "Mission +8, +18, +28 CE1 : matériel de numération pour ajouter des dizaines et retirer deux unités."
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-additions-fr.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-additions-fr.webp",
+    "imageAlt": "La chocolaterie extraordinaire · 41 + 18",
+    "pdfUrl": "/pdf/chocolaterie-additions-fr.pdf",
+    "pdfLabel": "Exercices et corrigés",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-additions-fr.pdf",
+        "label": "Exercices et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-numeration-cm1",
