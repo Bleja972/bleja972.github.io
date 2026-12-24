@@ -1,0 +1,50 @@
+body.repertoire{background:#000!important;color:#faf7ef;margin:0;overflow-x:clip}
+.repertoire #catalogue{border:0;padding-top:0;scroll-margin-top:0}
+#catalogue #cine{width:100vw;margin-inline:calc(50% - 50vw);margin-bottom:20px}
+#cine [hidden]{display:none!important}
+#cine .cbar{background:black;border:none;position:relative;top:auto;flex-wrap:wrap}
+#cine .cbar nav{padding:0;margin:0;flex-wrap:nowrap}
+#cine .cbar a{border:none;border-radius:0;padding:0}
+#cine .cscene:not(.mer):after{display:none}
+#cine .cscene.ile{background-image:url(ile.webp)}
+#cine .cscene:is(.factory,.castle,.bay,.train){background-image:url(films.webp);background-size:201% 201%;inset:0 0 0 34%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+#cine .factory{background-position:left top}
+#cine .castle{background-position:right bottom}
+#cine .train{background-position:left bottom}
+#cine .bay{background-position:right top}
+#cine .cinfo{width:42%}
+#cine .cposter{min-height:max(315px,31vw);padding-block:2.5%}
+#cine.compact .cposter{min-height:clamp(170px,19vw,350px)}
+#cine.compact .cinfo{width:60%}
+#cine.compact .ctitle{font-size:clamp(34px,4vw,86px);margin:0}
+#cine .ctitle{background:none;border:none;padding:0}
+#cine .cinfo small{color:#ffd37a;letter-spacing:.13em}
+#cine .cplay a{border:0}
+.repertoire #catalogue .game-card,.repertoire main .game{background:#090909;border:0;border-radius:0;box-shadow:none}
+.repertoire #catalogue .card-body{border:none}
+.repertoire main .game img,.repertoire #catalogue .game-image img{transition:transform .4s}
+.repertoire main .thumb{overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.repertoire .game:hover .thumb img,.repertoire #catalogue .game-image:hover img{transform:scale(1.035)}}
+html:not(:lang(zh)) .repertoire :is(#catalogue .card-title,main .game h3,main .game h3 a,main h1,main h2,#catalogue .card-title a){font:400 clamp(29px,2.1vw,49px)/1.2 GreatVibes,Georgia,serif!important;color:#fff4df!important;text-transform:none!important;letter-spacing:normal!important;text-shadow:none!important}
+html:not(:lang(zh)) .repertoire main :is(h1,h2){font-size:clamp(34px,3vw,64px)!important}
+.repertoire main .domain-tile{background:#101010;color:#ffe9bf;border:1px solid #55462e;border-radius:5px;box-shadow:none}
+.repertoire main .domain-tile:hover{border-color:#ffc358}
+.repertoire main .buttons a.pdf-teacher,.repertoire main .buttons a[href*=".pdf"]{background:transparent!important;color:#d4dfeb!important;border:1px solid #677380!important;box-shadow:none!important;white-space:normal}
+.repertoire main .buttons a.play,.repertoire #catalogue .card-actions a.play{background:#fff0d6!important;color:#15110c!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+.repertoire main .game p,.repertoire .intro{color:#c8c8c8}
+.repertoire .filmjump{display:block;width:fit-content;margin:14px auto;color:#ffda8b;font:600 16px Arial;padding:12px}
+@media(max-width:640px){
+#cine .cposter{min-height:395px;padding-bottom:54px}
+#cine .cinfo,#cine.compact .cinfo{width:100%}
+#cine .cscene:is(.factory,.castle,.bay,.train){inset:0 0 32%;mask-image:none}
+#cine.compact .cposter{min-height:260px;padding-bottom:10px}
+#cine.compact .ctitle{font-size:32px}
+#cine.compact .cscene{bottom:15%}
+#cine .cbar .csubjects{gap:5vw}
+}
+.repertoire #catalogue{--paper:#0e0e0e;--cyan:#ffdc95;--line:#393939;--muted:#ccc;--dark:#050505}
+.repertoire #catalogue :is(.filter-sidebar,.filter-control select,.search-field,.search-field input,.game-card,.card-body),.repertoire .games .game{background:#0b0b0b!important;border-color:#353535!important;box-shadow:none!important}
+.repertoire #catalogue .sidebar-list button:is(:hover,[aria-pressed=true]){background:#302717;border-color:#856938;color:#ffe1a0}
+.repertoire .games .game .body{background:#090909}
+.repertoire #catalogue .game-card{border-radius:0!important}
+.repertoire .cbar a{font-weight:500}
