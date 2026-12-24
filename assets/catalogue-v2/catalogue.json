@@ -1160,12 +1160,12 @@
   {
     "id": "mission-dictee-nombres-cp",
     "slug": "mission-dictee-nombres-cp",
-    "title": "Mission Dictée des nombres — CP",
+    "title": "Mission Lune",
     "url": "/jeux/mission-dictee-nombres-cp/",
     "path": "/jeux/mission-dictee-nombres-cp/",
-    "description": "Écoute 15 nombres de 10 à 100, construis-les avec le matériel de numération, puis écris-les en chiffres.",
-    "short": "Écoute 15 nombres de 10 à 100, construis-les avec le matériel de numération, puis écris-les en chiffres.",
-    "objective": "Écouter, composer et écrire les nombres de 10 à 100.",
+    "description": "Mission Lune au CP propose six plages de dictée de 10 à 99, un défi visuel sur la centaine et un entraînement ciblé sur les erreurs.",
+    "short": "Écoute les nombres et écris-les avec ou sans matériel pour guider le robot jusqu’à la base lunaire.",
+    "objective": "Composer et écrire les nombres dictés de 10 à 99 et échanger dix dizaines contre une centaine.",
     "skill": "nombres",
     "skillName": "Composer et écrire les nombres",
     "category": "numeration",
@@ -1179,10 +1179,19 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp",
-    "imageAlt": "Mission Dictée des nombres — CP — Exercice en cours",
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-dictee-nombres-cp-mission-dictee-nombres-cp-en-partie.webp",
-    "ficheUrl": "/fiches/mission-dictee-nombres-cp/"
+    "thumb": "/assets/catalogue-v2/captures/Mission-Lune-CP.webp",
+    "imageAlt": "Le robot lunaire à l’étape 7 avec quatre dizaines et sept unités pour écrire 47.",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Mission-Lune-CP.webp",
+    "ficheUrl": "/fiches/mission-dictee-nombres-cp/",
+    "pdfUrl": "/pdf/Mission-Lune-CP.pdf",
+    "pdfLabel": "Mission Lune CP · 6 dictées et corrigés",
+    "pdfResources": [
+      {
+        "url": "/pdf/Mission-Lune-CP.pdf",
+        "label": "Mission Lune CP · 6 dictées et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-dictee-nombres-ce2",
