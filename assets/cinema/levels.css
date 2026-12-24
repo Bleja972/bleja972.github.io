@@ -48,3 +48,7 @@ html:not(:lang(zh)) .repertoire main :is(h1,h2){font-size:clamp(34px,3vw,64px)!i
 .repertoire .games .game .body{background:#090909}
 .repertoire #catalogue .game-card{border-radius:0!important}
 .repertoire .cbar a{font-weight:500}
+
+#cine .cscene.rome{background-image:url(rome.webp);background-position:50% 40%}
+@media(min-width:641px){#cine:not(.compact) .rome+.cinfo{width:35%}#cine .rome+.cinfo .ctitle{font-size:clamp(36px,4.7vw,128px)}}
+@media(max-width:640px){#cine .cscene.rome{background-position:63% 45%}}
