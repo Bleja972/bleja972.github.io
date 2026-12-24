@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if(id==='les-cinq-eclats-du-temps-ce1')return '/jeux/les-cinq-eclats-du-temps-ce1/';
 if (["/jeux/mission-soustraire-a-100.html","/jeux/mission-complements-100-deux-niveaux.html"].includes(href)) return href+'?v=billes100hd';
 if(["/jeux/mission-tables-multiplication-ce2.html","/jeux/mission-tables-multiplication-cm1.html","/jeux/mission-tables-multiplication-cm2.html","/en/games/mission-multiplication-ce2/","/en/games/mission-multiplication-cm1/","/en/games/mission-multiplication-cm2/","/es/games/mission-multiplication-ce2/","/es/games/mission-multiplication-cm1/","/es/games/mission-multiplication-cm2/","/zh/games/mission-multiplication-ce2/","/zh/games/mission-multiplication-cm1/","/zh/games/mission-multiplication-cm2/"].includes(href)) return href;
   if (id === language + '-lucius-roman-numerals') return '/' + language + '/games/lucius-roman-numerals/';
