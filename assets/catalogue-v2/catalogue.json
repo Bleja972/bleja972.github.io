@@ -1,5 +1,41 @@
 [
   {
+    "id": "train-des-dizaines-ce1",
+    "slug": "train-des-dizaines-ce1",
+    "title": "Le train des dizaines",
+    "url": "/jeux/train-des-dizaines-ce1/",
+    "path": "/jeux/train-des-dizaines-ce1/",
+    "description": "Fais monter les voyageurs dans des wagons de dix places pour franchir la dizaine supérieure. Trois niveaux et 20 additions par voyage.",
+    "short": "Franchir la dizaine supérieure avec des wagons de dix places.",
+    "objective": "Décomposer le nombre à ajouter pour atteindre la dizaine suivante, puis ajouter les unités restantes.",
+    "skill": "calcul-mental",
+    "skillName": "Franchir la dizaine supérieure",
+    "category": "calculs",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CE1",
+    "levels": [
+      "CE1"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/jeux/train-des-dizaines-ce1/Train-des-dizaines-CE1.webp",
+    "screenshotUrl": "/jeux/train-des-dizaines-ce1/Train-des-dizaines-CE1.webp",
+    "imageAlt": "Pour 26 + 8, deux voyageurs sont déjà montés et six attendent sur le quai.",
+    "ficheUrl": "/fiches/train-des-dizaines-ce1/",
+    "pdfUrl": "/jeux/train-des-dizaines-ce1/Train-des-dizaines-CE1.pdf",
+    "pdfLabel": "20 exercices et corrigé",
+    "pdfResources": [
+      {
+        "url": "/jeux/train-des-dizaines-ce1/Train-des-dizaines-CE1.pdf",
+        "label": "20 exercices et corrigé",
+        "language": "fr"
+      }
+    ]
+  },
+  {
     "id": "mission-pirates",
     "title": "Le secret du Diamant",
     "url": "/jeux/mission-pirates/",
