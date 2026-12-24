@@ -753,6 +753,43 @@
     ]
   },
   {
+    "id": "en-le-billard-cp",
+    "slug": "le-billard-cp",
+    "title": "Championship Pool – Grade 1",
+    "url": "/le-billard-cp-en.html",
+    "path": "/le-billard-cp-en.html",
+    "description": "Add and subtract the numbers on the balls to reach a target up to 20. Six levels, three modes and at least three steps per challenge. All answers stay between 1 and 20.",
+    "short": "Add and subtract the numbers on the balls to reach a target up to 20.",
+    "objective": "Add and subtract the numbers on the balls to reach a target up to 20.",
+    "skill": "calcul-mental",
+    "skillName": "Mental arithmetic",
+    "group": "mental",
+    "groupName": "Mental arithmetic",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "contentLanguage": "en",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/en/fiches/le-billard-cp/",
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-cp-en.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-cp-en.webp",
+    "imageAlt": "Championship Pool · Grade 1 · Pool game on red felt with a target number and a calculation in progress",
+    "pdfUrl": "/pdf/billard-champions-cp-en.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/billard-champions-cp-en.pdf",
+        "label": "18 challenges and answers",
+        "language": "en"
+      }
+    ],
+    "category": "calcul-mental-cp"
+  },
+  {
     "id": "en-le-billard-ce2",
     "slug": "le-billard-ce2",
     "title": "Championship Pool – Grade 3",

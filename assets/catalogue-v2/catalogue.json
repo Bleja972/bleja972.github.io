@@ -624,7 +624,6 @@
     "category": "calcul-mental-ce1",
     "level": "CE1",
     "levels": [
-      "CP",
       "CE1"
     ],
     "subject": "Mathématiques",
@@ -640,6 +639,42 @@
     "pdfResources": [
       {
         "url": "/le-billard-ce1-nouveaux-defis.pdf",
+        "label": "18 défis et corrigé",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "le-billard-cp",
+    "slug": "le-billard-cp",
+    "title": "Le Billard des champions – CP",
+    "url": "/le-billard-cp.html",
+    "path": "/le-billard-cp.html",
+    "description": "Additionne et soustrais les nombres des boules pour atteindre une cible jusqu’à 20. Six niveaux, trois modes de jeu et au moins trois calculs par défi. Les résultats restent entre 1 et 20.",
+    "short": "Additionne et soustrais les nombres des boules pour atteindre une cible jusqu’à 20.",
+    "objective": "Additionne et soustrais les nombres des boules pour atteindre une cible jusqu’à 20.",
+    "skill": "calcul-mental",
+    "skillName": "Calcul mental varié",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "category": "calcul-mental-cp",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/fiches/le-billard-cp/",
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-cp-fr.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-cp-fr.webp",
+    "imageAlt": "Le Billard des champions · CP · Partie de billard sur tapis bordeaux avec nombre cible et calcul en cours",
+    "pdfUrl": "/pdf/billard-champions-cp-fr.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/billard-champions-cp-fr.pdf",
         "label": "18 défis et corrigé",
         "language": "fr"
       }

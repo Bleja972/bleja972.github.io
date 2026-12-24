@@ -530,6 +530,43 @@
     ]
   },
   {
+    "id": "zh-le-billard-cp",
+    "slug": "le-billard-cp",
+    "title": "台球冠军挑战赛 – 一年级",
+    "url": "/le-billard-cp-zh.html",
+    "path": "/le-billard-cp-zh.html",
+    "description": "用球上的数字做加减法，得到不超过 20 的目标数。 六个级别，三种模式，每题至少三步。所有计算结果都在 1 到 20 之间。",
+    "short": "用球上的数字做加减法，得到不超过 20 的目标数。",
+    "objective": "用球上的数字做加减法，得到不超过 20 的目标数。",
+    "skill": "calcul-mental",
+    "skillName": "心算",
+    "group": "mental",
+    "groupName": "心算",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "contentLanguage": "zh",
+    "new": true,
+    "weekly": false,
+    "playClicks": 0,
+    "ficheUrl": "/zh/fiches/le-billard-cp/",
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-cp-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-cp-zh.webp",
+    "imageAlt": "台球冠军挑战赛 · 一年级 · 红色台球桌上的数字球、目标数和正在进行的计算",
+    "pdfUrl": "/pdf/billard-champions-cp-zh.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/billard-champions-cp-zh.pdf",
+        "label": "18 道挑战题及参考答案",
+        "language": "zh"
+      }
+    ],
+    "category": "calcul-mental-cp"
+  },
+  {
     "id": "zh-le-billard-ce2",
     "slug": "le-billard-ce2",
     "title": "台球冠军挑战赛 – 三年级",
