@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+if(["/jeux/mission-tables-multiplication-ce2.html","/jeux/mission-tables-multiplication-cm1.html","/jeux/mission-tables-multiplication-cm2.html","/en/games/mission-multiplication-ce2/","/en/games/mission-multiplication-cm1/","/en/games/mission-multiplication-cm2/","/es/games/mission-multiplication-ce2/","/es/games/mission-multiplication-cm1/","/es/games/mission-multiplication-cm2/","/zh/games/mission-multiplication-ce2/","/zh/games/mission-multiplication-cm1/","/zh/games/mission-multiplication-cm2/"].includes(href)) return href;
   if (id === language + '-lucius-roman-numerals') return '/' + language + '/games/lucius-roman-numerals/';
   if (language === 'fr' && id === 'lucius-chiffres-romains') return '/jeux/lucius-chiffres-romains/';
   if (/^\/(en|es|zh)\/games\/blackbeard-(cp|ce1|ce2|cm1)\/$/.test(href)) return href;
@@ -119,10 +120,10 @@ function activateCatalogue(source) {
     ...(!hasMathsOnly && { francais: localise(legacySubjects.francais, 'French') }),
   };
   const subjectIcons = { tous: 'grid', maths: 'math', francais: 'book' };
-  const levels = ['CP', 'CE1', 'CE2', 'CM1'];
-  const yearLabels = { CP: 'Year 2', CE1: 'Year 3', CE2: 'Year 4', CM1: 'Year 5' };
-  const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级' };
-  const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º' };
+  const levels = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'];
+  const yearLabels = { CP: 'Year 2', CE1: 'Year 3', CE2: 'Year 4', CM1: 'Year 5', CM2: 'Year 6' };
+  const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级', CM2: '五年级' };
+  const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º', CM2: '5.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
   const levelLine = game => game.levels.map(levelLabel).join(' · ');
   const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'logique', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];

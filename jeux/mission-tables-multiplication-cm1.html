@@ -1,0 +1,331 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La fabrique aux billes extraordinaires · CM1</title>
+<style>
+@font-face{font-family:book;src:url(/jeux/fabrique-ce1/book.woff)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--gold:linear-gradient(165deg,#fff1ad,#d59743 20%,#94511c 38%,#ffdf89 58%,#b47630 84%,#ffed9f);--paper:linear-gradient(#fff4d5,#e2bf86);--dark:#23130d;--size:min(58dvh,43vw,780px);--gap:clamp(7px,1.3vh,17px)}
+body{margin:0;color:#ffefcd;background:#27150a url(/jeux/fabrique-ce1/bg.webp) center/cover fixed;font:600 clamp(14px,1.8vh,22px) Arial,sans-serif}
+main{min-height:100dvh;background:linear-gradient(#0b0504b0,transparent 35%,transparent 80%,#15060175);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--gap);padding:10px 0;isolation:isolate;position:relative;overflow:hidden}
+header,nav,.modes,.base,.tools,.stat,.tray,.eq,.numbers{display:flex;align-items:center;justify-content:center;gap:8px}
+header{width:100%;position:relative;min-height:48px}
+h1{font:normal clamp(30px,min(5.5vh,4.2vw),80px)/1 book,Georgia;color:#ffe7a4;margin:0;text-shadow:0 3px 1px #381100,0 1px 14px #000;text-align:center}
+button{color:#351906;font:inherit;cursor:pointer;background:var(--paper);padding:.53em .95em;border:2px solid #633811;border-radius:8px;box-shadow:0 0 0 1px #ffc96c,inset 0 1px 4px #fffcc8,0 4px 0 #522a0c,0 6px 9px #0f0604aa;touch-action:manipulation;transition:filter .15s,translate .15s}
+button:hover{filter:brightness(1.13)}button:active{translate:0 3px}button:focus-visible{outline:3px solid white;outline-offset:3px}
+nav,.modes,.tools{gap:9px}
+nav button,.modes button,.tools button,.base button{background:linear-gradient(#513224,#24140d);color:#ffe8b1;box-shadow:inset 0 0 0 1px #af7c41,0 3px 6px #0009;border:1px solid #2e140a}
+button[aria-pressed=true]{background:var(--gold);color:#251107;border-color:#ffc85d;box-shadow:0 0 15px #fd960977,inset 0 0 0 2px #79410a}
+nav button{min-width:3em;font-size:1.13em;padding:.35em .8em}
+.tools{position:absolute;right:1.5vw;font-size:.88em}
+.tools button{padding:.6em}
+.tray{gap:clamp(20px,3vw,60px);padding:5px 0}
+.brass{background:var(--gold);padding:clamp(5px,.8vh,12px);border:2px solid #60370f;border-radius:23px;box-shadow:0 0 0 1px #fec165,0 8px 0 #502508,0 13px 20px #0009,inset 0 0 4px #ffe9a8}
+#plate{position:relative;background:linear-gradient(115deg,#514238,#201c17 45%,#554436);border-radius:16px;padding:calc(var(--size)*.024);border:3px solid #452107}
+#grid{position:relative;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);width:var(--size);height:var(--size);isolation:isolate}
+.socket{border-radius:50%;margin:7%;background:radial-gradient(ellipse at 45% 88%,#48392b,#17120f 51%,#060504 80%);box-shadow:inset 0 3px 6px #000,0 1px 1px #ffe7b973,0 -1px 1px #000}
+.orb{position:absolute;width:10%;height:10%;padding:.46%;z-index:2;pointer-events:none}
+.orb i,.gold,.rain{display:block;width:100%;height:100%;border-radius:50%;background:url(/jeux/fabrique-ce1/ball.webp) center/cover;box-shadow:0 3px 4px #000b,inset 0 0 2px #002f12}
+.ring{position:absolute;left:0;height:10%;width:100%;border:clamp(2px,.32vh,5px) solid #ffe446;border-radius:999px;box-shadow:0 0 6px #ffbd2988,inset 0 0 5px #ffbd2955;z-index:3;pointer-events:none}
+.ring.ten{border-color:#ffdc54;outline:1px solid #d98417;box-shadow:0 0 9px #ffbf26,inset 0 0 4px gold}
+.gate{position:absolute;right:-2%;top:0;width:5%;height:10%;background:var(--gold);border:2px solid #6d3718;border-radius:6px;opacity:0;z-index:5}
+.left{text-align:center}.left button{margin-top:calc(var(--gap) + 6px);font-size:1.14em;background:var(--gold);min-width:85%}
+.console{width:clamp(310px,min(39vw,47dvh),620px)}
+.inner{position:relative;display:grid;gap:var(--gap);padding:clamp(13px,2.1vh,28px);border-radius:15px;background:repeating-linear-gradient(3deg,#38170735 0 2px,#38170700 3px 7px),linear-gradient(105deg,#50230c,#8b4824 32%,#4c1f0c 83%);box-shadow:inset 0 0 14px #100500;border:2px solid #391e0b}
+.stat{justify-content:space-between;font-size:.95em;color:#ffe3a2;text-shadow:0 2px 3px #160600}
+.eq{font:700 clamp(31px,min(4.5vw,6.1dvh),76px) Georgia;gap:.22em;background:#110d09;padding:.2em .1em;border:3px ridge #d79a4b;border-radius:10px;color:#ffdf83;box-shadow:inset 0 0 11px #000}
+.eq span{background:linear-gradient(#4b4135,#211d19 47%,#080706 49%,#3f352b 51%,#171411);padding:.02em .14em;color:#fff4d5;border-radius:5px}
+output{color:#93ff98;min-width:1.8em;text-align:center;text-shadow:0 0 10px #50ef8633}
+#hint{font-size:1.04em;text-align:center;min-height:2.35em;display:grid;place-items:center;line-height:1.18;color:#fff4d1;text-shadow:0 2px 3px #180900}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1vh,12px) 6%;justify-items:center}
+.numbers button{width:100%;height:clamp(39px,6.25dvh,88px);border-radius:50px;border:3px solid #965727;box-shadow:0 0 0 2px #ffc864,0 5px 0 #271406,inset 0 0 0 2px #62492f,inset 0 0 7px #aa7a43;font:bold clamp(24px,3.8vh,48px) Georgia;padding:0}
+.numbers button:nth-child(10),.numbers button:last-child{background:linear-gradient(#593827,#291608);color:#ffdc92}
+#lever{margin:5px 0 2px;color:#fff7d9;background:linear-gradient(#bc4c27,#79220e);border:2px solid #d18842;box-shadow:inset 0 0 0 2px #61230d,0 4px 0 #2e1008;display:flex;align-items:center;justify-content:center;gap:1em;font-size:1.18em;padding:.4em}
+#lever:before{content:"";width:1.4em;height:1.4em;border-radius:50%;background:radial-gradient(circle at 30% 23%,#fff5b4,#e69242 23%,#8d3512 66%,#421209);box-shadow:0 3px 1px #221105,0 0 0 2px #f4ba65}
+#tank{height:clamp(20px,3.1vh,43px);background:linear-gradient(#130f0a,#665744 17%,#201507 33%,#100902 80%,#907252);border:2px ridge #c49a5e;display:flex;align-items:center;border-radius:32px;overflow:hidden}
+.gold{height:95%;width:auto;aspect-ratio:1;max-width:6.66%;filter:hue-rotate(-85deg) saturate(1.8);animation:reward .65s ease-out}
+@keyframes reward{from{transform:translateX(300px) rotate(540deg)}}
+.base{font-size:.92em;margin-top:3px}
+.gear{position:absolute;width:21vw;left:-6vw;bottom:2%;animation:spin 40s linear infinite;z-index:-1;filter:drop-shadow(3px 7px 5px #000)}
+.gear.small{width:13vw;left:11vw;bottom:-6%;animation-direction:reverse;animation-duration:26s}
+@keyframes spin{to{rotate:360deg}}
+.rain{position:fixed;top:-6vh;width:3vw;height:3vw;z-index:8;pointer-events:none}
+#sheet{display:none}
+@media(max-aspect-ratio:1/1),(max-width:760px){:root{--size:min(91vw,44dvh);--gap:7px}main{justify-content:flex-start}header{flex-direction:column}.tools{position:static}h1{font-size:clamp(24px,6.3vw,38px)}nav,.modes{gap:4px}nav button,.modes button{min-width:0;padding:7px 9px;font-size:14px}.tray{flex-direction:column;gap:12px;width:100%}.console{width:min(95vw,560px)}.inner{grid-template-columns:1fr 1.05fr;gap:7px;padding:9px}.numbers{grid-row:1/6;grid-column:2;gap:6px}.numbers button{height:40px;font-size:23px}.eq{font-size:clamp(21px,6vw,34px);gap:3px}.stat{font-size:11px}.left button{font-size:14px;padding:7px}#hint{font-size:13px}#lever{gap:6px;font-size:14px}.base{font-size:12px}.mental .tray{margin:auto}.mental .inner{display:grid;grid-template-columns:1fr}.mental .numbers{grid-area:auto}.mental .eq{font-size:42px}}
+@media(min-aspect-ratio:1/1) and (max-height:740px) and (min-width:761px){:root{--gap:6px;--size:min(55vh,41vw)}header{min-height:32px}.inner{padding:10px}.numbers button{height:5.7vh;min-height:29px}.eq{font-size:4.7vh}button{padding:.35em .65em}.tools{font-size:12px}h1{font-size:clamp(22px,3.8vh,32px)}}
+@media print{body{background:white;color:black}main{display:none}#sheet{display:block;font:18pt Arial}#sheet article{display:grid;grid-template-columns:1fr 1fr;gap:32pt}}
+#lever:before{transition:transform .18s;transform-origin:50% 140%;box-shadow:0 3px 1px #221105,0 0 0 2px #f4ba65,0 6px 0 -3px #ffd176,0 9px 0 -3px #542510}
+#lever:active:before{transform:rotate(46deg)}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+:root{--size:min(89vw,39vh,calc(93dvh - 447px));--gap:5px}
+main{padding:5px 0;justify-content:center}.tray{padding:2px 0;gap:8px}.inner{gap:4px;padding:7px}.tools button,.base button{padding:5px 9px}.base{margin-top:5px}.stat{gap:1px}
+.numbers button{height:clamp(31px,4.6dvh,46px)}#tank{height:16px}
+#lever{margin:0}.brass{padding:4px}.numbers{gap:5px}
+}
+@media(max-width:440px) and (max-height:740px){
+:root{--size:min(81vw,38dvh)}main{gap:4px}h1{font-size:21px}.tools{font-size:11px}nav button,.modes button{font-size:12px;padding:5px 8px}
+.left button{padding:5px;font-size:13px}.base button{font-size:11px}#hint{font-size:11px}.stat{font-size:10px}.eq{font-size:19px}.inner{padding:5px}
+}
+@media(min-aspect-ratio:13/10) and (max-height:560px){
+:root{--size:55dvh;--gap:4px}main{padding:2px 0;gap:3px;justify-content:center;font-size:12px}
+header{flex-direction:row;min-height:23px}.tools{position:absolute;font-size:10px}h1{font-size:20px}
+nav button,.modes button,.base button{padding:3px 7px;font-size:11px}
+.tray{padding:2px 0;flex-direction:row;gap:18px}.console{width:42vw}.inner,.mental .inner{display:grid;grid-template-columns:1fr 1.1fr;padding:6px;gap:4px}
+.numbers,.mental .numbers{grid-row:1/6;grid-column:2;gap:6px}.numbers button{height:8.5dvh;font-size:18px}
+.stat{font-size:10px;gap:0}.eq,.mental .eq{font-size:2.6vw;gap:2px}#hint{font-size:11px}#lever{gap:5px;font-size:12px}#tank{height:15px}.brass{padding:4px}.left button{font-size:11px;padding:4px;margin-top:8px}.base{margin-top:0}.mental .tray{margin:0}
+}
+@media(max-width:440px) and (max-height:740px){:root{--size:min(81vw,36dvh)}}
+
+#tables{max-width:98vw;gap:clamp(4px,.65vw,12px)}
+#tables button{padding:.37em .55em;min-width:0;white-space:nowrap}
+h1{font-size:min(3.35vw,5.1vh);max-width:68vw}
+.eq{font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+h1{font-size:clamp(17px,4.7vw,34px);max-width:98vw}
+#tables{display:grid;grid-template-columns:repeat(5,1fr) 1.8fr;width:min(96vw,540px)}
+#tables button:last-child{grid-column:6;grid-row:1/3;height:100%}
+#tables button{font-size:clamp(12px,3.8vw,16px);padding:4px 2px}
+:root{--size:min(85vw,38vh,calc(93dvh - 469px))}
+.eq{font-size:min(5.1vw,30px)}
+.base button,.modes button{padding:6px;max-width:32vw}
+}
+@media(max-width:440px) and (max-height:740px){:root{--size:min(77vw,33dvh)}.base button,.modes button{padding:4px;font-size:11px}}
+@media(min-aspect-ratio:13/10) and (max-height:560px){
+#tables{display:flex;width:auto}#tables button{font-size:11px;padding:3px 6px}
+h1{font-size:18px}header{justify-content:flex-start;padding-left:4vw}
+:root{--size:54dvh}
+}
+@media(max-width:355px){.stat{font-size:9px}.base button,.modes button{font-size:10px}.numbers button{height:28px}.eq{font-size:16px}}
+/*Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN /jeux/fabrique-ce1/book.woff LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE /jeux/fabrique-ce1/book.woff SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE /jeux/fabrique-ce1/book.woff SOFTWARE OR FROM
+OTHER DEALINGS IN THE /jeux/fabrique-ce1/book.woff SOFTWARE.
+*/</style><meta name="description" content="Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête."><script defer src="/assets/onglet-pdf-jeux.js?v=fabAll2412"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
+<body><main id="stage">
+<img class="gear" src="/jeux/fabrique-ce1/gear.webp" alt=""><img class="gear small" src="/jeux/fabrique-ce1/gear.webp" alt="">
+<header><h1>La fabrique aux billes extraordinaires · CM1</h1><div class="tools"><button id="sound">Son activé</button><button id="full">Plein écran</button></div></header>
+<nav id="tables" aria-label="Table de multiplication"></nav>
+<div class="modes"><button id="withBalls">Avec les billes</button><button id="mental">Calcul mental</button><button id="restart">Recommencer</button></div>
+<div class="tray"><div id="visual" class="left"><div class="brass"><div id="plate"><div id="grid" role="img"></div></div></div><button id="swap">Regrouper par dizaines</button></div>
+<div class="console brass"><div class="inner">
+<div class="stat"><span id="progress"></span><span id="score"></span></div>
+<div class="eq"><span id="a"></span>×<span id="b"></span>=<output id="ans" aria-label="Réponse">?</output></div>
+<div id="hint" role="status"></div><div class="numbers" id="keys"></div>
+<button id="lever">Vérifier</button><div id="tank" aria-label="Réservoir de billes dorées"></div>
+</div></div></div>
+<div class="base"><button id="again">Revoir l’animation</button><button id="print">Imprimer la série</button><button onclick="location.href='/catalogue/'">Accueil</button></div>
+</main><section id="sheet"></section>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),grid=$('grid'),steps=[1,2,3,4,5,6,7,8,9,10],motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+const fx=['/jeux/fabrique-ce1/0.mp3','/jeux/fabrique-ce1/wood.mp3','/jeux/fabrique-ce1/2.mp3'].map(src=>new Audio(src))
+let audible=true,table=2,mental=false,rounds,pos,points,a,b,tens,wrong,done,finished,entry,balls=[],rings=[],timers=[],rewarded=0
+function sound(i){if(!audible)return;let s=fx[i];s.currentTime=0;s.volume=[.46,.25,.38][i];s.play().catch(()=>{})}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function resetMotion(){timers.forEach(clearTimeout);timers=[];grid.getAnimations({subtree:true}).forEach(x=>x.cancel());grid.querySelectorAll('.gate').forEach(x=>x.remove());fx[0].pause()}
+function make(parent,tag,style,label){let el=document.createElement(tag);el.className=style;if(label!==undefined)el.textContent=label;parent.append(el);return el}
+function active(button,on){button.setAttribute('aria-pressed',String(on))}
+for(let t of [...steps,0]){
+ let btn=make($('tables'),'button','',t?'× '+t:'Mélangées')
+ btn.dataset.table=t;btn.setAttribute('aria-label',t?'Table de '+t:'Tables mélangées')
+ btn.onclick=()=>{table=t;start()}
+}
+for(let key of ['1','2','3','4','5','6','7','8','9','C','0','⌫']){
+ let btn=make($('keys'),'button','',key);btn.onclick=()=>input(key)
+ if(key==='C'||key==='⌫')btn.setAttribute('aria-label',key==='C'?'Tout effacer':'Effacer le dernier chiffre')
+}
+for(let i=0;i<100;i++)make(grid,'div','socket')
+function shuffle(list){for(let i=list.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
+function start(){
+ document.querySelectorAll('[data-table]').forEach(x=>active(x,+x.dataset.table===table))
+ active($('mental'),mental);active($('withBalls'),!mental)
+ $('visual').hidden=$('again').hidden=mental;$('stage').classList.toggle('mental',mental)
+ rounds=shuffle((table?[table]:steps).flatMap(t=>Array.from({length:10},(_,i)=>[t,i+1]))).slice(0,table?10:15)
+ pos=points=rewarded=0;finished=false;$('tank').replaceChildren()
+ document.querySelectorAll('.rain').forEach(x=>x.remove())
+ $('sheet').innerHTML='<h2>La fabrique aux billes extraordinaires · CM1</h2><p>Prénom ..................................　Date ...................</p><article>'+rounds.map(([x,y])=>'<div>'+x+' × '+y+' = ........</div>').join('')+'</article>'
+ question()
+}
+function counter(){$('score').textContent='Score : '+points+' / '+rounds.length}
+function question(){
+ resetMotion();[a,b]=rounds[pos];done=miss=wrong=tens=false;entry='';$('ans').textContent='?';$('lever').textContent='Vérifier'
+ $('progress').textContent='Calcul '+(pos+1)+' / '+rounds.length;counter()
+ for(let n of ['a','b']){let el=$(n);el.textContent=n==='a'?a:b;if(motion)el.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:380})}
+ balls.forEach(x=>x.remove());rings.forEach(x=>x.remove());balls=[];rings=[]
+ if(!mental)for(let i=0;i<a*b;i++){let el=make(grid,'div','orb');make(el,'i','');balls.push(el)}
+ layout(true)
+}
+function groupText(){return a+(a===1?' groupe de ':' groupes de ')+b+(b===1?' bille.':' billes.')}
+function describe(){
+ if(finished)return
+ if(done){$('hint').textContent='Bravo ! '+a+' × '+b+' = '+(a*b);return}
+ $('hint').textContent=mental?'Calcule de tête.':tens?(a*b<10?'Il y a moins de 10 billes. Compte les unités.':'Compte les dizaines entourées et les unités restantes.'):groupText()
+}
+function layout(drop){
+ resetMotion();describe();if(mental)return
+ $('swap').textContent=tens?'Revenir aux groupes':'Regrouper par dizaines'
+ grid.setAttribute('aria-label',tens?'Billes regroupées en dizaines complètes et unités':groupText())
+ rings.forEach(x=>x.remove());rings=[]
+ const width=tens?10:b,rows=tens?Math.floor(a*b/10):a,interval=Math.min(325,1500/a)
+ const duration=motion?(drop?520:640):0
+ if(motion)sound(0)
+ for(let row=0;row<rows;row++){
+  let ring=make(grid,'div','ring'+(tens?' ten':''));ring.style.top=row*10+'%';ring.style.width=width*10+'%';rings.push(ring)
+  if(motion)ring.animate([{opacity:0},{opacity:1}],{duration:200,delay:drop?row*interval+470:670,fill:'backwards'})
+  if(drop&&motion){
+   let gate=make(grid,'div','gate');gate.style.top=row*10+'%'
+   gate.animate([{opacity:0},{opacity:1,transform:'translateY(-46%)'},{opacity:1,transform:'translateY(-46%)'},{opacity:0}],{duration:550,delay:row*interval})
+   later(()=>gate.remove(),row*interval+580)
+  }
+ }
+ balls.forEach((el,i)=>{
+  let x=i%width,y=Math.floor(i/width),dx=drop?9.5-x:+el.dataset.x-x,dy=drop?0:+el.dataset.y-y
+  el.dataset.x=x;el.dataset.y=y;el.style.left=x*10+'%';el.style.top=y*10+'%'
+  if(!motion)return
+  let timing={duration,delay:drop?y*interval+x*30:Math.floor(i/b)*26,fill:'backwards',easing:'cubic-bezier(.25,.55,.3,1)'}
+  let frames=drop?[{transform:'translateX('+dx*100+'%) scale(.12)',opacity:0},{opacity:1,offset:.12},{transform:'translateY(0)',offset:.75},{transform:'translateY(-13%)',offset:.86},{transform:'none'}]:[{transform:'translate('+dx*100+'%,'+dy*100+'%)'},{transform:'none'}]
+  el.animate(frames,timing)
+  el.firstChild.animate([{transform:'rotate('+Math.round(dx*65+dy*40)+'deg)'},{transform:'none'}],timing)
+ })
+}
+function input(key){
+ if(done||finished)return
+ if(wrong){wrong=false;entry='';describe()}
+ if(key==='C')entry=''
+ else if(key==='⌫')entry=entry.slice(0,-1)
+ else if(entry.length<3)entry+=key
+ $('ans').textContent=entry||'?'
+}
+function reward(){
+ if(!motion)return
+ document.querySelectorAll('.gear').forEach(g=>{g.getAnimations().forEach(x=>x.playbackRate=7);setTimeout(()=>g.getAnimations().forEach(x=>x.playbackRate=1),1200)})
+}
+function celebrate(){
+ if(!motion)return
+ for(let i=0;i<68;i++){
+ let piece=make(document.body,'i','rain');piece.style.left=Math.random()*96+'%';piece.style.filter='hue-rotate('+i*61+'deg)'
+ let anim=piece.animate([{transform:'translateY(0)'},{transform:'translateY(99vh) rotate(350deg)',offset:.65},{transform:'translateY(79vh) rotate(420deg)',offset:.8},{transform:'translateY(112vh) rotate(600deg)'}],{duration:1500+Math.random()*800,delay:Math.random()*850});anim.onfinish=()=>piece.remove()
+ }
+}
+function verify(){
+ if(finished){start();return}
+ if(done){
+  if(pos===rounds.length-1){finished=true;$('lever').textContent='Rejouer';$('hint').textContent='Réussites au premier essai · '+points+' / '+rounds.length;sound(1);celebrate();return}
+  pos++;question();return
+ }
+ if(!entry){$('hint').textContent='Écris ta réponse.';return}
+ if(+entry!==a*b){
+  wrong=true;miss=true;$('hint').textContent=mental?'Essaie encore. Pense à la table de '+a+'.':tens?(a*b<10?'Compte chaque bille.':'Compte 10 par ligne entourée, puis les billes restantes.'):'Compte chaque groupe à nouveau.'
+  if(motion)rings.forEach((r,i)=>r.animate([{background:'#ffda4400'},{background:'#fff06c77',boxShadow:'0 0 16px gold'},{background:'#ffda4400'}],{duration:520,delay:i*210}))
+  return
+ }
+ done=true;if(!miss)points++;counter();rewarded++;make($('tank'),'div','gold');sound(1);reward();describe()
+ $('lever').textContent=pos===rounds.length-1?'Voir le bilan':'Calcul suivant'
+}
+let miss=false
+$('swap').onclick=()=>{tens=!tens;sound(2);layout(false)}
+$('again').onclick=()=>{tens=false;layout(true)}
+$('lever').onclick=verify
+$('restart').onclick=start
+$('mental').onclick=()=>{if(!mental){mental=true;start()}}
+$('withBalls').onclick=()=>{if(mental){mental=false;start()}}
+$('sound').onclick=()=>{audible=!audible;fx.forEach(s=>s.pause());$('sound').textContent=audible?'Son activé':'Son coupé';if(audible)sound(2)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='Utilise le mode plein écran du navigateur.'}}
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'
+$('print').onclick=()=>window.print()
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(/^\d$/.test(e.key))input(e.key)
+ else if(e.key==='Backspace'){e.preventDefault();input('⌫')}
+ else if(e.key==='Delete')input('C')
+ else if(e.key==='Enter'&&!e.repeat){e.preventDefault();verify()}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fx.forEach(s=>s.pause())})
+start()
+</script></body></html>

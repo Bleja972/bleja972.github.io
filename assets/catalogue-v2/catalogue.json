@@ -1383,12 +1383,12 @@
   {
     "id": "mission-tables-multiplication-ce2",
     "slug": "mission-tables-multiplication-ce2",
-    "title": "Mission Multiplications — Toutes les tables du CE2",
+    "title": "La fabrique aux billes extraordinaires · CE2",
     "url": "/jeux/mission-tables-multiplication-ce2.html",
     "path": "/jeux/mission-tables-multiplication-ce2.html",
-    "description": "Visualise les multiplications avec des groupes de boules dans un quadrillage 10 × 10. Toutes les tables de 1 à 10, tables mélangées et calcul mental.",
-    "short": "Toutes les tables du CE2 avec les boules ou en calcul mental.",
-    "objective": "Mémoriser les tables de multiplication de 1 à 10.",
+    "description": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "short": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "objective": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
     "skill": "tables-1-10",
     "skillName": "Mémoriser les tables de multiplication",
     "category": "mental",
@@ -1402,11 +1402,16 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce2-en-partie.webp",
-    "imageAlt": "Tables CE2 : multiplication représentée par des groupes de boules.",
-    "pdfUrl": "/mission-tables-multiplication-ce2-exercices%20%281%29.pdf",
-    "pdfLabel": "PDF à imprimer · 23 pages",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CE2-fr.webp",
+    "imageAlt": "La fabrique aux billes extraordinaires · CE2",
+    "pdfUrl": "/pdf/Fabrique-CE2-fr.pdf",
+    "pdfLabel": "100 calculs et corrigé",
     "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CE2-fr.pdf",
+        "label": "100 calculs et corrigé",
+        "language": "fr"
+      },
       {
         "url": "/mission-tables-multiplication-ce2-exercices%20%281%29.pdf",
         "label": "PDF à imprimer · 23 pages",
@@ -1418,8 +1423,80 @@
         "language": "fr"
       }
     ],
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-tables-multiplication-ce2-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CE2-fr.webp",
     "ficheUrl": "/fiches/mission-tables-multiplication-ce2/"
+  },
+  {
+    "id": "mission-tables-multiplication-cm1",
+    "slug": "mission-tables-multiplication-cm1",
+    "title": "La fabrique aux billes extraordinaires · CM1",
+    "url": "/jeux/mission-tables-multiplication-cm1.html",
+    "path": "/jeux/mission-tables-multiplication-cm1.html",
+    "description": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "short": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "objective": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "skill": "tables-1-10",
+    "skillName": "Mémoriser les tables de multiplication",
+    "category": "mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CM1",
+    "levels": [
+      "CM1"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CM1-fr.webp",
+    "imageAlt": "La fabrique aux billes extraordinaires · CM1",
+    "pdfUrl": "/pdf/Fabrique-CM1-fr.pdf",
+    "pdfLabel": "100 calculs et corrigé",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CM1-fr.pdf",
+        "label": "100 calculs et corrigé",
+        "language": "fr"
+      }
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CM1-fr.webp",
+    "ficheUrl": "/fiches/mission-tables-multiplication-cm1/"
+  },
+  {
+    "id": "mission-tables-multiplication-cm2",
+    "slug": "mission-tables-multiplication-cm2",
+    "title": "La fabrique aux billes extraordinaires · CM2",
+    "url": "/jeux/mission-tables-multiplication-cm2.html",
+    "path": "/jeux/mission-tables-multiplication-cm2.html",
+    "description": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "short": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "objective": "Révise les tables de 1 à 10. Regroupe les billes par dizaines ou calcule de tête.",
+    "skill": "tables-1-10",
+    "skillName": "Mémoriser les tables de multiplication",
+    "category": "mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CM2",
+    "levels": [
+      "CM2"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CM2-fr.webp",
+    "imageAlt": "La fabrique aux billes extraordinaires · CM2",
+    "pdfUrl": "/pdf/Fabrique-CM2-fr.pdf",
+    "pdfLabel": "100 calculs et corrigé",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CM2-fr.pdf",
+        "label": "100 calculs et corrigé",
+        "language": "fr"
+      }
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CM2-fr.webp",
+    "ficheUrl": "/fiches/mission-tables-multiplication-cm2/"
   },
   {
     "id": "mission-soustraire-a-100",

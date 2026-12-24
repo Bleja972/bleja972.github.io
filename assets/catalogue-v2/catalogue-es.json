@@ -1080,12 +1080,12 @@
     "id": "mission-tables-multiplication-ce2",
     "sourceId": "mission-tables-multiplication-ce2",
     "slug": "mission-multiplication-ce2",
-    "title": "Misión Multiplicaciones — 3.º de primaria",
+    "title": "La fábrica de canicas extraordinarias · 3.º de Primaria",
     "url": "/es/games/mission-multiplication-ce2/",
     "path": "/es/games/mission-multiplication-ce2/",
-    "description": "Practica todas las tablas del 1 al 10, con una cuadrícula de 10 × 10 o cálculo mental.",
-    "short": "Practica todas las tablas del 1 al 10, con una cuadrícula de 10 × 10 o cálculo mental.",
-    "objective": "Practica todas las tablas del 1 al 10, con una cuadrícula de 10 × 10 o cálculo mental.",
+    "description": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "short": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "objective": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
     "levels": [
       "CE2"
     ],
@@ -1098,11 +1098,16 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/seo-images/es/mision-multiplicaciones-3-%C2%BA-de-primaria-tercero-primaria-gameplay.webp",
-    "imageAlt": "Multiplicación con grupos de bolas en una cuadrícula de 100 casillas",
-    "pdfUrl": "/mission-tables-multiplication-ce2-exercices-es.pdf",
-    "pdfLabel": "PDF para imprimir · 23 páginas",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CE2-es.webp",
+    "imageAlt": "La fábrica de canicas extraordinarias · 3.º de Primaria",
+    "pdfUrl": "/pdf/Fabrique-CE2-es.pdf",
+    "pdfLabel": "100 operaciones y soluciones",
     "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CE2-es.pdf",
+        "label": "100 operaciones y soluciones",
+        "language": "es"
+      },
       {
         "url": "/mission-tables-multiplication-ce2-exercices-es.pdf",
         "label": "PDF para imprimir · 23 páginas",
@@ -1114,8 +1119,80 @@
         "language": "es"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/es/mision-multiplicaciones-3-%C2%BA-de-primaria-tercero-primaria-gameplay.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CE2-es.webp",
     "ficheUrl": "/es/fiches/mission-tables-multiplication-ce2/"
+  },
+  {
+    "id": "mission-tables-multiplication-cm1",
+    "sourceId": "mission-tables-multiplication-cm1",
+    "slug": "mission-multiplication-cm1",
+    "title": "La fábrica de canicas extraordinarias · 4.º de Primaria",
+    "url": "/es/games/mission-multiplication-cm1/",
+    "path": "/es/games/mission-multiplication-cm1/",
+    "description": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "short": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "objective": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "levels": [
+      "CM1"
+    ],
+    "level": "CM1",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "mental",
+    "groupName": "Cálculo mental",
+    "skillName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CM1-es.webp",
+    "imageAlt": "La fábrica de canicas extraordinarias · 4.º de Primaria",
+    "pdfUrl": "/pdf/Fabrique-CM1-es.pdf",
+    "pdfLabel": "100 operaciones y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CM1-es.pdf",
+        "label": "100 operaciones y soluciones",
+        "language": "es"
+      }
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CM1-es.webp",
+    "ficheUrl": "/es/fiches/mission-tables-multiplication-cm1/"
+  },
+  {
+    "id": "mission-tables-multiplication-cm2",
+    "sourceId": "mission-tables-multiplication-cm2",
+    "slug": "mission-multiplication-cm2",
+    "title": "La fábrica de canicas extraordinarias · 5.º de Primaria",
+    "url": "/es/games/mission-multiplication-cm2/",
+    "path": "/es/games/mission-multiplication-cm2/",
+    "description": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "short": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "objective": "Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente.",
+    "levels": [
+      "CM2"
+    ],
+    "level": "CM2",
+    "subject": "Mathématiques",
+    "group": "mental",
+    "skill": "mental",
+    "groupName": "Cálculo mental",
+    "skillName": "Cálculo mental",
+    "weekly": false,
+    "new": true,
+    "contentLanguage": "es",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-CM2-es.webp",
+    "imageAlt": "La fábrica de canicas extraordinarias · 5.º de Primaria",
+    "pdfUrl": "/pdf/Fabrique-CM2-es.pdf",
+    "pdfLabel": "100 operaciones y soluciones",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-CM2-es.pdf",
+        "label": "100 operaciones y soluciones",
+        "language": "es"
+      }
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-CM2-es.webp",
+    "ficheUrl": "/es/fiches/mission-tables-multiplication-cm2/"
   },
   {
     "id": "mission-tables-multiplication-ce1",
