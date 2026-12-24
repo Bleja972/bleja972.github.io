@@ -754,12 +754,12 @@
   {
     "id": "le-compte-est-bon-ce2",
     "slug": "le-compte-est-bon-ce2",
-    "title": "Le compte est bon — CE2",
+    "title": "La machine extraordinaire",
     "url": "/jouer/calcul-ce2/?jeu=le-compte-est-bon-ce2",
     "path": "/jeux/le-compte-est-bon-ce2/",
-    "description": "20 défis de calcul mental : atteindre le nombre cible avec les quatre opérations en trois minutes.",
-    "short": "20 défis · 3 minutes par défi",
-    "objective": "Choisir et combiner les quatre opérations pour atteindre un nombre cible.",
+    "description": "Dans l’atelier de Léonard de Vinci, combine six nombres pour atteindre la cible en trois calculs ou plus. Relève 80 défis de calcul mental au CE2.",
+    "short": "Le compte est bon · 80 défis · 4 niveaux",
+    "objective": "Choisir les opérations et réutiliser les résultats intermédiaires pour atteindre un nombre cible.",
     "skill": "calcul-mental",
     "skillName": "Calcul mental varié",
     "category": "calcul-mental-ce2",
@@ -773,8 +773,19 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce2.svg",
-    "imageAlt": "Vignette Le compte est bon CE2"
+    "thumb": "/jeux/le-compte-est-bon-ce2/Machine-extraordinaire-CE2.webp",
+    "imageAlt": "Deux calculs donnent 15 et 320 pour atteindre la cible 305 dans l’atelier de Léonard.",
+    "screenshotUrl": "/jeux/le-compte-est-bon-ce2/Machine-extraordinaire-CE2.webp",
+    "ficheUrl": "/fiches/le-compte-est-bon-ce2/",
+    "pdfUrl": "/jeux/le-compte-est-bon-ce2/Machine-extraordinaire-CE2.pdf",
+    "pdfLabel": "80 défis et corrigés",
+    "pdfResources": [
+      {
+        "url": "/jeux/le-compte-est-bon-ce2/Machine-extraordinaire-CE2.pdf",
+        "label": "80 défis et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-calcul-ce2-periode-1",
