@@ -1501,11 +1501,11 @@
   {
     "id": "mission-soustraire-a-100",
     "slug": "mission-soustraire-a-100",
-    "title": "Mission 100 — Soustraire à 100",
+    "title": "La fabrique aux 100 billes",
     "url": "/jeux/mission-soustraire-a-100.html",
     "path": "/jeux/mission-soustraire-a-100.html",
-    "description": "Barre les dizaines et les unités de ton choix, puis calcule ce qui reste. Deux niveaux, 15 soustractions aléatoires.",
-    "short": "Soustraire un nombre à 100 avec ou sans les boules.",
+    "description": "Retire les dizaines, puis les unités. Combien de billes reste-t-il sur les 100 de départ ? Résous 15 soustractions avec les billes ou de tête.",
+    "short": "Soustraire à 100 avec les billes vertes.",
     "objective": "Soustraire un nombre à 100 en décomposant dizaines et unités.",
     "skill": "mental",
     "skillName": "Calcul mental",
@@ -1521,18 +1521,18 @@
     "weekly": true,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-soustraire-a-100-mission-soustraire-a-100-en-partie.webp",
-    "imageAlt": "Mission 100 — Soustraire à 100 — Exercice en cours",
-    "pdfUrl": "/pdf/mission-soustraire-a-100-exercices-corrige.pdf",
-    "pdfLabel": "Fiche d’exercices · 3 pages",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-100-soustractions.webp",
+    "imageAlt": "100 − 36 = 64 billes vertes restantes.",
+    "pdfUrl": "/pdf/Fabrique-100-soustractions.pdf",
+    "pdfLabel": "3 fiches et corrigé · 4 pages",
     "pdfResources": [
       {
-        "url": "/pdf/mission-soustraire-a-100-exercices-corrige.pdf",
-        "label": "Fiche d’exercices · 3 pages",
+        "url": "/pdf/Fabrique-100-soustractions.pdf",
+        "label": "3 fiches et corrigé · 4 pages",
         "language": "fr"
       }
     ],
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-soustraire-a-100-mission-soustraire-a-100-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-100-soustractions.webp",
     "ficheUrl": "/fiches/mission-soustraire-a-100/"
   },
   {
@@ -1575,11 +1575,11 @@
   {
     "id": "mission-complements-100",
     "slug": "mission-complements-100",
-    "title": "Mission 100 — Les compléments à 100",
+    "title": "La fabrique des compléments à 100",
     "url": "/jeux/mission-complements-100-deux-niveaux.html",
     "path": "/jeux/mission-complements-100-deux-niveaux.html",
-    "description": "Complète une grille de 100 cases avec des boules métallisées, puis entraîne-toi sans matériel. Deux niveaux, 15 opérations aléatoires.",
-    "short": "Compléter 100 par les unités puis les dizaines.",
+    "description": "Ajoute les billes dorées pour atteindre 100. Termine la ligne, puis ajoute des dizaines. Relève 15 défis avec les billes ou de tête.",
+    "short": "Compléter à 100 avec les billes dorées.",
     "objective": "Calculer les compléments à 100.",
     "skill": "complements",
     "skillName": "Compléments",
@@ -1595,18 +1595,18 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/mission-complements-100-deux-niveaux-en-partie.webp",
-    "imageAlt": "Complément à 100 : manipulation des boules dans le quadrillage.",
-    "pdfUrl": "/pdf/mission-complements-100-exercices-modifie.pdf",
-    "pdfLabel": "Fiche d’exercices · 3 pages",
+    "thumb": "/assets/catalogue-v2/captures/Fabrique-100-complements.webp",
+    "imageAlt": "36 billes vertes et 64 billes dorées pour atteindre 100.",
+    "pdfUrl": "/pdf/Fabrique-100-complements.pdf",
+    "pdfLabel": "3 fiches et corrigé · 4 pages",
     "pdfResources": [
       {
-        "url": "/pdf/mission-complements-100-exercices-modifie.pdf",
-        "label": "Fiche d’exercices · 3 pages",
+        "url": "/pdf/Fabrique-100-complements.pdf",
+        "label": "3 fiches et corrigé · 4 pages",
         "language": "fr"
       }
     ],
-    "screenshotUrl": "/assets/catalogue-v2/captures/mission-complements-100-deux-niveaux-en-partie.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/Fabrique-100-complements.webp",
     "ficheUrl": "/fiches/mission-complements-100/"
   },
   {
