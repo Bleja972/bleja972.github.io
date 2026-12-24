@@ -2338,10 +2338,10 @@
   },
   {
     "id": "jeu-101",
-    "title": "Le château des nombres — Vue extérieure",
+    "title": "Le château aux 100 fenêtres",
     "url": "https://bleja972.github.io/jeux/chateau-nombres-exterieur-cp/",
     "path": "/jeux/chateau-nombres-exterieur-cp/",
-    "description": "Écouter les familles et retrouver les nombres de 0 à 99 devant un château médiéval vu de l’extérieur. Deux niveaux, voix naturelle et couleurs par famille.",
+    "description": "Avec le dragon gardien, explore les nombres de 0 à 99 au CP. Six missions orales pour reconnaître les familles, trouver les voisins et se déplacer de dix en dix.",
     "weekly": false,
     "new": true,
     "category": "numeration",
@@ -2355,25 +2355,25 @@
     "skill": "familles-nombres",
     "skillName": "Reconnaître les familles de nombres",
     "slug": "chateau-nombres-exterieur-cp",
-    "objective": "Identifier les familles des unités aux 90 et reconnaître à l’écoute les nombres de 0 à 99.",
-    "short": "Deux missions audio, de 0 à 99, devant un château médiéval réaliste.",
-    "thumb": "/assets/catalogue-v2/captures/chateau-nombres-exterieur-cp-en-partie.webp",
-    "imageAlt": "Vue extérieure du château des nombres, défi en cours.",
+    "objective": "Reconnaître les nombres et leurs familles, trouver le nombre précédent ou suivant et ajouter ou retirer dix.",
+    "short": "Six missions avec le dragon gardien pour explorer les nombres de 0 à 99.",
+    "thumb": "/assets/catalogue-v2/captures/Chateau-100-fenetres-CP.webp",
+    "imageAlt": "Le dragon gardien devant le tableau de 0 à 99, au quatrième défi du nombre mystère.",
     "playClicks": 10,
     "accessibility": [
       "audio"
     ],
     "ficheUrl": "/fiches/le-chateau-des-nombres-vue-exterieure/",
-    "pdfUrl": "/pdf/dominos-representations-nombres-banquise-cp.pdf",
-    "pdfLabel": "Représentations des nombres CP",
+    "pdfUrl": "/pdf/Chateau-100-fenetres-CP.pdf",
+    "pdfLabel": "Le château aux 100 fenêtres CP · 6 missions et corrigés",
     "pdfResources": [
       {
-        "url": "/pdf/dominos-representations-nombres-banquise-cp.pdf",
-        "label": "Représentations des nombres CP",
+        "url": "/pdf/Chateau-100-fenetres-CP.pdf",
+        "label": "Le château aux 100 fenêtres CP · 6 missions et corrigés",
         "language": "fr"
       }
     ],
-    "screenshotUrl": "/assets/catalogue-v2/captures/chateau-nombres-exterieur-cp-en-partie.webp"
+    "screenshotUrl": "/assets/catalogue-v2/captures/Chateau-100-fenetres-CP.webp"
   },
   {
     "id": "jeu-100",
