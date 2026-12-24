@@ -709,12 +709,12 @@
   {
     "id": "le-compte-est-bon-ce1",
     "slug": "le-compte-est-bon-ce1",
-    "title": "Le compte est bon — CE1",
+    "title": "La machine extraordinaire",
     "url": "/jouer/calcul-ce1/?jeu=le-compte-est-bon-ce1",
     "path": "/jeux/le-compte-est-bon-ce1/",
-    "description": "20 défis de 3 minutes sur les tables de 2, 3, 4, 5 et 10.",
-    "short": "20 défis · Tables de 2, 3, 4, 5 et 10 · 3 minutes",
-    "objective": "Mobiliser les tables de 2, 3, 4, 5 et 10 pour atteindre un nombre cible.",
+    "description": "Dans l’atelier de Léonard de Vinci, combine six nombres pour atteindre la cible en trois calculs ou plus. Relève 80 défis de calcul mental au CE1.",
+    "short": "Le compte est bon · 80 défis · 4 niveaux",
+    "objective": "Choisir les opérations et réutiliser les résultats intermédiaires pour atteindre un nombre cible.",
     "skill": "calcul-mental",
     "skillName": "Calcul mental varié",
     "category": "calcul-mental-ce1",
@@ -728,8 +728,19 @@
     "weekly": false,
     "new": true,
     "playClicks": 0,
-    "thumb": "/assets/catalogue-v2/captures/le-compte-est-bon-ce1.svg",
-    "imageAlt": "Le compte est bon CE1"
+    "thumb": "/jeux/le-compte-est-bon-ce1/Machine-extraordinaire-CE1.webp",
+    "imageAlt": "Deux calculs donnent 35 et 32 pour atteindre la cible 67 dans l’atelier de Léonard.",
+    "screenshotUrl": "/jeux/le-compte-est-bon-ce1/Machine-extraordinaire-CE1.webp",
+    "ficheUrl": "/fiches/le-compte-est-bon-ce1/",
+    "pdfUrl": "/jeux/le-compte-est-bon-ce1/Machine-extraordinaire-CE1.pdf",
+    "pdfLabel": "80 défis et corrigés",
+    "pdfResources": [
+      {
+        "url": "/jeux/le-compte-est-bon-ce1/Machine-extraordinaire-CE1.pdf",
+        "label": "80 défis et corrigés",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "le-compte-est-bon-ce2",
