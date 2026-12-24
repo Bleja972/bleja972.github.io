@@ -9,6 +9,8 @@ on:
       - 'assets/catalogue-v2/catalogue*.json'
       - '**.html'
       - '**.pdf'
+      - '**.webp'
+      - '**.[wW][eE][bB][pP]'
       - 'sitemap.xml'
       - 'sitemap-*.xml'
       - 'scripts/update_sitemaps.py'

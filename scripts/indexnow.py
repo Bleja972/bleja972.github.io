@@ -29,24 +29,30 @@ def select(before, revision="HEAD"):
         return set(pages.values()), ["sitemap.xml"]
     # The sitemap publishing job runs concurrently with this job.
     if __package__:
-        from .update_sitemaps import discover
+        from .update_sitemaps import discover, main as build_sitemaps
     else:
-        from update_sitemaps import discover
+        from update_sitemaps import discover, main as build_sitemaps
     pages.update((local(url), url) for url in discover())
     names = subprocess.check_output(["git", "diff", "--name-only", "-z", before, revision])
     changed = set(os.fsdecode(names).split("\0")) - {""}
     files = {f for f in changed & pages.keys() if Path(f).is_file()}
     urls = {pages[f] for f in files}
-    for entry in ET.parse("sitemap-images.xml").getroot():
-        page = entry.findtext("{*}loc")
-        if page not in pages.values():
-            continue
-        for image in entry.findall("{*}image/{*}loc"):
-            if image.text.startswith(ROOT):
-                f = local(image.text)
-                if f in changed and Path(f).is_file():
+    # Resolve new captures from this commit, even before sitemap publication.
+    catalogues = {p for p in changed if p.startswith("assets/catalogue-v2/catalogue") and p.endswith(".json")}
+    if catalogues or any(p.lower().endswith((".webp",".jpg",".png",".jpeg",".gif",".avif",".svg")) for p in changed):
+        images = build_sitemaps(preview=True)
+        for page, sources in images.items():
+            for src in sources:
+                f = local(src)
+                if f in changed:
                     files.add(f)
                     urls.add(page)
+        for f in catalogues:
+            lang = Path(f).stem.removeprefix("catalogue").lstrip("-")
+            if lang in ("", "en", "es", "zh") and Path(f).is_file():
+                prefix = ROOT + (lang + "/" if lang else "")
+                urls.update(p for p in (prefix, prefix + "catalogue/") if p in images)
+                files.add(f)
     return urls, sorted(files, key=lambda x: (x not in pages, x))
 
 

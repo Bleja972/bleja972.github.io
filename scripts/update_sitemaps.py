@@ -28,6 +28,8 @@ class Page(HTMLParser):
         if a.get("style"):
             self.images.extend(re.findall(r"""background-image:\s*url\(['"]?([^'")]+)""", a["style"], re.I))
         if tag=="link" and "canonical" in (a.get("rel") or "").lower().split(): self.canonical=a.get("href")
+        if a.get("data-src") and ("data-preview" in a or tag=="img"):
+            self.images.append(a["data-src"])
         if tag=="img" and a.get("src"): self.images.append(a["src"])
 def write(tree,path):
     ET.indent(tree,space="  ")
@@ -68,7 +70,7 @@ def discover():
         if not page.noindex and (not page.canonical or urljoin(url,page.canonical)==url):
             yield url
 
-def main():
+def main(preview=False):
     sitemap=ROOT/"sitemap.xml"; images=ROOT/"sitemap-images.xml"
     st=ET.parse(sitemap); sr=st.getroot(); it=ET.parse(images); ir=it.getroot()
     current = {entry.findtext(f"{{{NS}}}loc") for entry in sr}
@@ -92,7 +94,7 @@ def main():
         if path.suffix.lower()==".html":
             content=path.read_text(encoding="utf-8",errors="replace")
             parser=Page()
-            full = (LISTING.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/")
+            full = ("data-preview" in content or LISTING.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/")
                     or any(x in route for x in ("/ressources-a-imprimer/","/printables/","/niveau/","/level/","/nivel/","/grade/")))
             parser.feed(content if full else re.split(r"</head>|<body\b",content,1,flags=re.I)[0])
             if parser.noindex:
@@ -104,7 +106,10 @@ def main():
                 if route in ("/","/en/","/es/","/zh/","/catalogue/","/en/catalogue/","/es/catalogue/","/zh/catalogue/"):
                     lang=route.replace("catalogue/","").strip("/")
                     file=ROOT/"assets/catalogue-v2"/("catalogue"+("-"+lang if lang else "")+".json")
-                    sources.extend(game["thumb"] for game in json.loads(file.read_text()) if game.get("thumb"))
+                    for game in json.loads(file.read_text()):
+                        thumb = game.get("thumb") or game.get("image")
+                        capture = game.get("screenshotUrl") or game.get("image")
+                        sources.extend(src for src in (thumb,capture) if src)
                 for src in sources:
                     v=urlsplit(urljoin(url,src))
                     if not v.path.lower().endswith((".webp",".jpg",".png",".jpeg",".gif",".avif",".svg")):
@@ -114,12 +119,13 @@ def main():
                         imgmap.setdefault(url,set()).add(v)
         seen.add(url)
         # A shallow checkout can report the clone boundary as a modification date.
-        if not shallow:
+        if not preview and not shallow:
             date=subprocess.check_output(["git","log","-1","--format=%cs","--",path.relative_to(ROOT).as_posix()],cwd=ROOT,text=True).strip()
             if date:
                 m=entry.find(f"{{{NS}}}lastmod")
                 if m is None: m=ET.SubElement(entry,f"{{{NS}}}lastmod")
                 m.text=date
+    if preview: return imgmap
     for e in list(ir): ir.remove(e)
     for u,vs in sorted(imgmap.items()):
         if not local(u): continue
