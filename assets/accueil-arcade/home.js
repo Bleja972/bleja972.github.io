@@ -272,7 +272,10 @@ function activateCatalogue(source) {
       terms.every(term => searchIndex.get(game.id).includes(term))
     );
     if (state.tri === 'az') matching.sort((first, second) => first.title.localeCompare(second.title, language));
-    if (state.tri === 'popularite') matching.sort((first, second) => (second.plays ?? -1) - (first.plays ?? -1));
+    if (state.tri === 'popularite') {
+      const visits = new Map(Array.from(document.querySelectorAll('article[data-ranked-game][data-play-clicks]'), el=>[el.dataset.rankedGame,Number(el.dataset.playClicks)]));
+      matching.sort((a,b)=>(visits.get(b.id)??-1)-(visits.get(a.id)??-1)||(b.plays??-1)-(a.plays??-1));
+    }
     return matching;
   }
 
