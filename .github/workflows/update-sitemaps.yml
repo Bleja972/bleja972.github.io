@@ -1,13 +1,16 @@
 name: SEO - actualiser les sitemaps
 on:
+  schedule:
+    - cron: '37 5 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - 'assets/catalogue-v2/catalogue*.json'
       - '**.html'
       - '**.pdf'
       - 'sitemap.xml'
-      - 'sitemap-images.xml'
+      - 'sitemap-*.xml'
       - 'scripts/update_sitemaps.py'
       - '.github/workflows/update-sitemaps.yml'
 permissions:

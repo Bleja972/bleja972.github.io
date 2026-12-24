@@ -27,6 +27,12 @@ def select(before, revision="HEAD"):
              if e.text and e.text.startswith(ROOT)}
     if not before or not before.strip("0"):
         return set(pages.values()), ["sitemap.xml"]
+    # The sitemap publishing job runs concurrently with this job.
+    if __package__:
+        from .update_sitemaps import discover
+    else:
+        from update_sitemaps import discover
+    pages.update((local(url), url) for url in discover())
     names = subprocess.check_output(["git", "diff", "--name-only", "-z", before, revision])
     changed = set(os.fsdecode(names).split("\0")) - {""}
     files = {f for f in changed & pages.keys() if Path(f).is_file()}

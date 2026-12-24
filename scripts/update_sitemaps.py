@@ -32,17 +32,47 @@ class Page(HTMLParser):
 def write(tree,path):
     ET.indent(tree,space="  ")
     tree.write(path,encoding="utf-8",xml_declaration=True)
+# Keep legacy game variants that were never listed out of the automatic import.
+# This is the last revision before automatic game discovery was enabled.
+BASELINE = "04a3901e84ba5cb9fa7b41285ab2580e51dc6ceb"
+GAME = re.compile(r"^(?:jeux|(?:en|es|zh)/games)/[^/]+/index\.html$")
+LISTING = re.compile(r"^/(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+|niveau/[^/]+/tous-les-jeux)/$")
+
+def discover():
+    legacy = set(subprocess.check_output(
+        ["git","ls-tree","-r","--name-only",BASELINE],
+        cwd=ROOT,text=True).splitlines())
+    candidates = set()
+    for name in ("sitemap-blackbeard.xml","sitemap-zh.xml"):
+        candidates.update(e.text for e in ET.parse(ROOT/name).findall("*/{*}loc") if e.text)
+    # Also support new standalone HTML games linked by the four catalogues.
+    for suffix in ("","-en","-es","-zh"):
+        catalogue = ROOT / "assets/catalogue-v2" / ("catalogue"+suffix+".json")
+        for game in json.loads(catalogue.read_text()):
+            url = urlsplit(urljoin(BASE, game.get("url") or ""))
+            rel = unquote(url.path).lstrip("/")
+            if rel.endswith(".html") and rel not in legacy and url.netloc == urlsplit(BASE).netloc:
+                route = rel.removesuffix("index.html") if rel.endswith("/index.html") else rel
+                candidates.add(BASE + quote(route))
+    for path in ROOT.glob("**/index.html"):
+        rel = path.relative_to(ROOT).as_posix()
+        route = "/" + rel[:-len("index.html")]
+        if LISTING.match(route) or (GAME.fullmatch(rel) and rel not in legacy):
+            candidates.add(urljoin(BASE,quote(route)))
+    for url in sorted(candidates):
+        path = local(url)
+        if not path or path.suffix != ".html" or urlsplit(url).query or urlsplit(url).fragment:
+            continue
+        page = Page()
+        page.feed(re.split(r"</head>|<body\b",path.read_text(errors="replace"),1,flags=re.I)[0])
+        if not page.noindex and (not page.canonical or urljoin(url,page.canonical)==url):
+            yield url
+
 def main():
     sitemap=ROOT/"sitemap.xml"; images=ROOT/"sitemap-images.xml"
     st=ET.parse(sitemap); sr=st.getroot(); it=ET.parse(images); ir=it.getroot()
-    # Pages with a stable public URL, including language editions absent from the old list.
-    listing = re.compile(r"^/(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+|niveau/[^/]+/tous-les-jeux)/$")
     current = {entry.findtext(f"{{{NS}}}loc") for entry in sr}
-    for path in sorted(ROOT.glob("**/index.html")):
-        route = "/" + path.parent.relative_to(ROOT).as_posix() + "/"
-        if not listing.match(route):
-            continue
-        url = urljoin(BASE, quote(route))
+    for url in discover():
         if url not in current:
             ET.SubElement(ET.SubElement(sr, f"{{{NS}}}url"), f"{{{NS}}}loc").text = url
             current.add(url)
@@ -62,7 +92,7 @@ def main():
         if path.suffix.lower()==".html":
             content=path.read_text(encoding="utf-8",errors="replace")
             parser=Page()
-            full = (listing.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/")
+            full = (LISTING.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/")
                     or any(x in route for x in ("/ressources-a-imprimer/","/printables/","/niveau/","/level/","/nivel/","/grade/")))
             parser.feed(content if full else re.split(r"</head>|<body\b",content,1,flags=re.I)[0])
             if parser.noindex:
