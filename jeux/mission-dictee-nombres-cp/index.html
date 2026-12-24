@@ -49,10 +49,10 @@ button:nth-child(7n){--spot:0% 95%}
 .ops button:last-child,#check.go{--top:color-mix(in srgb,var(--t,#92f0ca) 66%,transparent);--bottom:color-mix(in srgb,var(--t,#92f0ca) 76%,transparent);border-color:var(--t,#92f0ca)}
 button:disabled{opacity:.64}button:active{box-shadow:inset 0 2px 6px #000b}
 #check.go{background-color:#92f0ca}
-</style>
+input#digits{min-width:0;width:100%;text-align:center;font-family:inherit;padding:0;caret-color:white}#digits:focus{outline:2px solid #ffe471}</style>
 <main><div id="sky"><div id="photo"></div><header><h1><small>CP &nbsp; / &nbsp; Dictée des nombres</small>Mission <em>Lune</em></h1><nav><a href="/catalogue/?niveau=CP#catalogue" aria-label="Accueil">⌂</a><a href="/pdf/Mission-Lune-CP.pdf" target="_blank" rel="noopener">PDF</a><select id="level" aria-label="Nombres à dicter"><option value="19">10 à 19</option><option value="39">10 à 39</option><option value="59">10 à 59</option><option value="79">10 à 79</option><option value="100" selected>10 à 100</option><option value="0">60 à 99</option></select><select id="mode" aria-label="Mode de jeu"><option>Avec matériel</option><option>Dictée seule</option></select><button id="restart" aria-label="Recommencer" title="Recommencer">↻</button><button id="full" aria-label="Plein écran" title="Plein écran">⛶</button></nav></header><div id="robot"></div><div id="track"></div></div>
 <div class="row" id="radio"><button id="listen"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm13-1a6 6 0 0 1 0 8l-1-2a3.5 3.5 0 0 0 0-4zm3-4a11 11 0 0 1 0 16l-1.4-1.7a9 9 0 0 0 0-12.6z"/></svg><span>Écouter</span></button><div id="msg" role="status"></div><div id="step"></div></div>
-<div id="work"><article><h2><b>1</b> Construis le nombre<button id="clear">Effacer</button></h2><div id="cols"></div><footer><button id="undo">↶ Annuler</button><span id="note">Utilise les touches + et −.</span><button id="help">Indice</button></footer></article><aside><h2><b id="stage">2</b> Écris le nombre</h2><div id="digits" role="status" aria-label="Nombre écrit"></div><div id="pad"></div><button id="check" class="hot">Vérifier</button></aside></div></main>
+<div id="work"><article><h2><b>1</b> Construis le nombre<button id="clear">Effacer</button></h2><div id="cols"></div><footer><button id="undo">↶ Annuler</button><span id="note">Utilise les touches + et −.</span><button id="help">Indice</button></footer></article><aside><h2><b id="stage">2</b> Écris le nombre</h2><input id="digits" type="text" inputmode="numeric" autocomplete="off" placeholder="…" aria-label="Écris le nombre"><div id="pad"></div><button id="check" class="hot">Vérifier</button></aside></div></main>
 <dialog id="report"><img src="robot.webp" alt=""><h2>Base lunaire atteinte !</h2><p id="total"></p><p id="memo"></p><div class="row"><button id="retry">Revoir mes erreurs</button><button id="again" class="hot">Nouvelle mission</button></div></dialog>
 <dialog id="exchange"><h2>Dernier défi</h2><p>Échange ces dix barres contre une plaque de même valeur.</p><div class="row" id="bonus"></div><p>Combien vaut cette plaque ?</p><button class="hot" id="swap">À moi de jouer</button></dialog>
 <script>
@@ -77,8 +77,24 @@ function unmark(){document.querySelectorAll('.mark').forEach(el=>el.classList.re
 labels.forEach((s,i)=>{let el=document.createElement('section');el.className='col';el.style.setProperty('--t',['#8ad6ff','#ffd26a','#ff9e92'][i]);el.innerHTML='<strong>'+s+'</strong><small>Valeur '+values[i]+'</small><div class="pieces"></div><div class="ops"><button aria-label="Retirer '+s+'">−</button><button aria-label="Ajouter '+s+'">+</button></div>';$('cols').append(el);el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(locked)return;historyList.push(counts.slice());counts[i]+=j?1:-1;unmark();render();play(0)})})
 function render(){Array.from($('cols').children).forEach((el,i)=>{let n=counts[i],d=el.querySelector('.pieces');if(d.dataset.n!=String(n)){d.dataset.n=n;d.setAttribute('aria-label',n+' '+labels[i]);let img='<img alt="" src="'+pics[i]+'" class="'+['single','rod','unit'][i]+'">';d.innerHTML=n?[Math.min(n,5),Math.max(n-5,0)].filter(Boolean).map(l=>'<div>'+img.repeat(l)+'</div>').join(''):'<img class="ghost" alt="" src="'+pics[i]+'"><span>Modèle · 0 placé</span>'}
  let b=el.querySelectorAll('button');b[0].disabled=locked||!n;b[1].disabled=locked||n>=(i?9:1)});
- $('digits').textContent=keyboard;$('undo').disabled=locked||!historyList.length;for(let id of ['clear','help','listen'])$(id).disabled=locked;for(let b of $('pad').children)b.disabled=locked}
-function key(k){if(locked)return;unmark();keyboard=k==='⌫'?keyboard.slice(0,-1):k==='C'?'':(keyboard+k).slice(0,3);$('digits').textContent=keyboard;play(0)}
+ $('digits').value=keyboard;$('digits').readOnly=locked;$('undo').disabled=locked||!historyList.length;for(let id of ['clear','help','listen'])$(id).disabled=locked;for(let b of $('pad').children)b.disabled=locked}
+const field=$('digits');
+function edit(value,caret){
+ if(locked)return;
+ unmark();keyboard=value.replace(/[^0-9]/g,'').slice(0,values.length);
+ field.value=keyboard;field.setSelectionRange(caret,caret);play(0)
+}
+field.oninput=()=>edit(field.value,field.value.slice(0,field.selectionStart).replace(/[^0-9]/g,'').length);
+$('pad').onmousedown=e=>{if(document.activeElement===field)e.preventDefault()};
+field.onfocus=()=>{if(!locked&&keyboard.length===values.length)field.select()};
+function key(k){
+ if(locked)return;
+ let a=keyboard.length,b=a;if(document.activeElement===field){a=field.selectionStart;b=field.selectionEnd}
+ if(k==='C')return edit('',0);
+ if(k==='⌫'){if(a===b)a=Math.max(0,a-1);k=''}
+ if(k&&keyboard.length===values.length&&a===b){field.focus();field.select();msg('Sélectionne le chiffre à corriger ou retape le nombre.');return}
+ edit(keyboard.slice(0,a)+k+keyboard.slice(b),a+k.length)
+}
 for(let k of '123456789C0⌫'){let b=document.createElement('button');b.textContent=k;b.setAttribute('aria-label',k==='C'?'Effacer le nombre':k==='⌫'?'Retirer le dernier chiffre':k);b.onclick=()=>key(k);$('pad').append(b)}
 $('undo').onclick=()=>{if(historyList.length){counts=historyList.pop();unmark();render()}};
 $('clear').onclick=()=>{historyList.push(counts.slice());counts=[0,0,0];keyboard='';unmark();render()};
@@ -87,10 +103,11 @@ $('help').onclick=()=>{if(!heard){listen();return}used=true;let [h,d,u]=parts(po
 function check(){if(locked){if(pos+1===pool.length){play(2);$('total').textContent=score+' sur '+pool.length+' du premier coup sans aide.';$('memo').textContent=errors.length?'À revoir · '+errors.join('   •   '):'Tous les nombres sont justes du premier coup !';$('retry').hidden=!errors.length;$('report').showModal();return}pos++;fresh();return}
  if(!heard){listen();return}if(!keyboard){msg('Écris le nombre avec le pavé numérique.','bad');return}
  let n=pool[pos],p=parts(n),ok=keyboard===String(n),missing=simple?[]:p.map((x,i)=>x===counts[i]?-1:i).filter(i=>i>=0);unmark();
- if(missing.length||!ok){attempt++;missing.forEach(i=>$('cols').children[i].classList.add('mark'));if(!ok)$('digits').classList.add('mark');let i=missing[0];
+ if(missing.length||!ok){attempt++;missing.forEach(i=>$('cols').children[i].classList.add('mark'));if(!ok){field.classList.add('mark');field.focus();field.select()}let i=missing[0];
  let why=i===0?'la plaque':i===1?'les barres de dix':'les petits cubes';msg(missing.length?(ok?'Écriture juste ! ':'')+'Vérifie '+why+(!ok?' et le nombre écrit.':'.'):(!simple?'Matériel juste ! ':'')+(keyboard===String(n).split('').reverse().join('')?'Les chiffres sont inversés.':'Vérifie les chiffres.'),'bad');return}
  token++;snd.pause();$('listen').classList.remove('play');locked=true;if(!attempt&&!used)score++;else errors.push(n);render();route();play(1);$('robot').classList.add('ride');msg('Bravo ! '+n+(n===100?' = 10 dizaines':n%10?' = '+(n-n%10)+' + '+n%10:' = '+(n/10)+' dizaine'+(n>10?'s':'')),'good');$('check').className='hot go';$('check').textContent=pos+1===pool.length?'Voir le bilan':'Suivant →'}
 $('listen').onclick=listen;$('check').onclick=check;$('again').onclick=$('restart').onclick=$('level').onchange=$('mode').onchange=()=>start();$('retry').onclick=()=>start(shuffle(errors.slice()));
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'&&e.key==='Enter')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'&&e.key==='Enter')return;let digit=/^\d$/.test(e.key)?e.key:/^Digit[0-9]$/.test(e.code)?e.code.slice(-1):'';
+if(digit){e.preventDefault();if(!e.repeat)key(digit)}else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}});
 start()
 </script></html>
