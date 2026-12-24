@@ -666,11 +666,11 @@
   {
     "id": "grille-mystere-ce1",
     "slug": "grille-mystere-ce1",
-    "title": "La grille mystère — CE1",
+    "title": "La mine aux diamants — CE1",
     "url": "/jeux/grille-mystere-ce1/",
     "path": "/jeux/grille-mystere-ce1/",
-    "description": "Retrouve les multiplications des tables de 2, 3, 4, 5 et 10.",
-    "short": "10 grilles · Tables de 2, 3, 4, 5 et 10 · Sans chrono",
+    "description": "Trouve 20 multiplications pour remplir le wagonnet. Tables de 2, 3, 4, 5 et 10, avec ou sans chrono.",
+    "short": "Trouve 20 multiplications pour remplir le wagonnet. Tables de 2, 3, 4, 5 et 10, avec ou sans chrono.",
     "objective": "Retrouver 20 produits des tables de 2, 3, 4, 5 et 10.",
     "skill": "tables",
     "skillName": "Tables de multiplication",
@@ -684,10 +684,19 @@
     "subject": "Mathématiques",
     "new": true,
     "weekly": false,
-    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce1.webp",
-    "imageAlt": "Grille de multiplications CE1",
+    "thumb": "/assets/catalogue-v2/captures/mine-diamants-fr.webp",
+    "imageAlt": "La mine aux diamants — CE1 · 7 / 20",
     "playClicks": 0,
-    "pdfUrl": "/pdf/grille-mystere-ce1.pdf"
+    "pdfUrl": "/pdf/mine-diamants-fr.pdf",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mine-diamants-fr.webp",
+    "pdfLabel": "PDF · 8 fiches",
+    "pdfResources": [
+      {
+        "url": "/pdf/mine-diamants-fr.pdf",
+        "label": "PDF · 8 fiches",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "grille-mystere-ce2",

@@ -559,11 +559,11 @@
     "id": "grille-mystere-ce1",
     "sourceId": "grille-mystere-ce1",
     "slug": "grille-mystere-ce1",
-    "title": "神秘乘法方格 — 二年级",
+    "title": "钻石矿洞 — 二年级",
     "url": "/zh/games/grille-mystere-ce1/",
     "path": "/zh/games/grille-mystere-ce1/",
-    "description": "练习2、3、4、5和10的乘法口诀。选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
-    "short": "10个方格 · 2、3、4、5和10的乘法口诀 · 不限时",
+    "description": "找出20个乘法算式，用钻石装满矿车。练习2、3、4、5和10的乘法口诀，可选择计时模式。",
+    "short": "找出20个乘法算式，用钻石装满矿车。练习2、3、4、5和10的乘法口诀，可选择计时模式。",
     "objective": "练习2、3、4、5和10的乘法口诀。选择三个相邻且在同一直线上的格子：先选两个因数，再选它们的积。可以横向、纵向或斜向选择。",
     "levels": [
       "CE1"
@@ -577,16 +577,18 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "zh",
-    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce1-zh.webp",
-    "imageAlt": "神秘乘法方格 — 二年级",
-    "pdfUrl": "/pdf/grille-mystere-ce1-zh.pdf",
+    "thumb": "/assets/catalogue-v2/captures/mine-diamants-zh.webp",
+    "imageAlt": "钻石矿洞 — 二年级 · 7 / 20",
+    "pdfUrl": "/pdf/mine-diamants-zh.pdf",
     "pdfResources": [
       {
-        "url": "/pdf/grille-mystere-ce1-zh.pdf",
-        "label": "PDF – 8份练习",
+        "url": "/pdf/mine-diamants-zh.pdf",
+        "label": "PDF · 8 张练习单",
         "language": "zh"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mine-diamants-zh.webp",
+    "pdfLabel": "PDF · 8 张练习单"
   },
   {
     "id": "mission-calcul-ce2-periode-1",

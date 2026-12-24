@@ -839,11 +839,11 @@
     "id": "grille-mystere-ce1",
     "sourceId": "grille-mystere-ce1",
     "slug": "grille-mystere-ce1",
-    "title": "Cuadrícula misteriosa — 2.º de Primaria",
+    "title": "La mina de diamantes — 2.º de Primaria",
     "url": "/es/games/grille-mystere-ce1/",
     "path": "/es/games/grille-mystere-ce1/",
-    "description": "Tablas del 2, 3, 4, 5 y 10. Elige tres casillas contiguas y alineadas: dos factores y su producto. En horizontal, vertical o diagonal.",
-    "short": "10 cuadrículas · Tablas del 2, 3, 4, 5 y 10 · Sin cronómetro",
+    "description": "Encuentra 20 multiplicaciones para llenar la vagoneta. Practica las tablas del 2, 3, 4, 5 y 10 con o sin cronómetro.",
+    "short": "Encuentra 20 multiplicaciones para llenar la vagoneta. Practica las tablas del 2, 3, 4, 5 y 10 con o sin cronómetro.",
     "objective": "Tablas del 2, 3, 4, 5 y 10. Elige tres casillas contiguas y alineadas: dos factores y su producto. En horizontal, vertical o diagonal.",
     "levels": [
       "CE1"
@@ -857,16 +857,18 @@
     "weekly": false,
     "new": true,
     "contentLanguage": "es",
-    "thumb": "/assets/catalogue-v2/captures/grille-mystere-ce1-es.webp",
-    "imageAlt": "Cuadrícula misteriosa — 2.º de Primaria",
-    "pdfUrl": "/pdf/grille-mystere-ce1-es.pdf",
+    "thumb": "/assets/catalogue-v2/captures/mine-diamants-es.webp",
+    "imageAlt": "La mina de diamantes — 2.º de Primaria · 7 / 20",
+    "pdfUrl": "/pdf/mine-diamants-es.pdf",
     "pdfResources": [
       {
-        "url": "/pdf/grille-mystere-ce1-es.pdf",
-        "label": "PDF – 8 fichas",
+        "url": "/pdf/mine-diamants-es.pdf",
+        "label": "PDF · 8 fichas",
         "language": "es"
       }
-    ]
+    ],
+    "screenshotUrl": "/assets/catalogue-v2/captures/mine-diamants-es.webp",
+    "pdfLabel": "PDF · 8 fichas"
   },
   {
     "id": "mission-calcul-ce2-periode-1",
