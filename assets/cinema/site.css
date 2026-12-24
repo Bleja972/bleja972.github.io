@@ -64,3 +64,13 @@ body.site-home{background:#000}
 body.site-home{overflow-x:clip}
 .cscene canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 @media(max-width:370px){.site-home .level-button,.site-home .hero-actions{flex-wrap:wrap!important;max-width:100%;min-width:0}.site-home .level-count{white-space:normal!important;font-size:11px!important;overflow-wrap:anywhere;min-width:0}}
+
+@font-face{font-family:GreatVibes;src:url(GreatVibes.woff) format("woff");font-display:swap;font-weight:400}
+html:not(:lang(zh)) #cine .ctitle,html:not(:lang(zh)) #cine .cstrip h2,html:not(:lang(zh)) body.site-home main :is(h1,h2):not(.card-title){
+ font-family:GreatVibes,Georgia,serif!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;font-synthesis:none;line-height:1.13!important}
+#cine .ctitle:lang(fr),#cine .ctitle:lang(en),#cine .ctitle:lang(es){font-size:clamp(43px,5.55vw,165px);margin:.24em 0 .32em}
+html:not(:lang(zh)) #cine .ctitle.long{font-size:clamp(35px,3.8vw,108px)}
+html:not(:lang(zh)) #cine .cstrip h2,html:not(:lang(zh)) body.site-home main :is(h1,h2):not(.card-title){font-size:clamp(31px,3vw,74px)!important;padding:.12em .08em}
+html:not(:lang(zh)) #cine .cfilms a{font:400 clamp(23px,1.95vw,52px)/1.22 GreatVibes,Georgia,serif;text-align:center;text-wrap:balance}
+#cine .cfilms i{margin-bottom:10px}
+@media(max-width:640px){html:not(:lang(zh)) #cine .ctitle{font-size:43px}html:not(:lang(zh)) #cine .ctitle.long{font-size:33px}}
