@@ -2143,10 +2143,10 @@
   },
   {
     "id": "hexaflash-ce1",
-    "title": "Hexa Flash — Genre et nombre",
+    "title": "Station Hexagone — Genre et nombre",
     "url": "https://bleja972.github.io/jeux/hexaflash-ce1/",
     "path": "/jeux/hexaflash-ce1/",
-    "description": "Classe 12 groupes de mots selon leur genre et leur nombre dans une station spatiale. Bruitages, effets arcade et scores.",
+    "description": "Classe 12 groupes nominaux selon leur genre et leur nombre pour faire décoller la fusée. Quatre niveaux en CE1, de la découverte aux groupes avec adjectif.",
     "weekly": false,
     "new": true,
     "category": "grammaire",
@@ -2162,11 +2162,20 @@
     "slug": "hexaflash-ce1",
     "objective": "Identifier le genre et le nombre du groupe nominal : masculin, féminin, singulier, pluriel.",
     "short": "Identifier le genre et le nombre du groupe nominal : masculin, féminin, singulier, pluriel.",
-    "thumb": "/assets/catalogue-v2/captures/apercu-hexaflash-ce1-en-partie.webp",
-    "imageAlt": "Hexa Flash — Genre et nombre — Exercice en cours",
+    "thumb": "/jeux/hexaflash-ce1/Station-Hexagone-CE1.webp",
+    "imageAlt": "Station Hexagone au CE1 avec six cellules chargées et le groupe « des roches » à classer.",
     "playClicks": 4,
     "ficheUrl": "/fiches/hexa-flash-genre-et-nombre/",
-    "screenshotUrl": "/assets/catalogue-v2/captures/apercu-hexaflash-ce1-en-partie.webp"
+    "screenshotUrl": "/jeux/hexaflash-ce1/Station-Hexagone-CE1.webp",
+    "pdfUrl": "/jeux/hexaflash-ce1/Station-Hexagone-CE1.pdf",
+    "pdfLabel": "Exercice et corrigé",
+    "pdfResources": [
+      {
+        "url": "/jeux/hexaflash-ce1/Station-Hexagone-CE1.pdf",
+        "label": "Exercice et corrigé",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "jeu-103",
