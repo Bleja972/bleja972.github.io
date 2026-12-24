@@ -36,3 +36,5 @@ if(catalog){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')q('details').open=false});
 document.addEventListener('click',e=>{if(!e.target.closest('#cine details'))q('details').open=false});
 })();
+
+(()=>{const script=document.createElement('script');script.src='/assets/cinema/motion.js?v=1';document.head.append(script)})();

@@ -74,3 +74,5 @@ html:not(:lang(zh)) #cine .cstrip h2,html:not(:lang(zh)) body.site-home main :is
 html:not(:lang(zh)) #cine .cfilms a{font:400 clamp(23px,1.95vw,52px)/1.22 GreatVibes,Georgia,serif;text-align:center;text-wrap:balance}
 #cine .cfilms i{margin-bottom:10px}
 @media(max-width:640px){html:not(:lang(zh)) #cine .ctitle{font-size:43px}html:not(:lang(zh)) #cine .ctitle.long{font-size:33px}}
+
+#cine .cscene:first-child:after{animation:none;display:none}
