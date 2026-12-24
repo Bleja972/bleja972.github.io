@@ -1624,12 +1624,12 @@
   {
     "id": "jeu-103",
     "sourceId": "jeu-103",
-    "title": "大力水手的数轴",
+    "title": "数字海湾",
     "url": "/zh/games/popeye-ligne-graduee/",
     "path": "/zh/games/popeye-ligne-graduee/",
-    "description": "看刻度并找出正确的数字。",
+    "description": "找出箭头所指的数，帮助海盗走过绳索。还可以挑战随机步长模式。",
     "skill": "droite-graduee",
-    "skillName": "数与数位",
+    "skillName": "认识数轴",
     "levels": [
       "CP",
       "CE1",
@@ -1641,40 +1641,22 @@
     "subject": "Mathématiques",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/zh/%E5%A4%A7%E5%8A%9B%E6%B0%B4%E6%89%8B%E7%9A%84%E6%95%B0%E8%BD%B4-%E4%B8%80%E5%B9%B4%E7%BA%A7-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp",
-    "imageAlt": "大力水手的数轴 — 数感练习 — 游戏进行中",
+    "thumb": "/zh/games/popeye-ligne-graduee/apercu.webp",
+    "imageAlt": "海盗走在数轴上，鹦鹉从他身边飞过。",
     "playClicks": 7,
-    "short": "看刻度并找出正确的数字。",
+    "short": "找出箭头所指的数，帮助海盗走过绳索。还可以挑战随机步长模式。",
     "contentLanguage": "zh",
     "pdfResources": [
       {
-        "url": "/pdf/popeye-cp-zh.pdf",
-        "label": "CP",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-zh.pdf",
-        "label": "CE1",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-8-exercices-zh.pdf",
-        "label": "CE1 — 8 exercices",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-pas-mystere-zh.pdf",
-        "label": "CE1 — Pas à deviner",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce2-zh.pdf",
-        "label": "CE2",
-        "language": "fr"
+        "url": "/pdf/Baie-zh.pdf",
+        "label": "一至三年级 · 24 道练习题及参考答案",
+        "language": "zh"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/zh/%E5%A4%A7%E5%8A%9B%E6%B0%B4%E6%89%8B%E7%9A%84%E6%95%B0%E8%BD%B4-%E4%B8%80%E5%B9%B4%E7%BA%A7-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7-gameplay.webp",
-    "ficheUrl": "/zh/fiches/popeye-sur-la-ligne-graduee/"
+    "screenshotUrl": "/zh/games/popeye-ligne-graduee/apercu.webp",
+    "ficheUrl": "/zh/fiches/popeye-sur-la-ligne-graduee/",
+    "objective": "找出箭头所指的数，帮助海盗走过绳索。还可以挑战随机步长模式。",
+    "pdfUrl": "/pdf/Baie-zh.pdf"
   },
   {
     "id": "jeu-102",

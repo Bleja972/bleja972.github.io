@@ -1910,10 +1910,10 @@
   },
   {
     "id": "en-popeye-number-line",
-    "title": "Popeye on the number line",
+    "title": "Number Bay",
     "url": "/en/games/popeye-number-line/",
     "path": "/en/games/popeye-number-line/",
-    "description": "Read number lines with six step sizes. Help Popeye reach Olive.",
+    "description": "Find the missing number to help the pirate cross the rope. Try mixed steps for an extra challenge.",
     "weekly": false,
     "new": true,
     "category": "numeration",
@@ -1927,43 +1927,24 @@
     "group": "numeration",
     "groupName": "Number and place value",
     "skill": "droite-graduee",
-    "skillName": "Popeye on the number line",
+    "skillName": "Reading number lines",
     "slug": "popeye-ligne-graduee",
-    "objective": "Read number lines with six step sizes. Help Popeye reach Olive.",
-    "short": "Read number lines with six step sizes. Help Popeye reach Olive.",
-    "thumb": "/assets/seo-images/en/popeye-number-line-number-skills-gameplay.aa7fb0e3b162.webp",
-    "imageAlt": "Popeye on the number line — Number skills — game in progress",
+    "objective": "Find the missing number to help the pirate cross the rope. Try mixed steps for an extra challenge.",
+    "short": "Find the missing number to help the pirate cross the rope. Try mixed steps for an extra challenge.",
+    "thumb": "/en/games/popeye-number-line/apercu.webp",
+    "imageAlt": "The pirate crossing the number line with the parrot in flight.",
     "sourceId": "jeu-103",
     "contentLanguage": "en",
     "pdfResources": [
       {
-        "url": "/pdf/popeye-cp-en.pdf",
-        "label": "CP",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-en.pdf",
-        "label": "CE1",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-8-exercices-en.pdf",
-        "label": "CE1 — 8 exercices",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce1-pas-mystere-en.pdf",
-        "label": "CE1 — Pas à deviner",
-        "language": "fr"
-      },
-      {
-        "url": "/pdf/popeye-ce2-en.pdf",
-        "label": "CE2",
-        "language": "fr"
+        "url": "/pdf/Baie-en.pdf",
+        "label": "Grades 1–3 · 24 exercises and answer key",
+        "language": "en"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/en/popeye-number-line-number-skills-gameplay.aa7fb0e3b162.webp",
-    "ficheUrl": "/en/fiches/popeye-sur-la-ligne-graduee/"
+    "screenshotUrl": "/en/games/popeye-number-line/apercu.webp",
+    "ficheUrl": "/en/fiches/popeye-sur-la-ligne-graduee/",
+    "pdfUrl": "/pdf/Baie-en.pdf"
   },
   {
     "id": "en-salines-crabs",

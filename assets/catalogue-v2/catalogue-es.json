@@ -1905,13 +1905,13 @@
   {
     "id": "jeu-103",
     "sourceId": "jeu-103",
-    "title": "Popeye en la recta numérica",
+    "title": "La bahía de los números",
     "url": "/es/games/popeye-ligne-graduee/",
     "path": "/es/games/popeye-ligne-graduee/",
-    "description": "Lee las graduaciones y encuentra los números para ayudar a Popeye a llegar hasta Olivia.",
+    "description": "Encuentra el número que falta para que el pirata cruce la cuerda. Prueba también los saltos variados.",
     "group": "numeration",
     "skill": "droite-graduee",
-    "skillName": "Numeración",
+    "skillName": "Lectura de la recta numérica",
     "subject": "Mathématiques",
     "levels": [
       "CP",
@@ -1922,40 +1922,22 @@
     "groupName": "Numeración",
     "weekly": false,
     "new": true,
-    "thumb": "/assets/seo-images/es/popeye-en-la-recta-numerica-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp",
-    "imageAlt": "Popeye en la recta numérica — Numeración — partida en curso",
+    "thumb": "/es/games/popeye-ligne-graduee/apercu.webp",
+    "imageAlt": "El pirata cruza la recta numérica mientras vuela el loro.",
     "playClicks": 7,
-    "short": "Lee las graduaciones y encuentra los números para ayudar a Popeye a llegar hasta Olivia.",
+    "short": "Encuentra el número que falta para que el pirata cruce la cuerda. Prueba también los saltos variados.",
     "contentLanguage": "es",
     "pdfResources": [
       {
-        "url": "/pdf/popeye-cp-es.pdf",
-        "label": "1.º de Primaria — Rectas numéricas",
-        "language": "es"
-      },
-      {
-        "url": "/pdf/popeye-ce1-es.pdf",
-        "label": "2.º de Primaria — Rectas numéricas",
-        "language": "es"
-      },
-      {
-        "url": "/pdf/popeye-ce1-8-exercices-es.pdf",
-        "label": "2.º de Primaria — 8 ejercicios",
-        "language": "es"
-      },
-      {
-        "url": "/pdf/popeye-ce1-pas-mystere-es.pdf",
-        "label": "2.º de Primaria — Intervalos misteriosos",
-        "language": "es"
-      },
-      {
-        "url": "/pdf/popeye-ce2-es.pdf",
-        "label": "3.º de Primaria — Rectas numéricas",
+        "url": "/pdf/Baie-es.pdf",
+        "label": "1.º a 3.º de Primaria · 24 ejercicios y soluciones",
         "language": "es"
       }
     ],
-    "screenshotUrl": "/assets/seo-images/es/popeye-en-la-recta-numerica-primero-primaria-segundo-primaria-tercero-primaria-gameplay.webp",
-    "ficheUrl": "/es/fiches/popeye-sur-la-ligne-graduee/"
+    "screenshotUrl": "/es/games/popeye-ligne-graduee/apercu.webp",
+    "ficheUrl": "/es/fiches/popeye-sur-la-ligne-graduee/",
+    "objective": "Encuentra el número que falta para que el pirata cruce la cuerda. Prueba también los saltos variados.",
+    "pdfUrl": "/pdf/Baie-es.pdf"
   },
   {
     "id": "jeu-102",
