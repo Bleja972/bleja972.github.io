@@ -496,12 +496,12 @@
   {
     "id": "zh-le-billard-ce1",
     "slug": "le-billard-ce1",
-    "title": "台球 – 二年级",
+    "title": "台球冠军挑战赛 – 二年级",
     "url": "/le-billard-ce1-zh.html",
     "path": "/le-billard-ce1-zh.html",
-    "description": "二年级免费数学台球游戏，包含18个心算挑战。连接台球达到目标数，练习加法、数的分解与凑数，成功后观看台球入袋动画。",
-    "short": "练习心算加法、凑数和数的分解。",
-    "objective": "练习心算加法、凑数和数的分解。",
+    "description": "用台球上的数字进行至少三步运算，得到目标数。 六个难度级别，三种游戏模式。练习加减法以及 2、3、4、5、10 的乘法和整除运算。",
+    "short": "用台球上的数字进行至少三步运算，得到目标数。",
+    "objective": "用台球上的数字进行至少三步运算，得到目标数。",
     "skill": "calcul-mental",
     "skillName": "心算",
     "group": "mental",
@@ -516,9 +516,18 @@
     "weekly": false,
     "playClicks": 0,
     "ficheUrl": "/zh/fiches/le-billard-ce1/",
-    "thumb": "/assets/catalogue-v2/captures/le-billard-ce1.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/le-billard-ce1.webp",
-    "imageAlt": "台球"
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-zh.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-zh.webp",
+    "imageAlt": "红色台球桌上的数字球、目标数和正在进行的计算",
+    "pdfUrl": "/le-billard-ce1-nouveaux-defis-zh.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/le-billard-ce1-nouveaux-defis-zh.pdf",
+        "label": "18 道挑战题及参考答案",
+        "language": "zh"
+      }
+    ]
   },
   {
     "id": "zh-mission-solides-3d-ce1",

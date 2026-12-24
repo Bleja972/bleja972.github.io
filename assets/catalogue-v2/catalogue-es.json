@@ -719,12 +719,12 @@
   {
     "id": "es-le-billard-ce1",
     "slug": "le-billard-ce1",
-    "title": "El billar – 2.º de Primaria",
+    "title": "Billar de campeones – 2.º de Primaria",
     "url": "/le-billard-ce1-es.html",
     "path": "/le-billard-ce1-es.html",
-    "description": "18 retos gratuitos de cálculo mental para 2.º de Primaria: une bolas de billar para alcanzar sumas objetivo y practicar complementos y descomposiciones.",
-    "short": "Practicar sumas mentales y descomposición de números.",
-    "objective": "Practicar sumas mentales y descomposición de números.",
+    "description": "Alcanza el número objetivo en tres o más operaciones con las bolas de billar. Seis niveles, cuatro operaciones y tres modos de juego. Practica las tablas del 2, 3, 4, 5 y 10 con multiplicaciones y divisiones exactas.",
+    "short": "Alcanza el número objetivo en tres o más operaciones con las bolas de billar.",
+    "objective": "Alcanza el número objetivo en tres o más operaciones con las bolas de billar.",
     "skill": "calcul-mental",
     "skillName": "Cálculo mental",
     "group": "mental",
@@ -739,9 +739,18 @@
     "weekly": false,
     "playClicks": 0,
     "ficheUrl": "/es/fiches/le-billard-ce1/",
-    "thumb": "/assets/catalogue-v2/captures/le-billard-ce1.webp",
-    "screenshotUrl": "/assets/catalogue-v2/captures/le-billard-ce1.webp",
-    "imageAlt": "El billar"
+    "thumb": "/assets/catalogue-v2/captures/billard-champions-es.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/billard-champions-es.webp",
+    "imageAlt": "Partida de billar sobre tapete rojo con número objetivo y cálculo en curso",
+    "pdfUrl": "/le-billard-ce1-nouveaux-defis-es.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/le-billard-ce1-nouveaux-defis-es.pdf",
+        "label": "18 retos y soluciones",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "es-mission-solides-3d-ce1",
