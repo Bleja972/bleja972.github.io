@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leonardo’s Machine · Year 2</title><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><link rel="stylesheet" href="/assets/vinci-calcul/style.css"><style>
+header nav{flex-wrap:wrap;justify-content:center}
+#pdf-leo{display:inline-flex;align-items:center;gap:.32em;padding:.55em .75em;font-weight:700;color:#321b08;background:linear-gradient(#fff0bd,#e8ba74);border:1px solid #ffdc93;box-shadow:0 3px 4px #12070080;border-radius:8px;text-decoration:none;text-shadow:none;white-space:nowrap}
+#pdf-leo:hover,#pdf-leo:focus-visible{background:#fff1c7}
+@media(max-width:1100px){header nav{font-size:clamp(11px,1.3vw,14px)}}
+@media(max-width:480px){header nav{width:100%;gap:4px}header nav button,#pdf-leo{padding:.52em .38em}}
+#board{grid-template-columns:repeat(2,1fr)}#op{grid-template-columns:.6fr repeat(2,1fr)}#leo-home{display:inline-flex;align-items:center;justify-content:center;gap:.38em;min-width:34px;min-height:34px;padding:.55em .85em;font:inherit;font-weight:650;color:#ffe9b5;text-decoration:none;text-shadow:none;background:linear-gradient(#58361c,#2c180e);border:1px solid #c29452;border-radius:8px;box-shadow:inset 0 2px #ffc58534,0 3px 4px #12070080}#leo-home:hover{filter:brightness(1.2)}#leo-home:active{transform:translateY(2px)}#leo-home:focus-visible{outline:3px solid #ffc95e;outline-offset:3px}@media(max-width:1450px){#leo-home span{display:none}#leo-home{padding:.55em}}@media(max-width:480px){#leo-home{padding:.38em;min-height:30px;min-width:30px}}@media(min-width:851px) and (max-width:1450px){header nav{font-size:clamp(11px,1.08vw,16px)}} </style></head>
+<body><main>
+<header><div><h1>Leonardo’s Machine</h1><div class="cap">Leonardo’s workshop　✧　Column subtraction · Year 2</div></div>
+<nav><a id="leo-home" href="/en/" target="_top" title="Home" aria-label="Home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></svg><span>Home</span></a><a id="pdf-leo" href="/en/pdf/leonard-cp.pdf" download title="Download the worksheet and answers" aria-label="Download the worksheet and answers">↓ PDF</a><button id="son">Sound on</button><button id="slow" aria-pressed="false">Slow motion</button><button id="full">Full screen</button></nav></header>
+<div id="layout">
+<article>
+<div class="line"><select id="level" aria-label="Level"><option>1 · Up to 19</option><option>2 · 20 to 59</option><option>3 · 60 to 99</option></select><strong id="count"></strong><button id="reset">Restart</button></div>
+<div id="tip" role="status"></div>
+<div id="board"></div>
+<div class="machine"><div class="belt"></div><div class="wheels"></div><button id="exchange"></button><button id="again" aria-label="Replay the last exchange">↻ Replay</button></div>
+</article>
+<aside>
+<div id="sheet"><div class="cap">Calculation book</div><div id="op"></div></div>
+<div id="pad"></div><button id="validate">Check</button>
+</aside>
+</div></main>
+<script src="/assets/vinci-calcul/cp-en.js"></script></body></html>
