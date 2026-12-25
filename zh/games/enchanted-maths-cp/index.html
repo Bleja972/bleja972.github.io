@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-Hans" translate="no" class="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#23150e;color:#fff4d1;font:16px system-ui,sans-serif;--gold:#ffdf91;--ink:#422310;--panel:linear-gradient(115deg,#49271aee,#221423f5)}button,select,input{font:inherit}button,select{cursor:pointer;touch-action:manipulation;color:inherit}button{border:none;background:none}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}button:hover{filter:brightness(1.13)}[hidden]{display:none!important}
+#home,#game,#result{height:100dvh;position:relative;overflow:hidden}
+#home{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer,.hud,.keys{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 3vw;background:radial-gradient(ellipse at 50% 0,#633c27,#321e18 75%);box-shadow:0 6px 22px #19090999;z-index:5;border-bottom:3px ridge #f8c46a}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;text-shadow:0 2px 3px #241002}h1{font-size:clamp(20px,2.4vw,36px)}header small,footer small,.hud small{color:#ffdc95;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+.tools,.brand,.controls{display:flex;align-items:center;gap:12px}.brand svg{width:53px;height:53px;filter:drop-shadow(0 2px 2px #000)}
+.pill,select,.controls button,.hud button,#result button{border:1px solid #d6a559;border-radius:12px;background:#2c1913;color:#ffedc5;padding:10px 14px;font-weight:700}
+#atlas{position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#c49b56 #4a2a19}
+#land{height:100%;width:100%;min-width:650px;min-height:388px;position:relative;background:url(/jeux/chronomaths-enchantes-ce1/royaume-0.webp) center/100% 100%}
+#land:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #23140294}
+#route,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,4vw,62px);aspect-ratio:1;border-radius:50%;border:3px solid #ffe19a;background:radial-gradient(circle at 35% 20%,#855034,#36191a 68%);font:bold clamp(20px,2.1vw,30px) Georgia;box-shadow:0 0 0 2px #6b3f19,0 5px 8px #1f0c08aa,inset 0 0 0 2px #ae733d;z-index:2;text-shadow:0 1px 3px black;transition:scale .18s;transform-origin:0 0}
+.pin.done{background:radial-gradient(circle at top,#7550ae,#361448)}
+.pin.done:before{content:'★';color:#ffdf79;position:absolute;top:-16px;right:-8px;font-size:22px;text-shadow:0 1px 3px #3a1c00}
+.pin[aria-pressed=true]{background:radial-gradient(circle at top,#fff4a8,#f2a733);color:#441d0c;z-index:3;scale:1.15;text-shadow:none;animation:glow 2.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #b66420,0 0 0 8px #fff3a890,0 0 24px 12px #ffd552}}
+.pin:hover{scale:1.15;z-index:4}
+.pin span{display:none;position:absolute;font:bold 14px system-ui;top:110%;left:50%;transform:translateX(-50%);padding:5px 10px;background:#2c1713ec;border:1px solid #f9d189;border-radius:8px;white-space:nowrap;color:#fff6cd}
+.pin:hover span,.pin:focus-visible span{display:block}
+.pin:nth-of-type(-n+5) span{top:auto;bottom:115%}
+footer{border-top:3px ridge #f5ca7a;border-bottom:none;box-shadow:0 -4px 15px #27120799}
+footer h2{font-size:clamp(20px,2.1vw,30px);margin:2px 0}#topic{font-size:15px;color:#ffe9cd}
+#launch,#validate,#result #replay{background:linear-gradient(#ffeb9d,#e6a438);color:#351806;font-weight:800;border:2px solid #ffe7a4;padding:14px 26px;border-radius:14px;box-shadow:0 4px 0 #854518,0 6px 14px #15060388;font-size:20px;white-space:nowrap}
+#choose{max-width:23vw}#count{white-space:nowrap}
+#game,#result{background:linear-gradient(#190c1b42,#13081c60),var(--decor) center/cover}
+#game{display:flex;flex-direction:column}.hud,.hud div{text-align:center}.hud strong{display:block;font: bold 24px Georgia}.hud>div:first-child{max-width:35vw}#clock.urgent{color:#ff967e}
+#game-scene{flex:1;position:relative;overflow:hidden}
+#bubble{width:min(280px,49vh,75vw);aspect-ratio:1;position:absolute;left:50%;margin-left:max(-140px,-24.5vh,-37.5vw);border-radius:50%;display:grid;place-items:center;white-space:nowrap;color:white;font:bold min(4vw,6.8vh,44px) Georgia;text-shadow:0 2px 4px #100f39;background:radial-gradient(ellipse 20% 9% at 33% 12%,#fff9,transparent),radial-gradient(circle,#2a1c4aec 8%,#40265ac7 49%,#b1ceff5e 61%,#ffb0dd99 69%,#fff7);border:3px solid #fff9e2;box-shadow:0 0 24px #fff4aa9c,inset 0 0 20px #c5fbff}
+#bubble.small-text{font-size:min(3vw,4.7vh,30px)}
+#waiting,#feedback:not(:empty){position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#281628e8;color:white;border-radius:20px;padding:7px 15px;width:max-content;max-width:95vw;text-align:center;z-index:3}
+.keys{justify-content:center;flex-wrap:wrap;border-top:2px solid #e8c27d;gap:10px}
+#answer{width:130px;text-align:center;font-size:29px;font-weight:bold;border:2px solid #f8bf60;border-radius:10px;background:#fff3d4;color:#341d0b}
+#pad{display:flex;gap:5px;justify-content:center}#pad button{font-weight:bold;font-size:24px;color:#41220c;background:#ffedc0;border-radius:8px;min-width:40px;height:46px;box-shadow:0 3px #ad7444}
+#result{overflow:auto;padding:6vh 3vw}.paper{margin:auto;max-width:560px;border:3px ridge #ffe1a0;border-radius:20px;background:#321f1af5;text-align:center;padding:24px}.paper>*{margin-bottom:16px}#score{font:bold 42px Georgia;color:#ffdd85}#review{text-align:left;line-height:1.7}.burst-ring,.burst-fragment,.burst-drop{position:absolute;pointer-events:none;border-radius:50%;background:#ffdf83}.burst-ring{background:transparent;border:4px solid white}.burst-drop{box-shadow:0 0 10px #ffe078}
+@media(max-width:980px){#pad{order:5;width:100%}#count{font-size:13px}.brand svg{display:none}header,footer{padding:9px 14px}.controls{gap:7px}#launch{padding:12px 16px}.hud strong{font-size:18px}}
+@media(max-width:720px){.brand small{font-size:10px;letter-spacing:1px}.brand h1{font-size:18px}.tools{gap:6px}#count{font-size:12px}#full{padding:9px}#full span{display:none}footer{flex-direction:column;align-items:stretch;gap:9px}footer h2{font-size:20px}#topic{font-size:13px}#choose{max-width:52vw;min-width:0;flex:1;font-size:14px}#launch{font-size:16px}.controls{justify-content:space-between}.hud{padding:8px;gap:5px}.hud small{font-size:10px;letter-spacing:0}.hud strong{font-size:16px}#pad button{min-width:0;flex:1;height:40px;font-size:20px}#pad{gap:3px}.keys{padding:8px}#validate{padding:9px 14px;font-size:17px}#bubble{font-size:32px}#bubble.small-text{font-size:24px}#game,#result{background-size:cover}#waiting,#feedback{font-size:13px}}
+@media(max-height:520px){header,footer{padding:4px 12px}.brand small,#topic{display:none}header h1,footer h2{font-size:17px}footer{flex-direction:row;align-items:center}.hud{padding:3px 12px}.hud strong{font-size:15px}.hud small{font-size:10px}#pad{width:auto;order:0}#pad button{min-width:30px;height:34px;font-size:18px}.keys{padding:5px}#validate,#launch{padding:7px 12px;font-size:15px}#answer{width:86px;font-size:20px}#bubble{font-size:24px}#bubble.small-text{font-size:18px}#waiting,#feedback{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#game-scene{container-type:size;display:grid;place-items:center}
+#book{width:min(99vw,157cqh,990px);aspect-ratio:1536/847;background:var(--art) center/100% 100%;position:relative;container-type:inline-size;filter:drop-shadow(0 10px 12px #160800aa);perspective:1200px;margin-top:4cqh;color:#321b11}
+#book>*{position:absolute}
+#book b{top:22%;font:italic bold 3.2cqw Georgia;text-align:center;width:34%;color:#78351b}
+#ink{left:15%;width:32%;height:26%;top:35%;overflow:visible}
+#reply{left:52%;width:32%;top:35%;height:26%;display:grid;place-items:center;font:bold 9cqw Georgia;color:#153a76}
+#rule{top:68%;left:58%;width:20%;height:2px;background:#a87a40}
+#sand{top:68%;left:21%;width:20%;height:3px;background:#9b5420;transform-origin:left}
+#pen{width:33%;transform-origin:0 56%;transform:translateY(-56%) rotate(-46deg);filter:drop-shadow(2px 4px 2px #35180355);pointer-events:none}
+#leaf{left:50%;width:40%;height:81%;top:5%;background:linear-gradient(90deg,#45260433,transparent 15%),var(--art) 83.33% 26%/250% 123.46%;transform-origin:left;opacity:0;border-radius:4% 5% 7% 3%}
+.turn #leaf{animation:flip .57s ease-in-out both}
+.turn #reply{color:#176132;animation:fade .18s both}
+@keyframes fade{to{opacity:0}}
+@keyframes flip{0%{opacity:0}20%{opacity:1;transform:rotateY(-7deg)}55%{filter:brightness(.79);box-shadow:16px 7px 24px #43200055}92%{opacity:1}100%{opacity:0;transform:rotateY(-180deg)}}
+@media(max-height:460px){#book{width:min(95vw,148cqh);margin-top:11cqh}}
+#book{--art:url(/jeux/chronomaths-enchantes-ce1/royaume-1.webp)}#ink{left:13.6%;width:35%;height:31%;top:32%}
+#reply{font-size:10cqw;letter-spacing:.65cqw}
+#reply:has(+ #rule){white-space:nowrap}
+#answer{font-size:32px;letter-spacing:2px}
+#pad{gap:9px}#pad button{font-size:27px}
+@media(max-width:980px){#pad{gap:6px}#pad button{font-size:24px}#answer{font-size:25px}}
+@media(max-width:720px){#pad{gap:5px}#pad button{font-size:23px;padding:0}#answer{font-size:23px}}
+@media(max-height:520px){#pad{gap:5px}#pad button{font-size:21px;padding:0}#answer{font-size:21px}}
+#glass{position:absolute;left:2%;top:50%;transform:translateY(-50%);height:min(24vw,56cqh,370px);aspect-ratio:2/3;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 6px #160800aa);pointer-events:none}
+#grains{width:100%;height:100%;display:block}
+#glass.hot canvas{filter:drop-shadow(0 0 5px #ff2600)}
+#clock{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#book{width:min(72vw,157cqh,990px);margin-left:17vw}
+@container (aspect-ratio < 1/1){
+ #book{width:99vw;margin-left:0;margin-top:27cqh}
+ #glass{top:calc(32cqh - 13vw + 10px);left:50%;transform:translate(-50%,-50%);height:min(29cqh,56vw,calc(63cqh - 27vw - 56px))}
+}
+@container (aspect-ratio > 2/1){#book{margin-left:8vw}#glass{left:2%}}
+#glass{background-image:url(/jeux/chronomaths-enchantes-ce1/royaume-2.webp)}#result .controls{flex-wrap:wrap}.pdf{position:fixed;right:0;top:31%;padding:7px 5px;color:#ffe4a3;background:#341d10eb;z-index:10;font:bold 12px system-ui;border:1px solid #d6a559;border-radius:8px 0 0 8px;text-decoration:none}#result .paper{overflow:auto} @media(max-width:500px){.hud button{padding:7px}.hud strong{font-size:14px}.keys #answer{width:85px}.keys #validate{padding:9px}.brand svg{display:none}header h1{font-size:15px}#book b{font-size:3cqw}}</style>
+<body><a class="pdf" href="/zh/pdf/enchanted-maths-cp.pdf" target="_blank" rel="noopener" aria-label="打印练习">PDF</a>
+<section id="home"><header><div class="brand"><svg viewBox="0 0 60 60"><path fill="#f3c470" d="M5 15 18 26 30 7 42 26 55 15 48 43H12ZM12 47H48V52H12Z"/><circle cx="30" cy="31" r="5" fill="#6e3428"/></svg><div><small>一年级口算</small><h1>魔法口算王国</h1></div></div><div class="tools"><strong id="count"></strong><button class="pill" id="full" aria-label="全屏">⛶ <span>全屏</span></button></div></header>
+<div id="atlas"><div id="land"><svg id="route" viewBox="0 0 1000 650" preserveAspectRatio="none"></svg><canvas id="dust"></canvas></div></div>
+<footer><div aria-live="polite"><small id="level"></small><h2 id="name"></h2><p id="topic"></p></div><div class="controls"><select id="choose" aria-label="选择地点"></select><button id="launch">开始 ▶</button></div></footer></section>
+<section id="game" hidden><div class="hud"><div><small id="series-label"></small><strong id="place"></strong></div><span id="clock" role="timer" aria-label="剩余时间"></span><div><small>答对</small><strong id="progress"></strong></div><button id="home-button">地图</button></div>
+<div id="game-scene"><div id="glass"><canvas id="grains" width="512" height="768" aria-hidden="true"></canvas></div><div id="book"><b style="left:14%">算式</b><b style="left:51%">答案</b><svg id="ink" role="img" fill="none" stroke="#291608" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></svg><div id="reply"></div><div id="rule"></div><div id="sand"></div><img id="pen" alt="" src="/jeux/chronomaths-enchantes-ce1/royaume-3.webp"><div id="leaf"></div></div><div id="waiting">输入第一个数字后开始计时。</div><div role="status" id="feedback"></div></div>
+<div class="keys"><div id="pad"></div><input id="answer" aria-label="我的答案" inputmode="none" autocomplete="off" maxlength="5"><button id="clear" type="button" class="pill" aria-label="删除">⌫</button><button type="button" id="validate">确认</button></div></section>
+<section id="result" hidden><div class="paper"><h2 id="result-title"></h2><div id="score"></div><p id="result-detail"></p><details><summary>查看全部15道题</summary><ol id="review"></ol></details><div class="controls"><button id="menu">地图</button><button id="replay">再玩一次</button></div></div></section>
+<script>
+const $=id=>document.getElementById(id);let source=[["11+1", "12+1", "6+1", "16+1", "18+1", "18+1", "18+1", "2+1", "7+1", "10+1", "7+1", "12+1", "2+1", "4+1", "13+1"], ["3-1", "9-1", "16-1", "7-1", "15-1", "2-1", "4-1", "11-1", "4-1", "7-1", "10-1", "2-1", "14-1", "2-1", "9-1"], ["16+2", "8+2", "7+2", "7+2", "15+2", "14+2", "18+2", "3+2", "12+2", "8+2", "9+2", "16+2", "2+2", "18+2", "4+2"], ["13-2", "9-2", "8-2", "16-2", "15-2", "15-2", "11-2", "10-2", "2-2", "10-2", "10-2", "6-2", "10-2", "3-2", "5-2"], ["7|10", "2|10", "3|10", "5|10", "6|10", "1|10", "7|10", "4|10", "9|10", "9|10", "5|10", "6|10", "5|10", "8|10", "1|10"], ["4+4", "10+10", "3+3", "4+4", "9+9", "8+8", "1+1", "5+5", "3+3", "9+9", "4+4", "10+10", "9+9", "4+4", "1+1"], ["5+2", "4+3", "5+1", "2+3", "7+2", "6+2", "2+7", "7+2", "7+2", "6+4", "2+4", "2+5", "4+4", "6+1", "4+1"], ["10-3", "10-7", "10-9", "10-7", "10-3", "10-7", "10-6", "10-2", "10-5", "10-2", "10-1", "10-7", "10-5", "10-2", "10-9"], ["33+10", "32+10", "24+10", "29+10", "25+10", "23+10", "29+10", "9+10", "3+10", "15+10", "21+10", "3+10", "13+10", "6+10", "12+10"], ["22-10", "48-10", "38-10", "12-10", "31-10", "18-10", "41-10", "29-10", "17-10", "40-10", "14-10", "46-10", "24-10", "19-10", "38-10"], ["20+10", "30+30", "40+40", "40+40", "30+10", "30+20", "40+20", "20+20", "10+40", "40+40", "10+20", "40+40", "40+40", "20+20", "10+30"], ["60-30", "70-20", "80-20", "60-10", "50-40", "70-30", "60-10", "90-10", "50-20", "70-20", "50-10", "90-40", "90-30", "70-10", "90-20"], ["2|20", "17|20", "12|20", "5|20", "14|20", "17|20", "8|20", "4|20", "10|20", "7|20", "6|20", "15|20", "8|20", "3|20", "18|20"], ["7+6", "6+8", "9+6", "7+5", "6+8", "6+9", "6+7", "9+5", "7+7", "9+6", "7+5", "7+8", "8+7", "7+6", "8+9"], ["37+9", "33+9", "2+9", "29+9", "3+9", "9+9", "18+9", "35+9", "2+9", "1+9", "8+9", "34+9", "30+9", "33+9", "32+9"], ["30-9", "39-9", "30-9", "32-9", "27-9", "25-9", "37-9", "32-9", "19-9", "45-9", "45-9", "47-9", "17-9", "23-9", "18-9"], ["20+20", "20+20", "20+20", "30+30", "40+40", "20+20", "10+10", "20+20", "20+20", "40+40", "20+20", "40+40", "40+40", "10+10", "30+30"], ["4+10", "1+3", "6+7", "7+9", "9+6", "6+2", "4+7", "4+9", "1+4", "2+10", "5+9", "8+2", "7+9", "2+5", "9+8"], ["26+1", "39+7", "10+1", "37+3", "17+8", "29+8", "32+1", "33+2", "16+5", "24+5", "33+1", "37+7", "17+2", "14+1", "25+7"], ["68-8", "35-7", "89-9", "57-4", "75-8", "88-6", "63-9", "50-3", "85-2", "50-1", "30-8", "35-4", "33-5", "37-1", "22-6"]],series=0,queue=[],current=null,solved=[],first=[],attemptCount=[],active=false,started=false,deadline=0,bubbleStarted=0,bubbleDuration=11000,timer=null,noticeTimer=null;
+function parse(text){if(text.startsWith('half:')){const n=Number(text.slice(5));return{expression:'求一半 '+n,answer:n/2,correction:n+'的一半'+' = '+(n/2)}}if(text.includes('|')){const [a,b]=text.split('|').map(Number);return{expression:a+' + ? = '+b,answer:b-a,correction:a+' + '+(b-a)+' = '+b}}const match=text.match(/^(\d+)([+*\-])(\d+)$/);if(!match)throw Error('未知算式');const a=Number(match[1]),b=Number(match[3]),op=match[2],sign=op==='*'?'×':op==='-'?'−':'+';return{expression:a+' '+sign+' '+b,answer:op==='+'?a+b:op==='-'?a-b:a*b,correction:a+' '+sign+' '+b+' = '+(op==='+'?a+b:op==='-'?a-b:a*b)}}
+function screen(which){for(const x of ['home','game','result'])$(x).hidden=x!==which;window.scrollTo(0,0);$(which).scrollTop=0}
+let bursting=false,burstTimer=null;
+function stop(){active=false;bursting=false;clearTimeout(burstTimer);cancelAnimationFrame(frame);document.querySelectorAll('.burst-ring,.burst-drop,.burst-fragment').forEach(e=>e.remove());clearInterval(timer);clearTimeout(noticeTimer);timer=null}
+function goHome(){stop();screen('home')}
+function format(ms){const sec=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function message(t){$('feedback').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('feedback').textContent='',1700)}
+function next(instant=false){if(!active)return;bursting=false;cancelAnimationFrame(frame);if(queue.length===0){finish(true);return}current=queue.shift();const p=parse(source[series][current]);writeInk(p.expression,instant);$('answer').value='';bubbleStarted=performance.now();placeBubble(0);$('answer').focus({preventScroll:true})}
+function placeBubble(fraction){$('sand').style.transform='scaleX('+Math.max(0,1-fraction)+')';if(!bursting)$('reply').textContent=$('answer').value||'?'}
+const sandCtx=$('grains').getContext('2d'),chambers=new Path2D('M244 230H780C890 360 755 552 547 683L515 726L548 763C845 970 892 1140 781 1260Q512 1290 243 1260C132 1140 179 970 476 763L509 726L477 683C269 552 134 360 244 230Z');
+function texture(red){
+ const c=document.createElement('canvas');c.width=512;c.height=768;
+ const g=c.getContext('2d'),grad=g.createLinearGradient(94,0,418,0);
+ (red?['#820406','#ff3920','#ff8a28','#ff2010','#aa0000']:['#925009','#ffd237','#fff190','#eaaa09','#965006']).forEach((col,i)=>grad.addColorStop(i/4,col));
+ g.fillStyle=grad;g.fillRect(0,0,512,768);
+ for(let i=0;i<58000;i++){g.fillStyle=Math.random()<.54?'#fffbdc88':'#64130455';g.fillRect(92+Math.random()*328,110+Math.random()*540,Math.random()*3,2)}
+ return c
+}
+const textures=[texture(false),texture(true)];
+function sand(ms){
+ const g=sandCtx,f=Math.max(0,Math.min(1,ms/180000)),hot=ms<=30000,t=180000-ms;
+ $('glass').classList.toggle('hot',hot);
+ g.setTransform(.5,0,0,.5,0,0);g.clearRect(0,0,1024,1536);
+ const top=726-425*Math.sqrt(f),pile=1280-412*(1-f),slope=Math.min(138,(1280-pile)*.65);
+ g.save();g.clip(chambers);g.beginPath();g.rect(0,top,1024,726-top);
+ g.moveTo(512,pile);g.lineTo(900,pile+slope);g.lineTo(900,1300);g.lineTo(100,1300);g.lineTo(100,pile+slope);g.closePath();g.clip();
+ g.drawImage(textures[+hot],0,0,1024,1536);
+ g.strokeStyle=hot?'#ffcd68':'#fff6ae';g.lineWidth=12;g.stroke();
+ g.fillStyle='#ffffff50';g.beginPath();g.ellipse(315,370,19,111,-.25,0,7);g.ellipse(306,1132,16,96,.18,0,7);g.fill();
+ g.restore();
+ if(t<=0||f<=0)return;
+ for(let i=0;i<88;i++){
+ const u=(t/730+i*.618034)%1,y=718+(pile-718)*u*u;
+ g.fillStyle=i%4===0?'#fff9b0':hot?'#ff2411':'#edaa00';
+ g.fillRect(509+Math.sin(91*i)*(4+u*7),y,6,7+u*8)
+ }
+ for(let i=0;i<16;i++){
+ const u=(t/410+i*.373)%1;
+ g.fillStyle=hot?'#ff5100':'#ffce17';g.fillRect(510+(i%2?1:-1)*u*(30+i*3),pile-105*u*(1-u)+18*u,7,7)
+ }
+}
+function tick(){if(!active)return;if(!started){placeBubble(0);return}const left=deadline-Date.now();sand(left);$('clock').textContent=format(left);$('clock').classList.toggle('urgent',left<=30000);if(left<=0){if(bursting)return;finish(false);return}if(bursting)return;const elapsed=performance.now()-bubbleStarted;placeBubble(elapsed/bubbleDuration);if(elapsed>=bubbleDuration){if(first[current]===null)first[current]=false;attemptCount[current]++;queue.push(current);message('这道题稍后会再出现！');next()}}
+function start(){unlockPopAudio();stop();series=chosen;queue=source[series].map((_,i)=>i);solved=Array(15).fill(false);first=Array(15).fill(null);attemptCount=Array(15).fill(0);active=true;started=false;$('series-label').textContent='第'+(series+1)+'关';$('clock').textContent='03:00';$('clock').classList.remove('urgent');$('progress').textContent='0 / 15';$('waiting').hidden=false;$('feedback').textContent='';screen('game');sand(180000);next();timer=setInterval(tick,60)}
+function startTimer(){if(!active||started||!$('answer').value)return;started=true;deadline=Date.now()+180000;bubbleStarted=performance.now();$('waiting').hidden=true;tick()}
+let popAudio=null;
+function unlockPopAudio(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!popAudio)popAudio=new Audio();if(popAudio.state==='suspended')popAudio.resume().catch(()=>{})}catch(e){}}
+let frame;
+const glyph=['M5 1C-1 1 -1 15 5 15S11 1 5 1','M1 6L6 1V15','M1 5C2 -3 16 1 5 10L1 15H10','M1 2Q10 -2 9 5Q8 8 4 8C14 7 9 19 1 14','M7 1L0 11H10M8 6V15','M10 1H2L1 8C11 3 13 19 1 14','M9 1Q1 3 1 11C1 17 10 16 10 11S3 6 1 10','M0 1H10L3 15M3 8H9','M5 8C-8 2 14 -3 9 5C7 8 1 8 1 12C1 17 10 16 10 12Q10 10 5 8','M9 6C9 -1 0 0 1 6Q2 12 9 7Q9 12 2 15'];
+Object.assign(glyph,{'+':'M0 8H10M5 3V13','−':'M0 8H10','×':'M1 4L9 12M9 4L1 12','=':'M0 6H10M0 10H10','?':'M1 5C1 -2 14 1 8 7Q5 9 5 11M5 15h.1',M:'M0 15V1L5 10L10 1V15',o:'M5 6C-1 6 0 15 5 15S11 6 5 6',i:'M4 6V15M4 2h.1',t:'M4 2V13Q4 16 9 14M1 6H9',é:'M1 10H9C9 4 1 4 1 11Q2 17 9 14M5 3L8 0',e:'M1 10H9C9 4 1 4 1 11Q2 17 9 14',d:'M9 9C-1 -1 -2 22 9 13M9 1V15'});
+function writeInk(expr,instant){
+ cancelAnimationFrame(frame);
+ const book=$('book'),ink=$('ink'),pen=$('pen');
+ book.classList.remove('turn');$('reply').textContent='?';
+ ink.setAttribute('aria-label',expr);
+ book.querySelector('b').textContent=expr.startsWith('求一半')?'求一半':'算式';
+ expr=expr.replace('求一半 ','');
+ let x=1,d='';
+ for(const c of expr){if(c===' '){x+=5;continue}d+='<path transform="translate('+x+' 0) scale(1 1.28)" d="'+glyph[c]+'"/>';x+=16}
+ ink.setAttribute('viewBox','0 -1 '+(x-5)+' 22');ink.innerHTML=d;
+ const paths=[...ink.children],lengths=paths.map(p=>p.getTotalLength());
+ paths.forEach((p,i)=>p.style.strokeDasharray=lengths[i]);
+ const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.min(720,115*paths.length);
+ function trace(now){
+ const f=duration?Math.max(0,(now-start)/duration):1;
+ const k=f*paths.length;
+ paths.forEach((p,i)=>p.style.strokeDashoffset=instant?0:lengths[i]*(1-Math.max(0,Math.min(1,k-i))));
+ if(f>=1){pen.hidden=false;pen.style.left='76%';pen.style.top='80%';return}
+ const i=Math.floor(k),p=paths[i],pt=p.getPointAtLength(lengths[i]*(k-i)).matrixTransform(p.getScreenCTM()),r=book.getBoundingClientRect();
+ pen.hidden=false;pen.style.left=pt.x-r.left+'px';pen.style.top=pt.y-r.top+'px';frame=requestAnimationFrame(trace)
+ }trace(start)
+}
+function burstBubble(){
+ try{const a=popAudio,b=a.createBuffer(1,a.sampleRate*.45,a.sampleRate),v=b.getChannelData(0),s=a.createBufferSource(),filter=a.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1850;for(let i=0;i<v.length;i++){let t=i/v.length;v[i]=(Math.random()-.5)*.37*Math.sin(Math.PI*t)**2*(.7+.3*Math.cos(t*25))}s.buffer=b;s.connect(filter).connect(a.destination);s.start()}catch{}
+ for(let i=0;i<16;i++){const e=document.createElement('span');e.textContent='✦';e.style.cssText='left:65%;top:48%;color:#fff7a1;text-shadow:0 0 5px orange;font-size:2.6cqw';$('book').append(e);e.animate([{opacity:1},{transform:'translate('+(Math.random()*40-20)+'cqw,-'+Math.random()*27+'cqw)',opacity:0}],550).onfinish=()=>e.remove()}
+
+ if(active){
+ const leaf=$('leaf');
+ leaf.getAnimations().forEach(a=>a.cancel());
+ leaf.animate([{opacity:.85,transform:'rotateY(0)'},{opacity:.5,transform:'rotateY(-86deg)',offset:.6},{opacity:0,transform:'rotateY(-175deg)'}],{duration:190,easing:'ease-out'})
+ }
+}
+function check(e){e.preventDefault();if(!active||bursting)return;const raw=$('answer').value.trim();if(!/^\d+$/.test(raw)){message('请先输入数字。');$('answer').focus();return}startTimer();if(Date.now()>=deadline){finish(false);return}const ok=Number(raw)===parse(source[series][current]).answer;if(first[current]===null)first[current]=ok;attemptCount[current]++;if(ok){solved[current]=true;$('progress').textContent=solved.filter(Boolean).length+' / 15';next(true);if(active){message('答对了！🌟');try{burstBubble()}catch{}}}else{queue.push(current);message('别灰心，稍后再试一次！');next()}}
+function finish(completed){if(!active)return;stop();const count=solved.filter(Boolean).length,firstCount=first.filter(x=>x===true).length;$('result-title').textContent=completed?'挑战成功！':'时间到！';$('score').textContent=count+' / 15';$('result-detail').textContent='正确率：'+Math.round(count/15*100)+'%。首次答对：'+firstCount+' / 15。';$('review').innerHTML=source[series].map((q,i)=>'<li>'+(solved[i]?'✅ ':first[i]===null?'⏳ ':'🔁 ')+parse(q).correction+(solved[i]&&attemptCount[i]>1?' （重试后答对）':'')+'</li>').join('');remember(count,firstCount);screen('result')}
+
+const places=[
+[10,87,'萤火虫森林','凑到下一个整十数'],
+[31,86,'魔法河','加减整十数'],
+[46,81,'蘑菇村','整十数运算'],
+[71,86,'水晶瀑布','加减整百数'],
+[91,87,'女巫小屋','加9、19或29'],
+[8,60,'神秘沼泽','练习加9、19或29'],
+[28,59,'巨人谷','加减法'],
+[43,61,'钻石洞','混合练习'],
+[66,60,'迷雾湖','加减法'],
+[91,56,'云端城堡','加法与求一半'],
+[10,37,'魔法师的图书馆','混合练习与乘10'],
+[30,33,'雪山','加法与乘10'],
+[46,36,'会走路的树林','整百数与减法'],
+[63,38,'失落神殿','加减乘法'],
+[90,37,'暗影火山','减法'],
+[12,17,'巨龙之城','乘法'],
+[34,19,'极光谷','混合练习与求一半'],
+[49,12,'冰雪宫殿','减法和乘法'],
+[64,18,'暗夜要塞','减法'],
+[91,14,'王国圣殿','口算大挑战']]
+;["加1", "减1", "加2", "减2", "凑成10", "20以内的双数加法", "简单加法", "从10里减", "加10", "减10", "整十数加法", "整十数减法", "凑成20", "凑十法", "加9", "减9", "整十数的两倍", "20以内", "50以内", "100以内"].forEach((a,i)=>places[i][3]=a);let chosen=0,records={}
+try{records=JSON.parse(localStorage.getItem('royaume-cp-zh-v1'))||{}}catch{}
+const pins=places.map(([x,y,n],i)=>{
+ let p=document.createElement('button');p.className='pin';p.style.left=x+'%';p.style.top=y+'%';p.innerHTML=(i+1)+'<span>'+n+'</span>';p.ariaLabel='第'+(i+1)+'关'+' · '+n;p.onclick=()=>choose(i,true);$('land').append(p);$('choose').add(new Option((i+1)+' · '+n,i));return p
+})
+function choose(i,scroll){
+ chosen=i;$('choose').value=i;let [x,y,n,topic]=places[i]
+ $('level').textContent='第'+(i+1)+'关'+'  ·  15道题  ·  3分钟'
+ $('name').textContent=n;$('topic').textContent=topic+(records[i]?'  ·  最佳成绩：'+records[i].count+'/15':'')
+ $('count').innerText='★ '+Object.values(records).filter(v=>v.count===15).length+' / 20'
+ pins.forEach((p,j)=>{p.setAttribute('aria-pressed',j===i);p.classList.toggle('done',records[j]?.count===15)})
+ if(scroll)pins[i].scrollIntoView({block:'center',inline:'center',behavior:scroll===1?'instant':'smooth'})
+ document.body.style.setProperty('--decor',['url(/jeux/chronomaths-enchantes-ce1/royaume-4.webp)','url(/jeux/chronomaths-enchantes-ce1/royaume-5.webp)','url(/jeux/chronomaths-enchantes-ce1/royaume-6.webp)','url(/jeux/chronomaths-enchantes-ce1/royaume-7.webp)'][Math.floor(i/5)])
+}
+function remember(count,firstCount){
+ let r=records[series];if(!r||r.count<count||r.count===count&&r.firstCount<firstCount)records[series]={count,firstCount}
+ try{localStorage.setItem('royaume-cp-zh-v1',JSON.stringify(records))}catch{}
+ choose(series,false)
+}
+$('choose').onchange=e=>choose(+e.target.value,true)
+$('launch').onclick=()=>{$('place').textContent=places[chosen][2];start()}
+$('menu').onclick=$('home-button').onclick=()=>{goHome();choose(chosen,1)}
+$('replay').onclick=start
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}}
+if(!document.fullscreenEnabled)$('full').hidden=true
+document.onfullscreenchange=()=>{$('full').innerHTML=document.fullscreenElement?'↙ <span>退出全屏</span>':'⛶ <span>全屏</span>'}
+for(let n of '1234567890'){let key=document.createElement('button');key.textContent=n;key.type='button';key.onclick=()=>{if(!active||bursting)return;let a=$('answer');if(a.value.length<5)a.value+=n;startTimer();a.focus()};$('pad').append(key)}
+$('validate').onclick=check
+$('answer').onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)check(e)}
+$('answer').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');startTimer()}
+$('clear').onclick=()=>{$('answer').value=$('answer').value.slice(0,-1);$('answer').focus()}
+window.addEventListener('resize',()=>{if(active)tick()})
+for(let row=0;row<4;row++){
+ let a=places.slice(5*row,5*row+5),d='M'+a[0][0]*10+' '+a[0][1]*6.5
+ for(let j=1;j<5;j++){let [x,y]=a[j],[xx,yy]=a[j-1];d+=' Q'+(x+xx)*5+' '+((y+yy)*3.25+(j%2?34:-35))+' '+x*10+' '+y*6.5}
+ $('route').innerHTML+='<path d="'+d+'" stroke="#42241399" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><path d="'+d+'" stroke="#ffedac" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
+}
+choose(0,1)
+let c=$('dust'),ctx=c.getContext('2d');c.width=1250;c.height=780
+function animate(t){
+ if(!$('home').hidden){ctx.clearRect(0,0,1250,780);for(let i=1;i<=86;i++){
+ let x=i*193%1250+Math.cos(t/2100+i)*16,y=(i*127%790)+Math.sin(t/1600+i)*16
+ ctx.globalAlpha=.48+.45*Math.sin(i+t/580);ctx.fillStyle='#fffdba';ctx.shadowColor='#ffcc27';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,1+i%3*.65,0,7);ctx.fill()}}
+ requestAnimationFrame(animate)
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(animate)
+
+</script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
