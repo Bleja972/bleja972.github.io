@@ -1,0 +1,28 @@
+@media(min-width:1350px){#hero-display.island-grid.island-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:821px) and (max-width:1349px){#hero-display.island-grid.island-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#hero-display .island-game:nth-child(n){grid-column:auto}}
+@media(min-width:621px){#hero-display .island-game{display:flex;flex-direction:column;align-items:stretch}}
+.site-home .hero.islands #hero-title em{color:#ffdb91!important}
+.site-home .hero.islands .hero-actions a.control:nth-child(2){color:#ffe7ac!important;background:#201206ed!important}
+.site-home .hero-actions{display:flex;gap:10px}
+.site-home .path-section h2,.site-home #weekly-title,.site-home #catalogue-access-title{color:#ffe3ab!important;line-height:1.26}
+.site-home .trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#parcours .trail{grid-template-columns:repeat(5,minmax(0,1fr))}
+.site-home :is(#parcours,.path-section) .trail a.control{position:relative;isolation:isolate;overflow:hidden;min-height:150px;padding:16px;display:flex;flex-direction:column;align-items:start;justify-content:end;gap:8px;white-space:normal;text-align:left;background:#190f08;border:1px solid #977144;border-radius:15px;box-shadow:none;color:#fff4da;text-shadow:0 2px 6px black;font:600 clamp(18px,1.42vw,25px)/1.2 Georgia,serif}
+.trail a:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#100804e6 78%)}
+.trail b{font:600 15px system-ui;color:#ffda8b}
+.site-home .trail a.control:is(:hover,:focus-visible){border-color:#ffe7af!important}
+@media(prefers-reduced-motion:no-preference){.trail a:is(:hover,:focus-visible) img{transform:scale(1.055)}}
+.site-home #imprimer{grid-template-columns:1fr;margin-top:24px}
+#imprimer #dominos{display:flex;flex-wrap:wrap;justify-content:start}
+.site-home #weekly-grid .game-card,.site-home [aria-labelledby="catalogue-access-title"]{background:linear-gradient(140deg,#2c1d0f,#0a0704);border:1px solid #967140;border-radius:16px;color:#fff2d6;overflow:hidden}
+.site-home [aria-labelledby="catalogue-access-title"]{padding:24px;display:grid;gap:12px;justify-items:start;background:linear-gradient(90deg,#0d0804fa,#130b05ba,transparent),url(posters/library.webp) right center/cover}
+.site-home #weekly-grid :is(.card-meta,.card-levels),#semaine .quiet-link{color:#ffda98}
+#weekly-grid .card-description{color:#f7ecdb}
+#weekly-grid .control,.site-home [aria-labelledby="catalogue-access-title"] a.control{background:#211509;color:#ffdfa6;border:1px solid #b88d53;box-shadow:none;white-space:normal}
+#weekly-grid .play,.site-home [aria-labelledby="catalogue-access-title"] a.control{background:linear-gradient(110deg,#da9e4c,#ffecb3,#e7b05a);color:#211509}
+:lang(zh) .hero.islands #hero-title,:lang(zh) .site-home main h2{font-family:"Noto Serif CJK SC","Songti SC",serif!important;letter-spacing:.03em!important}
+@media(max-width:1020px){#parcours .trail,.site-home .trail{grid-template-columns:repeat(2,minmax(0,1fr))}.trail a:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:620px){#parcours .trail,.site-home .trail{grid-template-columns:1fr}.site-home :is(#parcours,.path-section) .trail a.control{min-height:112px}.site-home .hero.islands .hero-actions a.control,#imprimer #dominos a{white-space:normal;width:100%;text-align:center}.site-home #hero-display .island-line{flex-wrap:wrap}.site-home [aria-labelledby="catalogue-access-title"]{padding:15px}}
+.site-home .hero.islands .hero-actions a.quiet-link,.site-home main+nav.wrap a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 16px;border:1px solid #c9944c;border-radius:9px;color:#ffe7ac;background:#201206ed;text-decoration:none;font-weight:700}
+.site-home .hero.islands .hero-actions a.quiet-link:hover,.site-home main+nav.wrap a:hover{border-color:#ffdf91;color:white}
+@media(max-width:620px){.hero.islands .hero-actions,.hero.islands .hero-actions a.quiet-link{width:100%}}
