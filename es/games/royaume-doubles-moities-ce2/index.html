@@ -1,5 +1,292 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>El reino de los dobles y las mitades · 3.º de Primaria</title><meta name="description" content="Calcula el doble, la mitad, el triple y la cuarta parte."><link rel="canonical" href="https://bleja972.github.io/es/games/royaume-doubles-moities-ce2/"><link rel="stylesheet" href="/assets/ce2-hd/play.css"><body data-view="game" data-game="5" data-dir="/jeux/royaume-doubles-moities-ce1/">
-<div id="scenery" data-hd="1" style="background-image:url(/jeux/royaume-doubles-moities-ce1/1.webp)"><canvas id="life"></canvas><div id="world"> <div id="badge"></div></div></div>
-<header><a href="/es/nivel/ce2/">⌂ 3.º de Primaria</a><h1>El reino de los dobles y las mitades</h1><a href="/es/pdf/royaume-doubles-moities-ce2.pdf" target="_blank">PDF</a><button id="sound">♪</button><button id="full">⛶</button></header>
-<main><div id="hud"></div><progress max="20" value="0"></progress><select id="mode"></select><div id="task"></div><div id="lane"></div><div id="msg" aria-live="polite"></div><footer><button id="hint">?</button><button id="reset">↻</button></footer></main>
-<script>const $=id=>document.getElementById(id);(()=>{})();</script><script src="/assets/ce2-hd/play.js"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El reino de los dobles y las mitades · 3.º de Primaria</title><style>*{box-sizing:border-box}body{margin:0;color:#fff4d8;background:#100e0b;font:600 clamp(16px,1.3vw,21px)/1.35 system-ui,sans-serif;--gold:#ffda82;--edge:#cf9755;--light:#7ce6ff}h1,h2,p{margin:0}h1,h2,button,select{font-family:Georgia,serif}h2{font-size:clamp(23px,2.4vw,40px);line-height:1.16;text-wrap:balance}button,select{color:inherit;font-weight:bold;font-size:1em;border:2px solid #d5ab73;border-radius:10px;padding:.55em .9em;background:linear-gradient(#293438,#111619 55%,#202426);box-shadow:inset 0 0 0 2px #1a110c,0 3px 4px #110c09aa;cursor:pointer;touch-action:manipulation;transition:filter .15s,box-shadow .2s,transform .15s}button:hover,button:focus-visible{filter:brightness(1.2);box-shadow:0 0 15px var(--light)}button:active{transform:translateY(2px)}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button.gold,#answer{background:linear-gradient(165deg,#b97118,#ffdf81 31%,#f1bc51 61%,#c48125);color:#281608;border-color:#ffe19e;text-shadow:0 1px #fff6ac}button.gold{font-size:1.2em}small,.meta{font:700 .8em/1.3 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}[hidden],#sheet,#mobile{display:none!important}
+#home{height:100vh;height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(#07070950,#070709bb),url(/jeux/royaume-doubles-moities-ce1/menu.webp) center/cover}
+#home:before{content:'';position:absolute;inset:0;backdrop-filter:blur(20px)}
+#map{position:relative;width:min(100vw,177.68dvh);aspect-ratio:1672/941;isolation:isolate;overflow:hidden;box-shadow:0 0 32px #000b}
+#scene,#magic{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paths button{position:absolute;left:1.6%;width:34%;height:12.4%;top:calc(15% + var(--i)*13.35%);background:transparent;border:none;box-shadow:none;border-radius:45px;padding:0}
+#paths button:last-child{top:84.5%;left:5.7%;width:24.5%;height:10.3%}
+#paths button:is(:hover,:focus-visible){background:#fff1;box-shadow:0 0 22px var(--light),inset 0 0 15px var(--light)}
+#tools{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:12px;display:flex;gap:8px;z-index:6}
+#tools button,#cancel{font:700 22px Georgia;border-radius:50%;width:44px;height:44px;padding:0}
+#sound[aria-pressed=false]{text-decoration:line-through;color:#e5ae97}
+.frame{background:linear-gradient(125deg,#0d181bef,#151618eb 50%,#1e1711f5);border:3px ridge #e5bf7c;border-radius:20px;box-shadow:inset 0 0 0 4px #16120e,inset 0 0 0 5px #a37c4188,0 10px 24px #120b0999;color:#fff4d8;text-align:center;padding:clamp(16px,2vw,34px)}
+dialog{width:min(560px,94%);max-height:94dvh;overflow:auto}dialog::backdrop{background:#050807a8;backdrop-filter:blur(5px)}#cancel{position:absolute;right:10px;top:10px;width:34px;height:34px}dialog h2{color:#ffe0a2;margin:12px 0}dialog p{font-size:.94em;margin-bottom:16px}
+#tiers{display:grid;gap:8px;text-align:left}#tiers button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px}#tiers span{font:500 .84em system-ui;text-align:right}#tiers [aria-pressed=true]{border-color:#ffdf91;background:#614114;box-shadow:0 0 9px #ffbd4970}
+.row,#save{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;align-items:center;margin:18px auto}label{cursor:pointer}input{width:20px;height:20px;accent-color:#deb35a;vertical-align:middle}#start{width:100%}
+#play,#result{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:2vh 3vw 68px;background:linear-gradient(#0006,transparent 35%,#0004),var(--view) center/cover fixed;position:relative;isolation:isolate;overflow:hidden}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:center;gap:10px;text-shadow:0 2px 6px black}header h2{font-size:clamp(22px,2.7vw,46px);text-shadow:0 2px 3px #000,0 0 12px #000}#purse{display:flex;align-items:center;gap:8px;min-width:94px;justify-content:center;background:#17100ce0;padding:6px 12px;border:1px solid #b6844e;border-radius:40px;font-size:1.3em}#purse .coin{width:34px}
+#bar{display:flex;justify-content:center;gap:7px;margin:14px auto 3vh}#bar i{width:clamp(13px,1.3vw,21px);aspect-ratio:1;transform:rotate(45deg);background:#201c18;border:2px solid #ffdc95;box-shadow:0 2px 4px #000;margin:0 2px}#bar .ok{background:#66df9c}#bar .help{background:#ffcb49}#bar .miss{background:#ff6852}#bar .now{box-shadow:0 0 12px white;background:white}
+#arena{margin:auto;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);align-items:center;gap:clamp(14px,2vw,32px);width:min(1040px,94vw)}
+#story{border-top-color:var(--light);min-width:0}.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;letter-spacing:.03em;color:var(--light)}#ask{margin:16px 0 5px;outline:none}
+.listen{border:0;background:transparent;box-shadow:none;font:600 .85em system-ui;text-decoration:underline;text-underline-offset:4px;color:#ffdd97;padding:6px 10px}
+#objects{margin:13px auto 0}#feedback{margin-top:12px;min-height:1.5em;color:#ffdc95;text-wrap:balance}#feedback.good{color:#9dfac1}
+#pad{padding:clamp(16px,1.6vw,24px);width:100%;max-width:380px;margin:auto}#equation{font:bold clamp(22px,2.1vw,34px) Georgia;color:var(--gold);margin-bottom:10px}
+#answer{display:block;color:#ffdd81;background:#060b0f;box-shadow:inset 0 0 16px #000;border:1px solid #8e764e;border-radius:12px;font:bold clamp(34px,4vw,52px) Georgia;text-shadow:0 0 12px #e9993b55;padding:5px}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}#keys button{padding:5px 0;min-height:46px;font-size:clamp(21px,2.1vw,30px)}#keys button:nth-child(10){font-size:16px}#check,#next{width:100%}
+#objects .coin,.coin,.gem,.link,.wood{background:url(/jeux/royaume-doubles-moities-ce1/items.webp) 0 0/200% 200% no-repeat;display:inline-block;vertical-align:middle;aspect-ratio:1;width:var(--sz,36px);filter:drop-shadow(0 3px 3px #050300aa)}
+#objects .coin,.coin{background-position:100% 0}.link{background-position:0 100%}.wood{background-position:100% 100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.pile{min-height:95px;display:flex;align-content:center;justify-content:center;flex-wrap:wrap;gap:1px;padding:8px;border:1px solid #dcc18177;background:#04080a86;border-radius:16px;position:relative}
+.pile b{width:100%;font:bold 1.15em Georgia;margin:3px 0;color:#ffda88}
+.pile i{width:min(var(--sz,52px),19%)!important;align-self:center;flex:none;aspect-ratio:1}.pile i.coin{--sz:38px}#objects .pile i.ten{min-width:0}
+.pile .ten{background-color:#163848;border:1px solid #88ddff;border-radius:8px}
+.pile i em{font:bold 14px system-ui;color:#fff;text-shadow:0 1px 3px #000,0 1px 3px #000;display:block;padding-top:20%}
+.pile:first-child{border-color:#5bacff}.pile:last-child{border-color:#ff8755}
+.pile button{font-size:.92em;margin-top:8px;width:100%;padding:7px 3px}
+#objects p{font-size:.92em;margin:8px 0}#objects .row{margin:8px 0;gap:7px}#objects .row button{font-size:.92em;padding:.5em .7em}
+#objects .feature{font:bold clamp(46px,6.6vw,94px) Georgia;color:var(--gold);text-shadow:0 0 15px #f8a44955}
+.appear i{animation:appear .5s backwards;animation-delay:calc(var(--j)*.05s)}
+@keyframes appear{from{transform:translate(-50px,-16px) rotate(-35deg);opacity:0}}
+.bridge,.chain,.steps{display:flex;justify-content:center;align-items:center;padding:8px 0;gap:0;position:relative}
+.bridge:before{content:'';position:absolute;left:3%;right:3%;height:40%;border-block:3px solid #a87e47}
+.bridge i{width:10%;max-width:58px;transform:rotate(90deg)}
+.chain i{width:11%;max-width:66px;margin:0 -1%}
+.chain i:nth-child(even){transform:scaleY(.6)}
+.gone{opacity:.13;filter:grayscale(1)}
+.steps b{font:bold 1.1em Georgia;width:19%;max-width:62px;background:#302033;border-radius:24px 24px 5px 5px;padding:10px 0;border:2px solid #ae8db0;margin:3px;color:#8f8095}
+.steps .lit{background:#ffcb65;color:#311b0d;box-shadow:0 0 16px #ffb951}
+#result{justify-content:center;--view:url(/jeux/royaume-doubles-moities-ce1/5.webp)}
+.paper{width:min(690px,95vw);padding:clamp(20px,3vw,42px);text-align:center;color:#392111;background:radial-gradient(ellipse,#fff5d5,#e8c585 85%,#a5692c);box-shadow:0 0 0 5px #46240c,0 0 0 7px #dfb573,0 12px 40px #0009;border:4px double #85532a;border-radius:18px;position:relative}
+.paper small{color:#6b3911}.paper h1{font-size:clamp(26px,3vw,42px);margin:7px 0}.paper button,.paper select{color:#fff3d4;font-size:17px}.paper .gold{color:#261807}.ink{background:none!important;color:#44250c!important;box-shadow:none;border:0;text-decoration:underline;padding:4px}option{background:#181d20}
+#numbers{font:bold 1.4em Georgia;margin:12px 0}#marks,#ranking{font-size:.9em}#ranking{max-height:132px;overflow:auto}
+#ranking p{display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid #80491844}
+.fall{position:fixed;pointer-events:none;z-index:8;animation:drop 1.8s ease-in both}
+@keyframes drop{from{top:-60px;transform:rotate(0)}to{top:110vh;transform:rotate(740deg)}}
+.fly{position:absolute;pointer-events:none;top:12%;width:10%;aspect-ratio:1;background:url(/jeux/royaume-doubles-moities-ce1/wings.webp) 0 0/300% 300%;animation:soar 23s linear infinite;left:-15%}
+@keyframes soar{0%{left:-15%;top:24%}60%{left:108%;top:4%}100%{left:112%;top:8%}}
+@media(max-aspect-ratio:1/1){
+#home{display:block;height:auto;min-height:100dvh;background:#0b1417}
+#map{width:100%;aspect-ratio:1.7;overflow:hidden}
+#scene,#magic{width:162%;height:auto;left:-62%;top:-15%}
+#paths{display:none}#mobile{display:block!important;position:relative;padding:0 4vw 68px}
+#mobile h1{text-align:center;color:#ffe29c;position:relative;margin:-42px 0 12px;text-shadow:0 2px 4px black;font-size:clamp(23px,6vw,32px)}
+#smallPaths{display:grid;gap:10px}#smallPaths button{border-color:var(--light);box-shadow:0 0 6px var(--light);font-size:clamp(17px,4vw,22px)}
+#arena{grid-template-columns:1fr;gap:12px;width:min(580px,95vw)}
+#play{padding:12px 2vw 65px}#play header button{font-size:14px;padding:8px}#purse{min-width:auto;font-size:17px;padding:4px 8px}#purse .coin{width:23px}
+#where{display:none}header h2{font-size:20px}#bar{margin:12px 0 16px}
+#pad{max-width:none;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;align-items:center;padding:12px}#keys{grid-area:1/2/4/3;margin:0;gap:5px}#keys button{min-height:40px}#answer{font-size:28px}#check,#next{font-size:17px;padding:10px 2px}#equation{font-size:20px;margin:0}
+#story{padding:15px}#ask{margin-top:8px}#feedback{margin-top:6px}#objects{margin-top:5px}.pile{padding:4px}.pair{gap:7px}
+}
+@media(max-height:650px) and (orientation:landscape){
+#play{padding:5px 2vw 50px}#where{display:none}#bar{margin:8px auto}#pad,#story{padding:12px}#keys{margin:6px 0;gap:4px}#keys button{min-height:32px;padding:0}#answer{font-size:26px}#ask{margin:4px 0}#objects{margin:4px auto}#arena{gap:8px;grid-template-columns:minmax(0,2fr) minmax(200px,1fr)}#feedback{margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:white;color:#1a1b22;font:16px Arial}#realm{display:none}#sheet{display:block!important}#sheet h1{margin:15px 0}#sheet div{padding:12px 0;border-bottom:1px solid #bbb}#sheet section{break-before:page}#sheet p{margin:10px 0}}
+#result{position:relative;overflow-x:clip} .paper{margin-block:auto} #result{justify-content:flex-start}
+.pile i.ten{min-width:30px}.pile i.ten em{font-size:clamp(10px,1vw,13px);padding-top:18%;font-style:normal}#objects .pile i.ten{display:grid;place-items:center}#objects .pile i.ten em{padding:0}#equation{overflow-wrap:anywhere}#map{container-type:inline-size}
+#localized{position:absolute;top:.3%;left:10%;width:80%;height:10%;background:linear-gradient(#19100a,#33200f);border:1px solid #edc680;box-shadow:0 3px 8px #000b;border-radius:1cqw;font:bold 3.75cqw Georgia,serif;color:#fff4d3;display:grid;place-items:center;pointer-events:none}
+#paths button:after{content:attr(aria-label);position:absolute;inset:13% 0 11% 22%;display:grid;place-items:center;border-radius:0 1.8cqw 1.8cqw 0;background:linear-gradient(#372516,#100c08 50%,#25150b);font:bold 1.93cqw Georgia,serif;color:#fff3d4;text-shadow:0 2px 3px black;white-space:nowrap;box-shadow:inset 0 0 3px #be8d49}
+#paths button:last-child:after{inset:7% 0 5%;border-radius:1cqw;background:linear-gradient(#e9aa45,#ffdc89,#d19942);color:#281200;text-shadow:none;font-size:2cqw}
+@media(max-aspect-ratio:1/1){#localized{display:none}}
+#tools .pdf{align-self:center;color:#fff3cf;background:#1a100bf5;border:1px solid #d5aa5e;border-radius:12px;padding:8px;font:bold 15px Georgia;text-decoration:none}
+@media print{#tools{display:none!important}}</style><meta name="description" content="Calcula el doble, la mitad, el triple y la cuarta parte."><link rel="canonical" href="https://bleja972.github.io/es/games/royaume-doubles-moities-ce2/"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/royaume-doubles-moities-ce2-es.webp"></head><body>
+<main id="realm">
+<section id="home" aria-label="El reino de los dobles y las mitades">
+<div id="map"><img id="scene" src="/jeux/royaume-doubles-moities-ce1/menu.webp" alt="El reino de los dobles y las mitades" draggable="false">
+<canvas id="magic" aria-hidden="true"></canvas><div class="fly" aria-hidden="true"></div>
+<div id="localized">El reino de los dobles y las mitades</div><nav id="paths" aria-label="Misiones"></nav></div>
+<div id="mobile"><h1>El reino de los dobles y las mitades</h1><nav id="smallPaths"></nav></div>
+</section>
+<section id="play" hidden>
+<header><button id="leave">Reino</button><div class="location"><small id="where"></small><h2 id="quest"></h2></div><div id="purse"><i class="coin"></i><strong id="gold">0</strong></div></header>
+<div id="bar"></div>
+<div id="arena"><section id="story" class="frame"><div class="meta"><span id="level"></span><span id="round"></span><time hidden id="clock"></time></div>
+<h2 id="ask" tabindex="-1"></h2><button class="listen" id="listen" aria-label="Escuchar la pregunta">Escuchar</button>
+<div id="objects"></div><div id="feedback" aria-live="polite"></div></section>
+<section id="pad" class="frame" aria-label="Respuesta"><div id="equation"></div><output id="answer" aria-live="polite">?</output><div id="keys"></div><button class="gold" id="check">Comprobar</button><button id="next" class="gold" hidden>Continuar</button></section></div>
+</section>
+<section id="result" hidden><div class="fly" aria-hidden="true"></div><div class="paper">
+<small id="award"></small><h1 id="headline"></h1><div id="numbers"></div><div id="marks"></div>
+<div id="save"><label>Apodo <select id="name"></select></label><button id="record">Guardar</button></div><div id="ranking"></div>
+<div class="row"><button id="retry">Repasar errores</button><button id="again" class="gold">Volver a jugar</button><button id="homeBtn">Reino</button></div>
+<button id="print" class="ink">Imprimir resultados y ficha</button></div></section>
+<div id="tools"><a class="pdf" href="/es/pdf/royaume-doubles-moities-ce2.pdf" target="_blank" rel="noopener">PDF</a><button id="sound" aria-pressed="true" title="Sonido">♫</button><button id="full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div>
+<dialog id="settings" class="frame"><button id="cancel" aria-label="Cerrar">×</button><small id="tag"></small><h2 id="title"></h2><p id="intro"></p>
+<div id="tiers"></div><div class="row"><label><input id="eval" type="checkbox"> Evaluación</label><label><input id="timed" type="checkbox"> Cronómetro</label></div>
+<button class="gold" id="start">Empezar</button></dialog>
+<dialog id="confirm" class="frame"><h2>¿Salir de la partida?</h2><p>Perderás el progreso de esta serie.</p><div class="row"><button id="quit">Salir</button><button class="gold" id="resume">Continuar</button></div></dialog>
+</main><article id="sheet"></article><script>const art=["/jeux/royaume-doubles-moities-ce1/0.webp", "/jeux/royaume-doubles-moities-ce1/1.webp", "/jeux/royaume-doubles-moities-ce1/2.webp", "/jeux/royaume-doubles-moities-ce1/3.webp", "/jeux/royaume-doubles-moities-ce1/4.webp"];</script><script>'use strict';
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],rand=n=>Math.floor(Math.random()*n);
+const titles=['La cueva de los cristales','El puente colgante','Los dos caballeros','La torre del mago','El guardián del castillo','Recorrido completo'];
+const info=['Usa el espejo para formar dos colecciones iguales.','Calcula los triples para reconstruir el puente.','Reparte las monedas por igual entre los dos caballeros.','Calcula la cuarta parte para iluminar la torre.','Calcula dobles, mitades, triples y cuartas partes para liberar al dragón.','Visita los cinco lugares. Resuelve dos retos en cada uno con dobles, triples, mitades y cuartas partes.'];
+const colors=['#48ceff','#66f69b','#ff7775','#d8a0ff','#ffbf41','#ffd976'];
+const levels=['Aprendiz','Explorador','Caballero','Maestro'];
+const values=[[6,7,8,9,10,12,14,16,18,20],[15,20,25,30,35,40,45,50,60,75],[80,100,120,125,150,200,225,250,300,400],[350,450,500,600,625,750,800,900,1000,1250]];
+const weight=n=>[1,2,5,10,20,25,50,100,125,250].find(v=>n%v===0&&n/v<=10)||1;
+const names=["Alba del Lago", "Alba del Bosque", "Alba del Valle", "Alba de las Cumbres", "Alba de la Torre", "Alba del Norte", "Niebla del Lago", "Niebla del Bosque", "Niebla del Valle", "Niebla de las Cumbres", "Niebla de la Torre", "Niebla del Norte", "Llama del Lago", "Llama del Bosque", "Llama del Valle", "Llama de las Cumbres", "Llama de la Torre", "Llama del Norte", "Luna del Lago", "Luna del Bosque", "Luna del Valle", "Luna de las Cumbres", "Luna de la Torre", "Luna del Norte", "Rubí del Lago", "Rubí del Bosque", "Rubí del Valle", "Rubí de las Cumbres", "Rubí de la Torre", "Rubí del Norte", "Zafiro del Lago", "Zafiro del Bosque", "Zafiro del Valle", "Zafiro de las Cumbres", "Zafiro de la Torre", "Zafiro del Norte", "Ópalo del Lago", "Ópalo del Bosque", "Ópalo del Valle", "Ópalo de las Cumbres", "Ópalo de la Torre", "Ópalo del Norte", "Rayo del Lago", "Rayo del Bosque", "Rayo del Valle", "Rayo de las Cumbres", "Rayo de la Torre", "Rayo del Norte"];
+$('name').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=rand(j+1);[a[j],a[k]]=[a[k],a[j]]}return a};
+let choice=0,tier=0,mode=0,level=0,exam=false,timed=false,queue=[],index=0,hist=[],answer='',locked=false,help=false,tries=0,mirror=false,left=0,right=0,deal=null,t0=0,elapsed=0,playing=false,practice=false;
+function screen(id){for(let s of ['home','play','result'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function current(){return queue[index]}
+const factors=[2,3,2,4],labels=['Doble','Triple','Mitad','Cuarta parte'];
+const given=q=>q.op<2?q.n:q.n*factors[q.op];
+const solution=q=>q.op<2?q.n*factors[q.op]:q.n;
+const promptFor=q=>['¿Cuál es el doble de ','¿Cuál es el triple de ','¿Cuál es la mitad de ','¿Cuál es la cuarta parte de '][q.op]+given(q)+'?';
+const equation=q=>given(q)+(q.op<2?' × ':' ÷ ')+factors[q.op]+' = '+solution(q);
+function series(m,l){
+ let nums=shuffle(values[l]),mix=shuffle([0,1,2,3]);
+ return Array.from({length:m===5?10:5},(_,i)=>{
+ const place=m===5?Math.floor(i/2):m,op=place<4?place:(mix[i%4]);
+ return {n:nums[i],place,op,half:op>=2}
+ })
+}
+function tiers(){
+ $('tiers').innerHTML=levels.map((name,i)=>'<button data-tier="'+i+'" aria-pressed="'+(tier===i)+'">'+name+'<span>'+descriptions(i)+'</span></button>').join('');
+ all('[data-tier]').forEach((b,j)=>b.onclick=()=>{tier=j;all('[data-tier]').forEach((a,k)=>a.setAttribute('aria-pressed',j===k));fx('tap')})
+}
+function descriptions(i){
+ const action=['Dobles','Triples','Mitades','Cuartas partes','Retos variados','Retos variados'][choice];
+ const bound=Math.max(...values[i])*(choice===0||choice===2?2:choice===1?3:4)
+ return action+' · hasta '+bound
+}
+function setup(m){choice=m;fx('tap');$('title').textContent=titles[m];$('intro').textContent=info[m];$('tag').textContent=m===5?'10 retos':'Misión '+(m+1)+' · 5 retos';tiers();$('settings').showModal()}
+for(let id of ['paths','smallPaths'])titles.forEach((s,j)=>{let b=document.createElement('button');b.style.cssText='--i:'+j+';--light:'+colors[j];let label=(j<5?(j+1)+'. ':'')+s;b.setAttribute('aria-label',label);if(id==='smallPaths'){b.textContent=label;if(j===5)b.className='gold'}b.onclick=()=>setup(j);$(id).append(b)});
+$('cancel').onclick=()=>$('settings').close();
+$('start').onclick=()=>{$('settings').close();mode=choice;level=tier;exam=$('eval').checked;timed=$('timed').checked;start(series(mode,level))};
+function start(a,review=false){queue=a;practice=review;index=0;hist=[];playing=true;elapsed=0;t0=Date.now();$('clock').hidden=!timed;screen('play');loadQ();fx('start')}
+function resetDeal(){clearInterval(deal);deal=null}
+function quiet(){window.speechSynthesis?.cancel();resetDeal()}
+function loadQ(){
+ quiet();answer='';locked=false;help=false;tries=0;mirror=false;left=right=0;
+ let q=current();$('play').style.setProperty('--view','url('+art[q.place]+')');$('play').style.setProperty('--light',colors[q.place]);
+ $('where').textContent=(practice?'Repaso':exam?'Evaluación':'Práctica')+' · '+levels[level];
+ $('quest').textContent=titles[q.place];$('level').textContent=locationName(q.place);
+ $('round').textContent='Reto '+(index+1)+' / '+queue.length;
+ $('ask').textContent=q.place===0&&q.n===1?'¿Cuál es el doble de 1 ?':q.place===0?'Duplica esta colección de '+q.n+' cristales.':q.place===2?'Reparte '+q.n*2+' monedas en dos partes iguales.':promptFor(q);
+ $('equation').textContent=q.place===0?q.n+' + '+q.n:q.place===2?'Monedas por caballero':labels[q.op]+' de '+given(q);
+ $('feedback').textContent='';$('feedback').className='';$('keys').hidden=false;$('next').hidden=true;$('check').hidden=false;$('check').textContent='Comprobar';
+ update();scene();display();tick();$('ask').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function locationName(p){return ['Espejo mágico','Tablones','Reparto','Faroles','Cadena'][p]}
+const earned=()=>hist.reduce((n,x)=>n+(x.ok?(x.help?1:2):0),0);
+function update(){
+ $('gold').textContent=exam?'–':earned();
+ $('bar').innerHTML=queue.map((q,i)=>'<i class="'+(hist[i]?(exam?'now':hist[i].ok?hist[i].help?'help':'ok':'miss'):i===index?'now':'')+'"></i>').join('')
+}
+function items(n,cls){
+ const w=weight(current().n)
+ return Array.from({length:n/w},(_,j)=>'<i aria-hidden="true" class="'+cls+(w>1?' ten':'')+'" style="--j:'+j+'">'+(w>1?'<em>'+w+'</em>':'')+'</i>').join('')
+}
+function scene(){
+ const q=current(),p=q.place,n=q.n,box=$('objects'),allow=!exam&&!locked;
+ let allHere=queue.filter(x=>x.place===p).length,won=hist.filter(x=>x.place===p&&x.ok).length;
+ if(exam){box.innerHTML='<div class="feature">'+given(q)+'</div><p>Escribe la respuesta sin ayuda.</p>';return}
+ if(p===0){
+ box.innerHTML='<div class="pair"><div class="pile">'+items(n,'gem')+'</div><div class="pile '+(mirror?'appear':'')+'">'+(mirror?items(n,'gem'):'?')+'</div></div>'+(n>10?'<p>Cada cristal marcado vale '+weight(n)+' unidades.</p>':'')+(allow?'<button id="mirror">'+(mirror?'Ocultar reflejo':'Activar el espejo')+'</button>':'');
+ if($('mirror'))$('mirror').onclick=()=>{mirror=!mirror;fx('mirror');scene()};return}
+ if(p===2){share();return}
+ let t='<div class="feature">'+given(q)+'</div>';
+ if(p===1)t+='<div class="bridge">'+Array.from({length:allHere},(_,j)=>'<i class="wood '+(j<won?'':'gone')+'"></i>').join('')+'</div>';
+ if(p===3)t+='<div class="steps">'+Array.from({length:allHere},(_,j)=>'<b class="'+(j<won?'lit':'')+'">'+(j+1)+'</b>').join('')+'</div>';
+ if(p===4)t+='<div class="chain">'+Array.from({length:allHere},(_,j)=>'<i class="link '+(j<won?'gone':'')+'"></i>').join('')+'</div>';
+ t+='<p>'+won+' / '+allHere+' '+['','tablones colocados','','faroles encendidos','eslabones abiertos'][p]+'</p>';
+ box.innerHTML=t+(allow?'<button id="hint">Pista</button>':'');
+ if($('hint'))$('hint').onclick=()=>{help=true;fx('mirror');hint()}
+}
+function share(){
+ let n=current().n,remaining=2*n-left-right,w=weight(n);
+ let hand=(k,v)=>'<div class="pile" id="pile'+k+'"><b>'+(k?'Rojo':'Azul')+' · '+v+'</b>'+items(v,'coin')+(!locked?'<button data-give="'+k+'" '+(remaining===0||deal?'disabled':'')+'>Dar '+w+(w===1?' moneda':' monedas')+'</button>':'')+'</div>';
+ $('objects').innerHTML='<p><i class="coin"></i> En el cofre · '+remaining+'</p><div class="pair">'+hand(0,left)+hand(1,right)+'</div>'+(!locked?'<div class="row"><button id="auto" '+(deal?'disabled':'')+'>Repartir de dos en dos</button><button id="clear">Reiniciar</button></div>':'')+(n>10?'<p>Cada ficha vale '+w+' monedas.</p>':'');
+ all('[data-give]').forEach(b=>b.onclick=()=>{if(deal||!remaining)return;let k=+b.dataset.give;k?right+=w:left+=w;share();toss(k);fx('coin');if(left+right===n*2&&left!==right)$('feedback').textContent='Las partes no son iguales. Repite el reparto.'});
+ if($('clear'))$('clear').onclick=()=>{resetDeal();left=right=0;share();$('feedback').textContent=''};
+ if($('auto'))$('auto').onclick=()=>{if(deal)return;left=right=0;$('feedback').textContent='';deal=setInterval(()=>{left+=w;right+=w;if(left>=n)resetDeal();share();toss(0);toss(1);if(left%3===1||!deal)fx('coin')},Math.max(58,Math.min(360,3400*w/n)));share()}
+}
+function toss(k){let el=$('pile'+k).querySelector('i:last-of-type');if(el&&!reduced)el.animate([{transform:'translate('+(k?'-':'')+'45px,-48px) rotateY(180deg)'},{transform:'none'}],{duration:280,easing:'ease-out'})}
+function hint(){
+ let q=current();$('feedback').textContent=[
+ 'Suma '+q.n+' a sí mismo.',
+ 'Calcula el doble de '+q.n+' y añade otra vez '+q.n+'.',
+ '¿Qué número sumado a sí mismo da '+given(q)+'?',
+ 'Calcula la mitad de '+given(q)+' y luego la mitad del resultado.'
+ ][q.op];
+ if(q.place===0){mirror=true;scene()}
+ if(q.place===2)$('feedback').textContent='Da la misma cantidad a cada uno hasta vaciar el cofre.'
+}
+function display(){$('answer').textContent=answer||'?'}
+function type(x){if(!playing||locked||$('confirm').open)return;if(x==='Borrar')answer='';else if(x==='⌫')answer=answer.slice(0,-1);else if(answer.length<4)answer=(answer==='0'?'':answer)+x;display();fx('tap')}
+for(let v of ['1','2','3','4','5','6','7','8','9','Borrar','0','⌫']){let b=document.createElement('button');b.textContent=v;if(v==='⌫')b.setAttribute('aria-label','Borrar la última cifra');b.onclick=()=>type(v);$('keys').append(b)}
+$('check').onclick=()=>{
+ if(!playing||locked)return;
+ if(!answer){$('feedback').textContent='Escribe la respuesta con cifras.';return}
+ let q=current(),ok=+answer===solution(q);
+ if(!ok&&!exam&&tries++===0){help=true;answer='';display();hint();$('check').textContent='Reintentar';fx('error');return}
+ quiet();locked=true;hist.push({...q,ok,help,answer});update();
+ if(q.place===2)left=right=q.n;if(q.place===0)mirror=true;scene();
+ $('keys').hidden=true;$('check').hidden=true;$('next').hidden=false;$('next').textContent=index===queue.length-1?'Ver mi tesoro':'Continuar';
+ $('feedback').className=ok&&!exam?'good':'';
+ $('feedback').textContent=exam?'Respuesta guardada.':(ok?'¡Muy bien! ':'La respuesta es '+solution(q)+'. ')+equation(q);
+ fx(exam?'tap':ok?'yes':'error');if(ok&&!exam)rain(5);$('next').focus({preventScroll:true})
+};
+$('next').onclick=()=>{if(!locked)return;if(++index<queue.length)loadQ();else finish()};
+document.addEventListener('keydown',e=>{if(!playing||$('confirm').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();type(e.key==='Backspace'?'⌫':e.key)}
+ if(e.key==='Enter'&&!e.repeat&&(!e.target.matches('button')||e.target.closest('#keys'))){e.preventDefault();$(locked?'next':'check').click()}
+});
+function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function tick(){if(playing&&timed&&!$('confirm').open){elapsed=Math.floor((Date.now()-t0)/1000);$('clock').textContent=fmt(elapsed)}}
+setInterval(tick,500);
+let pauseTime=0;
+$('leave').onclick=()=>{pauseTime=Date.now();$('confirm').showModal()};
+$('confirm').onclose=()=>{t0+=Date.now()-pauseTime};
+$('resume').onclick=()=>$('confirm').close();
+$('quit').onclick=()=>{$('confirm').close();home()};
+function home(){playing=false;quiet();screen('home');fx('tap')}
+$('homeBtn').onclick=home;
+$('again').onclick=()=>{exam=$('eval').checked;start(series(mode,level))};
+$('retry').onclick=()=>{exam=false;start(hist.filter(x=>!x.ok||x.help).map(({place,n,half,op})=>({place,n,half,op})),true)};
+
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let audio,sound=true;
+function fx(k){
+ if(!sound||!window.AudioContext)return;
+ audio??=new AudioContext();audio.resume();
+ const notes=({yes:[523,659,784],win:[392,523,659,784,1047],error:[247,196],mirror:[659,988,1318],coin:[1175,1568],start:[392,494,587]})[k]||[440];
+ notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.1,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(k==='tap'?.09:.52));o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.54)})
+}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'×♫';$('sound').setAttribute('aria-pressed',sound);if(!sound)audio?.suspend();else fx('tap')};
+$('listen').hidden=!window.speechSynthesis;
+$('listen').onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('ask').textContent);u.lang='es-ES';u.rate=.86;speechSynthesis.speak(u)};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+function rain(n){if(reduced)return;while(n--){let c=document.createElement('i');c.className='coin fall';c.style.left=rand(96)+'vw';c.style.animationDelay=rand(700)+'ms';document.body.append(c);setTimeout(()=>c.remove(),2600)}}
+function ranking(add=false){
+ let key='royaume-ce2-es-'+[mode,level,+exam].join('-'),list=[];
+ try{list=JSON.parse(localStorage.getItem(key)||'[]').filter(a=>names.includes(a.name)&&Number.isInteger(a.score)&&a.score>=0&&a.score<=100)}catch{list=[]}
+ if(add){list.push({name:$('name').value,score:Math.round(100*earned()/(2*hist.length))});list.sort((a,b)=>b.score-a.score);list=list.slice(0,5);
+ try{localStorage.setItem(key,JSON.stringify(list))}catch{$('ranking').textContent='Almacenamiento local no disponible.';return}
+ $('record').disabled=true}
+ $('ranking').innerHTML=list.length?'Mejores resultados en este dispositivo'+list.map(a=>'<p>'+a.name+'<b>'+a.score+' %</b></p>').join(''):''
+}
+$('record').onclick=()=>ranking(true);
+const correction=q=>promptFor(q)+' '+solution(q)+'  ('+equation(q)+')';
+function finish(){
+ tick();playing=false;quiet();screen('result');let pct=Math.round(50*earned()/hist.length),review=hist.filter(q=>!q.ok||q.help);
+ $('award').textContent=levels[level]+' · '+(practice?'Repaso':exam?'Evaluación':'Práctica');
+ $('headline').textContent=pct===100?'¡El tesoro es tuyo!':pct>=70?'Medalla de plata':'Fin de la aventura';
+ $('numbers').textContent=earned()+' / '+hist.length*2+' monedas · '+pct+' %'+(timed?' · '+fmt(elapsed):'');
+ $('marks').innerHTML=['Dobles','Triples','Mitades','Cuartas partes'].map((name,h)=>{let a=hist.filter(q=>q.op===h);return a.length?'<p>'+name+(h>=2?' correctas':' correctos')+' · '+a.filter(q=>q.ok).length+' / '+a.length+'</p>':''}).join('')+(!exam?'<p>2 monedas por acierto, 1 con pista o en el segundo intento.</p>':'')+review.map(q=>'<p>'+(!q.ok?'Tu respuesta fue '+q.answer+'. ':'Con ayuda · ')+correction(q)+'</p>').join('');
+ $('retry').hidden=!review.length;$('save').hidden=practice;$('record').disabled=false;$('ranking').textContent='';if(!practice)ranking();fx('win');rain(28)
+}
+$('print').onclick=()=>{
+ $('sheet').innerHTML='<h1>Mis resultados · '+titles[mode]+'</h1><p>'+levels[level]+' · '+$('numbers').textContent+'</p>'+hist.map(q=>'<div>'+correction(q)+' — '+(q.ok?q.help?'Con ayuda':'Correcto':'Respuesta dada · '+q.answer)+'</div>').join('')+'<section><h1>Dobles, triples, mitades y cuartas partes · 3.º de Primaria</h1><p>Nombre ____________________ Fecha ____________</p>'+shuffle(hist).map(q=>'<div>'+promptFor(q)+' __________</div>').join('')+'</section>';window.print()
+};
+const canvas=$('magic'),ctx=canvas.getContext('2d'),flies=all('.fly');canvas.width=1672;canvas.height=941;
+let last=0;
+function frame(t){
+ requestAnimationFrame(frame);if(playing||t-last<48)return;last=t;
+ let f=Math.floor(t/105)%9;for(let el of flies)el.style.backgroundPosition=f%3*50+'% '+Math.floor(f/3)*50+'%';
+ if($('home').hidden)return;
+ ctx.clearRect(0,0,1672,941);
+ for(let [x,y,h] of [[704,425,164],[935,625,186]]){
+ for(let j=0;j<28;j++){let v=(t*.0011+j*.371)%1;ctx.fillStyle='rgba(212,249,255,'+.17*Math.sin(v*Math.PI)+')';ctx.fillRect(x+Math.sin(j*72)*17,y+h*v,1.8,18)}
+ }
+ for(let i=0;i<34;i++){let x=i<18?1390+Math.sin(i*31)*96:1610+Math.cos(i*36)*26,y=i<18?784+Math.sin(i*7)*44:655-(t*.04+i*23)%95;
+ let s=1+Math.sin(i*35+t*.004);ctx.fillStyle='rgba(255,224,127,'+s*.46+')';ctx.fillRect(x-s*3,y,s*6,1.6);ctx.fillRect(x,y-s*3,1.6,s*6)}
+}
+if(!reduced)requestAnimationFrame(frame);
+
+</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
