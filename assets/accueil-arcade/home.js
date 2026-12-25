@@ -108,13 +108,43 @@ function activateCatalogue(source) {
     if (game.pdf && !game.pdfResources?.length) resources.push({url:game.pdf});
     for (const link of game.extras.filter(isPdfLink)) resources.push({url:link.getAttribute('href')});
     const seen = new Set();
-    return resources.filter(r => {
+    const links = resources.filter(r => {
       if (!r.url || !/\.pdf(?:[?#]|$)/i.test(r.url)) return false;
       const key = new URL(r.url, location.href).href;
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    }).map(r => `<a class="control control-outline card-pdf" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`).join('');
+    }).map(r => `<a class="control control-outline card-pdf" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`) ;
+    if (links.length < 2) return links.join('');
+    const caption = localise('Documents PDF','PDF documents','PDF 文档','Documentos PDF');
+    return `<button type="button" class="pdf-menu" aria-haspopup="dialog" aria-label="${caption} · ${links.length} · ${escape(game.title)}">PDF <span>${links.length}</span> ⌄</button><template class="pdf-files">${links.join('')}</template>`;
   }
+
+  document.addEventListener('click', event => {
+    const opener = event.target.closest('.pdf-menu');
+    if (!opener) return;
+    const modal = document.createElement('dialog');
+    modal.className = 'film-papers';
+    modal.setAttribute('aria-labelledby','papers-name');
+    modal.innerHTML = `<form method="dialog"><button autofocus aria-label="${localise('Fermer','Close','关闭','Cerrar')}">×</button></form>
+      <strong>${localise('Documents PDF','PDF documents','PDF 文档','Documentos PDF')}</strong><h2 id="papers-name"></h2><div class="paper-list"></div>`;
+    modal.querySelector('h2').textContent = opener.closest('.game-card').querySelector('.card-title').textContent;
+    const list = modal.querySelector('.paper-list');
+    list.append(opener.nextElementSibling.content.cloneNode(true));
+    for (const link of list.children) {
+      const label = link.textContent.replace(/^PDF · /,'').trim();
+      link.textContent = label === 'PDF' ? decodeURI(new URL(link.href).pathname.split('/').pop()) : label;
+      link.setAttribute('aria-label',link.textContent);
+      link.className = 'paper-link';
+    }
+    modal.addEventListener('click', e => {
+      const box = modal.getBoundingClientRect();
+      if (e.target === modal && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) modal.close();
+    });
+    modal.addEventListener('close', () => { modal.remove(); opener.focus({preventScroll:true}); });
+    document.body.append(modal);
+    modal.showModal();
+  });
+
 
   const legacySubjects = { maths: 'Mathématiques', francais: 'Français' };
   const subjects = {

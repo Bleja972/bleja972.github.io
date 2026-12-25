@@ -1,0 +1,52 @@
+/* Catalogue — noir, ambre et or brossé */
+#catalogue{--foil:linear-gradient(112deg,#bb823c,#ffe4a0 33%,#fff1c8 48%,#edbb68 80%,#ca9143);--champagne:#f6d79a}
+body.repertoire #catalogue .game-card,body.repertoire #catalogue .filter-sidebar{
+ background:linear-gradient(150deg,#241b10,#0d0c0a 40%,#090806) padding-box,linear-gradient(125deg,#805a27,#ffe8aa 17%,#634722 38%,#302419 72%,#b58a4d) border-box!important;
+ border:1px solid transparent!important;border-radius:17px!important;overflow:hidden;
+ box-shadow:0 12px 30px #0009,inset 0 1px #ffefbf20!important}
+body.repertoire #catalogue .filter-sidebar{
+ background:linear-gradient(#0b0805d9,#100e0bf7 165px,#090807fa),url(/assets/cinema/posters/desk.webp) center top/100% auto no-repeat!important;
+ border-color:#795c32!important;padding:16px}
+#catalogue .filter-sidebar h3,.film-papers strong{font:600 .86rem/1.5 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#ffdc95}
+#catalogue .sidebar-list button{border-radius:8px;color:#e5ddce}
+#catalogue .sidebar-list button:is([aria-pressed=true],:hover){background:linear-gradient(95deg,#583812aa,#20180f);color:#ffe2a1;border:1px solid #a87a3e;box-shadow:inset 3px 0 #ffc96c}
+#catalogue :is(.quiet-link,.text-button,.bleja-share){color:var(--champagne)!important;text-decoration-color:#88622f!important}
+body.repertoire #catalogue .catalogue-toolbar{padding:14px;border:1px solid #564126;border-radius:14px;background:linear-gradient(110deg,#1d160e,#0b0a09)}
+body.repertoire #catalogue .filter-control select{color:#ffebbe!important;border:1px solid #75572e!important;border-radius:8px;padding:6px}
+#catalogue input{accent-color:#e5b469}
+body.repertoire #catalogue .game-card .card-body{background:radial-gradient(ellipse at 20% 0%,#30211380,transparent 70%),linear-gradient(#15120f,#0a0908)!important;border-top:1px solid #8e6832!important;padding:clamp(14px,1vw,24px)}
+#catalogue .card-meta{font-size:.82rem;letter-spacing:.035em;color:#d4be9e}
+#catalogue .card-levels{color:#ffdb8d}
+#catalogue .card-description{color:#ddd5c8;line-height:1.45;font-size:.95rem}
+#catalogue .game-card .card-title{color:#ffe5af;text-shadow:0 2px 6px #000;margin:5px 0 10px;overflow-wrap:anywhere}
+#catalogue .game-image img{transition:transform .65s ease,filter .5s}
+#catalogue .game-image:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -18px 26px -16px #100900cc;background:linear-gradient(115deg,transparent 38%,#fff5cd24,transparent 60%);transform:translateX(-120%)}
+#catalogue .game-image :is(.fav-button,.image-expand){color:#ffe3a2!important;background:#100d08cd!important;border:1px solid #eabe77aa!important;backdrop-filter:blur(8px);border-radius:50%!important;width:42px;height:42px;min-height:42px;min-width:42px;display:grid;place-items:center;z-index:2}
+#catalogue .game-image .fav-button[aria-pressed=true]{color:#ff93a1!important}
+#catalogue .game-card .card-actions{gap:9px;padding-top:12px;border-top:1px solid #e5ba692c}
+body.repertoire #catalogue .game-card .card-actions a.play,body.repertoire #catalogue .card-actions :is(.pdf-menu,a.card-pdf){
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px!important;min-width:0!important;padding:0 15px!important;border-radius:10px!important;font:700 .93rem/1.2 system-ui;cursor:pointer}
+body.repertoire #catalogue .game-card .card-actions a.play{background:var(--foil)!important;color:#241505!important;box-shadow:inset 0 1px #fff5d5,0 3px 14px #c2892c25!important;flex:1 0 auto}
+body.repertoire #catalogue .card-actions :is(.pdf-menu,a.card-pdf){color:#ffe2a4!important;border:1px solid #ab844f!important;background:#21190f!important}
+.pdf-menu span{background:#ffdf9626;border-radius:50px;padding:3px 6px;font-size:.8em}
+#catalogue .card-actions :is(a,button):hover,.film-papers button:hover{filter:brightness(1.2)}
+.film-papers{color:#fff3db;background:linear-gradient(#120e09ab,#100e0b 145px),url(/assets/cinema/posters/desk.webp) center top/cover;border:1px solid #dbb26b;border-radius:20px;box-shadow:0 30px 100px #000;width:min(530px,92vw);max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,3vw,34px);margin:auto}
+.film-papers::backdrop{background:#030200ca;backdrop-filter:blur(7px)}
+.film-papers form{float:right}
+.film-papers button{background:#120e09;color:#ffde9a;border:1px solid #af8954;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer}
+.film-papers h2{font:normal clamp(23px,2vw,34px)/1.2 Georgia,serif;color:#fff4db;margin:12px 0 24px}
+.paper-list{clear:both;display:grid;gap:9px}
+.film-papers .paper-link{display:flex;align-items:center;gap:14px;border-radius:10px;border:1px solid #785b36;color:#fff1d3;background:#1a150f;padding:13px;font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+.paper-link:before{content:'PDF';font:700 11px system-ui;color:#251707;background:#f8d698;padding:5px;border-radius:4px}
+.paper-link:after{content:'';margin-left:auto;width:8px;height:8px;flex-shrink:0;border-top:2px solid #ffda8f;border-right:2px solid #ffda8f;transform:rotate(45deg)}
+.film-papers .paper-link:is(:hover,:focus-visible){background:#392913;border-color:#ffd891}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #catalogue .game-card{transition:transform .35s}
+ body.repertoire #catalogue .game-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px #c3873028!important}
+ #catalogue .game-card:hover .game-image img{transform:scale(1.045);filter:brightness(1.08)}
+ #catalogue .game-card:hover .game-image:after{transform:translateX(120%);transition:transform .85s}
+}
+@media(max-width:600px){
+ body.repertoire .top-nav{display:flex;flex-wrap:wrap!important;max-width:100%;min-width:0;gap:4px;justify-content:center}
+ body.repertoire .top-nav a{min-width:0;white-space:normal}
+}
