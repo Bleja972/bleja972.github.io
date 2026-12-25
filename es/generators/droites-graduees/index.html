@@ -218,5 +218,5 @@ $('pdf').onclick=()=>{ let url=URL.createObjectURL(new Blob([pdfBytes()],{type:'
 $('print').onclick=()=>{ $('preview').replaceChildren(...sheets.map(svg)); window.print(); render(); };
 setStepOptions(); generate();
 </script>
-</body>
+<script type="module" src="/assets/print-library/generator.js?v=1"></script></body>
 </html>

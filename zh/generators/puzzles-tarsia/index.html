@@ -86,4 +86,4 @@ $('level').onchange=()=>{setup();generate()};for(let id of ['activity','count','
  let xr=pos;add('xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'});
 }
 $('pdf').onclick=async()=>{const btn=$('pdf');btn.disabled=true;try{const u=URL.createObjectURL(await localizedPdf());const a=document.createElement('a');a.href=u;a.download='puzzles-tarsia-zh.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(e){alert('PDF 生成失败，请使用打印功能保存为 PDF。')}finally{btn.disabled=false}};
-</script></body></html>
+</script><script type="module" src="/assets/print-library/generator.js?v=1"></script></body></html>

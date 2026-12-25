@@ -54,4 +54,4 @@ for(let s of sheets){let stream=scene(s).map(cmd).join('\n'),id=o.length;o.push(
 
 
 for(let id of ['mode','count','pages','title','gray','answer'])$(id).onchange=generate;$('generate').onclick=generate;$('prev').onclick=()=>{if(current>0){current--;render()}};$('next').onclick=()=>{if(current<sheets.length-1){current++;render()}};$('pdf').onclick=()=>{let u=URL.createObjectURL(new Blob([pdfBytes()],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download='figures-planes-lignes.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};$('print').onclick=()=>{$('preview').replaceChildren(...sheets.map(svg));window.print();render()};generate();
-</script></body></html>
+</script><script type="module" src="/assets/print-library/generator.js?v=1"></script></body></html>

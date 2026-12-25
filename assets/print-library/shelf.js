@@ -1,3 +1,4 @@
+import {file} from './local-files.js'
 const genGrades={"calculs-poses-seyes": ["CP", "CE1", "CE2", "CM1", "CM2"], "droites-graduees": ["CP", "CE1", "CE2", "CM1", "CM2"], "materiel-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "abaques": ["CP", "CE1", "CE2", "CM1", "CM2"], "tableaux-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "cibles-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "chateau-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "pairs-impairs": ["CP", "CE1", "CE2", "CM1", "CM2"], "encadrement-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "arrondis-nombres": ["CE2", "CM1", "CM2"], "chronomaths": ["CP", "CE1", "CE2", "CM1", "CM2"], "complements": ["CP", "CE1", "CE2", "CM1", "CM2"], "multiplications-divisions": ["CP", "CE1", "CE2", "CM1", "CM2"], "fleurs-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "pyramides-calcul": ["CP", "CE1", "CE2", "CM1", "CM2"], "carres-magiques": ["CE1", "CE2", "CM1", "CM2"], "divisibilite-multiples": ["CE2", "CM1", "CM2"], "fractions": ["CP", "CE1", "CE2", "CM1", "CM2"], "fractions-decimales": ["CM1", "CM2"], "pourcentages": ["CM2"], "problemes-barres": ["CP", "CE1", "CE2", "CM1", "CM2"], "defis-mathematiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "conversions-mesures": ["CP", "CE1", "CE2", "CM1", "CM2"], "mesures-longueurs": ["CP", "CE1", "CE2", "CM1", "CM2"], "contenances": ["CP", "CE1", "CE2", "CM1", "CM2"], "balances": ["CP", "CE1", "CE2", "CM1", "CM2"], "thermometres": ["CP", "CE1", "CE2", "CM1", "CM2"], "monnaie": ["CP", "CE1", "CE2", "CM1", "CM2"], "horloges": ["CP", "CE1", "CE2", "CM1", "CM2"], "calendriers": ["CP", "CE1", "CE2", "CM1", "CM2"], "calculs-durees": ["CP", "CE1", "CE2", "CM1", "CM2"], "symetrie": ["CP", "CE1", "CE2", "CM1", "CM2"], "angles": ["CP", "CE1", "CE2", "CM1", "CM2"], "figures-planes-lignes": ["CP", "CE1", "CE2"], "tangrams": ["CP", "CE1", "CE2", "CM1", "CM2"], "geoplans": ["CP", "CE1", "CE2", "CM1", "CM2"], "programmes-construction": ["CP", "CE1", "CE2", "CM1", "CM2"], "solides": ["CP", "CE1", "CE2", "CM1", "CM2"], "empilements-cubes": ["CP", "CE1", "CE2", "CM1", "CM2"], "patrons-solides": ["CP", "CE1", "CE2", "CM1", "CM2"], "codage-deplacements": ["CP", "CE1", "CE2", "CM1", "CM2"], "frises-pavages": ["CP", "CE1", "CE2", "CM1", "CM2"], "aires-perimetres": ["CE1", "CE2", "CM1", "CM2"], "diagrammes-graphiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "tableaux-double-entree": ["CP", "CE1", "CE2", "CM1", "CM2"], "proportionnalite": ["CM1", "CM2"], "echelles-plans": ["CM1", "CM2"], "fluence": ["CP", "CE1", "CE2", "CM1", "CM2"], "syllabes": ["CP", "CE1", "CE2", "CM1", "CM2"], "lecture-dys": ["CP", "CE1", "CE2", "CM1", "CM2"], "lecture-comprehension": ["CP", "CE1", "CE2", "CM1", "CM2"], "inferences": ["CP", "CE1", "CE2", "CM1", "CM2"], "graphemes-phonemes": ["CP", "CE1", "CE2", "CM1", "CM2"], "rebus-illustres": ["CP", "CE1", "CE2", "CM1", "CM2"], "analyse-grammaticale": ["CE1", "CE2", "CM1", "CM2"], "sujet-verbe": ["CP", "CE1", "CE2", "CM1", "CM2"], "types-phrases": ["CP", "CE1", "CE2", "CM1", "CM2"], "formes-phrases": ["CP", "CE1", "CE2", "CM1", "CM2"], "phrases-melangees": ["CP", "CE1", "CE2", "CM1", "CM2"], "ponctuation": ["CP", "CE1", "CE2", "CM1", "CM2"], "dictees-trous": ["CP", "CE1", "CE2", "CM1", "CM2"], "accords": ["CP", "CE1", "CE2", "CM1", "CM2"], "homophones": ["CE1", "CE2", "CM1", "CM2"], "conjugaison": ["CE1", "CE2", "CM1", "CM2"], "mots-meles": ["CP", "CE1", "CE2", "CM1", "CM2"], "mots-croises": ["CP", "CE1", "CE2", "CM1", "CM2"], "ordre-alphabetique": ["CP", "CE1", "CE2", "CM1", "CM2"], "synonymes-antonymes": ["CP", "CE1", "CE2", "CM1", "CM2"], "familles-mots": ["CP", "CE1", "CE2", "CM1", "CM2"], "prefixes-suffixes": ["CE2", "CM1", "CM2"], "ecriture-cursive": ["CP", "CE1", "CE2", "CM1", "CM2"], "copie-differee": ["CP", "CE1", "CE2", "CM1", "CM2"], "production-ecrits": ["CP", "CE1", "CE2", "CM1", "CM2"], "dominos": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-pinces": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-autocorrectives": ["CP", "CE1", "CE2", "CM1", "CM2"], "memory": ["CP", "CE1", "CE2", "CM1", "CM2"], "loto": ["CP", "CE1", "CE2", "CM1", "CM2"], "puzzles-numeriques": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-montessori": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-defis": ["CP", "CE1", "CE2", "CM1", "CM2"], "labyrinthes-calcul": ["CP", "CE1", "CE2", "CM1", "CM2"], "coloriages-magiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "puzzles-tarsia": ["CP", "CE1", "CE2", "CM1", "CM2"], "sudokus": ["CP", "CE1", "CE2", "CM1", "CM2"], "futoshiki": ["CP", "CE1", "CE2", "CM1", "CM2"], "suites-logiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "nonogrammes": ["CP", "CE1", "CE2", "CM1", "CM2"], "pixel-art": ["CP", "CE1", "CE2", "CM1", "CM2"], "points-relier": ["CP", "CE1", "CE2", "CM1", "CM2"], "evaluations-personnalisees": ["CP", "CE1", "CE2", "CM1", "CM2"], "ceintures-competences": ["CP", "CE1", "CE2", "CM1", "CM2"], "suivi-competences": ["CP", "CE1", "CE2", "CM1", "CM2"], "billets-sortie": ["CP", "CE1", "CE2", "CM1", "CM2"], "diplomes-reussite": ["CP", "CE1", "CE2", "CM1", "CM2"], "fiches-differenciees": ["CP", "CE1", "CE2", "CM1", "CM2"], "fiches-remediation": ["CP", "CE1", "CE2", "CM1", "CM2"], "plans-travail": ["CP", "CE1", "CE2", "CM1", "CM2"], "rituels-quotidiens": ["CP", "CE1", "CE2", "CM1", "CM2"], "rallyes-mathematiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "cahiers-vacances": ["CP", "CE1", "CE2", "CM1", "CM2"]}
 const l=document.documentElement.lang.slice(0,2),fr=l==='fr',base=fr?'/ressources-a-imprimer/':'/'+l+'/printables/',gen=fr?'/generateurs/':'/'+l+'/generators/',key='bleja.print.1.'+l
 const [name,works,tools,books,basket,search,levels,subjects,skills,add,remove,preview,download,close,empty,open,math,french,all,other,reset,storage,back,help,loadError]=({
@@ -64,22 +65,42 @@ function sync(){
 }
 function toggle(x){
  let k=path(x.url);if(!k)return
- if(saved.has(k))saved.delete(k);else saved.set(k,x)
- persistBasket()
+ const previous=saved.get(k)
+ if(previous)saved.delete(k);else saved.set(k,x)
+ if(persistBasket()&&previous?.local)file('delete',k).catch(()=>{})
 }
 function persistBasket(){
- try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
+ let written=false
+ try{localStorage.setItem(key,JSON.stringify([...saved]));written=true}catch{temporary=true}
  sync();if(temporary)alert(storage)
  if(location.hash==='#basket')draw()
+ return written
 }
 addEventListener('storage',e=>{if(e.key===key||!e.key){read();sync();if(location.hash==='#basket')draw()}})
 function image(x){
  let img=node('img');img.loading='lazy';img.alt='';img.onerror=()=>img.remove()
+ if(x.local)return img
  if(x.tool)img.src=x.pic
  else covers().then(m=>{let src=m[path(x.url)]||x.pic;if(src&&src.startsWith('/')&&!src.startsWith('//'))img.src=src;else img.remove()})
  return img
 }
 const grade=g=>{let i=['CP','CE1','CE2','CM1','CM2'].indexOf(g);return i<0||fr?g:l==='zh'?'一二三四五'[i]+'年级':l==='es'?(i+1)+'.º':'Grade '+(i+1)}
+const localUrls=[]
+function localUrl(blob){const url=URL.createObjectURL(blob);localUrls.push(url);return url}
+async function connectLocal(x,a,visual,p,d){
+ for(const e of [visual,p,d])e.removeAttribute('href')
+ try{
+  const {blob,pic}=await file('get',x.url)
+  if(!a.isConnected)return
+  visual.href=p.href=d.href=localUrl(blob)
+  d.download=x.title.replace(/[\\/:*?"<>|]/g,'-').slice(0,100)+'.pdf'
+  if(pic)visual.querySelector('img').src=localUrl(pic)
+  else visual.textContent='PDF'
+ }catch{
+  visual.textContent=({fr:'Fiche locale indisponible',en:'Local worksheet unavailable',es:'Ficha local no disponible',zh:'本地练习单不可用'})[l]
+  p.hidden=d.hidden=true
+ }
+}
 function card(x){
  const a=node('article','ps-card'),visual=link('',x.url,'ps-cover'),title=node('h3','',x.title)
  visual.setAttribute('aria-label',preview+' · '+x.title);visual.append(image(x));if(!x.tool)visual.target='_blank'
@@ -89,6 +110,7 @@ function card(x){
  if(x.tool)act.append(link(open,x.url,'ps-gold'))
  else{
  const p=link(preview,x.url,'ps-gold'),d=link(download,x.url);p.target='_blank';p.rel='noopener';d.download=''
+ if(x.local)connectLocal(x,a,visual,p,d)
  let b=btn(add,()=>toggle(x),'ps-save');b.dataset.file=path(x.url);act.append(p,d,b)
  }
  info.append(act);a.append(visual,info);return a
@@ -183,8 +205,9 @@ async function library(){
   d.setAttribute('aria-labelledby',title.id);d.setAttribute('aria-describedby',msg.id)
   const cancel=btn(cancelText,()=>d.close()),ok=btn(clearText,()=>{
    d.close()
+   const locals=[...saved.values()].filter(x=>x.local)
    saved.clear()
-   persistBasket()
+   if(persistBasket())for(const x of locals)file('delete',x.url).catch(()=>{})
    tabs.lastElementChild.focus({preventScroll:true})
   })
   cancel.autofocus=true
@@ -218,7 +241,7 @@ async function library(){
     current=[item.title,item.label].filter(Boolean).join(' · ')
     progress.textContent=preparing+' · '+(i+1)+' / '+items.length
     if(!path(item.url))throw Error()
-    const res=await fetch(item.url,{signal,mode:'same-origin'})
+    const res=item.local?new Response((await file('get',item.url)).blob):await fetch(item.url,{signal,mode:'same-origin'})
     if(!res.ok)throw Error()
     const doc=await PDF.load(await res.arrayBuffer())
     if(!doc.getPageCount())throw Error()
@@ -263,6 +286,7 @@ async function library(){
  ;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
  const data=cart?[...saved.values()]:entries.filter(x=>(!mode||(mode===1?!x.tool&&!x.book:mode===2?x.tool:x.book))&&(!lv.value||x.grades.includes(lv.value))&&(!sub.value||sub.value===x.subject)&&(!sk.value||sk.value===x.skill)&&norm([x.title,x.label,x.skill,x.subject,...x.grades].join(' ')).includes(norm(q.value.trim())))
  status.textContent=cart&&!data.length?empty:tabs.children[mode].textContent+(cart?'':' · '+data.length)
+ for(const u of localUrls.splice(0))URL.revokeObjectURL(u)
  grid.replaceChildren(...data.map(card));sync()
  }
  form.oninput=draw;addEventListener('hashchange',()=>{clear();draw()});sync();draw()
