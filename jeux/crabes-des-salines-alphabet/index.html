@@ -3,85 +3,42 @@
 <meta name="description" content="Les crabes des Salines rangent les mots des dictées CE1 1 à 12 dans l'ordre alphabétique. Trois niveaux et huit séries par niveau.">
 <title>Les crabes des Salines · Ordre alphabétique CP CE1 CE2</title>
 <link rel="canonical" href="https://bleja972.github.io/jeux/crabes-des-salines-alphabet/">
-<style>
-*{box-sizing:border-box} [hidden]{display:none!important}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-body{margin:0;color:#183e3e;font:16px/1.5 Arial,Helvetica,sans-serif;background:#ecd3a8 url('/jeux/crabes-des-salines/sable-salines.webp') center/cover fixed}
-main{max-width:1100px;margin:0 auto;padding:14px clamp(10px,3vw,28px) 35px}
-nav a{color:#145653;font-weight:700}header{padding:12px 0}h1{font-size:clamp(26px,5.4vw,49px);line-height:1.1;margin:8px 0}h2{margin:0 0 10px}
-.kicker{font-size:13px;letter-spacing:1.2px;font-weight:800;color:#135f60}
-.panel{margin:16px 0;padding:clamp(12px,3vw,24px);background:#fffcf4f5;border:1px solid #c1dcd3;border-radius:22px;box-shadow:0 8px 26px #614a2b24}
-.actions,.hud{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-button{font:700 16px Arial,sans-serif;border:2px solid #246b67;border-radius:12px;background:#fff;color:#174a48;min-height:45px;padding:10px 15px;cursor:pointer;touch-action:manipulation}
-button:hover{filter:brightness(1.06)}button:focus-visible,a:focus-visible{outline:3px solid #a7500b;outline-offset:3px}
-.primary{background:#166b60;color:white}button[aria-pressed=true]{background:linear-gradient(#fdefb7,#f7cc6d);border-color:#a76c21;color:#593a09}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0}
-.level{padding:18px 12px;min-height:128px;text-align:left;box-shadow:0 5px 0 #347b71,0 7px 12px #0002}
-.level strong,.level small{display:block}.level strong{font-size:20px}.level small{font-size:13px;font-weight:normal;margin-top:8px}
-.level[aria-pressed=true]{box-shadow:0 5px 0 #aa7b31,0 7px 12px #0002}
-.beach{aspect-ratio:1264/590;background:url('/jeux/crabes-des-salines/plage.webp') center top/cover no-repeat;border-radius:17px 17px 0 0}
-.sand{background:linear-gradient(180deg,rgba(243,210,144,.20),rgba(227,178,103,.15)),url('/jeux/crabes-des-salines/sable-salines.webp') center bottom/cover no-repeat;padding:12px 9px 22px;border-radius:0 0 17px 17px;border-top:2px solid #e4c18b;box-shadow:inset 0 7px 13px #6b492222}
-.zone{display:flex;justify-content:space-between;font-size:13px;color:#5a3615;font-weight:800;gap:10px;margin:2px 6px 10px;text-shadow:0 1px 1px #fff9}
-.lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.5vw,14px);align-items:start}
-.crab{background:transparent!important;border:none!important;padding:1px 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;color:#482b13;position:relative}
-.crab svg{display:block;width:100%;max-width:132px;height:auto;overflow:visible;filter:drop-shadow(0 2px 1px #63361633)}
-.sign{width:100%;min-height:53px;border-radius:12px;border:2px solid #90602c;background:#fffef5;display:grid;place-items:center;padding:4px 2px;font:800 clamp(10px,2vw,22px)/1.1 Arial,sans-serif;overflow-wrap:anywhere;text-align:center;box-shadow:0 3px 0 #ac7a3b3d}
-.crab.picked .sign{background:#ddfbe5;border-color:#24704b}.crab.picked{cursor:default}.crab{will-change:transform}.lane .crab:focus-visible{outline:3px solid #d17a25;outline-offset:2px}
-.crab.error .sign{border-color:#b12c23;background:#ffdbd5}
-.crab.walk svg{animation:scuttle .14s ease-in-out 5 alternate}
-@keyframes scuttle{to{transform:translateY(-7px) rotate(6deg)}}
-.hud{justify-content:space-between;font-weight:800}
-#feedback{min-height:45px;font-size:17px;font-weight:800}#feedback.good{color:#14664f}#feedback.bad{color:#a1261e}
-.instruction{font-size:clamp(18px,3vw,26px);font-weight:850}
-.resultbig{font-size:45px;font-weight:850;color:#125e55;margin:10px 0}
-.progress{height:10px;width:100%;background:#d3e1da;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress>span{display:block;width:0%;height:100%;background:#229078;transition:width .3s}
-#ordered{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;margin:8px 0 18px}
-#ordered span{padding:5px 9px;border-radius:9px;background:#e1f5ec;border:1px solid #5b9d80;font-size:14px;font-weight:bold}
-.instructions{background:#f4f9ed;border-left:4px solid #32836f;padding:12px 15px;border-radius:10px}
-table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid #d4e5dd}
-footer{font-size:13px;margin-top:20px}
-@media(max-width:630px){main{padding:10px}.panel{padding:11px}.levels{grid-template-columns:1fr}.level{min-height:77px;padding:12px}.level strong{font-size:17px}.level small{margin-top:2px}.crab svg{width:100%}.sign{font-size:clamp(9px,2.65vw,15px);min-height:43px;padding:2px 0}.lane{gap:3px}.zone{font-size:11px}button{font-size:14px}.actions button{flex:1}.beach{aspect-ratio:1264/590}}
-@media(prefers-reduced-motion:reduce){.crab.walk svg{animation:none}.progress>span{transition:none}}
-/* salines-vocab-banner-20261115 : même pancarte que le jeu de numération */
-.beach{position:relative;overflow:hidden}.beach::after{content:"";position:absolute;top:2%;left:50%;transform:translateX(-50%);width:min(40%,350px);height:42%;background:url("/assets/images/bannieres/crabes-des-salines-titre.webp?v=ciel-20261115") center top/contain no-repeat;pointer-events:none;filter:drop-shadow(0 4px 6px #55321b40);z-index:1}@media(max-width:630px){.beach::after{width:42%;height:43%}}
-</style><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head><body><main>
-<nav><a href="/">← Retour au blog</a> · <a href="/jeux/crabes-des-salines/">Crabes des Salines (nombres)</a></nav>
-<header><div class="kicker">CP · CE1 · CE2 · FRANÇAIS · VOCABULAIRE</div><h1>Les crabes des Salines</h1><p>Range les mots dans <strong>l’ordre alphabétique</strong> pour faire traverser le tombolo aux crabes !</p></header>
-<section class="panel" id="menu"><div class="beach" role="img" aria-label="La plage des Salines en Martinique"></div>
-<h2>Choisis ton niveau</h2>
-<div class="levels">
-<button class="level" data-level="1" aria-pressed="true"><strong>🦀 CP · Niveau 1</strong><small>Chaque mot commence par une lettre différente.</small></button>
-<button class="level" data-level="2" aria-pressed="false"><strong>🦀 CE1 · Niveau 2</strong><small>Certains mots commencent par la même lettre.</small></button>
-<button class="level" data-level="3" aria-pressed="false"><strong>🦀 CE2 · Niveau 3</strong><small>Certains mots ont les 2 ou 3 premières lettres identiques.</small></button>
-</div>
-<p class="instructions">Huit séries de cinq mots. Clique sur les crabes dans l’ordre alphabétique, puis sur <strong>Vérifier</strong>. Une série réussie dès le premier essai rapporte un point.</p>
-<div class="actions"><button class="primary" id="start">Commencer la traversée</button></div>
-</section>
-<section class="panel" id="game" hidden>
-<div class="hud"><span id="round">Série 1 / 8</span><span id="score">Score : 0 / 8</span><span id="level-name"></span></div>
-<div class="progress"><span id="progress"></span></div>
-<h2 class="instruction">Clique sur les mots du premier au dernier dans l’ordre alphabétique.</h2>
-<div class="beach" aria-hidden="true"></div><div class="sand"><div class="zone"><span>← Crabes rangés</span><span>Crabes à choisir →</span></div><div class="lane" id="lane" aria-label="Mots à ranger"></div></div>
-<div id="ordered" class="sr-only" aria-live="polite" aria-label="Mots déjà choisis"></div>
-<p id="feedback" role="status"></p>
-<div class="actions"><button id="clear">Effacer</button><button id="check" class="primary">Vérifier</button><button id="next" class="primary" hidden>Série suivante</button><button id="back">Menu</button></div>
-</section>
-<section class="panel" id="end" hidden><h2>Traversée terminée !</h2><p class="resultbig" id="final"></p><p id="end-message"></p>
+<link rel="stylesheet" href="/jeux/crabes-des-salines/salines.css"><link rel="stylesheet" href="/jeux/crabes-des-salines/cinema.css"><style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#view .sign{font-size:var(--size);letter-spacing:-.03em}
+.picked:after{content:attr(data-rank);position:absolute;top:-6%;right:3%;background:#063c2c;color:white;border:1px solid white;border-radius:100%;font:700 12cqw/1.35 Arial;width:16cqw}
+#view .error .sign{background:#ffb1a2;border-color:#921f14}
+#view #instruction{font-size:min(4vw,6vh);margin:.25em auto}
+#end button{flex:0 1 auto;padding:1em 1.4em}#end{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);text-align:center;width:min(92%,700px);color:white}
+#end p,#menu .deck p{margin:1vh auto;max-width:48ch}
+#final{font-size:2em}
+#view #feedback{max-width:94%}
+#view #feedback:empty{visibility:hidden}
+#view #start{flex:0 0 38%;font-size:1.15em}
+#pdf a{color:inherit}
+@media(orientation:portrait){#view #instruction{font-size:5.6vw}#view .hud{font-size:3vw;gap:3px}#view .crab{width:min(33%,22vh)}}
+@media(max-height:540px) and (orientation:landscape){#view #instruction{font-size:5vh}#view #feedback{font-size:3.3vh}#menu .deck p{font-size:3.2vh}}
+</style><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head><body><main><div id="view"><div id="scenery" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
+<nav><a href="/" target="_top">‹ Accueil</a><div><button id="ranking">Scores</button> <button id="sheets">Aide</button> <button id="motion" aria-pressed="true">Animation</button> <button id="fullscreen">Plein écran</button></div></nav>
+<section id="menu"><header><div class="location">Martinique  ◆  Sainte-Anne</div><h1>Les crabes <span>des Salines</span></h1><div id="level-label">Français · Ordre alphabétique</div></header>
+<div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>Choisis ton niveau</h2><div class="actions" role="group" aria-label="Niveau"><button data-level="1"><b>CP</b><span>Initiales différentes</span></button><button data-level="2"><b>CE1</b><span>Même initiale</span></button><button data-level="3"><b>CE2</b><span>Débuts proches</span></button></div><p>Clique sur les cinq crabes dans l’ordre alphabétique, puis vérifie ta réponse. Huit séries à réussir.</p><div class="actions"><button id="start" class="primary" data-mode="play">Jouer</button></div></div><canvas class="mascot" aria-hidden="true"></canvas></div></section><section id="game" hidden><div class="hud"><span id="round"></span><span id="score"></span><span id="level-name"></span></div><h2 id="instruction">Range les mots de A à Z</h2>
+<p id="feedback" role="status"></p><div id="lane" aria-label="Mots à ranger"></div><div class="actions"><button id="clear">Effacer</button><button class="primary" id="check">Vérifier</button><button class="primary" id="next" hidden>Série suivante</button><button id="back">Menu</button></div><div id="ordered" class="sr-only" aria-live="polite" aria-label="Mots déjà choisis"></div>
+<span hidden id="progress"></span></section><section class="deck" id="end" hidden><h2>Traversée terminée !</h2><p class="resultbig" id="final"></p><p id="end-message"></p>
 <div class="actions"><button id="again" class="primary">Rejouer</button><button id="backend">Choisir un autre niveau</button></div></section>
-<section class="panel"><h2>Meilleurs scores de cet appareil</h2><p>Classement enregistré sur cet appareil uniquement.</p><table><thead><tr><th>Rang</th><th>Niveau</th><th>Score</th><th>Temps</th></tr></thead><tbody id="leader"></tbody></table></section>
-<footer>Mots issus de <a href="https://bleja972.github.io/orthographe_periode1/">l’orthographe de la période 1</a>, du jeu <a href="https://bleja972.github.io/dictee1/">Les mots en images</a> et des <a href="https://bleja972.github.io/dictees_periode2/">dictées 7 à 12</a>. Les mots sont mélangés à chaque partie.</footer>
-</main>
+</div><dialog id="bonus"><button id="close">Fermer ×</button><section id="board"><h2>Meilleurs scores de cet appareil</h2><p>Classement enregistré sur cet appareil uniquement.</p><table><thead><tr><th>Rang</th><th>Niveau</th><th>Score</th><th>Temps</th></tr></thead><tbody id="leader"></tbody></table></section>
+<section id="pdf"><h2>Ordre alphabétique</h2><p>Compare la première lettre de chaque mot. Si elle est identique, passe à la suivante. Si un mot commence par un autre mot, le plus court vient en premier.</p><p>Une série réussie au premier essai rapporte un point.</p><a href="/jeux/crabes-des-salines/">Jouer avec les nombres</a><footer>Mots issus de <a href="https://bleja972.github.io/orthographe_periode1/">l’orthographe de la période 1</a>, du jeu <a href="https://bleja972.github.io/dictee1/">Les mots en images</a> et des <a href="https://bleja972.github.io/dictees_periode2/">dictées 7 à 12</a>. Les mots sont mélangés à chaque partie.</footer>
+</section></dialog></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const crab='<svg aria-hidden="true" viewBox="0 0 128 76"><g fill="none" stroke="#8e4a14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m47 48-24 1-12 14m35-9-22 7-7 10m62-23 24 1 12 14m-35-9 22 7 7 10M41 42 22 33l-3-13m68 22 19-9 3-13"/></g><g fill="#ffae21" stroke="#8e4a14" stroke-width="2"><path d="M22 33C4 31 3 12 17 4c-2 8 1 12 5 13l7-11c10 11 7 24-7 27Z"/><path d="M106 33c18-2 19-21 5-29 2 8-1 12-5 13l-7-11c-10 11-7 24 7 27Z"/><ellipse cx="64" cy="48" rx="31" ry="21"/></g><g fill="#38271b"><path d="M53 33v-9m22 9v-9" stroke="#38271b" stroke-width="3"/><circle cx="53" cy="23" r="4"/><circle cx="75" cy="23" r="4"/></g><path d="M58 51q6 6 12 0" stroke="#78360b" stroke-width="2" fill="none"/></svg>';
+const crab='<canvas class="animal" aria-hidden="true"></canvas>';
 // Banque vérifiée dans les jeux des dictées, avec suppression des déterminants et doublons.
 const words1=['beaucoup','neige','lunettes','loin','frère','six','dix','colle','derrière','école','cahier','rouge','hier','vert','marron','vélo','éléphant','étoile','carré','forêt','lit','château','gâteau'];
 const words2=['affaires','frère','neuf','photos','téléphone','enfin','femme','front','élèves','souvent','livres','ville','vingt','vie','neuf','trois','sept','huit','tête','trop','lettres','mettre','attraper','verbe','demain','donner','cadeau','deux','doigt','demander','dehors','jardin','jardins','homme','eau','oiseaux','automne','soleil','haut','auto','toujours','heures','sœur','fleurs','cœurs','feu','vieux','bleu','jeu','loto'];
 const bank=[...new Set([...words1,...words2])];
 // Groupes explicitement vérifiés : même première lettre pour le niveau 2, premières 2 ou 3 lettres identiques au niveau 3.
 const sameInitial=[['marron','mettre'],['femme','frère'],['photos','papillon'],['bleu','beaucoup'],['ville','vert'],['livres','lettres'],['souvent','six'],['cadeau','colle'],['tête','trop'],['gâteau','garde']];
-const sharedPrefix=[['frère','front'],['trois','trop'],['vie','ville','vingt'],['automne','auto'],['lettres','les'],['demain','demander'],['donner','doigt'],['jardin','jardins'],['neuf','neuf'],['dehors','deux'],['soleil','souvent']];
+const sharedPrefix=[['frère','front'],['trois','trop'],['vie','ville','vingt'],['automne','auto'],['lettres','les'],['demain','demander'],['donner','doigt'],['jardin','jardins'],['dehors','deux'],['soleil','souvent']];
 const collator=new Intl.Collator('fr',{sensitivity:'base',ignorePunctuation:true});
 const sortWords=arr=>[...arr].sort((a,b)=>collator.compare(a,b));
 const first=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()[0];
@@ -118,11 +75,11 @@ function render(){
  $('progress').style.width=(round/8*100)+'%';
  $('feedback').textContent='';$('feedback').className='';
  $('check').hidden=false;$('clear').hidden=false;$('clear').disabled=true;$('next').hidden=true;
- const lane=$('lane');lane.replaceChildren();
+ const lane=$('lane');lane.classList.remove('dance');lane.replaceChildren();
  current.forEach((w,i)=>{
   const b=document.createElement('button');b.type='button';b.className='crab';b.dataset.i=String(i);
   b.setAttribute('aria-label','Choisir le mot '+w);b.innerHTML='<span class="sign"></span>'+crab;
-  b.querySelector('.sign').textContent=w;b.onclick=()=>select(i);
+  b.querySelector('.sign').textContent=w;b.style.setProperty('--size',Math.min(16,123/w.length)+'cqw');b.onclick=()=>select(i);
   crabNodes.set(i,b);lane.appendChild(b);
  });
  drawPicked();
@@ -140,7 +97,7 @@ function drawPicked(moved){
  order.forEach(i=>{
   const el=crabNodes.get(i),chosen=picked.includes(i);
   el.classList.toggle('picked',chosen);
-  el.disabled=chosen||validated;
+  el.dataset.rank=picked.indexOf(i)+1;el.disabled=chosen||validated;
   el.setAttribute('aria-pressed',String(chosen));
  });
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -175,7 +132,7 @@ function check(){
  $('feedback').textContent=mistake?'Bravo ! Tu as trouvé le bon ordre.':'Bravo ! Tous les crabes sont bien rangés !';
  $('feedback').className='good';[...$('lane').children].forEach(b=>b.classList.add('walk'));
  $('next').textContent=round===7?'Voir mon résultat':'Série suivante';$('next').hidden=false;$('check').hidden=true;$('clear').hidden=true;
- drawPicked();
+ drawPicked();$('lane').classList.add('dance');
  }else{
  mistake=true;$('feedback').textContent='Ce n’est pas encore le bon ordre. Compare les mots lettre par lettre et recommence.';$('feedback').className='bad';
  const firstWrong=actual.findIndex((w,i)=>w!==expected[i]);if(firstWrong>=0)crabNodes.get(picked[firstWrong])?.classList.add('error');
@@ -200,4 +157,4 @@ $('back').onclick=showMenu;$('backend').onclick=showMenu;$('again').onclick=star
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=Number(b.dataset.level);document.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.level)===level)))});
 document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level)));
 showBoard();
-</script></body></html>
+</script><script src="/jeux/crabes-des-salines/mer-hd.js"></script><script type="module" src="/jeux/crabes-des-salines/crabe-hd.js"></script></body></html>
