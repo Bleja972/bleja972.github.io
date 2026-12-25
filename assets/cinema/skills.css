@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body,body.parcours-page{margin:0;color:#f8eedc;background:radial-gradient(ellipse 75% 420px at 50% 0,#271908,transparent),#050403;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+body main,body .parcours-shell{width:min(1360px,94%);max-width:none;padding:0;margin:auto}
+body a,body.parcours-page a{color:#ffda92;text-underline-offset:4px}
+body nav,body .parcours-top,body .parcours-bottom{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:16px 0}
+body .parcours-top,body .parcours-bottom{border-color:#705337}
+body .parcours-hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,70px);border:1px solid #bc9254;border-radius:20px;background:linear-gradient(90deg,#090604fa,#100a05d9 39%,transparent 86%),linear-gradient(transparent,#0b06056b),var(--land) center right/cover;color:#fff4db;box-shadow:0 12px 36px #0009;margin-bottom:28px}
+body .parcours-hero h1,body h2{color:#ffe0a6;font:500 clamp(30px,3.8vw,60px)/1.12 Georgia,serif;text-shadow:0 3px 8px black;letter-spacing:-.02em;margin:0 0 16px;max-width:22ch;text-wrap:balance}
+body .parcours-hero p{max-width:min(65%,60ch);text-shadow:0 1px 5px #000;color:white;margin:.6em 0}
+body h2{font-size:clamp(24px,2.4vw,38px);max-width:none;margin-top:30px}
+body :is(.grid,.parcours-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:20px 0}
+body :is(article,.parcours-card,.parcours-example,.parcours-advice,.parcours-pdf li){background:linear-gradient(145deg,#241a0e,#0d0906 87%);color:#ede2d1;border:1px solid #846536;border-radius:16px;overflow:hidden;box-shadow:0 7px 22px #0006}
+body main article{display:flex;flex-direction:column;max-width:670px;scroll-margin:20px}
+body main article:target{outline:2px solid #ffdb8d;outline-offset:3px}
+body main article img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#090703}
+body main :is(.body,.parcours-card-body){display:flex;flex-direction:column;flex:1;padding:18px;background:linear-gradient(145deg,#241a0e,#0d0906);position:relative;border-top:1px solid #846536}
+body main article :is(h2,h3,h3 a){font:600 22px/1.22 Georgia,serif;margin:0;color:#ffedc8;text-decoration:none}
+body main article p{margin:12px 0 20px;color:#e5dac9}
+body main :is(.actions,.parcours-links){display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
+body main :is(.actions,.parcours-links,nav:not(.parcours-crumb)) a,body main a.parcours-play{background:#21160c;border:1px solid #a87f43;color:#ffdfa7;padding:10px 15px;border-radius:9px;text-decoration:none;font-weight:650}
+body main .actions a:first-child,body main a.parcours-play,body main nav:not(.parcours-crumb) a:hover{background:linear-gradient(110deg,#daa04f,#ffebb0,#e6a848);color:#201201}
+body .parcours-equation,body .parcours-kicker{color:#ffda8b}
+body .parcours-example,body .parcours-advice{padding:22px}
+body .parcours-pdf li{padding:16px}
+body main article:is(:hover,:focus-within){border-color:#ffc96f}
+a:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){article img{transition:transform .55s}article:hover img{transform:scale(1.045)}}
+@media(max-width:700px){body .parcours-hero{background:linear-gradient(transparent,#080402e8 130px,#100b07 100%),var(--land) center top/100% auto no-repeat;padding:116px 18px 22px}body .parcours-hero p{max-width:none}body nav{gap:8px}body main nav:not(.parcours-crumb) a{font-size:14px;padding:10px}}
