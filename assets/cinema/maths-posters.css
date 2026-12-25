@@ -1,0 +1,37 @@
+/* Four year groups and six mathematics topics on translated homepages. */
+.site-home #level-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.site-home #level-grid .level-button:last-child{grid-column:auto}
+.site-home #competences .home-domain-grid:last-child{grid-template-columns:repeat(6,minmax(0,1fr))}
+#competences .home-domain-levels a{white-space:nowrap;min-height:44px;padding-inline:.35em}
+#competences .home-domain-levels{gap:6px}
+#competences .home-domain-levels:has(a:nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#competences .home-domain-levels:has(a:nth-child(3)) a{min-width:0;padding:0}
+#competences .home-domain-levels a:only-child{padding:0 1em}
+#competences .home-domain{min-height:clamp(280px,18vw,560px)}
+#competences .home-domain h3{line-height:1.18}
+#competences .still:after{background:linear-gradient(0deg,#070403fc 0%,#090603ed 25%,#0d090589 51%,transparent 77%)}
+#competences .still .prop{max-height:46%;top:5%;object-fit:contain}
+#competences .still .wheel{top:9%}
+.site-home :lang(zh) .level-heading h2{font:600 clamp(26px,2.4vw,65px)/1.4 'Noto Serif CJK SC','Songti SC',serif;color:#fff4db}
+.site-home #level-grid:lang(zh) .level-name{font-family:'Noto Serif CJK SC','Songti SC',serif}
+@media(max-width:1399px){
+ .site-home #competences .home-domain-grid:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #competences .home-domain{min-height:clamp(249px,23vw,300px)}
+}
+@media(min-width:950px) and (max-width:1399px){
+ #competences .home-domain-levels:has(a:nth-child(3)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #competences .still .prop{max-height:56%}
+}
+@media(max-width:860px){
+ .site-home #level-grid,.site-home #competences .home-domain-grid:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-home #level-grid .level-button:last-child{min-height:clamp(134px,30vw,200px)}
+ #competences .home-domain{min-height:clamp(248px,47vw,332px)}
+}
+@media(max-width:550px){
+ #competences .home-domain-levels a{font-size:clamp(12px,3.55vw,15px)}
+ #competences .home-domain-levels{gap:4px}
+ #competences .home-domain{min-height:250px}
+ #competences .home-domain .still:after{background:linear-gradient(0deg,#080503 28%,#080502cc 47%,transparent 75%)}
+ #competences .home-domain h3{font-size:clamp(14px,3.8vw,18px)}
+ .site-home #level-grid .level-name{font-size:clamp(19px,5.6vw,24px)}
+}
