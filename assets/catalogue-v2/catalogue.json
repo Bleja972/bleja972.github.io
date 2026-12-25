@@ -1490,11 +1490,11 @@
   {
     "id": "mission-division-ce2",
     "slug": "mission-division-ce2",
-    "title": "Mission Division CE2 — Groupement et partage",
+    "title": "La fabrique des partages · CE2",
     "url": "/jeux/mission-division-ce2.html",
     "path": "/jeux/mission-division-ce2.html",
-    "description": "Comprendre la division par groupement et par partage avec des boules dans un quadrillage 10 × 10. Divisions par 2 à 10 et multiplications à trou.",
-    "short": "Divisions par groupement et partage.",
+    "description": "Forme des paquets et partage les billes. Divise par les nombres de 2 à 10. Entraîne-toi avec les billes ou de tête et complète la multiplication à trou.",
+    "short": "Forme des paquets et partage les billes. Divise par les nombres de 2 à 10.",
     "objective": "Relier la division à la multiplication à trou.",
     "skill": "division-groupement-partage",
     "skillName": "Comprendre la division",
@@ -1512,7 +1512,16 @@
     "ficheUrl": "/fiches/mission-division-ce2/",
     "thumb": "/assets/catalogue-v2/captures/mission-division-ce2-en-partie.webp",
     "screenshotUrl": "/assets/catalogue-v2/captures/mission-division-ce2-en-partie.webp",
-    "imageAlt": "Division CE2 : 56 : 7, huit lignes de sept boules vertes sur un quadrillage bleu, avec des halos orange."
+    "imageAlt": "56 billes vertes réparties en huit paquets de sept.",
+    "pdfUrl": "/pdf/Fabrique-des-partages-CE2-fr.pdf",
+    "pdfLabel": "51 exercices et corrigé",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-des-partages-CE2-fr.pdf",
+        "label": "51 exercices et corrigé",
+        "language": "fr"
+      }
+    ]
   },
   {
     "id": "mission-tables-multiplication-ce2",

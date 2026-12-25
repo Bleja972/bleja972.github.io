@@ -1189,11 +1189,11 @@
     "id": "mission-division-ce2",
     "sourceId": "mission-division-ce2",
     "slug": "mission-division-ce2",
-    "title": "除法任务 — 三年级",
+    "title": "弹珠分享工厂 · 三年级",
     "url": "/zh/games/mission-division-ce2/",
     "path": "/zh/games/mission-division-ce2/",
-    "description": "练习按组求组数、平均分和乘法填空，学习除以2到10。",
-    "short": "练习按组求组数、平均分和乘法填空，学习除以2到10。",
+    "description": "用弹珠练习分组和平均分，掌握除数为2至10的除法。可以用弹珠演示，也可以口算，并完成乘法填空。",
+    "short": "用弹珠练习分组和平均分，掌握除数为2至10的除法。",
     "objective": "除法任务 — 三年级",
     "levels": [
       "CE2"
@@ -1210,7 +1210,16 @@
     "ficheUrl": "/zh/fiches/mission-division-ce2/",
     "thumb": "/assets/seo-images/zh/division-grouping-sharing-grade-3-zh.webp",
     "screenshotUrl": "/assets/seo-images/zh/division-grouping-sharing-grade-3-zh.webp",
-    "imageAlt": "三年级除法：蓝色方格中的八行绿球，每行七个，部分小组带有橙色光圈。"
+    "imageAlt": "56颗绿色弹珠，每7颗一组，一共8组。",
+    "pdfUrl": "/pdf/Fabrique-des-partages-CE2-zh.pdf",
+    "pdfLabel": "51道练习题及答案",
+    "pdfResources": [
+      {
+        "url": "/pdf/Fabrique-des-partages-CE2-zh.pdf",
+        "label": "51道练习题及答案",
+        "language": "zh"
+      }
+    ]
   },
   {
     "id": "mission-soustraire-a-100",
