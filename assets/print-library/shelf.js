@@ -18,7 +18,46 @@ function covers(){return pics??=get('/assets/print-library/'+l+'.json').catch(()
 let saved=new Map(),temporary=false
 function read(){try{saved=new Map(JSON.parse(localStorage.getItem(key)||'[]').filter(([k,v])=>k&&path(v.url)===k))}catch{temporary=true}}
 read()
+const gameItems=new WeakMap()
+const inBasket=({fr:'Dans le panier',en:'In basket',es:'En la cesta',zh:'已加入打印篮'})[l]
+function refreshGame(b){
+ const files=gameItems.get(b)
+ if(!files)return
+ const n=files.filter(f=>saved.has(path(f.url))).length
+ b.textContent=n?'✓ '+inBasket+(files.length>1?' · '+n+'/'+files.length:''):add
+ b.dataset.selected=String(n>0)
+ if(files.length===1)b.setAttribute('aria-pressed',String(n>0))
+}
+export function cartButton(title,entries){
+ const files=[...new Map(entries.filter(f=>path(f.url)).map(f=>[path(f.url),{title,url:new URL(f.url,location.href).href,label:f.label||''}])).values()]
+ if(!files.length)return document.createDocumentFragment()
+ const b=btn(add,()=>files.length===1?toggle(files[0]):choose(title,files),'game-basket-add')
+ if(files.length>1)b.setAttribute('aria-haspopup','dialog')
+ gameItems.set(b,files);refreshGame(b)
+ return b
+}
+export function attachCart(grid){
+ for(const el of grid.querySelectorAll('a.card-pdf,template.pdf-files')){
+  if(el.nextElementSibling?.classList.contains('game-basket-add'))continue
+  const files=el.content?[...el.content.querySelectorAll('a')]:[el]
+  const title=el.dataset.pdfTitle||el.closest('.game-card').querySelector('.card-title').textContent.trim()
+  el.after(cartButton(title,files.map(a=>({url:a.getAttribute('href'),label:a===el?'':a.textContent.replace(/^PDF · /,'')}))))
+ }
+}
+const cartStyle=node('style')
+cartStyle.textContent=`
+:is(#catalogue,#weekly-grid) .game-card button.game-basket-add,.guide-slot button.game-basket-add{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 13px;border:1px solid #b78a47;border-radius:10px;background:linear-gradient(115deg,#382812,#171009);color:#ffe2a4;font:650 16px/1.3 system-ui,sans-serif;cursor:pointer;box-sizing:border-box;max-width:100%;white-space:normal}
+:is(#catalogue,#weekly-grid) .game-card button.game-basket-add{order:10;flex:1 0 100%;width:100%;grid-column:1/-1}
+:is(#catalogue,#weekly-grid) .game-card .card-actions:has(.game-basket-add){flex-wrap:wrap}
+.guide-slot:has(.game-basket-add){display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%}
+button.game-basket-add[data-selected=true]{background:linear-gradient(110deg,#d59d50,#ffedb9,#dfa95d)!important;color:#231708!important}
+button.game-basket-add:is(:hover,:focus-visible){outline:2px solid #f6d69d;outline-offset:2px}
+@media print{button.game-basket-add{display:none!important}}
+`
+document.head.append(cartStyle)
+
 function sync(){
+ document.querySelectorAll('.game-basket-add').forEach(refreshGame)
  dispatchEvent(new CustomEvent('bleja-basket',{detail:saved.size}))
  document.querySelectorAll('.ps-count').forEach(e=>e.textContent=basket+' ('+saved.size+')')
  document.querySelectorAll('.ps-save').forEach(e=>{let b=saved.has(e.dataset.file);e.textContent=b?'✓ '+remove:add;e.setAttribute('aria-pressed',String(b))})

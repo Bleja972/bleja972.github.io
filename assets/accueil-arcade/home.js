@@ -113,18 +113,18 @@ function activateCatalogue(source) {
       const key = new URL(r.url, location.href).href;
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    }).map(r => `<a class="control control-outline card-pdf" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`) ;
+    }).map(r => `<a class="control control-outline card-pdf" data-pdf-title="${escape(game.title)}" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`) ;
     const printText=localise('Imprimer','Print','打印','Imprimir');
     if(links.length<2)return links.join('').replace(/>PDF[^<]*<\/a>/, '>'+printText+'</a>');
     const caption = localise('Documents PDF','PDF documents','PDF 文档','Documentos PDF');
-    return `<button type="button" class="pdf-menu" aria-haspopup="dialog" aria-label="${caption} · ${links.length} · ${escape(game.title)}">${printText} <span>${links.length}</span> ⌄</button><template class="pdf-files">${links.join('')}</template>`;
+    return `<button type="button" class="pdf-menu" aria-haspopup="dialog" aria-label="${caption} · ${links.length} · ${escape(game.title)}">${printText} <span>${links.length}</span> ⌄</button><template class="pdf-files" data-pdf-title="${escape(game.title)}">${links.join('')}</template>`;
   }
 
   document.addEventListener('click', event => {
     const opener = event.target.closest('.pdf-menu');
     if (!opener) return;
     const entries=[...opener.nextElementSibling.content.querySelectorAll('a')].map(a=>({url:new URL(a.getAttribute("href"),location.href).href,label:a.textContent.replace(/^PDF · /,'')}));
-    import('/assets/print-library/shelf.js?v=1').then(m=>m.choose(opener.closest('.game-card').querySelector('.card-title').textContent,entries)).catch(fallback);
+    import('/assets/print-library/shelf.js?v=5').then(m=>m.choose(opener.closest('.game-card').querySelector('.card-title').textContent,entries)).catch(fallback);
     function fallback(){
     const modal = document.createElement('dialog');
     modal.className = 'film-papers';
@@ -478,6 +478,7 @@ function activateCatalogue(source) {
     const total = results.length;
     const displayed = Math.min(entries.length, visibleCount);
     grid.innerHTML = entries.slice(0, displayed).map(familyCard).join('');
+    import('/assets/print-library/shelf.js?v=5').then(m=>m.attachCart(document));
     $('#result-count').textContent = gameCount(total) + localise(total === 1 ? ' trouvé' : ' trouvés', ' found', '', total === 1 ? ' encontrado' : ' encontrados');
     $('#clear-filters').hidden = Object.keys(defaults).every(key => state[key] === defaults[key]);
     $('#more-area').hidden = displayed >= entries.length;

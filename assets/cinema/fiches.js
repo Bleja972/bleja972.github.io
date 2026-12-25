@@ -75,7 +75,7 @@
   if(files.size===1){btn.href=[...files.values()][0].url;btn.target='_blank';btn.rel='noopener'}
   else{
    btn.type='button';btn.append(el('span','guide-count',String(files.size)));btn.setAttribute('aria-haspopup','dialog');
-   btn.onclick=()=>import('/assets/print-library/shelf.js?v=1').then(m=>m.choose(title.textContent,[...files.values()])).catch(()=>{
+   btn.onclick=()=>import('/assets/print-library/shelf.js?v=5').then(m=>m.choose(title.textContent,[...files.values()])).catch(()=>{
     const d=el('dialog','guide-modal'),x=el('button','guide-close','×');
     x.type='button';x.setAttribute('aria-label',close);x.onclick=()=>d.close();
     d.setAttribute('aria-label',docs+' · '+title.textContent);
@@ -89,6 +89,9 @@
    });
   }
   slot.replaceChildren(btn);
+  import('/assets/print-library/shelf.js?v=5').then(m=>{
+   if(slot.firstChild===btn)slot.append(m.cartButton(title.textContent,[...files.values()]))
+  });
  }
  render();
  fetch('/assets/catalogue-v2/catalogue'+(locale==='fr'?'':'-'+locale)+'.json').then(r=>r.json()).then(games=>{
