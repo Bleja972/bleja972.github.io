@@ -59,7 +59,13 @@
     #search-form.search-box{border:3px solid #ffe54f;box-shadow:0 0 13px #ffe54f66;}
     #search-form.search-box:focus-within{outline:2px solid #ffe54f;outline-offset:3px;box-shadow:0 0 16px #ffe54f99;}
   </style>
-<link rel="stylesheet" href="/assets/cinema/site.css?v=motion2412"><link rel="stylesheet" href="/assets/cinema/levels.css?v=rome2412"><script defer src="/assets/cinema/levels.js?v=motion2412"></script><link rel="stylesheet" href="/assets/cinema/catalogue.css?v=orPDF2412"><link rel="stylesheet" href="/assets/cinema/posters.css?v=compact261224"><link rel="stylesheet" href="/assets/cinema/entree.css?v=or24"><script defer src="/assets/cinema/entree.js?v=or24"></script></head>
+<link rel="stylesheet" href="/assets/cinema/site.css?v=motion2412"><link rel="stylesheet" href="/assets/cinema/levels.css?v=rome2412"><script defer src="/assets/cinema/levels.js?v=motion2412"></script><link rel="stylesheet" href="/assets/cinema/catalogue.css?v=orPDF2412"><link rel="stylesheet" href="/assets/cinema/posters.css?v=compact261224"><link rel="stylesheet" href="/assets/cinema/entree.css?v=or24"><script defer src="/assets/cinema/entree.js?v=or24"></script><style>
+body.repertoire .hero.catalogue-intro{display:block;min-height:0;padding:clamp(22px,3vw,75px);background-position:center 55%!important}
+.catalogue-intro .hero-copy{max-width:65em}
+body.repertoire .hero.catalogue-intro #hero-title{font-size:clamp(32px,3.3vw,90px)!important;max-width:21em;margin:.32em 0}
+.catalogue-intro .hero-intro{margin:0 0 1em}
+.catalogue-intro .hero-actions{margin-top:0}
+</style></head>
 <body class="site-home repertoire">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5L12 21l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
@@ -99,28 +105,18 @@
 
   <main>
     <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero catalogue-intro" aria-labelledby="hero-title">
         <span class="arcade-sparks" aria-hidden="true"></span>
         <div class="hero-copy">
           <p class="hero-kicker"><span aria-hidden="true"></span> LA LUDOTHÈQUE <span class="hero-kicker-line" aria-hidden="true"></span> CP AU CM1</p>
           <h1 id="hero-title">Jeux éducatifs en ligne de maths et de français du CP au CM1</h1>
           <p class="hero-intro">Des jeux de maths et de français pour s’entraîner en classe et à la maison.</p>
           <div class="hero-actions">
-            <a class="control control-primary" id="featured-play" href="/jouer/numeration-ce1/?jeu=jeu-18" data-goatcounter-click="jouer-top10-jeu-18" data-goatcounter-title="Je revois les nombres jusqu’à 1000">
-              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Jouer à Mission Numération
-            </a>
-            <a class="control control-dark" href="/catalogue/#catalogue" data-all-classes>
+            <a class="control control-primary" href="/catalogue/#catalogue" data-all-classes>
               <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Explorer les jeux
             </a>
             <a class="quiet-link" href="#semaine">Jeux de la semaine</a>
           </div>
-        </div>
-        <div class="hero-display" id="hero-display" data-featured-game="jeu-18">
-          <a class="featured-game featured-link" href="/jouer/numeration-ce1/?jeu=jeu-18" data-goatcounter-click="jouer-top10-jeu-18" data-goatcounter-title="Je revois les nombres jusqu’à 1000">
-            <span class="featured-head"><span>JEU EN VEDETTE</span><span>CE1 · NUMÉRATION</span></span>
-            <img class="featured-image" src="/assets/catalogue-v2/captures/mission-numeration-fr.webp" alt="Je revois les nombres jusqu’à 1000" fetchpriority="high">
-            <span class="featured-foot"><strong>Je revois les nombres jusqu’à 1000</strong><span class="featured-zoom"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Jouer</span></span>
-          </a>
         </div>
       </section>
 
