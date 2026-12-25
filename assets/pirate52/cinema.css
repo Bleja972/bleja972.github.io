@@ -1,0 +1,50 @@
+body{background:#170b04 url(bois-pont.webp) center bottom/cover fixed;isolation:isolate}
+body:before{z-index:-2}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 37%,transparent 42%,#15060055 80%,#080200cf),linear-gradient(112deg,transparent 33%,#ffeeba19 41%,transparent 47%);box-shadow:inset 0 0 8vw #19070288}
+header{background:linear-gradient(180deg,#100700fa,#1a0b04dc);box-shadow:0 .4vh 2vh #15060070;border-image:linear-gradient(90deg,#643607,#f7d58c,#925522,#ffe3a7,#714518) 1}
+h1{color:#ffe7ab;display:flex;align-items:center;justify-content:center;gap:.35em;letter-spacing:-.03em}
+h1:before{content:'';width:1.04em;height:1.04em;background:url(rose.webp) center/contain no-repeat;filter:drop-shadow(0 1px 3px #000)}
+#paper:before{content:'';position:absolute;inset:9% 6%;background:url(rose.webp) center/88% auto no-repeat;opacity:.085;mix-blend-mode:multiply;pointer-events:none}
+#paper{position:relative;text-shadow:0 1px 0 #fff8cc}
+#deck,.wood{background:linear-gradient(105deg,#1d0b039c,#250f0580,#140701b0),url(bois-pont.webp) center/cover;box-shadow:inset 0 0 0 .25vh #200e05,inset 0 0 0 .34vh #edba67aa,inset 0 0 3vh #120602,0 .8vh 2vh #100300bb}
+#deck{background:radial-gradient(ellipse,#180901e8,#170800b8),url(bois-pont.webp) center/cover}
+.bin{background:linear-gradient(110deg,#100802b0,#2f1507b3,#100703cc);border-color:#98632b}
+.bin strong{background:linear-gradient(90deg,transparent,#251206bd,transparent);text-shadow:0 2px 3px #000}
+.bin strong:before,.bin strong:after{content:"";width:13%;height:1px;background:linear-gradient(90deg,transparent,#e1ac58)}
+.bin strong:after{transform:rotate(180deg)}
+#keys button,.coin{position:relative}
+#keys button:after,.reserve .coin:after{content:'';position:absolute;pointer-events:none;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 40%,#fff5b36b 48%,transparent 54%) 110% 0/300% 100% no-repeat}
+#chest{filter:drop-shadow(0 0 1vh #ffb73966) drop-shadow(0 5px 5px black)}
+#msg{text-shadow:0 2px 5px black}
+.foot button,header button,header a,select{background:linear-gradient(135deg,#402311,#150904 75%);box-shadow:inset 0 1px #ffda7e55,0 3px 8px #0008}
+#full{background:linear-gradient(120deg,#ca842d,#ffe4a0,#daa24e);color:#281306}
+@media(min-aspect-ratio:13/10) and (min-height:640px){
+ body{font-size:clamp(14px,1.81vh,44px)}
+ body:before{background:linear-gradient(180deg,#10050045,transparent 26%,transparent 52%,#13050096 78%,#180900 99%),url(cabin.webp) center 65%/cover;bottom:15vh;mask-image:linear-gradient(black 88%,transparent)}
+ h1{font-size:3.85vh}header{padding:.75vh 2vw}
+ main{width:min(94vw,151vh);padding-top:22vh}
+ section{height:38vh;min-height:0}
+ #paper{font-size:5.7vh}
+ #tray{padding:.55em}
+ .bin .coin{width:min(98%,4.64vh);font-size:1.82vh}
+ .bin .c2{font-size:1.48vh}
+ #deck{padding:.8vh 1vw;margin-top:1.25vh}
+ #msg{min-height:2em}
+ .prompt{min-height:5vh;font-size:3.35vh}
+ #keys{margin-top:.65vh}
+ #keys button{width:5.8vh;height:5.8vh;font-size:3.15vh}
+ #keys button:nth-last-child(2){font-size:2.1vh}
+ .foot{margin:.75vh 0}
+ .row{margin-bottom:.75vh}
+ .row>*{padding:.38em 1em}
+ .wood,#deck{border-radius:1.6vh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .reserve .coin:after{animation:glint 3s ease-in-out infinite}
+ #keys button:is(:hover,:focus-visible):after{animation:glint .9s}
+ @keyframes glint{0%{background-position:110% 0}65%,100%{background-position:-10% 0}}
+ .light{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 9%,#ffb23955,transparent 14%),radial-gradient(circle at 88% 9%,#ffa42755,transparent 14%);animation:flicker 2.8s ease-in-out infinite alternate}
+ @keyframes flicker{0%,70%{opacity:.42}40%,100%{opacity:.95}50%{opacity:.65}}
+ .dust{position:fixed;pointer-events:none;z-index:-1;width:.18vw;height:.18vw;background:#ffe49e;border-radius:50%;box-shadow:0 0 .48vw #ffb442;animation:drift 9s linear infinite}
+ @keyframes drift{0%{transform:translate(0,0);opacity:0}40%{opacity:.9}100%{transform:translate(3vw,-16vh);opacity:0}}
+}

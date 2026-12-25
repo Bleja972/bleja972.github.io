@@ -4570,9 +4570,9 @@
     "ficheUrl": "/es/fiches/additions-posees-avec-echanges/"
   },
   {
-    "title": "Sumas con llevadas — Fichas 3D",
+    "title": "El tesoro pirata",
     "url": "/es/games/additions-avec-echanges-jetons-3d/?v=es-repair-3",
-    "description": "Resuelve ocho sumas con fichas 3D. Calcula unidades y decenas, y cambia 10 unidades por 1 decena o 10 decenas por 1 centena.",
+    "description": "Cambia diez monedas por una de la columna siguiente. Sigue el recorrido de la llevada y escríbela en el pergamino en el nivel 5. Ocho sumas por nivel.",
     "weekly": false,
     "category": "calculs",
     "level": "CE1",
@@ -4590,14 +4590,23 @@
       "CE1",
       "CE2"
     ],
-    "short": "Resuelve ocho sumas con fichas 3D. Calcula unidades y decenas, y cambia 10 unidades por 1 decena o 10 decenas por 1 centena.",
+    "short": "Cambia diez monedas por una de la columna siguiente. Sigue el recorrido de la llevada y escríbela en el pergamino en el nivel 5. Ocho sumas por nivel.",
     "thumb": "/assets/seo-images/es/sumas-con-cambios-fichas-3d-segundo-primaria-tercero-primaria-gameplay.webp",
-    "imageAlt": "Sumas con cambios — Fichas 3D — Cálculo en columna en curso",
+    "imageAlt": "El tesoro pirata · 279 + 242",
     "sourceId": "jeu-52",
     "playClicks": 5,
     "contentLanguage": "es",
     "screenshotUrl": "/assets/seo-images/es/sumas-con-cambios-fichas-3d-segundo-primaria-tercero-primaria-gameplay.webp",
-    "ficheUrl": "/es/fiches/additions-avec-echanges-jetons-3d/"
+    "ficheUrl": "/es/fiches/additions-avec-echanges-jetons-3d/",
+    "pdfUrl": "/pdf/Pirates-es.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/Pirates-es.pdf",
+        "label": "PDF",
+        "language": "es"
+      }
+    ]
   },
   {
     "id": "jeu-106",

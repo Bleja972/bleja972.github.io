@@ -4236,9 +4236,9 @@
     "ficheUrl": "/zh/fiches/additions-posees-avec-echanges/"
   },
   {
-    "title": "进位加法 — 3D计数片",
+    "title": "海盗宝藏",
     "url": "/zh/games/additions-avec-echanges-jetons-3d/?v=20261028-zh-motion",
-    "description": "使用3D计数片完成八道加法。先计算个位和十位，再把10个一换成1个十，或把10个十换成1个百。",
+    "description": "把十枚硬币换成左边相邻一列的一枚硬币，观察进位过程。第5关需要自己在羊皮纸上写进位数。每关有八道加法题。",
     "weekly": false,
     "category": "calculs",
     "level": "CE1",
@@ -4256,13 +4256,23 @@
       "CE1",
       "CE2"
     ],
-    "short": "使用3D计数片完成八道加法。先计算个位和十位，再把10个一换成1个十，或把10个十换成1个百。",
+    "short": "把十枚硬币换成左边相邻一列的一枚硬币，观察进位过程。第5关需要自己在羊皮纸上写进位数。每关有八道加法题。",
     "thumb": "/assets/seo-images/zh/%E6%8D%A2%E7%AE%97%E5%8A%A0%E6%B3%95-3d%E8%AE%A1%E6%95%B0%E7%89%87-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7.webp",
-    "imageAlt": "学习游戏：进位加法 — 3D计数片 — 使用3D计数片完成八道加法。先计算个位和十位，再把10个一换成1个十，或把10个十换成1个百。",
+    "imageAlt": "海盗宝藏 · 279 + 242",
     "sourceId": "jeu-52",
     "playClicks": 5,
     "contentLanguage": "zh",
-    "ficheUrl": "/zh/fiches/additions-avec-echanges-jetons-3d/"
+    "ficheUrl": "/zh/fiches/additions-avec-echanges-jetons-3d/",
+    "pdfUrl": "/pdf/Pirates-zh.pdf",
+    "pdfLabel": "PDF",
+    "pdfResources": [
+      {
+        "url": "/pdf/Pirates-zh.pdf",
+        "label": "PDF",
+        "language": "zh"
+      }
+    ],
+    "screenshotUrl": "/assets/seo-images/zh/%E6%8D%A2%E7%AE%97%E5%8A%A0%E6%B3%95-3d%E8%AE%A1%E6%95%B0%E7%89%87-%E4%BA%8C%E5%B9%B4%E7%BA%A7-%E4%B8%89%E5%B9%B4%E7%BA%A7.webp"
   },
   {
     "id": "jeu-106",

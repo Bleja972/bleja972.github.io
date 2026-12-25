@@ -1,25 +1,346 @@
-<!doctype html>
-<html lang="es" translate="no"><head>
-<meta charset="UTF-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow">
-<title>Sumas con cambios — Fichas 3D — Juegos de matemáticas</title>
-<link rel="canonical" href="https://bleja972.github.io/es/games/additions-avec-echanges-jetons-3d/">
-<meta name="description" content="Juego interactivo de matemáticas en español, con los mismos gráficos, animaciones y efectos de sonido que la versión francesa.">
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El tesoro pirata · Sumas con llevadas</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font:16px Arial,Helvetica,sans-serif;background:#030817;color:#f1f5ff}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 14px;background:linear-gradient(120deg,#111c36,#1c2d54);border-bottom:1px solid #526da0}
-h1{margin:0;font-size:clamp(15px,2vw,19px);color:#ffe66a}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{padding:7px 12px;background:#20345d;border:1px solid #637fb5;border-radius:11px;color:#ffe66a;font-weight:700;text-decoration:none}
-main{height:calc(100dvh - 58px);min-height:460px}
-iframe{display:block;width:100%;height:100%;border:0;background:#040c1a}
-#translation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){header{padding:6px 10px;gap:5px}h1{font-size:15px}nav a{font-size:12px;padding:6px 9px}main{height:calc(100dvh - 82px)}}
-</style>
-<script defer src="/assets/traducciones/numeracion-mental-es.js?v=es-orbite-20261220"></script>
-</head><body>
-<header><h1>Sumas con cambios — Fichas 3D</h1><nav><a href="/es/">← Juegos en español</a><a href="/jeux/additions-echanges-vaisseau-spatial/?v=eab8ec2" lang="fr">Versión francesa</a></nav></header>
-<p id="translation-status" aria-live="polite">Cargando el juego en español…</p>
-<main><iframe id="translated-game" title="Sumas con cambios — Fichas 3D" src="/jeux/additions-echanges-vaisseau-spatial/?v=eab8ec2" allow="autoplay; fullscreen" loading="eager"></iframe></main>
-</body></html>
+*{box-sizing:border-box}body{margin:0;background:#160e08;color:#fff4d6;font:600 clamp(14px,1.8vh,25px) system-ui}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#13070142,transparent 42%,#13050087),url(/assets/pirate52/cabin.webp) center/cover;z-index:-1}
+button,a,select{font:inherit;border:1px solid #bd874a;border-radius:10px;background:linear-gradient(#57341d,#231105);color:#fff1c8;padding:.55em .85em;cursor:pointer;box-shadow:0 3px 4px #16080088;text-decoration:none;touch-action:manipulation}
+button:hover,a:hover,select:hover,:focus-visible{outline:2px solid #ffe6a0;outline-offset:1px;filter:brightness(1.13)}button:active{transform:translateY(2px)}option{background:#251308}
+header,.row,#keys,.prompt,.foot{display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap}
+header{background:#130902e0;border-bottom:1px solid #bf914e;padding:1vh 2vw;font-size:.9em}
+h1{font:normal clamp(23px,3vw,54px) Georgia;color:#ffdf9a;margin:0 auto 0 0;text-shadow:0 2px 6px black}
+main{width:min(95vw,157vh);margin:auto;padding-top:clamp(10px,8vh,140px)}
+.row{justify-content:space-between;margin-bottom:1vh;text-shadow:0 2px 4px black}
+.row>*{background:#190f07e8;padding:.5em 1em;border-radius:30px;border:1px solid #bb884c}
+#bar{display:flex;gap:.35em;align-items:center}#bar i{width:1em;height:1em;border:1px solid #936635;border-radius:50%;background:#0007}#bar .won{background:url(/assets/pirate52/doublon.webp) center/cover}
+section{display:grid;grid-template-columns:30% 1fr;gap:1.2vw;height:44vh;min-height:290px}
+#paper{background:url(/assets/pirate52/parchemin.webp) center/100% 100%;color:#351806;display:grid;align-content:center;justify-content:center;grid-template-columns:repeat(4,21%);grid-template-rows:repeat(4,21%);font:bold min(6.6vh,4.6vw) Georgia;font-variant-numeric:tabular-nums;filter:drop-shadow(0 8px 9px #0009)}
+#paper>*{display:grid;place-items:center;position:relative}
+#paper .answer{border-top:3px solid #431a06;color:#125436}
+#paper button,.carry{background:none;color:#a42e12;font-size:.67em;padding:0;box-shadow:none;border:0}
+#paper .empty{background:#fff5;border:2px dashed #7e451c;margin:5%}
+#paper .chosen{outline:3px solid #005e65;background:#abfff2}
+.target{background:#ffe37c88;border-radius:8px}
+.wood{background:linear-gradient(#2c120655,#170a0399),url(/assets/pirate52/bois-pont.webp) center/cover;border:2px solid #bc8543;border-radius:18px;box-shadow:inset 0 0 0 4px #311505,0 6px 15px #0008}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);padding:.7em;gap:.55em}
+.bin{min-width:0;background:#160902b5;box-shadow:inset 0 5px 13px #000b;border:1px solid #a17241;border-radius:12px;display:grid;grid-template-rows:15% 1fr 1fr}
+.bin.active{border-color:#ffe393;box-shadow:inset 0 0 16px #f4a32b55,0 0 6px #ffa927}
+.bin strong{display:flex;align-items:center;justify-content:center;gap:.45em;font:600 1.17em Georgia;color:#ffe1a0}
+.pile{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);align-content:center;justify-items:center;align-items:center;padding:2%;gap:2px;min-height:0}
+.pile+.pile{border-top:1px dashed #ffd28470}
+.coin{display:grid;place-items:center;aspect-ratio:1;width:min(100%,6vh);position:relative;background:radial-gradient(circle,#fff6bb,#e6a430 60%,#894812 62%,#ffe898 71%);border-radius:50%;box-shadow:0 3px 0 #361700,0 5px 7px #000a;color:#431a02;font:900 min(2vh,1.7vw) Arial}
+.coin:before{content:'';position:absolute;inset:0;background:url(/assets/pirate52/doublon.webp) center/cover;opacity:.29;mix-blend-mode:multiply}
+.c0{background:radial-gradient(circle at 38% 30%,#ffb19b,#c72b18 53%,#671305 65%,#ffba80 69%);color:white;text-shadow:0 1px 3px black}
+.c2{background:radial-gradient(circle at 38% 30%,#a7eeff,#1263af 53%,#0a2856 65%,#b1e6ff 69%);color:white;text-shadow:0 1px 3px black}
+.glow{outline:2px solid #ffe988;filter:drop-shadow(0 0 5px #ffe078)}
+#deck{position:relative;text-align:center;margin:1.7vh auto 0;padding:1.3vh 1vw;background:linear-gradient(110deg,#301806fa,#110803f5);border:1px solid #cd944d;border-radius:18px;box-shadow:0 8px 20px #0009}
+#bird,#chest{position:absolute;height:80%;bottom:3%;max-width:14%;object-fit:contain;filter:drop-shadow(0 5px 4px #000a);pointer-events:none}
+#bird{left:1%;transform-origin:bottom;animation:sway 4s infinite ease-in-out}
+#chest{right:1%}
+@keyframes sway{50%{transform:rotate(4deg) translateY(-2%)}}
+#center{margin:auto;width:72%}#msg{min-height:2.6em;display:grid;place-content:center;color:#ffdf99;line-height:1.25}
+.prompt{font:bold clamp(24px,3.8vh,58px) Georgia;min-height:6vh}
+output{min-width:2.5em;background:#fff0c8;color:#321603;border-radius:8px;padding:.05em .3em}
+.gold{background:linear-gradient(120deg,#d99733,#fff2b7,#e6a544);color:#301503;border-color:#ffe295;font-weight:bold}
+.prompt button{font:700 .62em system-ui}
+#keys{margin-top:1.1vh;gap:.36em}#keys button{width:min(5.4vw,6.6vh);height:min(5.4vw,6.6vh);padding:0;font:700 min(3.2vh,2.5vw) Georgia;border-radius:50%;color:#301100;background:radial-gradient(circle at 40% 32%,#fff5bf,#e4ab4b 59%,#754019 61%,#ffda80 71%);border:0}
+.foot{margin:.8vh auto;font-size:.85em}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:6/5),(max-height:590px){main{padding-top:2vh;width:96vw}header{font-size:13px}h1{width:100%;text-align:center}section{height:39vh;min-height:240px}#tray{padding:5px;gap:4px}.bin strong{font-size:1em}#keys button{width:5.7vw;height:5.7vw;font-size:3vw}#center{width:80%}#bird,#chest{max-width:10%}.row{font-size:12px}.coin{font-size:1.6vw}}
+@media(max-width:680px) and (orientation:portrait){section{display:flex;flex-direction:column;height:auto;align-items:center}#paper{width:55vw;height:22vh;font-size:min(7vw,4vh)}#tray{width:100%;height:26vh;min-height:178px}.bin strong{font-size:12px}.coin{font-size:2.5vw}#center{width:100%}#bird,#chest{height:15vh;bottom:calc(100% + 28vh + 18px);max-width:19%}#keys{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#keys button{width:10vw;height:10vw;font-size:5vw;justify-self:center}#deck{margin-top:6px;padding:5px}main{padding-top:5px}.row{justify-content:center}.row>*{padding:4px 8px}header{gap:4px}header>*{padding:6px}h1{padding:0}#bar i{width:.7em;height:.7em}}
+@media(prefers-reduced-motion:reduce){#bird{animation:none}}
+@media(max-width:680px) and (orientation:portrait){
+header{font-size:11px}header h1{font-size:20px;padding:0}header>*{padding:5px 4px}select{max-width:39vw}
+.prompt{font-size:20px;gap:6px;min-height:36px}.prompt button{font-size:14px;padding:6px}
+#msg{font-size:13px}.foot{font-size:11px;gap:4px}.foot button{padding:6px}
+#keys{margin-top:5px}#keys button{width:min(10vw,5vh);height:min(10vw,5vh)}
+}
+@media(max-height:590px) and (orientation:landscape){
+header{font-size:11px;padding:3px;gap:4px}h1{font-size:18px;width:auto}header>*{padding:4px}
+main{width:96%;padding-top:3px}.row{margin-bottom:3px;font-size:10px}.row>*{padding:2px 6px}
+section{min-height:0;height:44vh}#paper{font-size:7vh}.coin{font-size:2.1vh}
+#deck{margin-top:4px;padding:3px}#msg{font-size:12px;min-height:1.3em}.prompt{font-size:19px;gap:6px}.prompt button{padding:4px 8px}#keys{margin-top:3px}#keys button{width:8vh;height:8vh;font-size:4vh}.foot{font-size:10px;margin:3px 0}.foot button{padding:3px 6px}
+}
+:root{--mint:url(/assets/pirate52/mint.webp)}
+.coin,#keys button{isolation:isolate;border-radius:50%;background:#492008;box-shadow:0 2px 0 #91551c,0 4px 0 #4e2007,0 6px 6px #000b;position:relative;font-weight:900;color:#321600;text-shadow:0 1px 1px #fff3b4}
+.coin:before,#keys button:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--mint) center/var(--zoom,106%) no-repeat;border-radius:50%;opacity:1;mix-blend-mode:normal}
+.c0:before{filter:hue-rotate(-43deg) saturate(1.7) brightness(.77)}
+.c2:before{filter:hue-rotate(174deg) saturate(1.55) brightness(.74)}
+.c2,.c0{color:#fff;text-shadow:0 1px 2px #110600,1px 0 2px #110600}
+.c2{font-size:min(1.68vh,1.44vw)}
+#keys button{font-family:Georgia,serif;font-size:min(3.55vh,2.85vw);transition:transform .12s,filter .12s}
+#keys button:hover{transform:translateY(-2px);filter:brightness(1.13)}
+#keys button:active{transform:translateY(3px);box-shadow:0 1px 3px #000}
+#keys button:nth-last-child(-n+2):before{filter:saturate(.38)}
+#keys button:nth-last-child(2){font-size:min(2.4vh,2vw)}
+#keys{padding-bottom:4px}
+#bar .won{background:var(--mint) center/var(--zoom,106%)}
+@media(max-width:680px) and (orientation:portrait){#keys button{font-size:min(5.5vw,2.8vh)}#keys button:nth-last-child(2){font-size:4vw}.c2{font-size:2.1vw}}
+@media(max-height:590px) and (orientation:landscape){#keys button{font-size:4.3vh}#keys button:nth-last-child(2){font-size:3vh}.c2{font-size:1.75vh}}
+.trip{position:fixed;inset:0;pointer-events:none;z-index:90}
+.trip b{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,6vh,80px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#ffeca2;color:#991e08;font:bold clamp(24px,4.7vh,65px) Georgia;outline:3px solid #994b0c;box-shadow:0 0 0 5px #ffe698,0 0 26px 8px #ffae21}
+#paper .port{background:#ffeb9d;border:2px dashed #9b470a;border-radius:12px;color:#a42e12;font-size:.67em}
+#paper .landed{border-style:solid;box-shadow:0 0 14px gold}
+.bin{grid-template-rows:12% 18% 35% 35%}
+.reserve{display:grid;place-items:center;position:relative;min-height:0}
+.reserve:not(:empty){background:linear-gradient(90deg,transparent,#ffc54b26,transparent);border-bottom:1px solid #e8ba6659}
+.reserve .coin{outline:2px solid #ffdf80;box-shadow:0 0 13px #ffcf5bb0,0 3px 4px #0e0502}
+.pile{padding:1% 2%}
+.bin .coin{width:min(100%,5.4vh)}
+.reserve .coin{width:min(18%,5.4vh)}
+@media(max-height:590px) and (orientation:landscape){.bin .coin{width:min(100%,5.8vh)}.bin strong{font-size:3.3vh}}
+@media(max-width:680px) and (orientation:portrait){.bin .coin{width:min(100%,3.5vh)}.reserve .coin{width:min(18%,3.5vh)}}
+#count.prize{color:#caffd5;background:#093623;border-color:#94f9aa;box-shadow:0 0 18px #65e09a66}
+.sparkle{pointer-events:none;position:fixed;z-index:92;color:#fff4ab;text-shadow:0 0 6px gold,0 0 14px orange;font-size:clamp(16px,3vh,36px)}
+.sparkle.bonus{width:clamp(34px,6vh,72px);aspect-ratio:1;border-radius:50%;background:var(--mint) center/106%;box-shadow:0 0 22px 4px gold}
+</style><link rel="stylesheet" href="/assets/pirate52/cinema.css"><div class="light" aria-hidden="true"></div><script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<36;k++){let d=document.createElement('i');d.className='dust';d.style.cssText='left:'+Math.random()*94+'%;top:'+(15+Math.random()*30)+'%;animation-delay:-'+Math.random()*9+'s';document.body.appendChild(d)}
+</script>
+<script defer src="/assets/visite-jeu.js?v=1"></script><header><h1>El tesoro pirata</h1><select id="level" aria-label="Nivel"></select><button id="sound">Con sonido</button><a href="/pdf/Pirates-es.pdf" download="Pirates-es.pdf">PDF</a><button id="full">Pantalla completa</button></header>
+<main><div class="row"><div id="count" role="status"></div><div id="bar"></div></div>
+<section><div id="paper" aria-label="Suma en columna"></div><div class="wood" id="tray"></div></section>
+<div id="deck"><img id="bird" src="/assets/pirate52/perroquet-ara.webp" alt="Coco"><img id="chest" src="/assets/pirate52/coffre-ferme.webp" alt="Cofre"><div id="center"><div id="msg" role="status"></div><div class="prompt"><span id="question"></span><output id="out"></output><button class="gold" id="ok">Comprobar</button></div><div id="keys"></div></div></div>
+<div class="foot"><button id="reset">Nueva partida</button><button id="mode">Con ayuda</button><button id="slow">Cámara lenta</button><button id="replay" hidden>Repetir el recorrido</button></div></main>
+<script>
+const $=id=>document.getElementById(id), names=['unidades','decenas','centenas'],levels=['De unidades a decenas','Dos números de dos cifras','De decenas a centenas','Dos llevadas','Escribo las llevadas'],rand=n=>Math.floor(Math.random()*n),digits=n=>[n%10,Math.floor(n/10)%10,Math.floor(n/100)],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let noise,audio,on=true,guide=true,slow=false,phase,level=1,index,points,clean,rounds,A,B,col,carry,answers,typed,chosen,last,serial=0
+function wake(){
+ if(!on||!window.AudioContext)return
+ if(!audio){
+ audio=new AudioContext()
+ let b=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate),d=b.getChannelData(0)
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1
+ let src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain(),lfo=audio.createOscillator(),amp=audio.createGain()
+ noise=b;src.buffer=b;src.loop=true;f.frequency.value=380;g.gain.value=.033;lfo.frequency.value=.13;amp.gain.value=.024;lfo.connect(amp).connect(g.gain);src.connect(f).connect(g).connect(audio.destination);src.start();lfo.start()
+ }if(audio.state==='suspended')audio.resume()
+}
+document.addEventListener('pointerdown',wake);document.addEventListener('keydown',wake)
+function envelope(src,t,d,v){
+ const gain=audio.createGain()
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(v,t+Math.min(.009,d/8))
+ gain.gain.exponentialRampToValueAtTime(.00001,t+d)
+ src.connect(gain).connect(audio.destination)
+}
+function fx(f,d,delay,end,vol=.035){
+ if(!audio||!on)return
+ let o=audio.createOscillator(),t=audio.currentTime+delay
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d)
+ envelope(o,t,d,vol);o.start(t);o.stop(t+d)
+}
+function tap(delay=0,f=265){
+ if(!audio||!on)return
+ let o=audio.createBufferSource(),filter=audio.createBiquadFilter(),t=audio.currentTime+delay
+ o.buffer=noise;filter.type='lowpass';filter.frequency.value=f*2.3;filter.Q.value=1.6
+ o.connect(filter);envelope(filter,t,.095,.16);o.start(t,Math.random()*3,.1)
+ fx(f,.11,delay,f*.68,.03)
+}
+function clink(i=0){
+ let f=420+rand(55)
+ tap(i,216);fx(f,.26,i,f*.98,.022);fx(f*1.63,.18,i+.005,f*1.61,.009)
+}
+function cheer(){if(motion)$('bird').animate([{transform:'rotate(0)'},{transform:'translateY(-13%) rotate(9deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],{duration:570});fx(380,.23,0,540,.018);fx(515,.26,.16,365,.013)}
+let rewardTimer
+function clearPrize(){
+ clearTimeout(rewardTimer)
+ $('count').classList.remove('prize')
+ $('count').textContent='Nivel '+level+'   ·   Suma '+(index+1)+' / 8'
+ document.querySelectorAll('.sparkle').forEach(e=>e.remove())
+}
+function reward(type){
+ clearPrize()
+ const done=type==='done',final=done&&index===7,badge=$('count')
+ badge.textContent=final?'★ ¡Tesoro completo!':done?'★ ¡+1 doblón!':type==='carry'?'✓ ¡Llevada correcta!':'✓ ¡Muy bien!'
+ badge.classList.add('prize')
+ rewardTimer=setTimeout(clearPrize,done?2400:1450)
+ if(!done){fx(345,.28,0,415,.024);tap(.035,210)}
+ if(!motion)return
+ const origin=(done?$('chest'):badge).getBoundingClientRect()
+ const x=origin.left+origin.width/2,y=origin.top+origin.height/2
+ function star(x,y,dx,dy,i){
+  const e=document.createElement('span');e.className='sparkle';e.textContent='✦'
+  e.style.left=x+'px';e.style.top=y+'px';document.body.append(e)
+  e.animate([{opacity:0,transform:'scale(.1)'},{opacity:1,offset:.3},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) rotate(140deg) scale(1.3)'}],{duration:done?1100:720,delay:i*19,fill:'both'}).onfinish=()=>e.remove()
+ }
+ const n=final?28:done?16:9
+ for(let i=0;i<n;i++){
+  const a=2*Math.PI*i/n,r=(done?92:50)*(.7+Math.random()*.6)
+  star(x,y,Math.cos(a)*r,Math.sin(a)*r,i)
+ }
+ if(!done)return
+ const slot=$('bar').querySelectorAll('i')[index],r=slot.getBoundingClientRect()
+ const coin=document.createElement('span')
+ coin.className='sparkle bonus';document.body.append(coin)
+ const endX=r.left+r.width/2,endY=r.top+r.height/2
+ coin.animate([{left:x+'px',top:y+'px',transform:'translate(-50%,-50%) scale(.3)'},{left:Math.min(innerWidth-35,x+52)+'px',top:(y*.7+endY*.3)+'px',transform:'translate(-50%,-50%) scale(1.3) rotateY(360deg)',offset:.42},{left:endX+'px',top:endY+'px',transform:'translate(-50%,-50%) scale(.32) rotateY(720deg)'}],{duration:1200,easing:'ease-in-out',fill:'both'}).onfinish=()=>coin.remove()
+ slot.animate([{boxShadow:'0 0 0 gold'},{boxShadow:'0 0 24px 8px gold',transform:'scale(1.4)'},{boxShadow:'none'}],{duration:650,delay:1150})
+}
+function make(n){
+ let r=[],used=new Set()
+ while(r.length<8){
+ let two=n===5&&r.length%3===0,lo=[0,12,10,100,100,two?10:100][n],hi=[0,79,89,699,799,two?89:799][n]
+ let a=lo+rand(hi-lo+1),b=n===1?2+rand(8):lo+rand(hi-lo+1),x=digits(a),y=digits(b),u=x[0]+y[0]>=10,t=x[1]+y[1]+Number(u)>=10
+ if(a+b>999||used.has(a+'+'+b)||n<=2&&(!u||t)||n===3&&(u||!t)||n===4&&(!u||!t)||n===5&&(two?(!u||t):r.length%3===1?(u||!t):(!u||!t)))continue
+ used.add(a+'+'+b);r.push([a,b])
+ }return r
+}
+function start(){serial++;document.querySelectorAll('.trip').forEach(e=>e.remove());index=points=0;rounds=make(level);begin()}
+function begin(){clearPrize();[A,B]=rounds[index].map(digits);col=0;carry=[0,0,0];answers=[];last=null;clean=true;phase='sum';typed='';chosen=-1;paint()}
+function total(){return A[col]+B[col]+carry[col]}
+function piece(c){return '<span class="coin c'+c+'">'+10**c+'</span>'}
+function paint(){
+ clearPrize()
+ let h='',max=rounds[index].map(x=>String(x).length)
+ for(let r=0;r<4;r++){
+ h+='<span class="'+(r===3?'answer':'')+'">'+(r===2?'+':'')+'</span>'
+ for(let c=2;c>=0;c--){
+ if(!r){
+ let want=phase==='carry'&&c>0&&!carry[c]
+ h+=want?'<button class="empty '+(chosen===c?'chosen':'')+'" aria-label="Llevada a las '+names[c]+'" onclick="choose('+c+')">'+(chosen===c?typed:'')+'</button>':'<span class="carry">'+(carry[c]||'')+'</span>'
+ }else h+='<span class="'+(r===3?'answer ':'')+(col===c&&phase==='sum'?'target':'')+'">'+(r===3?(answers[c]??''):(c<max[r-1]?(r===1?A:B)[c]:''))+'</span>'
+ }}
+ $('paper').innerHTML=h
+ let tray=''
+ for(let c=2;c>=0;c--){
+ let done=answers[c]!==undefined,a=done?answers[c]:A[c],b=done?0:B[c]
+ tray+='<div id="bin'+c+'" class="bin '+(c===col?'active':'')+'"><strong>'+['Centenas','Decenas','Unidades'][2-c]+'</strong><div class="reserve" id="reserve'+c+'">'+(!done&&carry[c]?piece(c):'')+'</div><div class="pile">'+piece(c).repeat(a)+'</div><div class="pile">'+piece(c).repeat(b)+'</div></div>'
+ }
+ $('tray').innerHTML=tray
+ if(phase==='exchange')coins(col).forEach(e=>e.classList.add('glow'))
+ if(phase==='carry')$('reserve'+(col+1)).insertAdjacentHTML('beforeend',piece(col+1))
+ let num=phase==='sum'||phase==='carry',finished=phase==='done',end=finished&&index===7
+ $('keys').hidden=$('out').hidden=!num;$('replay').hidden=!last;$('ok').disabled=false
+ $('count').textContent='Nivel '+level+'   ·   Suma '+(index+1)+' / 8'
+ $('bar').innerHTML='Tesoro '+(index+Number(finished))+' / 8 '+Array.from({length:8},(_,i)=>'<i class="'+(i<index+Number(finished)?'won':'')+'"></i>').join('')
+ $('chest').src=finished?'/assets/pirate52/coffre-ouvert.webp':'/assets/pirate52/coffre-ferme.webp'
+ $('msg').textContent=phase==='sum'?'Suma las '+names[col]+(carry[col]?' con la llevada.':'.'):phase==='exchange'?'Cambia las diez monedas iluminadas.':phase==='carry'?'Toca la casilla correcta y escribe la llevada.':end?'¡Tesoro conseguido! '+points+' de 8 sin errores.':'¡Muy bien, grumete! Una moneda para tu cofre.'
+ $('question').textContent=phase==='sum'?(guide?A[col]+' + '+B[col]+(carry[col]?' + 1':'')+' =':'¿Total?'):phase==='carry'?'Llevada':phase==='exchange'?'10 × '+10**col+' → 1 × '+10**(col+1):rounds[index].join(' + ')+' = '+(rounds[index][0]+rounds[index][1])
+ $('out').textContent=typed||'?';$('ok').textContent=finished?(end?'Volver a jugar':'Siguiente →'):phase==='exchange'?'Cambiar':phase==='carry'?'Enviar':'Comprobar'
+}
+function coins(c){return [...$('bin'+c).querySelectorAll('.coin')].slice(0,10)}
+function choose(c){chosen=c;typed='';paint()}
+function fail(txt){clearPrize();clean=false;$('msg').textContent=txt;typed='';$('out').textContent='?';if(document.querySelector('.chosen'))document.querySelector('.chosen').textContent='';fx(180,.2,0,85)}
+function advance(){
+ if(col===2||col===1&&A[2]+B[2]+carry[2]===0){phase='done';if(clean)points++;cheer();for(let i=0;i<3;i++)clink(.2+i*.085)}
+ else{col++;phase='sum'}
+ typed='';paint()
+}
+function submit(){
+ if(phase==='busy')return
+ if(phase==='done'){if(index===7)start();else{index++;begin()}return}
+ if(phase==='exchange'){exchange(false);return}
+ if(phase==='carry'&&chosen<0){$('msg').textContent='Elige una casilla de puntos encima de la suma.';return}
+ if(!typed){$('msg').textContent='Responde con el teclado de abajo.';return}
+ if(phase==='carry'){
+ if(chosen!==col+1)return fail('La llevada va en la columna de la izquierda. Cambia de casilla.')
+ if(+typed!==1)return fail('¿Cuántas monedas nuevas has conseguido?')
+ reward('carry');return travel()
+ }
+ if(+typed!==total())return fail(guide?'Vuelve a contar las monedas de la columna iluminada.':'Vuelve a calcular esta columna.')
+ typed=''
+ if(total()>=10){phase='exchange';paint()}else{answers[col]=total();advance()}
+ reward(phase==="done"?"done":"sum")
+}
+async function exchange(replay){
+ if(phase==='busy'||replay&&!last)return
+ let token=serial,prev=phase,save=[col,answers,carry],c=replay?last.c:col
+ if(replay){col=c;answers=last.a.slice();carry=last.b.slice();phase='exchange';paint()}
+ else last={c,a:answers.slice(),b:carry.slice()}
+ phase='busy';$('ok').disabled=true;$('msg').textContent='10 '+names[c]+' forman 1 '+['','decena','centena'][c+1]+'.'
+ let list=coins(c),box=$('bin'+c).getBoundingClientRect(),to=$('bin'+(c+1)).getBoundingClientRect(),x=box.left+box.width/2,y=box.top+box.height*.55,D=motion?(slow||replay?2950:1540):320
+ for(let i=0;i<10;i++){
+ let e=list[i],r=e.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2,a=i*Math.PI/5,R=Math.min(box.width,box.height)*.32
+ if(motion)e.animate([{transform:'none'},{transform:'translate('+(dx+R*Math.cos(a))+'px,'+(dy+R*Math.sin(a))+'px) scale(.8)',offset:.52},{transform:'translate('+dx+'px,'+dy+'px) scale(.15)',opacity:0}],{duration:D*.59,fill:'forwards',easing:'ease-in-out'})
+ if(i%2===0)clink(i*D*.00005)
+ }
+ await new Promise(r=>setTimeout(r,D*.59));if(token!==serial)return
+ list.forEach(e=>e.style.visibility='hidden')
+ const unit=['','decena','centena'][c+1]
+ const pause=ms=>new Promise(r=>setTimeout(r,ms))
+ const speed=motion?(slow||replay?1.65:1):.35
+ const msg=t=>$('msg').textContent=t
+ const dest=$('bin'+(c+1))
+ dest.classList.add('active')
+ const landing=$('reserve'+(c+1))
+ landing.insertAdjacentHTML('beforeend',piece(c+1))
+ const made=landing.lastElementChild
+ made.style.visibility='hidden'
+ let r=made.getBoundingClientRect()
+ const flight=document.createElement('div')
+ flight.className='trip';flight.innerHTML=piece(c+1)
+ document.body.append(flight)
+ let e=flight.firstChild
+ e.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;transform:translate(-50%,-50%);box-shadow:0 0 25px 6px gold'
+ msg('Cambio 10 '+names[c]+' por 1 '+unit+'.')
+ clink()
+ if(motion)e.animate([{translate:'0 0',scale:1.35},{translate:(r.left+r.width/2-x)+'px '+(r.top+r.height/2-y)+'px',scale:1}],{duration:790*speed,fill:'forwards',easing:'ease-in-out'})
+ await pause(810*speed);flight.remove();if(token!==serial)return
+ made.style.visibility='visible';made.classList.add('glow');tap()
+ msg('Obtengo 1 '+unit+'. La pongo encima de las '+names[c+1]+'.')
+ await pause(700*speed);if(token!==serial)return
+ answers=answers.slice();answers[c]=total()%10
+ if(level===5&&(!replay||prev==='carry')){
+   if(replay){[col,answers,carry]=save;phase=prev;paint()}
+   else{phase='carry';chosen=-1;paint();$('ok').textContent='Enviar'}
+   $('reserve'+(c+1)).firstElementChild.classList.add('glow')
+   return
+ }
+ await travel(replay)
+ if(token!==serial)return
+ if(replay){[col,answers,carry]=save;phase=prev;paint()}
+}
+async function travel(replay=false){
+ const token=serial,c=col+1,unit=['','decena','centena'][c]
+ const speed=motion?(slow||replay?1.65:1):.38
+ const wait=ms=>new Promise(r=>setTimeout(r,ms*speed))
+ const cell=$('paper').children[3-c]
+ const coin=$('reserve'+c).firstElementChild
+ phase='busy';$('ok').disabled=true
+ $('paper').querySelectorAll('button').forEach(b=>b.disabled=true)
+ $('paper').children[15-col].textContent=answers[col]
+ cell.textContent='';cell.classList.add('port')
+ coin.classList.add('glow')
+ $('msg').textContent='Llevo 1 '+unit+' a la columna de las '+names[c]+'.'
+ $('question').textContent='1 '+unit+' = '+10**c+' unidades'
+ $('out').hidden=true
+ function center(el){let r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+ const [x,y]=center(coin),[u,v]=center(cell)
+ const mx=(x+u)/2,my=Math.max(16,Math.min(y,v)-Math.min(innerHeight*.21,Math.abs(x-u)*.27+30))
+ const route=document.createElement('div')
+ route.className='trip'
+ route.innerHTML='<svg width="100%" height="100%"><path d="M '+x+' '+y+' Q '+mx+' '+my+' '+u+' '+v+'" stroke="#422000" stroke-width="6" fill="none" opacity=".7"/><path d="M '+x+' '+y+' Q '+mx+' '+my+' '+u+' '+v+'" stroke="#ffe38b" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="5 9"/></svg><b>1</b>'
+ document.body.append(route)
+ const mark=route.lastChild
+ mark.style.left=x+'px';mark.style.top=y+'px'
+ const frames=Array.from({length:61},(_,i)=>{
+  let t=i/60,k=1-t
+  return {left:(k*k*x+2*k*t*mx+t*t*u)+'px',top:(k*k*y+2*k*t*my+t*t*v)+'px'}
+ })
+ if(!motion)mark.style.display='none'
+ await wait(340);if(token!==serial)return
+ if(motion)mark.animate(frames,{duration:1450*speed,easing:'ease-in-out',fill:'forwards'})
+ await wait(1460);route.remove();if(token!==serial)return
+ cell.textContent='1';cell.classList.add('landed');tap(0,320)
+ $('msg').textContent='Incluyo la llevada al sumar las '+names[c]+'.'
+ await wait(900);if(token!==serial||replay)return
+ carry[c]=1;chosen=-1;advance()
+ if(motion)$('paper').children[3-c].animate([{background:'#ffda56',color:'#b52308'},{background:'transparent'}],{duration:2000})
+ if(guide)$('question').innerHTML=A[c]+' + '+B[c]+' <span style="color:#ffdc76">+ 1</span> ='
+}
+function input(k){
+ if(!['sum','carry'].includes(phase))return
+ if(phase==='carry'&&chosen<0){$('msg').textContent='Primero toca la casilla de la llevada.';return}
+ typed=k==='⌫'?typed.slice(0,-1):k==='C'?'':typed.length>=(phase==='carry'?1:2)?k:typed+k
+ $('out').textContent=typed||'?';if(phase==='carry')document.querySelector('.chosen').textContent=typed;tap(0,245+rand(22))
+}
+for(let k of '1234567890⌫C'){let b=document.createElement('button');b.textContent=k;b.setAttribute('aria-label',k==='⌫'?'Borrar la última cifra':k==='C'?'Borrar todo':k);b.onclick=()=>input(k);$('keys').append(b)}
+levels.forEach((v,i)=>$('level').add(new Option((i+1)+' · '+v,i+1)))
+$('level').onchange=()=>{level=+$('level').value;start()}
+$('ok').onclick=submit;$('reset').onclick=start;$('replay').onclick=()=>exchange(true)
+$('mode').onclick=()=>{if(phase==='busy')return;guide=!guide;$('mode').textContent=guide?'Con ayuda':'Sin ayuda';paint()}
+$('slow').onclick=()=>{slow=!slow;$('slow').textContent=slow?'Cámara lenta activa':'Cámara lenta'}
+$('sound').onclick=()=>{on=!on;if(!on)audio?.suspend();else{wake();clink()}$('sound').textContent=on?'Con sonido':'Sin sonido'}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Salir':'Pantalla completa'
+if(!document.fullscreenEnabled)$('full').hidden=true
+document.onkeydown=e=>{if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key))input(e.key);else if(e.key==='Backspace')input('⌫');else if(e.key==='Enter'&&(typed||document.activeElement===document.body||document.activeElement===$('ok'))){e.preventDefault();submit()}}
+$('level').onchange=()=>{level=+$('level').value;$('level').blur();start()}
+start()
+</script></html>
