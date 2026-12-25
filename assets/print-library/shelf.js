@@ -25,6 +25,9 @@ function sync(){
 function toggle(x){
  let k=path(x.url);if(!k)return
  if(saved.has(k))saved.delete(k);else saved.set(k,x)
+ persistBasket()
+}
+function persistBasket(){
  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
  sync();if(temporary)alert(storage)
  if(location.hash==='#basket')draw()
@@ -126,7 +129,31 @@ async function library(){
  progress.setAttribute('role','status')
  combinedLink.target='_blank';combinedLink.rel='noopener'
  run.style.cssText='background:var(--foil);color:var(--ink);font-weight:750'
- batch.append(run,saveAll,combinedLink,progress);status.after(batch)
+ const [clearText,question,cancelText]=({
+  fr:['Vider le panier','Retirer tous les documents de ce panier ? Les PDF déjà téléchargés seront conservés.','Annuler'],
+  en:['Clear basket','Remove all documents from this basket? PDFs you have already downloaded will be kept.','Cancel'],
+  es:['Vaciar la cesta','¿Quieres quitar todos los documentos de esta cesta? Se conservarán los PDF que ya hayas descargado.','Cancelar'],
+  zh:['清空打印篮','确定要移除此打印篮中的所有文件吗？已下载的 PDF 文件会保留。','取消']
+ })[l]
+ const clearCart=btn(clearText,()=>{
+  if(!saved.size)return
+  const d=node('dialog','ps ps-modal'),title=node('h2','',clearText+' ('+saved.size+')'),msg=node('p','',question),actions=node('div','ps-row')
+  d.style.width='min(92vw,540px)'
+  title.id='ps-clear-title';msg.id='ps-clear-message'
+  d.setAttribute('aria-labelledby',title.id);d.setAttribute('aria-describedby',msg.id)
+  const cancel=btn(cancelText,()=>d.close()),ok=btn(clearText,()=>{
+   d.close()
+   saved.clear()
+   persistBasket()
+   tabs.lastElementChild.focus({preventScroll:true})
+  })
+  cancel.autofocus=true
+  ok.style.cssText=run.style.cssText
+  actions.append(cancel,ok);d.append(title,msg,actions)
+  d.onclose=()=>d.remove()
+  document.body.append(d);d.showModal()
+ },'ps-clear')
+ batch.append(run,saveAll,clearCart,combinedLink,progress);status.after(batch)
  let task,blobUrl,viewer
  function resetPrint(){
   task?.abort();task=null;viewer?.remove();viewer=null
@@ -188,6 +215,7 @@ async function library(){
  }
  draw=()=>{
  let mode=Math.max(0,keys.indexOf(location.hash.slice(1))),cart=mode===4
+ document.getElementById('ps-clear-title')?.closest('dialog')?.close()
  resetPrint();batch.hidden=!cart||!saved.size
  saveAll.textContent=downloadAll+' ('+saved.size+')'
  run.textContent=printAll+' ('+saved.size+')'
