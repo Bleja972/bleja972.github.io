@@ -1,0 +1,340 @@
+<!doctype html><html lang="fr"><head><title>Le tour des yoles rondes · CP</title><meta name="description" content="Choisis la bouée qui complète à 20, puis à 100 avec des dizaines entières."><link rel="canonical" href="https://bleja972.github.io/jeux/tour-yoles-rondes-cp/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>@media(max-width:680px){#scene #bleja-blog-home{display:none!important}#scene:has(#intro:not(.hidden)) #bleja-blog-home{display:inline-flex!important;padding:3px!important;font-size:12px!important;min-height:26px!important;margin:0!important}}
+*{box-sizing:border-box}
+body{margin:0;color:#f6fff9;background:#021611;font:600 clamp(14px,1.35vw,25px) system-ui,sans-serif}
+#scene{position:relative;isolation:isolate;height:100dvh;overflow:hidden;background:linear-gradient(#00131033,transparent 70%,#010d1680),none center/cover}
+header,.group,.stats,.result-actions{display:flex;align-items:center;justify-content:space-between;gap:.65em}
+header{height:12%;padding:0 3vw;background:linear-gradient(#00130eb5,transparent)}
+h1{font-size:clamp(20px,2.4vw,48px);font-weight:950;letter-spacing:-.04em;text-shadow:0 3px 6px #001306;margin:0}
+em{color:#ffe27a;font-style:normal}
+button{color:white;cursor:pointer;font:inherit;border:1px solid #a2fae49e;background:linear-gradient(#0b453fe6,#041d22ed);box-shadow:inset 0 1px 2px #ffffff42,0 4px 10px #0005;border-radius:1em;padding:.6em 1em;touch-action:manipulation}
+button:hover:enabled{filter:brightness(1.3)}button:active:enabled{transform:translateY(2px)}button:focus-visible{outline:3px solid #ffdc72}
+header button{height:2.6em;padding:.55em .75em;font-size:.88em}
+svg{height:1.35em;width:1.35em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#field{position:absolute;inset:9% 44% 7% 0}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flies{z-index:-1}
+#progress{position:absolute;bottom:2.5%;left:28%;transform:translateX(-50%);background:#031916dc;border-radius:2em;padding:.5em 1em;border:1px solid #ffe18d66;display:flex;align-items:center;gap:.8em;color:#ffe58b;font-size:.82em;white-space:nowrap}
+#dots{display:flex;gap:.22em}#dots i{width:.56em;height:.56em;border-radius:50%;background:#7fa8a1aa}#dots .done{background:#ffdf60;box-shadow:0 0 7px orange}
+main{position:absolute;left:55%;width:40%;top:12%;bottom:4%;display:grid;place-items:center}
+section{width:100%;max-width:62vh;border:1px solid #c1e8c673;border-radius:2em;background:linear-gradient(145deg,#0c302bcf,#03131dde 75%);box-shadow:inset 0 1px #cef9df55,0 15px 50px #001915a6;backdrop-filter:blur(12px);padding:clamp(14px,2.6vh,36px);text-align:center}
+.hidden{display:none!important}
+small{font-size:.77em;letter-spacing:.15em;text-transform:uppercase;color:#9beac9}
+h2{font-size:2em;line-height:1.1;margin:.5em 0;letter-spacing:-.035em}
+p{line-height:1.5;color:#dbf8ea;font-weight:500}#intro p{max-width:30em;margin:1.2em auto}
+.gold{background:linear-gradient(#fff6ac,#ffcb43 65%,#f7ad24);box-shadow:inset 0 2px white,0 4px #a9680d,0 0 26px #ffc63244;border-color:#ffeab3;color:#292006;font-weight:900;padding:.75em 1.8em;border-radius:3em}
+#bestIntro:empty{display:none}
+.stats{font-size:.82em;justify-content:space-evenly;color:#b1d6cf}.stats div{width:33%}.stats div+div{border-left:1px solid #b6e6e447}.stats b{font-variant-numeric:tabular-nums;font-size:1.45em;color:white;display:block}#points{color:#ffe27a}
+.eq{font-weight:900;font-size:min(6vw,8.5vh);display:flex;justify-content:center;align-items:center;gap:.25em;margin:2.6vh 0 1vh;color:#ffdf62;text-shadow:0 2px 6px #0006;line-height:1}
+.eq i{font-style:normal;color:#f6fff9;font-size:.7em}
+#missing{border:2px dashed #85f9d5;color:#92ffdf;border-radius:.28em;min-width:1.32em;padding:.1em;background:#20ecc819}
+#feedback{margin:.75em 0 1em;font-size:.9em;color:#96ffd2}.bad{color:#ffc49c!important}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:1.35vh .35vw}
+.number{width:min(7vw,10.6vh);aspect-ratio:1;border-radius:50%;font-size:min(3.2vw,4.6vh);font-weight:850;padding:0;line-height:1;color:#ffef91;text-shadow:0 2px 4px #001616,0 0 14px #ffe97355;border:1.5px solid #98ebdc;background:radial-gradient(ellipse 20% 8% at 31% 12%,#ffffffde,transparent),radial-gradient(ellipse 47% 25% at 50% 105%,#7efcff9c,transparent),radial-gradient(ellipse at 50% 70%,#063536d9,#021a20 50%,#2d655c 84%,#99efda);box-shadow:inset 1px 2px 4px #d4fffc88,inset 0 -3px 7px #26cfec77,0 5px 10px #0007}
+.number:last-child{grid-column:span 2;width:min(15vw,22vh);aspect-ratio:auto;border-radius:5em}
+.number.right{background:#146835;box-shadow:0 0 22px #95ff92}.wrong{animation:shake .28s;border-color:#ff825c}
+@keyframes shake{30%{translate:-5px}70%{translate:5px}}
+#result{max-height:100%;overflow:auto;align-self:center;font-size:.9em}
+#result h2{margin:.2em 0}#finalPoints{font-size:2em;color:#ffda62}.result-grid{display:flex;justify-content:space-evenly;font-size:.9em}.result-grid div{width:33%}.result-grid b{font-size:1.3em;color:#8cffd2}.result-actions{justify-content:center;flex-wrap:wrap;font-size:.9em}details{margin-top:1em}summary{cursor:pointer}table{width:100%;margin-top:1em}td{border-bottom:1px solid #ffffff30}
+@media(max-aspect-ratio:1/1){
+body{font-size:clamp(12px,1.8vh,19px)}header{height:8%;padding:0 2vw}h1{font-size:min(4.5vw,3vh)}.group{gap:4px}header button{padding:.45em}
+#field{inset:7% 1% 55%}#progress{bottom:54%;left:50%;padding:.28em .8em}
+main{left:3%;width:94%;top:47%;bottom:1.5%}section{padding:1.3vh 2.4vw;max-width:68vh;border-radius:1.5em}
+.eq{font-size:min(9vw,5.9vh);margin:1vh 0 .45vh}#feedback{margin:.35em 0 .65em}.keys{gap:.9vh}.number{width:min(15vw,7.8vh);font-size:min(7vw,4vh)}.number:last-child{width:min(34vw,17vh)}
+#intro p{margin:.7em auto}#intro{padding:2.6vh}#result{font-size:.96em}
+}
+@media(max-height:520px) and (orientation:landscape){body{font-size:12px}section{padding:2vh;max-width:unset}#feedback{margin:.4em 0}.number{width:10vh}.eq{margin:1vh 0}h2{font-size:1.6em}#intro p{margin:.7em auto}}
+@media print{body{background:white;color:black}header,#field,#flies,#progress,.result-actions{display:none}main,#scene,#result{display:block;position:static;height:auto;max-height:none;max-width:none;width:100%;overflow:visible;background:white;color:black}p,#finalPoints,.result-grid b{color:black}details table{display:table}}
+#board{width:min(94vw,630px);border:1px solid #5ef2ff;border-radius:20px;box-shadow:0 0 50px #0098ff59,inset 0 0 40px #009dff29;background:linear-gradient(125deg,#092647ee,#030c21f7 48%,#171438f5),repeating-linear-gradient(0deg,#236789 0 1px,transparent 1px 5px);padding:clamp(14px,3vh,32px);font-size:clamp(14px,2vh,20px)}
+#board::backdrop{background:#01091bb5;backdrop-filter:blur(5px)}
+#board h2{font-style:italic;font-size:1.75em;letter-spacing:.03em;text-shadow:0 0 20px #ffae0077}
+#board small{display:flex;align-items:center;gap:12px;justify-content:center}#board small:before,#board small:after{content:'';height:2px;flex:1;background:linear-gradient(90deg,transparent,#5feaff)}#board small:after{transform:rotate(180deg)}
+#board table{border-collapse:separate;border-spacing:0 4px;margin:.45em auto;font-variant-numeric:tabular-nums}
+#board td{background:#10305096;border:0;padding:.48em .3em}#board td:first-child{border-radius:7px 0 0 7px;border-left:3px solid currentColor}#board td:last-child{border-radius:0 7px 7px 0}
+#board td:nth-child(3){font-weight:900}#board th{border:none;text-transform:uppercase;letter-spacing:.07em;color:#9befff;font-size:.81em}
+tbody tr:nth-child(1){color:#ffe067}tbody tr:nth-child(2){color:#d8eaff}tbody tr:nth-child(3){color:#ffb584}
+#board tr.mine td{background:#146465}
+#board select{padding:.68em .5em;background:#092546;color:#fff;border:1px solid #5feaff;border-radius:12px;font:inherit;width:100%}
+#board form label{display:grid;gap:.45em;font-size:.95em;text-align:left}#board form:not([hidden]){display:flex;align-items:end;justify-content:center;gap:1em;flex-wrap:wrap;margin:.9em 0}#board .primary{font-size:.95em;padding:.7em 1.2em}
+#note{font-size:.86em;color:#bddeff;margin:.7em auto}
+#board #close{padding:.55em 1.7em}
+
+.keys{gap:1vh .3em}
+#answers .number{width:min(7.5vw,10.8vh);height:min(8.1vw,11.65vh);background:transparent none center/100% 100% no-repeat;border:none;box-shadow:none;padding:1.55vh 0 0 .53vw;font-size:min(3.1vw,4.35vh);color:#ffeb75;line-height:1;text-shadow:0 2px 3px #001314,0 0 6px #000;filter:drop-shadow(0 3px 4px #000b);transition:transform .16s}
+#answers .number:last-child{grid-column:span 2}
+#answers .number:hover:enabled{filter:drop-shadow(0 0 6px #83eaff);transform:translateY(-3%)}
+#answers .number.right{filter:drop-shadow(0 0 9px #57ff80) brightness(1.3);color:#afff9a;transform:scale(1.1)}
+#answers .wrong{filter:drop-shadow(0 0 5px #ff5c24)}
+#intro #highscores{margin-left:8px;font-size:.95em}
+#board{color:#fff;text-align:center;padding:1.1em}
+#board h2{margin:.4em 0}
+#board table{text-align:center}
+#board .primary{color:#08152c}
+#board #pilot{max-width:100%}
+#result .result-actions{gap:.7em}
+@media(max-aspect-ratio:1/1){
+ #scene{background-position:38% center}
+ #answers .number{width:min(16vw,7.8vh);height:min(17.25vw,8.4vh);font-size:min(7vw,3.8vh);padding:.98vh 0 0 .47vh}
+ #answers{gap:.6vh}
+ #intro .gold,#intro #highscores{padding:.68em 1em}
+}
+@media(max-height:520px) and (orientation:landscape){#answers .number{width:9.6vh;height:10.35vh}#intro .gold,#intro #highscores{padding:.55em .9em}}
+#answers{grid-template-columns:repeat(12,minmax(0,1fr))}
+#answers .number{grid-column:span 3}
+#answers .number:nth-last-child(-n+3){grid-column:span 4}
+#scene{background:#082335}#flies{z-index:-1}
+header{background:linear-gradient(#2813189c,transparent)}
+h1{text-shadow:0 2px 6px #311000}em{color:#ffdc81}
+section{background:linear-gradient(145deg,#082d3eeb,#021729ef);border:1px solid #fff0c79e;max-width:70vh;padding:2.1vh 1.5vw}
+main{width:44%;left:53%}
+#progress{left:27%;bottom:2%}
+#intro{max-width:58vh;padding:3vh 2vw}
+#intro h2{font-size:min(3.4vw,5.9vh)}
+#intro small,#intro #bestIntro{color:#8efcea}
+.eq{font-size:min(4.1vw,6.6vh);letter-spacing:-.04em;gap:.22em;margin:2.2vh auto 1vh;white-space:nowrap}
+#missing{min-width:2.05em;letter-spacing:-.04em}
+#answers{grid-template-columns:repeat(12,1fr);gap:1vh 0}
+#answers .number:nth-child(n){grid-column:span 4;width:min(12.4vw,17.4vh);height:min(8.27vw,11.6vh);font-size:min(2.36vw,3.54vh);padding:1.04em .8em .32em .25em;letter-spacing:-.035em;background:transparent url(/jeux/defi-araignee-100-arcade/balise-r.webp) center/100% 100% no-repeat;color:#301024;text-shadow:0 1px 3px #fff6cf,0 0 7px #fffdf6aa;font-weight:950;white-space:nowrap;border-radius:20%}
+#answers .number:nth-child(-n+4){grid-column:span 3;width:min(10vw,16vh);height:min(6.7vw,10.7vh)}
+#answers .number:last-child{font-size:min(2.1vw,3.1vh)}
+#answers .number.right{color:#005430}
+@media(max-aspect-ratio:1/1){
+main{left:1%;width:98%;top:48%;bottom:1%}#progress{left:50%;bottom:52.9%}section,#intro{padding:1vh 2vw;border-radius:1.3em}#intro h2{font-size:min(7vw,4vh)}#intro p{max-width:28em}#answers{gap:.42vh 0}
+#answers .number:nth-child(n){width:min(27vw,13.4vh);height:min(18vw,8.94vh);font-size:min(5.5vw,2.77vh)}
+#answers .number:nth-child(-n+4){width:min(23vw,13vh);height:min(15.34vw,8.66vh)}
+#answers .number:last-child{font-size:min(4.8vw,2.46vh)}
+.eq{font-size:min(8.4vw,4.7vh);margin:.7vh auto}
+}
+@media(max-height:520px) and (orientation:landscape){#intro{max-width:unset}#intro h2{font-size:5.4vh}#intro p{font-size:3.3vh}#intro .gold,#intro #highscores{padding:.5em 1em}#answers .number:nth-child(n){font-size:3.65vh}}
+#play{background:none;box-shadow:none;border:0;backdrop-filter:none}
+#play .stats,#play .eq,#feedback{color:white;font-weight:850;text-shadow:0 2px 3px #371604,0 0 6px #331600,0 0 10px #371604}
+#play .eq{color:#ffeb88;-webkit-text-stroke:.025em #38190b}
+#missing{background:#163743bd}
+#answers .number:nth-child(n){filter:drop-shadow(1px 5px 3px #552407a8)}
+#answers .number:hover{transform:translateY(-3px)}
+#answers .number.right{filter:drop-shadow(0 0 9px #00ff83)}
+#board{width:min(96vw,810px);background:linear-gradient(#032c3ecc,#05374deb),url(/jeux/defi-araignee-100-arcade/mer.webp) center/cover;border:2px solid #ffe4a1;box-shadow:0 16px 70px #10090088;max-height:94dvh;overflow:auto}
+#board h2{color:#ffdf92;font-style:normal}
+#board table{width:100%;border-spacing:0 6px}
+#board td,#board tr.mine td{background:#ffdfaf;color:#422209;font-weight:800;padding:.6em .2em}
+#board tr.mine td{background:#ffcf64}
+#board td:nth-child(3){width:43%;background:linear-gradient(95deg,#efbd7c,#ffe5b6 84%,white 86%,#7fe1da 88%,#00a4b9);padding:0 1.3em}
+#board th{color:#fff;letter-spacing:0}
+.lane{position:relative;height:2.5em}
+.lane:before{content:'';position:absolute;top:44%;left:0;width:var(--dist);border-block:3px dotted #97552399;height:5px}
+.lane:after{content:'';position:absolute;top:50%;left:var(--dist);width:3.1em;height:3.1em;background:url(/jeux/defi-araignee-100-arcade/rouge.webp) center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(2px 1px 1px #35180288);animation:run 1.3s ease-out}
+@keyframes run{from{left:0}}
+@media(max-aspect-ratio:1/1){#board{padding:.75em .4em;font-size:12px}#board td:nth-child(3){width:32%}#board th{font-size:.77em}#play .eq,#play .stats,#play .stats b,#feedback{color:#391e12;text-shadow:0 1px 3px #fff3c9}#play .eq{-webkit-text-stroke:0}#feedback.bad{color:#901d03!important}}
+header{background:linear-gradient(#00234696,transparent)}h1{color:white;text-shadow:0 2px 6px #002846}h1 em{color:#ffdc58}
+#intro,#result{background:linear-gradient(135deg,#053755ef,#001b35eb);border-color:#9bffff85}
+#intro h2{color:#fff;font-style:normal;line-height:1.04}
+#intro em{color:#ffda50;display:block}
+#play .stats,#play .stats b,#play #feedback,#play .eq{color:white;text-shadow:0 2px 4px #001c37,0 0 8px #001c37}
+#play #feedback{display:inline-block;background:#002f51c7;border-radius:22px;padding:.32em 1em;color:#afffee}
+#play #feedback.bad{color:#ffdf88!important}
+#play .eq{color:#ffea79;-webkit-text-stroke:.022em #07345c}
+#play .stats{background:#022d50c7;padding:.46em;border-radius:22px}#play #points{color:#ffdf66}
+#play #answers .number:nth-child(n){width:min(9vw,13.2vh);height:min(9vw,13.2vh);font-size:min(2.6vw,4.2vh);padding:.31em 0 0;color:#042a49;filter:drop-shadow(0 5px 3px #00364192);background-size:contain;animation:bob 2.4s ease-in-out infinite alternate;animation-delay:var(--delay)}
+#play #answers .number:last-child{font-size:min(2.1vw,3.55vh)}
+#play #answers .number.right{filter:drop-shadow(0 0 10px #7fff57) brightness(1.2);color:#008946}
+#play #answers .number.wrong{animation:shake .3s;filter:drop-shadow(0 0 8px red)}
+@keyframes bob{from{translate:0 -2%}to{translate:0 3%}}
+#board td:nth-child(3){background:linear-gradient(100deg,#59bcd9,#007397 87%,#fff 88%,#18304a 89%,#2ea5d6 90%)}
+.lane:before{border-color:white;opacity:.65}.lane:after{transform:translate(-50%,-50%);filter:hue-rotate(var(--hue))}
+#progress{background:#022d50e6}
+@media(min-aspect-ratio:1001/1000){main{left:58%;width:40%;top:10%;bottom:2%}#progress{left:29%}#play{padding:.3vh 1vw}.eq{margin:.8vh auto}#feedback{margin:.4em auto .6em}}
+@media(max-aspect-ratio:1/1){#play{padding:0 2vw}#play #answers .number:nth-child(n){width:min(20vw,9.3vh);height:min(20vw,9.3vh);font-size:min(6vw,3.2vh)}#play #answers .number:last-child{font-size:min(5vw,2.7vh)}#play .stats{font-size:min(3vw,1.48vh)}#play #feedback{margin:.15em auto;font-size:min(3.6vw,1.65vh)}#progress{bottom:51%}header{height:8%}}
+@media(prefers-reduced-motion:reduce){#play #answers .number:nth-child(n){animation:none}}
+#play #answers .number:nth-child(n){background:none;animation:none;display:grid;place-items:center;padding:0;transform:none;filter:none}
+#play #answers .number span{display:grid;place-items:center;width:100%;height:100%;padding-top:14%;background:url(/jeux/defi-araignee-100-arcade/balise-r.webp) center/contain no-repeat;animation:bob 2.4s ease-in-out infinite alternate;animation-delay:var(--delay);filter:drop-shadow(0 5px 3px #00364192);pointer-events:none}
+#play #answers button:hover span{filter:drop-shadow(0 0 7px white)}
+#play #answers button.right span{filter:drop-shadow(0 0 10px #50ff63)}
+#play #answers button.wrong span{animation:shake .3s;filter:drop-shadow(0 0 8px red)}
+@media(prefers-reduced-motion:reduce){#play #answers .number span{animation:none}}
+#play #answers .number{position:relative;overflow:visible}
+#play #answers .number:before{content:"";position:absolute;bottom:-2%;width:89%;height:13%;border-radius:50%;border:1px solid #e8ffffba;background:radial-gradient(ellipse,#00314faa 10%,#0062826b 48%,#ddffffb0 58%,transparent 68%);box-shadow:0 2px 6px #b1ffff6b;pointer-events:none}
+#play #answers .number span{padding:0 0 2%;background-size:55% 100%;background-image:url(/jeux/defi-araignee-100-arcade/balise-r.webp);color:white;text-shadow:0 1px 3px #520602;font-size:.88em;letter-spacing:-.05em;transform-origin:50% 88%;rotate:7deg;animation-name:houle;animation-duration:2s}
+#play #answers .number:nth-child(even) span{background-image:url(/jeux/defi-araignee-100-arcade/marque-jaune.webp);color:#082041;text-shadow:0 1px 2px #fff584;rotate:-6deg;animation-duration:2.6s}
+#play #answers .number:last-child span{font-size:.80em;letter-spacing:-.085em}
+#play #answers button.right span{filter:drop-shadow(0 0 7px lime) drop-shadow(0 0 8px white)}
+@keyframes houle{from{transform:translateY(-1.7%) rotate(-3deg)}to{transform:translateY(2%) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#play #answers .number span{animation:none}}
+</style><script>/* Export des séries de calcul mental CP, sans réponses. */
+(()=>{"use strict";
+window.exportCalculCE1=function(title,items,options={}){
+ const locale=(options.lang||document.documentElement.lang||"fr").toLowerCase().split("-")[0];
+ const labels={
+ fr:["Commence une série avant de l’exporter.","Autorise les fenêtres contextuelles pour exporter la fiche.","CP","Imprimer / Enregistrer en PDF","MATHÉMATIQUES • CP • CALCUL MENTAL","Prénom : __________________    Date : ______________","Calcule et complète les réponses.","Calcul mental CP"],
+ en:["Start a set before exporting.","Allow pop-ups to export the worksheet.","Year 3","Print / Save as PDF","MATHEMATICS • YEAR 3 • MENTAL MATHS","Name: __________________    Date: ______________","Calculate and fill in the answers.","Year 3 mental maths"],
+ es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","2.º de Primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 2.º DE PRIMARIA • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 2.º de Primaria"],
+ zh:["请先开始一组练习，再导出。","请允许弹出窗口以导出练习。","二年级","打印 / 保存为 PDF","数学 • 二年级 • 心算","姓名：__________________    日期：______________","请计算并填写答案。","二年级心算"]
+ };
+ const t=(labels[locale]||labels.fr).slice();
+ if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
+
+ const perPage=options.chain?5:options.compact?20:16;
+ const rows=items.map(x=>typeof x==="string"?x:x.text).filter(x=>typeof x==="string"&&x.includes("_"));
+ if(!rows.length){alert(t[0]);return;}
+ const w=window.open("","_blank");if(!w){alert(t[1]);return;}
+ const d=w.document;d.documentElement.lang=locale;d.title=title+" – "+t[2];
+ const st=d.createElement("style");st.textContent="@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;background:white;margin:0}h1{font-size:25pt;margin:5mm 0 2mm}header{border-bottom:2px solid #222;padding-bottom:5mm}.meta{display:flex;justify-content:space-between;font-size:13pt;margin:7mm 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm 7mm}.q{border-bottom:1px solid #bbb;min-height:19mm;display:flex;align-items:center;gap:3mm;break-inside:avoid;font-size:25pt;font-variant-numeric:tabular-nums}.n{font-size:10pt;color:#555;align-self:flex-start;margin-top:3mm}.blank{display:inline-block;border-bottom:1.5px solid #111;min-width:17mm;height:9mm;vertical-align:baseline}.formula{font-size:clamp(18pt,3vw,25pt)}footer{margin-top:7mm;font-size:10pt;border-top:1px solid #bbb;padding-top:3mm}.sheet{break-after:page}.sheet:last-child{break-after:auto}@media print{.tools{display:none}.formula{font-size:24pt}}@media screen{body{max-width:210mm;margin:15px auto;padding:10mm}.tools{margin-bottom:8mm}}";d.head.append(st);
+ const button=d.createElement("button");button.className="tools";button.textContent=t[3];button.onclick=()=>w.print();d.body.append(button);
+ for(let start=0;start<rows.length;start+=perPage){const sheet=d.createElement("section");sheet.className="sheet";const h=d.createElement("header");const label=d.createElement("small");label.textContent=t[4];const heading=d.createElement("h1");heading.textContent=title;h.append(label,heading);sheet.append(h);const meta=d.createElement("div");meta.className="meta";meta.textContent=t[5];sheet.append(meta);const p=d.createElement("p");p.textContent=t[6];sheet.append(p);const grid=d.createElement("div");grid.className="grid";if(options.chain){grid.style.gridTemplateColumns="1fr";grid.style.gap="7mm";}rows.slice(start,start+perPage).forEach((q,i)=>{const el=d.createElement("div");el.className="q";if(options.compact)el.style.minHeight='15mm';const f=d.createElement("span");f.className="formula";if(options.chain){f.style.fontSize="19pt";el.style.minHeight="27mm";}q.split(/(_+)/).forEach(part=>{if(/^_+$/.test(part)){const b=d.createElement("span");b.className="blank";if(options.chain){b.style.minWidth="12mm";b.style.height="7mm";}f.append(b)}else f.append(d.createTextNode(part))});el.append(f);grid.append(el)});sheet.append(grid);const footer=d.createElement("footer");footer.textContent=t[7]+" — bleja972.github.io   •   "+(Math.floor(start/perPage)+1)+" / "+Math.ceil(rows.length/perPage);sheet.append(footer);d.body.append(sheet)}
+ w.focus();
+};
+})();
+</script></head><body>
+<div id="scene"><canvas id="flies"></canvas>
+<header><h1>Les compléments <em>à 20</em></h1><div class="group actions">
+<button id="sound" aria-label="Son" aria-pressed="true" title="Son"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="full" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="quit">Menu</button>
+</div></header>
+
+<div id="progress"><div id="dots"></div><span id="steps">0 / 20</span></div>
+<main><section id="intro"><small>Calcul mental • CP</small><h2>Le tour des <em>yoles rondes</em></h2><p>Tu pilotes la yole rouge et blanche. Touche la bouée qui complète le calcul pour faire 20. Chaque bonne réponse te rapproche de l’arrivée !</p><button onclick="location.href='suite.html'">Jouer à 100</button> <button id="start" class="gold">▶ Jouer à 20</button><button id="highscores">🏆 Scores</button><p id="bestIntro"></p></section>
+<section id="play" class="hidden"><div class="stats"><div>Calcul<b id="round"></b></div><div>Points<b id="points">0</b></div><div>Temps<b id="timer"></b></div></div>
+<div class="eq"><span id="given"></span><i>+</i><span id="missing">?</span><i>=</i>20</div>
+<p id="feedback" role="status"></p><div id="answers" class="keys"></div></section>
+<section id="result" class="result hidden"><small>Régate en Martinique • 20 calculs</small><h2>Tu as franchi la ligne !</h2><div class="bigscore" id="finalPoints">0 points</div><p id="encourage"></p><div class="result-grid"><div><b id="accuracy">20 / 20</b><br>Réussis au premier essai</div><div><b id="avg">0,0 s</b><br>Temps moyen</div><div><b id="errors">0</b><br>Erreurs</div></div><p id="record"></p><label>Mon pseudo <select id="pilot" style="font:inherit;padding:.35em;color:#142a36;background:#fff2c9;border-radius:10px"></select></label><p id="confirm" role="status" style="color:#afffea;margin:.45em 0"></p><div class="result-actions"><button id="saveScore" class="gold">Enregistrer mon score</button><button class="arcade gold" id="restart">🔄 Rejouer</button><button class="arcade" id="home">⌂ Menu</button></div><details><summary>Voir les 20 calculs</summary><table class="results-table"><thead><tr><th>N°</th><th>Opération</th><th>Temps</th><th>Essais</th></tr></thead><tbody id="details"></tbody></table></details></section>
+</main><dialog id="board"><small>Le tour des yoles rondes</small><h2 id="heading">La régate des champions</h2><div>Vise 440 points sur 600 pour gagner la régate ! Réponds vite et du premier coup.</div><p id="note"></p><table><thead><tr><th>Rang</th><th>Pseudo</th><th>Régate</th><th>Points</th><th>Essais</th></tr></thead><tbody></tbody></table><button id="close">Retour</button></dialog></div><script>
+'use strict';const $=id=>document.getElementById(id);const TOTAL=20;let soundOn=true,phase='intro',sequence=[],index=0,points=0,tries=0,rows=[],questionStart=0,pausedAt=0,clock=null,advanceTimer=null,typed='';
+let best=0;try{best=Number(localStorage.getItem('yolesCP20-best')||0)}catch(e){}$('bestIntro').textContent=best?'Ton record sur cet appareil : '+best+' points':'';
+const pilots=['Lambi','Corail','Iguane','Tortue','Colibri','Pélican','Crabe','Dauphin','Étoile','Soleil','Frégate','Hippocampe'].flatMap(a=>['Azur','Rubis','Jade','Or'].map(b=>a+' '+b));
+for(const name of pilots)$('pilot').add(new Option(name,name));
+let ranks=[],saved=false,latest=null,persistent=true;
+const storeKey='yoles-CP20-top10';
+try{ranks=JSON.parse(localStorage.getItem(storeKey)||'[]').filter(r=>r&&pilots.includes(r.name)&&Number.isInteger(r.points)&&r.points>=200&&r.points<=600&&Number.isInteger(r.tries)&&r.tries>=20).slice(0,10)}catch{persistent=false}
+function showScores(){
+ let can=phase==='result'&&!saved;
+ $('heading').textContent='La régate des champions';
+ let last=latest;
+ if(!last)try{last=JSON.parse(localStorage.getItem(storeKey+'-last'))}catch{}
+ let pos=last?ranks.findIndex(r=>r.id===last.id&&r.id):-1;
+ $('note').textContent=(!persistent?'Mémoire temporaire • ':'')+(last?'Dernière partie • '+last.name+' • '+last.points+' points • '+(pos<0?'Hors du top 10':'Rang '+(pos+1)):ranks.length?'Top 10 sur cet appareil':'Termine une partie pour inscrire ta yole !');
+ let tab=$('board').querySelector('tbody');tab.replaceChildren();
+ ranks.forEach((r,i)=>{let tr=tab.insertRow();if(r===latest)tr.className='mine';[String(i+1).padStart(2,'0'),r.name,r.points,r.tries].forEach(v=>tr.insertCell().textContent=v);let lane=document.createElement('div');lane.className='lane';lane.style.setProperty('--hue',(i*57)+'deg');lane.style.setProperty('--dist',100*r.points/600+'%');tr.insertCell(2).append(lane)});
+ if(!$('board').open)$('board').showModal()
+}
+function saveRun(){
+ if(phase!=='result'||rows.length!==20)return;
+ if(!latest){
+ $('pilot').value=pilots.find(p=>!ranks.some(r=>r.name===p))||pilots[0];
+ latest={id:Date.now()+'-'+Math.random(),points,tries:rows.reduce((s,r)=>s+r.tries,0)};
+ ranks.push(latest);ranks.sort((a,b)=>b.points-a.points||a.tries-b.tries);ranks=ranks.slice(0,10);
+ }
+ latest.name=$('pilot').value;
+ try{
+ for(const [key,val] of [[storeKey+'-last',latest],[storeKey,ranks]]){
+ let data=JSON.stringify(val);localStorage.setItem(key,data);
+ if(localStorage.getItem(key)!==data)throw Error();
+ }
+ persistent=true
+ }catch{persistent=false}
+ $('confirm').textContent=persistent?'✓ Score enregistré sous « '+latest.name+' »':'Stockage bloqué. Score gardé pour cette session uniquement.';
+ if(!persistent)$('record').textContent='Record de la session • '+best+' points';
+ $('saveScore').textContent='Voir le classement';
+}
+$('pilot').onchange=saveRun;
+$('saveScore').onclick=$('highscores').onclick=showScores;$('close').onclick=()=>$('board').close();
+const forest=new Audio('/jeux/defi-araignee-100-arcade/surf.mp3');forest.loop=true;forest.volume=.44;
+let ac=null;
+function ambient(){
+ if(!soundOn||document.hidden){forest.pause();return}
+ forest.play().catch(()=>{});
+ try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch{}
+}
+function tone(ok){
+ if(!soundOn)return;ambient();if(!ac)return;
+ let t=ac.currentTime;
+ function note(freq,delay,len,amp,end){
+ let o=ac.createOscillator(),g=ac.createGain(),a=t+delay;
+ o.frequency.setValueAtTime(freq,a);o.frequency.exponentialRampToValueAtTime(end,a+len*.48);
+ g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(amp,a+.006);g.gain.exponentialRampToValueAtTime(.0001,a+len);
+ o.connect(g).connect(ac.destination);o.start(a);o.stop(a+len)}
+ function rustle(delay,len,hz,vol){
+ let a=t+delay,b=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(i/d.length*Math.PI)*(.5+.5*Math.sin(i*.009)**2);
+ let src=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();src.buffer=b;f.type='bandpass';f.frequency.value=hz;f.Q.value=1;g.gain.value=vol;src.connect(f).connect(g).connect(ac.destination);src.start(a)}
+ if(!ok){rustle(0,.27,970,.32);note(235,0,.2,.08,122);return}
+ if(ok==='finish'||ok==='start'){for(let k=1;k<=5;k++)note(188*k,0,.98,.15/k,212*k);if(ok==='finish')for(let j=0;j<110;j++)rustle(.15+Math.random()*1.8,.05+Math.random()*.09,780+Math.random()*2100,.19)}
+ let root=ok==='finish'?620:ok==='start'?475:780+index*14;
+ for(let j=0;j<(ok==='finish'?5:2);j++){let a=j*.115,f=root*1.25**j;note(f,a,.22,.076,f*1.63);note(f*2.02,a,.094,.018,f*2.8)}
+ if(ok===true)for(let j=0;j<7;j++)rustle(.27+j*.069,.042,1800+Math.random()*2400,.14)
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),pi=Math.PI,sea=$('flies'),c=sea.getContext('2d');
+const dots=Array.from({length:20},()=>$('dots').appendChild(document.createElement('i')));
+function picture(url){let a=new Image();a.src=url;return a}
+const ocean=picture('/jeux/defi-araignee-100-arcade/mer.webp'),boat=picture('/jeux/defi-araignee-100-arcade/rouge.webp'),second=picture('/jeux/defi-araignee-100-arcade/orange.webp'),bird=picture('/jeux/defi-araignee-100-arcade/pelican.webp'),fin=picture('/jeux/defi-araignee-100-arcade/dauphin.webp');
+let w,h,H,W,mob,flash=-3000,stepStart=-3000,last=-1,boats=[],prev=0;
+function resize(){
+ w=sea.clientWidth;h=sea.clientHeight;let r=Math.min(2,devicePixelRatio);sea.width=w*r;sea.height=h*r;c.setTransform(r,0,0,r,0,0);mob=w<=h;W=mob?w:w*.585;H=mob?h*.49:h;
+}
+resize();window.addEventListener('resize',resize);
+function avanceYole(){stepStart=performance.now();$('steps').textContent=index+' / 20';dots.forEach((d,i)=>d.classList.toggle('done',i<index))}
+function fleet(){
+ for(let hue of [218,92,300,-1,167,0]){
+ let src=(hue===-1&&second.naturalWidth)||!boat.naturalWidth?second:boat,a=document.createElement('canvas');a.width=hue?510:src.width;a.height=Math.round(src.height*a.width/src.width);let g=a.getContext('2d');g.drawImage(src,0,0,a.width,a.height);
+ if(hue>0 && 'filter' in g){g.clearRect(0,0,a.width,a.height);g.filter='hue-rotate('+hue+'deg)';g.drawImage(src,0,0,a.width,a.height)}
+ boats.push(a)}
+}
+const rivals=[320,380,260,440,220];
+function racePlace(){return 1+rivals.filter(score=>score>points).length}
+function draw(ms){
+ requestAnimationFrame(draw);if(!ocean.naturalWidth||(!boat.naturalWidth&&!second.naturalWidth)||document.hidden||ms-last<24)return;last=ms;if(!boats.length||prev!==boat.naturalWidth+second.naturalWidth){boats=[];fleet();prev=boat.naturalWidth+second.naturalWidth}
+ let t=motion.matches?0:ms*.001,p=Math.min(1,(ms-stepStart)/560),n=index?index-1+p*(2-p):0,boost=index?1-p:0;
+ c.drawImage(ocean,0,0,w,H);
+ if(mob)c.drawImage(ocean,0,ocean.height*.68,ocean.width,ocean.height*.32,0,H-1,w,h-H+1);
+ for(let j=0;j<68;j++){let v=j/68,y=H*(.4+v*.6),dx=Math.sin(t*2+j*.45)*v*5;c.drawImage(ocean,0,ocean.height*(.4+v*.6),ocean.width,ocean.height*.0105,dx-6,y,w+12,H*.0105)}
+ if(bird.naturalWidth)for(let i=0;i<3;i++){let b=W*(.06+i*.018);c.drawImage(bird,((t*.034+i*.11+.36)%1.3-.15)*W,H*(.2+.034*Math.sin(t+i)),b,b*bird.height/bird.width)}
+ if(fin.naturalWidth){let u=(t+1)%7/2.1;if(u<1){let x=W*(.48+.38*u),y=H*(.80-.13*Math.sin(u*pi)),b=W*.13;c.save();c.beginPath();c.rect(0,0,W,H*.785);c.clip();c.translate(x,y);c.rotate((u-.5)*1.8);c.drawImage(fin,-b*.5,-b*.24,b,b*fin.height/fin.width);c.restore()}}
+ let lanes=[[.39,.48,.125],[.60,.46,.115],[.19,.48,.15],[.76,.655,.24],[.085,.64,.15],[.268,.894,.49]];
+ let fraction=n/TOTAL,earned=index?points-(1-p)**2*rows[index-1].gained:0;
+ const line=W*.76;
+ const elapsed=ms-stepStart;
+ const rank=racePlace();
+ const approach=Math.max(0,Math.min(1,(n-14)/5));
+ const order=[3,1,0,2,4];
+ if(index>=14){c.save();c.translate(line,0);for(let i=0;i<23;i++){c.fillStyle=i%2?'#fff':'#072238';c.fillRect(0,H*(.38+i*.023),H*.011,H*.023)}c.restore()}
+ lanes.forEach(([a,b,d],i)=>{
+ let player=i===5,B=boats[i],bw=Math.min(W*d,H*d*1.35*B.width/B.height),bh=bw*B.height/B.width;
+ let bow=.36*bw/W;
+ let pace=player?earned/600:rivals[i]*fraction/600;
+ let course=(a+bow)*(1-fraction)+.435*fraction+.36*pace;
+ // Keep every hull behind the fixed line until the final answer.
+ const seed=order.indexOf(i);
+ const place=player?rank:seed+1+(seed+1>=rank?1:0);
+ const staging=player?.42+.245*pace:[.385,.515,.235,.63,.24][i];
+ const before=Math.min(.655,course)*(1-approach)+approach*staging;
+ const run=index===TOTAL&&place<=rank?Math.min(1,Math.max(0,(elapsed-350-(place-1)*470)/440)):0;
+ const finish=player?.845:.94-.017*(place-1);
+ const pos=before+(finish-before)*run;
+ let x=W*(pos-bow),y=H*b+Math.sin(t*3+i)*bh*.009;
+ c.save();c.translate(x,y);c.scale(bw,bh);
+ for(let j=0;j<170;j++){let q=(j*.618+t*.94)%1;c.fillStyle='rgba(236,255,255,'+(.93*(1-q))+')';c.fillRect(-.18-q*(player?.94+boost*.5:.55),Math.sin(j*23)*(.009+q*.067),.045+.05*q,.009)}
+ c.fillStyle='#00364966';c.beginPath();c.ellipse(0,0,.28,.021,0,0,pi*2);c.fill();
+ c.save();c.beginPath();c.rect(-.5,-1,1,1.012);c.clip();
+ c.rotate(.018*Math.sin(t*2.7+i));c.drawImage(B,-.5,-.975,1,1);
+ c.restore(); for(let j=0;j<90;j++){let q=(j*.417+t*.88)%1;c.fillStyle='rgba(232,255,255,'+.65*(1-q)+')';c.fillRect(.24-q*.57,Math.sin(j*23)*.008,.032,.006)}
+ for(let j=0;j<100;j++){let q=(j*.173+t*2)%1;c.fillStyle='rgba(255,255,255,'+(.8*(1-q))+')';c.fillRect(.23-q*.37,-Math.abs(Math.sin(j*91))*Math.sin(q*pi)*(.04+boost*.08)+.013,.018,.008)}
+ c.restore()
+ });
+ if(index===20&&racePlace()===1&&elapsed>790&&elapsed<3000){for(let i=0;i<140;i++){c.fillStyle=['#ffd337','#fff','#ff5949','#14f8e9'][i%4];c.fillRect(W*((i*.618)%1),((t*.42+i*.791)%1)*H,5,8)}}
+}
+requestAnimationFrame(draw)
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function newSequence(){let a=shuffle(Array.from({length:10},(_,i)=>i*1+1)),b=shuffle(Array.from({length:10},(_,i)=>i*1+1));if(a[9]===b[0]){let j=b.findIndex(x=>x!==a[9]);[b[0],b[j]]=[b[j],b[0]]}return [...a,...b]}
+function show(which){for(let id of ['intro','play','result'])$(id).classList.toggle('hidden',id!==which);phase=which;$('quit').hidden=phase!=='play'}
+function start(){saved=false;latest=null;$('saveScore').textContent='Enregistrer mon score';tone('start');clearTimeout(advanceTimer);sequence=newSequence();index=0;points=0;rows=[];$('points').textContent='0';show('play');avanceYole();question();window.scrollTo({top:0,behavior:'instant'})}
+function disableKeys(disabled){document.querySelectorAll('.number').forEach(b=>b.disabled=disabled)}
+function question(){tries=0;typed='';$('round').textContent=(index+1)+' / 20';$('given').textContent=sequence[index];$('missing').textContent='?';$('feedback').className='feedback';$('feedback').textContent='Touche la bonne bouée !';$('timer').textContent='0,0 s';disableKeys(false);document.querySelectorAll('.number').forEach(b=>b.classList.remove('right','wrong'));questionStart=performance.now();phase='play'}
+function choose(value,button){if(phase!=='play'||document.hidden||button.disabled)return;tries++;let n=sequence[index];typed='';if(n+value!==20){$('missing').textContent='?';tone(false);$('feedback').className='feedback bad';$('feedback').textContent='Essaie encore ! '+n+' + ? = 20.';button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');return}let seconds=(performance.now()-questionStart)/1000,bonus=tries>1?0:Math.max(0,Math.min(20,Math.round(27-3*seconds))),gained=10+bonus;points+=gained;rows.push({n,value,seconds,tries,gained});$('points').textContent=points;$('missing').textContent=value===20?'20':value;$('feedback').className='feedback';$('feedback').textContent='Bravo ! '+n+' + '+value+' = 20 • +'+gained+' points';flash=performance.now();tone(true);button.classList.add('right');disableKeys(true);phase='moving';advanceTimer=setTimeout(()=>{index++;avanceYole();if(index===TOTAL){advanceTimer=setTimeout(finish,1850+(racePlace()-1)*470)}else{advanceTimer=setTimeout(question,590)}},280)}
+for(let n=10;n<=19;n+=1){let b=document.createElement('button');b.className='number';b.type='button';b.textContent=n===20?'20':n;let face=document.createElement('span');face.textContent=b.textContent;b.replaceChildren(face);b.dataset.val=n;b.style.setProperty('--delay',(-n*.047)+'s');b.setAttribute('aria-label','Répondre '+n);b.onclick=()=>choose(n,b);$('answers').appendChild(b)}
+function finish(){tone('finish');clearTimeout(advanceTimer);const errors=rows.reduce((acc,r)=>acc+r.tries-1,0),avg=rows.reduce((acc,r)=>acc+r.seconds,0)/TOTAL;show('result');$('result').querySelector('h2').textContent=racePlace()===1?'🏆 Ta yole termine première !':'Place à l’arrivée • '+racePlace()+' / 6';$('result').scrollTop=0;$('result').querySelector('details').open=false;$('finalPoints').textContent=points+' points';$('accuracy').textContent=rows.filter(r=>r.tries===1).length+' / 20';$('avg').textContent=avg.toFixed(2).replace('.',',')+' s';$('errors').textContent=errors;$('encourage').textContent=errors===0?'Excellent ! Tu as piloté ta yole sans erreur.':'Bien joué ! Chaque essai t’aide à mieux connaître les compléments.';if(points>best){best=points;try{localStorage.setItem('yolesCP20-best',String(best))}catch(e){}$('record').textContent='🏆 Nouveau record sur cet appareil !'}else{$('record').textContent='Record sur cet appareil : '+best+' points'}saveRun();$('details').replaceChildren();rows.forEach((r,i)=>{let tr=document.createElement('tr');[String(i+1),r.n+' + '+r.value+' = 20',r.seconds.toFixed(2).replace('.',',')+' s',String(r.tries)].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('details').appendChild(tr)});window.scrollTo({top:0,behavior:'instant'})}
+function home(){clearTimeout(advanceTimer);show('intro');index=0;avanceYole();$('bestIntro').textContent=best?'Ton record sur cet appareil : '+best+' points':'';window.scrollTo({top:0,behavior:'instant'})}
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').style.opacity=soundOn?1:.5;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound').title=soundOn?'Couper le son':'Activer le son';ambient()};
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(document.fullscreenEnabled)$('scene').requestFullscreen().catch(()=>{})}
+$('full').onclick=fullscreen;$('full').hidden=!document.fullscreenEnabled;$('quit').hidden=true;$('start').onclick=()=>{if(!document.fullscreenElement)fullscreen();start()};$('quit').onclick=home;$('restart').onclick=start;const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=$('restart').className;pdfExport.textContent='Exporter les calculs en PDF';pdfExport.onclick=()=>typeof window.exportCalculCE1!=='function'?window.print():window.exportCalculCE1('Le tour des yoles rondes — Compléments à 20',sequence.map(n=>n+' + _ = 20'));$('restart').after(pdfExport);$('home').onclick=home;
+clock=setInterval(()=>{if(phase==='play'&&!document.hidden)$('timer').textContent=((performance.now()-questionStart)/1000).toFixed(1).replace('.',',')+' s'},100);document.addEventListener('visibilitychange',()=>{if(phase!=='intro')ambient();if(document.hidden&&phase==='play')pausedAt=performance.now();else if(!document.hidden&&pausedAt){if(phase==='play')questionStart+=performance.now()-pausedAt;pausedAt=0}});
+window.addEventListener('keydown',e=>{if(phase!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key)){typed=(typed+e.key).slice(-3);let n=Number(typed);let b=[...document.querySelectorAll('.number')].find(b=>Number(b.dataset.val)===n&&!b.disabled);$('missing').textContent=typed;if(b&&n===20){choose(n,b);typed=''}e.preventDefault()}else if(e.key==='Enter'){let n=Number(typed),b=[...document.querySelectorAll('.number')].find(b=>Number(b.dataset.val)===n&&!b.disabled);if(typed&&b){choose(n,b)}typed='';e.preventDefault()}else if(e.key==='Backspace'){typed=typed.slice(0,-1);$('missing').textContent=typed||'?'}});
+
+</script></body></html>
+

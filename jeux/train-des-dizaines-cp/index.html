@@ -1,0 +1,194 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>nav a{font-size:.87em;color:#ffe5a9;text-decoration:none;padding:.25em}
+*{box-sizing:border-box}body{margin:0;background:#221611;color:#fff4d8;font:bold clamp(14px,1.35vw,25px) system-ui}main{min-height:100dvh;display:flex;flex-direction:column;background:repeating-linear-gradient(3deg,#0001 0 1px,transparent 2px 6px),linear-gradient(115deg,#512816,#291710 55%,#5a301b)}header,footer,nav,#keys,#buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45em}header{justify-content:space-between;padding:.5em 2vw;border-bottom:3px ridge #cf9e55;background:linear-gradient(#164742,#092925)}h1{font: bold clamp(22px,2.4vw,47px) Georgia;margin:0;color:#ffe1a0;text-shadow:1px 2px 2px black}button,select{cursor:pointer;touch-action:manipulation;font:inherit;color:#fff6dd;background:linear-gradient(#28524a,#0c302a);border:1px solid #e8ba72;box-shadow:0 3px 4px #0007;border-radius:.5em;padding:.48em .8em}option{background:#193a34}button:hover,select:hover{filter:brightness(1.22)}button:active{transform:translateY(2px)}button:disabled{opacity:.55}#scene{position:relative;flex:1;min-height:min(44vw,50vh);overflow:hidden;background:#85c9f1}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:manipulation}#ticket{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:.12em .65em .17em;background:#fff0c8;color:#28150d;font:bold clamp(26px,3.4vw,75px) Georgia;white-space:nowrap;box-shadow:0 4px 10px #0007;border:5px double #8e5422;border-radius:12px;pointer-events:none}#progress,#score{position:absolute;top:4%;background:#102e2dee;border:2px solid #e2bd76;padding:.45em .8em;border-radius:8px;pointer-events:none;left:2%}#score{left:auto;right:2%}
+footer{padding:1.5vh 1.5vw 2vh;border-top:4px ridge #e9b468;gap:.85vw}#panel{width:46%;text-align:center}#msg{font-size:1.16em}#steps{color:#ffdc89;font-size:1.22em;min-height:1.5em;margin:.18em 0}#keys{width:50%;display:grid;grid-template-columns:repeat(6,1fr);gap:.4em}#keys button,#go{background:linear-gradient(#fff0bd,#e2ad62);color:#322115;border:2px outset #f6cf89;font-size:1.28em;padding:.36em .15em}#keys button:last-child{background:linear-gradient(#29705b,#0d4235);color:white}#go{font-size:1em;padding:.45em 1em}[hidden]{display:none!important}#val{color:#9e3b10}#help{color:#ffdfa3}dialog{border:6px double #af7935;border-radius:18px;text-align:center;background:#ffefc7;color:#412412}dialog::backdrop{background:#0009}
+@media(max-aspect-ratio:1/1){header{justify-content:center}#panel,#keys{width:99%}#scene{flex:1;min-height:58vw}#progress,#score{font-size:11px;padding:.35em}#ticket{top:14%;font-size:7vw}#keys button{min-height:42px}footer{gap:1.5vh}nav{font-size:13px}}
+@media(max-height:550px) and (orientation:landscape){header{padding:.2em 1vw;font-size:12px}h1{font-size:19px}footer{font-size:12px;padding:5px}#keys button{padding:.26em}#ticket{font-size:23px}#steps{margin:0}#buttons button{padding:.25em .6em}}
+</style>
+<main><header><h1>Le train des dizaines</h1><nav><select id="limit" aria-label="Étape" onchange="start()"><option value="1">1 · Faire 10</option><option value="2">2 · Passer 10</option><option value="3">3 · Passer 20</option><option value="4">4 · Jusqu’à 60</option><option value="5">5 · Jusqu’à 100</option></select><a href="/#catalogue">Accueil</a><a href="/pdf/train-des-dizaines-cp.pdf" target="_blank" rel="noopener">PDF</a><select id="mode" aria-label="Niveau"><option>1 · Découverte</option><option>2 · Entraînement</option><option>3 · Expert</option></select><button id="sound">Son activé</button><button id="restart" aria-label="Recommencer">↻</button><button id="full" aria-label="Plein écran">⛶</button></nav></header>
+<div id="scene"><canvas id="view" aria-label="Le train, ses dix places par wagon et les voyageurs sur le quai"></canvas><div id="ticket"></div><div id="progress"></div><div id="score"></div></div>
+<footer><div id="panel"><div role="status" id="msg"></div><div id="steps"></div><div id="buttons"><button id="help">Indice</button><button id="go">Faire monter</button></div></div><div id="keys"></div></footer></main>
+<dialog id="end"><h2>Terminus des Alpes !</h2><p id="total"></p><button id="replay">Nouveau voyage</button></dialog>
+<script>
+const $=id=>document.getElementById(id),c=$('view').getContext('2d'),img=['b066','93d66','e6ee','f808','87d2'].map(n=>{let i=new Image;i.src=({'b066': '/jeux/train-des-dizaines-ce1/lac.webp', '93d66': '/jeux/train-des-dizaines-ce1/locomotive.webp', 'e6ee': '/jeux/train-des-dizaines-ce1/wagon.webp', 'f808': '/jeux/train-des-dizaines-ce1/voyageurs.webp', '87d2': '/jeux/train-des-dizaines-ce1/viaduc.webp'})[n];return i}),sounds=[10,2,7].map(n=>new Audio(({'10': '/jeux/train-des-dizaines-ce1/gare.mp3', '2': '/jeux/train-des-dizaines-ce1/pas.mp3', '7': '/jeux/train-des-dizaines-ce1/depart.mp3'})[n]))
+sounds.push(new Audio('/jeux/train-des-dizaines-ce1/approche.mp3'))
+sounds[3].volume=.54
+let advance=0,closeup=0
+function resumeTrain(){
+ if(!audio||document.hidden)return
+ play(0)
+ let track=phase==='run'?2:phase==='approach'&&advance>0?3:0
+ if(track&&sounds[track].currentTime<sounds[track].duration)sounds[track].play().catch(()=>{})
+}
+sounds[0].loop=true;sounds[0].volume=.22;sounds[1].volume=.36;sounds[2].volume=.7
+let audio=true,active=false
+function play(i){if(!audio||!active)return;let a=sounds[i];if(i)a.currentTime=0;a.play().catch(()=>{})}
+function mute(){sounds.forEach(a=>a.pause())}
+function unlock(){if(!active){active=true;play(0)}}
+document.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock)
+$('sound').onclick=()=>{audio=!audio;$('sound').textContent=audio?'Son activé':'Son coupé';if(audio)resumeTrain();else mute()}
+document.onvisibilitychange=()=>document.hidden?mute():resumeTrain()
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('msg').textContent='Ouvre le fichier dans Chrome ou Edge pour le plein écran.'}}
+let list,pos,points,a,b,tens,gap,rest,level,phase,typed,first,n,travel,offset,fly,token=0,people=[],choice=[],now=0,world=0,zoom=1,depart=0,shift=0
+const pause=ms=>new Promise(r=>setTimeout(r,ms)),smooth=x=>x*x*(3-2*x)
+function start(){
+ let pool=[];let l=+$('limit').value;for(let i=l<3?1:l===3?11:l===4?21:61;i<=[0,9,9,19,59,89][l];i++)for(let j=1;j<=9;j++)if(l===1?i+j===10:i%10+j>10&&i+j<=[0,10,20,30,60,100][l])pool.push([i,j])
+ list=[];while(list.length<20)list.push(...pool.slice().sort(()=>Math.random()-.5));list.length=20;pos=points=0;load()
+}
+function load(){token++;advance=closeup=0;sounds.slice(1).forEach(el=>el.pause());[a,b]=list[pos];tens=a-a%10;gap=10-a%10;rest=b-gap;level=$('mode').selectedIndex;typed='';n=0;first=true;phase=['pick','gap','sum'][level];offset=shift=depart=0;zoom=1;fly=null;choice=[];people=Array.from({length:b},(_,i)=>i);if(a>=40)approach();else update()}
+async function approach(){
+ let id=token,after=phase
+ phase='approach';update()
+ await pause(1250);if(token!==id)return
+ play(3)
+ await tween(3400,p=>{advance=smooth(Math.min(1,p/.58));closeup=smooth(Math.max(0,(p-.58)/.42))},id)
+ if(token===id){phase=after;update()}
+}
+function update(){
+ let picking=phase==='pick',busy=['move','run','approach'].includes(phase),ready=phase==='next'
+ $('progress').textContent='Gare '+(pos+1)+' / 20';$('score').textContent='Score '+points+' / 20'
+ $('ticket').innerHTML=a+' + '+b+' = <span id="val">'+(ready||phase==='run'?a+b:phase==='sum'&&typed?typed:'?')+'</span>'
+ $('keys').hidden=picking||busy||ready||phase==='more';$('go').hidden=!$('keys').hidden||busy;$('help').hidden=busy||ready||phase==='more'
+ $('go').textContent=ready?(pos===19?'Voir le bilan':'Gare suivante →'):phase==='more'?'Faire monter le reste':'Faire monter un voyageur'
+ $('msg').textContent=({approach:'Regarde les '+tens/10+' wagons complets avancer.',pick:'Touche les voyageurs pour atteindre '+(tens+10)+'.',gap:'Combien manque-t-il pour atteindre '+(tens+10)+' ?',move:'Embarquement en cours…',more:'Wagon complet ! Combien restent sur le quai ?',sum:'Combien de voyageurs dans le train ?',run:'Bravo ! Le train démarre.',next:'Bravo ! Le train est prêt.'})[phase]
+ $('steps').textContent=phase==='approach'?tens+' + '+a%10+' = '+a:phase==='gap'?a+' + '+(typed||'?')+' = '+(tens+10):phase==='pick'?n?a+' + '+n+' = '+(a+n):(a>=40?tens+' + '+a%10:Array(tens/10).fill('10').concat(a%10).join(' + '))+' = '+a:phase==='more'?a+' + '+gap+' = '+(a+gap):n===b&&rest===0?a+' + '+b+' = '+(a+b):n===b?a+' + '+gap+' + '+rest+' = '+(a+gap)+' + '+rest:phase==='sum'?'Calcule de tête.':n+' sur '+b+' à bord'
+}
+function hint(){if(!rest){$('msg').textContent='Il y a '+a+' voyageurs. Combien de places vides pour faire 10 ?';return}$('msg').textContent=n===b?'Ajoute '+rest+' à '+(a+gap)+'.':a%10+' + '+gap+' = 10. Décompose '+b+' en '+gap+' et '+rest+'.'}
+async function tween(ms,fn,id){let t=performance.now();while(token===id){let p=Math.min(1,(performance.now()-t)/ms);fn(p);if(p===1)return;await new Promise(requestAnimationFrame)}}
+async function board(count,index=0,auto=false){
+ let id=token;phase='move';update()
+ for(let j=0;j<count;j++){
+ 
+ let slot=j?0:index,who=people[slot],x=queueX(slot),dest=leftEdge()+(front+(tens/10+Number(n>=gap))*pitch+880)*scale()
+ people[slot]=-1;play(1);fly={who,x,y:746,h:194}
+ await tween(auto?490:810,p=>{let f=Math.min(1,p/.58),u=Math.max(0,(p-.58)/.42);fly.x=x+(dest-x)*smooth(f);fly.y=746-181*f-(65+107*scale())*u-6*Math.abs(Math.sin(p*19));fly.h=194-(194-290*scale())*f-48*scale()*u;fly.alpha=1-u**4},id)
+ if(id!==token)return
+ fly=null;choice.push(who);people.splice(slot,1);n++;update()
+ }
+ phase=n===b?'sum':n===gap?'more':'pick';typed='';update()
+}
+async function answer(){
+ let id=token,goal=phase==='gap'?gap:a+b
+ if(!typed)return
+ if(+typed!==goal){first=false;typed='';update();$('msg').textContent=phase==='gap'?'Réessaie. Compte les places libres.':'Réessaie. Passe par '+(tens+10)+'.';return}
+ if(phase==='gap'){await board(gap,0,true);return}
+ if(level===2){await board(b,0,true);if(token!==id)return}
+ if(first)points++
+ phase='run';play(2);update()
+ let prev=world
+ await tween(8040,p=>{
+ let opening=smooth(Math.min(1,p/.24))
+ if(a>=40){advance=closeup=1-opening}
+ depart=Math.max(0,(p-.24)/.76)
+ shift=-depart*depart*(W+80);world=prev+1550*depart*depart
+ },id)
+ if(token!==id)return
+ phase='next';update()
+}
+function key(k){if(!['gap','sum'].includes(phase))return;if(k==='✓')return answer();typed=k==='⌫'?typed.slice(0,-1):typed.length<2?typed+k:k;update()}
+for(let k of '1234567890⌫✓'){let e=document.createElement('button');e.textContent=k;e.onclick=()=>key(k);$('keys').append(e)}
+document.addEventListener('keydown',e=>{if($('end').open||e.target.tagName==='SELECT')return;if(/^\d$/.test(e.key))key(e.key);if(e.key==='Backspace')key('⌫');if(e.key==='Enter'&&e.target.tagName!=='BUTTON')key('✓')})
+$('go').onclick=()=>{if(phase==='pick')board(1);else if(phase==='more')board(rest,0,true);else if(phase==='next'){if(pos===19){$('total').textContent=points+' bonnes réponses du premier coup sur 20.';$('end').showModal()}else{pos++;load()}}}
+$('mode').onchange=$('restart').onclick=start;$('help').onclick=hint;$('replay').onclick=()=>{$('end').close();start()}
+function queueX(i){return 1500-(people.length-1-i)*138}
+let W=1600,H=780,base=0
+function size(){let v=$('view'),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;W=Math.max(1600,740*w/h);H=W*h/w;let d=Math.min(2,2400/w);v.width=w*d;v.height=h*d;c.setTransform(v.width/W,0,0,v.height/H,0,0);base=H-770}
+new ResizeObserver(size).observe($('view'))
+$('view').onclick=e=>{if(phase!=='pick')return;let r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width-(W-1600)/2,y=(e.clientY-r.top)*H/r.height-base;let i=people.findIndex((v,i)=>Math.abs(x-queueX(i))<68);if(i>=0&&y>533)board(1,i)}
+function person(id,x,y,h,head=false){
+ let w=h*.6
+ c.drawImage(img[3],id%5*307.2,Math.floor(id/5)*512,307.2,512,x-w/2,y-h,w,h)
+}
+function boardSign(x,y,w,h,txt,fs,col='#fff1bc',bg='#122f2a'){
+ c.fillStyle=bg;c.strokeStyle='#e3b467';c.lineWidth=3;c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,9);c.fill();c.stroke();c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font='bold '+fs+'px Georgia';c.fillText(txt,x,y+1,w-10)
+}
+function wagon(x,num,filled,which){
+ if(x>W+3000&&zoom===1)return
+ c.save();c.translate(x,0);c.fillStyle='#160f08';c.fillRect(49,297,854,186)
+ c.drawImage(img[2],0,81,960,640)
+ for(let j=0;j<10;j++){
+ let xx=52+76.6*j,yy=307,has=j<filled
+ c.fillStyle='#f0bd63';c.fillRect(xx-2,yy-2,76,94)
+ c.fillStyle=has?'#36231c':'#152b30';c.fillRect(xx,yy,72,90)
+ if(has){
+ c.save();c.beginPath();c.rect(xx,yy,72,90);c.clip()
+ let id=which<0?j:which===0&&j<a%10?(j+3)%10:choice[which===1?gap+j:j-a%10]??j
+ person(id,xx+36,yy+264,260);c.restore()
+ }else{c.fillStyle='#efcf8e';c.font='bold 30px Georgia';c.textAlign='center';c.fillText('·',xx+36,yy+50)}
+ }
+ boardSign(432,453,184,59,String(num),43,filled===10?'#90ffcb':'#ffe6ad')
+ c.restore()
+}
+function cloud(x,y,r,alpha){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+alpha+')');g.addColorStop(1,'rgba(245,248,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+const pitch=930,front=565
+function coupling(x,engine){
+ c.save();c.translate(x,0)
+ let top=engine?350:284
+ c.fillStyle='#191715';c.fillRect(-28,top,81,226-(top-284))
+ for(let i=-26;i<48;i+=9){
+ let g=c.createLinearGradient(i,0,i+9,0)
+ g.addColorStop(0,'#090909');g.addColorStop(.4,'#60594d');g.addColorStop(1,'#141311')
+ c.fillStyle=g;c.fillRect(i,top+4,9,493-top)
+ }
+ c.fillStyle='#171410';c.fillRect(-48,491,132,34)
+ c.fillStyle='#97662e';c.fillRect(-48,496,132,5)
+ c.fillStyle='#b9ac96';c.fillRect(-40,509,110,4)
+ c.restore()
+}
+function wideScale(){return (W-40)/(front+pitch*(tens/10+2)+30)}
+function scale(){return wideScale()*(1-closeup)+Math.min(.84,(W-40)/(pitch*2+30))*closeup}
+function leftEdge(){
+ let first=front+tens/10*pitch
+ let mid=(1600-(2*pitch+30)*wideScale())/2
+ return ((1600-W)/2+20)*(1-advance)+advance*(mid*(1-closeup)+(1600-(2*pitch+30)*scale())/2*closeup)-advance*first*scale()
+}
+function train(){
+ zoom=scale();c.save();c.translate(leftEdge()+shift,593);c.scale(zoom,zoom);c.translate(pitch*tens/10,-593)
+ let X=-pitch*tens/10
+ let extra=tens/10
+ for(let k=0;k<=extra+1;k++)coupling(X+front+k*pitch,k===0)
+ c.drawImage(img[1],X,239,584,389)
+ if(depart>0||phase==="approach"){
+ for(let [wx,wy,r] of [[338,287,50],[475,287,50],[119,319,23],[197,319,23]]){
+ c.save();c.translate(X+wx,239+wy);c.beginPath();c.arc(0,0,r,0,7);c.clip();c.rotate(-(depart*depart*42+advance*22));c.drawImage(img[1],-wx,-wy,584,389);c.restore()}
+ c.strokeStyle='#d3b68c';c.lineWidth=7;c.beginPath();let theta=-(depart*depart*42+advance*22);c.moveTo(X+338+26*Math.cos(theta),526+26*Math.sin(theta));c.lineTo(X+475+26*Math.cos(theta),526+26*Math.sin(theta));c.stroke()
+ }
+ for(let i=0;i<32;i++){let p=((now/2800)+i/32)%1;cloud(X+111+p*(190+depart*500)+Math.sin(i*42)*p*45,268-p*310,28+p*105,.45*(1-p))}
+ for(let j=0;j<tens/10;j++)wagon(X+front+j*pitch,j+1,10,-1)
+ wagon(front,tens/10+1,Math.min(10,a%10+n),0)
+ wagon(front+pitch,tens/10+2,Math.max(0,n-gap),1)
+ c.restore()
+}
+function frame(t){
+ now=t;requestAnimationFrame(frame);if(!img.every(x=>x.naturalWidth))return
+ c.save()
+ let tw=Math.max(W,H*2.35),th=tw/2.35,dx=(world+pos*210)%(tw*2)
+ for(let i=-2;i<2;i++){c.save();c.translate(dx+i*tw,0);if(i%2){c.translate(tw,0);c.scale(-1,1)}c.drawImage(img[pos%2?4:0],0,0,tw+1,th);c.restore()}
+ c.translate((W-1600)/2,base)
+ c.save();c.translate(0,-93);let left=(1600-W)/2
+ c.fillStyle='#3d3328';c.fillRect(left,590,W,300)
+ for(let x=left-90+world*4%96;x<1600-left;x+=96){c.fillStyle='#715541';c.fillRect(x,595,59,23)}
+ c.fillStyle='#c2b6a4';c.fillRect(left,590,W,8)
+ let g=c.createLinearGradient(0,613,0,770);g.addColorStop(0,'#e1c59e');g.addColorStop(1,'#887562');c.fillStyle=g;c.fillRect(left,613,W,290)
+ c.strokeStyle='#6b594b';c.lineWidth=2
+ for(let x=left-165+world*5%155;x<1800-left;x+=155){c.beginPath();c.moveTo(x,613);c.lineTo(x+54,870);c.stroke()}
+ c.fillStyle='#ffde88';c.fillRect(left,622,W,6)
+ if(phase!=='next')train()
+ c.restore()
+ if(phase!=='run'&&phase!=='next'){
+ for(let j=0;j<tens/10+2;j++){
+ let q=Math.min(10,Math.max(0,a+n-10*j)),x=leftEdge()+(front+j*pitch+439)*zoom
+ let wide=zoom*pitch
+ boardSign(x,500-zoom*380-38,Math.min(wide*.91,254),56,wide>245?'Wagon '+(j+1)+' · '+q+' / 10':q+' / 10',wide>245?30:34,q===10?'#90ffcb':'#fff4c9',q>0&&q<10?'#773415':'#122f2a')
+ }
+ }
+ if(phase!=='run'&&phase!=='next'){
+ boardSign(222,671,416,58,advance>.98?tens/10+' wagons pleins = '+tens:'À bord : '+(n>gap?'?':a+n),33)
+ boardSign(222,732,416,50,'Sur le quai : '+people.filter(q=>q>=0).length,28)
+ people.forEach((v,i)=>{if(v<0)return;let x=queueX(i);c.fillStyle='#22140765';c.beginPath();c.ellipse(x,746,47,9,0,0,7);c.fill();person(v,x,746,194)})
+ if(fly){c.globalAlpha=fly.alpha??1;person(fly.who,fly.x,fly.y,fly.h);c.globalAlpha=1}
+ }else if(phase==='next'){boardSign(800,390,880,155,(a+' + '+gap+' + '+rest+' = '+(a+b)),74)}
+ c.restore()
+}
+start();size();requestAnimationFrame(frame)
+</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>

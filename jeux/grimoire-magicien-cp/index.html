@@ -1,0 +1,65 @@
+<!doctype html><html lang=fr><meta charset=utf-8><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e21 url(/jeux/mission-negation-ce1/atelier.png) center/cover fixed;color:#ffe4a0;text-align:center;font: bold clamp(15px,2.2vh,21px) system-ui}main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:7px;padding:8px}header,nav,footer,#line,#stones{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{width:100%;justify-content:space-between}h1{font:small-caps bold clamp(21px,3vw,44px) Georgia;margin:0;text-shadow:0 2px 6px black,0 0 16px black}
+button,select,#score{font:inherit;color:#ffe7ae;background:linear-gradient(#26345c,#100f26);border:1px solid #deb86c;border-radius:12px;padding:8px 13px;cursor:pointer;box-shadow:0 3px 6px #16061988;touch-action:manipulation}option{background:#121732}button:hover,button:focus-visible,.on{outline:2px solid #ffdc72;filter:brightness(1.3)}#score{cursor:default;letter-spacing:2px}
+figure{margin:0;width:min(88vw,76vh,820px);aspect-ratio:2;position:relative;overflow:hidden;border:5px double #f1c57a;border-radius:50% 50% 8% 8% / 15% 15% 8% 8%;box-shadow:0 0 0 4px #48261c,0 8px 28px black;background:#150d19}
+figure div,canvas{position:absolute;inset:0;width:100%;height:100%}figure div{background-size:202% 406%}
+section{width:min(97vw,1050px);background:radial-gradient(ellipse,#fff5d9 20%,#f4d295 73%,#b07235);color:#392019;border:6px double #78421f;outline:4px solid #321719;border-radius:24px 24px 12px 12px;box-shadow:0 5px #cb9455,0 11px #421d11,0 16px 25px black,inset 0 0 22px #77360980;padding:clamp(8px,1.8vh,22px) 6px;margin:6px auto 13px}
+#task{font: bold clamp(19px,3vh,32px) Georgia;color:#65251b}#line{font-size:clamp(21px,3vw,36px);margin:1.6vh 0;gap:5px}#line button{padding:3px 9px;font-size:.86em}#line .slot{background:#fff4d180;border:1px dashed #8b5a35;color:#76431c;box-shadow:none;min-width:34px}#stones button,.stone{background:linear-gradient(145deg,#266775,#123047 58%,#185565);font-size:1.4em;border:2px ridge #f8d894;min-width:76px}#stones .on{background:#67337c}#msg{min-height:1.5em;margin:8px 0;color:#663426}#go{background:linear-gradient(#326347,#123e32);color:white}mark{background:#ffdf72;color:#5a2014;border-bottom:3px solid #ad4629}small{font-size:.85em}#line b{color:#00634c}button:disabled{opacity:.5}
+@media(max-width:740px){header{justify-content:center}h1{width:100%}button,select,#score{padding:7px 9px}#line{gap:4px}#line button{min-height:36px}figure{width:95vw}}
+@media(max-height:520px) and (orientation:landscape){main{display:grid;grid-template-columns:34% 64%;align-content:center}header{grid-column:span 2}figure,section{width:100%}section{margin:0}body{font-size:14px}#line{font-size:20px}button,#stones button{padding:5px 8px}#msg{margin:4px}}
+</style>
+<main><header><h1>✧ Le grimoire du magicien ✧</h1><nav><select id=mode aria-label="Niveau"><option>1 · Rendre négative</option><option>2 · Rendre affirmative</option><option>3 · Mélanger</option></select><button id=reset aria-label="Recommencer">↻</button><button id=full aria-label="Plein écran">⛶</button></nav><span id=score></span></header>
+<figure><div id=pic></div><canvas width=900 height=450></canvas></figure>
+<section><div id=task></div><div id=line></div><div id=stones></div><div role=status id=msg></div><footer><button id=hear>Écouter</button><button id=help>Aide</button><button id=clear>Effacer</button><button id=go>✧ Vérifier</button></footer></section></main>
+<script>
+const $=s=>document.getElementById(s),images=['/jeux/mission-negation-ce1/animaux.png','/jeux/mission-negation-ce1/dragon.png'],data=[
+['Le chaton','dort','ici.'],['La souris','grignote','le fromage.'],['La chouette','ouvre','les ailes.'],['Le lapin','croque','la carotte.'],['Le chiot','boit','ici.'],['Le perroquet','ouvre','le bec.'],['L’écureuil','cache','la noix.'],['Le dragon','crache','du feu.']]
+let i,k,neg,words,v,n,slots,sel,done,hint,order,active,start,ctx,first,errors,dirs
+const mix=a=>{for(let j=a.length-1;j;j--){let r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(){i=first=0;order=[0,...mix([1,2,3,4,5,6]),7];dirs=mix([0,1,0,1,0,1,0,1]);load()}
+function load(){window.speechSynthesis?.cancel();k=order[i];neg=[$('mode').selectedIndex===0,false,dirs[i]][$('mode').selectedIndex];let [a,b,c]=data[k];v=a.split(' ').length;words=(a+' '+b+' '+c).split(' ');n=/^[aeiou]/.test(b)?'n’':'ne';done=hint=false;errors=0;scene(neg);resetLine()}
+function resetLine(){slots=neg?{}:{[v]:n,[v+1]:'pas'};sel='';render();say(neg?'Choisis un mot, puis touche un + pour le placer.':'Touche les deux mots de la négation pour les retirer.')}
+function say(t){$('msg').textContent=t}
+function scene(a){active=a;let p=$('pic');p.style.backgroundImage='url('+images[k>>2]+')';p.style.backgroundPosition=(a?0.5:99.5)+'% '+(1+(k%4)*101.3)/306*100+'%'}
+function sentence(){return words.flatMap((w,j)=>[slots[j],w]).concat(slots[words.length]).filter(Boolean).join(' ').replaceAll('’ ','’').replace(' .','.').replace('pas du feu','pas de feu')}
+function render(){
+$('score').textContent='✦ '+(i+Number(done))+' / 8'
+$('task').textContent=done?(i===7?'Le grimoire est enchanté !':'Sortilège réussi !'):'Mets la phrase à la forme '+(neg?'négative.':'affirmative.')
+$('go').textContent=done?(i===7?'Rejouer':'Page suivante ›'):'✧ Vérifier'
+for(let x of ['help','clear'])$(x).hidden=done
+$('stones').innerHTML=neg&&!done?['ne','n’','pas'].map(w=>'<button class="'+(sel===w?'on':'')+'">'+w+'</button>').join(''):''
+for(let b of $('stones').children)b.onclick=()=>{sel=b.textContent;render();say('Place « '+sel+' » dans la phrase.')}
+let l=$('line');l.replaceChildren()
+if(done){l.innerHTML='<b>'+sentence()+'</b>';return}
+for(let j=0;j<=words.length;j++){
+if(slots[j]||neg){let b=document.createElement('button');b.textContent=slots[j]||'+';b.className=slots[j]?'stone':'slot';b.ariaLabel=slots[j]?'Retirer '+slots[j]:'Placer '+(words[j]?'avant '+words[j]:'à la fin');b.onclick=()=>{if(slots[j])delete slots[j];else if(sel){for(let z in slots)if(slots[z]===sel||sel!=='pas'&&slots[z]!=='pas')delete slots[z];slots[j]=sel;sel=''}else return say('Choisis d’abord ne, n’ ou pas.');render();say('Touche un mot bleu pour le retirer.')} ;l.append(b)}
+if(words[j]){if(slots[j]==='n’')l.lastChild.style.marginRight='-5px';let el=document.createElement(hint&&j===v?'mark':'span');el.textContent=k===7&&j===v+1&&slots[j]==='pas'?'de':words[j];l.append(el)}
+}}
+$('go').onclick=()=>{if(done){if(i===7)begin();else{i++;load()}return}
+if(neg?slots[v]!==n||slots[v+1]!=='pas':Object.keys(slots).length){errors++;hint=errors>1;render();say(!neg?'Retire encore un mot de la négation.':slots[v]&&slots[v]!==n&&slots[v]!=='pas'?'Devant « '+words[v]+' », utilise « '+n+' ».':'Entoure le verbe avec '+n+' et pas.');return}
+if(!errors)first++;done=true;scene(!neg);start=performance.now();render();say(i===7?'8 sorts réussis, dont '+first+' du premier coup !':'Observe ce qui a changé.');chime()}
+$('reset').onclick=$('mode').onchange=begin;$('clear').onclick=resetLine;$('help').onclick=()=>{hint=true;render();say('Le verbe est « '+words[v]+' ». '+(neg?'Place '+n+' avant et pas après.':'Enlève '+n+' et pas.'))}
+$('hear').onclick=()=>{if(!window.speechSynthesis)return say('Lecture vocale indisponible.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sentence());u.lang='fr-FR';u.rate=.83;speechSynthesis.speak(u)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{say('Ouvre le jeu dans un navigateur pour le plein écran.')}} 
+function chime(){try{ctx??=new AudioContext();[523,659,784,1047].forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.09;o.frequency.value=f;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.start(t);o.stop(t+.71)})}catch{}}
+</script>
+<script>
+let c=document.querySelector('canvas').getContext('2d')
+function frame(t){c.clearRect(0,0,900,450);c.save();c.fillStyle='#ffec97';c.shadowColor='#ffad20';c.shadowBlur=9
+let d=(t-start)/1100
+if(done&&d<1){c.globalAlpha=(1-d)**2;c.fillRect(0,0,900,450);c.globalAlpha=1-d;for(let j=0;j<90;j++){let r=d*620*(.4+j%9/10);c.font='28px serif';c.fillText('✦',450+r*Math.cos(j*7),225+r*Math.sin(j*7))}}
+c.globalAlpha=1
+if(active)for(let j=0;j<60;j++){let p=(t/1700+j*.371)%1,x=Math.sin(j*242),y=Math.cos(j*91);c.globalAlpha=Math.sin(p*Math.PI);c.font='bold '+(18+p*26)+'px Georgia'
+switch(k){
+case 0:if(j<3)c.fillText('z',540+90*p,210-160*p);break
+case 1:case 3:if(j<15)c.fillStyle=k===3?'orange':'#ffce61',c.fillRect((k===3?490:405)+x*p*58,(k===3?336:362)+62*p*p,5,4);break
+case 2:if(j<8)c.fillText('﹏',420+340*x,220-150*p);break
+case 4:if(j<3){c.beginPath();c.strokeStyle='#ffedb7';c.lineWidth=2;c.ellipse(510,381,12+p*132,2+14*p,0,0,7);c.stroke()}break
+case 5:if(j<4)c.fillText('♫',540+p*190,222-p*170+25*y);break
+case 6:if(j<5)c.fillText('✧',360+90*x,249+54*y);break
+case 7:c.fillStyle=j%2?'#ff8e27':'#ffff9a';c.fillRect(360-370*p,162+95*p*y-60*p*p,12,4)
+}}
+c.restore();requestAnimationFrame(frame)}
+begin();requestAnimationFrame(frame)
+</script></html>

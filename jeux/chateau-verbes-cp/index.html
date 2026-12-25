@@ -1,0 +1,147 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#21111b;color:#fff4d8;text-align:center;font:bold clamp(15px,2.25vmin,30px) 'Trebuchet MS',Arial,sans-serif;--gem:#8a43da;--ink:#290e44;--light:#e4c4ff}
+body[data-v="1"]{--gem:#c45913;--ink:#3b1006;--light:#ffe6a1}body[data-v="2"]{--gem:#007889;--ink:#022630;--light:#acfaff}
+#vista,#motes{position:fixed;inset:0;pointer-events:none;overflow:hidden}#vista{background:center/cover;z-index:-3}#vista:after{content:'';position:absolute;inset:0;background:linear-gradient(#13081055,transparent 30%,transparent 65%,#0d0309bc)}
+#motes{z-index:-1}i{position:absolute;background:#fff9b8;width:4px;height:4px;box-shadow:0 0 9px 3px #ffd75e;border-radius:50%;animation:rise 7s linear infinite}
+@keyframes rise{0%{translate:0 0;opacity:0}25%,70%{opacity:.9}100%{translate:5vw -43vh;opacity:0}}
+header,nav,.row,main,footer{display:flex;align-items:center;justify-content:center;gap:1vmin}
+header{background:linear-gradient(#170f13f7,#261219d4);border-bottom:2px solid #daac58;justify-content:space-between;padding:1.55vmin 2.4vw;box-shadow:0 4px 24px #15060c80}
+h1,h2,h3{font-family:Georgia,serif;color:#ffdf91;text-shadow:0 2px 3px #250c00;margin:0}h1{font-size:clamp(20px,3.8vmin,50px);font-weight:500}h2{font-size:1.7em}button,select,input{font:inherit;color:inherit;background:#291823;border:1px solid #e8ba69;border-radius:10px;padding:.56em .8em;touch-action:manipulation;cursor:pointer}button{transition:scale .16s,filter .16s}button:hover{filter:brightness(1.23);scale:1.035}button:active{scale:.95}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff3a7;outline-offset:3px}nav button{min-width:2.5em;padding:.54em}select{max-width:27vw}
+main{width:100%;min-height:79svh;padding:3vh 4vw;justify-content:space-between}aside{width:35vw;align-self:stretch;display:flex;justify-content:end;align-items:center;flex-direction:column;position:relative}
+#dragon{border:0;background:transparent;padding:0;width:min(36vw,51vh);position:relative;filter:drop-shadow(0 10px 6px #16070490);transform-origin:center bottom}
+#dragon img{display:block;width:100%;animation:breathe 3s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes breathe{to{transform:scale(1.012,1.04) rotate(-1.5deg)}}#room{margin-top:-.6em;position:relative;padding:.45em 1.4em;background:linear-gradient(90deg,transparent,#160b18ed 12% 88%,transparent);font:normal 3.6vmin Georgia;color:#ffe0a2;text-shadow:0 2px 3px black}
+section,dialog{position:relative;border:2px solid #f6d48f;border-radius:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 88%,transparent),#130d17f2 78%);box-shadow:inset 0 0 0 5px #251015,inset 0 0 0 6px #b07f45,0 13px 40px #100609a1;color:#fff5da;padding:3.6vmin 2.7vw;backdrop-filter:blur(5px)}
+section{width:54vw;display:grid;gap:2vmin;min-width:0}section:before,section:after{content:'✦';position:absolute;top:-.66em;left:calc(50% - .5em);font-size:2em;color:#ffdc73;text-shadow:0 0 8px #f69327}section:after{top:auto;bottom:-.61em}
+.stats{justify-content:space-between;color:#ffda8b;font-size:.95em}#verb{font:700 clamp(30px,5.6vmin,74px) Georgia;letter-spacing:.045em;text-transform:uppercase}small{display:block;color:var(--light);text-transform:uppercase;letter-spacing:.2em;font-size:.74em;margin-bottom:.6em}
+#sentence{font:600 clamp(21px,3.85vmin,56px)/1.55 Georgia;overflow-wrap:anywhere}
+#blank,#entry{font:bold 1em 'Trebuchet MS',Arial;display:inline-block;width:4.7em;text-align:center;color:#fff1b0;background:#110917a1;border:0;border-bottom:2px solid #ffe4a0;border-radius:7px;padding:.12em .08em;vertical-align:baseline}
+#entry{cursor:text}#entry::placeholder{color:#f7dcb6}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65vmin 1vw}
+.jewel{position:relative;isolation:isolate;border:0;border-radius:0;padding:.66em .1em;background:linear-gradient(150deg,#fff1bc,#a36b1c 32%,#ffea9b 55%,#a56d25 79%,#ffdf92);font-size:clamp(19px,3.3vmin,44px);text-shadow:0 2px 4px #160413;color:white;clip-path:polygon(10% 0,90% 0,100% 28%,100% 72%,90% 100%,10% 100%,0 72%,0 28%)}
+.jewel:before,.jewel:after{position:absolute;content:'';inset:3px;clip-path:inherit;z-index:-1;background:conic-gradient(from 68deg,var(--light),var(--gem) 12%,var(--ink) 14% 33%,var(--gem) 35% 48%,var(--light) 50%,var(--gem) 60%,var(--light) 66%,var(--gem) 70% 98%,var(--light))}.jewel:after{inset:14% 7%;background:linear-gradient(170deg,#ffffff52,transparent 34%),radial-gradient(ellipse at bottom,var(--gem),var(--ink) 90%)}.jewel:focus-visible{filter:brightness(1.6)}
+#message{min-height:1.3em;color:var(--light);line-height:1.3}#message.good{color:#b9ff9e}#message.bad{color:#ffb6a0}
+footer{gap:1.8vw;padding:0 0 2vh}footer button{font:700 1.15em Georgia;padding:.65em 1.4em;background:#21101de8;box-shadow:0 3px 14px #130a14}
+.gold,footer .here{background:linear-gradient(#fff0ac,#ebb352 70%,#cb8629);color:#3f1e0a;box-shadow:inset 0 1px 3px #fff5c3,0 3px 10px #16071188}
+#keyboard{display:grid;gap:.45vmin}#keyboard .row{gap:.36vw}#keyboard button{font-size:1.1em;background:linear-gradient(var(--gem),var(--ink));width:9%;padding:.4em 0;border-radius:7px}#keyboard .gold{width:32%;background:#ffcf74}
+dialog{max-width:min(93vw,680px);max-height:91svh;line-height:1.5}dialog::backdrop{background:#0b0211a8}#detail{margin:1em auto}#detail div{text-align:left;padding:.3em;border-bottom:1px solid #deb87966}
+#timer{font-variant-numeric:tabular-nums;color:#ffefb0}#timer.urgent{color:#ff998b}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:11/10),(max-width:780px){
+header{flex-wrap:wrap;justify-content:center}h1{width:100%;font-size:clamp(19px,5vw,36px)}nav{width:100%}select{max-width:49vw;min-width:0}nav button{min-width:2.1em;padding:.52em .4em}
+main{flex-direction:column;padding:1.5vh 0;min-height:auto;gap:2vh}aside{flex-direction:row;width:96vw;align-self:center;justify-content:center}#dragon{width:min(20vh,32vw)}#room{font-size:clamp(18px,4.7vw,34px);padding:.5em 1.2em;margin:0}section{width:95vw;padding:24px 4vw;gap:1.6vh}
+#keyboard button{height:max(40px,6vh)}#keyboard .row{gap:.65vw}#choices{gap:10px}footer{flex-wrap:wrap}footer button{font-size:1em;padding:.6em .8em}#sentence{font-size:clamp(21px,5.5vw,35px)}
+}
+@media(max-height:520px) and (orientation:landscape){header{flex-wrap:nowrap;padding:4px}h1{font-size:18px;width:auto}nav{width:auto}main{flex-direction:row;padding:12px 2vw}aside{width:29vw;flex-direction:column}#dragon{width:25vw}#room{font-size:18px}section{width:65vw;padding:14px 2vw;gap:6px}#keyboard button{height:31px;padding:0}#verb{font-size:23px}#sentence{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="vista"></div><div id="motes"></div>
+<header><h1>Le château des verbes enchantés</h1><nav><select id="level" aria-label="Niveau"><option>Une salle</option><option>Dans le désordre</option><option>Les trois salles</option></select><button id="restart" title="Recommencer">↻</button><button id="help" title="Règles">?</button><button id="sound" title="Son">🔊</button><button id="full" title="Plein écran">⛶</button></nav></header>
+<main><aside><button id="dragon" aria-label="Réveiller le dragon"><img alt="" src="/jeux/mission-conjugaison-etre-avoir-aller/dragon.webp"></button><div id="room"></div></aside>
+<section><div class="row stats"><span id="counter"></span><span id="timer"></span><span id="score"></span></div>
+<div><small>Le verbe d’action</small><h2 id="verb"></h2></div>
+<div id="sentence"><span id="prefix"></span><span id="blank" style="font:inherit;color:inherit;background:none;border:none;box-shadow:none;padding:0;min-width:0">…</span><input id="entry" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" maxlength="12" placeholder="…" aria-label="Verbe conjugué"><span id="suffix"></span></div>
+<div id="choices"></div><div id="keyboard"></div>
+<div id="message" aria-live="polite"></div></section></main>
+<footer></footer>
+<dialog id="dialog"><h2 id="heading"></h2><div id="detail"></div><button id="go" class="gold">Jouer</button></dialog>
+<script>
+const $=id=>document.getElementById(id),verbs=['Au jardin','Au palais','Les aventures'],rooms=['La salle des miroirs','La salle du trésor','Le pont-levis'],forms=[["dort", "picore", "court", "saute", "rit", "mange"], ["chante", "danse", "vole", "marche", "galope", "grimpe"], ["souffle", "nage", "joue", "rame", "lit", "dessine"]],stories=[["Le chat|", "La poule|", "Le chien|", "La fille|", "Le bébé|", "Le lapin|"], ["La reine|", "Le roi|", "La fée|", "Le prince|", "Le cheval|", "La souris|"], ["Le dragon|", "La tortue|", "Le singe|", "Le pirate|", "La dame|", "Le garçon|"]]
+const pics=['/jeux/mission-conjugaison-etre-avoir-aller/0.webp','/jeux/mission-conjugaison-etre-avoir-aller/1.webp','/jeux/mission-conjugaison-etre-avoir-aller/2.webp'].map(x=>{let img=new Image;img.src=x;return img}),fx=['/jeux/mission-conjugaison-etre-avoir-aller/0.mp3','/jeux/mission-conjugaison-etre-avoir-aller/1.mp3','/jeux/mission-conjugaison-etre-avoir-aller/2.mp3','/jeux/mission-conjugaison-etre-avoir-aller/3.mp3'].map(x=>new Audio(x))
+let enabled=true,active=false,lev=1,selected=0,deck,index,q,first,errors,miss,locked,delay,clock,end,counts,finished
+fx[3].loop=true
+function sound(n){if(!enabled||!active||document.hidden)return;let a=fx[n];a.volume=[.42,.27,.39,.45][n];if(n!==3)a.currentTime=0;a.play().catch(()=>{})}
+function activate(){if(!active){active=true;sound(3)}}
+document.addEventListener('pointerdown',activate);document.addEventListener('keydown',activate)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fx.forEach(a=>a.pause());else{sound(3);if(clock)tick()}})
+$('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'🔊':'🔇';if(!enabled)fx.forEach(a=>a.pause());else sound(3)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Utilise le plein écran du navigateur.')}}
+function shuffle(a){for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function message(t,c=''){$('message').className=c;$('message').textContent=t}
+function dialog(title,html,btn,fn){if($('dialog').open)$('dialog').close();$('heading').textContent=title;$('detail').innerHTML=html;$('go').textContent=btn;$('go').onclick=()=>{$('dialog').close();fn()};$('dialog').showModal()}
+$('dialog').oncancel=e=>e.preventDefault()
+$('help').onclick=()=>dialog('Les secrets du château','Lis la phrase. Touche le mot qui dit ce que fait le personnage. Six bonnes réponses ouvrent une salle.','Continuer',()=>{})
+for(let j=0;j<39;j++){let star=document.createElement('i');star.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*115+'%;animation-delay:-'+Math.random()*7+'s';$('motes').append(star)}
+function magic(big=false){
+ let dragon=$('dragon'),r=dragon.getBoundingClientRect()
+ if(big){for(let j=0;j<32;j++){
+ let flame=document.createElement('span');flame.style.cssText='position:fixed;pointer-events:none;left:'+(r.left+.725*r.width)+'px;top:'+(r.top+.226*r.height)+'px;width:3.5vmin;height:2.4vmin;border-radius:50%;background:radial-gradient(ellipse,#fffcd7,#ffcb37 35%,#fa4e0088 60%,transparent 72%);mix-blend-mode:screen;z-index:3;opacity:0'
+ document.body.append(flame);flame.animate([{transform:'scale(.3)',opacity:.98},{transform:'translate(8vmin,-2vmin) scale(1.6)',opacity:.87},{transform:'translate('+ (14+Math.random()*5)+'vmin,'+(-3-Math.random()*8)+'vmin) scale(2)',opacity:0}],{duration:490,delay:j*14}).onfinish=()=>flame.remove()
+ }}
+ dragon.animate([{transform:'none'},{transform:'translateY(-5%) rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'none'}],{duration:big?1000:650})
+ for(let i=0;i<(big?35:18);i++){let el=document.createElement('b');el.style.cssText='position:fixed;pointer-events:none;z-index:5;left:'+(r.left+.71*r.width)+'px;top:'+(r.top+.21*r.height)+'px;color:#ffe263;text-shadow:0 0 7px orange;font-size:'+(.7+Math.random())+'em';el.textContent=['✦','♦','✧'][q.v];document.body.append(el)
+ let dx=(.12+Math.random()*.22)*innerWidth,dy=(Math.random()-.5)*140
+ el.animate([{transform:'scale(.1)'},{transform:'translate('+dx*.45+'px,'+(dy-32)+'px)',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.3)',opacity:0}],{duration:520+Math.random()*360,delay:i*8,fill:'both'}).onfinish=()=>el.remove()}
+}
+$('dragon').onclick=()=>{sound(0);magic(true)}
+function footer(){
+ let f=document.querySelector('footer');f.replaceChildren()
+ verbs.forEach((v,j)=>{let b=document.createElement('button');b.textContent=['Jardin','Palais','Aventures'][j]+(lev>2?'  '+counts[j]+'/6':'');if(j===q.v)b.className='here';if(lev<=2)b.onclick=()=>{selected=j;start()};else{b.disabled=true;b.style.cursor='default'}f.append(b)})
+}
+function start(){
+ clearTimeout(delay);clearInterval(clock);clock=null;finished=false;end=0;locked=false;lev=$('level').selectedIndex+1;counts=[0,0,0];index=first=0;errors=[]
+ deck=forms.flatMap((list,v)=>list.map((word,n)=>({word,n,v}))).filter(x=>lev>2||x.v===selected)
+ if(lev>1)shuffle(deck)
+ $('timer').textContent='';$('timer').className=''
+ if(lev===6){locked=true;dialog('Le défi du dragon','18 verbes à conjuguer en 3 minutes.<br>Écris les réponses sans aide.','Lancer le défi',()=>{end=Date.now()+180000;clock=setInterval(tick,200);show();tick()})}else show()
+}
+function tick(){if(!end||finished)return;let t=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('timer').className=t<=30?'urgent':'';if(!t)finish()}
+function show(){
+ q=deck[index];miss=false;locked=false;let {v,n}=q
+ if(document.body.dataset.v!==String(v)){$('vista').style.backgroundImage='url('+pics[v].src+')';$('vista').animate([{opacity:.55},{opacity:1}],{duration:540});document.body.dataset.v=v}
+ $('counter').textContent='Question '+(index+1)+' / '+deck.length;$('score').textContent='♦ '+index+' / '+deck.length
+ $('verb').textContent=verbs[v];$('room').textContent=rooms[v];footer()
+ const [subject]=stories[v][n].split('|')
+ $('prefix').textContent=subject+' ';$('suffix').textContent='.'
+ $('blank').hidden=false;$('choices').hidden=false;$('entry').hidden=$('keyboard').hidden=true;$('blank').textContent=q.word;$('entry').value=''
+ $('choices').replaceChildren()
+ shuffle([...subject.split(' '),q.word]).forEach(w=>{let b=document.createElement('button');b.textContent=w;b.className='jewel';b.onclick=()=>check(w);$('choices').append(b)})
+ message(lev<5?'Quel mot indique ce que fait le personnage ?':'Écris le verbe puis valide.')
+}
+function check(value){
+ if(locked||finished||$('dialog').open)return
+ if(end&&Date.now()>=end)return finish()
+ let a=value.trim().normalize('NFC').toLowerCase()
+ if(!a)return message('Écris ta réponse.','bad')
+ if(a!==q.word){
+ if(!miss)errors.push({...q,typed:a});miss=true
+ message(lev!==6&&a==='etes'&&q.word==='êtes'?'Il manque un accent circonflexe.':'Essaie encore !','bad')
+ if(lev>=5){$('entry').value=''}
+ $('sentence').animate([{translate:'-4px'},{translate:'4px'},{translate:'0px'}],{duration:200});return}
+ locked=true;if(!miss)first++;counts[q.v]++;footer();$('blank').textContent=q.word;$('entry').readOnly=true
+ $('score').textContent='♦ '+(index+1)+' / '+deck.length
+ let unlock=counts[q.v]===6;message(unlock?'Bravo ! Salle déverrouillée !':'Bravo ! Une pierre de plus !','good')
+ magic(unlock);sound(unlock?1:2);index++
+ if(index===deck.length){clearInterval(clock);clock=null;end=0}
+ delay=setTimeout(()=>{if(index===deck.length)finish();else show()},lev===6?520:1150)
+}
+function safe(t){let el=document.createElement('span');el.textContent=t;return el.innerHTML}
+function finish(){
+ if(finished)return;finished=locked=true;clearInterval(clock);clearTimeout(delay);clock=null;end=0
+ let complete=index===deck.length
+ if(complete)sound(0)
+ let text=(complete?'<img src="/jeux/mission-conjugaison-etre-avoir-aller/treasure.webp" style="width:16vh;animation:breathe 1s infinite alternate" alt="Trésor">':'')+'<p>'+index+' réponses réussies sur '+deck.length+'<br>'+first+' du premier coup</p>'
+ if(errors.length)text+='<h3>À revoir</h3>'+errors.map(x=>'<div>'+verbs[x.v]+' · '+stories[x.v][x.n].replace('|',(' ')+'<strong style="color:#ffdc76">'+x.word+'</strong> ')+' <small style="letter-spacing:0;text-transform:none">Premier essai · '+safe(x.typed)+'</small></div>').join('')
+ if(!complete)text+='<p>'+ (deck.length-index)+' réponses restent à trouver.</p>'
+ dialog(complete?'Trésor retrouvé !':'Temps écoulé',text,'Rejouer',start)
+}
+function type(k){
+ if(locked||lev<5)return
+ let e=$('entry');if(k==='Valider')return check(e.value)
+ if(k==='⌫')e.value=e.value.slice(0,-1);else if(e.value.length<12)e.value+=k
+ e.setSelectionRange(e.value.length,e.value.length)
+}
+for(let keys of ['azertyuiop','qsdfghjklm','wxcvbnêéèà',['ù','ç','â','î','ô','⌫','Valider']]){
+ let row=document.createElement('div');row.className='row'
+ for(let k of keys){let b=document.createElement('button');b.textContent=k;if(k==='Valider')b.className='gold';b.onclick=()=>type(k);row.append(b)}
+ $('keyboard').append(row)
+}
+document.addEventListener('keydown',e=>{
+ if(lev<5||locked||$('dialog').open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Enter'&&e.target.tagName!=='SELECT'){e.preventDefault();type('Valider');return}
+ if(e.target===$('entry'))return
+ if(e.key==='Backspace'||/^[a-zÀ-ÿ]$/i.test(e.key)){e.preventDefault();type(e.key==='Backspace'?'⌫':e.key.toLowerCase())}
+})
+$('level').onchange=()=>{$('level').blur();start()};$('restart').onclick=start;start()
+</script></html>

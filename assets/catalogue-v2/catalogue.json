@@ -1,5 +1,495 @@
 [
   {
+    "id": "marche-fort-de-france-cp",
+    "slug": "marche-fort-de-france-cp",
+    "title": "Le marché de Fort-de-France",
+    "url": "/jeux/marche-fort-de-france-cp/",
+    "path": "/fiches/marche-fort-de-france-cp/",
+    "ficheUrl": "/fiches/marche-fort-de-france-cp/",
+    "description": "Assemble une phrase avec deux produits du marché. Écoute les mots et relis ta phrase.",
+    "short": "Assemble une phrase avec deux produits du marché. Écoute les mots et relis ta phrase.",
+    "objective": "Composer une phrase et la terminer par un point",
+    "skill": "marche-fort-de-france-cp",
+    "skillName": "Composer une phrase et la terminer par un point",
+    "category": "production-ecrits",
+    "group": "ecriture",
+    "groupName": "Production d’écrits",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Français",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/marche-fort-de-france-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/marche-fort-de-france-cp.webp",
+    "imageAlt": "Le marché de Fort-de-France au CP, partie en cours",
+    "pdfUrl": "/pdf/marche-fort-de-france-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/marche-fort-de-france-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "train-des-dizaines-cp",
+    "slug": "train-des-dizaines-cp",
+    "title": "Le train des dizaines",
+    "url": "/jeux/train-des-dizaines-cp/",
+    "path": "/fiches/train-des-dizaines-cp/",
+    "ficheUrl": "/fiches/train-des-dizaines-cp/",
+    "description": "Complète le wagon jusqu’à 10 puis franchis les dizaines avec les voyageurs.",
+    "short": "Complète le wagon jusqu’à 10 puis franchis les dizaines avec les voyageurs.",
+    "objective": "Décomposer une addition pour passer la dizaine",
+    "skill": "train-des-dizaines-cp",
+    "skillName": "Décomposer une addition pour passer la dizaine",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/train-des-dizaines-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/train-des-dizaines-cp.webp",
+    "imageAlt": "Le train des dizaines au CP, partie en cours",
+    "pdfUrl": "/pdf/train-des-dizaines-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/train-des-dizaines-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "chocolaterie-extraordinaire-cp",
+    "slug": "chocolaterie-extraordinaire-cp",
+    "title": "La chocolaterie extraordinaire",
+    "url": "/jeux/chocolaterie-extraordinaire-cp/",
+    "path": "/fiches/chocolaterie-extraordinaire-cp/",
+    "ficheUrl": "/fiches/chocolaterie-extraordinaire-cp/",
+    "description": "Ajoute ou retire 9 en manipulant une barre de dix et un carré.",
+    "short": "Ajoute ou retire 9 en manipulant une barre de dix et un carré.",
+    "objective": "Calculer avec 9 en passant par 10",
+    "skill": "chocolaterie-extraordinaire-cp",
+    "skillName": "Calculer avec 9 en passant par 10",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/chocolaterie-extraordinaire-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chocolaterie-extraordinaire-cp.webp",
+    "imageAlt": "La chocolaterie extraordinaire au CP, partie en cours",
+    "pdfUrl": "/pdf/chocolaterie-extraordinaire-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/chocolaterie-extraordinaire-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "atelier-leonard-cp",
+    "slug": "atelier-leonard-cp",
+    "title": "L’atelier de Léonard de Vinci",
+    "url": "/jeux/atelier-leonard-cp/",
+    "path": "/fiches/atelier-leonard-cp/",
+    "ficheUrl": "/fiches/atelier-leonard-cp/",
+    "description": "Fais tourner le solide en bois et retrouve son nom.",
+    "short": "Fais tourner le solide en bois et retrouve son nom.",
+    "objective": "Reconnaître et nommer les solides",
+    "skill": "atelier-leonard-cp",
+    "skillName": "Reconnaître et nommer les solides",
+    "category": "geometrie",
+    "group": "geometrie",
+    "groupName": "Géométrie",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/atelier-leonard-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/atelier-leonard-cp.webp",
+    "imageAlt": "L’atelier de Léonard de Vinci au CP, partie en cours",
+    "pdfUrl": "/pdf/atelier-leonard-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/atelier-leonard-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "mine-aux-diamants-cp",
+    "slug": "mine-aux-diamants-cp",
+    "title": "La mine aux diamants",
+    "url": "/jeux/mine-aux-diamants-cp/",
+    "path": "/fiches/mine-aux-diamants-cp/",
+    "ficheUrl": "/fiches/mine-aux-diamants-cp/",
+    "description": "Aligne deux nombres et leur somme. Commence par les compléments à 10.",
+    "short": "Aligne deux nombres et leur somme. Commence par les compléments à 10.",
+    "objective": "Trouver des compléments à 10 et des sommes",
+    "skill": "mine-aux-diamants-cp",
+    "skillName": "Trouver des compléments à 10 et des sommes",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/mine-aux-diamants-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/mine-aux-diamants-cp.webp",
+    "imageAlt": "La mine aux diamants au CP, partie en cours",
+    "pdfUrl": "/pdf/mine-aux-diamants-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/mine-aux-diamants-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "machine-extraordinaire-cp",
+    "slug": "machine-extraordinaire-cp",
+    "title": "La machine extraordinaire",
+    "url": "/jeux/machine-extraordinaire-cp/",
+    "path": "/fiches/machine-extraordinaire-cp/",
+    "ficheUrl": "/fiches/machine-extraordinaire-cp/",
+    "description": "Atteins une cible jusqu’à 20 en combinant trois disques en deux calculs.",
+    "short": "Atteins une cible jusqu’à 20 en combinant trois disques en deux calculs.",
+    "objective": "Combiner deux opérations",
+    "skill": "machine-extraordinaire-cp",
+    "skillName": "Combiner deux opérations",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/machine-extraordinaire-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/machine-extraordinaire-cp.webp",
+    "imageAlt": "La machine extraordinaire au CP, partie en cours",
+    "pdfUrl": "/pdf/machine-extraordinaire-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/machine-extraordinaire-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "chateau-verbes-cp",
+    "slug": "chateau-verbes-cp",
+    "title": "Le château des verbes enchantés",
+    "url": "/jeux/chateau-verbes-cp/",
+    "path": "/fiches/chateau-verbes-cp/",
+    "ficheUrl": "/fiches/chateau-verbes-cp/",
+    "description": "Repère le mot qui indique une action pour ouvrir les salles du château.",
+    "short": "Repère le mot qui indique une action pour ouvrir les salles du château.",
+    "objective": "Identifier le verbe dans une phrase",
+    "skill": "chateau-verbes-cp",
+    "skillName": "Identifier le verbe dans une phrase",
+    "category": "conjugaison",
+    "group": "conjugaison",
+    "groupName": "Conjugaison",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Français",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/chateau-verbes-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chateau-verbes-cp.webp",
+    "imageAlt": "Le château des verbes enchantés au CP, partie en cours",
+    "pdfUrl": "/pdf/chateau-verbes-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/chateau-verbes-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "grimoire-magicien-cp",
+    "slug": "grimoire-magicien-cp",
+    "title": "Le grimoire du magicien",
+    "url": "/jeux/grimoire-magicien-cp/",
+    "path": "/fiches/grimoire-magicien-cp/",
+    "ficheUrl": "/fiches/grimoire-magicien-cp/",
+    "description": "Transforme des phrases simples avec ne ou n’ et pas.",
+    "short": "Transforme des phrases simples avec ne ou n’ et pas.",
+    "objective": "Passer de la forme affirmative à la forme négative",
+    "skill": "grimoire-magicien-cp",
+    "skillName": "Passer de la forme affirmative à la forme négative",
+    "category": "grammaire",
+    "group": "grammaire",
+    "groupName": "Grammaire",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Français",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/grimoire-magicien-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/grimoire-magicien-cp.webp",
+    "imageAlt": "Le grimoire du magicien au CP, partie en cours",
+    "pdfUrl": "/pdf/grimoire-magicien-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/grimoire-magicien-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "station-hexagone-cp",
+    "slug": "station-hexagone-cp",
+    "title": "Station Hexagone",
+    "url": "/jeux/station-hexagone-cp/",
+    "path": "/fiches/station-hexagone-cp/",
+    "ficheUrl": "/fiches/station-hexagone-cp/",
+    "description": "Reconnais le masculin, le féminin, le singulier et le pluriel.",
+    "short": "Reconnais le masculin, le féminin, le singulier et le pluriel.",
+    "objective": "Identifier le genre et le nombre du nom",
+    "skill": "station-hexagone-cp",
+    "skillName": "Identifier le genre et le nombre du nom",
+    "category": "grammaire",
+    "group": "grammaire",
+    "groupName": "Grammaire",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Français",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/station-hexagone-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/station-hexagone-cp.webp",
+    "imageAlt": "Station Hexagone au CP, partie en cours",
+    "pdfUrl": "/pdf/station-hexagone-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/station-hexagone-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "chronomaths-enchantes-cp",
+    "slug": "chronomaths-enchantes-cp",
+    "title": "Chronomaths enchantés",
+    "url": "/jeux/chronomaths-enchantes-cp/",
+    "path": "/fiches/chronomaths-enchantes-cp/",
+    "ficheUrl": "/fiches/chronomaths-enchantes-cp/",
+    "description": "Explore le royaume avec 20 séries de 15 calculs progressifs.",
+    "short": "Explore le royaume avec 20 séries de 15 calculs progressifs.",
+    "objective": "Mémoriser les faits numériques",
+    "skill": "chronomaths-enchantes-cp",
+    "skillName": "Mémoriser les faits numériques",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/chronomaths-enchantes-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/chronomaths-enchantes-cp.webp",
+    "imageAlt": "Chronomaths enchantés au CP, partie en cours",
+    "pdfUrl": "/pdf/chronomaths-enchantes-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/chronomaths-enchantes-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "tour-yoles-rondes-cp",
+    "slug": "tour-yoles-rondes-cp",
+    "title": "Le tour des yoles rondes",
+    "url": "/jeux/tour-yoles-rondes-cp/",
+    "path": "/fiches/tour-yoles-rondes-cp/",
+    "ficheUrl": "/fiches/tour-yoles-rondes-cp/",
+    "description": "Choisis la bouée qui complète à 20, puis à 100 avec des dizaines entières.",
+    "short": "Choisis la bouée qui complète à 20, puis à 100 avec des dizaines entières.",
+    "objective": "Trouver des compléments à 20 et à 100",
+    "skill": "tour-yoles-rondes-cp",
+    "skillName": "Trouver des compléments à 20 et à 100",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/tour-yoles-rondes-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/tour-yoles-rondes-cp.webp",
+    "imageAlt": "Le tour des yoles rondes au CP, partie en cours",
+    "pdfUrl": "/pdf/tour-yoles-rondes-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/tour-yoles-rondes-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "naissance-tortues-cp",
+    "slug": "naissance-tortues-cp",
+    "title": "La naissance des tortues en Martinique",
+    "url": "/jeux/naissance-tortues-cp/",
+    "path": "/fiches/naissance-tortues-cp/",
+    "ficheUrl": "/fiches/naissance-tortues-cp/",
+    "description": "Aide la tortue à rejoindre la mer en complétant à 10 ou à 20.",
+    "short": "Aide la tortue à rejoindre la mer en complétant à 10 ou à 20.",
+    "objective": "Trouver des compléments à 10 et à 20",
+    "skill": "naissance-tortues-cp",
+    "skillName": "Trouver des compléments à 10 et à 20",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/naissance-tortues-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/naissance-tortues-cp.webp",
+    "imageAlt": "La naissance des tortues en Martinique au CP, partie en cours",
+    "pdfUrl": "/pdf/naissance-tortues-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/naissance-tortues-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "tresor-des-pirates-cp",
+    "slug": "tresor-des-pirates-cp",
+    "title": "Le trésor des pirates",
+    "url": "/jeux/tresor-des-pirates-cp/",
+    "path": "/fiches/tresor-des-pirates-cp/",
+    "ficheUrl": "/fiches/tresor-des-pirates-cp/",
+    "description": "Pose des additions à deux chiffres et échange dix pièces contre une dizaine.",
+    "short": "Pose des additions à deux chiffres et échange dix pièces contre une dizaine.",
+    "objective": "Effectuer une addition posée avec échange",
+    "skill": "tresor-des-pirates-cp",
+    "skillName": "Effectuer une addition posée avec échange",
+    "category": "calcul-pose",
+    "group": "pose",
+    "groupName": "Calcul posé",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/tresor-des-pirates-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/tresor-des-pirates-cp.webp",
+    "imageAlt": "Le trésor des pirates au CP, partie en cours",
+    "pdfUrl": "/pdf/tresor-des-pirates-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/tresor-des-pirates-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
+    "id": "poissons-des-nombres-cp",
+    "slug": "poissons-des-nombres-cp",
+    "title": "Les poissons des nombres",
+    "url": "/jeux/recif-poissons-cp/",
+    "path": "/fiches/poissons-des-nombres-cp/",
+    "ficheUrl": "/fiches/poissons-des-nombres-cp/",
+    "description": "Enchaîne de petites additions et soustractions jusqu’à 20 pour animer le récif.",
+    "short": "Enchaîne de petites additions et soustractions jusqu’à 20 pour animer le récif.",
+    "objective": "Enchaîner des calculs jusqu’à 20",
+    "skill": "poissons-des-nombres-cp",
+    "skillName": "Enchaîner des calculs jusqu’à 20",
+    "category": "calcul-mental",
+    "group": "mental",
+    "groupName": "Calcul mental",
+    "level": "CP",
+    "levels": [
+      "CP"
+    ],
+    "subject": "Mathématiques",
+    "weekly": false,
+    "new": true,
+    "playClicks": 0,
+    "thumb": "/assets/catalogue-v2/captures/poissons-des-nombres-cp.webp",
+    "screenshotUrl": "/assets/catalogue-v2/captures/poissons-des-nombres-cp.webp",
+    "imageAlt": "Les poissons des nombres au CP, partie en cours",
+    "pdfUrl": "/pdf/poissons-des-nombres-cp.pdf",
+    "pdfResources": [
+      {
+        "url": "/pdf/poissons-des-nombres-cp.pdf",
+        "label": "PDF",
+        "language": "fr"
+      }
+    ]
+  },
+  {
     "id": "marche-fort-de-france-ce1",
     "slug": "marche-fort-de-france-ce1",
     "title": "Le marché de Fort-de-France",

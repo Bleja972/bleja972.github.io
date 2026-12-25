@@ -1,0 +1,273 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#21160f;color:#ffedc5;font:16px system-ui;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140a0040,#190c0060),url(/assets/atelier-cm1/atelier.webp) center/cover;z-index:-1}
+header,nav,.row,.bar{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:10px 2vw;border-bottom:2px solid #bd8846;background:linear-gradient(#2c180eeb,#140b06ed);box-shadow:0 6px 26px #150802aa}
+h1,h2,p{margin:0}h1,h2{font: bold clamp(20px,2.2vw,36px) Georgia}small{font-size:11px;font-weight:800;letter-spacing:2px;color:#edc27a;text-transform:uppercase}
+button,select,input{font:inherit;touch-action:manipulation}button,select{cursor:pointer;border:1px solid #b78a50;border-radius:8px;color:#ffebbe;background:linear-gradient(#49301d,#281509);padding:11px 14px;font-weight:650;box-shadow:inset 0 1px #fff2,0 2px 4px #23100655}button:hover{filter:brightness(1.16)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}
+.gold,.on,button[aria-pressed=true]{color:#311804;background:linear-gradient(#ffe49e,#d99a41);border-color:#ffdc91}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr clamp(314px,30vw,475px);position:relative}
+#stage{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+nav,.bar{justify-content:center;padding:15px 3px;position:relative;z-index:2}nav select{max-width:72%;font:600 clamp(16px,1.5vw,25px) Georgia;text-align:center;background:#29180de8}nav button{font:24px Georgia;line-height:20px}
+#view{flex:1;min-height:0;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;position:relative;z-index:1}canvas:active{cursor:grabbing}
+#view:before{content:"";position:absolute;left:25%;right:25%;bottom:0;height:12%;background:radial-gradient(ellipse,#170900bd,transparent 70%);filter:blur(5px)}
+aside,dialog{background:radial-gradient(ellipse,#fff1cead,#daac6280),repeating-linear-gradient(15deg,#ad713206 0 1px,transparent 1px 4px),#f8dfa7;color:#41230d;border:5px ridge #bb8540;box-shadow:0 10px 34px #100800aa,inset 0 0 28px #85451055;border-radius:12px}
+aside{margin:auto 2vw auto 0;padding:clamp(12px,1.6vw,27px);max-height:96%;overflow:auto;position:relative}
+aside small,dialog small{color:#7b451c}aside h2{margin:6px 0 12px;font-size:clamp(24px,2vw,32px)}#modes{display:grid;gap:7px;margin:12px 0}
+#modes button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff2cf77;color:#402008;border:1px solid #a47745}
+#modes button.on{background:#452a18;color:#fff4d8;border-color:#281105}
+#modes span{margin-left:auto;font-size:20px}i{display:inline-block;width:17px;height:17px;box-shadow:0 1px 3px #371a0a88;border:1px solid #49220866;background:var(--c)}i.v{border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--c) 40%,#660712)}i.e{height:5px;transform:rotate(-30deg)}i.c{border-radius:50%}
+#task{font:bold 20px/1.25 Georgia;min-height:2.5em}#help{font-size:14px;line-height:1.4;margin:8px 0 14px}#msg{font-weight:650;font-size:15px;margin-top:8px;color:#733009}
+aside .row>*{flex:1}aside .row button{padding:10px 4px}#net{width:100%;margin-top:9px}#range{width:100%;accent-color:#7c4219}
+.bar{flex-wrap:wrap;font-size:14px}#gears{position:absolute;left:0;bottom:0;width:19%;pointer-events:none;filter:drop-shadow(3px 4px 4px #150900);opacity:.97}
+dialog{max-width:97vw;width:920px;max-height:96dvh;padding:20px}dialog::backdrop{background:#120c08a8;backdrop-filter:blur(4px)}dialog .row{justify-content:space-between;flex-wrap:wrap}table{width:100%;border-collapse:collapse;text-align:center;font-size:15px;margin:12px 0}th,td{border-bottom:1px solid #94612c88;padding:5px}th:first-child{text-align:left}input[type=text]{width:3ch;min-width:40px;padding:4px 0;border:1px solid #956430;border-radius:5px;background:#fff8df;text-align:center;font-weight:bold;color:#341a06}input.good{background:#b4e8ac}input.bad{background:#ffb69e}#summary{font-weight:bold}#ledger p{margin:10px 0}#ledger h2{font-size:24px}
+@media(max-height:680px),(max-width:880px){header{padding:5px 8px}header small{display:none}button,select{font-size:14px;padding:8px}nav,.bar{padding:6px 0;gap:5px}aside{padding:10px;margin-right:8px}#task{font-size:17px;min-height:0}#help{margin:5px 0;font-size:13px}#modes{gap:4px;margin:6px 0}#modes button{padding:5px 9px}aside h2{margin:2px 0;font-size:20px}main{grid-template-columns:1fr 285px}.bar button{font-size:12px}#gears{width:15%}}
+@media(max-width:700px) and (orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:1fr auto}header h1{font-size:16px}header .row{gap:4px}header button{font-size:12px;padding:8px 6px}aside{margin:0 5px 4px;max-height:44dvh;padding:9px}aside h2,aside small{display:none}#modes{display:flex;margin:0 0 6px;gap:4px}#modes button{flex:1;font-size:12px;gap:3px;padding:6px 3px;justify-content:center}#modes span{font-size:14px;margin:0}i{width:10px;height:10px}#task{font-size:16px}#help{font-size:12px}aside .row{display:inline-flex;width:52%;gap:3px}aside .row button,#net{font-size:12px;padding:9px 2px}#net{width:46%;margin:0}#msg{font-size:13px;margin:3px 0}.bar{gap:4px}#gears{width:22%;bottom:12%}dialog{padding:8px}table{font-size:11px;table-layout:fixed}td,th{padding:4px 1px;overflow-wrap:anywhere}th:first-child{width:23%}input[type=text]{min-width:30px;font-size:16px}thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg)}}
+[hidden]{display:none!important}
+#pad{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:8px 0;position:sticky;bottom:0;background:#f2d198;padding:5px;border-radius:8px}#pad button{padding:8px;min-width:40px}#table input.current{outline:3px solid #92510b}#table input{scroll-margin:100px} @media(max-width:600px){#pad button{min-width:13%;padding:5px}#ledger p{font-size:13px}#ledger h2{font-size:18px}}</style>
+<body><header><div><small>CP &nbsp; • &nbsp; Géométrie</small><h1><a style="color:inherit;text-decoration:none" href="/" aria-label="Accueil">⌂</a> L’atelier de Léonard de Vinci</h1></div><div class="row"><button id="ledgerBtn">Tableau <span id="score"></span></button><button id="sound" aria-label="Son" aria-pressed="true">♫</button><button id="full" aria-label="Plein écran">⛶</button></div></header>
+<main><section id="stage"><nav><button id="prev" aria-label="Précédent">❮</button><select id="pick" aria-label="Solide"></select><button id="next" aria-label="Suivant">❯</button></nav>
+<div id="view"><canvas id="scene" aria-label="Solide en bois à faire pivoter et à marquer"></canvas></div>
+<svg id="gears" viewBox="0 0 230 220"><defs><linearGradient id="brass" x2=".8" y2="1"><stop stop-color="#613315"/><stop offset=".28" stop-color="#ffdc84"/><stop offset=".48" stop-color="#a55e21"/><stop offset=".7" stop-color="#f0bd5a"/><stop offset="1" stop-color="#50250c"/></linearGradient></defs></svg>
+<div class="bar"><button id="spin">↻ Rotation</button><button id="xray">Transparence</button><button id="center">Recentrer</button></div></section>
+<aside><small id="folio"></small><h2 id="heading">Carnet d’observation</h2><div id="modes"></div><p id="task"></p><p id="help"></p>
+<div class="row"><button id="reset">Effacer</button><button class="gold" id="check">Vérifier</button></div>
+<button id="net"></button><div id="scrub" hidden><input aria-label="Dépliage" type="range" min="0" max="1000" id="range"></div><p id="msg" role="status"></p></aside></main>
+<dialog id="ledger"><div class="row"><h2>Tableau des solides</h2><button id="close">Fermer ✕</button></div><p>Compte les éléments de chaque solide. Pour les corps ronds, distingue les surfaces planes des surfaces courbes.</p><table id="table"></table><div id="pad"></div><div class="row"><button id="correct">Vérifier le tableau</button><button id="fresh">Nouvel essai</button></div><p role="status" id="summary"></p></dialog>
+<script>
+
+const cube=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], cf=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];const ring=(y,r=1)=>Array.from({length:48},(_,i)=>[r*Math.cos(i*Math.PI/24),y,r*Math.sin(i*Math.PI/24)]);const cyl=[...ring(-1),...ring(1)], cone=[...ring(-1),[0,1.3,0]];const shapes=[{name:'Cube',v:cube,f:cf},{name:'Pavé droit',v:cube.map(([x,y,z])=>[x*1.35,y*.75,z*.8]),f:cf},{name:'Pyramide à base carrée',v:[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,1.3,0]],f:[[0,1,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]]},{name:'Pyramide à base triangulaire',v:[[0,-.8,1.3],[-1.126,-.8,-.65],[1.126,-.8,-.65],[0,1.4,0]],f:[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]},{name:'Cylindre',v:cyl,f:[Array.from({length:48},(_,i)=>i),Array.from({length:48},(_,i)=>i+48).reverse(),...Array.from({length:48},(_,i)=>[i,i+48,(i+1)%48+48,(i+1)%48])],curved:2,vertices:[],edges:[]},{name:'Cône',v:cone,f:[Array.from({length:48},(_,i)=>i),...Array.from({length:48},(_,i)=>[i,48,(i+1)%48])],curved:1,vertices:[48],edges:[]},{name:'Boule',v:[],f:[],sphere:true,vertices:[],edges:[]}];
+
+const $=id=>document.getElementById(id),C=$('scene'),ctx=C.getContext('2d'),PI=Math.PI,cos=Math.cos,sin=Math.sin
+const add=(a,b)=>a.map((v,k)=>v+b[k]),sub=(a,b)=>a.map((v,k)=>v-b[k]),mul=(a,m)=>a.map(v=>v*m),dot=(a,b)=>a.reduce((s,v,k)=>s+v*b[k],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],norm=a=>mul(a,1/(Math.hypot(...a)||1)),avg=a=>mul(a.reduce(add),1/a.length)
+const rot=(p,u,t)=>add(add(mul(p,cos(t)),mul(cross(u,p),sin(t))),mul(u,dot(p,u)*(1-cos(t))))
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],labels=['Sommets','Arêtes','Faces','Surfaces planes','Surface courbe'],colors=['#f23247','#39afff','#25bd87','#ff9b27','#c48bff']
+let idx=0,s,mode=0,pitch,yaw,t=0,goal=0,auto=false,ghost=false,dirty=true,drag=null,flash=0,focusId=-1,folding=false,origin,scale,points,faces,lines,handles,ratio,W,H,tex,depth,hit,pic,last=0,spinTime=0
+for(let [i,o] of shapes.entries()){
+ o.m=labels.map(()=>new Set);o.done=false;o.edges=[];o.vals=[]
+ if(i<4){
+ if(i===2||i===3)o.v=o.v.map(([x,y,z])=>[x,-y,z])
+ let centre=avg(o.v)
+ o.ns=o.f.map(f=>{
+ let a=f.map(k=>o.v[k]),n=norm(cross(sub(a[1],a[0]),sub(a[2],a[0])))
+ f.forEach((v,j)=>{let b=f[(j+1)%f.length];if(!o.edges.some(e=>e.includes(v)&&e.includes(b)))o.edges.push([v,b])})
+ return dot(n,sub(avg(a),centre))<0?mul(n,-1):n})
+ o.count=[o.v.length,o.edges.length,o.f.length,null,null]
+ }else o.count=[i===5?1:null,null,null,6-i,1]
+ $('pick').add(new Option('Solide '+(i+1),i))
+}
+function panels(){
+ let root=idx<2?1:0,order=[root],maps=[];maps[root]=p=>p
+ for(let parent of order)for(let [j,f] of s.f.entries()){
+ if(maps[j])continue
+ let e=f.filter(x=>s.f[parent].includes(x));if(e.length!==2)continue
+ let a=s.v[e[0]],u=norm(sub(s.v[e[1]],a)),n=s.ns[j],m=s.ns[parent],angle=Math.atan2(dot(u,cross(n,m)),dot(n,m))
+ maps[j]=p=>maps[parent](add(a,rot(sub(p,a),u,angle*t)))
+ order.push(j)
+ }
+ s.f.forEach((f,j)=>{
+ let a=f.map(k=>s.v[k]),v=a.map(maps[j]),u=norm(sub(a[1],a[0])),b=cross(s.ns[j],u),uv=a.map(p=>[.5+.18*dot(p,u),.5+.18*dot(p,b)])
+ let n=norm(cross(sub(v[1],v[0]),sub(v[2],v[0])))
+ if(dot(cross(sub(a[1],a[0]),sub(a[2],a[0])),s.ns[j])<0)n=mul(n,-1)
+ faces.push({v,n:v.map(()=>n),uv,id:j,k:2})
+ if(t)for(let h=0;h<v.length;h++)lines.push([v[h],v[(h+1)%v.length]])
+ })
+ if(!t){lines=s.edges.map(e=>e.map(k=>s.v[k]));handles=s.v}
+}
+function roundBody(){
+ const N=80,L=Math.hypot(1,2.3),A=Math.asin(1/L),angle=A+(PI/2-A)*t
+ if(idx===6){
+ let ring=(i,j)=>{let a=2*PI*i/N,b=PI*(j/40-.5);return [cos(b)*sin(a),sin(b),cos(b)*cos(a)]}
+ for(let i=0;i<N;i++)for(let j=0;j<40;j++){
+ let v=[ring(i,j),ring(i+1,j),ring(i+1,j+1),ring(i,j+1)]
+ faces.push({v,n:v,id:0,k:4,uv:v.map(([x,y,z])=>[.5+x*.34+z*.14,.5+y*.36+z*.09])})
+ }return}
+ const cone=idx===5
+ function point(i){
+ let a=PI*(2*i/N-1),q=cone?a/(L*sin(angle)):a*(1-t),u=(.5+.13*a)
+ if(cone)return {v:[L*sin(angle)*sin(q),-1+L*cos(angle),L*sin(angle)*cos(q)],n:[cos(angle)*sin(q),-sin(angle),cos(angle)*cos(q)],u}
+ return {v:[t===1?a:sin(q)/(1-t),1,t===1?1:1+(cos(q)-1)/(1-t)],n:[sin(q),0,cos(q)],u}
+ }
+ let apex=[0,-1,0];if(cone&&!t)handles=[apex]
+ for(let i=0;i<N;i++){
+ let a=point(i),b=point(i+1),v=cone?[a.v,b.v,apex]:[a.v,b.v,add(b.v,[0,-2,0]),add(a.v,[0,-2,0])]
+ faces.push({v,n:cone?[a.n,b.n,norm(add(a.n,b.n))]:[a.n,b.n,b.n,a.n],uv:cone?[[a.u,.88],[b.u,.88],[.5,.1]]:[[a.u,.9],[b.u,.9],[b.u,.1],[a.u,.1]],id:0,k:4})
+ if(t){lines.push([v[0],v[1]]);if(!cone)lines.push([v[2],v[3]]);if(!i)lines.push([v[0],v.at(-1)]);if(i===N-1)lines.push([v[1],v[2]])}
+ }
+ for(let d of cone?[1]:[-1,1]){
+ let hinge=cone?point(N/2).v:[0,d,1],alpha=d*t*(cone?PI:PI/2),n=rot([0,d,0],X,alpha),v=[],uv=[]
+ for(let i=0;i<N;i++){let a=2*PI*i/N;v.push(add(hinge,rot([sin(a),0,cos(a)-1],X,alpha)));uv.push([.5+.42*sin(a),.5+.42*cos(a)])}
+ faces.push({v,n:v.map(()=>n),uv,id:d===1?0:1,k:3})
+ v.forEach((a,i)=>lines.push([a,v[(i+1)%N]]))
+ }
+}
+const wood=new Image;wood.onload=()=>{let a=document.createElement('canvas');a.width=a.height=1024;let c=a.getContext('2d');c.drawImage(wood,0,0,1024,1024);tex=c.getImageData(0,0,1024,1024).data;dirty=true};wood.src='/assets/atelier-cm1/noyer.webp'
+function tri(a,b,c,id,tint){
+ let x=a[0],y=a[1],u=b[0]-x,v=b[1]-y,m=c[0]-x,n=c[1]-y,D=u*n-v*m;if(Math.abs(D)<.001)return
+ let l=Math.max(0,Math.floor(Math.min(x,b[0],c[0]))),r=Math.min(W-1,Math.ceil(Math.max(x,b[0],c[0]))),lo=Math.max(0,Math.floor(Math.min(y,b[1],c[1]))),hi=Math.min(H-1,Math.ceil(Math.max(y,b[1],c[1]))),buf=pic.data
+ for(let j=lo;j<=hi;j++)for(let i=l;i<=r;i++){
+ let B=((i-x)*n-(j-y)*m)/D,F=((j-y)*u-(i-x)*v)/D,A=1-B-F
+ if(A<-.00001||B<-.00001||F<-.00001)continue
+ let z=A*a[2]+B*b[2]+F*c[2],p=j*W+i;if(z<depth[p])continue
+ depth[p]=z;hit[p]=id
+ let tx=((A*a[3]+B*b[3]+F*c[3])*1023|0)&1023,ty=((A*a[4]+B*b[4]+F*c[4])*1023|0)&1023,k=(ty*1024+tx)*4,h=A*a[5]+B*b[5]+F*c[5],g=A*a[6]+B*b[6]+F*c[6],q=p*4
+ buf[q]=(tex[k]*tint[0]+tint[3])*h+g;buf[q+1]=(tex[k+1]*tint[1]+tint[4])*h+g*.87;buf[q+2]=(tex[k+2]*tint[2]+tint[5])*h+g*.63;buf[q+3]=255
+ }}
+function draw(){
+ if(!tex||!C.clientWidth)return;dirty=false
+ let w=C.clientWidth,h=C.clientHeight;ratio=Math.min(2,Math.max(1,devicePixelRatio),1400/w,1050/h)
+ W=Math.round(w*ratio);H=Math.round(h*ratio)
+ if(C.width!==W||C.height!==H||!pic){C.width=W;C.height=H;pic=ctx.createImageData(W,H);depth=new Float32Array(W*H);hit=new Int16Array(W*H)}
+ depth.fill(-1e5);hit.fill(-1);pic.data.fill(0);faces=[];handles=[];lines=[]
+ idx<4?panels():roundBody()
+ let ax=pitch,ay=yaw
+ const rotate=p=>rot(rot(p,Y,ay),X,ax)
+ let min=[1e6,1e6],max=[-1e6,-1e6]
+ for(let f of faces)for(let pt of f.v){let p=rotate(pt);for(let i=0;i<2;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i])}}
+ let radius=[1.74,1.77,1.74,1.55,1.42,1.65,1][idx]
+ scale=Math.min(W*.78/Math.max(max[0]-min[0],2*radius*(1-t)),H*.87/Math.max(max[1]-min[1],2*radius*(1-t)))
+ const project=p=>{let [x,y,z]=rotate(p);return [W/2+(x-(min[0]+max[0])*t/2)*scale,H/2+(y-(min[1]+max[1])*t/2)*scale,z]}
+ let light=norm([-.64,-.83,.62]),shine=norm([-.4,-.54,1])
+ for(let [id,f] of faces.entries()){
+ let sel=s.m[f.k].has(f.id),glow=flash>performance.now()&&mode===f.k&&focusId===f.id
+ let tint=glow?[.5,.6,.4,188,140,30]:sel?({2:[.14,.86,.75,0,65,58],3:[.9,.8,.2,78,40,0],4:[.42,.24,1,80,40,146]})[f.k]:[1,1,1,0,0,0]
+ let a=f.v.map((p,i)=>{let n=rotate(f.n[i]);if(t&&n[2]<0)n=mul(n,-1);return [...project(p),...f.uv[i],.6+.66*Math.max(0,dot(n,light)),62*Math.pow(Math.max(0,dot(n,shine)),22)]})
+ for(let i=1;i<a.length-1;i++)tri(a[0],a[i],a[i+1],id,tint)
+ }
+ ctx.putImageData(pic,0,0);C.style.opacity=ghost?'.75':'1'
+ function seen(p){let i=Math.round(p[1])*W+Math.round(p[0]);return p[2]>=depth[i]-.035}
+ function stroke(a,b,color,size,dash=false){ctx.beginPath();ctx.setLineDash(dash?[5*ratio,5*ratio]:[]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=size*ratio;ctx.lineCap='round';ctx.stroke();ctx.setLineDash([])}
+ points=handles.map(project);lines=lines.map(e=>e.map(project))
+ for(let back of [true,false])lines.forEach(([a,b],i)=>{
+ let visible=seen(mul(add(a,b),.5));if(visible===back||!visible&&!ghost)return
+ let chosen=!t&&idx<4&&s.m[1].has(i),hot=!t&&mode===1&&focusId===i&&flash>performance.now()
+ stroke(a,b,chosen?'#062e52':visible?'#301204':'#ffdf96',chosen?7:t?4:idx>=4?1.4:3,!visible)
+ if(chosen||hot){stroke(a,b,hot?'#ffcd32':'#1585dd',5,!visible);stroke(a,b,'#d9faff',1.4,!visible)}
+ else if(visible)stroke(a,b,t?'#ffe9a8':'#f9cd84',t?1.8:1)
+ })
+ points.forEach((p,i)=>{
+ if(!seen(p)&&!ghost)return
+ let [x,y]=p,sel=s.m[0].has(i),hot=mode===0&&focusId===i&&flash>performance.now()
+ if(!sel&&mode!==0)return
+ let r=ratio*(sel?10:6),g=ctx.createRadialGradient(x-r*.32,y-r*.42,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.38,sel?'#ff3a52':'#f9d182');g.addColorStop(1,sel?'#67031a':'#633814')
+ ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=hot?'yellow':'#f5cb80';ctx.lineWidth=ratio*(hot?5:1);ctx.stroke()
+ })
+}
+
+let audio,noise=true,from=[0,0],target=[0,0],begin=0,base=0
+function clickSound(high=false){
+ if(!noise)return
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();let a=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime;a.type=high?'sine':'triangle';a.frequency.setValueAtTime(high?660:240,now);a.frequency.exponentialRampToValueAtTime(high?990:70,now+.06);g.gain.setValueAtTime(.09,now);g.gain.exponentialRampToValueAtTime(.0001,now+(high?.44:.09));a.connect(g).connect(audio.destination);a.start();a.stop(now+.46)}catch{}
+}
+function gear(x,y,r,n,speed,offset){
+ let teeth='',spokes=''
+ for(let i=0;i<n;i++)teeth+='<path d="M-5 -'+(r-2)+'l1 -9h8l1 9" transform="rotate('+360*i/n+')"/>'
+ for(let i=0;i<6;i++)spokes+='<path d="M-4 0L-7 -'+(r-10)+'h14L4 0Z" transform="rotate('+60*i+')"/>'
+ $('gears').innerHTML+='<g transform="translate('+x+' '+y+')"><g fill="url(#brass)" stroke="#4f2a0a" stroke-width="1.5"><animateTransform attributeName="transform" type="rotate" from="'+offset+'" to="'+(offset+Math.sign(speed)*360)+'" dur="'+Math.abs(speed)+'s" repeatCount="indefinite"/>'+teeth+spokes+'<circle r="'+(r-6)+'" fill="none" stroke="url(#brass)" stroke-width="13"/><circle r="'+(r-12)+'" fill="none"/><circle r="14"/><circle r="7" fill="#4a240d"/><path d="M-5 0H5" stroke="#fdd388"/></g></g>'
+}
+gear(58,162,63,24,24,0);gear(136,88,40,16,-16,11);gear(69,45,29,12,12,0)
+const tasks=['Touche tous les sommets.','Marque toutes les arêtes.','Colorie toutes les faces.','Marque les surfaces planes.','Marque la surface courbe.']
+function home(){pitch=-.42;yaw=idx===5?-.24:-.59;dirty=true}
+function netView(){return [idx===2||idx===3?PI/2:idx===5?-PI/2:0,0]}
+function turnOff(){auto=false;$('spin').setAttribute('aria-pressed',false)}
+function select(i){
+ idx=(i+7)%7;s=shapes[idx];$('pick').value=idx;mode=s.count.findIndex((n,k)=>n!==null&&s.m[k].size<n)
+ if(mode<0)mode=s.count.findIndex(n=>n!==null)
+ turnOff();ghost=folding=false;t=goal=0;flash=0;$('xray').setAttribute('aria-pressed',false);$('msg').textContent='';home();ui()
+}
+function ui(){
+ $('score').textContent=shapes.filter(o=>o.done).length+'/7'
+ $('folio').textContent='Solide '+(idx+1)+' / 7'
+ $('heading').textContent='Quel est ce solide ?'
+ $('task').textContent='Fais-le tourner avec ton doigt.'
+ $('help').textContent=''
+ $('modes').replaceChildren()
+ const name=j=>['Cube','Pavé droit','Pyramide','Pyramide','Cylindre','Cône','Boule'][j]
+ const tip=['Ses six faces sont des carrés.','Il ressemble à une boîte de chaussures.','Ses faces triangulaires se rejoignent en une pointe.','Ses faces sont des triangles.','Il ressemble à une boîte de conserve.','Il a une pointe et une base ronde.','Elle roule dans toutes les directions.'][idx]
+ let words=[...new Set(shapes.map((o,j)=>name(j)))].filter(x=>x!==name(idx)).sort(()=>Math.random()-.5).slice(0,2)
+ words.push(name(idx))
+ for(let w of words.sort(()=>Math.random()-.5)){let b=document.createElement('button');b.textContent=w;b.onclick=()=>{let ok=w===name(idx);clickSound(ok);$('msg').textContent=(ok?'Bravo ! ':'Observe encore. ')+tip;if(ok){s.done=true;$('score').textContent=shapes.filter(o=>o.done).length+'/7';$('check').disabled=false;for(let x of $('modes').children){x.disabled=true;if(x===b)x.className='gold'}}};$('modes').append(b)}
+ $('check').textContent=shapes.every(o=>o.done)?'Rejouer':'Suivant ›';$('check').disabled=!s.done
+ for(let id of ['net','ledgerBtn','reset','scrub'])$(id).style.display='none'
+}
+function fold(to){
+ if(idx===6){$('msg').textContent='La surface de la boule ne peut pas être mise à plat sans être étirée ou déchirée. Elle n’a donc pas de patron.';return}
+ turnOff();base=t;goal=to;begin=performance.now();from=[pitch,yaw].map(a=>Math.atan2(sin(a),cos(a)));target=to?netView():[-.42,-.59];folding=true;$('msg').textContent='';ui();clickSound()
+}
+$('range').oninput=e=>{folding=false;turnOff();t=+e.target.value/1000;goal=1;let a=netView();pitch=-.42+(a[0]+.42)*t;yaw=-.59*(1-t);dirty=true;if(!t){goal=0;ui()}}
+$('net').onclick=()=>fold(goal>0?0:1)
+$('next').onclick=()=>select(idx+1);$('prev').onclick=()=>select(idx-1);$('pick').onchange=e=>select(+e.target.value)
+$('spin').onclick=()=>{if(folding)return;auto=!auto;$('spin').setAttribute('aria-pressed',auto)}
+$('xray').onclick=()=>{ghost=!ghost;$('xray').setAttribute('aria-pressed',ghost);dirty=true}
+$('center').onclick=()=>{turnOff();if(t)[pitch,yaw]=netView();else home();dirty=true}
+$('reset').onclick=()=>{s.m.forEach(m=>m.clear());s.done=false;select(idx)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('msg').textContent='Pour le plein écran, ouvre le fichier dans ton navigateur puis appuie sur F11 sur ordinateur.'}}
+$('sound').onclick=()=>{noise=!noise;$('sound').setAttribute('aria-pressed',noise);$('sound').textContent=noise?'♫':'× ♫';clickSound()}
+function missing(){return s.count.findIndex((n,k)=>n!==null&&s.m[k].size<n)}
+function mark(x,y){return;
+ if(t||folding||!pic)return
+ x=Math.round(x*ratio);y=Math.round(y*ratio);let id=-1,best=22*ratio
+ const visible=p=>ghost||p[2]>=depth[Math.round(p[1])*W+Math.round(p[0])]-.035
+ function near(p,i){let d=Math.hypot(p[0]-x,p[1]-y);if(d<best&&visible(p)){best=d;id=i}}
+ if(mode===0)points.forEach(near)
+ else if(mode===1)lines.forEach(([a,b],i)=>{
+ let u=sub(b,a),den=u[0]**2+u[1]**2;if(den<1)return
+ near(add(a,mul(u,Math.max(0,Math.min(1,((x-a[0])*u[0]+(y-a[1])*u[1])/den)))),i)
+ })
+ else {let f=faces[hit[y*W+x]];if(f&&f.k===mode)id=f.id}
+ if(id<0){$('msg').textContent='Vise l’élément demandé ou tourne le solide.';return}
+ let set=s.m[mode];if(set.has(id))set.delete(id);else set.add(id)
+ s.done=false;flash=0;dirty=true;$('msg').textContent='';let m=missing()
+ if(set.size===s.count[mode]&&m>=0)mode=m
+ clickSound(m<0);ui();if(m<0)$('msg').textContent='Tu peux maintenant vérifier le solide.'
+}
+C.onpointerdown=e=>{if(folding)return;turnOff();C.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,pitch,yaw,false]}
+C.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>4)drag[4]=true;if(drag[4]){pitch=drag[2]-dy*.012;yaw=drag[3]+dx*.012;dirty=true}}
+C.onpointerup=e=>{if(drag&&!drag[4]){let r=C.getBoundingClientRect();mark(e.clientX-r.left,e.clientY-r.top)}drag=null}
+C.onpointercancel=()=>drag=null
+$('check').onclick=()=>{
+ if(s.done){select(idx+1);return}
+ let m=missing()
+ if(m>=0){mode=m;focusId=Array.from({length:s.count[m]},(_,i)=>i).find(i=>!s.m[m].has(i));flash=performance.now()+2400
+ if(m===0||m===1){ghost=true;$('xray').setAttribute('aria-pressed',true)}
+ if(m===2||m===3){let n=m===2?s.ns[focusId]:[0,focusId===0?1:-1,0];yaw=Math.atan2(-n[0],n[2]);pitch=Math.asin(n[1])+.15}
+ turnOff();dirty=true;ui();$('msg').textContent='Il reste un élément à trouver. Observe la zone dorée.';return}
+ s.done=true;clickSound(true);ui();if(idx!==6)fold(1);else $('msg').textContent='La boule a une seule surface courbe. Complète ton tableau.'
+}
+function ledger(){
+ $('table').innerHTML='<thead><tr><th>Solide</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody></tbody>'
+ shapes.forEach((o,i)=>{
+ let tr=$('table').tBodies[0].insertRow();tr.innerHTML='<th>'+(o.done?'✓ ':'')+o.name+'</th>'
+ o.count.forEach((n,j)=>{let td=tr.insertCell();if(n===null){td.textContent='—';return}
+ let a=document.createElement('input');a.type='text';a.inputMode='none';a.onfocus=()=>selectBox(a);a.maxLength=2;a.value=o.vals[j]??'';a.setAttribute('aria-label',o.name+' '+labels[j]);a.oninput=()=>{a.value=a.value.replace(/\D/g,'');o.vals[j]=a.value;a.className='';$('summary').textContent=''};a.dataset.n=n;td.append(a)})
+ });$('summary').textContent='Solides validés : '+shapes.filter(x=>x.done).length+' sur 7.'
+}
+$('ledgerBtn').onclick=()=>{ledger();$('ledger').showModal();selectBox($('table').querySelector('input'))}
+$('close').onclick=()=>$('ledger').close()
+$('correct').onclick=()=>{let inputs=[...$('table').querySelectorAll('input')],ok=0;for(let a of inputs){let right=a.value!==''&&+a.value===+a.dataset.n;a.className=right?'good':'bad';if(right)ok++}
+ $('summary').textContent=(ok===inputs.length?'Bravo ! ':'')+ok+' cases justes sur '+inputs.length+' • '+shapes.filter(x=>x.done).length+' solides validés sur 7.';clickSound(ok===inputs.length)}
+$('fresh').onclick=()=>{shapes.forEach(o=>o.vals=[]);ledger()}
+function loop(now){
+ if(auto&&!$('ledger').open){yaw+=Math.min(60,now-last)*.00065;dirty=true}
+ if(folding){
+ let f=Math.min(1,(now-begin)/1800),q=f*f*(3-2*f);t=base+(goal-base)*q;pitch=from[0]+(target[0]-from[0])*q;yaw=from[1]+(target[1]-from[1])*q;$('range').value=t*1000;dirty=true
+ if(now-spinTime>180){spinTime=now;clickSound()}
+ if(f===1){t=goal;folding=false;ui()}
+ }
+ if(flash&&now>flash){flash=0;dirty=true}
+ if(dirty)draw();last=now;requestAnimationFrame(loop)
+}
+new ResizeObserver(()=>dirty=true).observe(C);$('check').onclick=()=>{if(shapes.every(o=>o.done)){shapes.forEach(o=>o.done=false);select(0)}else{let j=idx;do{j=(j+1)%7}while(shapes[j].done);select(j)}};select(0);requestAnimationFrame(loop)
+let box
+function selectBox(a){box?.classList.remove('current');box=a;box.classList.add('current')}
+for(const val of [...'1234567890','⌫','→']){
+ const btn=document.createElement('button');btn.textContent=val;btn.onclick=()=>{
+ const boxes=[...$('table').querySelectorAll('input')]
+ if(!boxes.includes(box))selectBox(boxes[0])
+ if(val==='→'){selectBox(boxes[(boxes.indexOf(box)+1)%boxes.length]);box.scrollIntoView({block:'nearest'})}
+ else {box.value=val==='⌫'?box.value.slice(0,-1):box.value.length===2?val:box.value+val;box.oninput()}
+ box.focus({preventScroll:true})
+ };$('pad').append(btn)
+}
+</script></body></html>
+
