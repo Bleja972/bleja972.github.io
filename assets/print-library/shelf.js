@@ -104,8 +104,74 @@ async function library(){
  aux.append(old,link(tools,gen))
  legacy.before(root);legacy.hidden=true;
  if(location.hash&&legacy.querySelector('[id]')&&legacy.contains(document.getElementById(location.hash.slice(1))))legacy.hidden=false;document.body.classList.add('ps-page')
+ const [printAll,preparing,combined,failedPrint,hint]=({
+ fr:'Tout imprimer|Préparation des PDF|Ouvrir le PDF groupé|Impression interrompue. Réessayez ou retirez le document en cause.|Si la fenêtre d’impression ne s’ouvre pas, ouvrez le PDF groupé pour l’imprimer.',
+ en:'Print all|Preparing PDFs|Open combined PDF|Printing stopped. Try again or remove the affected document.|If the print dialog does not appear, open the combined PDF to print it.',
+ es:'Imprimir todo|Preparando los PDF|Abrir el PDF combinado|Impresión interrumpida. Inténtalo de nuevo o quita el documento afectado.|Si no aparece el cuadro de impresión, abre el PDF combinado para imprimirlo.',
+ zh:'全部打印|正在准备 PDF|打开合并的 PDF|打印已中止。请重试或移除出错的文件。|如果未显示打印窗口，请打开合并的 PDF 进行打印。'
+ }[l]).split('|')
+ const batch=node('div','ps-row'),run=btn(printAll,prepare,'ps-print-all'),progress=node('span'),combinedLink=link(combined,'')
+ progress.setAttribute('role','status')
+ combinedLink.target='_blank';combinedLink.rel='noopener'
+ run.style.cssText='background:var(--foil);color:var(--ink);font-weight:750'
+ batch.append(run,combinedLink,progress);status.after(batch)
+ let task,blobUrl,viewer
+ function resetPrint(){
+  task?.abort();task=null;viewer?.remove();viewer=null
+  if(blobUrl)URL.revokeObjectURL(blobUrl)
+  blobUrl=null;combinedLink.hidden=true;combinedLink.removeAttribute('href')
+  run.disabled=false;progress.textContent=''
+ }
+ async function prepare(){
+  if(run.disabled||!saved.size)return
+  resetPrint()
+  const items=[...saved.values()],controller=new AbortController(),signal=controller.signal
+  task=controller;run.disabled=true
+  let current=''
+  try{
+   progress.textContent=preparing+'…'
+   await import('./pdf-lib-1.17.1.min.js')
+   const PDF=window.PDFLib.PDFDocument,out=await PDF.create()
+   out.setTitle(basket)
+   for(const [i,item] of items.entries()){
+    if(signal.aborted)return
+    current=[item.title,item.label].filter(Boolean).join(' · ')
+    progress.textContent=preparing+' · '+(i+1)+' / '+items.length
+    if(!path(item.url))throw Error()
+    const res=await fetch(item.url,{signal,mode:'same-origin'})
+    if(!res.ok)throw Error()
+    const doc=await PDF.load(await res.arrayBuffer())
+    if(!doc.getPageCount())throw Error()
+    const pages=await out.copyPages(doc,doc.getPageIndices())
+    for(const page of pages)out.addPage(page)
+   }
+   current=''
+   if(signal.aborted)return
+   const bytes=await out.save()
+   if(signal.aborted)return
+   blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+   combinedLink.href=blobUrl;combinedLink.hidden=false;progress.textContent=hint
+   if(navigator.pdfViewerEnabled===false){run.disabled=false;return}
+   const frame=viewer=document.createElement('iframe')
+   frame.title=combined;frame.tabIndex=-1
+   frame.style.cssText='position:fixed;left:-200vw;top:0;width:1px;height:1px;border:0;pointer-events:none'
+   frame.onload=()=>{
+    frame.onload=null
+    if(signal.aborted)return
+    run.disabled=false
+    try{frame.contentWindow.print()}catch{combinedLink.focus()}
+   }
+   frame.src=blobUrl;document.body.append(frame)
+   setTimeout(()=>{if(!signal.aborted)run.disabled=false},10000)
+  }catch{
+   if(signal.aborted)return
+   resetPrint();progress.textContent=failedPrint+(current?' — '+current:'')
+  }
+ }
  draw=()=>{
  let mode=Math.max(0,keys.indexOf(location.hash.slice(1))),cart=mode===4
+ resetPrint();batch.hidden=!cart||!saved.size
+ run.textContent=printAll+' ('+saved.size+')'
  form.hidden=cart;notice.textContent=cart?help:failed?loadError:''
  ;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
  const data=cart?[...saved.values()]:entries.filter(x=>(!mode||(mode===1?!x.tool&&!x.book:mode===2?x.tool:x.book))&&(!lv.value||x.grades.includes(lv.value))&&(!sub.value||sub.value===x.subject)&&(!sk.value||sk.value===x.skill)&&norm([x.title,x.label,x.skill,x.subject,...x.grades].join(' ')).includes(norm(q.value.trim())))
