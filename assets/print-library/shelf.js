@@ -216,20 +216,106 @@ async function library(){
   d.onclose=()=>d.remove()
   document.body.append(d);d.showModal()
  },'ps-clear')
- batch.append(run,saveAll,clearCart,combinedLink,progress);status.after(batch)
+ const [previewName,before,after,pageName,zoom,unavailable]=({
+ fr:['Aperçu du panier','Page précédente','Page suivante','Page','Zoom','Aperçu indisponible. Ouvrez le PDF groupé.'],
+ en:['Basket preview','Previous page','Next page','Page','Zoom','Preview unavailable. Open the combined PDF.'],
+ es:['Vista previa de la cesta','Página anterior','Página siguiente','Página','Zoom','Vista previa no disponible. Abre el PDF combinado.'],
+ zh:['预览打印篮','上一页','下一页','页码','缩放','预览不可用，请打开合并的 PDF。']
+ })[l]
+ const see=btn(previewName,()=>prepare('preview'),'ps-preview-all')
+ see.setAttribute('aria-haspopup','dialog')
+ const previewStyle=node('style')
+ previewStyle.textContent=`
+ dialog.ps.ps-reader[open]{display:flex;flex-direction:column;gap:10px;width:min(1280px,98vw);height:96dvh;max-height:96dvh;padding:14px;overflow:auto}
+ .ps-reader .reader-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+ .ps-reader .reader-row strong{margin-right:auto;font:500 1.24em Georgia,serif}
+ .ps-reader .reader-row button{padding:7px 12px;min-width:42px}
+ .ps-reader button:disabled{opacity:.42;cursor:default}
+ .ps-reader .reader-row input{width:4em;min-height:40px;padding:4px;text-align:center;appearance:textfield;cursor:text}
+ .ps-reader input::-webkit-inner-spin-button{appearance:none}
+ .ps-reader .reader-stage{flex:1;min-height:140px;overflow:auto;overscroll-behavior:contain;background:#080706;border:1px solid #6a4928;border-radius:10px;display:grid;place-items:safe center}
+ .ps-reader canvas{display:block;max-width:none;box-shadow:0 6px 25px #000}
+ @media(max-width:600px){dialog.ps.ps-reader[open]{padding:7px;font-size:14px}.ps-reader .reader-row{gap:4px}.ps-reader .reader-row button{min-width:36px;padding:6px 8px}}
+ `
+ document.head.append(previewStyle)
+ let reader
+ async function showPreview(){
+  const url=blobUrl,d=reader=node('dialog','ps ps-modal ps-reader'),bar=node('div','reader-row'),stage=node('div','reader-stage',preparing+'…'),controls=node('div','reader-row'),actions=node('div','reader-row')
+  const exit=btn('×',()=>d.close()),field=node('input'),total=node('span'),prev=btn('‹',()=>go(index-1)),next=btn('›',()=>go(index+1)),scale=btn('100%',()=>{factor=factor===1?1.6:1;render()})
+  let job,doc,index=1,factor=1,painting,version=0
+  d.setAttribute('aria-label',previewName);field.type='number';field.min='1';field.value='1';field.inputMode='numeric'
+  for(const [el,text] of [[exit,close],[field,pageName],[prev,before],[next,after],[scale,zoom]]){el.title=text;el.setAttribute('aria-label',text)}
+  bar.append(node('strong','',previewName),exit);controls.append(prev,field,total,next,scale)
+  const print=btn(printAll,()=>{d.close();printBlob(task.signal)})
+  print.style.cssText=run.style.cssText
+  actions.append(print,btn(downloadAll,savePdf))
+  d.append(bar,stage,controls,actions);document.body.append(d)
+  const fail=()=>{stage.textContent=unavailable;const a=link(combined,url);a.target='_blank';a.rel='noopener';stage.append(a)}
+  function go(n){
+   if(!doc)return
+   index=Math.min(doc.numPages,Math.max(1,Math.trunc(n)||1))
+   field.value=index;prev.disabled=index===1;next.disabled=index===doc.numPages
+   render()
+  }
+  async function render(){
+   if(!doc||!d.open)return
+   const stamp=++version
+   painting?.cancel()
+   try{
+    const page=await doc.getPage(index)
+    if(!d.open||version!==stamp)return
+    const base=page.getViewport({scale:1}),fit=Math.min((stage.clientWidth-4)/base.width,(stage.clientHeight-4)/base.height)
+    const size=base.width*fit*factor,height=base.height*fit*factor
+    const ratio=Math.min(2,Math.sqrt(10000000/(size*height)))
+    const viewport=page.getViewport({scale:fit*factor*ratio})
+    const canvas=node('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height)
+    canvas.style.width=size+'px';canvas.style.height=height+'px'
+    canvas.setAttribute('aria-label',pageName+' '+index+' / '+doc.numPages)
+    painting=page.render({canvasContext:canvas.getContext('2d'),viewport})
+    await painting.promise
+    if(stamp!==version||!d.open)return
+    canvas.dataset.page=index;stage.replaceChildren(canvas);stage.scrollTo(0,0);scale.textContent=Math.round(100*factor)+'%'
+    page.cleanup()
+   }catch(e){if(d.open&&stamp===version)fail()}
+  }
+  field.onchange=()=>go(field.valueAsNumber)
+  d.onkeydown=e=>{
+   if(e.target===field){if(e.key==='Enter'){go(field.valueAsNumber);field.blur()}return}
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+  }
+  let x,y
+  stage.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+  stage.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(factor===1&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y))go(index+(dx<0?1:-1))}
+  d.onclose=()=>{version++;painting?.cancel();job?.destroy();window.removeEventListener('resize',render);d.remove()}
+  d.showModal();exit.focus();window.addEventListener('resize',render)
+  try{
+   const pdf=await import('./pdfjs/pdf.min.js')
+   if(!d.open)return
+   pdf.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.js',import.meta.url).href
+   job=pdf.getDocument({url,isEvalSupported:false,standardFontDataUrl:new URL('./pdfjs/standard_fonts/',import.meta.url).href})
+   doc=await job.promise
+   if(!d.open)return
+   field.max=doc.numPages;total.textContent='/ '+doc.numPages;go(1)
+  }catch{if(d.open)fail()}
+ }
+ batch.append(see,run,saveAll,clearCart,combinedLink,progress);status.after(batch)
  let task,blobUrl,viewer
  function resetPrint(){
-  task?.abort();task=null;viewer?.remove();viewer=null
+  reader?.close();task?.abort();task=null;viewer?.remove();viewer=null
   if(blobUrl)URL.revokeObjectURL(blobUrl)
   blobUrl=null;combinedLink.hidden=true;combinedLink.removeAttribute('href')
-  run.disabled=saveAll.disabled=false;progress.textContent=''
+  run.disabled=see.disabled=saveAll.disabled=false;progress.textContent=''
  }
  async function prepare(forDownload){
   if(run.disabled||!saved.size)return
-  if(forDownload&&blobUrl)return savePdf()
+  if(blobUrl){
+   if(forDownload==='preview')return showPreview()
+   if(forDownload)return savePdf()
+   return printBlob(task.signal)
+  }
   resetPrint()
   const items=[...saved.values()],controller=new AbortController(),signal=controller.signal
-  task=controller;run.disabled=saveAll.disabled=true
+  task=controller;run.disabled=see.disabled=saveAll.disabled=true
   let current=''
   try{
    progress.textContent=preparing+'…'
@@ -254,27 +340,36 @@ async function library(){
    if(signal.aborted)return
    blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
    combinedLink.href=blobUrl;combinedLink.hidden=false
+   if(forDownload==='preview'){
+    run.disabled=see.disabled=saveAll.disabled=false;progress.textContent=''
+    showPreview();return
+   }
    if(forDownload){
-    run.disabled=saveAll.disabled=false;progress.textContent=''
+    run.disabled=see.disabled=saveAll.disabled=false;progress.textContent=''
     savePdf();return
    }
+   printBlob(signal)
+  }catch{
+   if(signal.aborted)return
+   resetPrint();progress.textContent=(forDownload==='preview'?previewName+' — '+failedPrint:forDownload?failedDownload:failedPrint)+(current?' — '+current:'')
+  }
+ }
+ function printBlob(signal){
+   viewer?.remove()
+   run.disabled=see.disabled=saveAll.disabled=true
    progress.textContent=hint
-   if(navigator.pdfViewerEnabled===false){run.disabled=saveAll.disabled=false;return}
+   if(navigator.pdfViewerEnabled===false){run.disabled=see.disabled=saveAll.disabled=false;return}
    const frame=viewer=document.createElement('iframe')
    frame.title=combined;frame.tabIndex=-1
    frame.style.cssText='position:fixed;left:-200vw;top:0;width:1px;height:1px;border:0;pointer-events:none'
    frame.onload=()=>{
     frame.onload=null
     if(signal.aborted)return
-    run.disabled=saveAll.disabled=false
+    run.disabled=see.disabled=saveAll.disabled=false
     try{frame.contentWindow.print()}catch{combinedLink.focus()}
    }
    frame.src=blobUrl;document.body.append(frame)
-   setTimeout(()=>{if(!signal.aborted)run.disabled=saveAll.disabled=false},10000)
-  }catch{
-   if(signal.aborted)return
-   resetPrint();progress.textContent=(forDownload?failedDownload:failedPrint)+(current?' — '+current:'')
-  }
+   setTimeout(()=>{if(!signal.aborted)run.disabled=see.disabled=saveAll.disabled=false},10000)
  }
  const [tip,move,earlier,later]=({
  fr:['Faites glisser la poignée numérotée ou utilisez les flèches pour choisir l’ordre des PDF.','Déplacer','Avancer','Reculer'],
