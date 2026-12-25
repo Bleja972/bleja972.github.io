@@ -1,10 +1,10 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le train des milliers · CE2</title><meta name="description" content="Franchis la dizaine, la centaine ou le millier en additionnant."><link rel="canonical" href="https://bleja972.github.io/jeux/train-des-milliers-ce2/"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/train-des-milliers-ce2-fr.webp"><style>nav a{font-size:.87em;color:#ffe5a9;text-decoration:none;padding:.25em}
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le train des milliers · CE2</title><meta name="description" content="Franchis la centaine ou le millier avec des voyageurs qui valent 10 ou 100."><link rel="canonical" href="https://bleja972.github.io/jeux/train-des-milliers-ce2/"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/train-des-milliers-ce2-fr.webp"><style>nav a{font-size:.87em;color:#ffe5a9;text-decoration:none;padding:.25em}
 *{box-sizing:border-box}body{margin:0;background:#221611;color:#fff4d8;font:bold clamp(14px,1.35vw,25px) system-ui}main{min-height:100dvh;display:flex;flex-direction:column;background:repeating-linear-gradient(3deg,#0001 0 1px,transparent 2px 6px),linear-gradient(115deg,#512816,#291710 55%,#5a301b)}header,footer,nav,#keys,#buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45em}header{justify-content:space-between;padding:.5em 2vw;border-bottom:3px ridge #cf9e55;background:linear-gradient(#164742,#092925)}h1{font: bold clamp(22px,2.4vw,47px) Georgia;margin:0;color:#ffe1a0;text-shadow:1px 2px 2px black}button,select{cursor:pointer;touch-action:manipulation;font:inherit;color:#fff6dd;background:linear-gradient(#28524a,#0c302a);border:1px solid #e8ba72;box-shadow:0 3px 4px #0007;border-radius:.5em;padding:.48em .8em}option{background:#193a34}button:hover,select:hover{filter:brightness(1.22)}button:active{transform:translateY(2px)}button:disabled{opacity:.55}#scene{position:relative;flex:1;min-height:min(44vw,50vh);overflow:hidden;background:#85c9f1}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:manipulation}#ticket{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:.12em .65em .17em;background:#fff0c8;color:#28150d;font:bold clamp(26px,3.4vw,75px) Georgia;white-space:nowrap;box-shadow:0 4px 10px #0007;border:5px double #8e5422;border-radius:12px;pointer-events:none}#progress,#score{position:absolute;top:4%;background:#102e2dee;border:2px solid #e2bd76;padding:.45em .8em;border-radius:8px;pointer-events:none;left:2%}#score{left:auto;right:2%}
 footer{padding:1.5vh 1.5vw 2vh;border-top:4px ridge #e9b468;gap:.85vw}#panel{width:46%;text-align:center}#msg{font-size:1.16em}#steps{color:#ffdc89;font-size:1.22em;min-height:1.5em;margin:.18em 0}#keys{width:50%;display:grid;grid-template-columns:repeat(6,1fr);gap:.4em}#keys button,#go{background:linear-gradient(#fff0bd,#e2ad62);color:#322115;border:2px outset #f6cf89;font-size:1.28em;padding:.36em .15em}#keys button:last-child{background:linear-gradient(#29705b,#0d4235);color:white}#go{font-size:1em;padding:.45em 1em}[hidden]{display:none!important}#val{color:#9e3b10}#help{color:#ffdfa3}dialog{border:6px double #af7935;border-radius:18px;text-align:center;background:#ffefc7;color:#412412}dialog::backdrop{background:#0009}
 @media(max-aspect-ratio:1/1){header{justify-content:center}#panel,#keys{width:99%}#scene{flex:1;min-height:58vw}#progress,#score{font-size:11px;padding:.35em}#ticket{top:14%;font-size:7vw}#keys button{min-height:42px}footer{gap:1.5vh}nav{font-size:13px}}
 @media(max-height:550px) and (orientation:landscape){header{padding:.2em 1vw;font-size:12px}h1{font-size:19px}footer{font-size:12px;padding:5px}#keys button{padding:.26em}#ticket{font-size:23px}#steps{margin:0}#buttons button{padding:.25em .6em}}
 </style>
-<main><header><h1>Le train des milliers</h1><nav><select id="limit" onchange="start()" aria-label="Passage"><option value="0">Parcours complet</option><option value="10">10</option><option value="100">100</option><option value="1000">1 000</option></select><a href="/catalogue/?niveau=CE2#catalogue">Accueil</a><a href="/pdf/train-des-milliers-ce2.pdf" target="_blank" rel="noopener">PDF</a><select id="mode" aria-label="Niveau"><option>1 · Découverte</option><option>2 · Entraînement</option><option>3 · Expert</option></select><button id="sound">Son activé</button><button id="restart" aria-label="Recommencer">↻</button><button id="full" aria-label="Plein écran">⛶</button></nav></header>
+<main><header><h1>Le train des milliers</h1><nav><a href="/niveau/ce2/">Accueil</a><a href="/pdf/train-des-milliers-ce2.pdf" target="_blank" rel="noopener">PDF</a><select id="mode" aria-label="Niveau"><option>1 · Découverte</option><option>2 · Entraînement</option><option>3 · Expert</option></select><button id="sound">Son activé</button><button id="restart" aria-label="Recommencer">↻</button><button id="full" aria-label="Plein écran">⛶</button></nav></header>
 <div id="scene"><canvas id="view" aria-label="Le train, ses dix places par wagon et les voyageurs sur le quai"></canvas><div id="ticket"></div><div id="progress"></div><div id="score"></div></div>
 <footer><div id="panel"><div role="status" id="msg"></div><div id="steps"></div><div id="buttons"><button id="help">Indice</button><button id="go">Faire monter</button></div></div><div id="keys"></div></footer></main>
 <dialog id="end"><h2>Terminus des Alpes !</h2><p id="total"></p><button id="replay">Nouveau voyage</button></dialog>
@@ -30,38 +30,13 @@ document.onvisibilitychange=()=>document.hidden?mute():resumeTrain()
 $('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('msg').textContent='Ouvre le fichier dans Chrome ou Edge pour le plein écran.'}}
 let list,pos,points,a,b,tens,gap,rest,level,phase,typed,first,n,travel,offset,fly,token=0,people=[],choice=[],now=0,world=0,zoom=1,depart=0,shift=0
 const pause=ms=>new Promise(r=>setTimeout(r,ms)),smooth=x=>x*x*(3-2*x)
-
-let A,B,G,R,T,unit,values,baseCount
-const added=()=>values.slice(0,n).reduce((x,y)=>x+y,0)
 function start(){
- const random=(x,y)=>x+Math.floor(Math.random()*(y-x+1)),limit=+$('limit').value
- list=[]
- for(let i=0;i<20;i++){
-  const m=limit||[100,10,1000][i%3]
-  let q
-  do{
-   const scale=m/10, target=random(2,Math.floor(9900/m))*m
-   let gapValue=random(1,5)*scale,extra=random(1,4)*scale
-   if(m>10&&i%2===0){gapValue-=random(1,scale-1);extra-=random(1,scale-1)}
-   q=[target-gapValue,gapValue+extra,m]
-   if(!limit&&i===0)q=[2978,46,100]
-   if(!limit&&i===1)q=[436,8,10]
-   if(!limit&&i===2)q=[3680,470,1000]
-  }while(list.some(x=>x[0]===q[0]&&x[1]===q[1]))
-  list.push(q)
- }
- pos=points=0;load()
+ let pool=[];for(let i=12;i<90;i++)for(let j=2;j<10;j++)if(i%10+j>10&&!(i===26&&j===8)&&!(i===35&&j===7))pool.push([i,j])
+ for(let i=pool.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ list=[[26,8],[35,7],...pool.slice(0,18).sort((x,y)=>x[0]-y[0])];pos=points=0;load()
 }
-function regroup(){
- [A,B,unit]=list[pos];T=Math.ceil(A/unit)*unit;G=T-A;R=B-G
- const step=unit/10,split=x=>[...Array(Math.floor(x/step)).fill(step),x%step].filter(Boolean)
- const before=split(G).reverse()
- values=before.concat(split(R))
- baseCount=T-unit
- const cars=Math.min(9,baseCount/unit)
- a=cars*10+10-before.length;b=values.length
-}
-function load(){token++;advance=closeup=0;sounds.slice(1).forEach(el=>el.pause());regroup();tens=a-a%10;gap=10-a%10;rest=b-gap;level=$('mode').selectedIndex;typed='';n=0;first=true;phase=['pick','gap','sum'][level];offset=shift=depart=0;zoom=1;fly=null;choice=[];people=Array.from({length:b},(_,i)=>i);if(a>=40)approach();else update()}
+let factor
+function load(){factor=[10,100,10,100,10,10,100,100,10,100,10,100,10,100,10,100,10,100,10,100][pos];token++;advance=closeup=0;sounds.slice(1).forEach(el=>el.pause());[a,b]=list[pos];tens=a-a%10;gap=10-a%10;rest=b-gap;level=$('mode').selectedIndex;typed='';n=0;first=true;phase=['pick','gap','sum'][level];offset=shift=depart=0;zoom=1;fly=null;choice=[];people=Array.from({length:b},(_,i)=>i);if(a>=40)approach();else update()}
 async function approach(){
  let id=token,after=phase
  phase='approach';update()
@@ -73,20 +48,20 @@ async function approach(){
 function update(){
  let picking=phase==='pick',busy=['move','run','approach'].includes(phase),ready=phase==='next'
  $('progress').textContent='Gare '+(pos+1)+' / 20';$('score').textContent='Score '+points+' / 20'
- $('ticket').innerHTML=A+' + '+B+' = <span id="val">'+(ready||phase==='run'?A+B:phase==='sum'&&typed?typed:'?')+'</span>'
+ $('ticket').innerHTML=a*factor+' + '+b*factor+' = <span id="val">'+(ready||phase==='run'?(a+b)*factor:phase==='sum'&&typed?typed:'?')+'</span>'
  $('keys').hidden=picking||busy||ready||phase==='more';$('go').hidden=!$('keys').hidden||busy;$('help').hidden=busy||ready||phase==='more'
  $('go').textContent=ready?(pos===19?'Voir le bilan':'Gare suivante →'):phase==='more'?'Faire monter le reste':'Faire monter un voyageur'
- $('msg').textContent=({approach:'Observe le train à son arrivée.',pick:'Touche les voyageurs pour atteindre '+T+'.',gap:'Combien manque-t-il pour atteindre '+T+' ?',move:'Embarquement en cours…',more:'Wagon complet ! Combien restent sur le quai ?',sum:'Quel est le total ?',run:'Bravo ! Le train démarre.',next:'Bravo ! Tu as franchi le palier.'})[phase]
- $('steps').textContent=phase==='gap'?A+' + '+(typed||'?')+' = '+T:phase==='more'?A+' + '+G+' = '+T:n===b?A+' + '+G+' + '+R+' = '+T+' + '+R:phase==='sum'?A+' + '+B+' = ?':n?A+' + '+added()+' = '+(A+added()):baseCount+' + '+(A-baseCount)+' = '+A
+ $('msg').textContent=({approach:'Regarde les '+tens/10+' wagons complets avancer.',pick:'Touche les voyageurs pour atteindre '+((tens+10)*factor)+'.',gap:'Combien manque-t-il pour atteindre '+((tens+10)*factor)+' ?',move:'Embarquement en cours…',more:'Wagon complet ! Quelle valeur reste sur le quai ?',sum:'Quel est le total dans le train ?',run:'Bravo ! Le train démarre.',next:'Bravo ! Tu as franchi le palier.'})[phase]
+ const A=a*factor,B=b*factor,G=gap*factor,R=rest*factor,U=n*factor
+ $('steps').textContent=phase==='gap'?A+' + '+(typed||'?')+' = '+(A+G):phase==='pick'&&n?A+' + '+U+' = '+(A+U):phase==='more'?A+' + '+G+' = '+(A+G):n===b?A+' + '+G+' + '+R+' = '+(A+G)+' + '+R:phase==='sum'?'Calcule de tête.':'1 voyageur = '+factor+'  ·  1 wagon = '+10*factor
 }
-function hint(){$('msg').textContent=n===b?T+' + '+R+' = ?':A+' + '+G+' = '+T+'   •   '+B+' = '+G+' + '+R}
+function hint(){$('msg').textContent=n===b?'Ajoute '+rest*factor+' à '+(a+gap)*factor+'.':gap+' × '+factor+' = '+gap*factor+'. Décompose '+b*factor+' en '+gap*factor+' et '+rest*factor+'.'}
 async function tween(ms,fn,id){let t=performance.now();while(token===id){let p=Math.min(1,(performance.now()-t)/ms);fn(p);if(p===1)return;await new Promise(requestAnimationFrame)}}
 async function board(count,index=0,auto=false){
  let id=token;phase='move';update()
  for(let j=0;j<count;j++){
  
  let slot=j?0:index,who=people[slot],x=queueX(slot),dest=leftEdge()+(front+(tens/10+Number(n>=gap))*pitch+880)*scale()
- 
  people[slot]=-1;play(1);fly={who,x,y:746,h:194}
  await tween(auto?490:810,p=>{let f=Math.min(1,p/.58),u=Math.max(0,(p-.58)/.42);fly.x=x+(dest-x)*smooth(f);fly.y=746-181*f-(65+107*scale())*u-6*Math.abs(Math.sin(p*19));fly.h=194-(194-290*scale())*f-48*scale()*u;fly.alpha=1-u**4},id)
  if(id!==token)return
@@ -95,9 +70,9 @@ async function board(count,index=0,auto=false){
  phase=n===b?'sum':n===gap?'more':'pick';typed='';update()
 }
 async function answer(){
- let id=token,goal=phase==='gap'?G:A+B
+ let id=token,goal=(phase==='gap'?gap:a+b)*factor
  if(!typed)return
- if(+typed!==goal){first=false;typed='';update();$('msg').textContent='Réessaie · '+A+' + ? = '+T;return}
+ if(+typed!==goal){first=false;typed='';update();$('msg').textContent=phase==='gap'?'Réessaie. Multiplie les places libres par '+factor+'.':'Réessaie. Passe par '+((tens+10)*factor)+'.';return}
  if(phase==='gap'){await board(gap,0,true);return}
  if(level===2){await board(b,0,true);if(token!==id)return}
  if(first)points++
@@ -121,7 +96,7 @@ function queueX(i){return 1500-(people.length-1-i)*138}
 let W=1600,H=780,base=0
 function size(){let v=$('view'),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;W=Math.max(1600,740*w/h);H=W*h/w;let d=Math.min(2,2400/w);v.width=w*d;v.height=h*d;c.setTransform(v.width/W,0,0,v.height/H,0,0);base=H-770}
 new ResizeObserver(size).observe($('view'))
-$('view').onclick=e=>{if(phase!=='pick')return;let r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width-(W-1600)/2,y=(e.clientY-r.top)*H/r.height-base;let i=people.findIndex((v,i)=>Math.abs(x-queueX(i))<68);if(i>=0&&y>500){if(values.slice(n,gap).includes(values[n+i])){let k=values.indexOf(values[n+i],n);[values[k],values[n]]=[values[n],values[k]];board(1,i)}else $('msg').textContent='→ +'+values[n]}}
+$('view').onclick=e=>{if(phase!=='pick')return;let r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width-(W-1600)/2,y=(e.clientY-r.top)*H/r.height-base;let i=people.findIndex((v,i)=>Math.abs(x-queueX(i))<68);if(i>=0&&y>533)board(1,i)}
 function person(id,x,y,h,head=false){
  let w=h*.6
  c.drawImage(img[3],id%5*307.2,Math.floor(id/5)*512,307.2,512,x-w/2,y-h,w,h)
@@ -143,7 +118,7 @@ function wagon(x,num,filled,which){
  person(id,xx+36,yy+264,260);c.restore()
  }else{c.fillStyle='#efcf8e';c.font='bold 30px Georgia';c.textAlign='center';c.fillText('·',xx+36,yy+50)}
  }
- boardSign(432,453,184,59,String(num+baseCount/unit-tens/10),43,filled===10?'#90ffcb':'#ffe6ad')
+ boardSign(432,453,184,59,String(num),43,filled===10?'#90ffcb':'#ffe6ad')
  c.restore()
 }
 function cloud(x,y,r,alpha){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+alpha+')');g.addColorStop(1,'rgba(245,248,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
@@ -204,18 +179,18 @@ function frame(t){
  c.restore()
  if(phase!=='run'&&phase!=='next'){
  for(let j=0;j<tens/10+2;j++){
- let q=j<tens/10?unit:Math.max(0,Math.min(unit,A+added()-baseCount-(j-tens/10)*unit)),x=leftEdge()+(front+j*pitch+439)*zoom
+ let q=Math.min(10,Math.max(0,a+n-10*j)),x=leftEdge()+(front+j*pitch+439)*zoom
  let wide=zoom*pitch
- boardSign(x,500-zoom*380-38,Math.min(wide*.91,254),56,wide>245?'Wagon '+(j+1+baseCount/unit-tens/10)+' · '+q+' / '+unit:q+' / '+unit,wide>245?30:34,q===unit?'#90ffcb':'#fff4c9',q>0&&q<unit?'#773415':'#122f2a')
+ boardSign(x,500-zoom*380-38,Math.min(wide*.91,254),56,wide>245?'Wagon '+(j+1)+' · '+q*factor+' / '+(10*factor):q*factor+' / '+(10*factor),wide>245?30:34,q===10?'#90ffcb':'#fff4c9',q>0&&q<10?'#773415':'#122f2a')
  }
  }
  if(phase!=='run'&&phase!=='next'){
- boardSign(222,671,416,58,'À bord '+(n>gap?'?':A+added()),33)
- boardSign(222,732,416,50,'Sur le quai : '+(B-added()),28)
- people.forEach((v,i)=>{if(v<0)return;let x=queueX(i);c.fillStyle='#22140765';c.beginPath();c.ellipse(x,746,47,9,0,0,7);c.fill();person(v,x,746,194);if(unit>10&&!fly)boardSign(x,530,111,43,"+"+values[n+i],31)})
+ boardSign(222,671,416,58,advance>.98?tens/10+' wagons pleins = '+tens*factor:'À bord : '+(n>gap?'?':(a+n)*factor),33)
+ boardSign(222,732,416,50,'Sur le quai : '+people.filter(q=>q>=0).length*factor,28)
+ people.forEach((v,i)=>{if(v<0)return;let x=queueX(i);c.fillStyle='#22140765';c.beginPath();c.ellipse(x,746,47,9,0,0,7);c.fill();person(v,x,746,194)})
  if(fly){c.globalAlpha=fly.alpha??1;person(fly.who,fly.x,fly.y,fly.h);c.globalAlpha=1}
- }else if(phase==='next'){boardSign(800,390,880,155,(A+' + '+G+' + '+R+' = '+(A+B)),74)}
+ }else if(phase==='next'){boardSign(800,390,880,155,(a*factor+' + '+gap*factor+' + '+rest*factor+' = '+(a+b)*factor),74)}
  c.restore()
 }
 start();size();requestAnimationFrame(frame)
-</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
+</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
