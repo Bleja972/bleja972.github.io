@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if (language === "fr" && ["/jeux/marche-fort-de-france-cp/","/jeux/train-des-dizaines-cp/","/jeux/chocolaterie-extraordinaire-cp/","/jeux/atelier-leonard-cp/","/jeux/mine-aux-diamants-cp/","/jeux/machine-extraordinaire-cp/","/jeux/chateau-verbes-cp/","/jeux/grimoire-magicien-cp/","/jeux/station-hexagone-cp/","/jeux/chronomaths-enchantes-cp/","/jeux/tour-yoles-rondes-cp/","/jeux/naissance-tortues-cp/","/jeux/tresor-des-pirates-cp/","/jeux/recif-poissons-cp/","/jeux/marche-fort-de-france-ce1/"].includes(href)) return href;
  if (href && /\/grille-mystere-ce1\/$/.test(href)) return href+'?v=basalte2412';
   if(id==='les-cinq-eclats-du-temps-ce1')return '/jeux/les-cinq-eclats-du-temps-ce1/';
 if (["/jeux/mission-soustraire-a-100.html","/jeux/mission-complements-100-deux-niveaux.html"].includes(href)) return href+'?v=billes100hd';
