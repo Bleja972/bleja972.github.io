@@ -18,3 +18,16 @@ body.repertoire{--cyan:#f7d894;--pink:#fed998;--muted:#d6c9b5}
 body.repertoire .site-header nav.language-links [aria-current=page]{background:#ffde9a!important;color:#231600!important;box-shadow:none!important}
 body.repertoire main>.wrap>.level-section:first-child:not([aria-labelledby]){background:linear-gradient(95deg,#0d0804ee,#120b0666),url(/assets/cinema/posters/ship.webp) center 50%/cover;border:1px solid #8a6738;padding:clamp(20px,3vw,60px);border-radius:18px}
 body.repertoire .level-section .quiet-link{color:#ffdc9d!important}
+@media(min-width:1440px){
+ body.repertoire .site-header .header-inner,body.repertoire main>.wrap{width:92vw!important;max-width:none!important}
+ .repertoire .hero .hero-display{width:100%;max-width:1220px}
+ .repertoire .hero{padding:clamp(46px,4vw,160px);gap:4vw}
+ .repertoire .hero .hero-intro{font-size:clamp(21px,1.3vw,46px);max-width:36em}
+ .repertoire .hero .control,.repertoire .hero .featured-foot,.repertoire .site-header nav a{font-size:clamp(16px,.9vw,31px)}
+ .repertoire main #catalogue .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(345px,20vw,580px)),1fr))}
+}
+@media(min-width:2200px){
+ body.repertoire .hero #hero-title{font-size:clamp(62px,3.55vw,136px)!important}
+ body.repertoire .catalogue-layout{grid-template-columns:clamp(280px,14vw,475px) minmax(0,1fr)}
+ body.repertoire #catalogue :is(.card-description,.card-meta,.sidebar-list button,.card-actions a,.pdf-menu){font-size:clamp(18px,.8vw,28px)!important}
+}
