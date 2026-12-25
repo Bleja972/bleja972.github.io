@@ -1,5 +1,447 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numbers in Space · Year 4</title><meta name="description" content="Explore nine number missions up to 10,000."><link rel="canonical" href="https://bleja972.github.io/en/games/nombres-espace-ce2/"><link rel="stylesheet" href="/assets/ce2-hd/play.css"><body data-view="game" data-game="8" data-dir="/jeux/nombres-espace-ce1/">
-<div id="scenery" data-hd="1" style="background-image:url(/jeux/nombres-espace-ce1/galaxie.webp)"><canvas id="life"></canvas><div id="world"><div id="planet"></div><div id="badge"></div></div></div>
-<header><a href="/en/level/ce2/">⌂ Year 4</a><h1>Numbers in Space</h1><a href="/en/pdf/nombres-espace-ce2.pdf" target="_blank">PDF</a><button id="sound">♪</button><button id="full">⛶</button></header>
-<main><div id="hud"></div><progress max="20" value="0"></progress><select id="mode"></select><div id="task"></div><div id="lane"></div><div id="msg" aria-live="polite"></div><footer><button id="hint">?</button><button id="reset">↻</button></footer></main>
-<script>const $=id=>document.getElementById(id);(()=>{})();</script><script src="/assets/ce2-hd/play.js"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numbers in Space · Year 4</title><meta name="description" content="Explore nine number missions up to 10,000."><link rel="canonical" href="https://bleja972.github.io/en/games/nombres-espace-ce2/"><style>
+:root{--b:#163a59;--g:#2c9b58;--o:#ed8a2f;--v:#7355c8;--r:#d94b4b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#dff5ff,#fff0bd);color:#243746}
+.app{max-width:1080px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #cbdde8;border-radius:20px;padding:18px;box-shadow:0 8px 22px #17405a14}
+h1{margin:5px 0;color:var(--b)}.brand{font-weight:900;color:#8b5b2d}.muted{color:#657785}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.skill{border:3px solid #d6e1e8;border-radius:17px;background:#fff;padding:15px;text-align:left;cursor:pointer;min-height:120px}.skill strong{display:block;color:var(--b);margin-bottom:6px}.skill.eval{background:#fff3c7;border-color:#d9b345}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.badges{display:flex;gap:8px}.badge{background:#eef5f8;border-radius:10px;padding:8px 10px;font-weight:900}
+.progress{height:9px;background:#e6ecef;border-radius:99px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--g);width:0}
+.game{margin-top:14px;min-height:500px}.title{text-align:center;font-size:1.25rem;font-weight:900;color:var(--b)}.prompt{text-align:center;font-size:1.35rem;font-weight:900;margin:18px}
+.answer{height:58px;width:min(240px,80vw);font-size:1.45rem;font-weight:900;text-align:center;border:3px solid var(--v);border-radius:12px;background:#fff;color:#12324a}.center{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:900;cursor:pointer}.orange{background:var(--o);color:white}.green{background:var(--g);color:white}.navy{background:var(--b);color:white}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.feedback{min-height:34px;text-align:center;font-weight:900;margin-top:12px}.good{color:var(--g)}.bad{color:var(--r)}
+.choicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:auto}.choice,.sign{border:3px solid #b9c7d0;border-radius:13px;background:#fff;padding:15px;font-size:1.25rem;font-weight:900;cursor:pointer}.selected{border-color:var(--v)!important;background:#f0ecff!important}
+.order,.seq,.parts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px}.chip,.slot{min-width:76px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900}.chip{border:3px solid #77a9cc;background:#eef8ff;cursor:pointer;color:#12324a}.slot{border:3px dashed #adbcc5;background:#fff;color:#12324a}
+.block100{width:86px;height:86px;border:3px solid #68756b;background:repeating-linear-gradient(0deg,transparent 0 7px,#7a866f 7px 8px),repeating-linear-gradient(90deg,#f1d56d 0 7px,#7a866f 7px 8px)}.block10{width:16px;height:86px;border:3px solid #68756b;background:repeating-linear-gradient(0deg,#f1d56d 0 7px,#7a866f 7px 8px)}.block1{width:18px;height:18px;border:3px solid #68756b;background:#f1d56d}
+.speaker{width:72px;height:72px;border-radius:50%;border:0;background:#ed8a2f;color:white;font-size:2rem;cursor:pointer}
+.smallin{width:88px;height:48px;border:2px solid #acbbc4;border-radius:9px;text-align:center;font-size:1.2rem;font-weight:900;background:#fff;color:#12324a}
+@media(max-width:720px){.menu,.choicegrid{grid-template-columns:1fr}}
+
+.grouped-material{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:20px auto}
+.mat-cat{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;justify-content:center}
+.five-group{display:flex;gap:5px;padding-right:14px;border-right:4px solid #dbe3e8}
+.remainder-group{display:flex;gap:5px}
+.five-group .block100,.remainder-group .block100{margin-right:1px}
+.five-group .block10,.remainder-group .block10{margin-right:1px}
+.five-group .block1,.remainder-group .block1{margin-right:1px}
+.fritzCompareSmall{display:flex;justify-content:center;align-items:flex-start;gap:26px;flex-wrap:wrap;margin:18px auto 8px}
+.fritzOption{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:130px}
+.fritzMini{width:62px;height:auto;display:block}
+.fritzNumBtn{font-size:2.2rem;font-weight:900;color:#12324a;background:#fff;border:3px solid #c9d6e3;border-radius:16px;padding:12px 18px;min-width:120px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.fritzNumBtn:hover{transform:translateY(-1px);box-shadow:0 6px 12px rgba(0,0,0,.12)}
+.fritzNumBtn.selected{border-color:#3f7cff;box-shadow:0 0 0 4px rgba(63,124,255,.18)}
+.fritzHint{text-align:center;color:#567080;font-weight:700;margin-top:2px}
+
+
+/* Fritz fourni par l'enseignant */
+.fritzRealRow{
+  display:grid;
+  grid-template-columns:minmax(110px,1fr) 250px minmax(110px,1fr);
+  align-items:center;
+  gap:18px;
+  max-width:780px;
+  margin:18px auto;
+}
+.fritzRealNum{
+  font-size:2.6rem;
+  font-weight:900;
+  color:#12324a;
+  text-align:center;
+}
+.fritzReal{
+  width:250px;
+  max-width:100%;
+  height:170px;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+}
+.compareChoices{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.compareChoices .choice{
+  min-width:150px;
+  font-size:1.65rem;
+  color:#12324a;
+}
+
+/* Représentation pair / impair inspirée de la fiche d'évaluation */
+.parityWrap{
+  display:flex;
+  justify-content:center;
+  margin:18px auto;
+}
+.parityCard{
+  min-width:300px;
+  max-width:520px;
+  background:#fff;
+  border:3px solid #222;
+  border-radius:4px;
+  padding:20px;
+  color:#000;
+  text-align:center;
+}
+.parityNumber{
+  font-size:2rem;
+  font-weight:900;
+  color:#000;
+  margin:8px 0 14px;
+}
+.parityBlocks{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin:8px auto 14px;
+}
+.parityRow{
+  display:flex;
+  gap:2px;
+  justify-content:center;
+}
+.paritySquare{
+  width:26px;
+  height:26px;
+  border:2px solid #777;
+  background:#f7f7f7;
+}
+.parityButtons{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:flex-start;
+  max-width:210px;
+  margin:14px auto 0;
+  color:#000;
+  font-weight:700;
+}
+.parityButtons button{
+  width:100%;
+  border:2px solid #333;
+  background:#fff;
+  color:#000;
+  border-radius:6px;
+  padding:10px 12px;
+  text-align:left;
+  font-weight:800;
+  cursor:pointer;
+}
+.parityButtons button.selected{
+  background:#efefef !important;
+  border-color:#000 !important;
+  color:#000 !important;
+}
+.parityExpr{
+  font-size:1.45rem;
+  color:#000;
+  font-weight:900;
+  margin-top:8px;
+}
+@media(max-width:700px){
+  .fritzCompareSmall{gap:14px}
+  .fritzOption{min-width:110px}
+  .fritzMini{width:52px}
+  .fritzNumBtn{font-size:1.8rem;min-width:96px;padding:10px 14px}
+}
+
+
+/* ---------- ADAPTATION MULTI-ÉCRANS ---------- */
+html{font-size:16px}
+body{overflow-x:hidden}
+.app{width:min(100%,1120px);padding:clamp(8px,2vw,16px)}
+.card{padding:clamp(12px,2.5vw,18px)}
+h1{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2}
+.muted{font-size:clamp(.92rem,2vw,1rem)}
+.menu{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.skill{min-height:112px;padding:clamp(12px,2vw,15px)}
+.skill strong{font-size:clamp(1rem,2.2vw,1.12rem)}
+.skill span{font-size:clamp(.9rem,1.8vw,.98rem);line-height:1.35}
+.top{align-items:flex-start}
+.badges{flex-wrap:wrap}
+.badge{font-size:clamp(.9rem,1.8vw,1rem)}
+.game{min-height:clamp(430px,66vw,560px)}
+.title{font-size:clamp(1.12rem,2.5vw,1.35rem);line-height:1.3}
+.prompt{font-size:clamp(1.12rem,3vw,1.4rem);margin:clamp(12px,2.5vw,18px)}
+.answer{
+  width:min(320px,90vw);
+  height:clamp(54px,8vw,62px);
+  font-size:clamp(1.2rem,3.8vw,1.55rem);
+  min-width:0;
+}
+.smallin{
+  width:clamp(70px,16vw,95px);
+  height:clamp(44px,8vw,50px);
+  font-size:clamp(1rem,3vw,1.22rem);
+  flex:0 1 auto;
+}
+.btn{
+  min-height:48px;
+  padding:12px 16px;
+  font-size:clamp(.95rem,2.3vw,1.02rem);
+  touch-action:manipulation;
+}
+.actions{gap:10px}
+.center,.order,.seq,.parts,.choicegrid,.fritzCompareSmall,.compareChoices{
+  max-width:100%;
+}
+.choicegrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:min(100%,760px)}
+.choice,.sign,.chip,.slot,.fritzNumBtn{
+  touch-action:manipulation;
+}
+.choice{font-size:clamp(1.05rem,3vw,1.28rem)}
+.sign{min-width:58px;min-height:52px}
+.order,.seq{
+  row-gap:10px;
+  column-gap:8px;
+}
+.chip,.slot{
+  min-width:clamp(64px,15vw,84px);
+  height:clamp(50px,8vw,58px);
+  font-size:clamp(1.05rem,3vw,1.25rem);
+}
+.grouped-material{
+  gap:clamp(10px,2vw,18px);
+  margin:clamp(14px,3vw,20px) auto;
+  max-width:100%;
+}
+.mat-cat{gap:clamp(8px,1.5vw,14px)}
+.block100{
+  width:clamp(58px,12vw,86px);
+  height:clamp(58px,12vw,86px);
+  background-size:auto;
+}
+.block10{
+  width:clamp(14px,3.5vw,18px);
+  height:clamp(58px,12vw,86px);
+}
+.block1{
+  width:clamp(16px,4vw,20px);
+  height:clamp(16px,4vw,20px);
+}
+.five-group{gap:4px;padding-right:clamp(8px,2vw,14px)}
+.remainder-group{gap:4px}
+.fritzCompareSmall{
+  gap:clamp(14px,4vw,34px);
+  align-items:flex-end;
+}
+.fritzOption{min-width:clamp(105px,25vw,150px)}
+.fritzMini{width:clamp(46px,10vw,68px)}
+.fritzNumBtn{
+  min-width:clamp(92px,22vw,130px);
+  font-size:clamp(1.55rem,5vw,2.2rem);
+  padding:10px 14px;
+}
+.fritzHint{font-size:clamp(.92rem,2.5vw,1rem)}
+.speaker{
+  width:clamp(64px,14vw,76px);
+  height:clamp(64px,14vw,76px);
+  font-size:clamp(1.7rem,5vw,2.1rem);
+  touch-action:manipulation;
+}
+.parityWrap{max-width:100%;padding:0 4px}
+.parityCard{
+  width:min(100%,520px);
+  min-width:0;
+  padding:clamp(12px,3vw,20px);
+}
+.parityNumber{font-size:clamp(1.55rem,5vw,2rem)}
+.paritySquare{
+  width:clamp(20px,6vw,28px);
+  height:clamp(20px,6vw,28px);
+}
+.parityButtons{width:min(100%,260px);max-width:none}
+.parityButtons button{min-height:48px;font-size:clamp(.95rem,2.8vw,1.05rem)}
+.progress{height:10px}
+
+@media (max-width: 900px){
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{gap:8px}
+  .badges{width:100%}
+  .badge{flex:1 1 120px;text-align:center}
+}
+
+@media (max-width: 680px){
+  .app{padding:8px}
+  .menu{grid-template-columns:1fr}
+  .card{border-radius:16px}
+  .game{min-height:0}
+  .top{display:block}
+  .badges{margin-top:10px}
+  .badge{flex:1 1 30%}
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+  }
+  .actions .btn{width:100%}
+  .actions .btn:last-child{grid-column:1 / -1}
+  .center{gap:8px}
+  .order,.seq{justify-content:flex-start}
+  .order,.seq{
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding:6px 2px 10px;
+    scrollbar-width:thin;
+  }
+  .order .chip,.order .slot,.seq .slot,.seq .smallin{
+    flex:0 0 auto;
+  }
+  .grouped-material{
+    flex-direction:column;
+    align-items:center;
+  }
+  .mat-cat{max-width:100%}
+  .fritzCompareSmall{flex-wrap:nowrap}
+  .fritzOption{min-width:0;flex:1}
+  .fritzNumBtn{width:100%;min-width:0}
+  .parityCard{border-width:2px}
+}
+
+@media (max-width: 420px){
+  html{font-size:15px}
+  .badge{padding:7px 8px}
+  .skill{min-height:100px}
+  .answer{width:100%}
+  .actions{grid-template-columns:1fr}
+  .actions .btn:last-child{grid-column:auto}
+  .fritzCompareSmall{gap:8px}
+  .fritzMini{width:44px}
+  .fritzNumBtn{font-size:1.45rem;padding:9px 8px}
+  .paritySquare{width:20px;height:20px}
+}
+
+
+/* Ajustements demandés */
+.answer.wordsAnswer{
+  width:min(680px,96vw);
+  min-height:58px;
+  height:auto;
+  padding:12px 14px;
+  line-height:1.25;
+  white-space:normal;
+  resize:vertical;
+}
+.mn3tools{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.eraseBtn{
+  min-height:44px;
+  padding:10px 16px;
+  border:2px solid #b8c7d3;
+  background:#fff;
+  color:#12324a;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.eraseBtn:hover{background:#f5f9fc}
+.mn8decomp{
+  font-size:clamp(1.5rem,5vw,2.2rem);
+  font-weight:900;
+  color:#000;
+  margin:18px auto;
+  text-align:center;
+}
+
+
+/* Représentation pair / impair avec ones groupées */
+.pairModel{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:max-content;
+  gap:10px;
+  margin:18px auto 22px;
+}
+.unitRow{
+  display:flex;
+  gap:0;
+  justify-content:flex-start;
+}
+.unitSquare{
+  width:30px;
+  height:30px;
+  border:2px solid #222;
+  background:#fff;
+  box-sizing:border-box;
+}
+.unitSquare + .unitSquare{border-left-width:0}
+.singleUnit{
+  margin-top:4px;
+}
+@media(max-width:420px){
+  .unitSquare{width:26px;height:26px}
+}
+
+
+.successPct{
+  display:inline-block;
+  margin-left:10px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#eef5ff;
+  color:#12324a;
+  font-weight:900;
+  font-size:clamp(.95rem,2.5vw,1.05rem);
+}
+.finalPct{
+  font-size:clamp(1.35rem,4vw,1.8rem);
+  font-weight:900;
+  color:#12324a;
+  margin-top:10px;
+  text-align:center;
+}
+
+</style>
+<link rel="stylesheet" href="/assets/espace-ce2/arcade.css"><link rel="stylesheet" href="/assets/espace-ce2/espace.css">
+<style>
+/* Mission 7 : les signes restent centrés entre les cases. */
+#game .decomp-parts {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,5.5rem) max-content) minmax(0,5.5rem);
+  align-items:center;
+  gap:clamp(4px,1.5vw,12px);
+  margin-inline:0;
+}
+#game .decomp-parts .smallin {
+  width:100%;
+  min-width:0;
+  height:clamp(44px,8vw,58px);
+}
+#game .decomp-parts > span {
+  display:grid;
+  place-items:center;
+  line-height:1;
+  font-size:clamp(1.15rem,3vw,1.65rem);
+}
+</style>
+<link rel="stylesheet" href="/assets/espace-ce2/vol.css"><link rel="stylesheet" href="/assets/espace-ce2/orbite.css?v=pavehd1"><style>#flight #exercise .pick .words,#flight #exercise .big:not(.rock){overflow-wrap:anywhere;max-width:100%;height:auto;white-space:normal}#flight #exercise .big:not(.rock){width:auto} @media(max-width:600px){#flight #exercise .track > :is(input,b),#flight #exercise .columns label input{font-size:clamp(12px,3.8vw,20px)!important;padding:0!important}#flight #exercise .columns{gap:2px}#flight #exercise .pick button.rock[data-num]{font-size:3.6vw}#flight #exercise #docks b{font-size:3.4vw}}</style></head><body class="orbit">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="layout"><nav id="menu" aria-label="Numbers up to 10,000">
+<div id="traffic" aria-hidden="true"></div><div id="pilot" aria-hidden="true"></div><div id="bridge"><h1>Numbers up to 10,000</h1>
+<button class="planet" data-s="mn1" aria-label="1 · Count crystals"><canvas aria-hidden="true"></canvas><span>Count crystals</span></button>
+<button class="planet" data-s="mn2" aria-label="2 · Compare"><canvas aria-hidden="true"></canvas><span>Compare</span></button>
+<button class="planet" data-s="mn3" aria-label="3 · Order"><canvas aria-hidden="true"></canvas><span>Order</span></button>
+<button class="planet" data-s="mn4" aria-label="4 · Read and write"><canvas aria-hidden="true"></canvas><span>Read and write</span></button>
+<button class="planet" data-s="mn5" aria-label="5 · Dictation"><canvas aria-hidden="true"></canvas><span>Dictation</span></button>
+<button class="planet" data-s="mn6" aria-label="6 · Count in steps"><canvas aria-hidden="true"></canvas><span>Count in steps</span></button>
+<button class="planet" data-s="mn7" aria-label="7 · Build and split numbers"><canvas aria-hidden="true"></canvas><span>Build and split numbers</span></button>
+<button class="planet" data-s="mn8" aria-label="8 · Even and odd"><canvas aria-hidden="true"></canvas><span>Even and odd</span></button>
+<button class="planet" data-s="mn9" aria-label="9 · Number patterns"><canvas aria-hidden="true"></canvas><span>Number patterns</span></button>
+<button class="planet" data-s="eval" aria-label="All missions"><span>All missions</span></button>
+</div><div class="spaceNav"><a href="/en/level/ce2/">⌂ Year 4</a><a href="/en/pdf/nombres-espace-ce2.pdf" target="_blank" rel="noopener">PDF</a></div></nav>
+<main hidden id="flight">
+<header><button id="back">‹ Planets</button><div id="station"></div><button id="sound" aria-pressed="true">♫ Sound on</button></header>
+<section id="deck">
+<div id="route"></div>
+<div id="brief"><b id="world"></b><span id="counter"></span><span id="score"></span></div>
+<h2 id="task" tabindex="-1"></h2>
+<div id="exercise"></div>
+<div id="notice" role="status"></div>
+<div id="controls"><button id="hint">Hint</button><button id="verify">Check</button><button id="next" hidden>Next →</button></div>
+</section>
+</main></div></div>
+<script src="orbite.js?v=pavehd1"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
