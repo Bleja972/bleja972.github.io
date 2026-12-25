@@ -1,20 +1,116 @@
 <!doctype html>
-<html lang="es" translate="no"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Los cangrejos de las Salinas – Ordenar números</title>
+<html lang="es"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los cangrejos de Las Salinas — Ordenar números de 1.º a 3.º</title>
+<meta name="description" content="Ordena números hasta 100, 1.000 o 10.000 con los cangrejos de la playa de Las Salinas.">
 <link rel="canonical" href="https://bleja972.github.io/es/games/crabes-des-salines/">
-<meta name="description" content="Practica la comparación y la ordenación de números con los cangrejos de las Salinas en un juego interactivo de matemáticas.">
-<style>
-*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Arial,sans-serif;background:#060c19;color:#eef5ff}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:linear-gradient(125deg,#162751,#0c152b);border-bottom:1px solid #668bd2}
-h1{margin:0;font-size:clamp(15px,2vw,19px);color:#ffe566}
-nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:#ffe566;background:#1d345d;border:1px solid #6f92d1;border-radius:10px;padding:7px 11px;text-decoration:none;font-weight:800}
-main{height:calc(100dvh - 58px);min-height:440px}iframe{width:100%;height:100%;border:0;display:block;background:#050c19}
-#translation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){header{padding:6px 9px}main{height:calc(100dvh - 95px)}}
-</style>
-<script defer src="/assets/traducciones/numeracion-mental-es.js?v=es-traduction-20261125b"></script>
-<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head><body><header><h1>Los cangrejos de las Salinas</h1><nav><a href="/es/">← Juegos en español</a><a href="/jeux/crabes-des-salines/" lang="fr">Versión francesa</a></nav></header>
-<p id="translation-status" role="status" aria-live="polite">Cargando el juego en español</p>
-<main><iframe id="translated-game" title="Los cangrejos de las Salinas" src="/jeux/crabes-des-salines/" loading="eager" allow="autoplay; fullscreen"></iframe></main>
-</body></html>
+<link rel="stylesheet" href="/jeux/crabes-des-salines/salines.css"><link rel="stylesheet" href="/jeux/crabes-des-salines/cinema.css"></head>
+<body><main><div id="view"><div id="scenery" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
+<nav><a href="/es/" target="_top">‹ Inicio</a><div><button id="ranking">Puntos</button> <button id="sheets">PDF</button> <button id="motion" aria-pressed="true">Animación</button> <button id="fullscreen">Pantalla completa</button></div></nav>
+<section id="menu"><header><div class="location">Martinica  ◆  Sainte-Anne</div><h1>Los cangrejos <span>de Las Salinas</span></h1><div id="level-label"></div></header>
+<div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>Elige tu curso</h2><div class="actions" role="group" aria-label="Curso"><button type="button" data-level="CP" aria-pressed="false"><b>1.º</b><span>5 a 100</span></button><button type="button" data-level="CE1" aria-pressed="true"><b>2.º</b><span>50 a 1 000</span></button><button type="button" data-level="CE2" aria-pressed="false"><b>3.º</b><span>50 a 10 000</span></button></div><h2 class="instruction">Elige el orden</h2><div class="actions"><button class="primary" data-mode="asc">De menor<br>a mayor</button><button class="primary" data-mode="desc">De mayor<br>a menor</button><button data-mode="mix">Ambos<br>sentidos</button></div><p>5 rondas de 5 números · 1 punto por cada acierto al primer intento</p></div><canvas class="mascot" aria-hidden="true"></canvas></div></section>
+<section id="game" hidden><div class="hud"><span id="round"></span><span id="points"></span></div><h2 id="instruction"></h2>
+<p id="feedback" role="status"></p><div id="lane" aria-label="Números para ordenar"></div><div class="actions"><button id="clear">Borrar</button><button class="primary" id="check">Comprobar</button><button class="primary" id="next" hidden>Siguiente ronda</button><button id="menu-button">Menú</button></div></section>
+</div><section class="panel" id="result" hidden><h2>¡Partida terminada!</h2><p id="final" role="status"></p><form id="score-form"><p>Elige un apodo y un país para guardar tu puntuación.</p><div class="score-fields"><label>Animal<select id="alias-animal"></select></label><label>Cualidad<select id="alias-quality"></select></label><label>País o territorio<select id="country"></select></label></div><button class="primary" id="save-score" type="submit">Guardar resultado</button></form><p id="save-status" role="status"></p><button id="replay">Volver a jugar</button><p><a href="/es/catalogue/#catalogue">Más juegos</a></p></section>
+<dialog id="bonus"><button id="close">Cerrar ×</button><section id="board"><h2>Clasificación · <span id="score-level">2.º</span></h2><p>Los 10 mejores resultados de este navegador y tu última partida si quedó fuera. En caso de empate gana quien tardó menos.</p><div class="score-scroll" tabindex="0" role="region" aria-label="Clasificación de jugadores"><table><thead><tr><th scope="col">Puesto</th><th scope="col">Apodo</th><th scope="col">País</th><th scope="col">Modo</th><th scope="col">Puntos</th><th scope="col">Tiempo</th></tr></thead><tbody id="scores"></tbody></table></div></section>
+<section id="pdf"><h2>Fichas de Las Salinas</h2><p>Dos series de ocho ejercicios por curso.</p><div class="actions"><a class="button" href="/pdf/crabes-salines-cp-es.pdf">1.º · 5 a 100 · PDF</a> <a class="button" href="/pdf/crabes-salines-ce1-es.pdf">2.º · 50 a 1 000 · PDF</a> <a class="button" href="/pdf/crabes-salines-ce2-es.pdf">3.º · 50 a 10 000 · PDF</a></div></section></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={asc:'Ascendente',desc:'Descendente',mix:'Mixto'};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const duration=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s';};
+const icon='<canvas class="animal" aria-hidden="true"></canvas>';
+const levels={CP:{min:5,max:100,key:'crabes-salines-cp-scores-v1'},CE1:{min:50,max:1000,key:'crabes-salines-scores-v1'},CE2:{min:50,max:10000,key:'crabes-salines-ce2-scores-v1'}};
+const requestedLevel=new URLSearchParams(location.search).get('niveau');
+let level=Object.hasOwn(levels,requestedLevel)?requestedLevel:'CE1';
+let board=[];
+function loadBoard(key){let board=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))board=saved.filter(r=>r&&Object.hasOwn(labels,r.mode)&&Number.isInteger(r.points)&&r.points>=0&&r.points<=5&&Number.isFinite(r.ms)&&r.ms>=0).slice(0,11);}catch{}return board;}
+
+const animals=["Cangrejo", "Delfín", "Colibrí", "Tortuga", "Pelícano", "Zarigüeya", "Gecko", "Mariposa", "Raya", "Garza"];
+const qualities=["Arcoíris", "Rayo", "Estrella", "Coral", "Sol", "Valor", "Zafiro", "Laguna", "Sonrisa", "Cometa"];
+const regionNames=new Intl.DisplayNames(['es'],{type:'region'});
+const countries=["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW"];
+const countryLabel=code=>code&&countries.includes(code)?String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))+' '+regionNames.of(code):'—';
+function option(select,value,label){const el=document.createElement('option');el.value=value;el.textContent=label;select.append(el);}
+animals.forEach((v,i)=>option($('alias-animal'),String(i),v));
+qualities.forEach((v,i)=>option($('alias-quality'),String(i),v));
+option($('country'),'','Sin especificar');
+countries.sort((a,b)=>regionNames.of(a).localeCompare(regionNames.of(b),'es')).forEach(code=>option($('country'),code,countryLabel(code)));
+const pseudo=r=>animals[r.animal]&&qualities[r.quality]?animals[r.animal]+' '+qualities[r.quality]:'—';
+let pendingScore=null;
+function scores(){
+ const body=$('scores');body.replaceChildren();
+ if(!board.length){const td=body.insertRow().insertCell();td.colSpan=6;td.textContent='Aún no hay partidas terminadas.';return;}
+ board.forEach((r,i)=>{const row=body.insertRow();if(r.latest)row.style.background="#d6f6e9";[i<10?i+1:"Última partida",pseudo(r),countryLabel(r.country),labels[r.mode],r.points+' / 5',duration(r.ms)].forEach(v=>row.insertCell().textContent=v);});
+}
+function makeRounds(mode,range=levels[level]){
+ const pool=Array.from({length:range.max-range.min+1},(_,i)=>range.min+i);
+ for(let i=0;i<25;i++){const j=i+Math.floor(Math.random()*(pool.length-i));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const first=Math.random()<.5?'asc':'desc';
+ return Array.from({length:5},(_,i)=>({values:pool.slice(i*5,i*5+5),direction:mode==='mix'?(i%2?(first==='asc'?'desc':'asc'):first):mode}));
+}
+let mode,rounds,index,points,start,chosen,attempted,solved,nodes;
+function message(s,kind=''){$('feedback').textContent=s;$('feedback').className=kind;}
+function render(moved){
+ const lane=$('lane'),touchLayout=matchMedia('(pointer: coarse)').matches||matchMedia('(max-width: 1024px)').matches,first=touchLayout?new Map():new Map([...lane.children].map(el=>[el,el.getBoundingClientRect()]));
+ const order=[...chosen,...rounds[index].values.filter(n=>!chosen.includes(n))];
+ const ordered=order.map(n=>{const el=nodes.get(n);const picked=chosen.includes(n);el.setAttribute('aria-label',fmt(n));el.disabled=picked||solved;el.style.setProperty('--pos',chosen.indexOf(n));el.dataset.rank=picked?chosen.indexOf(n)+1:'';el.classList.toggle('picked',picked);return el;});
+ lane.replaceChildren(...ordered);
+ if(!touchLayout&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  order.forEach(n=>{const el=nodes.get(n),prev=first.get(el);if(!prev)return;const now=el.getBoundingClientRect(),x=prev.left-now.left;if(x&&el.animate){el.getAnimations().filter(a=>a.effect?.target===el).forEach(a=>a.cancel());el.animate([{transform:'translateX('+x+'px)'},{transform:'translateX(0)'}],{duration:360,easing:'ease-out'});}});
+  if(moved!==undefined){const el=nodes.get(moved);el.classList.remove('walk');void el.offsetWidth;el.classList.add('walk');setTimeout(()=>el.classList.remove('walk'),480);}
+ }
+ $('clear').disabled=!chosen.length||solved;$('check').hidden=solved;
+}
+function round(){
+ $('lane').classList.remove('dance');chosen=[];attempted=false;solved=false;nodes=new Map();$('lane').replaceChildren();
+ $('round').textContent='Ronda '+(index+1)+' / 5';$('points').textContent=points+' / 5 puntos';
+ $('instruction').textContent=rounds[index].direction==='asc'?'De menor a mayor':'De mayor a menor';
+ $('next').hidden=true;$('next').textContent=index===4?'Ver resultado':'Siguiente ronda';
+ rounds[index].values.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='crab';const s=document.createElement('span');s.className='sign';s.textContent=fmt(n);b.append(s);b.insertAdjacentHTML('beforeend',icon);b.onclick=()=>{if(solved||chosen.includes(n))return;chosen.push(n);message(chosen.length===5?'Ya puedes comprobar el orden.':'Cangrejos ordenados: '+chosen.length+' de 5.');render(n);const next=rounds[index].values.find(v=>!chosen.includes(v));if(!matchMedia('(pointer: coarse)').matches)(next===undefined?$('check'):nodes.get(next)).focus({preventScroll:true});};nodes.set(n,b);});
+ message('Elige el primer cangrejo.');render();
+}
+function play(m){mode=m;rounds=makeRounds(m);index=0;points=0;start=performance.now();$('menu').hidden=true;$('result').hidden=true;$('game').hidden=false;window.scrollTo(0,0);round();if(!matchMedia('(pointer: coarse)').matches)nodes.values().next().value.focus({preventScroll:true});}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>play(b.dataset.mode));
+$('clear').onclick=()=>{if(solved)return;chosen=[];message('Vuelve a empezar.');render();nodes.values().next().value.focus({preventScroll:true});};
+$('check').onclick=()=>{
+ if(solved)return;
+ if(chosen.length!==5){const left=5-chosen.length;message(left===1?'Elige un cangrejo más antes de comprobar.':'Elige '+left+' cangrejos más antes de comprobar.','bad');return;}
+ const expected=[...rounds[index].values].sort((a,b)=>rounds[index].direction==='asc'?a-b:b-a);
+ if(!chosen.every((n,i)=>n===expected[i])){attempted=true;message('¡Casi! Pulsa Borrar e inténtalo en el orden indicado.','bad');$('clear').focus();return;}
+ if(!attempted)points++;solved=true;$('lane').classList.add('dance');$('points').textContent=points+' / 5 puntos';message('¡Muy bien! Los cangrejos están en orden.','good');render();$('next').hidden=false;$('next').focus({preventScroll:true});
+};
+$('next').onclick=()=>{if(!solved)return;if(index<4){index++;round();nodes.values().next().value.focus();return;}
+ const ms=performance.now()-start;
+ pendingScore={mode,points,ms};
+ $('score-form').hidden=false;$('save-status').textContent='';
+ $('game').hidden=true;$('result').hidden=false;window.scrollTo(0,0);
+ $('final').textContent=points+' / 5 aciertos al primer intento · '+duration(ms);
+ $('alias-animal').focus();
+};
+$('score-form').onsubmit=e=>{
+ e.preventDefault();if(!pendingScore){$('save-status').textContent='Termina la partida para guardar el resultado.';return;}
+ const animal=Number($('alias-animal').value),quality=Number($('alias-quality').value),country=$('country').value;
+ if(!Number.isInteger(animal)||!animals[animal]||!Number.isInteger(quality)||!qualities[quality]||(country&&!countries.includes(country))){$('save-status').textContent='Revisa tu apodo y país.';return;}
+ const entry={...pendingScore,animal,quality,country,latest:true};pendingScore=null;board=board.slice(0,10);board.forEach(r=>delete r.latest);board.push(entry);
+ board.sort((a,b)=>b.points-a.points||a.ms-b.ms);board=board.slice(0,10);if(!board.includes(entry))board.push(entry);
+ let saved=true;try{localStorage.setItem(levels[level].key,JSON.stringify(board));}catch{saved=false;}scores();
+ $('score-form').hidden=true;
+ $('save-status').textContent=saved?'Resultado guardado para '+pseudo(entry)+' !':'Resultado de '+pseudo(entry)+'. Este navegador no puede conservarlo al cerrarse.';
+ $('replay').focus();
+};
+function menu(){pendingScore=null;$('game').hidden=true;$('result').hidden=true;$('menu').hidden=false;window.scrollTo(0,0);document.querySelector('[data-mode]').focus();}
+function selectLevel(next){
+ level=next;const grade={"CP": "1.º", "CE1": "2.º", "CE2": "3.º"}[level];const {min,max,key}=levels[level];
+ $('level-label').textContent=grade+' · NUMERACIÓN · '+fmt(min)+' A '+fmt(max);
+ $('score-level').textContent=grade;
+ document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));
+ document.querySelectorAll('[data-level-links]').forEach(el=>el.hidden=el.dataset.levelLinks!==level);
+ board=loadBoard(key);scores();
+}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>selectLevel(b.dataset.level));
+$('menu-button').onclick=menu;$('replay').onclick=menu;selectLevel(level);
+</script>
+
+<script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script>
+<script src="/jeux/crabes-des-salines/mer-hd.js"></script><script type="module" src="/jeux/crabes-des-salines/crabe-hd.js"></script></body></html>

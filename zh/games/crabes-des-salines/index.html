@@ -1,25 +1,116 @@
-<!doctype html><html data-gc-zh-wrapper="" lang="zh-Hans"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>数字大小排序｜盐滩螃蟹数学游戏｜小学一年级、二年级、三年级数学</title><meta name="description" content="通过盐滩螃蟹互动游戏比较数字大小，练习从小到大或从大到小排列数字。">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://bleja972.github.io/zh/games/crabes-des-salines/">
-<link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/crabes-des-salines/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/crabes-des-salines/">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="数字大小排序｜盐滩螃蟹数学游戏｜小学一年级、二年级、三年级数学"><meta property="og:description" content="从小到大或从大到小排列数字。"><meta property="og:url" content="https://bleja972.github.io/zh/games/crabes-des-salines/">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:16px/1.4 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;background:#092b41}
-header{position:relative;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;background:#09273f;border-bottom:2px solid #78dce6}
-h1{font-size:clamp(15px,2.5vw,20px);margin:0}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{background:#dcf9fc;color:#133349;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:bold;box-shadow:0 3px 0 #4c9da9}
-nav a[lang=fr]{background:#ffebc6;box-shadow:0 3px 0 #ba9455}
-nav a:focus-visible{outline:3px solid #ffd44c}
-main{height:calc(100dvh - 67px);min-height:420px}
-iframe{border:0;display:block;width:100%;height:100%;background:#fff}
-#translation-status{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-@media(max-width:620px){header{padding:6px 9px}h1{width:100%}nav a{padding:5px 9px;font-size:13px}main{height:calc(100dvh - 92px)}}
-</style><script defer src="/assets/traductions/numeration-chinois.js?v=20261117"></script>
-<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head><body><header><h1>🇨🇳 盐滩上的螃蟹</h1><nav aria-label="语言与导航"><a href="/zh/">返回中文游戏</a><a href="https://bleja972.github.io/jeux/crabes-des-salines/" lang="fr">🇫🇷 Version française</a></nav></header>
-<p id="translation-status" role="status" aria-live="polite">正在加载中文游戏。</p>
-<main><iframe id="translated-game" src="/jeux/crabes-des-salines/" title="盐滩上的螃蟹 — 互动数字游戏" loading="eager" allow="fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></main><div style="text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px auto;position:relative;z-index:5"><a href="/pdf/crabes-salines-cp-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">一年级 · 一年级 · 2页 PDF</a><a href="/pdf/crabes-salines-ce1-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">二年级 · 二年级 · 2页 PDF</a><a href="/pdf/crabes-salines-ce2-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">三年级 · 三年级 · 2页 PDF</a></div>
-</body></html>
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盐滩上的螃蟹— 一至三年级数字排序</title>
+<meta name="description" content="和马提尼克岛盐滩上的螃蟹一起练习数字排序，最大数可选100、1000或10000。">
+<link rel="canonical" href="https://bleja972.github.io/zh/games/crabes-des-salines/">
+<link rel="stylesheet" href="/jeux/crabes-des-salines/salines.css"><link rel="stylesheet" href="/jeux/crabes-des-salines/cinema.css"></head>
+<body><main><div id="view"><div id="scenery" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
+<nav><a href="/zh/" target="_top">‹ 首页</a><div><button id="ranking">成绩</button> <button id="sheets">PDF</button> <button id="motion" aria-pressed="true">动画</button> <button id="fullscreen">全屏</button></div></nav>
+<section id="menu"><header><div class="location">马提尼克  ◆  圣安娜</div><h1>盐滩上的<span>螃蟹</span></h1><div id="level-label"></div></header>
+<div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>选择年级</h2><div class="actions" role="group" aria-label="年级"><button type="button" data-level="CP" aria-pressed="false"><b>一年级</b><span>5 至 100</span></button><button type="button" data-level="CE1" aria-pressed="true"><b>二年级</b><span>50 至 1 000</span></button><button type="button" data-level="CE2" aria-pressed="false"><b>三年级</b><span>50 至 10 000</span></button></div><h2 class="instruction">选择排列顺序</h2><div class="actions"><button class="primary" data-mode="asc">从小到大</button><button class="primary" data-mode="desc">从大到小</button><button data-mode="mix">混合练习</button></div><p>共5轮，每轮5个数，首次排列正确得1分</p></div><canvas class="mascot" aria-hidden="true"></canvas></div></section>
+<section id="game" hidden><div class="hud"><span id="round"></span><span id="points"></span></div><h2 id="instruction"></h2>
+<p id="feedback" role="status"></p><div id="lane" aria-label="待排列的数字"></div><div class="actions"><button id="clear">清空</button><button class="primary" id="check">检查</button><button class="primary" id="next" hidden>下一轮</button><button id="menu-button">菜单</button></div></section>
+</div><section class="panel" id="result" hidden><h2>游戏结束！</h2><p id="final" role="status"></p><form id="score-form"><p>选择昵称和国家或地区，保存成绩。</p><div class="score-fields"><label>动物<select id="alias-animal"></select></label><label>特征<select id="alias-quality"></select></label><label>国家或地区<select id="country"></select></label></div><button class="primary" id="save-score" type="submit">保存成绩</button></form><p id="save-status" role="status"></p><button id="replay">再玩一次</button><p><a href="/zh/catalogue/#catalogue">更多游戏</a></p></section>
+<dialog id="bonus"><button id="close">关闭 ×</button><section id="board"><h2>排行榜 · <span id="score-level">二年级</span></h2><p>显示此浏览器中的前十名及未上榜的最近一次成绩。同分时用时短者优先。</p><div class="score-scroll" tabindex="0" role="region" aria-label="玩家排名"><table><thead><tr><th scope="col">排名</th><th scope="col">昵称</th><th scope="col">国家或地区</th><th scope="col">模式</th><th scope="col">分数</th><th scope="col">用时</th></tr></thead><tbody id="scores"></tbody></table></div></section>
+<section id="pdf"><h2>盐滩上的螃蟹练习单</h2><p>每个年级两组练习，每组八题。</p><div class="actions"><a class="button" href="/pdf/crabes-salines-cp-zh.pdf">一年级 · 5 至 100 · PDF</a> <a class="button" href="/pdf/crabes-salines-ce1-zh.pdf">二年级 · 50 至 1 000 · PDF</a> <a class="button" href="/pdf/crabes-salines-ce2-zh.pdf">三年级 · 50 至 10 000 · PDF</a></div></section></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={asc:'升序',desc:'降序',mix:'混合'};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const duration=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+' 分 '+String(s%60).padStart(2,'0')+' 秒';};
+const icon='<canvas class="animal" aria-hidden="true"></canvas>';
+const levels={CP:{min:5,max:100,key:'crabes-salines-cp-scores-v1'},CE1:{min:50,max:1000,key:'crabes-salines-scores-v1'},CE2:{min:50,max:10000,key:'crabes-salines-ce2-scores-v1'}};
+const requestedLevel=new URLSearchParams(location.search).get('niveau');
+let level=Object.hasOwn(levels,requestedLevel)?requestedLevel:'CE1';
+let board=[];
+function loadBoard(key){let board=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))board=saved.filter(r=>r&&Object.hasOwn(labels,r.mode)&&Number.isInteger(r.points)&&r.points>=0&&r.points<=5&&Number.isFinite(r.ms)&&r.ms>=0).slice(0,11);}catch{}return board;}
+
+const animals=["螃蟹", "海豚", "蜂鸟", "海龟", "鹈鹕", "负鼠", "壁虎", "蝴蝶", "鳐鱼", "苍鹭"];
+const qualities=["彩虹", "闪电", "星星", "珊瑚", "阳光", "勇气", "蓝宝石", "潟湖", "微笑", "彗星"];
+const regionNames=new Intl.DisplayNames(['zh'],{type:'region'});
+const countries=["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW"];
+const countryLabel=code=>code&&countries.includes(code)?String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))+' '+regionNames.of(code):'—';
+function option(select,value,label){const el=document.createElement('option');el.value=value;el.textContent=label;select.append(el);}
+animals.forEach((v,i)=>option($('alias-animal'),String(i),v));
+qualities.forEach((v,i)=>option($('alias-quality'),String(i),v));
+option($('country'),'','未填写');
+countries.sort((a,b)=>regionNames.of(a).localeCompare(regionNames.of(b),'zh')).forEach(code=>option($('country'),code,countryLabel(code)));
+const pseudo=r=>animals[r.animal]&&qualities[r.quality]?animals[r.animal]+' '+qualities[r.quality]:'—';
+let pendingScore=null;
+function scores(){
+ const body=$('scores');body.replaceChildren();
+ if(!board.length){const td=body.insertRow().insertCell();td.colSpan=6;td.textContent='还没有完成的游戏。';return;}
+ board.forEach((r,i)=>{const row=body.insertRow();if(r.latest)row.style.background="#d6f6e9";[i<10?i+1:"最近一次",pseudo(r),countryLabel(r.country),labels[r.mode],r.points+' / 5',duration(r.ms)].forEach(v=>row.insertCell().textContent=v);});
+}
+function makeRounds(mode,range=levels[level]){
+ const pool=Array.from({length:range.max-range.min+1},(_,i)=>range.min+i);
+ for(let i=0;i<25;i++){const j=i+Math.floor(Math.random()*(pool.length-i));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const first=Math.random()<.5?'asc':'desc';
+ return Array.from({length:5},(_,i)=>({values:pool.slice(i*5,i*5+5),direction:mode==='mix'?(i%2?(first==='asc'?'desc':'asc'):first):mode}));
+}
+let mode,rounds,index,points,start,chosen,attempted,solved,nodes;
+function message(s,kind=''){$('feedback').textContent=s;$('feedback').className=kind;}
+function render(moved){
+ const lane=$('lane'),touchLayout=matchMedia('(pointer: coarse)').matches||matchMedia('(max-width: 1024px)').matches,first=touchLayout?new Map():new Map([...lane.children].map(el=>[el,el.getBoundingClientRect()]));
+ const order=[...chosen,...rounds[index].values.filter(n=>!chosen.includes(n))];
+ const ordered=order.map(n=>{const el=nodes.get(n);const picked=chosen.includes(n);el.setAttribute('aria-label',fmt(n));el.disabled=picked||solved;el.style.setProperty('--pos',chosen.indexOf(n));el.dataset.rank=picked?chosen.indexOf(n)+1:'';el.classList.toggle('picked',picked);return el;});
+ lane.replaceChildren(...ordered);
+ if(!touchLayout&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  order.forEach(n=>{const el=nodes.get(n),prev=first.get(el);if(!prev)return;const now=el.getBoundingClientRect(),x=prev.left-now.left;if(x&&el.animate){el.getAnimations().filter(a=>a.effect?.target===el).forEach(a=>a.cancel());el.animate([{transform:'translateX('+x+'px)'},{transform:'translateX(0)'}],{duration:360,easing:'ease-out'});}});
+  if(moved!==undefined){const el=nodes.get(moved);el.classList.remove('walk');void el.offsetWidth;el.classList.add('walk');setTimeout(()=>el.classList.remove('walk'),480);}
+ }
+ $('clear').disabled=!chosen.length||solved;$('check').hidden=solved;
+}
+function round(){
+ $('lane').classList.remove('dance');chosen=[];attempted=false;solved=false;nodes=new Map();$('lane').replaceChildren();
+ $('round').textContent='轮次 '+(index+1)+' / 5';$('points').textContent=points+' / 5 分';
+ $('instruction').textContent=rounds[index].direction==='asc'?'从小到大排列':'从大到小排列';
+ $('next').hidden=true;$('next').textContent=index===4?'查看成绩':'下一轮';
+ rounds[index].values.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='crab';const s=document.createElement('span');s.className='sign';s.textContent=fmt(n);b.append(s);b.insertAdjacentHTML('beforeend',icon);b.onclick=()=>{if(solved||chosen.includes(n))return;chosen.push(n);message(chosen.length===5?'现在可以检查排列顺序了。':'已排列：'+chosen.length+' / 5。');render(n);const next=rounds[index].values.find(v=>!chosen.includes(v));if(!matchMedia('(pointer: coarse)').matches)(next===undefined?$('check'):nodes.get(next)).focus({preventScroll:true});};nodes.set(n,b);});
+ message('请选择第一只螃蟹。');render();
+}
+function play(m){mode=m;rounds=makeRounds(m);index=0;points=0;start=performance.now();$('menu').hidden=true;$('result').hidden=true;$('game').hidden=false;window.scrollTo(0,0);round();if(!matchMedia('(pointer: coarse)').matches)nodes.values().next().value.focus({preventScroll:true});}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>play(b.dataset.mode));
+$('clear').onclick=()=>{if(solved)return;chosen=[];message('请重新排列。');render();nodes.values().next().value.focus({preventScroll:true});};
+$('check').onclick=()=>{
+ if(solved)return;
+ if(chosen.length!==5){const left=5-chosen.length;message(left===1?'请再选一只螃蟹后检查。':'请再选'+left+'只螃蟹后检查。','bad');return;}
+ const expected=[...rounds[index].values].sort((a,b)=>rounds[index].direction==='asc'?a-b:b-a);
+ if(!chosen.every((n,i)=>n===expected[i])){attempted=true;message('顺序不对，点击清空后再试一次。','bad');$('clear').focus();return;}
+ if(!attempted)points++;solved=true;$('lane').classList.add('dance');$('points').textContent=points+' / 5 分';message('真棒！螃蟹排对了！','good');render();$('next').hidden=false;$('next').focus({preventScroll:true});
+};
+$('next').onclick=()=>{if(!solved)return;if(index<4){index++;round();nodes.values().next().value.focus();return;}
+ const ms=performance.now()-start;
+ pendingScore={mode,points,ms};
+ $('score-form').hidden=false;$('save-status').textContent='';
+ $('game').hidden=true;$('result').hidden=false;window.scrollTo(0,0);
+ $('final').textContent=points+' / 5 轮首次答对 · '+duration(ms);
+ $('alias-animal').focus();
+};
+$('score-form').onsubmit=e=>{
+ e.preventDefault();if(!pendingScore){$('save-status').textContent='完成游戏后才能保存成绩。';return;}
+ const animal=Number($('alias-animal').value),quality=Number($('alias-quality').value),country=$('country').value;
+ if(!Number.isInteger(animal)||!animals[animal]||!Number.isInteger(quality)||!qualities[quality]||(country&&!countries.includes(country))){$('save-status').textContent='请检查昵称和国家或地区。';return;}
+ const entry={...pendingScore,animal,quality,country,latest:true};pendingScore=null;board=board.slice(0,10);board.forEach(r=>delete r.latest);board.push(entry);
+ board.sort((a,b)=>b.points-a.points||a.ms-b.ms);board=board.slice(0,10);if(!board.includes(entry))board.push(entry);
+ let saved=true;try{localStorage.setItem(levels[level].key,JSON.stringify(board));}catch{saved=false;}scores();
+ $('score-form').hidden=true;
+ $('save-status').textContent=saved?'成绩已保存：'+pseudo(entry)+' !':'成绩：'+pseudo(entry)+'。此浏览器关闭后不能保留成绩。';
+ $('replay').focus();
+};
+function menu(){pendingScore=null;$('game').hidden=true;$('result').hidden=true;$('menu').hidden=false;window.scrollTo(0,0);document.querySelector('[data-mode]').focus();}
+function selectLevel(next){
+ level=next;const grade={"CP": "一年级", "CE1": "二年级", "CE2": "三年级"}[level];const {min,max,key}=levels[level];
+ $('level-label').textContent=grade+' · 数字排序 · '+fmt(min)+' 至 '+fmt(max);
+ $('score-level').textContent=grade;
+ document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));
+ document.querySelectorAll('[data-level-links]').forEach(el=>el.hidden=el.dataset.levelLinks!==level);
+ board=loadBoard(key);scores();
+}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>selectLevel(b.dataset.level));
+$('menu-button').onclick=menu;$('replay').onclick=menu;selectLevel(level);
+</script>
+
+<script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script>
+<script src="/jeux/crabes-des-salines/mer-hd.js"></script><script type="module" src="/jeux/crabes-des-salines/crabe-hd.js"></script></body></html>
