@@ -1,5 +1,80 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Los cangrejos del tómbolo · 3.º de Primaria</title><meta name="description" content="Identifica pares, impares y múltiplos de 2, 5 o 10."><link rel="canonical" href="https://bleja972.github.io/es/games/crabes-tombolo-ce2/"><link rel="stylesheet" href="/assets/ce2-hd/play.css"><body data-view="game" data-game="7" data-dir="/jeux/crabes-du-tombolo/">
-<div id="scenery" data-hd="1" style="background-image:url(/jeux/crabes-du-tombolo/tombolo-hd.webp)"><canvas id="life"></canvas><div id="world"><div id="badge"></div></div></div>
-<header><a href="/es/nivel/ce2/">⌂ 3.º de Primaria</a><h1>Los cangrejos del tómbolo</h1><a href="/es/pdf/crabes-tombolo-ce2.pdf" target="_blank">PDF</a><button id="sound">♪</button><button id="full">⛶</button></header>
-<main><div id="hud"></div><progress max="20" value="0"></progress><select id="mode"></select><div id="task"></div><div id="lane"></div><div id="msg" aria-live="polite"></div><footer><button id="hint">?</button><button id="reset">↻</button></footer></main>
-<script>const $=id=>document.getElementById(id);(()=>{})();</script><script type="module" src="/jeux/crabes-du-tombolo/crabe.js?v=hd2"></script><script src="/assets/ce2-hd/play.js"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
+<!doctype html><html lang="es"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Los cangrejos del tómbolo · 3.º de Primaria</title><meta name="description" content="Identifica pares, impares y múltiplos de 2, 5 o 10."><link rel="canonical" href="https://bleja972.github.io/es/games/crabes-tombolo-ce2/"><link rel="stylesheet" href="/assets/tombolo-ce2/tombolo.css"><link rel="stylesheet" href="/assets/tombolo-ce2/cinema.css?v=hd2"><style>#view .deck .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:1%}#view .deck button[data-mode]{width:100%;min-width:0;padding:4% 2% 0;font-size:min(1.47vw,2.7vh)}#view .sign{font-size:18cqw}
+@media(max-aspect-ratio:1/1){#view .deck .actions{grid-template-columns:1fr 1fr}#view .deck button[data-mode]{height:min(18vw,10vh);font-size:min(3.55vw,2.25vh)}}</style></head><body><main><div id="view"><div id="scenery" data-hd="/assets/tombolo-ce2/tombolo-hd.webp" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
+<nav><a href="/es/nivel/ce2/">⌂ 3.º de Primaria</a><div><button id="ranking">Puntos</button> <button id="sheets">PDF</button> <button id="motion" aria-pressed="true">Animation</button> <button id="fullscreen">Pantalla completa</button></div></nav>
+<section id="menu"><header><div class="location">Martinique  ◆  Sainte-Marie</div><h1>Los cangrejos <span>del tómbolo</span></h1><div id="level-label">3.º de Primaria · DE 1000 A 9999</div></header>
+<div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>¿Qué cangrejos cruzarán?</h2>
+<div class="actions"><button data-mode="0">Pares<br><small>Múltiplos de 2</small></button><button data-mode="1">Números<br>impares</button><button data-mode="2">Múltiplos<br>de 5</button><button data-mode="3">Múltiplos<br>de 10</button></div><p>5 cruces · Encuentra 3 cangrejos cada vez.</p></div><canvas class="mascot" aria-hidden="true"></canvas></div></section>
+<section id="game" hidden>
+<div id="hud" class="hud"><span id="round"></span><span id="progress"></span><span id="score"></span></div>
+<h2 id="instruction"></h2><p id="feedback" role="status"></p>
+<div id="scene"><div id="lane" role="group" aria-label="Elige cangrejos"></div></div>
+<div class="actions"><button id="restart">Reiniciar</button><button id="next" hidden>Siguiente cruce</button><button id="menu-button">Menú</button></div></section></div>
+<dialog id="bonus"><button id="close">Cerrar</button><section id="board"><h2>Mis cruces</h2><div id="scores"></div></section>
+</dialog>
+<dialog id="end"><h2>¡Lo lograste!</h2><p id="result"></p><button id="again">Reiniciar</button><button id="leave">Menú</button></dialog></main>
+<script>
+'use strict';
+const icon='<canvas class="animal" aria-hidden="true"></canvas>';
+const $=id=>document.getElementById(id);
+const labels=['números pares','números impares','múltiplos de 5','múltiplos de 10'], endings=['0, 2, 4, 6 u 8','1, 3, 5, 7 o 9','0 o 5','0'];
+const TOTAL=5;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function valid(n){return [n%2===0,n%2===1,n%5===0,n%10===0][mode]}
+function makeRounds(){
+ const used=new Set();
+ function draw(d){let n;do{n=1000+10*Math.floor(Math.random()*900)+d}while(used.has(n));used.add(n);return n}
+ return Array.from({length:5},(_,i)=>{
+ const digits=shuffle([0,1,2,3,4,5,6,7,8,9]);
+ const yes=mode===3?[0,0,0]:mode===2?[0,5,i%2?0:5]:digits.filter(valid).slice(0,3);
+ const no=mode===3?[5,...digits.filter(d=>d%5).slice(0,2)]:digits.filter(d=>!valid(d)).slice(0,3);
+ return shuffle([...yes,...no].map(draw))
+ })
+}
+let mode,rounds,index,good,errors,found;
+function update(){$('round').textContent='Cruce '+(index+1)+' / '+TOTAL;$('progress').textContent='Cangrejos : '+found+' / 3';$('score').textContent='Aciertos : '+good+' · Errores : '+errors;}
+function feedback(t,type=''){$('feedback').textContent=t;$('feedback').className='feedback '+type;}
+function showRound(){
+ found=0;$('next').hidden=true;$('lane').replaceChildren();$('scene').querySelectorAll('.traveler').forEach(el=>el.remove());
+ $('instruction').textContent='Pulsa los '+labels[mode]+'.';
+ rounds[index].forEach(n=>{
+  const b=document.createElement('button');b.type='button';b.className='crab';b.innerHTML='<span class="sign">'+n+'</span>'+icon;b.onclick=()=>choose(n,b);$('lane').append(b);
+ });
+ update();feedback('Elige tres cangrejos.');
+}
+
+function travel(n,b){
+ const el=document.createElement('div');el.className='crab traveler walk';el.setAttribute('aria-hidden','true');el.innerHTML=icon;
+ let rect=b.getBoundingClientRect(),box=$('scene').getBoundingClientRect(),x=(rect.left+rect.width/2-box.left)/box.width*100,y=(rect.bottom-box.top)/box.height*100;
+ el.style.width=rect.width+'px';el.style.left=x+'%';el.style.top=y+'%';
+ if(document.body.classList.contains('calm')||!el.animate)return;
+ $('scene').append(el);
+ let a=el.animate([[x,y,1,0],[50,62,.72,-8],[47,51,.41,7],[42,44,.18,-4],[42,43,.12,0]].map(([left,top,k,rot],i)=>({left:left+'%',top:top+'%',transform:'translate(-50%,-100%) scale('+k+') rotate('+rot+'deg)',opacity:i===4?0:1})),{duration:1950,easing:'ease-in-out',delay:510,fill:'both'});
+ a.onfinish=()=>el.remove()
+}
+function choose(n,b){
+ if(b.disabled||found===3)return;
+ b.disabled=true;
+ if(!valid(n)){errors++;b.classList.add('wrong');feedback(n+' no sirve. Busca un número que termine en '+endings[mode]+'.','bad');}
+ else {travel(n,b);b.classList.add('correct','picked');if(!$('scene').querySelector('.traveler'))b.classList.add('stay');found++;good++;feedback(found===3?'¡Muy bien! ¡Los tres han cruzado!':'¡Muy bien! '+n+' es '+['par','impar','múltiplo de 5','múltiplo de 10'][mode]+' !','good');}
+ update();
+ if(found===3){$('lane').querySelectorAll('button').forEach(x=>x.disabled=true);$('next').textContent=index===TOTAL-1?'Ver resultado':'Siguiente cruce';$('next').hidden=false;$('next').focus({preventScroll:true});}
+ else if(document.activeElement===document.body)$('lane').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+
+const key='tombolo-ce2-v1';
+function scores(save){
+ let results=[];try{results=JSON.parse(localStorage.getItem(key)||'[]').filter(v=>[0,1,2,3].includes(v.mode)&&Number.isInteger(v.errors)&&v.errors>=0&&v.errors<=15)}catch{}
+ if(save){results.unshift({mode,errors});try{localStorage.setItem(key,JSON.stringify(results.slice(0,10)))}catch{}}
+ $('scores').replaceChildren();for(let r of results.slice(0,10)){let p=document.createElement('p');p.textContent=labels[r.mode]+' · '+Math.round(1500/(15+r.errors))+' % · '+r.errors+' ('+'Errores'+')';$('scores').append(p)}
+ if(!results.length)$('scores').textContent='Aún no has terminado ninguna partida en este dispositivo.'
+}
+scores(false);
+function start(p){mode=p;rounds=makeRounds();index=good=errors=0;$('menu').hidden=true;$('game').hidden=false;showRound()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(+b.dataset.mode));
+$('restart').onclick=()=>start(mode);
+$('menu-button').onclick=()=>{$('game').hidden=true;$('menu').hidden=false;$('scene').querySelectorAll('.traveler').forEach(e=>e.remove())};
+$('again').onclick=()=>{$('end').close();start(mode)};
+$('leave').onclick=()=>{$('end').close();$('menu-button').click()};
+$('next').onclick=()=>{if(found!==3)return;if(index<TOTAL-1){index++;showRound();return}
+ $('next').hidden=true;$('result').textContent=good+' cangrejos han cruzado. '+errors+' ('+'Errores'+')'+' · '+Math.round(100*good/(good+errors))+' % de aciertos.';scores(true);$('end').showModal()};
+</script><script src="/assets/tombolo-ce2/mer.js?v=hd2"></script><script type="module" src="/assets/tombolo-ce2/crabe.js?v=hd2"></script><script>$('sheets').onclick=()=>window.open('/es/pdf/crabes-tombolo-ce2.pdf','_blank','noopener')</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
