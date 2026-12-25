@@ -1,0 +1,20 @@
+body.repertoire{--cyan:#f7d894;--pink:#fed998;--muted:#d6c9b5}
+.repertoire .site-header{background:#070604f5!important;border-bottom:1px solid #795831!important}
+.repertoire .site-header :is(nav,.brand,.favorite-count),.repertoire .hero-display,.repertoire .featured-game{background:transparent!important;box-shadow:none!important;border-color:#74562f!important;color:#ffe7b5!important}
+.repertoire .site-header nav a,.repertoire .hero .control-dark{background:linear-gradient(#2c2115,#110e09)!important;border:1px solid #745530!important;color:#ffe4ad!important;box-shadow:none!important;border-radius:10px}
+.repertoire .site-header nav a:is(:hover,[aria-current]),.repertoire .hero .control-primary{background:linear-gradient(112deg,#bf883e,#ffeab5 47%,#db9d48)!important;color:#1a1107!important;border-color:#ffc979!important;box-shadow:none!important}
+.repertoire .hero{isolation:isolate;border:1px solid #9a7646!important;background:linear-gradient(90deg,#090603da 0%,#140d066b 74%,#0b0704ac),url(/assets/cinema/posters/ship.webp) center 46%/cover!important;box-shadow:inset 0 0 80px #000b!important}
+.repertoire .hero:before,.repertoire .hero:after,.repertoire .arcade-sparks,.repertoire .hero-display:before,.repertoire .hero-display:after{display:none!important}
+.repertoire .hero :is(.hero-kicker,.hero-intro,.quiet-link,.featured-zoom){color:#ffeac5!important;text-shadow:0 2px 6px black}
+.repertoire .hero :is(.featured-head,.featured-foot,.featured-game){background:#100d08ed!important;color:#ffe3a7!important;border-color:#c49b58!important}
+.repertoire .hero .featured-head span{color:#ffdc92!important}
+.repertoire .hero .featured-head:before,.repertoire .hero-kicker-line{background:#f9d595!important;box-shadow:0 0 12px #f4ba66!important}
+.repertoire #level-grid .level-button,.repertoire #competences .home-domain{background-color:#130e09!important;border-color:#a37a44!important}
+.repertoire #level-grid .level-button:before,.repertoire #level-grid .level-button:after{display:none}
+.repertoire #competences .home-domain-levels a{color:#ffe9bb;border-color:#ad8850;background:#100b06b3}
+.repertoire #competences .home-domain-levels a:hover{color:#201504;background:#ffdd96}
+@media(min-width:1051px){body.repertoire #level-grid{grid-template-columns:repeat(auto-fit,minmax(min(15%,300px),1fr))}}
+@media(max-width:700px){body.repertoire #level-grid .level-button:last-child:nth-child(even){grid-column:auto}}
+body.repertoire .site-header nav.language-links [aria-current=page]{background:#ffde9a!important;color:#231600!important;box-shadow:none!important}
+body.repertoire main>.wrap>.level-section:first-child:not([aria-labelledby]){background:linear-gradient(95deg,#0d0804ee,#120b0666),url(/assets/cinema/posters/ship.webp) center 50%/cover;border:1px solid #8a6738;padding:clamp(20px,3vw,60px);border-radius:18px}
+body.repertoire .level-section .quiet-link{color:#ffdc9d!important}
