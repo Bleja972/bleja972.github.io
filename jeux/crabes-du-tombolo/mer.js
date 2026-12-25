@@ -1,19 +1,24 @@
 (()=>{
 const el=id=>document.getElementById(id),root=document.documentElement;
+const [onText,offText,exitText,fullText,resumeText,pauseText]=({
+en:['Sound on','Sound off','Exit full screen','Full screen','Resume','Pause'],
+es:['Con sonido','Sin sonido','Salir','Pantalla completa','Animar','Pausa'],
+zh:['声音开','声音关','退出全屏','全屏','播放','暂停']
+})[root.lang]||['Son activé','Son coupé','Réduire','Plein écran','Animer','Pause'];
 const full=el('fullscreen'),motion=el('motion'),sound=document.createElement('button');
-sound.textContent='Son activé';sound.setAttribute('aria-pressed','true');motion.before(sound,' ');
+sound.textContent=onText;sound.setAttribute('aria-pressed','true');motion.before(sound,' ');
 function changeFull(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else root.requestFullscreen?.().catch(()=>{})}
 full.onclick=changeFull;full.hidden=!document.fullscreenEnabled;
-document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Réduire':'Plein écran');
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?exitText:fullText);
 document.addEventListener('click',e=>{if(e.target.closest('[data-level],[data-mode]')&&!document.fullscreenElement&&!tried){tried=true;changeFull()}},true);
 let tried=false;
 for(const id of ['sheets','ranking'])el(id).onclick=()=>{el('board').hidden=id==='sheets';el('pdf').hidden=id!=='sheets';el('bonus').showModal()};
 el('close').onclick=()=>el('bonus').close();
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?'Animer':'Pause'}
+function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?resumeText:pauseText}
 motion.onclick=()=>{reduced=!reduced;sync()};sync();
 const beach=new Image(),birds=new Image(),surf=el('surf'),sky=el('sky'),c=surf.getContext('2d'),g=sky.getContext('2d');
-const hd=el('scenery').dataset.hd;beach.src=hd||'tombolo.webp';birds.src='oiseaux.webp';
+const hd=el('scenery').dataset.hd;beach.src=hd||'tombolo.webp';birds.src=new URL('oiseaux.webp',document.currentScript.src).href;
 let W=0,H=0,h=0,X=0,w=0,base=document.createElement('canvas'),time=0,last=0;
 const shores=hd?[[[0,.805],[.15,.713],[.3,.632],[.41,.577],[.465,.535],[.39,.487]],[[1,.81],[.84,.723],[.7,.638],[.57,.571],[.55,.528],[.43,.489]]]:[[[0,.79],[.14,.704],[.24,.64],[.36,.595],[.465,.54],[.385,.49]],[[1,.78],[.85,.698],[.74,.64],[.58,.578],[.565,.535],[.44,.50]]];
 function resize(){
@@ -82,6 +87,6 @@ function mix(){if(!ac||!on||document.hidden)return;let t=ac.currentTime;
  if(t>next){let pan=Math.random()*1.6-.8,hz=620+Math.random()*440;call(t+.04,pan,hz);if(Math.random()<.67)call(t+1,pan*.85,hz*.92);next=t+8+Math.random()*12}}
 setInterval(mix,110);
 document.addEventListener('pointerdown',init);document.addEventListener('keydown',init);
-sound.onclick=()=>{on=!on;sound.textContent=on?'Son activé':'Son coupé';sound.setAttribute('aria-pressed',String(on));if(on)init();else ac?.suspend()};
+sound.onclick=()=>{on=!on;sound.textContent=on?onText:offText;sound.setAttribute('aria-pressed',String(on));if(on)init();else ac?.suspend()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else if(ac&&on)init()});
 })();

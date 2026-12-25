@@ -1,26 +1,73 @@
-<!doctype html><html data-gc-zh-wrapper="" lang="zh-Hans"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>奇数与偶数练习｜沙洲螃蟹数学游戏｜小学二年级数学</title><meta name="description" content="辨认奇数和偶数，帮助螃蟹到达对岸，在互动游戏中巩固数的奇偶性。">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://bleja972.github.io/zh/games/crabes-du-tombolo/">
-<link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/crabes-du-tombolo/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/crabes-du-tombolo/">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="奇数与偶数练习｜沙洲螃蟹数学游戏｜小学二年级数学"><meta property="og:description" content="判断奇数与偶数，帮助螃蟹到达对岸。"><meta property="og:url" content="https://bleja972.github.io/zh/games/crabes-du-tombolo/">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:16px/1.4 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;background:#092b41}
-header{position:relative;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;background:#09273f;border-bottom:2px solid #78dce6}
-h1{font-size:clamp(15px,2.5vw,20px);margin:0}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{background:#dcf9fc;color:#133349;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:bold;box-shadow:0 3px 0 #4c9da9}
-nav a[lang=fr]{background:#ffebc6;box-shadow:0 3px 0 #ba9455}
-nav a:focus-visible{outline:3px solid #ffd44c}
-main{height:calc(100dvh - 67px);min-height:420px}
-iframe{border:0;display:block;width:100%;height:100%;background:#fff}
-#translation-status{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-@media(max-width:620px){header{padding:6px 9px}h1{width:100%}nav a{padding:5px 9px;font-size:13px}main{height:calc(100dvh - 92px)}}
-</style><script defer src="/assets/traductions/numeration-chinois.js?v=20261222d"></script>
-<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head><body><header><h1>🇨🇳 沙洲上的螃蟹</h1><nav aria-label="语言与导航"><a href="/zh/">返回中文游戏</a><a href="https://bleja972.github.io/jeux/crabes-du-tombolo/" lang="fr">🇫🇷 Version française</a></nav></header>
-<p id="translation-status" role="status" aria-live="polite">正在加载中文游戏。</p>
-<main><iframe id="translated-game" src="/jeux/crabes-du-tombolo/" title="沙洲上的螃蟹 — 互动数字游戏" loading="eager" allow="fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
-<div class="translated-worksheet" style="text-align:center;margin:16px auto;position:relative;z-index:5"><a href="/pdf/crabes-tombolo-pairs-impairs-zh.pdf" target="_blank" rel="noopener" type="application/pdf" style="display:inline-block;padding:12px 22px;border:1px solid #78caff;border-radius:10px;background:linear-gradient(#2484db,#12488e);color:#fff;font:bold 16px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 0 #092b59,0 6px 12px #0006">打印练习 PDF</a></div>
-</body></html>
+<!doctype html><html lang="zh" translate="no"><head><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>沙洲上的螃蟹 — 奇数和偶数</title><meta name="description" content="辨认20到999之间的奇数和偶数，帮助螃蟹穿过沙洲。"><link rel="canonical" href="https://bleja972.github.io/zh/games/crabes-du-tombolo/">
+<link rel="stylesheet" href="/jeux/crabes-du-tombolo/tombolo.css"><link rel="stylesheet" href="/jeux/crabes-du-tombolo/cinema.css?v=hd2"><style>html:lang(es) #menu h1{font-size:min(6vw,9vh)}html:lang(zh) #menu h1{letter-spacing:.04em}html:lang(zh) #instruction{letter-spacing:.03em}html:lang(zh) #view .deck button{font-size:min(3vw,4vh)}@media(orientation:portrait){html:lang(es) #menu h1{font-size:8.6vw}html:lang(zh) #menu h1 span{display:inline}html:lang(zh) #view .deck button{font-size:6vw}html:lang(es) #view #instruction{font-size:5.1vw}} </style></head><body><main><div id="view"><div id="scenery" data-hd="/jeux/crabes-du-tombolo/tombolo-hd.webp" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
+<nav><a href="/zh/catalogue/?niveau=CE1#catalogue" target="_top">‹ 二年级</a><div><button id="ranking">成绩</button> <button id="sheets">PDF</button> <button id="motion" aria-pressed="true">动画</button> <button id="fullscreen">全屏</button></div></nav>
+<section id="menu"><header><div class="location">马提尼克  ◆  圣玛丽</div><h1>沙洲上的<span>螃蟹</span></h1><div id="level-label">二年级 · 20 到 999</div></header>
+<div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>哪些螃蟹能过沙洲？</h2>
+<div class="actions"><button data-mode="0">偶数</button><button data-mode="1">奇数</button></div><p>共5轮，每轮选出3只螃蟹。</p></div><canvas class="mascot" aria-hidden="true"></canvas></div></section>
+<section id="game" hidden>
+<div id="hud" class="hud"><span id="round"></span><span id="progress"></span><span id="score"></span></div>
+<h2 id="instruction"></h2><p id="feedback" role="status"></p>
+<div id="scene"><div id="lane" role="group" aria-label="选择螃蟹"></div></div>
+<div class="actions"><button id="restart">再玩一次</button><button id="next" hidden>下一轮</button><button id="menu-button">菜单</button></div></section></div>
+<dialog id="bonus"><button id="close">关闭</button><section id="board"><h2>我的成绩</h2><div id="scores"></div></section>
+<section id="pdf" hidden><h2>沙洲上的螃蟹练习单</h2><p>三份奇数和偶数练习单及参考答案。</p><a class="button" href="/pdf/crabes-tombolo-pairs-impairs-zh.pdf" download data-goatcounter-click="telecharger-crabes-tombolo-ce1">下载 PDF</a></section></dialog>
+<dialog id="end"><h2>闯关成功！</h2><p id="result"></p><button id="again">再玩一次</button><button id="leave">菜单</button></dialog></main>
+<script>
+'use strict';
+const icon='<canvas class="animal" aria-hidden="true"></canvas>';
+const $=id=>document.getElementById(id);
+const labels=['偶数','奇数'], endings=['0, 2, 4, 6或8','1, 3, 5, 7或9'];
+const TOTAL=5;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeRounds(){
+ const pools=[0,1].map(p=>shuffle(Array.from({length:490},(_,i)=>20+2*i+p)).slice(0,TOTAL*3));
+ return Array.from({length:TOTAL},(_,i)=>shuffle(pools.flatMap(p=>p.slice(3*i,3*i+3))));
+}
+let mode,rounds,index,good,errors,found;
+function update(){$('round').textContent='轮次：'+(index+1)+' / '+TOTAL;$('progress').textContent='已选对：'+found+' / 3';$('score').textContent='答对：'+good+' · 错误：'+errors;}
+function feedback(t,type=''){$('feedback').textContent=t;$('feedback').className='feedback '+type;}
+function showRound(){
+ found=0;$('next').hidden=true;$('lane').replaceChildren();$('scene').querySelectorAll('.traveler').forEach(el=>el.remove());
+ $('instruction').textContent='选出'+labels[mode]+'。';
+ rounds[index].forEach(n=>{
+  const b=document.createElement('button');b.type='button';b.className='crab';b.innerHTML='<span class="sign">'+n+'</span>'+icon;b.onclick=()=>choose(n,b);$('lane').append(b);
+ });
+ update();feedback('请选择三只螃蟹。');
+}
+
+function travel(n,b){
+ const el=document.createElement('div');el.className='crab traveler walk';el.setAttribute('aria-hidden','true');el.innerHTML=icon;
+ let rect=b.getBoundingClientRect(),box=$('scene').getBoundingClientRect(),x=(rect.left+rect.width/2-box.left)/box.width*100,y=(rect.bottom-box.top)/box.height*100;
+ el.style.width=rect.width+'px';el.style.left=x+'%';el.style.top=y+'%';
+ if(document.body.classList.contains('calm')||!el.animate)return;
+ $('scene').append(el);
+ let a=el.animate([[x,y,1,0],[50,62,.72,-8],[47,51,.41,7],[42,44,.18,-4],[42,43,.12,0]].map(([left,top,k,rot],i)=>({left:left+'%',top:top+'%',transform:'translate(-50%,-100%) scale('+k+') rotate('+rot+'deg)',opacity:i===4?0:1})),{duration:1950,easing:'ease-in-out',delay:510,fill:'both'});
+ a.onfinish=()=>el.remove()
+}
+function choose(n,b){
+ if(b.disabled||found===3)return;
+ b.disabled=true;
+ if(n%2!==mode){errors++;b.classList.add('wrong');feedback(n+'是'+labels[n%2]+'。请选择个位是'+endings[mode]+'的数。','bad');}
+ else {travel(n,b);b.classList.add('correct','picked');if(!$('scene').querySelector('.traveler'))b.classList.add('stay');found++;good++;feedback(found===3?'三只螃蟹都过了沙洲！':'答对了！'+n+'是'+labels[mode]+'。','good');}
+ update();
+ if(found===3){$('lane').querySelectorAll('button').forEach(x=>x.disabled=true);$('next').textContent=index===TOTAL-1?'查看成绩':'下一轮';$('next').hidden=false;$('next').focus({preventScroll:true});}
+ else if(document.activeElement===document.body)$('lane').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+
+const key='tombolo-ce1-zh-v1';
+function scores(save){
+ let results=[];try{results=JSON.parse(localStorage.getItem(key)||'[]').filter(v=>[0,1].includes(v.mode)&&Number.isInteger(v.errors)&&v.errors>=0&&v.errors<=15)}catch{}
+ if(save){results.unshift({mode,errors});try{localStorage.setItem(key,JSON.stringify(results.slice(0,10)))}catch{}}
+ $('scores').replaceChildren();for(let r of results.slice(0,10)){let p=document.createElement('p');p.textContent=labels[r.mode]+' · '+Math.round(1500/(15+r.errors))+'% · 错误：'+r.errors;$('scores').append(p)}
+ if(!results.length)$('scores').textContent='这台设备上还没有游戏记录。'
+}
+scores(false);
+function start(p){mode=p;rounds=makeRounds();index=good=errors=0;$('menu').hidden=true;$('game').hidden=false;showRound()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(+b.dataset.mode));
+$('restart').onclick=()=>start(mode);
+$('menu-button').onclick=()=>{$('game').hidden=true;$('menu').hidden=false;$('scene').querySelectorAll('.traveler').forEach(e=>e.remove())};
+$('again').onclick=()=>{$('end').close();start(mode)};
+$('leave').onclick=()=>{$('end').close();$('menu-button').click()};
+$('next').onclick=()=>{if(found!==3)return;if(index<TOTAL-1){index++;showRound();return}
+ $('next').hidden=true;$('result').textContent=good+'只螃蟹过了沙洲！错误：'+errors+' · '+Math.round(100*good/(good+errors))+'% 正确率。';scores(true);$('end').showModal()};
+</script><script src="/jeux/crabes-du-tombolo/mer.js?v=hd3"></script><script type="module" src="/jeux/crabes-du-tombolo/crabe.js?v=hd2"></script><script>(function(){var skip=false;try{skip=window.parent!==window&&window.parent.location.origin===location.origin&&window.parent.document.documentElement.hasAttribute("data-gc-zh-wrapper");}catch(e){}if(!skip){var s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://lesjeuxdemathsetdefrancais.goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s);}})();</script></body></html>
