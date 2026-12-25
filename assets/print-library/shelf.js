@@ -276,18 +276,99 @@ async function library(){
    resetPrint();progress.textContent=(forDownload?failedDownload:failedPrint)+(current?' — '+current:'')
   }
  }
+ const [tip,move,earlier,later]=({
+ fr:['Faites glisser la poignée numérotée ou utilisez les flèches pour choisir l’ordre des PDF.','Déplacer','Avancer','Reculer'],
+ en:['Drag the numbered handle or use the arrows to change the PDF order.','Move','Move earlier','Move later'],
+ es:['Arrastra el número o usa las flechas para ordenar los PDF.','Mover','Mover antes','Mover después'],
+ zh:['拖动编号手柄或使用箭头调整 PDF 顺序。','移动','前移','后移']
+ })[l]
+ const rules=node('style')
+ rules.textContent=`
+ .ps .ps-sort{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+ .ps .ps-sort button{min-width:44px;padding:6px 10px;font-size:19px}
+ .ps .ps-sort button:disabled{opacity:.35;cursor:default}
+ .ps .ps-sort .ps-grip{touch-action:none;user-select:none;cursor:grab;margin-right:auto;gap:9px;color:#221605;background:var(--foil);font-size:16px}
+ .ps .ps-grip:before{content:'';width:12px;height:18px;background:radial-gradient(circle,#513615 1.6px,transparent 2px) 0 0/6px 6px}
+ .ps .ps-dragging{opacity:.5}
+ .ps .ps-target{outline:3px solid #ffdc8c;outline-offset:3px}
+ .ps-ghost{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(65vw,320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:translate(-50%,-115%);padding:10px 15px;border-radius:12px;color:#281905;background:#ffe4a3;box-shadow:0 6px 24px #000b;font:600 16px system-ui}
+ `
+ document.head.append(rules)
+ let stopDrag=()=>{}
+ function reorder(from,to,focus){
+  const list=[...saved]
+  if(from===to||to<0||to>=list.length)return
+  const [entry]=list.splice(from,1)
+  list.splice(to,0,entry);saved=new Map(list)
+  persistBasket()
+  const target=grid.children[to]?.querySelector('.ps-grip')
+  if(focus&&target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
+  status.textContent+=' · '+entry[1].title+' ('+(to+1)+' / '+list.length+')'
+ }
+ function sortable(a,x,i){
+  const row=node('div','ps-sort'),grip=btn((i+1)+' / '+saved.size,null,'ps-grip')
+  const prev=btn('↑',()=>reorder(i,i-1,true)),next=btn('↓',()=>reorder(i,i+1,true))
+  prev.disabled=i===0;next.disabled=i===saved.size-1
+  for(const [b,t] of [[grip,move],[prev,earlier],[next,later]]){
+   b.title=t;b.setAttribute('aria-label',t+' · '+x.title+' · '+grip.textContent)
+  }
+  row.append(grip,prev,next);a.prepend(row)
+  grip.onkeydown=e=>{
+   const step={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key]
+   if(step){e.preventDefault();reorder(i,i+step,true)}
+  }
+  grip.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   e.preventDefault();stopDrag()
+   const id=e.pointerId,ghost=node('div','ps-ghost',(i+1)+' · '+x.title)
+   let px=e.clientX,py=e.clientY,target,frame
+   grip.setPointerCapture(id);document.body.append(ghost);a.classList.add('ps-dragging')
+   function point(){
+    ghost.style.left=Math.max(65,Math.min(innerWidth-65,px))+'px';ghost.style.top=Math.max(60,py)+'px'
+    const hit=document.elementFromPoint(px,py)?.closest('.ps-card')
+    target?.classList.remove('ps-target')
+    target=hit?.parentElement===grid&&hit!==a?hit:null
+    target?.classList.add('ps-target')
+   }
+   function tick(){
+    const dy=py<65?-12:py>innerHeight-65?12:0
+    if(dy){window.scrollBy(0,dy);point()}
+    frame=requestAnimationFrame(tick)
+   }
+   function cancel(ev){if(ev.key==='Escape')stopDrag()}
+   function position(ev){px=ev.clientX;py=ev.clientY;point()}
+   stopDrag=()=>{
+    stopDrag=()=>{};cancelAnimationFrame(frame);ghost.remove()
+    a.classList.remove('ps-dragging');target?.classList.remove('ps-target')
+    window.removeEventListener('keydown',cancel)
+    grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null
+    if(grip.hasPointerCapture(id))grip.releasePointerCapture(id)
+   }
+   window.addEventListener('keydown',cancel)
+   grip.onpointermove=ev=>{if(ev.pointerId===id)position(ev)}
+   grip.onpointercancel=grip.onlostpointercapture=()=>stopDrag()
+   grip.onpointerup=ev=>{
+    if(ev.pointerId!==id)return
+    position(ev);const dest=[...grid.children].indexOf(target)
+    stopDrag();reorder(i,dest,false)
+   }
+   point();tick()
+  }
+  return a
+ }
  draw=()=>{
+ stopDrag()
  let mode=Math.max(0,keys.indexOf(location.hash.slice(1))),cart=mode===4
  document.getElementById('ps-clear-title')?.closest('dialog')?.close()
  resetPrint();batch.hidden=!cart||!saved.size
  saveAll.textContent=downloadAll+' ('+saved.size+')'
  run.textContent=printAll+' ('+saved.size+')'
- form.hidden=cart;notice.textContent=cart?help:failed?loadError:''
+ form.hidden=cart;notice.textContent=cart?(saved.size>1?tip+' ':'')+help:failed?loadError:''
  ;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
  const data=cart?[...saved.values()]:entries.filter(x=>(!mode||(mode===1?!x.tool&&!x.book:mode===2?x.tool:x.book))&&(!lv.value||x.grades.includes(lv.value))&&(!sub.value||sub.value===x.subject)&&(!sk.value||sk.value===x.skill)&&norm([x.title,x.label,x.skill,x.subject,...x.grades].join(' ')).includes(norm(q.value.trim())))
  status.textContent=cart&&!data.length?empty:tabs.children[mode].textContent+(cart?'':' · '+data.length)
  for(const u of localUrls.splice(0))URL.revokeObjectURL(u)
- grid.replaceChildren(...data.map(card));sync()
+ grid.replaceChildren(...data.map((x,i)=>cart&&data.length>1?sortable(card(x),x,i):card(x)));sync()
  }
  form.oninput=draw;addEventListener('hashchange',()=>{clear();draw()});sync();draw()
  
