@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>El nacimiento de las tortugas en Martinica · 3.º de Primaria</title><meta name="description" content="Ayuda a la tortuga a llegar al mar completando 1000 o 10 000."><link rel="canonical" href="https://bleja972.github.io/es/games/naissance-tortues-ce2/"><link rel="stylesheet" href="/assets/ce2-hd/play.css"><body data-view="game" data-game="2" data-dir="/jeux/complements-1000-toile-realiste/">
+<div id="scenery" data-hd="1" style=""><canvas id="life"></canvas><div id="world"><div id="badge"></div></div></div>
+<header><a href="/es/nivel/ce2/">⌂ 3.º de Primaria</a><h1>El nacimiento de las tortugas en Martinica</h1><a href="/es/pdf/naissance-tortues-ce2.pdf" target="_blank">PDF</a><button id="sound">♪</button><button id="full">⛶</button></header>
+<main><div id="hud"></div><progress max="20" value="0"></progress><select id="mode"></select><div id="task"></div><div id="lane"></div><div id="msg" aria-live="polite"></div><footer><button id="hint">?</button><button id="reset">↻</button></footer></main>
+<script>const $=id=>document.getElementById(id);(()=>{const motion=matchMedia('(prefers-reduced-motion: reduce)'),pi=Math.PI,sea=$('life'),c=sea.getContext('2d'),TOTAL=20,rows=Array.from({length:20},()=>({gained:30}));let index=0,points=0;window.onScene=(i,s)=>{index=i;points=s*30;stepStart=performance.now()};function picture(url){let a=new Image();a.src='/jeux/complements-1000-toile-realiste/'+url;return a}
+const beach=picture('beach.webp'),baby=picture('baby.webp'),crab=picture('crabe.webp'),lagoon=picture('lagoon.webp');
+let w,h,mob,r,sw,sh,left,last=-100,stepStart=-2000,flash=0;
+function resize(){
+ let W=sea.clientWidth,H=sea.clientHeight;mob=W<=H;
+ r=Math.min(2,devicePixelRatio*1.25);sea.width=W*r;sea.height=H*r;w=W;h=mob?H*.51:H;
+ sw=mob?Math.max(w,h*1.36):w;sh=h;left=mob?(w-sw)*.25:0;c.setTransform(r,0,0,r,0,0)
+}
+resize();window.addEventListener('resize',resize);
+function moveTurtle(){stepStart=performance.now();$('steps').textContent=index+' / 20';dots.forEach((d,i)=>d.classList.toggle('done',i<index))}
+let foam=Array.from({length:900},()=>[Math.random(),Math.random(),Math.random()]);
+function surface(t){
+ c.drawImage(beach,left,0,sw,h);
+ if(mob){let bw=beach.width,bh=beach.height;c.drawImage(beach,bw*.36,bh*.57,bw*.36,bh*.42,0,h-1,w,h);}
+ c.save();c.translate(left,0);c.scale(sw/660,h/371);
+ let rise=4*Math.sin(t*1.047)+1.4*Math.cos(t*2.094);
+ for(let y=101;y<190;y++){
+ let z=(y-100)/90,off=z*(Math.sin(t*2+y*.65)*1.6+Math.cos(y*1.38-t*3)*.65),dy=rise*z*z+z*Math.sin(t*2-y*.33);
+ if(y>161)dy*=Math.min(1,(190-y)/7);
+ c.drawImage(beach,0,y*beach.height/371,beach.width,beach.height*1.7/371,off-2,y+dy,664,2.1)
+ }
+ c.beginPath();
+ for(let x=0;x<=660;x+=3){let y=162+.032*x+rise+Math.sin(.067*x+t)*1.4+1.5*Math.sin(.027*x-t);c.lineTo(x,y)}
+ c.strokeStyle='#fff9df88';c.lineWidth=1.2;c.stroke();
+ for(let [a,b,d] of foam){let x=a*660,y=162+.032*x+rise+Math.sin(.067*x+t)*1.4+1.5*Math.sin(.027*x-t)-b*b*7;
+ c.fillStyle='rgba(255,255,248,'+(.35+.3*Math.sin(d*50+t*3))+')';c.fillRect(x+Math.sin(t*2+d)*2,y+Math.sin(t*2+b*4),d*3,.5+d)}
+ for(let i=0;i<120;i++){let x=146+Math.sin(i*12.23)*32,y=102+i*.48;c.fillStyle='rgba(255,246,183,'+Math.max(0,Math.sin(t*3+i*8))**5+')';c.fillRect(x,y,1+i%6,.7)}
+ for(let i=0;i<4;i++){let x=(t*12+215+i*17)%700-20,y=49+Math.sin(t*.8+i*4)*4+i*4,a=Math.sin(t*4+i)*4;c.beginPath();c.moveTo(x-6,y+a);c.quadraticCurveTo(x-2,y-2,x,y+1);c.quadraticCurveTo(x+2,y-2,x+6,y+a);c.strokeStyle='#3c211a';c.lineWidth=.85;c.stroke()}
+ c.restore()
+}
+const path=n=>[w*((mob?.46:.275)+.041*Math.sin(n*.27)),h*(.80-.0203*n)];
+function egg(x,y,size){
+ c.save();c.translate(x,y);c.scale(size,size);
+ c.fillStyle='#653a21aa';c.beginPath();c.ellipse(6,7,30,18,.2,0,2*pi);c.fill();
+ let g=c.createRadialGradient(-6,-9,0,0,1,25);g.addColorStop(0,'#fffae8');g.addColorStop(.7,'#e7d4ae');g.addColorStop(1,'#986447');
+ c.fillStyle=g;c.beginPath();c.arc(0,0,21,0,2*pi);c.fill();c.fillStyle='#765039';c.beginPath();
+ for(let i=0;i<22;i++){let a=i*pi/11,k=i%2?16:12;c.lineTo(Math.cos(a)*k,(Math.sin(a)*k)*.8-4)}c.fill();c.restore()
+}
+function tracks(n){
+ for(let j=0;j<n*2;j++){
+ let [x,y]=path(j/2),k=j%2?1:-1,z=Math.min(h,w)*(.026-j*.00025);
+ c.save();c.translate(x+k*z*1.15,y);c.rotate(k*.47);c.scale(z,z);c.beginPath();c.moveTo(-.52,0);c.quadraticCurveTo(0,.35,.52,0);c.strokeStyle='#f9d49a';c.lineWidth=.2;c.stroke();c.translate(0,-.08);c.strokeStyle='#75412691';c.lineWidth=.14;c.stroke();c.restore()}
+}
+function turtle(n,t,walk){
+ let [x,y]=path(n),a=Math.atan2(path(n+.1)[0]-x,y-path(n+.1)[1]),beat=walk?Math.sin(10*pi*walk):.07*Math.sin(t*3);
+ let scale=Math.min(w*(mob?.37:.25),h*.35)*(1-.026*n)/350;
+ c.save();c.translate(x,y);c.rotate(a+.045*beat);c.scale(scale,scale);
+ function part(poly,px,py,angle){
+ c.save();c.translate(px,py);c.rotate(angle);c.translate(-px,-py);c.beginPath();for(let point of poly)c.lineTo(...point);c.closePath();c.clip();c.drawImage(baby,-175,-146.5,350,293);c.restore()}
+ c.save();c.scale(1.3,1);let g=c.createRadialGradient(7,15,12,7,15,112);g.addColorStop(0,'#2b1003e6');g.addColorStop(.7,'#401f0c77');g.addColorStop(1,'#30110800');c.fillStyle=g;c.fillRect(-120,-120,260,260);c.restore();
+ for(let d of [1,-1]){c.save();c.scale(d,1);
+ part([[29,-84],[175,-83],[175,-10],[66,-10],[39,-27]],44,-47,.4*beat*d);
+ part([[28,99],[58,71],[115,90],[115,152],[28,152]],52,89,-.27*beat*d);c.restore()}
+ part([[-31,-147],[31,-147],[30,-57],[52,-52],[74,-7],[77,78],[28,116],[25,146],[-25,146],[-28,116],[-77,78],[-74,-7],[-52,-52],[-30,-57]],0,0,0);c.restore()
+}
+function draw(ms){
+ requestAnimationFrame(draw);if(document.hidden||!beach.naturalWidth||!baby.naturalWidth||ms-last<32)return;last=ms;
+ let t=motion.matches?0:ms*.001,p=index?Math.min(1,Math.max(0,(ms-stepStart)/550)):1,n=index-1+p;
+ if(motion.matches)n=index;
+ c.clearRect(0,0,w,h);surface(t);
+ let [ex,ey]=path(0),z=Math.min(h,w)/640;egg(ex-z*46,ey+z*48,z*.86);egg(ex-z*5,ey+z*52,z*.96);egg(ex+z*38,ey+z*48,z*.63);
+ if(crab.naturalWidth){let cw=Math.min(w,h)*.105,xx=w*((mob?.77:.44)+Math.sin(t*.86)*.04);c.save();c.shadowColor='#49221399';c.shadowOffsetY=3;c.drawImage(crab,xx-cw/2,h*.64+Math.sin(t*12),cw,cw*crab.height/crab.width);c.restore()}
+ tracks(n);turtle(n,t,!motion.matches&&p>0&&p<1?p:0);
+ if(index===20&&lagoon.naturalWidth){
+ let v=motion.matches?1:Math.min(1,Math.max(0,(ms-stepStart-490)/1100));c.save();c.globalAlpha=v;
+ c.drawImage(lagoon,left,0,sw,h);
+ for(let j=0;j<52;j++){let x=w*(.12+.31*Math.sin(j*129)+.18)+Math.cos(j+t)*9,y=h*(1-((j*.693+t*.14)%1));c.beginPath();c.arc(x,y,1+j%6,0,2*pi);c.strokeStyle='#cfffff88';c.lineWidth=1;c.stroke()}c.restore()
+ }
+}
+requestAnimationFrame(draw)
+})();</script><script src="/assets/ce2-hd/play.js"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>

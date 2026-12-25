@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-Rex Number Lines · Year 4</title><meta name="description" content="Read missing marks up to 10,000 using nine step sizes."><link rel="canonical" href="https://bleja972.github.io/en/games/droite-numerique-t-rex-ce2/"><link rel="stylesheet" href="/assets/ce2-hd/play.css"><body data-view="game" data-game="1" data-dir="/jeux/droite-numerique-t-rex-ce1/">
+<div id="scenery" data-hd="1" style=""><canvas id="life"></canvas><div id="world"><div id="badge"></div></div></div>
+<header><a href="/en/level/ce2/">⌂ Year 4</a><h1>T-Rex Number Lines</h1><a href="/en/pdf/droite-numerique-t-rex-ce2.pdf" target="_blank">PDF</a><button id="sound">♪</button><button id="full">⛶</button></header>
+<main><div id="hud"></div><progress max="20" value="0"></progress><select id="mode"></select><div id="task"></div><div id="lane"></div><div id="msg" aria-live="polite"></div><footer><button id="hint">?</button><button id="reset">↻</button></footer></main>
+<script>const $=id=>document.getElementById(id);(()=>{let callDino;
+(()=>{
+const cv=$('life'),g=cv.getContext('2d'),imgs={},pi=Math.PI;
+let W,H,t=0,last=0,roar=-10,celebrate=-10,view='',frozen=false;
+for(const f of ['rex','tri','vol','vallee']){let im=imgs[f]=new Image();im.onload=()=>{frozen=false};im.src='/jeux/droite-numerique-t-rex-ce1/'+f+'.webp'}
+function resize(){let k=Math.min(devicePixelRatio,1900/innerWidth,1500/innerHeight);W=cv.width=Math.round(k*innerWidth);H=cv.height=Math.round(k*innerHeight);frozen=false}
+addEventListener('resize',resize);resize();
+const drops=Array.from({length:165},()=>[Math.random(),Math.random(),Math.random()]);
+function waterfall(){
+ g.save();g.beginPath();g.moveTo(159,239);g.lineTo(191,247);g.lineTo(210,431);g.lineTo(159,412);g.closePath();g.clip();
+ let bg=imgs.vallee;
+ if(bg.naturalWidth)for(let y=244;y<425;y+=3){
+ let k=(y-244)/182,dy=2*Math.sin(y*.19-t*12)+1.4*Math.cos(y*.3-t*15);
+ g.drawImage(bg,154,y+dy,64,3,154+Math.sin(y*.27-t*11)*k,y,64,3.2)}
+ g.globalCompositeOperation='screen';
+ for(let [a,b,c] of drops){
+ let u=(a+t*(.58+.52*c))%1,k=u*(.32+.68*u),x=161+b*28+10*Math.sin(1.7*k)+(b-.5)*k*18,y=242+b*6+k*179;
+ g.strokeStyle='rgba(236,250,255,'+(.2+.55*c)*Math.sin(pi*u)+')';g.lineWidth=.6+1.6*c;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+.9,y+6,x+1+Math.sin(9*t+a*30)*k*2,y+7+15*k);g.stroke()
+ }
+ g.restore();g.save();g.globalCompositeOperation='screen';
+ for(let i=0;i<32;i++){
+ let [a,b,c]=drops[i],u=(a+t*(.17+c*.12))%1,x=187+u*(b*155-56),y=433-u*(20+42*c),r=9+u*39;
+ let mist=g.createRadialGradient(x,y,0,x,y,r);mist.addColorStop(0,'rgba(230,239,237,'+.19*Math.sin(u*pi)+')');mist.addColorStop(1,'rgba(235,245,245,0)');g.fillStyle=mist;g.fillRect(x-r,y-r,r*2,r*2)
+ }
+ for(let [a,b,c] of drops){let u=(a+t*1.35)%1;g.fillStyle='rgba(255,255,255,'+.54*(1-u)+')';g.fillRect(190+(b-.46)*u*93,422-4*u*(1-u)*30*c+17*u,1.8,2.1)}
+ g.restore()
+}
+const cuts=[[27,4,451,419,347],[478,224,538,188,336],[1085,233,430,298,327],[4,528,494,397,800],[471,695,556,233,780],[1028,692,508,331,780]];
+function air(){
+ if(!imgs.vol.naturalWidth)return;
+ for(let [species,phase,period,dir,depth,y] of [[0,.23,28,1,.135,.26],[0,.15,28,1,.085,.31],[1,.17,35,-1,.19,.285],[1,.04,35,-1,.08,.23]]){
+ let p=(t/period+phase)%1,a=(t+phase*12)%5,flap=a>2.7?1:[0,1,2,1][Math.floor(a*(species?4:6))%4], [x0,y0,w,h,body]=cuts[species*3+flap];
+ let x=((dir>0?p:1-p)*1.48-.24)*W,z=Math.min(W,H*2.35)*depth*(.94+.08*Math.sin(6.28*p)),yy=(y+.035*Math.sin(p*13+phase*36)+.012*Math.cos(2*t))*H;
+ if(W<H){z*=1.24;yy*=.83}
+ g.save();g.translate(x,yy);g.scale(dir,1);g.rotate(.085*Math.sin(1.1*t+phase*18));g.drawImage(imgs.vol,x0,y0,w,h,-z/2,(y0-body)*z/w,z,h*z/w);g.restore()
+ }
+}
+function creature(id,foot,scale,phase){
+ let im=imgs[id];if(!im.naturalWidth)return;
+ const rex=id==='rex',game=view==='game',sgn=rex?1:-1;
+ let cycle=(t+phase)%16,walk=cycle<3.4||cycle>12.6,step=cycle<3.4?cycle/3.4:cycle<12.6?1:1-(cycle-12.6)/3.4;
+ let width=Math.min(W*scale,H*(game?.485:.69));if(W<H)width=W*scale*1.14;
+ let xc=W*(rex?.238:.78)+sgn*(step-.5)*Math.min(.135*W,width*.45);
+ let f=walk?Math.floor(t*(rex?6:5))%9:rex?2:0;
+ if(rex&&t-roar<1.6)f=[3,4,5,5,5,4,3,2][Math.floor((t-roar)*5)]||2;
+ if(!rex&&t-celebrate<1.6)f=[0,3,5,7,8,7,5,3][Math.floor((t-celebrate)*5)]||0;
+ let bottom=(rex?[275,590,904]:[271,588,910])[Math.floor(f/3)],y=H*foot;
+ let sx=(f%3)*557,sy=bottom-265,sh=270,sw=556;
+ g.save();g.translate(xc,y);if(cycle>=8&&cycle<15.95)g.scale(-1,1);
+ let shad=g.createRadialGradient(0,0,0,0,0,width*.49);shad.addColorStop(0,'#1c1007bb');shad.addColorStop(.6,'#2615017a');shad.addColorStop(1,'#12090300');g.save();g.scale(1,.103);g.fillStyle=shad;g.fillRect(-width*.5,-width*.5,width,width);g.restore();
+ let height=sh/sw*width;
+ g.drawImage(im,sx,sy,sw,sh,-width/2,-265/270*height,width,height);g.restore()
+}
+function draw(){
+ g.clearRect(0,0,W,H);
+ let game=view==='game',short=W/H>1.7;
+ let skyHeight=game?(short&&innerHeight<=590?.59:.704):.91;
+ if(W<H)skyHeight=game?.61:.82;
+ let bw=W,bh=H*skyHeight;
+ if(imgs.vallee.naturalWidth){g.save();g.scale(bw/1672,bh/941);g.drawImage(imgs.vallee,0,0);waterfall();g.restore();
+ g.drawImage(imgs.vallee,0,812,1672,129,0,bh-1,W,H-bh+1);
+ let grad=g.createLinearGradient(0,bh*.76,0,bh+12);grad.addColorStop(0,'#130d0400');grad.addColorStop(.97,'#160e06ed');grad.addColorStop(1,'#160e06ed');g.fillStyle=grad;g.fillRect(0,bh*.76,W,H)}
+ air();
+ let ground=game?(short&&innerHeight<=590?.395:W<H?.423:.466):W<H?.503:.565;
+ creature('tri',ground-.013,.319,1.3);creature('rex',ground,.392,0)
+}
+function tick(now){
+ requestAnimationFrame(tick);if(document.hidden||now-last<42)return;
+ let paused=document.body.classList.contains('paused'),v=document.body.dataset.view||'menu';
+ if(!paused)t+=Math.min(.1,(now-last)/1000);last=now;
+ if(paused&&frozen&&v===view)return;
+ view=v;frozen=paused;draw()
+}
+
+requestAnimationFrame(tick);})();})();</script><script src="/assets/ce2-hd/play.js"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
