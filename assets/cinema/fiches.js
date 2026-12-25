@@ -100,3 +100,5 @@
   render();
  }).catch(()=>{/* Les liens de la fiche restent utilisables hors connexion. */});
 })();
+
+;import('/assets/print-library/menu.js');

@@ -38,3 +38,5 @@ document.addEventListener('click',e=>{if(!e.target.closest('#cine details'))q('d
 })();
 
 (()=>{const script=document.createElement('script');script.src='/assets/cinema/motion.js?v=1';document.head.append(script)})();
+
+;import('/assets/print-library/menu.js');

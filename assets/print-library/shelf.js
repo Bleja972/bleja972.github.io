@@ -19,6 +19,7 @@ let saved=new Map(),temporary=false
 function read(){try{saved=new Map(JSON.parse(localStorage.getItem(key)||'[]').filter(([k,v])=>k&&path(v.url)===k))}catch{temporary=true}}
 read()
 function sync(){
+ dispatchEvent(new CustomEvent('bleja-basket',{detail:saved.size}))
  document.querySelectorAll('.ps-count').forEach(e=>e.textContent=basket+' ('+saved.size+')')
  document.querySelectorAll('.ps-save').forEach(e=>{let b=saved.has(e.dataset.file);e.textContent=b?'✓ '+remove:add;e.setAttribute('aria-pressed',String(b))})
 }
@@ -229,3 +230,5 @@ async function library(){
  
 }
 if(location.pathname.replace(/index.html$/,'')===base)library().catch(console.error)
+
+;import('/assets/print-library/menu.js');

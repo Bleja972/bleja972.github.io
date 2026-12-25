@@ -634,3 +634,5 @@ enhanceHome().catch(error => {
     'Filters are temporarily unavailable. You can still play the games below.', '筛选暂时不可用，你仍然可以打开下方的游戏。', 'Los filtros no están disponibles por el momento. Puedes abrir los juegos de abajo.'
   );
 });
+
+;import('/assets/print-library/menu.js');
