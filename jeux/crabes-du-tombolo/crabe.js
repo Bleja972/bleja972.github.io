@@ -1,9 +1,12 @@
 import * as T from './three.module.min.js';
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-3.55,3.55,2.15,-2.15,.1,65);
 camera.position.set(0,2.7,16);camera.lookAt(0,0,0);
-const canvas=document.createElement('canvas');canvas.width=480;canvas.height=290;
+const hd=document.getElementById('scenery')?.dataset.hd;
+const ratio=hd?Math.min(2,Math.max(1,Math.ceil(innerWidth*devicePixelRatio/900)/2)):1;
+const cw=480*ratio,ch=290*ratio;
+const canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;
 let renderer;
-try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setSize(480,290,false)}catch{}
+try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setSize(cw,ch,false)}catch{}
 const dome=new T.HemisphereLight(0xfffaff,0xffc483,1.68),sun=new T.DirectionalLight(0xfff3d9,2.54),rim=new T.DirectionalLight(0xffedbf,2);
 sun.position.set(-5,7,4);rim.position.set(3,3,-4);scene.add(dome,sun,rim);
 const shell=new T.SphereGeometry(1,28,18),materials={},parts=[];
@@ -47,9 +50,9 @@ for(let s of [-1,1]){
  ball(body,0xf57442,.75*s,-.053,1,.21,.105,.055);
 }
 for(let j=-10;j<=10;j++){let x=j*.039;ball(body,black,x,-.32+1.04*x*x,1.157-.12*x*x,.047,.044,.042)}
-const fallback=document.createElement('canvas');fallback.width=480;fallback.height=290;
+const fallback=document.createElement('canvas');fallback.width=cw;fallback.height=ch;
 function software(){
- let c=fallback.getContext('2d');c.clearRect(0,0,480,290);scene.updateMatrixWorld();camera.updateMatrixWorld();
+ let c=fallback.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,480,290);scene.updateMatrixWorld();camera.updateMatrixWorld();
  let items=parts.map(m=>{let e=new T.Matrix4().multiplyMatrices(camera.matrixWorldInverse,m.matrixWorld).elements;
  let a=e[0]**2+e[4]**2+e[8]**2,b=e[1]**2+e[5]**2+e[9]**2,d=e[0]*e[1]+e[4]*e[5]+e[8]*e[9],v=Math.hypot(a-b,2*d);
  return {m,z:e[14]+Math.hypot(e[2],e[6],e[10])*.73,x:240+67*e[12],y:145-67*e[13],r:67*Math.sqrt((a+b+v)/2),s:67*Math.sqrt((a+b-v)/2),ang:-.5*Math.atan2(2*d,a-b)}}).sort((a,b)=>a.z-b.z);
@@ -66,7 +69,7 @@ function pose(t,party,step){
  if(renderer){renderer.render(scene,camera);return canvas}return software()
 }
 let last=0,start=0,dancing=false;
-const snapshots=Array.from({length:4},()=>{let a=document.createElement('canvas');a.width=480;a.height=290;return a});
+const snapshots=Array.from({length:4},()=>{let a=document.createElement('canvas');a.width=cw;a.height=ch;return a});
 function draw(t){
  requestAnimationFrame(draw);let lane=document.getElementById('lane'),party=!!document.querySelector('.traveler'),calm=document.body.classList.contains('calm');
  if(document.hidden||t-last<(calm?180:party?45:90))return;last=t;
@@ -77,10 +80,10 @@ function draw(t){
  let phases=new Map();
  list.forEach((a,i)=>{
  let dance=party&&(a.parentElement.classList.contains('correct')||a.parentElement.classList.contains('traveler'));let phase=i%2,step=a.parentElement.classList.contains('walk')&&!calm&&!party;
- if(a.width!==480){a.width=480;a.height=290}
- let c=a.getContext('2d');c.clearRect(0,0,480,290);c.save();
+ if(a.width!==cw){a.width=cw;a.height=ch}
+ let c=a.getContext('2d');c.clearRect(0,0,cw,ch);c.save();c.scale(ratio,ratio);
  c.translate(240,253);c.scale(1,.125);let grad=c.createRadialGradient(0,0,0,0,0,194);grad.addColorStop(0,'#651d00aa');grad.addColorStop(1,'#651d0000');c.fillStyle=grad;c.fillRect(-195,-195,390,390);c.restore();
- let k=phase+(dance?2:0);if(!phases.has(k)){let pic=pose(seconds+phase*(dance?.32:.93),dance,step),copy=snapshots[k];copy.getContext('2d').clearRect(0,0,480,290);copy.getContext('2d').drawImage(pic,0,0);phases.set(k,copy)}
+ let k=phase+(dance?2:0);if(!phases.has(k)){let pic=pose(seconds+phase*(dance?.32:.93),dance,step),copy=snapshots[k];copy.getContext('2d').clearRect(0,0,cw,ch);copy.getContext('2d').drawImage(pic,0,0);phases.set(k,copy)}
  c.drawImage(phases.get(k),0,0)
  })
 }

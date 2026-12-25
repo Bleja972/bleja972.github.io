@@ -13,15 +13,15 @@ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?'Animer':'Pause'}
 motion.onclick=()=>{reduced=!reduced;sync()};sync();
 const beach=new Image(),birds=new Image(),surf=el('surf'),sky=el('sky'),c=surf.getContext('2d'),g=sky.getContext('2d');
-beach.src='tombolo.webp';birds.src='oiseaux.webp';
+const hd=el('scenery').dataset.hd;beach.src=hd||'tombolo.webp';birds.src='oiseaux.webp';
 let W=0,H=0,h=0,X=0,w=0,base=document.createElement('canvas'),time=0,last=0;
-const shores=[[[0,.79],[.14,.704],[.24,.64],[.36,.595],[.465,.54],[.385,.49]],[[1,.78],[.85,.698],[.74,.64],[.58,.578],[.565,.535],[.44,.50]]];
+const shores=hd?[[[0,.805],[.15,.713],[.3,.632],[.41,.577],[.465,.535],[.39,.487]],[[1,.81],[.84,.723],[.7,.638],[.57,.571],[.55,.528],[.43,.489]]]:[[[0,.79],[.14,.704],[.24,.64],[.36,.595],[.465,.54],[.385,.49]],[[1,.78],[.85,.698],[.74,.64],[.58,.578],[.565,.535],[.44,.50]]];
 function resize(){
- let rect=el('scenery').getBoundingClientRect(),k=Math.min(devicePixelRatio,1800/rect.width,1536/rect.height);
+ let rect=el('scenery').getBoundingClientRect(),k=Math.min(devicePixelRatio,(hd?3840:1800)/rect.width,(hd?2160:1536)/rect.height);
  base.width=sky.width=surf.width=W=Math.round(rect.width*k);base.height=sky.height=surf.height=H=Math.round(rect.height*k);
  h=H;w=Math.max(W,h*.92);X=(W-w)*.48;
  if(!beach.naturalWidth)return;
- base.getContext('2d').drawImage(beach,X,0,w,h);draw()
+ base.getContext('2d').imageSmoothingQuality='high';base.getContext('2d').drawImage(beach,X,0,w,h);draw()
 }
 new ResizeObserver(resize).observe(el('scenery'));beach.onload=resize;birds.onload=resize;resize();
 function draw(){
