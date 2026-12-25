@@ -67,7 +67,7 @@
     if (!link || !resources.length) return;
     let previous = link;
     resources.forEach((r,i)=>{
-      if (!r.url || !/^\/(?:pdf|fiches|jeux|imprimer)\//.test(r.url)) return;
+      if (!r.url || !/^\/(?:(?:(?:en|es|zh)\/)?pdf|fiches|jeux|imprimer)\//.test(r.url)) return;
       const button = i===0 ? link : link.cloneNode(false);
       if(i){button.removeAttribute('id');previous.after(button);previous=button;}
       button.href=r.url;
