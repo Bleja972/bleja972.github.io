@@ -110,23 +110,36 @@ async function library(){
  es:'Imprimir todo|Preparando los PDF|Abrir el PDF combinado|Impresión interrumpida. Inténtalo de nuevo o quita el documento afectado.|Si no aparece el cuadro de impresión, abre el PDF combinado para imprimirlo.',
  zh:'全部打印|正在准备 PDF|打开合并的 PDF|打印已中止。请重试或移除出错的文件。|如果未显示打印窗口，请打开合并的 PDF 进行打印。'
  }[l]).split('|')
- const batch=node('div','ps-row'),run=btn(printAll,prepare,'ps-print-all'),progress=node('span'),combinedLink=link(combined,'')
+ const [downloadAll,fileName,failedDownload]=({
+  fr:['Tout télécharger','Panier-pedagogique','Téléchargement interrompu. Réessayez ou retirez le document en cause.'],
+  en:['Download all','Print-basket','Download stopped. Try again or remove the affected document.'],
+  es:['Descargar todo','Cesta-de-impresion','Descarga interrumpida. Inténtalo de nuevo o quita el documento afectado.'],
+  zh:['全部下载','打印篮','下载已中止。请重试或移除出错的文件。']
+ })[l]
+ const saveAll=btn(downloadAll,()=>prepare(true),'ps-download-all')
+ function savePdf(){
+  const a=link('',blobUrl)
+  a.download=fileName+'.pdf';a.hidden=true
+  document.body.append(a);a.click();a.remove()
+ }
+ const batch=node('div','ps-row'),run=btn(printAll,()=>prepare(false),'ps-print-all'),progress=node('span'),combinedLink=link(combined,'')
  progress.setAttribute('role','status')
  combinedLink.target='_blank';combinedLink.rel='noopener'
  run.style.cssText='background:var(--foil);color:var(--ink);font-weight:750'
- batch.append(run,combinedLink,progress);status.after(batch)
+ batch.append(run,saveAll,combinedLink,progress);status.after(batch)
  let task,blobUrl,viewer
  function resetPrint(){
   task?.abort();task=null;viewer?.remove();viewer=null
   if(blobUrl)URL.revokeObjectURL(blobUrl)
   blobUrl=null;combinedLink.hidden=true;combinedLink.removeAttribute('href')
-  run.disabled=false;progress.textContent=''
+  run.disabled=saveAll.disabled=false;progress.textContent=''
  }
- async function prepare(){
+ async function prepare(forDownload){
   if(run.disabled||!saved.size)return
+  if(forDownload&&blobUrl)return savePdf()
   resetPrint()
   const items=[...saved.values()],controller=new AbortController(),signal=controller.signal
-  task=controller;run.disabled=true
+  task=controller;run.disabled=saveAll.disabled=true
   let current=''
   try{
    progress.textContent=preparing+'…'
@@ -150,27 +163,33 @@ async function library(){
    const bytes=await out.save()
    if(signal.aborted)return
    blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
-   combinedLink.href=blobUrl;combinedLink.hidden=false;progress.textContent=hint
-   if(navigator.pdfViewerEnabled===false){run.disabled=false;return}
+   combinedLink.href=blobUrl;combinedLink.hidden=false
+   if(forDownload){
+    run.disabled=saveAll.disabled=false;progress.textContent=''
+    savePdf();return
+   }
+   progress.textContent=hint
+   if(navigator.pdfViewerEnabled===false){run.disabled=saveAll.disabled=false;return}
    const frame=viewer=document.createElement('iframe')
    frame.title=combined;frame.tabIndex=-1
    frame.style.cssText='position:fixed;left:-200vw;top:0;width:1px;height:1px;border:0;pointer-events:none'
    frame.onload=()=>{
     frame.onload=null
     if(signal.aborted)return
-    run.disabled=false
+    run.disabled=saveAll.disabled=false
     try{frame.contentWindow.print()}catch{combinedLink.focus()}
    }
    frame.src=blobUrl;document.body.append(frame)
-   setTimeout(()=>{if(!signal.aborted)run.disabled=false},10000)
+   setTimeout(()=>{if(!signal.aborted)run.disabled=saveAll.disabled=false},10000)
   }catch{
    if(signal.aborted)return
-   resetPrint();progress.textContent=failedPrint+(current?' — '+current:'')
+   resetPrint();progress.textContent=(forDownload?failedDownload:failedPrint)+(current?' — '+current:'')
   }
  }
  draw=()=>{
  let mode=Math.max(0,keys.indexOf(location.hash.slice(1))),cart=mode===4
  resetPrint();batch.hidden=!cart||!saved.size
+ saveAll.textContent=downloadAll+' ('+saved.size+')'
  run.textContent=printAll+' ('+saved.size+')'
  form.hidden=cart;notice.textContent=cart?help:failed?loadError:''
  ;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
