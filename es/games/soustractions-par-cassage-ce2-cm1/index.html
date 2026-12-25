@@ -1,7 +1,13 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La máquina de Leonardo · 3.º y 4.º de primaria</title><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><link rel="stylesheet" href="/assets/vinci-calcul/style.css"></head>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La máquina de Leonardo · 3.º y 4.º de primaria</title><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><link rel="stylesheet" href="/assets/vinci-calcul/style.css"><style>
+header nav{flex-wrap:wrap;justify-content:center}
+#pdf-es{display:inline-flex;align-items:center;gap:.32em;padding:.55em .75em;font-weight:700;color:#321b08;background:linear-gradient(#fff0bd,#e8ba74);border:1px solid #ffdc93;box-shadow:0 3px 4px #12070080;border-radius:8px;text-decoration:none;text-shadow:none;white-space:nowrap}
+#pdf-es:hover,#pdf-es:focus-visible{background:#fff1c7}
+@media(max-width:1100px){header nav{font-size:clamp(11px,1.3vw,14px)}}
+@media(max-width:480px){header nav{width:100%;gap:4px}header nav button,#pdf-es{padding:.52em .38em}}
+</style></head>
 <body><main>
 <header><div><h1>La máquina de Leonardo</h1><div class="cap">El taller de Leonardo　✧　Restas con llevadas</div></div>
-<nav><button id="son">Sonido activo</button><button id="slow" aria-pressed="false">Cámara lenta</button><button id="full">Pantalla completa</button></nav></header>
+<nav><a id="pdf-es" href="/es/pdf/soustractions-par-cassage-ce2-cm1.pdf?v=leonardo-es" download="La-maquina-de-Leonardo-ejercicios-y-soluciones.pdf" aria-label="Descargar PDF de ejercicios y soluciones" title="Descargar ejercicios y soluciones"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M8 1v10m-4-4 4 4 4-4M2 11v4h12v-4"/></svg>PDF</a><button id="son">Sonido activo</button><button id="slow" aria-pressed="false">Cámara lenta</button><button id="full">Pantalla completa</button></nav></header>
 <div id="layout">
 <article>
 <div class="line"><select id="level" aria-label="Nivel"><option>1 · Un cambio</option><option>2 · Varios cambios</option><option>3 · Con ceros</option></select><strong id="count"></strong><button id="reset">Reiniciar</button></div>
