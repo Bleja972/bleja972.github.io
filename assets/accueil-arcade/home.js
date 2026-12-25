@@ -114,14 +114,18 @@ function activateCatalogue(source) {
       if (seen.has(key)) return false;
       seen.add(key); return true;
     }).map(r => `<a class="control control-outline card-pdf" href="${escape(r.url)}" target="_blank" rel="noopener" aria-label="${escape((r.label || 'PDF')+' — '+game.title)}">PDF${resources.length>1 && r.label && r.label!=='PDF'?' · '+escape(r.label):''}</a>`) ;
-    if (links.length < 2) return links.join('');
+    const printText=localise('Imprimer','Print','打印','Imprimir');
+    if(links.length<2)return links.join('').replace(/>PDF[^<]*<\/a>/, '>'+printText+'</a>');
     const caption = localise('Documents PDF','PDF documents','PDF 文档','Documentos PDF');
-    return `<button type="button" class="pdf-menu" aria-haspopup="dialog" aria-label="${caption} · ${links.length} · ${escape(game.title)}">PDF <span>${links.length}</span> ⌄</button><template class="pdf-files">${links.join('')}</template>`;
+    return `<button type="button" class="pdf-menu" aria-haspopup="dialog" aria-label="${caption} · ${links.length} · ${escape(game.title)}">${printText} <span>${links.length}</span> ⌄</button><template class="pdf-files">${links.join('')}</template>`;
   }
 
   document.addEventListener('click', event => {
     const opener = event.target.closest('.pdf-menu');
     if (!opener) return;
+    const entries=[...opener.nextElementSibling.content.querySelectorAll('a')].map(a=>({url:new URL(a.getAttribute("href"),location.href).href,label:a.textContent.replace(/^PDF · /,'')}));
+    import('/assets/print-library/shelf.js?v=1').then(m=>m.choose(opener.closest('.game-card').querySelector('.card-title').textContent,entries)).catch(fallback);
+    function fallback(){
     const modal = document.createElement('dialog');
     modal.className = 'film-papers';
     modal.setAttribute('aria-labelledby','papers-name');
@@ -142,7 +146,7 @@ function activateCatalogue(source) {
     });
     modal.addEventListener('close', () => { modal.remove(); opener.focus({preventScroll:true}); });
     document.body.append(modal);
-    modal.showModal();
+    modal.showModal();}
   });
 
 
@@ -350,7 +354,7 @@ function activateCatalogue(source) {
       <div class="game-image">
         ${image}
         ${(isEnglish || isSpanish || isChinese) ? `<span class="game-language-badge" data-game-language="${game.contentLanguage === 'fr' ? 'fr' : isChinese ? 'zh' : isSpanish ? 'es' : 'en'}" aria-label="${isChinese ? '游戏语言：' : isSpanish ? 'Idioma del juego: ' : 'Game language: '}${game.contentLanguage === 'fr' ? (isChinese ? '法语' : isSpanish ? 'Francés' : 'French') : isChinese ? '中文' : isSpanish ? 'Español' : 'English'}"><span class="game-language-flag" aria-hidden="true"></span>${game.contentLanguage === 'fr' ? (isChinese ? '法语' : isSpanish ? 'Francés' : 'French') : isChinese ? '中文' : isSpanish ? 'Español' : 'English'}</span>` : ''}
-        <button class="icon-button fav-button" data-favorite="${game.id}" type="button" aria-pressed="false">${icon('heart')}</button>
+        
       </div>
       <div class="card-body">
         <p class="card-meta"><span class="card-levels">${escape(levelLine(game))}</span><span aria-hidden="true">/</span><span>${escape(game.groupName)}</span></p>
@@ -361,6 +365,7 @@ function activateCatalogue(source) {
         <div class="card-actions">
           <a class="control control-outline play" href="${escape(playHref(game.id, game.url, state.niveau))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
           ${cardPdfLinks(game)}
+          <button class="icon-button fav-button" data-favorite="${game.id}" type="button" aria-pressed="false" style="position:static;inset:auto;transform:none;width:44px;height:44px;color:#ffdf99;background:#17110b;border:1px solid #916835">${icon('heart')}</button>
           ${game.extras.filter(link=>!isPdfLink(link)).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
 
@@ -374,7 +379,7 @@ function activateCatalogue(source) {
     all('[data-favorite]').forEach(button => {
       const id = button.dataset.favorite;
       const active = favorites.has(id);
-      button.setAttribute('aria-pressed', active);
+      button.setAttribute('aria-pressed', active);if(button.classList.contains('fav-button'))button.style.color=active?'#ff8cb0':'#ffdf99';
       button.setAttribute('aria-label', (active ? localise('Retirer des favoris : ', 'Remove from favourites: ', '取消收藏：', 'Quitar de favoritos: ') : localise('Ajouter aux favoris : ', 'Add to favourites: ', '添加到收藏：', 'Añadir a favoritos: ')) + games.get(id).title);
     });
   }
@@ -466,7 +471,7 @@ function activateCatalogue(source) {
     if (list.length === 1) return card(list[0]);
     const sorted = [...list].sort((a,b) => a.variantLabel.localeCompare(b.variantLabel,'fr',{numeric:true}));
     const first = sorted[0];
-    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>'+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
+    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>' +cardPdfLinks(g)+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
   }
   function renderResults(results = visibleGames()) {
     const entries = state.niveau !== 'tous' && state.domaine !== 'tous' ? results.map(game => [game]) : groupResults(results);

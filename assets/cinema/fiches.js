@@ -71,11 +71,11 @@
  const slot=el('span','guide-slot');controls.append(slot);
  function render(){
   if(!files.size)return;
-  const btn=el(files.size===1?'a':'button','guide-pdf','PDF');
+  const btn=el(files.size===1?'a':'button','guide-pdf',({en:'Print',es:'Imprimir',zh:'打印'})[locale]||'Imprimer');
   if(files.size===1){btn.href=[...files.values()][0].url;btn.target='_blank';btn.rel='noopener'}
   else{
    btn.type='button';btn.append(el('span','guide-count',String(files.size)));btn.setAttribute('aria-haspopup','dialog');
-   btn.onclick=()=>{
+   btn.onclick=()=>import('/assets/print-library/shelf.js?v=1').then(m=>m.choose(title.textContent,[...files.values()])).catch(()=>{
     const d=el('dialog','guide-modal'),x=el('button','guide-close','×');
     x.type='button';x.setAttribute('aria-label',close);x.onclick=()=>d.close();
     d.setAttribute('aria-label',docs+' · '+title.textContent);
@@ -86,7 +86,7 @@
     d.addEventListener('close',()=>{d.remove();btn.focus({preventScroll:true})});
     d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()};
     body.append(d);d.showModal();
-   };
+   });
   }
   slot.replaceChildren(btn);
  }

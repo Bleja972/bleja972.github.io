@@ -1,0 +1,118 @@
+const genGrades={"calculs-poses-seyes": ["CP", "CE1", "CE2", "CM1", "CM2"], "droites-graduees": ["CP", "CE1", "CE2", "CM1", "CM2"], "materiel-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "abaques": ["CP", "CE1", "CE2", "CM1", "CM2"], "tableaux-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "cibles-numeration": ["CP", "CE1", "CE2", "CM1", "CM2"], "chateau-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "pairs-impairs": ["CP", "CE1", "CE2", "CM1", "CM2"], "encadrement-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "arrondis-nombres": ["CE2", "CM1", "CM2"], "chronomaths": ["CP", "CE1", "CE2", "CM1", "CM2"], "complements": ["CP", "CE1", "CE2", "CM1", "CM2"], "multiplications-divisions": ["CP", "CE1", "CE2", "CM1", "CM2"], "fleurs-nombres": ["CP", "CE1", "CE2", "CM1", "CM2"], "pyramides-calcul": ["CP", "CE1", "CE2", "CM1", "CM2"], "carres-magiques": ["CE1", "CE2", "CM1", "CM2"], "divisibilite-multiples": ["CE2", "CM1", "CM2"], "fractions": ["CP", "CE1", "CE2", "CM1", "CM2"], "fractions-decimales": ["CM1", "CM2"], "pourcentages": ["CM2"], "problemes-barres": ["CP", "CE1", "CE2", "CM1", "CM2"], "defis-mathematiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "conversions-mesures": ["CP", "CE1", "CE2", "CM1", "CM2"], "mesures-longueurs": ["CP", "CE1", "CE2", "CM1", "CM2"], "contenances": ["CP", "CE1", "CE2", "CM1", "CM2"], "balances": ["CP", "CE1", "CE2", "CM1", "CM2"], "thermometres": ["CP", "CE1", "CE2", "CM1", "CM2"], "monnaie": ["CP", "CE1", "CE2", "CM1", "CM2"], "horloges": ["CP", "CE1", "CE2", "CM1", "CM2"], "calendriers": ["CP", "CE1", "CE2", "CM1", "CM2"], "calculs-durees": ["CP", "CE1", "CE2", "CM1", "CM2"], "symetrie": ["CP", "CE1", "CE2", "CM1", "CM2"], "angles": ["CP", "CE1", "CE2", "CM1", "CM2"], "figures-planes-lignes": ["CP", "CE1", "CE2"], "tangrams": ["CP", "CE1", "CE2", "CM1", "CM2"], "geoplans": ["CP", "CE1", "CE2", "CM1", "CM2"], "programmes-construction": ["CP", "CE1", "CE2", "CM1", "CM2"], "solides": ["CP", "CE1", "CE2", "CM1", "CM2"], "empilements-cubes": ["CP", "CE1", "CE2", "CM1", "CM2"], "patrons-solides": ["CP", "CE1", "CE2", "CM1", "CM2"], "codage-deplacements": ["CP", "CE1", "CE2", "CM1", "CM2"], "frises-pavages": ["CP", "CE1", "CE2", "CM1", "CM2"], "aires-perimetres": ["CE1", "CE2", "CM1", "CM2"], "diagrammes-graphiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "tableaux-double-entree": ["CP", "CE1", "CE2", "CM1", "CM2"], "proportionnalite": ["CM1", "CM2"], "echelles-plans": ["CM1", "CM2"], "fluence": ["CP", "CE1", "CE2", "CM1", "CM2"], "syllabes": ["CP", "CE1", "CE2", "CM1", "CM2"], "lecture-dys": ["CP", "CE1", "CE2", "CM1", "CM2"], "lecture-comprehension": ["CP", "CE1", "CE2", "CM1", "CM2"], "inferences": ["CP", "CE1", "CE2", "CM1", "CM2"], "graphemes-phonemes": ["CP", "CE1", "CE2", "CM1", "CM2"], "rebus-illustres": ["CP", "CE1", "CE2", "CM1", "CM2"], "analyse-grammaticale": ["CE1", "CE2", "CM1", "CM2"], "sujet-verbe": ["CP", "CE1", "CE2", "CM1", "CM2"], "types-phrases": ["CP", "CE1", "CE2", "CM1", "CM2"], "formes-phrases": ["CP", "CE1", "CE2", "CM1", "CM2"], "phrases-melangees": ["CP", "CE1", "CE2", "CM1", "CM2"], "ponctuation": ["CP", "CE1", "CE2", "CM1", "CM2"], "dictees-trous": ["CP", "CE1", "CE2", "CM1", "CM2"], "accords": ["CP", "CE1", "CE2", "CM1", "CM2"], "homophones": ["CE1", "CE2", "CM1", "CM2"], "conjugaison": ["CE1", "CE2", "CM1", "CM2"], "mots-meles": ["CP", "CE1", "CE2", "CM1", "CM2"], "mots-croises": ["CP", "CE1", "CE2", "CM1", "CM2"], "ordre-alphabetique": ["CP", "CE1", "CE2", "CM1", "CM2"], "synonymes-antonymes": ["CP", "CE1", "CE2", "CM1", "CM2"], "familles-mots": ["CP", "CE1", "CE2", "CM1", "CM2"], "prefixes-suffixes": ["CE2", "CM1", "CM2"], "ecriture-cursive": ["CP", "CE1", "CE2", "CM1", "CM2"], "copie-differee": ["CP", "CE1", "CE2", "CM1", "CM2"], "production-ecrits": ["CP", "CE1", "CE2", "CM1", "CM2"], "dominos": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-pinces": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-autocorrectives": ["CP", "CE1", "CE2", "CM1", "CM2"], "memory": ["CP", "CE1", "CE2", "CM1", "CM2"], "loto": ["CP", "CE1", "CE2", "CM1", "CM2"], "puzzles-numeriques": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-montessori": ["CP", "CE1", "CE2", "CM1", "CM2"], "cartes-defis": ["CP", "CE1", "CE2", "CM1", "CM2"], "labyrinthes-calcul": ["CP", "CE1", "CE2", "CM1", "CM2"], "coloriages-magiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "puzzles-tarsia": ["CP", "CE1", "CE2", "CM1", "CM2"], "sudokus": ["CP", "CE1", "CE2", "CM1", "CM2"], "futoshiki": ["CP", "CE1", "CE2", "CM1", "CM2"], "suites-logiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "nonogrammes": ["CP", "CE1", "CE2", "CM1", "CM2"], "pixel-art": ["CP", "CE1", "CE2", "CM1", "CM2"], "points-relier": ["CP", "CE1", "CE2", "CM1", "CM2"], "evaluations-personnalisees": ["CP", "CE1", "CE2", "CM1", "CM2"], "ceintures-competences": ["CP", "CE1", "CE2", "CM1", "CM2"], "suivi-competences": ["CP", "CE1", "CE2", "CM1", "CM2"], "billets-sortie": ["CP", "CE1", "CE2", "CM1", "CM2"], "diplomes-reussite": ["CP", "CE1", "CE2", "CM1", "CM2"], "fiches-differenciees": ["CP", "CE1", "CE2", "CM1", "CM2"], "fiches-remediation": ["CP", "CE1", "CE2", "CM1", "CM2"], "plans-travail": ["CP", "CE1", "CE2", "CM1", "CM2"], "rituels-quotidiens": ["CP", "CE1", "CE2", "CM1", "CM2"], "rallyes-mathematiques": ["CP", "CE1", "CE2", "CM1", "CM2"], "cahiers-vacances": ["CP", "CE1", "CE2", "CM1", "CM2"]}
+const l=document.documentElement.lang.slice(0,2),fr=l==='fr',base=fr?'/ressources-a-imprimer/':'/'+l+'/printables/',gen=fr?'/generateurs/':'/'+l+'/generators/',key='bleja.print.1.'+l
+const [name,works,tools,books,basket,search,levels,subjects,skills,add,remove,preview,download,close,empty,open,math,french,all,other,reset,storage,back,help,loadError]=({
+fr:'Bibliothèque pédagogique|Fiches des jeux|Générateurs|Livrets et escape games|Panier d’impression|Rechercher un jeu, une fiche…|Toutes les classes|Toutes les matières|Toutes les compétences|Ajouter au panier|Retirer|Aperçu|Télécharger|Fermer|Votre panier est vide.|Créer une fiche|Mathématiques|Français|Tout voir|Autres ressources|Réinitialiser|Stockage indisponible. Sélection temporaire.|Retour à la bibliothèque|Ouvrez un PDF pour l’imprimer ou téléchargez-le. Votre sélection reste sur cet appareil.|Chargement incomplet. Actualisez la page.',
+en:'Teaching library|Game worksheets|Generators|Workbooks & escape games|Print basket|Search games and worksheets…|All grades|All subjects|All skills|Add to basket|Remove|Preview|Download|Close|Your basket is empty.|Create worksheet|Maths|French|Show all|Other resources|Reset|Storage unavailable. Temporary selection.|Back to library|Open a PDF to print it or download it. Your selection stays on this device.|Some items could not load. Refresh the page.',
+es:'Biblioteca didáctica|Fichas de juegos|Generadores|Cuadernos y juegos de escape|Cesta de impresión|Buscar juegos y fichas…|Todos los cursos|Todas las materias|Todas las competencias|Añadir a la cesta|Quitar|Vista previa|Descargar|Cerrar|La cesta está vacía.|Crear ficha|Matemáticas|Francés|Ver todo|Otros recursos|Restablecer|Almacenamiento no disponible. Selección temporal.|Volver a la biblioteca|Abre un PDF para imprimirlo o descárgalo. Tu selección se guarda en este dispositivo.|Carga incompleta. Actualiza la página.',
+zh:'教学资源库|游戏练习单|练习生成器|练习册与密室逃脱|打印篮|搜索游戏或练习单…|所有年级|所有学科|所有技能|加入打印篮|移除|预览|下载|关闭|打印篮为空。|生成练习单|数学|法语|查看全部|其他资源|重置|无法保存，只能临时选择。|返回资源库|打开 PDF 即可打印，也可以下载。所选内容保存在本设备上。|部分内容加载失败，请刷新页面。'
+}[l]||'').split('|')
+const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/print-library/shelf.css?v=1';document.head.append(css)
+function node(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function btn(t,fn,cls=''){let e=node('button',cls,t);e.type='button';e.onclick=fn;return e}
+function link(t,url,cls=''){const e=node('a',cls,t);e.href=url;return e}
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+function path(url){try{let u=new URL(url,location.href);return u.origin===location.origin&&/\.pdf$/i.test(u.pathname)?decodeURIComponent(u.pathname):''}catch{return ''}}
+const get=url=>fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()})
+let pics
+function covers(){return pics??=get('/assets/print-library/'+l+'.json').catch(()=>({}))}
+let saved=new Map(),temporary=false
+function read(){try{saved=new Map(JSON.parse(localStorage.getItem(key)||'[]').filter(([k,v])=>k&&path(v.url)===k))}catch{temporary=true}}
+read()
+function sync(){
+ document.querySelectorAll('.ps-count').forEach(e=>e.textContent=basket+' ('+saved.size+')')
+ document.querySelectorAll('.ps-save').forEach(e=>{let b=saved.has(e.dataset.file);e.textContent=b?'✓ '+remove:add;e.setAttribute('aria-pressed',String(b))})
+}
+function toggle(x){
+ let k=path(x.url);if(!k)return
+ if(saved.has(k))saved.delete(k);else saved.set(k,x)
+ try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
+ sync();if(temporary)alert(storage)
+ if(location.hash==='#basket')draw()
+}
+addEventListener('storage',e=>{if(e.key===key||!e.key){read();sync();if(location.hash==='#basket')draw()}})
+function image(x){
+ let img=node('img');img.loading='lazy';img.alt='';img.onerror=()=>img.remove()
+ if(x.tool)img.src=x.pic
+ else covers().then(m=>{let src=m[path(x.url)]||x.pic;if(src&&src.startsWith('/')&&!src.startsWith('//'))img.src=src;else img.remove()})
+ return img
+}
+const grade=g=>{let i=['CP','CE1','CE2','CM1','CM2'].indexOf(g);return i<0||fr?g:l==='zh'?'一二三四五'[i]+'年级':l==='es'?(i+1)+'.º':'Grade '+(i+1)}
+function card(x){
+ const a=node('article','ps-card'),visual=link('',x.url,'ps-cover'),title=node('h3','',x.title)
+ visual.setAttribute('aria-label',preview+' · '+x.title);visual.append(image(x));if(!x.tool)visual.target='_blank'
+ const info=node('div','ps-info'),act=node('div','ps-act')
+ info.append(node('small','',[...(x.grades||[]).map(grade),x.skill].filter(Boolean).join(' · ')),title)
+ if(x.label&&x.label!==x.title)info.append(node('p','',x.label))
+ if(x.tool)act.append(link(open,x.url,'ps-gold'))
+ else{
+ const p=link(preview,x.url,'ps-gold'),d=link(download,x.url);p.target='_blank';p.rel='noopener';d.download=''
+ let b=btn(add,()=>toggle(x),'ps-save');b.dataset.file=path(x.url);act.append(p,d,b)
+ }
+ info.append(act);a.append(visual,info);return a
+}
+let draw=()=>{}
+export function choose(title,files){
+ let d=node('dialog','ps ps-modal'),top=node('div','ps-row'),grid=node('div','ps-grid'),x=btn('×',()=>d.close());x.setAttribute('aria-label',close)
+ d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};d.setAttribute('aria-label',title);top.append(link(basket,base+'#basket','ps-count'),x)
+ for(const f of files)if(path(f.url))grid.append(card({title,url:f.url,label:f.label}))
+ d.append(top,node('h2','',title),grid);document.body.append(d);sync();d.onclose=()=>d.remove();d.showModal();x.focus()
+}
+async function library(){
+ const legacy=document.querySelector('main'),root=node('section','ps ps-library'),head=node('div','ps-hero'),tabs=node('div','ps-tabs'),form=node('div','ps-filter'),grid=node('div','ps-grid'),status=node('p','ps-status'),notice=node('p'),aux=node('div','ps-row')
+ const docs=new Map(),gens=[]
+ for(const a of legacy.querySelectorAll('article[data-levels]')){
+ const t=a.querySelector('h4')?.textContent||a.dataset.search
+ for(const e of a.querySelectorAll('a[href]')){
+ const k=path(e.href);if(!k||docs.has(k))continue
+ docs.set(k,{title:t,url:e.href,grades:a.dataset.levels.split(/[ ,;]+/).filter(Boolean),subject:fr?a.dataset.domain:math,skill:a.dataset.competence||a.dataset.skill||a.dataset.domain,pic:a.querySelector('img')?.getAttribute('src'),label:a.querySelector('.pdf-verified-meta span')?.textContent})
+ }}
+ let failed=false
+ await Promise.all([
+ get('/assets/catalogue-v2/catalogue'+(fr?'':'-'+l)+'.json').then(games=>{
+ for(const g of games){
+ const rr=(g.pdfResources||[]).filter(r=>!r.language||r.language===l)
+ if(!rr.length&&g.pdfUrl)rr.push({url:g.pdfUrl})
+ for(const r of rr){
+ let k=path(r.url);if(!k)continue
+ let prev=docs.get(k),grades=r.level?[r.level]:g.levels||[g.level]
+ docs.set(k,{...prev,title:g.title,label:[r.label,prev?.label].filter(Boolean).join(' · '),url:new URL(r.url,location.origin).href,skill:g.groupName||prev?.skill,grades:[...new Set([...grades,...(prev?.grades||[])].filter(Boolean))],subject:g.subject==='Français'?french:math,book:/livret|workbook|cuaderno|练习册|lucius|barbe.noire|blackbeard|escape|cahier/i.test(k+' '+r.label+' '+g.title)||rr.length>=6})
+ }} }).catch(()=>failed=true),
+ fetch(gen).then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{
+ let doc=new DOMParser().parseFromString(s,'text/html')
+ for(const a of doc.querySelectorAll('.subject-group article')){
+ let h=a.querySelector('h4,h2'),e=a.querySelector('a.btn,a.capture-link');if(!e||!h)continue
+ let title=h.textContent.trim(),group=a.closest('.subject-group')
+ gens.push({title,url:e.href,tool:true,pic:a.querySelector('img')?.getAttribute('src'),grades:a.dataset.levels?.split(' ')||genGrades[e.href.split('/').at(-2)]||[],subject:fr?group.querySelector('h2')?.firstChild.textContent.trim():math,skill:a.closest('section')?.querySelector('.competence-title')?.firstChild.textContent.trim()||title})
+ }}).catch(()=>failed=true)])
+ if(!docs.size)return
+ document.title=name+' · '+document.title
+ const entries=[...docs.values(),...gens]
+ for(const x of docs.values())if(/cahier|livret|workbook|cuaderno|练习册/i.test(x.title))x.book=true
+ const q=node('input');q.type='search';q.placeholder=search;q.setAttribute('aria-label',search)
+ function select(t,values){const e=node('select');e.setAttribute('aria-label',t);e.add(new Option(t,''));for(const v of new Set(values.filter(Boolean)))e.add(new Option(t===levels?grade(v):v,v));return e}
+ const lv=select(levels,['CP','CE1','CE2','CM1','CM2']),sub=select(subjects,entries.map(x=>x.subject)),sk=select(skills,entries.map(x=>x.skill).sort())
+ const params=new URLSearchParams(location.search)
+ lv.value=(params.get('niveau')||params.get('level')||'').toUpperCase()
+ sub.value=params.get('domaine')||'';sk.value=params.get('competence')||params.get('skill')||params.get('domain')||''
+ function clear(){q.value=lv.value=sub.value=sk.value=''}
+ form.append(q,lv,sub,sk,btn(reset,()=>{clear();draw()}))
+ const keys=['','works','generators','books','basket']
+ ;[all,works,tools,books,basket].forEach((t,i)=>tabs.append(btn(t,()=>{location.hash=keys[i]||'all'},i===4?'ps-count':'')))
+ head.append(node('h1','',name),tabs);status.setAttribute('aria-live','polite')
+ root.append(head,form,notice,status,grid,aux)
+ const old=btn(other,()=>{legacy.hidden=!legacy.hidden;if(!legacy.hidden)legacy.scrollIntoView()})
+ aux.append(old,link(tools,gen))
+ legacy.before(root);legacy.hidden=true;
+ if(location.hash&&legacy.querySelector('[id]')&&legacy.contains(document.getElementById(location.hash.slice(1))))legacy.hidden=false;document.body.classList.add('ps-page')
+ draw=()=>{
+ let mode=Math.max(0,keys.indexOf(location.hash.slice(1))),cart=mode===4
+ form.hidden=cart;notice.textContent=cart?help:failed?loadError:''
+ ;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
+ const data=cart?[...saved.values()]:entries.filter(x=>(!mode||(mode===1?!x.tool&&!x.book:mode===2?x.tool:x.book))&&(!lv.value||x.grades.includes(lv.value))&&(!sub.value||sub.value===x.subject)&&(!sk.value||sk.value===x.skill)&&norm([x.title,x.label,x.skill,x.subject,...x.grades].join(' ')).includes(norm(q.value.trim())))
+ status.textContent=cart&&!data.length?empty:tabs.children[mode].textContent+(cart?'':' · '+data.length)
+ grid.replaceChildren(...data.map(card));sync()
+ }
+ form.oninput=draw;addEventListener('hashchange',()=>{clear();draw()});sync();draw()
+ 
+}
+if(location.pathname.replace(/index.html$/,'')===base)library().catch(console.error)
