@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><base href="/jeux/royaume-doubles-moities-ce1/"><link rel="canonical" href="https://bleja972.github.io/es/games/royaume-doubles-moities-ce1/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El reino de los dobles y las mitades · 2.º de primaria</title><link rel="stylesheet" href="style.css"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style> #objects{--sz:clamp(28px,3vw,47px)}#map{container-type:inline-size}
+#banner{position:absolute;z-index:2;top:0;left:11%;width:78%;height:11%;display:grid;place-items:center;white-space:nowrap;background:linear-gradient(#412917,#120d08 80%);box-shadow:0 2px 6px #160a03;border:2px solid #e3b151;border-radius:0 0 2cqw 2cqw;font:bold 3.65cqw Georgia,serif;color:#ffdea0;text-shadow:1px 2px 3px #000}
+#paths button,#paths button:is(:hover,:focus-visible){left:9.55%;width:26.3%;height:9.2%;top:calc(16.55% + var(--i)*13.35%);background:linear-gradient(#372716,#110e0d 55%,#281909);font-size:1.9cqw;border:1px solid var(--light);border-radius:0 2cqw 2cqw 0;color:#fff4d9}
+#paths button:before{content:'';position:absolute;inset:-25% 0 -25% -35%}
+#paths button:last-child{left:5.7%;width:24%;top:84.7%;height:10%;color:#351906;background:linear-gradient(#fff0af,#ce8125);border-radius:1cqw}
+@media(max-aspect-ratio:1/1){#banner{display:none}#map #scene{top:-20%}}
+</style></head>
+<body>
+<main id="realm">
+<section id="home" aria-label="El reino de los dobles y las mitades">
+<div id="map"><div id="banner">El reino de los dobles y las mitades</div><img id="scene" src="menu.webp" alt="El reino de los dobles y las mitades" draggable="false">
+<canvas id="magic" aria-hidden="true"></canvas><div class="fly" aria-hidden="true"></div>
+<nav id="paths" aria-label="Misiones"></nav></div>
+<div id="mobile"><h1>El reino de los dobles<br>y las mitades</h1><nav id="smallPaths"></nav></div>
+</section>
+<section id="play" hidden>
+<header><button id="leave">Reino</button><div class="location"><small id="where"></small><h2 id="quest"></h2></div><div id="purse"><i class="coin"></i><strong id="gold">0</strong></div></header>
+<div id="bar"></div>
+<div id="arena"><section id="story" class="frame"><div class="meta"><span id="level"></span><span id="round"></span><time hidden id="clock"></time></div>
+<h2 id="ask" tabindex="-1"></h2><button class="listen" id="listen" aria-label="Escuchar las instrucciones">Escuchar</button>
+<div id="objects"></div><div id="feedback" aria-live="polite"></div></section>
+<section id="pad" class="frame" aria-label="Respuesta"><div id="equation"></div><output id="answer" aria-live="polite">?</output><div id="keys"></div><button class="gold" id="check">Comprobar</button><button id="next" class="gold" hidden>Continuar</button></section></div>
+</section>
+<section id="result" hidden><div class="fly" aria-hidden="true"></div><div class="paper">
+<small id="award"></small><h1 id="headline"></h1><div id="numbers"></div><div id="marks"></div>
+<div id="save"><label>Apodo <select id="name"></select></label><button id="record">Guardar</button></div><div id="ranking"></div>
+<div class="row"><button id="retry">Repasar mis errores</button><button id="again" class="gold">Volver a jugar</button><button id="homeBtn">Reino</button></div>
+<button id="print" class="ink">Imprimir resultados y ficha</button></div></section>
+<div id="tools"><button id="sound" aria-pressed="true" title="Sonido">♫</button><button id="full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div>
+<dialog id="settings" class="frame"><button id="cancel" aria-label="Cerrar">×</button><small id="tag"></small><h2 id="title"></h2><p id="intro"></p>
+<div id="tiers"></div><div class="row"><label><input id="eval" type="checkbox"> Evaluación</label><label><input id="timed" type="checkbox"> Cronómetro</label></div>
+<button class="gold" id="start">Empezar</button></dialog>
+<dialog id="confirm" class="frame"><h2>¿Salir de la partida?</h2><p>Perderás el progreso de esta partida.</p><div class="row"><button id="quit">Salir</button><button class="gold" id="resume">Continuar</button></div></dialog>
+</main><article id="sheet"></article><script>'use strict';
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],rand=n=>Math.floor(Math.random()*n);
+const titles=['La cueva de cristal','El puente colgante','Los dos caballeros','La torre del mago','El guardián del castillo','Recorrido completo'];
+const info=['Usa el espejo para formar dos grupos iguales.','Calcula los dobles para reconstruir el puente.','Reparte las monedas a partes iguales entre los dos caballeros.','Calcula las mitades para iluminar la torre.','Calcula dobles y mitades por turnos para liberar al dragón.','Recorre los cinco lugares del reino. Resuelve dos retos en cada uno, diez en total.'];
+const colors=['#48ceff','#66f69b','#ff7775','#d8a0ff','#ffbf41','#ffd976'];
+const levels=['Aprendiz','Aventurero','Caballero','Maestro'];
+const values=[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],[10,20,30,40,50],[15,25,35,45,50]];
+const names=["Alba del Lago","Alba del Bosque","Alba del Valle","Alba de las Cumbres","Alba de la Torre","Alba del Norte","Niebla del Lago","Niebla del Bosque","Niebla del Valle","Niebla de las Cumbres","Niebla de la Torre","Niebla del Norte","Llama del Lago","Llama del Bosque","Llama del Valle","Llama de las Cumbres","Llama de la Torre","Llama del Norte","Luna del Lago","Luna del Bosque","Luna del Valle","Luna de las Cumbres","Luna de la Torre","Luna del Norte","Rubí del Lago","Rubí del Bosque","Rubí del Valle","Rubí de las Cumbres","Rubí de la Torre","Rubí del Norte","Zafiro del Lago","Zafiro del Bosque","Zafiro del Valle","Zafiro de las Cumbres","Zafiro de la Torre","Zafiro del Norte","Ópalo del Lago","Ópalo del Bosque","Ópalo del Valle","Ópalo de las Cumbres","Ópalo de la Torre","Ópalo del Norte","Rayo del Lago","Rayo del Bosque","Rayo del Valle","Rayo de las Cumbres","Rayo de la Torre","Rayo del Norte"];
+$('name').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=rand(j+1);[a[j],a[k]]=[a[k],a[j]]}return a};
+let choice=0,tier=0,mode=0,level=0,exam=false,timed=false,queue=[],index=0,hist=[],answer='',locked=false,help=false,tries=0,mirror=false,left=0,right=0,deal=null,t0=0,elapsed=0,playing=false,practice=false;
+function screen(id){for(let s of ['home','play','result'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function current(){return queue[index]}
+const solution=q=>q.half?q.n:q.n*2;
+const promptFor=q=>q.half?'¿Cuál es la mitad de '+q.n*2+'?':'¿Cuál es el doble de '+q.n+'?';
+const equation=q=>q.half?q.n+' + '+q.n+' = '+(2*q.n):q.n+' + '+q.n+' = '+(2*q.n);
+function series(m,l){
+ let bags=[[],[]],prev=0;
+ return Array.from({length:m===5?10:5},(_,i)=>{
+ const place=m===5?Math.floor(i/2):m,half=place===4?i%2===1:place>=2;
+ let bag=bags[+half];if(!bag.length)bag.push(...shuffle(values[l]));
+ if(bag.length>1&&bag[bag.length-1]===prev)bag.unshift(bag.pop());
+ prev=bag.pop();return {n:prev,place,half}
+ })
+}
+function tiers(){
+ $('tiers').innerHTML=levels.map((name,i)=>'<button data-tier="'+i+'" aria-pressed="'+(tier===i)+'">'+name+'<span>'+descriptions(i)+'</span></button>').join('');
+ all('[data-tier]').forEach((b,j)=>b.onclick=()=>{tier=j;all('[data-tier]').forEach((a,k)=>a.setAttribute('aria-pressed',j===k));fx('tap')})
+}
+function descriptions(i){
+ if(choice<2)return ['Dobles del 1 al 10','Dobles del 11 al 20','Decenas del 10 al 50','15, 25, 35, 45, 50'][i];
+ if(choice<4)return ['Números pares del 2 al 20','Números pares del 22 al 40','20, 40, 60, 80, 100','30, 50, 70, 90, 100'][i];
+ return ['Resultados hasta 20','Números del 11 al 40','Decenas hasta 100','Múltiplos de 5 y de 10'][i]
+}
+function setup(m){choice=m;fx('tap');$('title').textContent=titles[m];$('intro').textContent=info[m];$('tag').textContent=m===5?'10 retos':'Misión '+(m+1)+' · 5 retos';tiers();$('settings').showModal()}
+for(let id of ['paths','smallPaths'])titles.forEach((s,j)=>{let b=document.createElement('button');b.style.cssText='--i:'+j+';--light:'+colors[j];let label=(j<5?(j+1)+'. ':'')+s;b.setAttribute('aria-label',label);b.textContent=label;if(id==='smallPaths'){if(j===5)b.className='gold'}b.onclick=()=>setup(j);$(id).append(b)});
+$('cancel').onclick=()=>$('settings').close();
+$('start').onclick=()=>{$('settings').close();mode=choice;level=tier;exam=$('eval').checked;timed=$('timed').checked;start(series(mode,level))};
+function start(a,review=false){queue=a;practice=review;index=0;hist=[];playing=true;elapsed=0;t0=Date.now();$('clock').hidden=!timed;screen('play');loadQ();fx('start')}
+function resetDeal(){clearInterval(deal);deal=null}
+function quiet(){window.speechSynthesis?.cancel();resetDeal()}
+function loadQ(){
+ quiet();answer='';locked=false;help=false;tries=0;mirror=false;left=right=0;
+ let q=current();$('play').style.setProperty('--view','url('+q.place+'.webp)');$('play').style.setProperty('--light',colors[q.place]);
+ $('where').textContent=(practice?'Repaso':exam?'Evaluación':'Práctica')+' · '+levels[level];
+ $('quest').textContent=titles[q.place];$('level').textContent=locationName(q.place);
+ $('round').textContent='Reto '+(index+1)+' / '+queue.length;
+ $('ask').textContent=q.place===0&&q.n===1?'¿Cuál es el doble de 1?':q.place===0?'Duplica este grupo de '+q.n+' cristales.':q.place===2?'Reparte '+q.n*2+' monedas en dos partes iguales.':promptFor(q);
+ $('equation').textContent=q.place===0?q.n+' + '+q.n:q.place===2?'Monedas por caballero':(q.half?'Mitad de ':'Doble de ')+(q.half?q.n*2:q.n);
+ $('feedback').textContent='';$('feedback').className='';$('keys').hidden=false;$('next').hidden=true;$('check').hidden=false;$('check').textContent='Comprobar';
+ update();scene();display();tick();$('ask').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function locationName(p){return ['Espejo mágico','Tablones','Reparto','Faroles','Cadena'][p]}
+const earned=()=>hist.reduce((n,x)=>n+(x.ok?(x.help?1:2):0),0);
+function update(){
+ $('gold').textContent=exam?'–':earned();
+ $('bar').innerHTML=queue.map((q,i)=>'<i class="'+(hist[i]?(exam?'now':hist[i].ok?hist[i].help?'help':'ok':'miss'):i===index?'now':'')+'"></i>').join('')
+}
+function items(n,cls){
+ let count=n>10?Math.floor(n/10)+n%10:n,tens=n>10?Math.floor(n/10):0;
+ return Array.from({length:count},(_,j)=>'<i aria-hidden="true" class="'+cls+(j<tens?' ten':'')+'" style="--j:'+j+'">'+(j<tens?'<em>10</em>':'')+'</i>').join('')
+}
+function scene(){
+ const q=current(),p=q.place,n=q.n,box=$('objects'),allow=!exam&&!locked;
+ let allHere=queue.filter(x=>x.place===p).length,won=hist.filter(x=>x.place===p&&x.ok).length;
+ if(exam){box.innerHTML='<div class="feature">'+(q.half?n*2:n)+'</div><p>Escribe tu respuesta sin ayuda.</p>';return}
+ if(p===0){
+ box.innerHTML='<div class="pair"><div class="pile">'+items(n,'gem')+'</div><div class="pile '+(mirror?'appear':'')+'">'+(mirror?items(n,'gem'):'?')+'</div></div>'+(n>10?'<p>Un cristal con un 10 vale diez cristales.</p>':'')+(allow?'<button id="mirror">'+(mirror?'Ocultar reflejo':'Usar el espejo')+'</button>':'');
+ if($('mirror'))$('mirror').onclick=()=>{mirror=!mirror;fx('mirror');scene()};return}
+ if(p===2){share();return}
+ let t='<div class="feature">'+(q.half?n*2:n)+'</div>';
+ if(p===1)t+='<div class="bridge">'+Array.from({length:allHere},(_,j)=>'<i class="wood '+(j<won?'':'gone')+'"></i>').join('')+'</div>';
+ if(p===3)t+='<div class="steps">'+Array.from({length:allHere},(_,j)=>'<b class="'+(j<won?'lit':'')+'">'+(j+1)+'</b>').join('')+'</div>';
+ if(p===4)t+='<div class="chain">'+Array.from({length:allHere},(_,j)=>'<i class="link '+(j<won?'gone':'')+'"></i>').join('')+'</div>';
+ t+='<p>'+won+' / '+allHere+' '+['','tablones colocados','','faroles encendidos','eslabones abiertos'][p]+'</p>';
+ box.innerHTML=t+(allow?'<button id="hint">Pista</button>':'');
+ if($('hint'))$('hint').onclick=()=>{help=true;fx('mirror');hint()}
+}
+function share(){
+ let n=current().n,remaining=2*n-left-right;
+ let hand=(k,v)=>'<div class="pile" id="pile'+k+'"><b>'+(k?'Rojo':'Azul')+' · '+v+'</b>'+items(v,'coin')+(!locked?'<button data-give="'+k+'" '+(remaining===0||deal?'disabled':'')+'>Dar 1 moneda</button>':'')+'</div>';
+ $('objects').innerHTML='<p><i class="coin"></i> En el cofre · '+remaining+'</p><div class="pair">'+hand(0,left)+hand(1,right)+'</div>'+(!locked?'<div class="row"><button id="auto" '+(deal?'disabled':'')+'>Dar una a cada uno</button><button id="clear">Volver a empezar</button></div>':'')+(n>10?'<p>Una moneda con un 10 vale diez monedas.</p>':'');
+ all('[data-give]').forEach(b=>b.onclick=()=>{if(deal||!remaining)return;let k=+b.dataset.give;k?right++:left++;share();toss(k);fx('coin');if(left+right===n*2&&left!==right)$('feedback').textContent='Las dos partes son distintas. Vuelve a repartir.'});
+ if($('clear'))$('clear').onclick=()=>{resetDeal();left=right=0;share();$('feedback').textContent=''};
+ if($('auto'))$('auto').onclick=()=>{if(deal)return;left=right=0;$('feedback').textContent='';deal=setInterval(()=>{left++;right++;if(left>=n)resetDeal();share();toss(0);toss(1);if(left%3===1||!deal)fx('coin')},Math.max(58,Math.min(360,3400/n)));share()}
+}
+function toss(k){let el=$('pile'+k).querySelector('i:last-of-type');if(el&&!reduced)el.animate([{transform:'translate('+(k?'-':'')+'45px,-48px) rotateY(180deg)'},{transform:'none'}],{duration:280,easing:'ease-out'})}
+function hint(){
+ let q=current();$('feedback').textContent=q.half?'¿Qué número sumado a sí mismo da '+2*q.n+'?':'Suma '+q.n+' consigo mismo.';
+ if(q.place===0){mirror=true;scene()}
+ if(q.place===2)$('feedback').textContent='Da una moneda a cada caballero y repite hasta vaciar el cofre.'
+}
+function display(){$('answer').textContent=answer||'?'}
+function type(x){if(!playing||locked||$('confirm').open)return;if(x==='Borrar')answer='';else if(x==='⌫')answer=answer.slice(0,-1);else if(answer.length<3)answer=(answer==='0'?'':answer)+x;display();fx('tap')}
+for(let v of ['1','2','3','4','5','6','7','8','9','Borrar','0','⌫']){let b=document.createElement('button');b.textContent=v;if(v==='⌫')b.setAttribute('aria-label','Borrar la última cifra');b.onclick=()=>type(v);$('keys').append(b)}
+$('check').onclick=()=>{
+ if(!playing||locked)return;
+ if(!answer){$('feedback').textContent='Responde con las teclas numéricas.';return}
+ let q=current(),ok=+answer===solution(q);
+ if(!ok&&!exam&&tries++===0){help=true;answer='';display();hint();$('check').textContent='Volver a intentar';fx('error');return}
+ quiet();locked=true;hist.push({...q,ok,help,answer});update();
+ if(q.place===2)left=right=q.n;if(q.place===0)mirror=true;scene();
+ $('keys').hidden=true;$('check').hidden=true;$('next').hidden=false;$('next').textContent=index===queue.length-1?'Ver mi tesoro':'Continuar';
+ $('feedback').className=ok&&!exam?'good':'';
+ $('feedback').textContent=exam?'Respuesta guardada.':(ok?'¡Muy bien! ':'La respuesta es '+solution(q)+'. ')+equation(q);
+ fx(exam?'tap':ok?'yes':'error');if(ok&&!exam)rain(5);$('next').focus({preventScroll:true})
+};
+$('next').onclick=()=>{if(!locked)return;if(++index<queue.length)loadQ();else finish()};
+document.addEventListener('keydown',e=>{if(!playing||$('confirm').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();type(e.key==='Backspace'?'⌫':e.key)}
+ if(e.key==='Enter'&&!e.repeat&&(!e.target.matches('button')||e.target.closest('#keys'))){e.preventDefault();$(locked?'next':'check').click()}
+});
+function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function tick(){if(playing&&timed&&!$('confirm').open){elapsed=Math.floor((Date.now()-t0)/1000);$('clock').textContent=fmt(elapsed)}}
+setInterval(tick,500);
+let pauseTime=0;
+$('leave').onclick=()=>{pauseTime=Date.now();$('confirm').showModal()};
+$('confirm').onclose=()=>{t0+=Date.now()-pauseTime};
+$('resume').onclick=()=>$('confirm').close();
+$('quit').onclick=()=>{$('confirm').close();home()};
+function home(){playing=false;quiet();screen('home');fx('tap')}
+$('homeBtn').onclick=home;
+$('again').onclick=()=>{exam=$('eval').checked;start(series(mode,level))};
+$('retry').onclick=()=>{exam=false;start(hist.filter(x=>!x.ok||x.help).map(({place,n,half})=>({place,n,half})),true)};
+
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let audio,sound=true;
+function fx(k){
+ if(!sound||!window.AudioContext)return;
+ audio??=new AudioContext();audio.resume();
+ const notes=({yes:[523,659,784],win:[392,523,659,784,1047],error:[247,196],mirror:[659,988,1318],coin:[1175,1568],start:[392,494,587]})[k]||[440];
+ notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.1,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(k==='tap'?.09:.52));o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.54)})
+}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'×♫';$('sound').setAttribute('aria-pressed',sound);if(!sound)audio?.suspend();else fx('tap')};
+$('listen').hidden=!window.speechSynthesis;
+$('listen').onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('ask').textContent);u.lang='es-ES';u.rate=.86;speechSynthesis.speak(u)};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+function rain(n){if(reduced)return;while(n--){let c=document.createElement('i');c.className='coin fall';c.style.left=rand(96)+'vw';c.style.animationDelay=rand(700)+'ms';document.body.append(c);setTimeout(()=>c.remove(),2600)}}
+function ranking(add=false){
+ let key='realm-'+document.documentElement.lang+'-'+[mode,level,+exam].join('-'),list=[];
+ try{list=JSON.parse(localStorage.getItem(key)||'[]').filter(a=>names.includes(a.name)&&Number.isInteger(a.score)&&a.score>=0&&a.score<=100)}catch{list=[]}
+ if(add){list.push({name:$('name').value,score:Math.round(100*earned()/(2*hist.length))});list.sort((a,b)=>b.score-a.score);list=list.slice(0,5);
+ try{localStorage.setItem(key,JSON.stringify(list))}catch{$('ranking').textContent='No se puede guardar en este dispositivo.';return}
+ $('record').disabled=true}
+ $('ranking').innerHTML=list.length?'Mejores resultados en este dispositivo'+list.map(a=>'<p>'+a.name+'<b>'+a.score+' %</b></p>').join(''):''
+}
+$('record').onclick=()=>ranking(true);
+const correction=q=>promptFor(q)+' '+solution(q)+'  ('+equation(q)+')';
+function finish(){
+ tick();playing=false;quiet();screen('result');let pct=Math.round(50*earned()/hist.length),review=hist.filter(q=>!q.ok||q.help);
+ $('award').textContent=levels[level]+' · '+(practice?'Repaso':exam?'Evaluación':'Práctica');
+ $('headline').textContent=pct===100?'¡El tesoro es tuyo!':pct>=70?'Medalla de plata':'Fin de la aventura';
+ $('numbers').textContent=earned()+' / '+hist.length*2+' monedas · '+pct+' %'+(timed?' · '+fmt(elapsed):'');
+ $('marks').innerHTML=[false,true].map(h=>{let a=hist.filter(q=>q.half===h);return a.length?'<p>'+(h?'Mitades':'Dobles')+(h?' correctas':' correctos')+' · '+a.filter(q=>q.ok).length+' / '+a.length+'</p>':''}).join('')+(!exam?'<p>Ganas 2 monedas por acierto o 1 si usas una pista o aciertas al segundo intento.</p>':'')+review.map(q=>'<p>'+(!q.ok?'Tu respuesta fue '+q.answer+'. ':'Con ayuda · ')+correction(q)+'</p>').join('');
+ $('retry').hidden=!review.length;$('save').hidden=practice;$('record').disabled=false;$('ranking').textContent='';if(!practice)ranking();fx('win');rain(28)
+}
+$('print').onclick=()=>{
+ $('sheet').innerHTML='<h1>Mis resultados · '+titles[mode]+'</h1><p>'+levels[level]+' · '+$('numbers').textContent+'</p>'+hist.map(q=>'<div>'+correction(q)+' — '+(q.ok?q.help?'Con ayuda':'Correcto':'Tu respuesta · '+q.answer)+'</div>').join('')+'<section><h1>Dobles y mitades · 2.º de primaria</h1><p>Nombre ____________________ Fecha ____________</p>'+shuffle(hist).map(q=>'<div>'+promptFor(q)+' __________</div>').join('')+'</section>';window.print()
+};
+const canvas=$('magic'),ctx=canvas.getContext('2d'),flies=all('.fly');canvas.width=1672;canvas.height=941;
+let last=0;
+function frame(t){
+ requestAnimationFrame(frame);if(playing||t-last<48)return;last=t;
+ let f=Math.floor(t/105)%9;for(let el of flies)el.style.backgroundPosition=f%3*50+'% '+Math.floor(f/3)*50+'%';
+ if($('home').hidden)return;
+ ctx.clearRect(0,0,1672,941);
+ for(let [x,y,h] of [[704,425,164],[935,625,186]]){
+ for(let j=0;j<28;j++){let v=(t*.0011+j*.371)%1;ctx.fillStyle='rgba(212,249,255,'+.17*Math.sin(v*Math.PI)+')';ctx.fillRect(x+Math.sin(j*72)*17,y+h*v,1.8,18)}
+ }
+ for(let i=0;i<34;i++){let x=i<18?1390+Math.sin(i*31)*96:1610+Math.cos(i*36)*26,y=i<18?784+Math.sin(i*7)*44:655-(t*.04+i*23)%95;
+ let s=1+Math.sin(i*35+t*.004);ctx.fillStyle='rgba(255,224,127,'+s*.46+')';ctx.fillRect(x-s*3,y,s*6,1.6);ctx.fillRect(x,y-s*3,1.6,s*6)}
+}
+if(!reduced)requestAnimationFrame(frame);
+
+</script></body></html>

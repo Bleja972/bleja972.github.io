@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><base href="/jeux/royaume-doubles-moities-ce1/"><link rel="canonical" href="https://bleja972.github.io/zh/games/royaume-doubles-moities-ce1/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>双倍与一半王国 · 二年级</title><link rel="stylesheet" href="style.css"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style> #objects{--sz:clamp(28px,3vw,47px)}#map{container-type:inline-size}
+#banner{position:absolute;z-index:2;top:0;left:11%;width:78%;height:11%;display:grid;place-items:center;white-space:nowrap;background:linear-gradient(#412917,#120d08 80%);box-shadow:0 2px 6px #160a03;border:2px solid #e3b151;border-radius:0 0 2cqw 2cqw;font:bold 3.65cqw Georgia,serif;color:#ffdea0;text-shadow:1px 2px 3px #000}
+#paths button,#paths button:is(:hover,:focus-visible){left:9.55%;width:26.3%;height:9.2%;top:calc(16.55% + var(--i)*13.35%);background:linear-gradient(#372716,#110e0d 55%,#281909);font-size:1.9cqw;border:1px solid var(--light);border-radius:0 2cqw 2cqw 0;color:#fff4d9}
+#paths button:before{content:'';position:absolute;inset:-25% 0 -25% -35%}
+#paths button:last-child{left:5.7%;width:24%;top:84.7%;height:10%;color:#351906;background:linear-gradient(#fff0af,#ce8125);border-radius:1cqw}
+@media(max-aspect-ratio:1/1){#banner{display:none}#map #scene{top:-20%}}
+</style></head>
+<body>
+<main id="realm">
+<section id="home" aria-label="双倍与一半王国">
+<div id="map"><div id="banner">双倍与一半王国</div><img id="scene" src="menu.webp" alt="双倍与一半王国" draggable="false">
+<canvas id="magic" aria-hidden="true"></canvas><div class="fly" aria-hidden="true"></div>
+<nav id="paths" aria-label="任务"></nav></div>
+<div id="mobile"><h1>双倍与一半王国</h1><nav id="smallPaths"></nav></div>
+</section>
+<section id="play" hidden>
+<header><button id="leave">王国</button><div class="location"><small id="where"></small><h2 id="quest"></h2></div><div id="purse"><i class="coin"></i><strong id="gold">0</strong></div></header>
+<div id="bar"></div>
+<div id="arena"><section id="story" class="frame"><div class="meta"><span id="level"></span><span id="round"></span><time hidden id="clock"></time></div>
+<h2 id="ask" tabindex="-1"></h2><button class="listen" id="listen" aria-label="听题">听一听</button>
+<div id="objects"></div><div id="feedback" aria-live="polite"></div></section>
+<section id="pad" class="frame" aria-label="答案"><div id="equation"></div><output id="answer" aria-live="polite">?</output><div id="keys"></div><button class="gold" id="check">检查答案</button><button id="next" class="gold" hidden>继续</button></section></div>
+</section>
+<section id="result" hidden><div class="fly" aria-hidden="true"></div><div class="paper">
+<small id="award"></small><h1 id="headline"></h1><div id="numbers"></div><div id="marks"></div>
+<div id="save"><label>昵称 <select id="name"></select></label><button id="record">保存</button></div><div id="ranking"></div>
+<div class="row"><button id="retry">复习错题</button><button id="again" class="gold">再玩一次</button><button id="homeBtn">王国</button></div>
+<button id="print" class="ink">打印成绩和练习单</button></div></section>
+<div id="tools"><button id="sound" aria-pressed="true" title="音效">♫</button><button id="full" aria-label="全屏" title="全屏">⛶</button></div>
+<dialog id="settings" class="frame"><button id="cancel" aria-label="关闭">×</button><small id="tag"></small><h2 id="title"></h2><p id="intro"></p>
+<div id="tiers"></div><div class="row"><label><input id="eval" type="checkbox"> 测验</label><label><input id="timed" type="checkbox"> 计时</label></div>
+<button class="gold" id="start">开始</button></dialog>
+<dialog id="confirm" class="frame"><h2>退出本轮游戏吗？</h2><p>本轮进度将丢失。</p><div class="row"><button id="quit">退出</button><button class="gold" id="resume">继续</button></div></dialog>
+</main><article id="sheet"></article><script>'use strict';
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],rand=n=>Math.floor(Math.random()*n);
+const titles=['水晶洞','吊桥','两位骑士','巫师塔','城堡守卫','完整闯关'];
+const info=['用镜子变出两组相同的水晶。','算出每个数的两倍，修好吊桥。','把金币平均分给两位骑士。','算出每个数的一半，点亮巫师塔。','交替计算两倍和一半，解救巨龙。','走遍王国的五个地方。每处两道题，共十道。'];
+const colors=['#48ceff','#66f69b','#ff7775','#d8a0ff','#ffbf41','#ffd976'];
+const levels=['学徒','冒险家','骑士','大师'];
+const values=[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],[10,20,30,40,50],[15,25,35,45,50]];
+const names=["湖畔晨光","森林晨光","山谷晨光","山巅晨光","高塔晨光","北境晨光","湖畔云雾","森林云雾","山谷云雾","山巅云雾","高塔云雾","北境云雾","湖畔火焰","森林火焰","山谷火焰","山巅火焰","高塔火焰","北境火焰","湖畔明月","森林明月","山谷明月","山巅明月","高塔明月","北境明月","湖畔红宝石","森林红宝石","山谷红宝石","山巅红宝石","高塔红宝石","北境红宝石","湖畔蓝宝石","森林蓝宝石","山谷蓝宝石","山巅蓝宝石","高塔蓝宝石","北境蓝宝石","湖畔蛋白石","森林蛋白石","山谷蛋白石","山巅蛋白石","高塔蛋白石","北境蛋白石","湖畔闪电","森林闪电","山谷闪电","山巅闪电","高塔闪电","北境闪电"];
+$('name').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=rand(j+1);[a[j],a[k]]=[a[k],a[j]]}return a};
+let choice=0,tier=0,mode=0,level=0,exam=false,timed=false,queue=[],index=0,hist=[],answer='',locked=false,help=false,tries=0,mirror=false,left=0,right=0,deal=null,t0=0,elapsed=0,playing=false,practice=false;
+function screen(id){for(let s of ['home','play','result'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function current(){return queue[index]}
+const solution=q=>q.half?q.n:q.n*2;
+const promptFor=q=>q.half?''+q.n*2+'的一半是多少？':''+q.n+'的两倍是多少？';
+const equation=q=>q.half?q.n+' + '+q.n+' = '+(2*q.n):q.n+' + '+q.n+' = '+(2*q.n);
+function series(m,l){
+ let bags=[[],[]],prev=0;
+ return Array.from({length:m===5?10:5},(_,i)=>{
+ const place=m===5?Math.floor(i/2):m,half=place===4?i%2===1:place>=2;
+ let bag=bags[+half];if(!bag.length)bag.push(...shuffle(values[l]));
+ if(bag.length>1&&bag[bag.length-1]===prev)bag.unshift(bag.pop());
+ prev=bag.pop();return {n:prev,place,half}
+ })
+}
+function tiers(){
+ $('tiers').innerHTML=levels.map((name,i)=>'<button data-tier="'+i+'" aria-pressed="'+(tier===i)+'">'+name+'<span>'+descriptions(i)+'</span></button>').join('');
+ all('[data-tier]').forEach((b,j)=>b.onclick=()=>{tier=j;all('[data-tier]').forEach((a,k)=>a.setAttribute('aria-pressed',j===k));fx('tap')})
+}
+function descriptions(i){
+ if(choice<2)return ['求1到10的两倍','求11到20的两倍','10到50的整十数','15, 25, 35, 45, 50'][i];
+ if(choice<4)return ['2到20的偶数','22到40的偶数','20, 40, 60, 80, 100','30, 50, 70, 90, 100'][i];
+ return ['结果不超过20','11到40的数','100以内的整十数','5和10的倍数'][i]
+}
+function setup(m){choice=m;fx('tap');$('title').textContent=titles[m];$('intro').textContent=info[m];$('tag').textContent=m===5?'10道挑战题':'任务'+(m+1)+' · 5道挑战题';tiers();$('settings').showModal()}
+for(let id of ['paths','smallPaths'])titles.forEach((s,j)=>{let b=document.createElement('button');b.style.cssText='--i:'+j+';--light:'+colors[j];let label=(j<5?(j+1)+'. ':'')+s;b.setAttribute('aria-label',label);b.textContent=label;if(id==='smallPaths'){if(j===5)b.className='gold'}b.onclick=()=>setup(j);$(id).append(b)});
+$('cancel').onclick=()=>$('settings').close();
+$('start').onclick=()=>{$('settings').close();mode=choice;level=tier;exam=$('eval').checked;timed=$('timed').checked;start(series(mode,level))};
+function start(a,review=false){queue=a;practice=review;index=0;hist=[];playing=true;elapsed=0;t0=Date.now();$('clock').hidden=!timed;screen('play');loadQ();fx('start')}
+function resetDeal(){clearInterval(deal);deal=null}
+function quiet(){window.speechSynthesis?.cancel();resetDeal()}
+function loadQ(){
+ quiet();answer='';locked=false;help=false;tries=0;mirror=false;left=right=0;
+ let q=current();$('play').style.setProperty('--view','url('+q.place+'.webp)');$('play').style.setProperty('--light',colors[q.place]);
+ $('where').textContent=(practice?'复习':exam?'测验':'练习')+' · '+levels[level];
+ $('quest').textContent=titles[q.place];$('level').textContent=locationName(q.place);
+ $('round').textContent='挑战 '+(index+1)+' / '+queue.length;
+ $('ask').textContent=q.place===0&&q.n===1?'1的两倍是多少？':q.place===0?'把这组'+q.n+'颗水晶的数量变成原来的两倍。':q.place===2?'把'+q.n*2+'枚金币平均分成两份。':promptFor(q);
+ $('equation').textContent=q.place===0?q.n+' + '+q.n:q.place===2?'每位骑士分到的金币数':(q.half?'求一半：':'求两倍：')+(q.half?q.n*2:q.n);
+ $('feedback').textContent='';$('feedback').className='';$('keys').hidden=false;$('next').hidden=true;$('check').hidden=false;$('check').textContent='检查答案';
+ update();scene();display();tick();$('ask').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function locationName(p){return ['魔镜','桥板','平均分','灯笼','锁链'][p]}
+const earned=()=>hist.reduce((n,x)=>n+(x.ok?(x.help?1:2):0),0);
+function update(){
+ $('gold').textContent=exam?'–':earned();
+ $('bar').innerHTML=queue.map((q,i)=>'<i class="'+(hist[i]?(exam?'now':hist[i].ok?hist[i].help?'help':'ok':'miss'):i===index?'now':'')+'"></i>').join('')
+}
+function items(n,cls){
+ let count=n>10?Math.floor(n/10)+n%10:n,tens=n>10?Math.floor(n/10):0;
+ return Array.from({length:count},(_,j)=>'<i aria-hidden="true" class="'+cls+(j<tens?' ten':'')+'" style="--j:'+j+'">'+(j<tens?'<em>10</em>':'')+'</i>').join('')
+}
+function scene(){
+ const q=current(),p=q.place,n=q.n,box=$('objects'),allow=!exam&&!locked;
+ let allHere=queue.filter(x=>x.place===p).length,won=hist.filter(x=>x.place===p&&x.ok).length;
+ if(exam){box.innerHTML='<div class="feature">'+(q.half?n*2:n)+'</div><p>请独立作答。</p>';return}
+ if(p===0){
+ box.innerHTML='<div class="pair"><div class="pile">'+items(n,'gem')+'</div><div class="pile '+(mirror?'appear':'')+'">'+(mirror?items(n,'gem'):'?')+'</div></div>'+(n>10?'<p>标有10的水晶代表10颗水晶。</p>':'')+(allow?'<button id="mirror">'+(mirror?'隐藏镜像':'使用魔镜')+'</button>':'');
+ if($('mirror'))$('mirror').onclick=()=>{mirror=!mirror;fx('mirror');scene()};return}
+ if(p===2){share();return}
+ let t='<div class="feature">'+(q.half?n*2:n)+'</div>';
+ if(p===1)t+='<div class="bridge">'+Array.from({length:allHere},(_,j)=>'<i class="wood '+(j<won?'':'gone')+'"></i>').join('')+'</div>';
+ if(p===3)t+='<div class="steps">'+Array.from({length:allHere},(_,j)=>'<b class="'+(j<won?'lit':'')+'">'+(j+1)+'</b>').join('')+'</div>';
+ if(p===4)t+='<div class="chain">'+Array.from({length:allHere},(_,j)=>'<i class="link '+(j<won?'gone':'')+'"></i>').join('')+'</div>';
+ t+='<p>'+won+' / '+allHere+' '+['','块桥板已铺好','','盏灯已点亮','个锁环已解开'][p]+'</p>';
+ box.innerHTML=t+(allow?'<button id="hint">提示</button>':'');
+ if($('hint'))$('hint').onclick=()=>{help=true;fx('mirror');hint()}
+}
+function share(){
+ let n=current().n,remaining=2*n-left-right;
+ let hand=(k,v)=>'<div class="pile" id="pile'+k+'"><b>'+(k?'红方':'蓝方')+' · '+v+'</b>'+items(v,'coin')+(!locked?'<button data-give="'+k+'" '+(remaining===0||deal?'disabled':'')+'>给1枚金币</button>':'')+'</div>';
+ $('objects').innerHTML='<p><i class="coin"></i> 宝箱里 · '+remaining+'</p><div class="pair">'+hand(0,left)+hand(1,right)+'</div>'+(!locked?'<div class="row"><button id="auto" '+(deal?'disabled':'')+'>每人每次分1枚</button><button id="clear">重新开始</button></div>':'')+(n>10?'<p>标有10的金币代表10枚金币。</p>':'');
+ all('[data-give]').forEach(b=>b.onclick=()=>{if(deal||!remaining)return;let k=+b.dataset.give;k?right++:left++;share();toss(k);fx('coin');if(left+right===n*2&&left!==right)$('feedback').textContent='两份不一样多，请重新分。'});
+ if($('clear'))$('clear').onclick=()=>{resetDeal();left=right=0;share();$('feedback').textContent=''};
+ if($('auto'))$('auto').onclick=()=>{if(deal)return;left=right=0;$('feedback').textContent='';deal=setInterval(()=>{left++;right++;if(left>=n)resetDeal();share();toss(0);toss(1);if(left%3===1||!deal)fx('coin')},Math.max(58,Math.min(360,3400/n)));share()}
+}
+function toss(k){let el=$('pile'+k).querySelector('i:last-of-type');if(el&&!reduced)el.animate([{transform:'translate('+(k?'-':'')+'45px,-48px) rotateY(180deg)'},{transform:'none'}],{duration:280,easing:'ease-out'})}
+function hint(){
+ let q=current();$('feedback').textContent=q.half?'哪个数加上它自己等于'+2*q.n+'？':'把'+q.n+'和它自己相加。';
+ if(q.place===0){mirror=true;scene()}
+ if(q.place===2)$('feedback').textContent='轮流给每位骑士一枚金币，直到分完。'
+}
+function display(){$('answer').textContent=answer||'?'}
+function type(x){if(!playing||locked||$('confirm').open)return;if(x==='清空')answer='';else if(x==='⌫')answer=answer.slice(0,-1);else if(answer.length<3)answer=(answer==='0'?'':answer)+x;display();fx('tap')}
+for(let v of ['1','2','3','4','5','6','7','8','9','清空','0','⌫']){let b=document.createElement('button');b.textContent=v;if(v==='⌫')b.setAttribute('aria-label','删除最后一位');b.onclick=()=>type(v);$('keys').append(b)}
+$('check').onclick=()=>{
+ if(!playing||locked)return;
+ if(!answer){$('feedback').textContent='请用数字键作答。';return}
+ let q=current(),ok=+answer===solution(q);
+ if(!ok&&!exam&&tries++===0){help=true;answer='';display();hint();$('check').textContent='再试一次';fx('error');return}
+ quiet();locked=true;hist.push({...q,ok,help,answer});update();
+ if(q.place===2)left=right=q.n;if(q.place===0)mirror=true;scene();
+ $('keys').hidden=true;$('check').hidden=true;$('next').hidden=false;$('next').textContent=index===queue.length-1?'查看宝藏':'继续';
+ $('feedback').className=ok&&!exam?'good':'';
+ $('feedback').textContent=exam?'答案已记录。':(ok?'答对了！ ':'答案是'+solution(q)+'. ')+equation(q);
+ fx(exam?'tap':ok?'yes':'error');if(ok&&!exam)rain(5);$('next').focus({preventScroll:true})
+};
+$('next').onclick=()=>{if(!locked)return;if(++index<queue.length)loadQ();else finish()};
+document.addEventListener('keydown',e=>{if(!playing||$('confirm').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();type(e.key==='Backspace'?'⌫':e.key)}
+ if(e.key==='Enter'&&!e.repeat&&(!e.target.matches('button')||e.target.closest('#keys'))){e.preventDefault();$(locked?'next':'check').click()}
+});
+function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function tick(){if(playing&&timed&&!$('confirm').open){elapsed=Math.floor((Date.now()-t0)/1000);$('clock').textContent=fmt(elapsed)}}
+setInterval(tick,500);
+let pauseTime=0;
+$('leave').onclick=()=>{pauseTime=Date.now();$('confirm').showModal()};
+$('confirm').onclose=()=>{t0+=Date.now()-pauseTime};
+$('resume').onclick=()=>$('confirm').close();
+$('quit').onclick=()=>{$('confirm').close();home()};
+function home(){playing=false;quiet();screen('home');fx('tap')}
+$('homeBtn').onclick=home;
+$('again').onclick=()=>{exam=$('eval').checked;start(series(mode,level))};
+$('retry').onclick=()=>{exam=false;start(hist.filter(x=>!x.ok||x.help).map(({place,n,half})=>({place,n,half})),true)};
+
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let audio,sound=true;
+function fx(k){
+ if(!sound||!window.AudioContext)return;
+ audio??=new AudioContext();audio.resume();
+ const notes=({yes:[523,659,784],win:[392,523,659,784,1047],error:[247,196],mirror:[659,988,1318],coin:[1175,1568],start:[392,494,587]})[k]||[440];
+ notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.1,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(k==='tap'?.09:.52));o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.54)})
+}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'×♫';$('sound').setAttribute('aria-pressed',sound);if(!sound)audio?.suspend();else fx('tap')};
+$('listen').hidden=!window.speechSynthesis;
+$('listen').onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('ask').textContent);u.lang='zh-CN';u.rate=.86;speechSynthesis.speak(u)};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+function rain(n){if(reduced)return;while(n--){let c=document.createElement('i');c.className='coin fall';c.style.left=rand(96)+'vw';c.style.animationDelay=rand(700)+'ms';document.body.append(c);setTimeout(()=>c.remove(),2600)}}
+function ranking(add=false){
+ let key='realm-'+document.documentElement.lang+'-'+[mode,level,+exam].join('-'),list=[];
+ try{list=JSON.parse(localStorage.getItem(key)||'[]').filter(a=>names.includes(a.name)&&Number.isInteger(a.score)&&a.score>=0&&a.score<=100)}catch{list=[]}
+ if(add){list.push({name:$('name').value,score:Math.round(100*earned()/(2*hist.length))});list.sort((a,b)=>b.score-a.score);list=list.slice(0,5);
+ try{localStorage.setItem(key,JSON.stringify(list))}catch{$('ranking').textContent='无法在此设备上保存。';return}
+ $('record').disabled=true}
+ $('ranking').innerHTML=list.length?'本机最高分'+list.map(a=>'<p>'+a.name+'<b>'+a.score+' %</b></p>').join(''):''
+}
+$('record').onclick=()=>ranking(true);
+const correction=q=>promptFor(q)+' '+solution(q)+'  ('+equation(q)+')';
+function finish(){
+ tick();playing=false;quiet();screen('result');let pct=Math.round(50*earned()/hist.length),review=hist.filter(q=>!q.ok||q.help);
+ $('award').textContent=levels[level]+' · '+(practice?'复习':exam?'测验':'练习');
+ $('headline').textContent=pct===100?'宝藏归你了！':pct>=70?'银牌':'冒险结束';
+ $('numbers').textContent=earned()+' / '+hist.length*2+' 枚金币 · '+pct+' %'+(timed?' · '+fmt(elapsed):'');
+ $('marks').innerHTML=[false,true].map(h=>{let a=hist.filter(q=>q.half===h);return a.length?'<p>'+(h?'求一半':'求两倍')+(h?'答对':'答对')+' · '+a.filter(q=>q.ok).length+' / '+a.length+'</p>':''}).join('')+(!exam?'<p>一次答对得2枚金币，使用提示或第二次答对得1枚。</p>':'')+review.map(q=>'<p>'+(!q.ok?'你的答案是'+q.answer+'. ':'有提示 · ')+correction(q)+'</p>').join('');
+ $('retry').hidden=!review.length;$('save').hidden=practice;$('record').disabled=false;$('ranking').textContent='';if(!practice)ranking();fx('win');rain(28)
+}
+$('print').onclick=()=>{
+ $('sheet').innerHTML='<h1>我的成绩 · '+titles[mode]+'</h1><p>'+levels[level]+' · '+$('numbers').textContent+'</p>'+hist.map(q=>'<div>'+correction(q)+' — '+(q.ok?q.help?'有提示':'正确':'你的答案 · '+q.answer)+'</div>').join('')+'<section><h1>两倍与一半 · 二年级</h1><p>姓名 ____________________ 日期 ____________</p>'+shuffle(hist).map(q=>'<div>'+promptFor(q)+' __________</div>').join('')+'</section>';window.print()
+};
+const canvas=$('magic'),ctx=canvas.getContext('2d'),flies=all('.fly');canvas.width=1672;canvas.height=941;
+let last=0;
+function frame(t){
+ requestAnimationFrame(frame);if(playing||t-last<48)return;last=t;
+ let f=Math.floor(t/105)%9;for(let el of flies)el.style.backgroundPosition=f%3*50+'% '+Math.floor(f/3)*50+'%';
+ if($('home').hidden)return;
+ ctx.clearRect(0,0,1672,941);
+ for(let [x,y,h] of [[704,425,164],[935,625,186]]){
+ for(let j=0;j<28;j++){let v=(t*.0011+j*.371)%1;ctx.fillStyle='rgba(212,249,255,'+.17*Math.sin(v*Math.PI)+')';ctx.fillRect(x+Math.sin(j*72)*17,y+h*v,1.8,18)}
+ }
+ for(let i=0;i<34;i++){let x=i<18?1390+Math.sin(i*31)*96:1610+Math.cos(i*36)*26,y=i<18?784+Math.sin(i*7)*44:655-(t*.04+i*23)%95;
+ let s=1+Math.sin(i*35+t*.004);ctx.fillStyle='rgba(255,224,127,'+s*.46+')';ctx.fillRect(x-s*3,y,s*6,1.6);ctx.fillRect(x,y-s*3,1.6,s*6)}
+}
+if(!reduced)requestAnimationFrame(frame);
+
+</script></body></html>
