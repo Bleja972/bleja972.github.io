@@ -237,6 +237,9 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
  0%{left:var(--qx);top:var(--qy);width:var(--waitSize)}
  45%{z-index:2;transform:scale(1.18) rotate(-35deg);filter:drop-shadow(0 1.8cqh 1cqh #301505)}
 }
+.ali11 .ring11{position:absolute;inset:-1cqh;width:calc(100% + 2cqh);height:calc(100% + 2cqh);overflow:visible;pointer-events:none;filter:drop-shadow(0 0 1px #381100)}
+.ring11 rect{fill:none;stroke:#ffed29;stroke-width:clamp(2px,2.2cqh,6px);stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0;animation:drawTen .55s ease-out var(--full) backwards}
+@keyframes drawTen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -427,7 +430,7 @@ function dress(){
  const pack=tried.has(idx),filled=p.total-p.rest,step=.34
  c.className='yori10 ali11'+(pack?' sort11':'')
  if(pack){
- for(let k=0;k<p.answer;k++)h+='<div class="tin10" style="--cx:'+(10+k*15)+'%;--wait:'+(k*step*p.size)+'s"></div>'
+ for(let k=0;k<p.answer;k++)h+='<div class="tin10" style="--cx:'+(10+k*15)+'%;--wait:'+(k*step*p.size)+'s;--full:'+(.45+((k+1)*p.size-1)*step+.31)+'s"><svg class="ring11" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="7%" pathLength="1"/></svg></div>'
  h+='<div class="left10" style="--wait:'+(filled*step+.55)+'s">Reste</div>'
  }
  for(let j=0;j<p.total;j++){
