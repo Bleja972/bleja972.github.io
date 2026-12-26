@@ -809,6 +809,9 @@
     <image:image>
       <image:loc>https://bleja972.github.io/jeux/train-des-dizaines-ce1/Train-des-dizaines-CE1.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/chateau-imparfait-ce1-fr.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bleja972.github.io/catalogue/</loc>
@@ -14961,7 +14964,12 @@
       <image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/mission-conjugaison-huit-verbes-present.webp</image:loc>
     </image:image>
   </url>
-  <url><loc>https://bleja972.github.io/fiches/mission-conjugaison-imparfait/</loc><image:image><image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/chateau-imparfait-ce1-fr.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://bleja972.github.io/fiches/mission-conjugaison-imparfait/</loc>
+    <image:image>
+      <image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/chateau-imparfait-ce1-fr.webp</image:loc>
+    </image:image>
+  </url>
   <url>
     <loc>https://bleja972.github.io/fiches/mission-conjugaison-passe-compose/</loc>
     <image:image>
@@ -24136,5 +24144,10 @@
       <image:loc>https://bleja972.github.io/assets/pdf-previews/zh/dominos-representations-nombres-banquise-cp-zh-f77aa8c0b1.webp</image:loc>
     </image:image>
   </url>
-  <url><loc>https://bleja972.github.io/jeux/mission-conjugaison-imparfait/</loc><image:image><image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/chateau-imparfait-ce1-fr.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://bleja972.github.io/jeux/mission-conjugaison-imparfait/</loc>
+    <image:image>
+      <image:loc>https://bleja972.github.io/assets/catalogue-v2/captures/chateau-imparfait-ce1-fr.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
