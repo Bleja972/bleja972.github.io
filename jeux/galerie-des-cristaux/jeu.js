@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),grades=['CE2','CM1','CM2'],reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let attempts=0,grade=0,mixed=true,selected=new Set(),sound=true,started=false,deck=[],i=0,misses=[],mistake=false,locked=false,digits='',timer,session=0;
+let mode=2,treasure=0,attempts=0,grade=0,mixed=true,selected=new Set(),sound=true,started=false,deck=[],i=0,misses=[],mistake=false,locked=false,digits='',timer,session=0;
 const fx=Array.from({length:5},(_,n)=>{let a=new Audio(n+'.mp3');a.volume=[.18,.44,.55,.3,.58][n];a.loop=n===0;return a});
 function play(n){if(sound&&!document.hidden){let a=fx[n];if(n)a.currentTime=0;a.play().catch(()=>{})}}
 function hush(){fx.forEach(a=>a.pause())}
@@ -13,7 +13,8 @@ function shuffle(a){for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()
 const all=Array.from({length:10},(_,k)=>k+1);
 function options(){
  [...$('grades').children].forEach((el,k)=>el.setAttribute('aria-pressed',grade===k));
- $('explain').textContent=['10 produits à trouver. Gagne un cristal par calcul.','15 calculs avec des produits et des facteurs à trouver.','20 calculs avec des multiplications à trous et des divisions.'][grade];
+ [...$('modes').children].forEach((el,k)=>el.setAttribute('aria-pressed',mode===k));
+ $('explain').textContent=(10+grade*5)+' calculs · '+(mode===1?'Divisions exactes':mode===0?(grade?'Produits et multiplications à trous':'Produits à trouver'):(grade?'Produits, nombres manquants et divisions':'Multiplications et divisions'));
  [...$('tables').children].forEach((el,k)=>el.setAttribute('aria-pressed',!mixed&&selected.has(k+1)));
  $('mix').setAttribute('aria-pressed',mixed);$('go').disabled=!mixed&&!selected.size;
  $('selection').textContent=mixed?'Toutes les tables de 1 à 10':!selected.size?'Choisis au moins une table.':(selected.size===1?'Table de ':'Tables de ')+all.filter(x=>selected.has(x)).join(' · ')
@@ -21,14 +22,17 @@ function options(){
 for(let n of all){let el=document.createElement('button');el.textContent=n;el.setAttribute('aria-label','Table de '+n);el.onclick=()=>{play(3);mixed=false;selected.has(n)?selected.delete(n):selected.add(n);options()};$('tables').append(el)}
 $('mix').onclick=()=>{play(3);mixed=true;selected.clear();options()};
 [...$('grades').children].forEach((el,n)=>el.onclick=()=>{play(3);grade=n;options()});
-let requested=grades.indexOf(new URLSearchParams(location.search).get('niveau')?.toUpperCase());if(requested>=0)grade=requested;options();
+[...$('modes').children].forEach((el,n)=>el.onclick=()=>{play(3);mode=n;options()});
+let requested=grades.indexOf(new URLSearchParams(location.search).get('niveau')?.toUpperCase());if(requested>=0)grade=requested;
+if(new URLSearchParams(location.search).get('mode')==='divisions')mode=1;options();
 function series(){
  const tables=mixed?all:[...selected],bags={},list=[];let queue=[];
  for(let k=0;k<10+grade*5;k++){
   if(!queue.length)queue=shuffle([...tables]);
   const a=queue.pop();if(!bags[a]?.length)bags[a]=shuffle([...all]);
   let b=bags[a].pop();if(list.length&&list.at(-1).b===a&&list.at(-1).a===b&&bags[a].length){bags[a].unshift(b);b=bags[a].pop()}
-  const kind=grade===0?0:grade===1?k%3===2?1:0:[0,1,2,3][k%4];
+  const step=mode===2?Math.floor(k/2):k;
+  const kind=mode===1||mode===2&&k%2===1?2:grade===0?0:grade===1?[0,1,0][step%3]:[0,1,3][step%3];
   list.push({a,b,kind})
  }return list
 }
@@ -48,13 +52,13 @@ function start(replay){
  $('cart').querySelectorAll('.stone').forEach(e=>e.remove());$('cart').style.left='1%';$('chest').classList.remove('win');show('play');render()
 }
 function key(k){
- if(locked||$('play').hidden)return;
+ if($("loot").open||locked||$('play').hidden)return;
  if(k==='Enter')return check();
  if(k==='Backspace')digits=digits.slice(0,-1);else if(k==='C')digits='';else if(digits.length<3)digits=(digits==='0'?'':digits)+k;
  play(3);$('answer').textContent=digits||'?'
 }
 for(let k of [...'123456789','C','0','Backspace']){const el=document.createElement('button');el.textContent=k==='Backspace'?'⌫':k;el.setAttribute('aria-label',k==='Backspace'?'Effacer le dernier chiffre':k==='C'?'Tout effacer':k);el.onclick=()=>key(k);$('pads').append(el)}
-addEventListener('keydown',e=>{if($('play').hidden||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(/^\d$/.test(e.key)||['Enter','Backspace','Delete'].includes(e.key)){e.preventDefault();key(e.key==='Delete'?'C':e.key)}});
+addEventListener('keydown',e=>{if($('loot').open||$('play').hidden||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(/^\d$/.test(e.key)||['Enter','Backspace','Delete'].includes(e.key)){e.preventDefault();key(e.key==='Delete'?'C':e.key)}});
 function gem(x,y,w){const el=new Image();el.src='item1.webp';el.className='fly';Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px'});document.body.append(el);return el}
 function collect(){
  let cart=$('cart'),a=$('answer').getBoundingClientRect(),r=cart.getBoundingClientRect(),s=session;
@@ -73,17 +77,30 @@ function check(){
   attempts++;
   if(attempts===1){const a=q.kind===3?q.b:q.a,b=q.kind===3?q.a:q.b;
    msg.textContent=q.kind===0?(b===1?'Un seul groupe de '+a+'.': 'Pense à '+a+' × '+(b-1)+' = '+a*(b-1)+', puis ajoute '+a+'.'):'Combien de groupes de '+a+' font '+a*b+' ?'
-  }else msg.textContent='Essaie encore. '+q.a+' × '+q.b+' = '+q.a*q.b;
+  }else msg.textContent='Essaie encore. '+solution(q);
   if(!reduce.matches)$('answer').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:180});return
  }
+ treasure++;if($('loot').open)refreshLoot();try{localStorage.setItem('cristaux-mine',String(treasure))}catch{}
  lock(true);play(2);$('answer').textContent=expected(q);$('score').textContent=(i+1)+' / '+deck.length;msg.textContent=mistake?'Bien corrigé !':'Bravo ! Un cristal de plus !';collect()
 }
 function finish(){
  show('end');play(4);$('chest').classList.add('win');$('title').textContent='Trésor découvert !';
  $('totals').textContent=(deck.length-misses.length)+' / '+deck.length;
  $('summary').textContent=misses.length?'Réussites du premier coup. Voici les calculs à revoir.':'Tous les calculs réussis du premier coup !';
- $('errors').innerHTML=misses.map(q=>'<span>'+q.a+' × '+q.b+' = '+q.a*q.b+'</span>').join('');$('retry').hidden=!misses.length;
+ $('errors').innerHTML=misses.map(q=>'<span>'+solution(q)+'</span>').join('');$('retry').hidden=!misses.length;
  if(!reduce.matches){let r=$('chest').getBoundingClientRect();for(let n=0;n<28;n++){let el=gem(r.left,r.top,20+Math.random()*24),dx=-Math.random()*innerWidth*.8,dy=-innerHeight*(.35+Math.random()*.55);el.animate([{opacity:0},{opacity:1,transform:'translate('+dx*.5+'px,'+dy+'px) rotate(220deg)',offset:.42},{opacity:0,transform:'translate('+dx+'px,150px) rotate(540deg)'}],{duration:1700+n*23,delay:n*23,fill:'both'}).onfinish=()=>el.remove()}}
 }
 function home(){session++;clearTimeout(timer);$('cart').classList.remove('move');$('cart').style.left='1%';$('cart').querySelectorAll('.stone').forEach(e=>e.remove());$('chest').classList.remove('win');document.querySelectorAll('.fly').forEach(e=>e.remove());show('home')}
 $('go').onclick=$('again').onclick=()=>start();$('retry').onclick=()=>start([...misses]);$('back').onclick=$('change').onclick=home;$('ok').onclick=check;
+
+function solution(q){return q.kind===2?q.a*q.b+' ÷ '+q.a+' = '+q.b:q.a+' × '+q.b+' = '+q.a*q.b}
+try{treasure=Number(localStorage.getItem('cristaux-mine'))||0}catch{}
+function refreshLoot(){
+ $('rich').textContent=treasure===0?'Coffre vide':treasure===1?'1 cristal':treasure+' cristaux';
+ $('detail').textContent=treasure?'Ton trésor sur cet appareil. Chaque calcul réussi ajoute un cristal.':'Résous un calcul pour gagner ton premier cristal !'
+}
+$('chest').onclick=()=>{
+ refreshLoot();$('chest').firstElementChild.src='ouvert.webp';$('loot').showModal();play(4)
+};
+$('loot').onclose=()=>{$('chest').firstElementChild.src='item2.webp';fx[4].pause()};
+$('loot').onclick=e=>{if(e.target===$('loot')&&!e.target.matches(':hover'))$('loot').close()};
