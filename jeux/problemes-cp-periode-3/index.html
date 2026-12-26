@@ -214,6 +214,18 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
 .sara8 .batch7{width:23%;--d:min(6.3cqw,25cqh)}
 .sara8 .batch7:nth-child(4){--metal:#753477}
 .sara8 .box7{width:min(20cqw,75cqh)}
+#opening:has(.yori10) #back{filter:brightness(.5) blur(3px)}
+#cast.yori10{background:linear-gradient(100deg,#78421aeb,#a05a2be8,#5a2a12ed);border-radius:3cqh;box-shadow:inset 0 0 0 1cqh #d29b56,inset 0 0 5cqh #321404}
+.cookie10,.tin10,.left10{position:absolute;translate:-50% -50%}
+.cookie10{left:var(--x);top:var(--y);width:min(9.8cqw,39cqh);aspect-ratio:1;background:url(biscuit.webp) center/contain no-repeat;rotate:var(--spin);filter:drop-shadow(0 1cqh 1cqh #230900aa)}
+.tin10{left:var(--cx);top:33.5%;width:22%;height:62%;border:1.5cqh ridge #f9cb75;border-radius:4cqh;background:#116b61;box-shadow:inset 0 2cqh 3cqh #160301aa,0 1.5cqh 1cqh #20060499;animation:openTin10 .32s var(--wait) backwards}
+.tin10:nth-child(2){background:#a32523}.tin10:nth-child(3){background:#385797}
+.left10{left:88.5%;top:16%;font:bold min(4cqw,13cqh) Georgia;color:#fff4c9;animation:openTin10 .3s var(--wait) backwards}
+.packing .cookie10{left:var(--tx);top:var(--ty);width:min(6.7cqw,27cqh);animation:pack10 .41s var(--wait) ease-in-out backwards,line10 .46s ease-in-out}
+.packing .loose10{width:min(8.7cqw,34cqh)}
+@keyframes openTin10{from{opacity:0;transform:scale(.8)}}
+@keyframes line10{from{left:var(--x);top:var(--y);width:min(9.8cqw,39cqh)}to{left:var(--line);top:82%;width:min(5.45cqw,25cqh)}}
+@keyframes pack10{from{left:var(--line);top:82%;width:min(5.45cqw,25cqh);transform:rotate(-80deg)}55%{transform:scale(1.1);z-index:3}}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -400,6 +412,19 @@ function dress(){
  }).join(''):''
  return '<div class="batch7'+(reveal?' serving':'')+'" style="--begin:'+(i*interval)+'s" role="img" aria-label="'+group.label+' de '+group.n+' biscuits"><div class="box7"><div class="lid7"></div><b>'+group.n+'</b><span>Biscuits</span></div>'+cookies+'</div>'
  }).join('')
+ }else if(idx===9){
+ const pack=tried.has(idx),filled=p.total-p.rest
+ c.className='yori10'+(pack?' packing':'')
+ if(pack){
+ for(let k=0;k<p.answer;k++)h+='<div class="tin10" style="--cx:'+(15+k*25)+'%;--wait:'+(.48+k*p.size*.46)+'s"></div>'
+ h+='<div class="left10" style="--wait:'+(1+filled*.46)+'s">Reste</div>'
+ }
+ for(let j=0;j<p.total;j++){
+ const row=j%2,col=Math.floor(j/2),n=j%p.size,k=Math.floor(j/p.size)
+ const x=15+k*25+(n<3?n-1:n-3.5)*6.8
+ const rest=j>=filled
+ h+='<div class="cookie10 '+(rest?'loose10':'inside10')+'" style="--x:'+(6+col*11+row*5.5)+'%;--y:'+(29+row*42)+'%;--line:'+(4+j*5.75)+'%;--tx:'+(rest?84+(j-filled)*9:x)+'%;--ty:'+(rest?44:n<3?19:48)+'%;--wait:'+(1+Math.min(j,filled)*.46)+'s;--spin:'+(j*73%360)+'deg"></div>'
+ }
  }else if(idx<15){
  let count=p.rest==null||done?p.answer:1
  if(p.rest==null)count=p.parts.length
@@ -460,7 +485,7 @@ function verify(){
  }else if(p.rest!=null&&(!box||!typed)){$('status').textContent='Complète les deux réponses.';return}
  if(!typed){$('status').textContent='Écris un nombre.';return}
  tried.add(idx)
- if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<9)dress();$('status').textContent=(idx>=6&&idx<=8)&&!still?'Compte les biscuits de chaque boîte.':idx===5&&!still?'Compte les dinosaures donnés à Lou.':idx===4&&!still?'Compte les billes gagnées par Flora.':idx===3&&!still?'Compte les oiseaux qui s’envolent.':idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
+ if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<10)dress();$('status').textContent=idx===9&&!still?'Compte les boîtes pleines et les biscuits restants.':(idx>=6&&idx<=8)&&!still?'Compte les biscuits de chaque boîte.':idx===5&&!still?'Compte les dinosaures donnés à Lou.':idx===4&&!still?'Compte les billes gagnées par Flora.':idx===3&&!still?'Compte les oiseaux qui s’envolent.':idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
  solved.add(idx);$('status').textContent='Bravo ! C’est juste.';update();bars()
  special();dress(true)
  stopVoice();play(clap);$('pick').querySelectorAll('option')[idx].textContent='✓ '+$('pick').querySelectorAll('option')[idx].textContent
