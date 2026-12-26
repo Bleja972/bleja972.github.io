@@ -70,7 +70,7 @@ function gag(t,left,span){
  if(p<.44){
  c.globalAlpha=1-p/.44;glow(0,top,12,'#ffc73c9c');
  for(let i=0;i<7;i++){let a=i*2.4,r=10+p*51;rect(Math.cos(a)*r,top+Math.sin(a)*r,2,2,'#ffdf67')}
- c.fillStyle='#ffe786';c.font='italic 900 12px Arial';c.fillText('TOC !',11,top-5-p*22)
+ c.fillStyle='#ffe786';c.font='italic 900 12px Arial';c.fillText(['TOC !','TAP!','¡TOC!','咚！'][locale]||'TOC !',11,top-5-p*22)
  }
  c.restore()
 }

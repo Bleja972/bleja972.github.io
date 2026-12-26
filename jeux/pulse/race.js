@@ -1,4 +1,4 @@
-const grades=['CE2','CM1','CM2'],modes=['Multiplications','Divisions','Mélange'],all=Array.from({length:10},(_,i)=>i+1),lanes=[...$('choices').children];
+const grades=['CE2','CM1','CM2'],modes=[tr('Multiplications'),tr('Divisions'),tr('Mélange')],all=Array.from({length:10},(_,i)=>i+1),lanes=[...$('choices').children];
 let grade=Math.max(0,grades.indexOf(new URLSearchParams(location.search).get('niveau')?.toUpperCase())),mode=2,tables=[...all],audio,sound=true,playing=false,remaining,next,points,hits,tries,run,best,answer,deck=[],prev='',tick=0;
 const clips={},voices=new Map();
 let master,epoch=0;
@@ -35,7 +35,7 @@ function drive(){
  }
 }
 function engines(){fx('motor',.3,1,0,true);fx('air',.14,1,0,true)}
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Son activé':'Son coupé';silence();if(sound&&playing&&!paused)engines();else if(sound&&!paused)fx('pass',.19,1.35)};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?tr('Son activé'):tr('Son coupé');silence();if(sound&&playing&&!paused)engines();else if(sound&&!paused)fx('pass',.19,1.35)};
 document.addEventListener('pointerdown',wake,{once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
 $('full').hidden=!document.fullscreenEnabled;
@@ -48,7 +48,7 @@ function setup(){
  for(let [name,active] of [['grades',[grade]],['modes',[mode]],['tables',tables.map(n=>n-1)]]){
  [...$(name).children].forEach((el,i)=>el.setAttribute('aria-pressed',active.includes(i)))
  }
- $('all').textContent=tables.length===10?'Tout désélectionner':'Tout sélectionner';$('go').disabled=$('ranking').disabled=!tables.length
+ $('all').textContent=tables.length===10?tr('Tout désélectionner'):tr('Tout sélectionner');$('go').disabled=$('ranking').disabled=!tables.length
 }
 all.forEach(n=>{let b=document.createElement('button');b.textContent=n;$('tables').append(b)});
 for(let name of ['grades','modes','tables'])[...$(name).children].forEach((el,i)=>el.onclick=()=>{
@@ -93,7 +93,7 @@ function choose(i){
  lanes.forEach(b=>{if(+b.dataset.value===answer)b.className='yes'});
  if(ok){
  hits++;run++;best=Math.max(best,run);let gain=100+10*Math.min(run-1,10);points+=gain;pulse=1;speed=2+Math.min(run,10)*.24;
- $('feedback').textContent='+'+gain+' pts';cut("brake");fx("boost",.54,1+Math.min(run,10)*.04,aim*.24);drive();next=460
+ $('feedback').textContent='+'+gain+tr(' pts');cut("brake");fx("boost",.54,1+Math.min(run,10)*.04,aim*.24);drive();next=460
  }else{
  run=0;speed=1;lanes[i].className='no';$('feedback').textContent=$('question').textContent.replace('?',answer);cut("boost");fx("brake",.68,.94);drive();next=1250
  }
@@ -111,20 +111,20 @@ const key=()=>['pulse1',grade,mode,...tables].join('-');let fallback={};
 function read(){try{return JSON.parse(localStorage.getItem(key())||'[]')}catch{return fallback[key()]||[]}}
 function board(list){
  $('rows').replaceChildren();list.forEach((r,i)=>{let tr=$('rows').insertRow();for(let value of [String(i+1).padStart(2,'0'),r.tag,r.hits+' / '+r.tries,r.points])tr.insertCell().textContent=value});
- $('note').textContent=list.length?'Les 5 meilleurs scores sur cet appareil pour ces réglages.':'Aucun score enregistré pour ces réglages.'
+ $('note').textContent=list.length?tr('Les 5 meilleurs scores sur cet appareil pour ces réglages.'):tr('Aucun score enregistré pour ces réglages.')
 }
 function scores(done){
- panel('results');$('context').textContent=grades[grade]+' · '+modes[mode]+' · '+(tables.length===10?'Tables 1 à 10':'Tables '+tables.join(', '));
- $('heading').textContent=done?'Arrivée !':'Classement';$('summary').hidden=!done;
- $('summary').innerHTML=done?'<strong>'+points+' pts</strong><br>'+hits+' sur '+tries+' · Série record × '+best:'';
- $('tag').value='';$('form').hidden=!done||!hits;$('again').textContent=done?'Rejouer':'Lancer la course';board(read())
+ panel('results');$('context').textContent=tr(grades[grade])+' · '+modes[mode]+' · '+(tables.length===10?tr('Tables 1 à 10'):tr('Tables')+' '+tables.join(', '));
+ $('heading').textContent=done?tr('Arrivée !'):tr('Classement');$('summary').hidden=!done;
+ $('summary').innerHTML=done?'<strong>'+points +tr(' pts')+'</strong><br>'+hits+tr(' sur ')+tries+tr(' · Série record × ')+best:'';
+ $('tag').value='';$('form').hidden=!done||!hits;$('again').textContent=done?tr('Rejouer'):tr('Lancer la course');board(read())
 }
 $('form').onsubmit=e=>{
- e.preventDefault();let tag=$('tag').value.toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý0-9]/g,'').slice(0,3);
- if(!tag){$('note').textContent='Entre une à trois lettres ou chiffres.';return}
+ e.preventDefault();let tag=$('tag').value.toUpperCase().replace(/[^\p{L}0-9]/gu,'').slice(0,3);
+ if(!tag){$('note').textContent=tr('Entre une à trois lettres ou chiffres.');return}
  let row={tag,points,hits,tries},list=[...read(),row].sort((a,b)=>b.points-a.points||a.tries-b.tries).slice(0,5);board(list);
- if(!list.includes(row))$('note').textContent='Ton score est en dehors des cinq premières places.';
- try{localStorage.setItem(key(),JSON.stringify(list))}catch{fallback[key()]=list;$('note').textContent='Scores disponibles pendant cette visite.'}
+ if(!list.includes(row))$('note').textContent=tr('Ton score est en dehors des cinq premières places.');
+ try{localStorage.setItem(key(),JSON.stringify(list))}catch{fallback[key()]=list;$('note').textContent=tr('Scores disponibles pendant cette visite.')}
  $('form').hidden=true
 };
 $('go').onclick=$('again').onclick=start;$('ranking').onclick=()=>scores(false);
