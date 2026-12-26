@@ -94,14 +94,30 @@ header{padding:.32em;gap:.32em}header h1{font-size:25px}header button,header a{p
 .cone i{margin:0;z-index:1}.cone:after{content:'';position:absolute;inset:30% 6% 0;background:repeating-linear-gradient(45deg,#d78b39 0 3px,#ffca77 3px 5px);clip-path:polygon(0 0,100% 0,50% 100%)}
 #double{text-align:center}#double button{padding:.35em}#double .active{outline:2px solid #ffc144}#summary{text-align:center;color:#ffdd91}
 #cast .prop.hare{height:auto}#cast .pile .prop{max-width:none}
-@media(min-width:981px){#activity [data-b]{width:min(8%,12vh);margin:2px}}#cast .hare{top:19%}</style>
+@media(min-width:981px){#activity [data-b]{width:min(8%,12vh);margin:2px}}#cast .hare{top:19%}#guide{text-align:center;color:#fff4ce;padding:.45em 0;line-height:1.3}
+#cast .iceStand{display:grid;place-items:center;gap:4cqh;font-size:min(3cqw,11cqh);width:100%}
+.palette,.tubs{display:flex;justify-content:center;gap:.45em}
+.palette button,.tubs button{min-width:6em;padding:.5em;border:2px solid #e6b365}
+.palette button[aria-pressed=true]{outline:3px solid #ffdd65;background:#663611}
+.tubs button{border-radius:5px 5px 20px 20px}
+.iceStand i{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:middle;margin-right:.2em}
+.iceStand .cone{font-size:min(5cqw,16cqh)}
+.iceStand .cone i{margin:0}
+#cast button[data-b]{padding:0;width:7%;border:none;background:none;box-shadow:none;transform:translateY(12%)}
+#cast button[data-b] .prop{width:100%;max-width:none}
+#activity button[data-b][aria-pressed=true]{background:#ffd163;outline:2px solid #ffca64}
+[data-b][aria-pressed=true] .prop{filter:sepia(1) saturate(3.5) brightness(.46)}
+#cast button:disabled,#activity button:disabled{opacity:1}
+#retry{font-size:.92em}#activity .collection{min-height:3em}
+@media(max-width:700px){.palette,.tubs{gap:0}#activity .palette button,#activity .tubs button{min-width:0;flex:1;padding:.55em .1em}#cast .iceStand{font-size:min(3.9cqw,12cqh)}#activity .cone{font-size:6cqw}}
+</style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
 <div id=desk><div id=left>
 <div id=paper><div id=story></div><div id=question></div></div>
 <nav><button id=listen>▶ Écouter</button><button id=again>↻ Revoir la scène</button><button id=photo aria-controls="cast">Masquer la scène</button><button id=toggle>Masquer les barres</button><button id=hint>Indice</button></nav>
-<div id=activity hidden></div><section id=bars><div id=whole></div><div class=bar id=total></div><div class=bar id=parts></div><div class=legend id=legend></div></section></div>
-<aside><div id=summary hidden></div><div id=double hidden><button id=q></button> <button id=r></button></div><div class=line id=reply>Ma réponse <output id=answer>?</output></div><div id=pad></div><button class=gold id=verify>Vérifier</button><div id=status role=status></div><div class=line><button id=prev>← Précédent</button><button id=next>Suivant →</button></div></aside></div>
+<div id=guide hidden aria-live="polite"></div><div id=activity hidden></div><section id=bars><div id=whole></div><div class=bar id=total></div><div class=bar id=parts></div><div class=legend id=legend></div></section></div>
+<aside><div id=summary hidden></div><button hidden id=retry>↻ Recommencer cet exercice</button><div id=double hidden><button id=q></button> <button id=r></button></div><div class=line id=reply>Ma réponse <output id=answer>?</output></div><div id=pad></div><button class=gold id=verify>Vérifier</button><div id=status role=status></div><div class=line><button id=prev>← Précédent</button><button id=next>Suivant →</button></div></aside></div>
 <dialog id=result><h2>Bravo, les artistes !</h2><p id=score></p><button id=backTo>Retour</button> <button id=continue class=gold>Atelier suivant</button></dialog></main>
 <script>const data=[{"title":"Dans la trousse","problems":[{"story":"Il y a <b>7</b> crayons dans la trousse. J’en ajoute <b>6</b>.","question":"Combien y a-t-il de crayons dans la trousse maintenant ?","total":13,"answer":13,"size":6,"unknownTotal":true,"whole":"Crayons maintenant","parts":[{"n":7,"label":"Au départ","color":"mint","unknown":false},{"n":6,"label":"Ajoutés","color":"orange","unknown":false}]},{"story":"Ce matin, j’avais <b>5</b> crayons dans ma trousse. Sara m’en a donné et maintenant j’en ai <b>9</b>.","question":"Combien de crayons Sara m’a-t-elle donnés ?","total":9,"answer":4,"size":9,"unknownTotal":false,"whole":"Crayons maintenant","parts":[{"n":5,"label":"Au départ","color":"mint","unknown":false},{"n":4,"label":"Reçus","color":"orange","unknown":true}]},{"story":"Ce matin, j’avais <b>12</b> crayons dans ma trousse. J’en ai donné à Yori et il m’en reste <b>7</b>.","question":"Combien de crayons ai-je donnés à Yori ?","total":12,"answer":5,"size":7,"unknownTotal":false,"whole":"Crayons au départ","parts":[{"n":7,"label":"Restants","color":"mint","unknown":false},{"n":5,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les collections","problems":[{"story":"Il y avait <b>9</b> oiseaux dans l’arbre. Il n’en reste plus que <b>5</b>.","question":"Combien d’oiseaux se sont envolés ?","total":9,"answer":4,"size":5,"unknownTotal":false,"whole":"Oiseaux au départ","parts":[{"n":5,"label":"Restants","color":"mint","unknown":false},{"n":4,"label":"Envolés","color":"orange","unknown":true}]},{"story":"Flora a <b>18</b> billes. Après avoir gagné des billes à la récréation, elle en a <b>23</b>.","question":"Combien de billes Flora a-t-elle gagnées ?","total":23,"answer":5,"size":23,"unknownTotal":false,"whole":"Billes maintenant","parts":[{"n":18,"label":"Au départ","color":"mint","unknown":false},{"n":5,"label":"Gagnées","color":"orange","unknown":true}]},{"story":"J’avais <b>10</b> dinosaures dans ma boîte. J’en ai donné à Lou et il m’en reste <b>3</b>.","question":"Combien de dinosaures ai-je donnés à Lou ?","total":10,"answer":7,"size":3,"unknownTotal":false,"whole":"Dinosaures au départ","parts":[{"n":3,"label":"Restants","color":"mint","unknown":false},{"n":7,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les boîtes de biscuits","problems":[{"story":"Ali apporte <b>3</b> boîtes de biscuits. Il y a <b>7</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":21,"answer":21,"size":7,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":7,"label":"Boîte 1","color":"mint","unknown":false},{"n":7,"label":"Boîte 2","color":"orange","unknown":false},{"n":7,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Sara apporte <b>4</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":20,"answer":20,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false},{"n":5,"label":"Boîte 4","color":"blue","unknown":false}]},{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>4</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":12,"answer":12,"size":4,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":4,"label":"Boîte 1","color":"mint","unknown":false},{"n":4,"label":"Boîte 2","color":"orange","unknown":false},{"n":4,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Remplir les boîtes","problems":[{"story":"Yori a <b>17</b> biscuits et veut remplir le plus possible de boîtes de <b>5</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":17,"answer":3,"rest":2,"size":5,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":15,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":2,"label":"Reste","color":"orange","unknown":true}]},{"story":"Ali a <b>56</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":56,"answer":5,"rest":6,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":50,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":6,"label":"Reste","color":"orange","unknown":true}]},{"story":"Sara a <b>20</b> biscuits et veut remplir le plus possible de boîtes de <b>4</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":20,"answer":5,"rest":0,"size":4,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":20,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":0,"label":"Reste","color":"orange","unknown":true}]}]},{"title":"À la biscuiterie","problems":[{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>6</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":18,"answer":18,"size":6,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":6,"label":"Boîte 1","color":"mint","unknown":false},{"n":6,"label":"Boîte 2","color":"orange","unknown":false},{"n":6,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Flora a <b>73</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":73,"answer":7,"rest":3,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":70,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":3,"label":"Reste","color":"orange","unknown":true}]},{"story":"Un client achète <b>3</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":15,"answer":15,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Glaces et lapins","problems":[{"story":"Vanille en jaune, fraise en rose, chocolat en marron.","question":"Colorie les pots, puis prépare tous les cornets différents à deux boules.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]},{"story":"Il y a un lapin marron de plus que de lapins blancs.","question":"Colorie les lapins marron.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]}]}],sequences=data.flatMap(g=>g.problems).map((_,i)=>[i]);
 const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
@@ -138,27 +154,66 @@ let box='',field=0,buns=new Set(),pairs=new Set(),scoop='',pots=[-1,-1,-1],paint
 const shades=['#ffdc38','#ff89b6','#864321'],names=['Vanille','Fraise','Chocolat']
 function dot(k){return '<i style="background:'+shades[k]+'"></i>'}
 function cone(s){return '<span class="cone">'+[...s].map(dot).join('')+'</span>'}
+const readyIce=()=>pots.every((n,i)=>n===i)
+const hues=['Jaune','Rose','Marron']
+function palette(){
+ const ready=readyIce()
+ return '<div class="palette">'+names.map((n,j)=>'<button data-c="'+j+'" aria-pressed="'+(ready?scoop===String(j):paint===j)+'">'+dot(j)+(ready?n:hues[j])+'</button>').join('')+'</div>'
+}
+function tubs(){
+ return '<div class="tubs">'+names.map((n,j)=>'<button data-pot="'+j+'" style="background:'+(shades[pots[j]]||'white')+';color:'+(pots[j]===2?'white':'black')+'">'+n+(pots[j]===j?' ✓':'')+'</button>').join('')+'</div>'
+}
+function rabbits(){
+ return Array.from({length:11},(_,j)=>'<button aria-label="Lapin '+(j+1)+'" aria-pressed="'+buns.has(j)+'" data-b="'+j+'">'+prop(0,buns.has(j)?'brown':'')+'</button>').join('')
+}
 function special(){
  let area=$('activity'),lock=solved.has(idx)
- area.hidden=idx<15
+ area.hidden=$('retry').hidden=idx<15
  $('bars').hidden=!shown||idx>=15
  $('toggle').hidden=idx>=15
  $('pad').hidden=$('reply').hidden=idx>=15
  $('double').hidden=p.rest==null
  if(idx<15)return
- let ice=idx===15,ready=pots.every((k,j)=>k===j)
- area.innerHTML=ice?'<div>'+names.map((n,j)=>'<button data-c="'+j+'" style="border:3px solid '+(j===paint?'white':'transparent')+'">'+dot(j)+(ready?n:['Jaune','Rose','Marron'][j])+'</button>').join('')+'</div>'+(ready?'<div>'+[...pairs].map(cone).join('')+cone(scoop)+'</div><small>Choisis deux boules. Tu peux reprendre le même parfum.</small>':'<div>'+names.map((n,j)=>'<button data-pot="'+j+'" style="background:'+(shades[pots[j]]||'white')+';color:'+(pots[j]===2?'white':'black')+'">'+n+'</button>').join('')+'</div><small>Choisis une couleur puis touche un pot.</small>'):Array.from({length:11},(_,j)=>'<button aria-label="Lapin '+(j+1)+'" aria-pressed="'+buns.has(j)+'" data-b="'+j+'">'+prop(0,buns.has(j)?'brown':'')+'</button>').join('')
- area.querySelectorAll('button').forEach(b=>{b.disabled=lock;b.onclick=()=>{
- let d=b.dataset;$('status').textContent=''
- if(d.b!=null)buns.has(d.b)?buns.delete(d.b):buns.add(d.b)
- else if(d.pot!=null)pots[d.pot]=paint
- else if(!ready)paint=+d.c
- else if(!scoop)scoop=d.c
- else{let key=[scoop,d.c].sort().join('');if(pairs.has(key))$('status').textContent='Ce cornet existe déjà.';pairs.add(key);scoop=''}
- special();dress()
- }})
- $('summary').textContent=ice?(ready?pairs.size+' cornets différents':'Les trois pots'):(buns.size+' marron · '+(11-buns.size)+' blancs')
+ let ice=idx===15,ready=readyIce()
+ area.innerHTML=ice?palette()+(ready?'<div class="collection">'+[...pairs].map(cone).join('')+(pairs.size<6?cone(scoop):'')+'</div>':tubs()):rabbits()
+ area.querySelectorAll('button').forEach(b=>b.disabled=lock)
+ $('summary').textContent=ice?(ready?pairs.size+' / 6 cornets'+(scoop?' · '+names[+scoop]+' + ?':''):pots.filter((n,j)=>n===j).length+' / 3 pots coloriés'):(buns.size+' marron · '+(11-buns.size)+' blancs')
  $('summary').hidden=false
+ $('guide').hidden=false
+ $('guide').textContent=lock?'Activité réussie !':ice?(!ready?'Choisis une couleur, puis touche le pot correspondant.':pairs.size===6?'Tes six cornets sont prêts. Touche Vérifier.':scoop?'Choisis la deuxième boule. Le même parfum est possible.':'Touche deux parfums pour créer un cornet. L’ordre ne compte pas.'):'Touche un lapin pour le colorier. Touche-le encore pour le remettre en blanc.'
+}
+function interact(e){
+ const b=e.target.closest('button')
+ if(!b||idx<15||solved.has(idx))return
+ const d=b.dataset, status=$('status')
+ status.textContent=''
+ if(idx===16&&d.b!=null){
+   if(buns.has(d.b))buns.delete(d.b);else buns.add(d.b)
+ }else if(idx===15){
+   if(d.pot!=null&&!readyIce()){
+     pots[d.pot]=paint
+     if(paint!==+d.pot)status.textContent='Relis la couleur de ce parfum.'
+     else if(readyIce())status.textContent='Bravo ! Prépare les cornets.'
+     else paint=pots.findIndex((k,j)=>k!==j)
+   }else if(d.c!=null){
+     if(!readyIce())paint=+d.c
+     else if(pairs.size===6)status.textContent='Touche Vérifier.'
+     else if(!scoop)scoop=d.c
+     else{
+       let key=[scoop,d.c].sort().join('')
+       status.textContent=pairs.has(key)?'Ce cornet existe déjà. Essaie une autre paire.':'Cornet ajouté !'
+       pairs.add(key);scoop=''
+     }
+   }
+ }
+ special();dress()
+}
+$('activity').onclick=$('cast').onclick=interact
+$('retry').onclick=()=>{
+ if(idx===15){pots.fill(-1);pairs.clear();scoop='';paint=0}else buns.clear()
+ solved.delete(idx);tried.delete(idx)
+ $('pick').options[idx].textContent=$('pick').options[idx].textContent.replace('✓ ','')
+ show(idx,true)
 }
 function dress(){
  const c=$('cast'),done=solved.has(idx)
@@ -178,9 +233,10 @@ function dress(){
  if(p.rest!=null)h='<strong>'+p.total+'</strong>'
  for(let j=0;j<count;j++)h+='<div class="tin" style="animation-delay:'+j*.13+'s"><div class="cookies">'+('<i></i>'.repeat(p.size))+'</div><b>'+p.size+'</b></div>'
  if(p.rest!=null)h+='<strong>'+(done?' + '+p.rest:'× ?')+'</strong>'
- }else if(idx===15)h=([ ...pairs ].map(cone).join('')||['00','11','22'].map(cone).join(''))
- else h=Array.from({length:11},(_,i)=>prop(0,'hare '+(buns.has(i)?'brown':''))).join('')
+ }else if(idx===15)h='<div class="iceStand">'+palette()+(readyIce()?'<div>'+[...pairs].map(cone).join('')+(pairs.size<6?cone(scoop):'')+'</div>':tubs())+'</div>'
+ else h=rabbits()
  c.innerHTML=h
+ if(idx>=15)c.querySelectorAll('button').forEach(b=>b.disabled=done)
 }
 
 let transition=0
@@ -195,7 +251,7 @@ function show(i,first=false){
  stopVoice();clap.pause();idx=i;p=all[i];typed=solved.has(i)?String(p.answer):''
  kind=i===3||i===16?3:i<6?1:2
  field=0;box=solved.has(i)&&p.rest!=null?String(p.answer):'';if(box)typed=String(p.rest)
- $('summary').hidden=true
+ $('guide').hidden=$('summary').hidden=true
  special()
  $('story').innerHTML=p.story;$('question').textContent=p.question;$('pick').value=i
  $('plaque').textContent='CP · P3　·　Atelier '+(1+Math.floor(i/3))+'　✦　'+data[Math.floor(i/3)].title+'　·　'+(i%3+1)+(i>=15?'/2':'/3')
@@ -226,7 +282,7 @@ for(let v of '123456789C0⌫'){
 function verify(){
  if(solved.has(idx))return
  if(idx===15||idx===16){
- if(idx===15&&pairs.size!==6||idx===16&&buns.size!==6){$('status').textContent=idx===15?'Cherche encore des cornets.':'Compare les deux groupes.';return}
+ if(idx===15&&pairs.size!==6||idx===16&&buns.size!==6){$('status').textContent=idx===15?(!readyIce()?'Colorie les trois pots.':scoop?'Termine ton cornet.':'Il manque encore des cornets.'):(buns.size<6?'Il faut plus de lapins marron.':'Remets un ou plusieurs lapins en blanc.');return}
  typed='1'
  }else if(p.rest!=null&&(!box||!typed)){$('status').textContent='Complète les deux réponses.';return}
  if(!typed){$('status').textContent='Écris un nombre.';return}
@@ -249,11 +305,11 @@ $('next').onclick=()=>{
  $('result').showModal()
 }
 $('backTo').onclick=()=>$('result').close()
-$('continue').onclick=()=>{$('result').close();if(idx<16)return show(idx+1);solved.clear();buns.clear();pairs.clear();pots.fill(-1);scoop="";tried.clear();for(let x of $('pick').options)x.textContent=x.textContent.replace('✓ ','');show(0)}
+$('continue').onclick=()=>{$('result').close();if(idx<16)return show(idx+1);solved.clear();buns.clear();pairs.clear();pots.fill(-1);paint=0;scoop="";tried.clear();for(let x of $('pick').options)x.textContent=x.textContent.replace('✓ ','');show(0)}
 $('again').onclick=()=>scene()
 $('toggle').onclick=()=>{shown=!shown;$('bars').hidden=!shown;$('toggle').textContent=shown?'Masquer les barres':'Afficher les barres'}
 $('hint').onclick=()=>{
- if(idx>=6){$('status').textContent=idx===15?'Pense aux doubles parfums.':idx===16?'Forme des paires et garde un lapin en plus.':p.rest!=null?'Retire '+p.size+' à chaque boîte pleine.':'Additionne les quantités de toutes les boîtes.';return}
+ if(idx>=6){$('status').textContent=idx===15?(!readyIce()?'Jaune pour la vanille, rose pour la fraise, marron pour le chocolat.':'Essaie chaque parfum deux fois, puis les mélanges.'):idx===16?'Forme des paires et garde un lapin en plus.':p.rest!=null?'Retire '+p.size+' à chaque boîte pleine.':'Additionne les quantités de toutes les boîtes.';return}
  if(!shown)$('toggle').click()
  $('status').textContent=p.unknownTotal?'Additionne les '+(p.parts.length===3?'trois':'deux')+' parties.':'Retire la partie connue du total.'
 }
