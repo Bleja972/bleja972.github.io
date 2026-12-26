@@ -1,0 +1,80 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>La galerie des cristaux • Tables de multiplication</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--or:#ffe0a2;--ice:#9ffbff;--u:min(1vw,1.8svh);font-family:system-ui,sans-serif}
+body{margin:0;color:#fffbf0;background:#100e0b;font-size:clamp(15px,1.28vw,24px)}
+#cave,#stream{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#cave{background:url(mine.webp) 42% center/cover no-repeat}
+button{color:inherit;cursor:pointer;font:inherit;font-weight:650;border:1px solid #977144;border-radius:.56em;padding:.57em .8em;touch-action:manipulation;box-shadow:inset 0 1px #fff3,0 3px 4px #0006;background:linear-gradient(165deg,#574331,#302016 65%,#402b1e);transition:filter .15s,transform .15s}
+button:hover:enabled{filter:brightness(1.25);transform:translateY(-1px)}
+button:active:enabled{transform:translateY(2px)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]:not(#sound){border-color:#b1ffff;color:white;background:linear-gradient(140deg,#058995,#064650);box-shadow:inset 0 0 12px #00f9ff45,0 0 10px #39efff3b}
+nav{position:fixed;z-index:5;left:2vw;top:2svh;display:flex;gap:.45em;align-items:center;font-size:.86em}
+nav>*{background:#160f0ceb;color:var(--or);border-radius:1.6em}
+#full{font-size:1.15em;padding:.4em .8em}
+main{position:relative;display:flex;justify-content:flex-end;align-items:center;padding:2svh 4vw 13svh;min-height:100svh;pointer-events:none}
+section{width:min(46vw,830px);padding:clamp(20px,2.1vw,48px);text-align:center;pointer-events:auto;background:radial-gradient(ellipse at 50% 0,#452d20bd,transparent 58%),linear-gradient(135deg,#211710f5,#0e0b0af5);border:2px solid #d5a25e;border-radius:22px;box-shadow:inset 0 0 0 5px #1c120d,inset 0 0 0 6px #956434,0 15px 44px #0009;position:relative;animation:open .4s ease-out}
+section:before,section:after{content:"✦";position:absolute;top:12px;color:#edba76;font-size:1.3em}section:before{left:16px}section:after{right:16px}
+@keyframes open{from{opacity:0;transform:translateY(10px)}}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(33px,3.8vw,78px)/1.04 Georgia;color:var(--or);text-shadow:0 3px 6px #000}
+em{color:#a7ffff;text-shadow:0 0 16px #2ce3ff66}
+small,.tag{font-weight:750;color:#f8cc8d;letter-spacing:.14em;text-transform:uppercase;font-size:.72em}
+h1{margin:.12em 0 .4em}
+#grades,#tables,#pads,.row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.65vw,14px)}
+#grades button{padding:.37em}
+#explain{margin:.65em 0 1em;color:#e3d6c6;font-size:.88em}
+h3{font:normal 1.24em Georgia;margin:0 0 .55em}
+#tables{grid-template-columns:repeat(5,1fr)}
+#tables button,#pads button{font-size:1.42em;font-variant-numeric:tabular-nums;padding:.26em .15em}
+#mix{margin:.72em auto .4em;width:100%;font-size:.97em}
+.gold{background:linear-gradient(#fff0b3,#edb353 75%,#d4943c);color:#321d0a;border-color:#ffe8b5;text-shadow:0 1px #fffa;box-shadow:0 4px 0 #744016,0 6px 12px #0005,inset 0 0 0 2px #ffedaa74}
+#go{width:100%;font-size:1.12em;margin-top:.35em}
+#selection{color:var(--ice);font-size:.86em;min-height:1.45em}
+#play{padding:clamp(22px,2.6vw,55px)}
+#hud{display:flex;justify-content:space-between;margin:.4em 0 .8em;align-items:center;border-bottom:1px solid #a87b4869;padding-bottom:.6em;color:var(--or)}
+#hud b{color:var(--ice);display:flex;align-items:center;gap:.25em}
+#hud img{width:1.5em}
+#equation{display:flex;align-items:center;justify-content:center;gap:.25em;font:700 clamp(38px,4.4vw,86px) Georgia;white-space:nowrap;line-height:1.3}
+#answer{min-width:2.08em;background:#071619;color:var(--ice);border:2px solid #65dde5;box-shadow:inset 0 0 15px #00848577;border-radius:.2em}
+#feedback{min-height:2.8em;display:grid;place-items:center;line-height:1.3;margin:.35em 0;font-weight:600;color:#ffe1ad}
+#pads{max-width:90%;margin:auto}
+#pads button{background:linear-gradient(145deg,#244957,#11252c 75%);border-color:#68a8b2}
+#pads button:last-child,#pads button:nth-child(10){color:var(--or);font-size:1em}
+#ok{width:90%;margin-top:.7em}
+#totals{font:normal 2.5em Georgia;color:var(--ice);margin:.35em}
+#end p{margin:1em 0}
+#errors{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-height:23vh;overflow:auto;margin:.8em 0}
+#errors span{background:#103439;border:1px solid #428a92;padding:.32em .6em;border-radius:8px}
+#end button{margin:.3em}
+#track{position:fixed;bottom:2.6svh;left:0;width:100%;height:1.3svh;background:linear-gradient(#fff4d7,#7c6f5f 33%,#21170e 59%,#625343 82%,#171411);box-shadow:0 6px 12px black;pointer-events:none}
+#track:before{content:'';position:absolute;inset:90% 0 -120%;background:repeating-linear-gradient(105deg,transparent 0 2.5vw,#4b3323 2.6vw 3.9vw,#110e08 4vw 4.2vw)}
+#cart,#chest{position:absolute;bottom:70%;width:clamp(65px,8.5vw,160px);aspect-ratio:1;filter:drop-shadow(0 3px 5px #080501)}
+#cart{left:1%;transition:left 1.15s cubic-bezier(.33,.04,.32,1)}
+#chest{right:1%;width:min(7vw,12svh);filter:drop-shadow(0 0 8px #f4a12d88)}
+#cart img,#chest img{position:absolute;inset:0;width:100%}
+#cart .stone{width:30%;top:0;filter:drop-shadow(0 0 5px cyan)}
+#cart.move{animation:roll .13s 8 alternate}
+@keyframes roll{to{bottom:95%;rotate:.9deg}}
+#chest.win{animation:win .65s infinite alternate}
+@keyframes win{to{filter:drop-shadow(0 0 22px gold) brightness(1.5);transform:translateY(-5px)}}
+.fly{position:fixed;pointer-events:none;z-index:7;filter:drop-shadow(0 0 13px #67faff)}
+@media(max-aspect-ratio:6/5){body{font-size:clamp(15px,2.1vw,22px)}main{padding:15svh 3vw 13svh;justify-content:center;align-items:flex-end}section{width:min(96vw,610px)}#cave{background-position:34% top}#chest{width:12vw}#cart{width:14vw}#equation{font-size:min(10vw,62px)}nav{top:1.2vh}#play{padding:22px 15px}#pads{max-width:100%}#ok{width:100%}}
+@media(max-height:760px){section{padding:18px 22px}#play{padding:22px}#explain{margin:.4em 0 .6em}#tables button,#pads button{padding:.13em}#hud{margin:0 0 .32em}#feedback{margin:0}h1{font-size:clamp(27px,4.5vh,40px)}#mix{margin:.5em 0 .25em;padding:.36em}#go,#ok{padding:.42em}#equation{font-size:min(8vw,7.2vh)}}
+@media(max-height:570px) and (orientation:landscape){body{font-size:clamp(12px,2.8vh,16px)}main{padding:1vh 1vw 13vh}section,#play{width:53vw;padding:13px 20px}#tables,#grades,#pads{gap:4px}#grades button,#pads button,#tables button{padding:.1em}#explain{margin:3px}h1{font-size:6vh;margin:0 0 .2em}h3,#home small{display:none}#pads button{font-size:1.25em}#cart{width:12vh}#feedback{min-height:2.5em}#hud{margin:0;padding:0 12px}#go,#ok,#mix{padding:.3em}#selection{font-size:.78em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div id="cave"></div><canvas id="stream" aria-hidden="true"></canvas>
+<nav><button id="back" hidden>‹ Tables</button><button id="sound" aria-pressed="true">Son activé</button><button id="full" aria-label="Plein écran">⛶</button></nav>
+<div id="track" aria-hidden="true"><div id="chest"><img src="item2.webp" alt=""></div><div id="cart"><img src="item0.webp" alt=""></div></div>
+<main>
+<section id="home"><small>Tables de multiplication</small><h1>La galerie <em>des cristaux</em></h1>
+<div id="grades"><button>CE2</button><button>CM1</button><button>CM2</button></div><p id="explain"></p>
+<h3>Choisis une ou plusieurs tables</h3><div id="tables"></div>
+<button id="mix">⤨ &nbsp; Tables mélangées</button><p id="selection" aria-live="polite"></p>
+<button class="gold" id="go">Entrer dans la mine →</button></section>
+<section id="play" hidden><div id="hud"><span id="level"></span><span id="round"></span><b><img alt="Cristaux" src="item1.webp"><span id="score"></span></b></div>
+<div class="tag" id="topic"></div><div id="equation" aria-live="polite"></div><div id="feedback" role="status"></div>
+<div id="pads"></div><button id="ok" class="gold">Vérifier</button></section>
+<section id="end" hidden><small>Galerie explorée</small><h2 id="title"></h2><div id="totals"></div><p id="summary"></p><div id="errors"></div><button id="retry">Revoir mes calculs</button><button id="again" class="gold">Rejouer</button><button id="change">Changer de tables</button></section>
+</main><script src="water.js"></script><script src="jeu.js"></script></body></html>
