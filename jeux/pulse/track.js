@@ -25,7 +25,7 @@ function landscape(){
  }
 }
 city.onload=landscape;addEventListener('resize',landscape);landscape();
-function craft(x,y,t){
+function backup(x,y,t){
  c.save();c.translate(x,y);let s=L/300;c.scale(s,s);c.rotate((aim-pos)*.12);glow(0,20,107,'#2bfaff66');
  for(let side of [1,-1]){
  c.save();c.scale(side,1);
@@ -45,10 +45,42 @@ function craft(x,y,t){
  rect(-10,14,20,4,'#53fbff');c.restore()
 }
 let lastFrame=0;
+const ion=new Image();ion.src='ion.webp';
+function craft(x,y,t){
+ if(!ion.naturalWidth)return backup(x,y,t);
+ const bank=still.matches?0:(aim-pos)*.098,boost=still.matches?0:pulse;
+ const size=Math.min(L*.86,H*.255)/1000;
+ c.save();c.translate(x,y);c.scale(size,size);
+ c.save();c.translate(0,231);c.scale(1,.17);glow(0,0,495,'#000000fc');glow(0,0,360,'#126eff88');c.restore();
+ c.rotate(bank);
+ c.drawImage(ion,-500,-250,1000,500);
+ c.globalCompositeOperation='lighter';
+ for(let side of [-1,1]){
+ c.save();c.translate(side*235,148);
+ glow(0,-122,85,'#ff0b2a47');
+ let length=250+speed*24+boost*370+22*Math.sin(42*t+side);
+ c.rotate(bank*.6-side*.074);
+ glow(0,20,127+boost*60,'#00aaffcc');
+ for(let [w,f,col] of [[61,1,'#156aff'],[37,.78,'#0ebeff'],[21,.54,'#ecffff']]){
+ let h=length*f;
+ let g=c.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,col);g.addColorStop(.48,col+'93');g.addColorStop(1,col+'00');
+ c.fillStyle=g;c.beginPath();c.moveTo(-w,0);
+ c.bezierCurveTo(-w*1.12,h*.32,-w*.22,h*.65,0,h);
+ c.bezierCurveTo(w*.22,h*.65,w*1.12,h*.32,w,0);c.fill()
+ }
+ for(let i=0;i<20;i++){
+ let k=(i*.397+t*(1.9+i*.035))%1;
+ c.globalAlpha=(1-k)*.9;rect(Math.sin(i*72+side)*(46+65*k),k*length,3,7+24*k,'#7aeaff')
+ }
+ c.restore()
+ }
+ c.restore()
+}
 function frame(ms){
  requestAnimationFrame(frame);let dt=Math.min(.06,(ms-lastFrame)/1000);if(dt<.015||paused)return;lastFrame=ms;
  if(!still.matches){clock+=dt;road+=dt*speed*1.95}
- let t=clock;pos+=(aim-pos)*Math.min(1,dt*13);pulse*=.9;
+ let t=clock;pos+=(aim-pos)*Math.min(1,dt*13);pulse*=Math.exp(-dt*3.6);
  c.drawImage(art,0,0,W,H);
  for(let i=0;i<7;i++){
  let dir=i%2?1:-1,u=(t*(.024+.006*i)+i*.381)%1;
