@@ -140,6 +140,15 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
 .turn16{animation:halfTurn16 2.5s ease-in-out}
 .turn16 span{animation:label16 2.5s linear}
 @media(max-width:700px){#activity .palette button{font-size:clamp(11px,3vw,15px);padding:.6em 0;margin:2px}#activity .palette i{display:block;margin:0 auto .25em}}
+#cast .pouch1{position:relative;width:min(44cqw,160cqh);height:100%}
+
+.pencilRow{position:absolute;display:flex;justify-content:space-evenly;inset:10% 12% 9%;align-items:flex-start}
+.pencilSlot{width:12%;height:100%;position:relative}
+#cast .pencilOne{position:absolute;top:0;left:50%;width:67cqh;height:67cqh;max-width:none;transform:translateX(-50%) rotate(-39deg) scaleX(.85);filter:drop-shadow(2px 2px 2px #35120088)}
+.pouch1 .pencilSlot{clip-path:inset(-15% -40% 21%)}.pencilRow.extra1{position:relative;inset:auto;width:min(37cqw,115cqh);height:80%}
+.extra1 .pencilSlot,.plus1{animation:showPencil .5s var(--delay,2.1s) backwards}
+.plus1{font: bold min(9cqw,38cqh) Arial;color:white;text-shadow:0 2px 5px #361409,0 0 8px #361409}
+@keyframes showPencil{from{opacity:0;transform:translateY(-45%)}to{opacity:1;transform:none}}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -274,7 +283,10 @@ function dress(){
  c.className='other';$('back').style.backgroundImage='url("'+sets[kind].src+'")'
  if(still){c.replaceChildren();return}
  let h=''
- if(idx<6){
+ if(idx===0){
+ const row=n=>Array.from({length:n},(_,k)=>'<div class="pencilSlot" style="--delay:'+(2.6+k*.32)+'s">'+prop(8,'pencilOne')+'</div>').join('')
+ h='<div class="pouch1" role="img" aria-label="7 crayons dans la trousse"><div class="pencilRow">'+row(p.parts[0].n)+'</div>' + '</div><div class="plus1">+</div><div class="pencilRow extra1" role="img" aria-label="6 crayons ajoutés">'+row(p.parts[1].n)+'</div>'
+ }else if(idx<6){
  let id=[8,8,8,7,8,0][idx]
  if(idx<3)h=prop(0,'obj case3')
  for(let [j,x] of p.parts.entries()){
