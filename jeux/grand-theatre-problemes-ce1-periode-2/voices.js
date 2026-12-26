@@ -1,1 +1,1 @@
-const sequences=Array.from({length:7},(_,i)=>[i])
+const sequences=Array.from({length:24},(_,i)=>[i])
