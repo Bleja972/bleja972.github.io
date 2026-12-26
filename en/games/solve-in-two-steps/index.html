@@ -1,394 +1,408 @@
-<!doctype html>
-<html lang="en" translate="no" class="notranslate">
-<head><base href="https://bleja972.github.io/problemes2/">
-<meta charset="utf-8"><meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two-Step Word Problems – CE1 Maths</title>
-<meta name="description" content="Solve CE1 word problems that require two steps. Identify the relevant information, plan the calculations and use intermediate results to find the answer.">
-<style>
-:root{--navy:#102a43;--green:#2f855a;--orange:#ed8936;--red:#c53030;--purple:#6b46c1;--line:#d9e2ec;--text:#172033}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f8fbff,#fffaf4);color:var(--text)}
-.app{max-width:1050px;margin:0 auto;padding:20px 14px 40px}.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 22px rgba(20,40,70,.06)}
-h1{margin:4px 0;color:var(--navy)}.sub{color:#5f6b7a;line-height:1.45}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cat{border:2px solid #dce5ef;border-radius:16px;background:#fff;padding:16px;text-align:left;cursor:pointer;min-height:95px}.cat:hover{border-color:#8bb7df}
-.cat strong{display:block;color:var(--navy);font-size:1.04rem;margin-bottom:5px}.cat span{color:#607080;font-size:.92rem;line-height:1.35}.hidden{display:none!important}
-.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#eef4fa;border:1px solid #d6e0ea;padding:8px 11px;border-radius:11px;font-weight:700;color:var(--navy)}
-.problem{font-size:1.25rem;line-height:1.5;font-weight:700;margin:18px 0}.bar-wrap{background:#fbfcfe;border:2px dashed #d7e0ea;border-radius:18px;padding:20px 12px;margin:14px 0}
-.bar-model{max-width:760px;margin:0 auto}.two-step-visual .bar-model{max-width:none;width:100%}.total-label{text-align:center;font-weight:800;font-size:1rem;margin-bottom:4px}.total-bar{height:62px;border:3px solid #25364a;border-radius:5px 5px 0 0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:800}.parts{display:flex;width:100%;margin:0;border:3px solid #25364a;border-top:0;border-radius:0 0 5px 5px;overflow:hidden;min-height:82px}
-.part{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border-right:2px solid #25364a;background:#f5f7fa;min-width:46px}.part:last-child{border-right:0}.part.yellow{background:#fde68a}.part.red{background:#fca5a5}.part.blue{background:#bfdbfe}.part.green{background:#bbf7d0}.part.brown{background:#d6b38a}.part.pink{background:#fbcfe8}.part.purple{background:#ddd6fe}.part.orangefill{background:#fed7aa}.part.gray{background:#e5e7eb}.part.cyan{background:#bae6fd}.part.lime{background:#d9f99d}.part.beige{background:#f5e6c8}
-.val{font-size:1.45rem;font-weight:800}.lab{font-size:.8rem;color:#536170;text-align:center;margin-top:4px}.seq{display:grid;gap:14px;max-width:760px;margin:auto}
-
-.transform-model{max-width:780px;margin:0 auto;display:grid;gap:16px}
-.transform-title{text-align:center;font-weight:800;color:#102a43;margin-bottom:5px}
-.transform-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.transform-label{width:135px;font-weight:800;color:#425466;text-align:right}
-.transform-track{flex:1;min-width:250px;height:64px;display:flex;align-items:stretch;position:relative}
-.transform-segment{border:3px solid #25364a;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;min-width:42px}
-.transform-initial{background:#dbeafe}
-.transform-added{background:#dcfce7;border-left:0}
-.transform-removed{background:#fee2e2;border-left:0;position:relative}
-.transform-removed:after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px solid #b91c1c;transform:rotate(-12deg)}
-.transform-final{background:#fff;border-style:dashed}
-.transform-arrow{font-size:1.8rem;font-weight:900;color:#52606d;text-align:center}
-.transform-word{font-size:.88rem;color:#667085;text-align:center;margin-top:4px;font-weight:700}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Math Theater · Solve in Two Steps · Grades 1–2</title>
+<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><style>
+@font-face{font-family:Plume;src:url(/jeux/problemes-cp-periode-2/GreatVibes.woff)}
+*{box-sizing:border-box}body{margin:0;background:#130609;color:#ffedc5;font:600 clamp(14px,1.08vw,22px) Arial,sans-serif}
+main{min-height:100dvh;background:radial-gradient(ellipse at top,#662223,transparent 70%),repeating-linear-gradient(91deg,#1d0a0a,#270f0a 10px,#1c0908 16px)}
+header,.line,nav,.legend{display:flex;align-items:center;justify-content:center;gap:.55em}
+header{height:8vh;min-height:54px;padding:0 2vw;border-bottom:1px solid #efba61;background:linear-gradient(#421117,#1b080b)}
+h1{font:normal clamp(27px,2.7vw,65px)/1.3 Plume;margin:0 auto 0 .4em;color:#ffde93;white-space:nowrap}
+a,button,select{font:inherit;text-decoration:none;color:#fff0ca;background:linear-gradient(#602425,#300c13);border:1px solid #cd9554;border-radius:.58em;box-shadow:inset 0 0 0 2px #27100680,0 3px 4px #08030588;padding:.55em .83em;cursor:pointer;touch-action:manipulation}
+a{font-size:.87em}button:hover,a:hover,select:hover{filter:brightness(1.25)}button:active{translate:0 2px}button:disabled{opacity:.55;cursor:default}select{max-width:29vw;text-overflow:ellipsis}optgroup,option{color:#361217;background:#fff3dc}label{color:#f5c97b;font-size:.94em}
+#stage{height:42vh;min-height:240px;background:url(/jeux/problemes-cp-periode-2/stage.webp) center/100% 100%;position:relative;overflow:hidden}
+#opening{position:absolute;inset:21.9% 12.5% 20.25%;clip-path:polygon(5.8% 0,94% 0,99.5% 55%,97% 100%,2.5% 100%,.4% 55%);overflow:hidden;background:#291111}
+#back{position:absolute;inset:0;background:center/cover no-repeat;box-shadow:inset 0 0 4vh #200900aa}
+#cast{position:absolute;inset:3% 6%;display:flex;align-items:center;justify-content:center;container-type:size}
+.actor{height:100%;flex:1;max-width:89cqh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.prop{width:min(99%,69cqh);aspect-ratio:1;position:relative;overflow:hidden;filter:drop-shadow(0 3px 2px #15060466);flex:none}
+.prop:before{content:'';position:absolute;width:300%;height:300%;background:url(/jeux/problemes-cp-periode-2/cast.webp) center/100% 100%;left:var(--x);top:var(--y)}
+.small{width:min(74%,29cqh)}.ghost{visibility:hidden}.ball{background:radial-gradient(circle at 32% 21%,white,#dedbe1 34%,#9b909a 71%,white);border-radius:50%;box-shadow:0 3px 6px #0007,inset 0 0 2px #632}
+.ball:before{display:none}.black{background:radial-gradient(circle at 30% 20%,#c2bbb6,#262533 20%,#080510 65%,#544957);border:1px solid #ffe4bb}.red{background:radial-gradient(circle at 30% 20%,#fff5b4,#fd5324 23%,#a11600 65%,#ec571a)}
+#cast.other{gap:1.2%}.other .prop{width:min(89cqh,calc(85cqw / var(--n)));max-width:21cqw}.other .ball{width:min(40cqh,calc(67cqw / var(--n)))}.other .clown{width:min(91cqh,17cqw);margin-right:1%}.fish{animation:swim 3.8s ease-in-out infinite alternate}.other .fish{width:min(53cqh,calc(88cqw / var(--n)))}@keyframes swim{from{translate:0 -16%}to{translate:0 19%}}
+.arrive{animation:enter .6s backwards}.leave{animation:leave 1.1s both}.prop.removed{opacity:.2;filter:grayscale(1)}
+@keyframes enter{from{translate:0 -75%;opacity:0}to{translate:none;opacity:1}}@keyframes leave{to{translate:0 -120%;opacity:0}}
+.drape{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#36000c,#9a0a1f 4%,#e82d3e 6%,#6e0416 10%,#310009 13%);box-shadow:inset 0 -3vh 4vh #220008b0;border-bottom:5px double #f7c362;transition:transform .75s ease-in-out;transform:translateX(-104%)}.drape:last-child{right:0;transform:translateX(104%)}
+.closed .drape,.closed .drape:last-child{transform:none;transition-duration:.32s}
+#plaque{position:absolute;left:50%;bottom:3%;translate:-50%;font:600 .94em Georgia;color:#ffe1a0;white-space:nowrap;background:#290910;border:1px solid #db9d52;border-radius:20px;padding:.4em 1.5em}
+#desk{display:grid;grid-template-columns:1fr minmax(255px,26%);gap:1.7vw;margin:auto;width:min(95vw,1750px);padding:1.4vh 0}
+#left,aside{border:1px solid #b87333;box-shadow:inset 0 0 0 3px #391818,0 5px 16px #0f0303;border-radius:16px;background:linear-gradient(145deg,#451516,#23080e);padding:1.4vh 1.4vw;display:flex;flex-direction:column;justify-content:space-evenly;gap:.8vh}
+#paper{background:linear-gradient(110deg,#ffedc6,#fff9ea 50%,#f9dfae);color:#281408;border-radius:9px;padding:.58em .9em;font:500 clamp(18px,1.52vw,31px)/1.32 Arial;box-shadow:inset 0 0 11px #ce873e55}
+#question{font-weight:bold;color:#80241b;margin-top:.18em}
+nav{flex-wrap:wrap;font-size:.93em}nav button{padding:.44em .73em}#bars{text-align:center}#whole{font-size:.93em;color:#ffdf9f;margin-bottom:.3em}
+.bar{display:flex;margin:.27em 0;overflow:hidden;border-radius:7px;box-shadow:0 2px 3px black;outline:1px solid #efd092}
+.part{display:grid;place-items:center;position:relative;height:clamp(35px,5.3vh,76px);font-size:clamp(21px,2vw,40px);background-color:var(--color);color:white;text-shadow:0 1px 3px #140910;box-shadow:inset 0 0 0 1px #ffdfa1,inset 0 3px 1px #ffffff5e,inset 0 -4px 2px #16050557;background-image:linear-gradient(#fff4,transparent 40%,#0002 80%,#fff2),repeating-linear-gradient(178deg,#fff1,transparent 1px,#0001 3px,transparent 5px);animation:shine .55s both}
+.part.white{color:#211521;text-shadow:none}.unknown{color:#fffbc3;text-shadow:0 0 9px #ffff78,0 2px 4px black}
+@keyframes shine{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.legend{font-size:.94em;gap:1.5em;flex-wrap:wrap;padding-top:.29em}.legend i{display:inline-block;width:.87em;height:.87em;border-radius:3px;margin-right:.35em;border:1px solid #efc889}
+#status{min-height:1.25em;text-align:center;color:#ffdc91}#reply{font-size:1.15em}output{font:bold 1.5em Georgia;color:#341513;background:#fff2ca;display:inline-block;border:2px solid #dda358;min-width:3em;text-align:center;border-radius:8px;padding:.1em}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.33em}#pad button{font:bold clamp(20px,1.85vw,38px) Georgia;padding:.23em;background:linear-gradient(#895035,#4a230e);color:#fff5da}
+.gold,#pad .gold{color:#341600;background:linear-gradient(#fff2b0,#f8c064 60%,#c8822d);font-weight:bold}.line button{flex:1}
+dialog{background:#300c12;color:#fff0c1;border:2px solid gold;border-radius:16px;text-align:center}dialog::backdrop{background:#130508bb}dialog h2{font:normal 2.4em Plume;margin:.35em}
+[hidden]{display:none!important}
+@media(max-width:980px){header{height:auto;flex-wrap:wrap;padding:.55em}h1{order:-1;width:100%;text-align:center;margin:auto}#stage{height:34vh;min-height:190px}select{max-width:40vw}#desk{grid-template-columns:1fr 230px}nav{gap:.3em}nav button{padding:.48em}#paper{font-size:17px}}
+@media(max-width:700px){header{gap:.4em}label{font-size:.83em}select{max-width:92vw;width:92vw;order:5}#stage{height:26vh;min-height:155px}#desk{display:flex;flex-direction:column;gap:9px}#left,aside{padding:10px}#pad{grid-template-columns:repeat(6,1fr)}#paper{font-size:16px}.legend{gap:.6em;font-size:.85em}#plaque{font-size:.8em}#cast{inset:3% 4%}.part{height:32px}.actor .small{width:min(75%,27cqh)}#cast.crowd{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}.crowd .prop{width:min(100%,32cqh)}.crowd .small{width:15cqh}.line button{padding:.5em}nav{font-size:.85em}#desk{padding-top:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){
-  .transform-row{display:block}
-  .transform-label{width:auto;text-align:left;margin-bottom:5px}
-  .transform-track{min-width:0;width:100%}
-}
-.step{border:3px solid #25364a;border-radius:7px;padding:10px 14px;background:#f8fafc;display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:10px;align-items:center}.step.plus{background:#dcfce7}.step.minus{background:#fee2e2}.step.neutral{background:#e0f2fe}.step strong{color:var(--navy)}.step .calc{font-weight:800;text-align:center}.step .res{font-size:1.3rem;font-weight:800;text-align:center}.step-propose{border:3px solid #25364a;border-radius:10px;padding:12px 14px;display:grid;gap:10px}.step-propose.plus{background:#dcfce7}.step-propose.minus{background:#fee2e2}.step-propose.neutral{background:#e0f2fe}.step-propose .line1{font-weight:800;color:var(--navy)}.calc-proposal{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.calc-proposal label{font-weight:700;color:#425466}.calc-proposal input{height:44px;min-width:200px;flex:1;border:2px solid #9fb3c8;border-radius:10px;background:#fff;padding:0 10px;font-size:1.05rem;font-weight:700;color:#102a43}.calc-proposal input::placeholder{color:#7b8794}
-.compare-grid{display:grid;gap:18px;max-width:none;width:100%;margin:auto}.compare-wide{width:100%}.compare-wide .bar-model{max-width:none;width:100%}.compare-wide .compare-row{grid-template-columns:110px minmax(0,1fr)}.compare-row{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center}.compare-name{font-weight:800;color:var(--navy)}.compare-questions{display:grid;gap:12px;margin-top:18px}.compare-question{border:2px solid #d7e0ea;border-radius:12px;padding:12px;background:#fff}.compare-question strong{display:block;color:var(--navy);margin-bottom:8px}.compare-question input{width:100%;height:48px;border:3px solid #6b46c1;border-radius:10px;background:#fff;padding:0 12px;font-size:1.08rem;font-weight:700;color:#102a43;pointer-events:auto;user-select:text;position:relative;z-index:2}.compare-question input:focus{outline:3px solid #c4b5fd;outline-offset:2px}
-.target{max-width:760px;margin:auto}.targetbar{border:3px solid #25364a;height:78px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;background:#fff8dc}
-.cards{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}.mini-card{padding:12px 15px;border-radius:10px;background:#cf2e4e;color:white;font-weight:800;font-size:1.1rem}
-.answer-zone{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:18px}.answer{height:54px;min-width:150px;border:3px solid var(--purple);border-radius:11px;text-align:center;font-size:1.25rem;font-weight:800;color:var(--purple);background:white}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:46px}.orange{background:var(--orange);color:#fff}.navy{background:var(--navy);color:#fff}.green{background:var(--green);color:#fff}
-.feedback{min-height:30px;text-align:center;font-size:1.05rem;font-weight:800;margin-top:10px}.ok{color:var(--green)}.bad{color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.progress{height:9px;background:#e6ebf0;border-radius:999px;overflow:hidden;margin-top:12px}.progress>div{height:100%;background:var(--green);width:0}
-@media(max-width:700px){.menu{grid-template-columns:1fr}.problem{font-size:1.08rem}.parts{min-height:70px}.step{grid-template-columns:1fr}.compare-row{grid-template-columns:1fr}}
+header{padding:.32em;gap:.32em}header h1{font-size:25px}header button,header a{padding:.45em .55em}#stage{height:21.5vh;min-height:145px}nav{font-size:clamp(10px,2.85vw,13px);gap:.3em}nav button{padding:.6em .38em}#paper{font-size:clamp(15px,4vw,18px);padding:.5em .6em}#left,aside{gap:5px;padding:8px}#desk{gap:6px}#pad button{padding:.22em 0}#status{font-size:13px}.part{height:30px}.bar{margin:.22em 0}.legend{gap:.65em}.actor .small{max-height:28cqh}#plaque{font-size:clamp(9px,2.65vw,12px)}}
+@media(min-width:701px) and (max-height:680px){#stage{height:35vh;min-height:175px}#desk{padding:5px 0}#left,aside{padding:6px 12px}.part{height:30px}#paper{font-size:16px}}
+.child:before{top:-93.7%}.child{width:min(99%,64cqh)}.rain .actor{justify-content:flex-end;gap:3cqh}.rain .small{width:min(75%,29cqh)}.crowd.rain .actor{gap:1cqh}.crowd.rain .child{width:min(99%,31cqh)}.crowd.rain .small{width:min(65%,15cqh)}
+@media(min-width:701px){.crowd.rain .child{width:min(99%,64cqh)}.crowd.rain .small{width:min(90%,29cqh)}.crowd.rain .actor{gap:3cqh}}
+#listen.playing{background:#ffdf92;color:#3a0c12}
+.still .drape{display:none}.still *{animation:none!important;transition:none!important}
 
-.inter-question{font-weight:800;color:#102a43;font-size:1.02rem;line-height:1.35}.two-step-visual{width:100%;max-width:100%;margin:0 auto}
-.step-propose{gap:8px}
-.step-propose .line1{font-size:.85rem;color:#607080}
-
-:root{--accent:#7c3aed}
-body{background:#f3f6fa}button,input{font:inherit}button,input{touch-action:manipulation}h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.2;overflow-wrap:anywhere}.home-card{border:0;border-top:7px solid var(--accent);padding:clamp(20px,4vw,36px)}.home-brand{font-size:.85rem;letter-spacing:.05em;font-weight:800;color:var(--accent)}.home-intro{font-size:1.1rem;line-height:1.6;max-width:720px}.home-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.home-example{background:#edf4fa;border-radius:16px;padding:20px;line-height:1.6}.home-example h2,.home-steps h2{font-size:1.15rem;margin-top:0}.home-steps ol{padding-left:22px;line-height:1.7}.home-tags{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.home-tags span{background:#eef3f7;border-radius:24px;padding:8px 12px;font-weight:700}.menu{display:block}.cat{display:block;width:100%;text-align:center;min-height:54px;background:var(--accent);border:0}.cat strong{color:white;font-size:1.1rem;margin:0}.btn:disabled{opacity:.55;cursor:default}.erase{background:#e4eaf1;color:#102a43}.actions{align-items:stretch}.actions .btn{min-width:120px}.answer{max-width:100%;width:260px}.part{min-width:0;overflow-wrap:anywhere}.lab{overflow-wrap:anywhere}.calc-proposal input{min-width:0;width:100%}.top>div{min-width:0}.bar-wrap{overflow-x:auto}.home-note{font-size:.95rem;line-height:1.5;color:#52606d}button:focus-visible,input:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}@media(max-width:700px){.home-layout{grid-template-columns:1fr;gap:14px}.app{padding:12px 10px 30px}.card{padding:16px}.actions .btn{flex:1 1 130px}.compare-wide .compare-row{grid-template-columns:1fr}.badges{width:100%}.home-card{padding:20px}.transform-segment{min-width:0}.bar-wrap{padding:16px 8px}}@media(min-width:701px) and (max-width:1000px){.app{padding:20px}.home-layout{gap:18px}}
+@media(max-width:700px){nav{display:grid;grid-template-columns:repeat(6,1fr);font-size:12px}nav button{grid-column:span 2}nav #photo,nav #toggle{grid-column:span 3;grid-row:2}}
+@media(max-width:700px){header{gap:3px}header button,header a{font-size:11px;padding:.55em .42em}label{font-size:11px}}@media(min-width:981px) and (max-width:1220px){select{max-width:23vw}}
+.part.yellow{color:black;text-shadow:none}.part.red{background-color:#bf261a}
+#cast{isolation:isolate}
+#back{filter:brightness(.72) blur(1px)}
+#cast .unit{position:absolute;translate:-50% -50%;aspect-ratio:1;filter:drop-shadow(0 1cqh .65cqh #210b00ac)}
+.unit svg,.orb{display:block;width:100%;height:100%}
+.orb{border-radius:50%;background:radial-gradient(ellipse at 29% 21%,white 0%,#ffffffcc 5%,transparent 16%),radial-gradient(ellipse at 65% 80%,#fff9,transparent 28%),radial-gradient(circle at 42% 40%,var(--tone) 12%,#0007 66%,#fffc 75%),var(--tone);box-shadow:inset 0 0 1cqh #fff9}
+.troupe{position:absolute;top:3%;height:94%;background:linear-gradient(145deg,#8b5026e8,#38190ee8);border:1cqh solid #d6a25f;border-radius:4cqh;text-align:center;color:#fff4cb;font:bold min(3.6cqw,11cqh) Georgia;text-shadow:0 1px 3px black;padding-top:1cqh;box-shadow:inset 0 0 4cqh #1b0703}
+.troupe.found{outline:1.75cqh solid #ffec41;outline-offset:.25cqh;box-shadow:0 0 5cqh #ffcb18}
+#cast .moving{z-index:2}
+#cast .unit svg{overflow:visible}
+#parts .part{min-width:1em}
+#cast .unit{position:absolute}
+#cast .unit{filter:drop-shadow(0 1cqh .7cqh #210b00bd)}
+#cast .bonus{filter:drop-shadow(0 0 1cqh #ffc435)}.tenGroup{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 0 1px #351200)}
+.tenGroup svg{width:100%;height:100%;overflow:visible;display:block}
+.tenGroup rect{stroke:#fff126;stroke-width:clamp(1.6px,1.65cqh,5px);fill:none;stroke-dasharray:1 1}
+.tenGroup.newTen rect{animation:ringTen .42s ease-out both}
+@keyframes ringTen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lane{position:absolute;left:0;width:100%;height:49%;border-radius:3cqh;background:linear-gradient(115deg,#231008ca,#481c0ba1);border:1px solid #ffc7836b}
+.who{left:0;position:absolute;transform:translateY(-50%);width:13%;font:bold min(3.35cqw,12cqh)/1.2 Georgia;text-align:center;color:#fff4d7}
+.current{color:#ffeb36;text-shadow:0 0 7px #e68010}
+#cast .extra{outline:1.75cqh solid #74ffb2;outline-offset:.25cqh;border-radius:20%;box-shadow:0 0 3cqh #00eb9b;animation:markExtra .55s ease-out}
+@keyframes markExtra{50%{scale:1.15}}
+#reply,#choices{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+#reply button,#choices button{padding:.32em;font-size:.95em}
+#reply b{margin-left:.5em;display:inline-block;background:#ffefc2;color:#421015;border-radius:.24em;min-width:2em;padding:.1em}
+#reply button[aria-pressed=true],#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 2px gold;background:#864514}
+#reply button:disabled,#choices button:disabled{opacity:1}
+#ask,#prompt{text-align:center;font-size:.92em;color:#ffdd9b}
+#pad button{padding:.14em}
+#bars .compareLine{display:grid;grid-template-columns:5em 1fr;align-items:center}
+.compareLine .bar{outline:1px solid #efb85c}
+#legend{color:#ffdd92;text-align:center}
+@media(min-width:701px){aside{gap:.42vh}#reply{font-size:1em}#status{font-size:.92em}#desk{grid-template-columns:minmax(0,1fr) minmax(270px,27%)}}
+@media(max-width:700px){#reply{font-size:1em}#stage{min-height:170px}.who{font-size:3.3cqw}}@media(min-width:701px){#desk{padding:.8vh 0}aside{padding:.75vh 1vw;gap:.32vh}#pad{gap:.23em}#pad button{padding:.08em;font-size:clamp(18px,2.9vh,36px)}aside .line button,#verify{padding:.38em .3em}#reply button,#choices button{padding:.25em}}
+@media(min-width:701px) and (max-height:850px){aside{font-size:clamp(12px,1.8vh,15px)}#stage{height:40vh}#paper{font-size:clamp(16px,2.45vh,20px)}}
+#cast .busBody{position:absolute;inset:7% 3% 15%;border-radius:8cqh 16cqh 4cqh 4cqh;background:linear-gradient(#fff4b1,#ffa715 14%,#f57f08 80%,#ffc440 83%,#9f4306);box-shadow:inset 0 0 0 1cqh #773111,0 3cqh 3cqh #0008}
+.busBody:before{content:'';position:absolute;inset:10% 16% 12% 2%;background:linear-gradient(140deg,#d9faff,#78b5c8);border:1.6cqh solid #332223;border-radius:4cqh}
+.busBody:after{content:'';position:absolute;inset:12% 2% 5% 85%;background:linear-gradient(125deg,#d6f5ff,#568696 60%,#243745);border:1.6cqh solid #442920;border-radius:2cqh 9cqh 1cqh 1cqh;box-shadow:inset 0 -12cqh #22313b}
+.wheel{position:absolute;bottom:2%;width:min(9cqw,22cqh);aspect-ratio:1;border-radius:50%;background:radial-gradient(#493728 12%,#ddd 14%,#81858b 38%,#19191b 40%,#393333 64%,#131313 66%)}
+.tile{position:absolute;top:50%;height:34%;width:7.8%;display:grid;place-items:center;color:#3b1800;font:bold min(5cqw,19cqh) Georgia;background:linear-gradient(#fff9dc,#ecb35a);border-radius:2cqh;box-shadow:0 2cqh #71310b,inset 0 0 0 .6cqh #bc7c30}
+.tile.passed{background:linear-gradient(#c6ffeb,#46caaa)}
+.pawn{position:absolute;top:6%;width:7.8%;height:44%;filter:drop-shadow(0 1cqh 1cqh #280e00)}
+#cast .busBody{top:18%;bottom:9%}
+.wheel{bottom:-4%}
+.tile{top:60%}.pawn{top:20%;height:40%}
+.stepTitle{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;font:bold min(3.55cqw,12cqh) Georgia,serif;padding:.1em .9em;background:#371508ee;border-radius:2cqh;color:#ffdf91;border:1px solid #e8bb67}
+#cast .marked{filter:drop-shadow(0 0 1.1cqh #67ffb1);outline:1.1cqh solid #71ffc0;border-radius:28%}
+#questions{display:grid;gap:.45em}
+.calcLine{display:flex;align-items:center;gap:.55em;justify-content:space-between;font-size:.95em}
+.calcLine span{flex:1}
+.calcLine input{width:26%;min-width:6em;padding:.35em;border-radius:6px;border:1px solid #cfa357;background:#fff2ce;color:#321307;font:inherit}
+#bars .part{font-size:clamp(15px,1.35vw,25px);height:clamp(25px,3.8vh,44px)}
+#bars .compareLine{grid-template-columns:5em 1fr}
+#question{display:none}
+@media(max-width:700px){.calcLine{font-size:13px}.calcLine input{width:32%}#bars .compareLine{grid-template-columns:4.7em 1fr}}
 </style>
-<script defer src="https://bleja972.github.io/assets/affichage-horizontal.js?v=all-languages-20261108"></script><link rel="canonical" href="https://bleja972.github.io/en/games/solve-in-two-steps/">
-<script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-<nav id="ce1-blog-navigation" aria-label="Tous les jeux" style="position:relative;z-index:1000;display:flex;justify-content:center;padding:10px 14px;background:#173f30"><a href="https://bleja972.github.io/en/" target="_top" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:#fff6cf;color:#173f30;font:700 17px/1.3 system-ui,sans-serif;text-decoration:none;min-height:46px;box-shadow:0 2px 5px #0002">🏠 All games</a></nav>
-
-<div class="app">
-<section id="menuPage"><div class="card home-card"><div class="home-brand">WORD PROBLEMS · CE1 · TERM 1</div><h1>Solve in two steps</h1><p class="home-intro">Work step by step: find a first answer, then use it to finish.</p><div class="home-tags"><span>13 problems</span><span>Bar models</span><span>At your own pace</span></div><div class="home-layout"><div class="home-example"><h2>An example to help you</h2><p>There are 16 people on a bus. 9 get on, then 5 get off: 16 + 9 = 25, then 25 − 5 = 20.</p></div><div class="home-steps"><h2>How to play</h2><ol><li>Read the problem and look at the model.</li><li>Work it out, then write or choose your answer.</li><li>Use “Clear” if you want to enter your answer again.</li><li>Select “Check”, then move to the next problem.</li></ol></div></div><p class="home-note">Each checked answer counts once towards your score. You can clear your answer before checking. Your final summary shows your score and success percentage.</p><div class="menu"><button class="cat" data-cat="deux"><strong>Start the game</strong></button></div></div></section>
-
-<section id="gamePage" class="hidden">
-<div class="card">
-<div class="top">
-<div><div style="font-size:.85rem;color:#677788">Category</div><div id="catTitle" style="font-size:1.2rem;font-weight:800;color:var(--navy)"></div></div>
-<div class="badges"><div class="badge" id="counter"></div><div class="badge" id="atelier"></div><div class="badge" id="score">Score: 0</div></div>
-</div>
-<div class="progress"><div id="prog"></div></div>
-<div class="problem" id="problemText"></div>
-<div class="bar-wrap" id="barArea"></div>
-<div class="answer-zone" id="answerZone"></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
-<div class="actions">
-<button class="btn orange" id="checkBtn">Check</button>
-<button class="btn erase" id="clearBtn">Clear</button>
-<button class="btn green hidden" id="nextBtn">Next problem</button>
-<button class="btn navy" id="menuBtn">Game home</button>
-</div>
-</div>
-</section>
-</div>
-
-<script>
-const ALL=[{"cat": "deux", "atelier": 1, "text": "In Iris’s class, there are 11 girls and 7 boys. Today, 3 new pupils joined the class. How many pupils are in the class now?", "answer": "21", "kind": "parts", "total": "?", "parts": [["11", "girls"], ["7", "boys"], ["3", "new pupils"]]}, {"cat": "deux", "atelier": 2, "text": "Hugo bought 3 pens at 5 euros each and a comic book for 7 euros. How much did he spend?", "answer": "22", "kind": "parts", "total": "?", "parts": [["5 €", "pen 1"], ["5 €", "pen 2"], ["5 €", "pen 3"], ["7 €", "comic book"]]}, {"cat": "deux", "atelier": 3, "text": "There are 9 girls and 10 boys in a class. Today, 5 new pupils joined the class. How many pupils are in the class now?", "answer": "24", "kind": "parts", "total": "?", "parts": [["9", "girls"], ["10", "boys"], ["5", "new pupils"]]}, {"cat": "deux", "atelier": 3, "text": "At Oakwood School, there are 8 CP pupils, 12 CE1 pupils, 10 CE2 pupils, 13 CM1 pupils and 11 CM2 pupils. Today, 6 pupils are absent. How many pupils are present?", "answer": "48", "kind": "sequence", "steps": [["Total pupils", "8 + 12 + 10 + 13 + 11", "54"], ["Present", "54 − 6", "?"]]}, {"cat": "deux", "atelier": 5, "text": "Lucy has €40 in her money box. She buys a game for €25 and a book for €8. How much money does Lucy have left?", "answer": "7", "kind": "sequence", "steps": [["Spending", "25 + 8", "33 €"], ["Amount left", "40 − 33", "?"]]}, {"cat": "deux", "atelier": 5, "text": "I have 58 marbles in my bag. There are 13 green marbles and 12 red marbles. The others are yellow. How many yellow marbles do I have?", "answer": "33", "kind": "parts", "total": "58", "parts": [["13", "green"], ["12", "red"], ["?", "yellow"]]}, {"cat": "deux", "atelier": 5, "text": "Leon buys a school bag for 40 euros, a pencil sharpener for 2 euros and a ruler. He spends 50 euros altogether. How much does the ruler cost?", "answer": "8", "kind": "parts", "total": "50 €", "parts": [["40 €", "school bag"], ["2 €", "pencil sharpener"], ["?", "ruler"]]}, {"cat": "deux", "atelier": 6, "text": "There are 16 people on a bus. At the first stop, 9 people get on. At the second stop, 5 people get off. How many people are on the bus now?", "answer": "20", "kind": "sequence", "steps": [["After the first stop", "16 + 9", "25"], ["After the second stop", "25 − 5", "?"]]}, {"cat": "deux", "atelier": 6, "text": "There are 38 people on a bus. At the first stop, 13 people get off. At the second stop, 5 people get on. How many people are on the bus now?", "answer": "30", "kind": "sequence", "steps": [["After the first stop", "38 − 13", "25"], ["After the second stop", "25 + 5", "?"]]}, {"cat": "deux", "atelier": 6, "text": "Lina has 23 euros in her purse. She buys a pen for 5 euros and a pencil case for 4 euros. How much money does Lina have left?", "answer": "14", "kind": "sequence", "steps": [["Spending", "5 + 4", "9 €"], ["Amount left", "23 − 9", "?"]]}, {"cat": "deux", "atelier": 6, "text": "Theo has 32 cards. He loses 7. His sister gives him 10 cards. How many cards does he have now?", "answer": "35", "kind": "sequence", "steps": [["After the loss", "32 − 7", "25"], ["After the gift", "25 + 10", "?"]]}, {"cat": "deux", "atelier": 6, "text": "Eva is playing a board game. She is on square 51. She must move back 4 squares, then forward 6 squares. Which square will Eva land on?", "answer": "53", "kind": "sequence", "steps": [["After moving back", "51 − 4", "47"], ["After moving forward", "47 + 6", "?"]]}, {"cat": "deux", "atelier": 6, "text": "Iris has 46 boat cards and 30 vehicle cards. Her brother gives her 10 plane cards. How many cards does Iris have now?", "answer": "86", "kind": "sequence", "steps": [["Cards at the start", "46 + 30", "76"], ["After the gift", "76 + 10", "?"]]}];
-const TWO_STEP_QUESTIONS={"In Iris’s class, there are 11 girls and 7 boys. Today, 3 new pupils joined the class. How many pupils are in the class now?": ["How many pupils were in the class before the new pupils arrived?", "How many pupils are there now?"], "Hugo bought 3 pens at 5 euros each and a comic book for 7 euros. How much did he spend?": ["How much do the 3 pens cost altogether?", "How much did Hugo spend altogether, including the comic book?"], "There are 9 girls and 10 boys in a class. Today, 5 new pupils joined the class. How many pupils are in the class now?": ["How many pupils were in the class before the new pupils arrived?", "How many pupils are there now?"], "At Oakwood School, there are 8 CP pupils, 12 CE1 pupils, 10 CE2 pupils, 13 CM1 pupils and 11 CM2 pupils. Today, 6 pupils are absent. How many pupils are present?": ["How many pupils are in the school when everyone is present?", "How many pupils are present today?"], "Lucy has €40 in her money box. She buys a game for €25 and a book for €8. How much money does Lucy have left?": ["How much does Lucy spend altogether?", "How much money does she have left after her purchases?"], "I have 58 marbles in my bag. There are 13 green marbles and 12 red marbles. The others are yellow. How many yellow marbles do I have?": ["How many green and red marbles are there altogether?", "How many yellow marbles are left?"], "Leon buys a school bag for 40 euros, a pencil sharpener for 2 euros and a ruler. He spends 50 euros altogether. How much does the ruler cost?": ["How much do the school bag and pencil sharpener cost altogether?", "How much does the ruler cost?"], "There are 16 people on a bus. At the first stop, 9 people get on. At the second stop, 5 people get off. How many people are on the bus now?": ["How many people are on the bus after the first stop?", "How many people are on the bus after the second stop?"], "There are 38 people on a bus. At the first stop, 13 people get off. At the second stop, 5 people get on. How many people are on the bus now?": ["How many people remain on the bus after the first stop?", "How many people are on the bus after the second stop?"], "Lina has 23 euros in her purse. She buys a pen for 5 euros and a pencil case for 4 euros. How much money does Lina have left?": ["How much does Lina spend altogether?", "How much money does she have left after her purchases?"], "Theo has 32 cards. He loses 7. His sister gives him 10 cards. How many cards does he have now?": ["How many cards does Theo have left after losing 7?", "How many cards does he have after his sister gives him 10?"], "Eva is playing a board game. She is on square 51. She must move back 4 squares, then forward 6 squares. Which square will Eva land on?": ["Which square does Eva land on after moving back 4 squares?", "Which square does she then land on after moving forward 6 squares?"], "Iris has 46 boat cards and 30 vehicle cards. Her brother gives her 10 plane cards. How many cards does Iris have now?": ["How many cards does Iris have before her brother’s gift?", "How many cards does she have after receiving the 10 plane cards?"]};
-
-const COMPARE_QUESTIONS={
-  "Sam has 8 cat cards and 7 dog cards. Zoe has 10 boat cards and 3 dinosaur cards. Who has more cards?":[
-    "How many cards does Sam have altogether?",
-    "How many cards does Zoe have altogether?",
-    "Who has more cards?"
-  ],
-  "Hugo had 23 marbles this morning. He won 8 marbles at break time. Max had 40 marbles this morning. He lost 8 marbles at break time. Who has more marbles after break time?":[
-    "How many marbles does Hugo have after break time?",
-    "How many marbles does Max have after break time?",
-    "Who has more marbles after break time?"
-  ]
-};
-
-const TITLES={tout:"Find the whole",partie:"Find a missing part",ajouter:"Add / gain / move forward",soustraire:"Subtract / lose / move back",deux:"Two-step word problems",compare:"Compare two quantities",all:"All word problems"};
-let list=[],idx=0,score=0,answered=false;
-const menuPage=document.getElementById('menuPage'),gamePage=document.getElementById('gamePage'),barArea=document.getElementById('barArea'),problemText=document.getElementById('problemText'),answerZone=document.getElementById('answerZone'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),checkBtn=document.getElementById('checkBtn');
-function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function normalizeLabel(txt){return String(txt||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function getPartClass(label,index){
-  const t=normalizeLabel(label);
-
-  // Couleurs explicitement indiquées dans l'énoncé.
-  if(/yellow|vanilla|jaune|vanille/.test(t))return 'yellow';
-  if(/red|rouge/.test(t))return 'red';
-  if(/blue|bleu/.test(t))return 'blue';
-  if(/green|vert/.test(t))return 'green';
-  if(/chocolate|chocolat/.test(t))return 'brown';
-  if(/violet|mauve|pourpre/.test(t))return 'purple';
-  if(/orange/.test(t))return 'orangefill';
-
-  // Catégories faciles à distinguer visuellement.
-  if(/girl|fille/.test(t))return 'pink';
-  if(/boy|garcon/.test(t))return 'blue';
-  if(/cat|chat/.test(t))return 'orangefill';
-  if(/dog|chien/.test(t))return 'brown';
-  if(/boat|bateau/.test(t))return 'cyan';
-  if(/dinosaur|dinosaure/.test(t))return 'green';
-  if(/cow|vache/.test(t))return 'beige';
-  if(/horse|cheval/.test(t))return 'brown';
-  if(/sheep|mouton/.test(t))return 'gray';
-  if(/absent/.test(t))return 'red';
-  if(/present/.test(t))return 'green';
-  if(/new|nouveau/.test(t))return 'lime';
-
-  // Objets / personnes : couleurs distinctes mais stables.
-  if(/lina/.test(t))return 'pink';
-  if(/theo|timeo|thimeo/.test(t))return 'blue';
-  if(/sam|sacha/.test(t))return 'purple';
-  if(/zoe/.test(t))return 'cyan';
-  if(/school bag|cartable/.test(t))return 'blue';
-  if(/pencil sharpener|taille-crayon/.test(t))return 'orangefill';
-  if(/ruler|regle/.test(t))return 'yellow';
-  if(/pencil case|trousse/.test(t))return 'purple';
-  if(/book|comic|livre|bd|bande dessinee/.test(t))return 'green';
-
-  // Pour les autres parties, alternance douce afin de bien les distinguer.
-  const fallback=['gray','blue','green','yellow','pink'];
-  return fallback[index%fallback.length];
+<main><header><a href="https://bleja972.github.io/en/" target="_top" title="Home page">⌂ Home</a><h1>The Math Theater</h1><label for=pick>Choose a problem</label><select id=pick></select><button id=sound>Sound on</button><button id=full title="Full screen" aria-label="Full screen">⛶</button></header>
+<section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
+<div id=desk><div id=left>
+<div id=paper><div id=story></div><div id=question></div></div>
+<nav><button id=listen>▶ Listen</button><button id=again>↻ Replay</button><button id=photo aria-controls="cast">Hide scene</button><button id=toggle>Hide bar model</button><button id=hint>Hint</button></nav>
+<div id=guide hidden aria-live="polite"></div><div id=activity hidden></div><div id=questions></div><section id=bars><div id=whole></div><div class=bar id=total></div><div class=bar id=parts></div><div class=legend id=legend></div></section></div>
+<aside><div id=prompt></div><div id=reply><button id=field0></button><button id=field1></button></div><div id=pad></div><button class=gold id=verify>Check</button><div id=status role=status></div><div class=line><button id=prev>← Previous</button><button id=next>Next →</button></div></aside></div>
+<dialog id=result><h2>Take a bow!</h2><p id=score></p><button id=backTo>Back</button> <button id=continue class=gold>Next set</button></dialog></main>
+<script>const data=[{"title":"Solve in Two Steps","problems":[{"story":"In Iris’s class, there are <b>11</b> girls and <b>7</b> boys. Today, <b>3</b> new pupils joined the class.","question":"How many pupils are in the class now?","ask":"How many pupils were in the class before the new pupils arrived?","start":11,"n":[18,21],"math":["11 + 7","18 + 3"]},{"story":"Hugo bought <b>3</b> pens at <b>5</b> euros each and a comic book for <b>7</b> euros.","question":"How much did he spend?","ask":"How much do the 3 pens cost altogether?","start":5,"n":[15,22],"math":["3 × 5","15 + 7"]},{"story":"There are <b>9</b> girls and <b>10</b> boys in a class. Today, <b>5</b> new pupils joined the class.","question":"How many pupils are in the class now?","ask":"How many pupils were in the class before the new pupils arrived?","start":9,"n":[19,24],"math":["9 + 10","19 + 5"]},{"story":"At Oakwood School, there are <b>8</b> first graders, <b>12</b> second graders, <b>10</b> third graders, <b>13</b> fourth graders and <b>11</b> fifth graders. Today, <b>6</b> pupils are absent.","question":"How many pupils are present?","ask":"How many pupils are in the school when everyone is present?","start":8,"n":[54,48],"math":["8 + 12 + 10 + 13 + 11","54 − 6"]},{"story":"Lucy has €<b>40</b> in her money box. She buys a game for €<b>25</b> and a book for €<b>8</b>.","question":"How much money does Lucy have left?","ask":"How much does Lucy spend altogether?","start":40,"n":[33,7],"math":["25 + 8","40 − 33"]},{"story":"I have <b>58</b> marbles in my bag. There are <b>13</b> green marbles and <b>12</b> red marbles. The others are yellow.","question":"How many yellow marbles do I have?","ask":"How many green and red marbles are there altogether?","start":58,"n":[25,33],"math":["13 + 12","58 − 25"]},{"story":"Leon buys a school bag for <b>40</b> euros, a pencil sharpener for <b>2</b> euros and a ruler. He spends <b>50</b> euros altogether.","question":"How much does the ruler cost?","ask":"How much do the school bag and pencil sharpener cost altogether?","start":50,"n":[42,8],"math":["40 + 2","50 − 42"]},{"story":"There are <b>16</b> people on a bus. At the first stop, <b>9</b> people get on. At the second stop, <b>5</b> people get off.","question":"How many people are on the bus now?","ask":"How many people are on the bus after the first stop?","start":16,"n":[25,20],"math":["16 + 9","25 − 5"]},{"story":"There are <b>38</b> people on a bus. At the first stop, <b>13</b> people get off. At the second stop, <b>5</b> people get on.","question":"How many people are on the bus now?","ask":"How many people remain on the bus after the first stop?","start":38,"n":[25,30],"math":["38 − 13","25 + 5"]},{"story":"Lina has <b>23</b> euros in her purse. She buys a pen for <b>5</b> euros and a pencil case for <b>4</b> euros.","question":"How much money does Lina have left?","ask":"How much does Lina spend altogether?","start":23,"n":[9,14],"math":["5 + 4","23 − 9"]},{"story":"Theo has <b>32</b> cards. He loses <b>7</b>. His sister gives him <b>10</b> cards.","question":"How many cards does he have now?","ask":"How many cards does Theo have left after losing 7?","start":32,"n":[25,35],"math":["32 − 7","25 + 10"]},{"story":"Eva is playing a board game. She is on square <b>51</b>. She must move back <b>4</b> squares, then forward <b>6</b> squares.","question":"Which square will Eva land on?","ask":"Which square does Eva land on after moving back 4 squares?","start":51,"n":[47,53],"math":["51 − 4","47 + 6"]},{"story":"Iris has <b>46</b> boat cards and <b>30</b> vehicle cards. Her brother gives her <b>10</b> plane cards.","question":"How many cards does Iris have now?","ask":"How many cards does Iris have before her brother’s gift?","start":46,"n":[76,86],"math":["46 + 30","76 + 10"]}]}]
+const ui=["Solve in Two Steps","Step","Optional calculation","Enter both answers.","Check your work on step ","Find the first answer, then use it in the second step.","A group of ten","Your results","Answers"]
+const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
+const clap=new Audio('/jeux/problemes-cp-periode-2/applause.mp3'),curtain=new Audio('/jeux/problemes-cp-periode-2/curtain.mp3')
+clap.volume=.48;curtain.volume=.4
+let idx=0,p,kind,typed='',mute=false,timer,entryTimer,shown=true
+function play(a){if(mute)return;a.currentTime=0;a.play().catch(()=>{})}
+const plain=s=>s.replace(/<[^>]*>/g,'')
+data.forEach((g,j)=>{
+ const o=document.createElement('optgroup');o.label=g.title
+ g.problems.forEach((q,k)=>{let i=j*3+k;o.append(new Option((i+1)+' · '+plain(q.story).split(/[.。]/)[0],i))})
+ $('pick').append(o)
+})
+const colors={red:'#c3291b',yellow:'#f4c51f',pink:'#ae3568',mint:'#097462',orange:'#ce590d',blue:'#176499',green:'#107358',white:'#faf5e7',black:'#222126'}
+function bar(x,c,width){let u=x.unknown&&!solved.has(idx);return '<div class="part '+c+(u?' unknown':'')+'" style="--color:'+colors[c]+';width:'+width+'%">'+(u?'?':x.n)+'</div>'}
+const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image();img.src='/jeux/problemes-cp-periode-2/'+name+'.webp';return img})
+function unitArt(label,color){
+ let body=''
+ if(label==='euro')body='<circle cx="16" cy="16" r="15" fill="#ca8b21"/><circle cx="16" cy="16" r="11.5" fill="#fff3c1" stroke="#925c0b"/><text x="16" y="21" font-size="14" font-weight="bold" text-anchor="middle" fill="#613905">1€</text>'
+ else if(['élèves','filles','garçons'].includes(label))body='<path d="M2 30Q2 16 16 16T30 30Z" fill="'+color+'"/><circle cx="16" cy="10" r="9" fill="#eab484"/><path d="M7 11Q5 0 16 0T25 11L17 5Z" fill="#553827"/><path d="M13 11h1m4 0h1" stroke="#332818" stroke-width="2"/>'
+ else if(label==='animaux')body='<g fill="'+color+'"><ellipse cx="16" cy="21" rx="11" ry="9"/><circle cx="5" cy="11" r="4"/><circle cx="14" cy="6" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="28" cy="17" r="3"/></g>'
+ else if(['vaches','chevaux','moutons'].includes(label)){
+ const cow=label==='vaches',horse=label==='chevaux'
+ body='<path fill="#72432b" d="M12 12Q0 14 1 3L12 6M20 12Q32 14 31 3L20 6"/><ellipse cx="16" cy="16" rx="'+(horse?9:13)+'" ry="14" fill="'+(horse?'#ae622a':cow?'#fff':'#665147')+'" stroke="#513830"/>'+(cow?'<circle cx="10" cy="11" r="6" fill="#382d29"/>':horse?'<path d="M9 10L11 1H23L17 8L14 17Z" fill="#50280f"/>':'<g fill="white" stroke="#c3b4a1"><circle cx="8" cy="7" r="6"/><circle cx="24" cy="7" r="6"/><circle cx="16" cy="6" r="6"/></g>')+'<ellipse cx="16" cy="23" rx="9" ry="6" fill="#f2bc9e"/><g fill="#241b17" stroke="white"><circle cx="11" cy="14" r="2"/><circle cx="21" cy="14" r="2"/></g><path stroke="#633829" stroke-width="2" d="M12 23h2m4 0h2"/>'
+ }else body='<circle cx="16" cy="16" r="15" fill="'+color+'"/><path d="M3 19Q20 29 28 8Q31 25 17 29Q6 29 3 19" fill="#0003"/><ellipse cx="11" cy="9" rx="6" ry="4" fill="#ffffffbc" transform="rotate(-30 11 9)"/>'
+ return '<svg aria-hidden="true" viewBox="0 0 32 32">'+body+'</svg>'
 }
-function orderParts(parts){
-  const copy=[...parts];
-
-  // Pour les poches : gauche toujours à gauche, droite toujours à droite.
-  if(copy.some(p=>normalizeLabel(p[1]).includes("left pocket")) &&
-     copy.some(p=>normalizeLabel(p[1]).includes("right pocket"))){
-    copy.sort((a,b)=>{
-      const A=normalizeLabel(a[1]),B=normalizeLabel(b[1]);
-      if(A.includes("left pocket"))return -1;
-      if(B.includes("left pocket"))return 1;
-      if(A.includes("right pocket"))return 1;
-      if(B.includes("right pocket"))return -1;
-      return 0;
-    });
-  }
-  return copy;
+let audio,run=0
+function soundReady(){
+ if(mute)return
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
 }
-function numberValue(v){
-  const m=String(v).replace(',','.').match(/\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : null;
+function impact(j){
+ if(!audio||mute||still||reading||document.hidden)return
+ const t=audio.currentTime,coin=[1,4,6,9].includes(idx),soft=idx!==5
+ const f=(coin?1280:soft?(idx<2?290:idx===2?415:180):680)*(1+.035*(j%4))
+ for(const factor of [1,coin?2.36:1.59]){
+ const o=audio.createOscillator(),g=audio.createGain()
+ o.frequency.setValueAtTime(f*factor,t);o.frequency.exponentialRampToValueAtTime(f*factor*(coin?.99:soft?.43:.77),t+.065)
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((factor===1?1:.32)*(soft?.085:.034),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+(coin?.27:soft?.11:.079))
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.3)
+ }
 }
-function proportionalParts(total,parts){
-  const vals=parts.map(p=>numberValue(p[0]));
-  const totalNum=numberValue(total);
-
-  // Si une seule partie est inconnue et que le tout est connu, on la déduit.
-  const unknowns=vals.map((v,i)=>v===null?i:-1).filter(i=>i>=0);
-  if(totalNum!==null && unknowns.length===1){
-    const known=vals.reduce((s,v)=>s+(v||0),0);
-    vals[unknowns[0]]=Math.max(0,totalNum-known);
-  }
-
-  // Si le tout est inconnu, la somme des parties connues sert de référence.
-  let reference=totalNum;
-  if(reference===null){
-    const sum=vals.reduce((s,v)=>s+(v||0),0);
-    if(sum>0) reference=sum;
-  }
-
-  // Sécurité : si les données ne permettent pas un calcul, on revient à des parts égales.
-  if(!reference || vals.some(v=>v===null)){
-    return parts.map(()=>100/parts.length);
-  }
-
-  return vals.map(v=>(v/reference)*100);
+function card(t){
+ const pic=[
+ '<path fill="#ef982d" d="M7 32L6 8L19 15H29L42 8L41 32Q24 51 7 32"/><path fill="#fff5ce" d="M12 30Q24 23 36 30Q25 47 12 30"/><path d="M15 23h3m12 0h3m-11 7h4" stroke="#382117" stroke-width="4" stroke-linecap="round"/>',
+ '<rect x="9" y="12" width="30" height="30" rx="14" fill="#ffeacb"/><path fill="#754124" d="M18 11Q1 8 4 35Q13 40 18 11M30 11Q47 8 44 35Q35 40 30 11"/><path d="M16 24h2m12 0h2m-11 7h6" stroke="#24171a" stroke-width="4" stroke-linecap="round"/><path d="M24 35v4" stroke="#ed5161" stroke-width="5"/>',
+ '<path fill="#165493" d="M5 31H44L36 42H13Z"/><path d="M23 5L7 28H23Z" fill="#fb4632"/><path d="M26 10L41 28H26Z" fill="white"/><path stroke="#105d76" stroke-width="2" d="M24 4V32"/>',
+ '<path fill="#23865a" d="M4 20Q11 30 20 23L26 10Q30 4 41 10L45 20H34V34H31V43H25V36H18V43H12V33Z"/><circle cx="35" cy="13" r="2"/><path fill="#ec7b24" d="M11 24L12 17L18 23L19 14L23 19Z"/>'
+ ][t]
+ return '<svg viewBox="0 0 48 52"><rect x="1" y="1" width="46" height="50" rx="6" fill="'+['#ffefab','#ffd4b1','#86defe','#d2f5ac'][t]+'" stroke="#fff9df" stroke-width="2"/>'+pic+'</svg>'
 }
-function partsBar(total,parts){
-  const ordered=orderParts(parts);
-  const widths=proportionalParts(total,ordered);
-  return `The whole${esc(total)}</div>
-    <div class="parts">${ordered.map((p,i)=>`<div class="part ${getPartClass(p[1],i)}" style="width:${widths[i].toFixed(2)}%"><div class="val">${esc(p[0])}</div><div class="lab">${esc(p[1])}</div></div>`).join('')}</div>
-  </div>`;
+async function dress(){
+ const id=++run,c=$('cast'),reveal=tried.has(idx),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const bus=idx===7||idx===8,coins=[1,4,6,9].includes(idx),take=[4,5,6,9].includes(idx),combine=[0,1,2,3,12].includes(idx)
+ $('back').style.backgroundImage='url("'+sets[kind].src+'")'
+ c.replaceChildren()
+ const base=combine?p.n[0]:p.start
+ const max=Math.max(base,...p.n),cols=max>40?20:10,rows=Math.ceil(max/cols),dy=74/rows
+ let count=base,units=[],rings=[],pawn
+ function put(cls,style,html=''){const e=document.createElement('div');e.className=cls;e.style.cssText=style;e.innerHTML=html;c.append(e);return e}
+ function art(i,k){
+ if(coins)return unitArt('euro','#fc8')
+ if(idx===5)return '<span class="orb" style="--tone:'+'#5399c1'+'"></span>'
+ if(idx===10)return card(i>=25?2:i%2)
+ if(idx===12){
+ if(!k)return card(2)
+ return '<svg viewBox="0 0 42 46"><rect x="1" y="1" width="40" height="44" rx="4" fill="'+(k===1?'#ffe9b6':'#b2eeff')+'" stroke="white" stroke-width="2"/>'+(k===1?'<path fill="#d83821" d="M3 19L10 17L15 9H29L35 18L40 21V32H3Z"/><path fill="#d2f3ff" d="M13 18L17 11H27L31 18Z"/><circle cx="11" cy="33" r="5"/><circle cx="32" cy="33" r="5"/>':'<path fill="#106ab0" d="M19 3H23L25 17L40 26V31L24 25V35L30 40V43L21 41L12 43V40L18 35V25L2 31V26L17 17Z"/>')+'</svg>'
+ }
+ return unitArt('élèves',['#1576bf','#11986c','#ff851c','#9e47aa','#d44352'][k])
+ }
+ function group(i){
+ if(take){if(i<p.n[1])return 0;return i<p.n[1]+[0,0,0,0,25,13,40,0,0,5][idx]?1:2}
+ if(idx===3)return [8,20,30,43,54].findIndex(x=>i<x)
+ if(idx===1)return Math.min(3,Math.floor(i/5))
+ if(combine)return i<p.start?0:i<base?1:2
+ return i<Math.min(p.start,p.n[0])?0:2
+ }
+ function add(i){
+ const k=group(i),x=bus?11.7+Math.floor(i/10)*14.75+i%2*4.6:(cols===20?25.55+48.3*Math.floor(i%20/10):50)+(i%10-4.5)*(cols===20?4.49:9.25)
+ const y=bus?32+Math.floor(i%10/2)*10:22+(Math.floor(i/cols)+.5)*dy
+ const u=put('unit','left:'+x+'%;top:'+y+'%;width:'+(bus?'min(4.4cqw,9.9cqh)':'min('+83/cols+'cqw,'+61/rows+'cqh)'),art(i,k))
+ units.push(u);return u
+ }
+ function ring(n){
+ const g=n/10-1,w=bus?13.65:cols===20?46.5:95,h=bus?50.6:68/rows
+ const x=bus?7.2+g*14.75:cols===20?2.3+48.3*(g%2):2.5
+ const y=bus?26.7:22+Math.floor(g/(cols===20?2:1))*dy+3/rows
+ const e=put('tenGroup','left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%','<svg aria-hidden="true"><rect width="100%" height="100%" rx="2.8cqh" ry="2.8cqh" pathLength="1"/></svg>')
+ e.setAttribute('role','img');e.ariaLabel=ui[6];rings.push(e)
+ }
+ const wait=ms=>new Promise(r=>setTimeout(r,ms))
+ if(still){bars(solved.has(idx)?2:0);return}
+ if(bus){put('busBody','');put('wheel','left:14%');put('wheel','right:14%')}
+ if(idx===11){
+ for(let n=45;n<=55;n++)put('tile'+(n===51?' passed':''),'left:'+(2+(n-45)*8.8)+'%',n)
+  pawn=put('pawn','left:54.8%','<svg viewBox="0 0 60 92" width="100%" height="100%"><defs><linearGradient id="red"><stop stop-color="#891407"/><stop offset=".36" stop-color="#ff6652"/><stop offset=".65" stop-color="#d11a08"/><stop offset="1" stop-color="#770900"/></linearGradient></defs><path fill="url(#red)" stroke="#791c0c" d="M19 32Q22 58 4 76Q-5 91 30 91T56 76Q38 58 41 32Z"/><circle cx="30" cy="21" r="20" fill="url(#red)"/><ellipse cx="22" cy="12" rx="6" ry="4" fill="white" opacity=".8"/></svg>')
+ }else for(let i=0;i<base;i++){add(i);if(i%10===9)ring(i+1)}
+ const title=put('stepTitle','',reveal?stepName(0):ui[0])
+ if(!reveal)return
+ bars(0)
+ for(let phase=0;phase<2;phase++){
+ if(id!==run)return
+ title.textContent=stepName(phase)
+ if(!reduced)await wait(330)
+ if(id!==run)return
+ const target=p.n[phase]
+ if(phase===0&&(take||combine)){
+ const begin=take?p.n[1]:0
+ for(let j=0;j<target;j++){
+ if(id!==run)return
+ const u=units[begin+j]
+ if(idx===5)u.firstChild.style.setProperty('--tone',j<13?'#18c976':'#fc4038')
+ if(coins)u.firstChild.style.filter='hue-rotate('+((group(begin+j)+1)*48)+'deg)'
+ u.classList.add('marked')
+ if(!reduced){impact(j);await wait(Math.min(270,5800/target))}
+ }
+ }else{
+ const duration=Math.min(490,7400/Math.abs(target-count))
+ while(count!==target){
+ if(id!==run)return
+ const plus=target>count
+ if(idx===11){
+ const dx=plus?1:-1
+ if(!reduced)await pawn.animate([{transform:'none'},{transform:'translate('+dx*56+'%,-36%)'},{transform:'translateX('+dx*112.82+'%)'}],{duration,easing:'ease-in-out'}).finished
+ if(id!==run)return
+ count+=dx;pawn.style.left=(2+(count-45)*8.8)+'%';c.children[count-45].classList.add('passed')
+ }else{
+ if(!plus&&count%10===0)rings.pop().remove()
+ const u=plus?add(count):units.pop()
+ if(!reduced){
+ const frames=[{opacity:0,transform:bus?'translate('+(88-parseFloat(u.style.left))+'cqw,30cqh)':'translateY(-46cqh) rotate(45deg)'},{opacity:1,transform:'none'}]
+ await u.animate(plus?frames:frames.reverse(),{duration,easing:'ease-in-out'}).finished
+ }
+ if(id!==run)return
+ if(!plus)u.remove()
+ count+=plus?1:-1
+ if(plus&&count%10===0)ring(count)
+ }
+ if(!reduced)impact(count)
+ }
+ }
+ if(id!==run)return
+ title.textContent=stepName(phase)+'   ·   '+p.math[phase]+' = '+target
+ bars(phase+1)
+ if(!phase&&!reduced)await wait(1550)
+ if(id!==run)return
+ if(idx===5&&phase===1)units.forEach(u=>u.firstChild.style.setProperty('--tone','#ffd51a'))
+ if(!take)units.forEach(u=>u.classList.remove('marked'))
+ }
+ if(solved.has(idx)&&!reading)play(clap)
 }
-
-function numericValue(v){
-  const m=String(v).replace(',','.').match(/\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : 0;
+let transition=0
+function scene(first=false){
+ run++;const id=++transition
+ clearTimeout(timer);clearTimeout(entryTimer);if(still){$('opening').classList.remove('closed');dress();return};$('opening').classList.add('closed')
+ if(!first&&!reading)play(curtain)
+ timer=setTimeout(async()=>{await sets[kind].decode().catch(()=>{});if(id!==transition)return;dress();requestAnimationFrame(()=>{if(id===transition)$('opening').classList.remove('closed')})},first?110:340)
 }
-function transformWord(p,plus){const t=p.text.toLowerCase();if(plus){if(t.includes('win'))return 'wins';if(t.includes('forward'))return 'moves forward';if(t.includes('get on'))return 'get on';if(t.includes('join'))return 'join';if(t.includes('give'))return 'receives';return 'added'}if(t.includes('los'))return 'loses';if(t.includes('back'))return 'moves back';if(t.includes('sold'))return 'sells';if(t.includes('buy'))return 'spends';if(t.includes('get off'))return 'get off';return 'removed'}function renderTransformation(p,plus){
-  const start=numericValue(p.start);
-  const change=numericValue(p.change);
-  const finalVal=plus ? start+change : Math.max(0,start-change);
+function show(i,first=false){
+ if(i<0||i>=all.length)return
+ stopVoice();clap.pause();idx=i;p=all[i];nums=solved.has(i)?p.n.map(String):['',''];active=0;questions()
+ kind=[7,8,9,10].includes(i)?2:[5,11,12].includes(i)?3:1
 
-  // Une seule échelle pour les trois lignes :
-  // une même valeur numérique = une même longueur de barre.
-  const scaleMax=Math.max(start, finalVal, 1);
-  const pct=v=>Math.max(0,Math.min(100,(v/scaleMax)*100));
-
-  if(plus){
-    const startPct=pct(start);
-    const changePct=pct(change);
-    const finalPct=pct(finalVal);
-
-    return `<div class="transform-model">
-      <div class="transform-row">
-        <div class="transform-label">Situation initiale</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-        </div>
-      </div>
-
-      <div class="transform-arrow">↓</div>
-
-      <div class="transform-row">
-        <div class="transform-label">Transformation</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-          <div class="transform-segment transform-added" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
-        </div>
-      </div>
-      <div class="transform-word">${esc(transformWord(p,true))} ${esc(p.change)}</div>
-
-      <div class="transform-arrow">↓</div>
-
-      <div class="transform-row">
-        <div class="transform-label">Final amount</div>
-        <div class="transform-track">
-          <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  const startPct=pct(start);
-  const finalPct=pct(finalVal);
-  const changePct=pct(change);
-
-  return `<div class="transform-model">
-    <div class="transform-row">
-      <div class="transform-label">Situation initiale</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-initial" style="width:${startPct.toFixed(2)}%">${esc(p.start)}</div>
-      </div>
-    </div>
-
-    <div class="transform-arrow">↓</div>
-
-    <div class="transform-row">
-      <div class="transform-label">Transformation</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-initial" style="width:${finalPct.toFixed(2)}%">?</div>
-        <div class="transform-segment transform-removed" style="width:${changePct.toFixed(2)}%">${esc(p.change)}</div>
-      </div>
-    </div>
-    <div class="transform-word">${esc(transformWord(p,false))} ${esc(p.change)}</div>
-
-    <div class="transform-arrow">↓</div>
-
-    <div class="transform-row">
-      <div class="transform-label">Final amount</div>
-      <div class="transform-track">
-        <div class="transform-segment transform-final" style="width:${finalPct.toFixed(2)}%">?</div>
-      </div>
-    </div>
-  </div>`;
+ $('story').innerHTML=p.story;$('question').textContent=p.question;$('pick').value=i
+ $('plaque').textContent='Grades 1–2　✦　Solve in Two Steps　·　'+(i+1)+'/13'
+ $('prev').disabled=!i;$('next').textContent=i===12?'My score':'Next →'
+ $('status').textContent=solved.has(i)?'Well done! That’s right.':'Problem '+(i+1)+' of 13'
+ update();bars();scene(first)
 }
-
-
-function twoStepQuestions(p){
-  return TWO_STEP_QUESTIONS[p.text] || [
-    "What do you need to calculate first?",
-    "What do you need to calculate next?"
-  ];
+let nums=['',''],active=0,choice=-1
+const drafts={}
+function stepName(i){return ui[1]+(document.documentElement.lang==='zh'?(i+1)+'步':' '+(i+1))}
+function bars(progress=solved.has(idx)?2:0){
+ $('bars').innerHTML=p.math.map((formula,i)=>{
+ const values=formula.split(/ [−+×] /).map(Number)
+ const minus=formula.includes('−')
+ const parts=minus?[p.n[i],values[1]]:formula.includes('×')?[5,5,5]:values
+ const sum=parts.reduce((a,b)=>a+b,0)
+ const known=progress>i,hidden=i===1&&progress===0
+ const pieces=parts.map((n,j)=>'<div class="part" style="--color:'+['#176499','#107358','#983d18','#833888','#ad345c'][j]+';width:'+n*100/sum+'%">'+(minus&&!j&&!known||hidden&&((minus&&j&&takeSecond())||(!minus&&!j))?'?':n)+'</div>').join('')
+ const expr=hidden?formula.replace(String(p.n[0]),'?'):formula
+ return '<div class="compareLine"><span>'+stepName(i)+'</span><div class="bar" title="'+expr+'">'+pieces+'</div></div>'
+ }).join('')
+ function takeSecond(){return [4,5,6,9].includes(idx)}
 }
-function renderTwoStepQuestions(p){
-  const qs=twoStepQuestions(p);
-  return `<div class="seq">
-    ${qs.map((q,i)=>`<div class="step-propose ${i===0?'neutral':'plus'}">
-      <div class="inter-question">${esc(q)}Calculation ${i+1} :</label>
-        <input type="text" placeholder="Write your calculation" aria-label="Calculation ${i+1}">
-      </div>
-    </div>`).join('')}
-  </div>`;
+function questions(){
+ $('questions').innerHTML=[p.ask,p.question].map((q,i)=>'<div class="calcLine"><span><b>'+stepName(i)+' · </b>'+q+'</span><input maxlength="50" autocomplete="off" placeholder="'+ui[2]+'" aria-label="'+stepName(i)+' · '+ui[2]+'"></div>').join('')
+ drafts[idx]??=['','']
+ $('questions').querySelectorAll('input').forEach((input,i)=>{input.value=drafts[idx][i];input.oninput=()=>drafts[idx][i]=input.value})
 }
+function update(){
+ const done=solved.has(idx)
+ $('prompt').textContent=ui[8]
+ for(let i=0;i<2;i++){
+ const field=$('field'+i)
+ field.innerHTML=stepName(i)+'<b>'+(nums[i]||'?')+'</b>'
+ field.disabled=done
+ field.setAttribute('aria-pressed',String(i===active&&!done))
+ field.onclick=()=>{active=i;update()}
+ }
+ $('verify').disabled=done
+ for(let b of $('pad').children)b.disabled=done
+}
+function enter(v){
+ if(solved.has(idx))return
+ const t=nums[active]
+ nums[active]=v==='⌫'?t.slice(0,-1):v==='C'?'':t.length<2?String(Number(t+v)):v
+ if(active===0&&nums[0].length===2&&!nums[1])active=1
+ $('status').textContent='';update()
+}
+for(let v of '123456789C0⌫'){
+ let b=document.createElement('button');b.textContent=v;b.onclick=()=>enter(v)
+ if(v==='C')b.ariaLabel='Clear all';if(v==='⌫')b.ariaLabel='Delete last digit'
+ $('pad').append(b)
+}
+function verify(){
+ if(solved.has(idx))return
+ if(nums.includes('')){$('status').textContent=ui[3];active=nums[0]?1:0;update();return}
+ tried.add(idx)
+ soundReady();stopVoice();if(!still&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})
+ const bad=nums.findIndex((v,i)=>+v!==p.n[i])
+ if(bad!==-1){
+ active=bad;nums[bad]=''
+ update();dress();$('status').textContent=ui[4]+(bad+1)+(document.documentElement.lang==='zh'?'步。':'.');return
+ }
+ solved.add(idx);$('status').textContent='Well done! That’s right.';update();bars()
+ dress();if(still)play(clap);$('pick').options[idx].textContent='✓ '+$('pick').options[idx].textContent
+ if(!still)$('field1').animate([{scale:1},{scale:1.16},{scale:1}],{duration:550})
+}
+$('verify').onclick=verify
+$('pick').onchange=e=>{show(+e.target.value);e.target.blur()}
+$('prev').onclick=()=>show(idx-1)
+$('next').onclick=()=>{
+ if(idx!==12)return show(idx+1)
+ let g=all.map((_,k)=>k),n=g.filter(x=>solved.has(x)).length
+ $('result').querySelector('h2').textContent=n===g.length?'Take a bow!':'Your score'
+ $('score').textContent=n+' out of 13 correct'
+ $('continue').textContent='Start over'
+ $('result').showModal()
+}
+$('backTo').onclick=()=>$('result').close()
+$('continue').onclick=()=>{$('result').close();solved.clear();tried.clear();for(const key in drafts)delete drafts[key];for(let x of $('pick').options)x.textContent=x.textContent.replace('✓ ','');show(0)}
+$('again').onclick=()=>scene()
+$('toggle').onclick=()=>{shown=!shown;$('bars').hidden=!shown;$('toggle').textContent=shown?'Hide bar model':'Show bar model'}
+$('hint').onclick=()=>{
+ if(!shown)$('toggle').click()
+ $('status').textContent=ui[5]
+}
+$('sound').onclick=()=>{mute=!mute;$('sound').textContent=mute?'Sound off':'Sound on';if(mute){audio?.suspend().catch(()=>{});clap.pause();curtain.pause();stopVoice()}else soundReady()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})
+let reading=false
+function stopVoice(){if(reading)window.speechSynthesis?.cancel();reading=false;$('listen').textContent='▶ Listen'}
+$('listen').onclick=()=>{
+ if(reading)return stopVoice()
+ if(!window.speechSynthesis){$('status').textContent='Read-aloud is unavailable.';return}
+ if(mute)$('sound').click()
+ const u=new SpeechSynthesisUtterance(plain(p.story)+' '+p.ask+' '+p.question);u.lang='en-US';u.rate=.88
+ reading=true;$('listen').textContent='■ Stop';u.onend=u.onerror=()=>{reading=false;$('listen').textContent='▶ Listen'};speechSynthesis.speak(u)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()})
+document.onkeydown=e=>{
+ if(e.target.tagName==='INPUT'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}
+ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||$('result').open||e.ctrlKey||e.altKey||e.metaKey)return
+ let v=/^\d$/.test(e.key)?e.key:/^(Digit|Numpad)\d$/.test(e.code)?e.code.slice(-1):''
+ if(v||e.key==='Backspace'||e.key==='Delete'){e.preventDefault();enter(v||'⌫')}
+ if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!solved.has(idx)){e.preventDefault();verify()}
+}
+let still=false
+const keyScene='theatre-steps-en-scene'
+function setScene(hide){
+ still=hide
+ document.querySelector('main').classList.toggle('still',hide)
+ $('cast').hidden=hide;$('again').disabled=hide
+ $('photo').textContent=hide?'Show scene':'Hide scene'
+ $('photo').setAttribute('aria-expanded',String(!hide))
+ if(hide){curtain.pause();clap.pause();$('field1').getAnimations().forEach(a=>a.cancel())}
+}
+try{setScene(localStorage.getItem(keyScene)==='off')}catch{setScene(false)}
+$('photo').onclick=()=>{
+ setScene(!still);scene(true)
+ try{localStorage.setItem(keyScene,still?'off':'on')}catch{}
+}
+const requested=Number(new URLSearchParams(location.search).get('probleme'))
+show(Number.isInteger(requested)&&requested>=1&&requested<=all.length?requested-1:0,true)
 
+</script></html>
 
-function renderCompareQuestions(p){
-  const qs=COMPARE_QUESTIONS[p.text] || [
-    "What is the first quantity to compare?",
-    "What is the second quantity to compare?",
-    "Which is greater?"
-  ];
-  return `<div class="compare-questions">
-    ${qs.map((q,i)=>`<div class="compare-question">
-      <strong>${esc(q)}</strong>
-      <input id="compareAnswer${idx}_${i}" type="text" inputmode="${i<2?'numeric':'text'}"
-             placeholder="${i<2?"Write your answer":"Write the name"}"
-             aria-label="${esc(q)}" autocomplete="off">
-    </div>`).join('')}
-  </div>`;
-}
-
-function renderBar(p){
-if(p.cat==='deux'){
-  let visual='';
-  if(p.kind==='parts') visual=`<div class="two-step-visual">${partsBar(p.total,p.parts)}</div>`;
-  return `<div style="display:grid;gap:18px;width:100%">${visual}${renderTwoStepQuestions(p)}</div>`;
-}
-if(p.kind==='parts')return partsBar(p.total,p.parts);
-if(p.kind==='changePlus')return renderTransformation(p,true);
-if(p.kind==='changeMinus')return renderTransformation(p,false);
-if(p.kind==='sequence')return renderTwoStepQuestions(p);
-if(p.kind==='compare')return `<div class="compare-wide"><div class="compare-grid">${p.bars.map(b=>`<div class="compare-row"><div class="compare-name">${esc(b[0])}</div>${partsBar('?',b[1])}</div>`).join('')}</div>${renderCompareQuestions(p)}</div>`;
-if(p.kind==='compareSeq')return `<div class="compare-wide"><div class="compare-grid">${p.bars.map(b=>{const cls=String(b[1]).includes('−')?'minus':'plus';return `<div class="step ${cls}" style="width:100%"><strong>${esc(b[0])}</strong><div class="calc"></div><div class="res"></div></div>`}).join('')}</div>${renderCompareQuestions(p)}</div>`;
-if(p.kind==='target')return `Target${esc(p.target)} points</div><div class="cards">${p.cards.map(c=>`<span class="mini-card">${esc(c)}</span>`).join('')}</div></div>`;
-return '';
-}
-
-function compactCalc(s){
-  return String(s)
-    .toLowerCase()
-    .replace(/€/g,'')
-    .replace(/\s+/g,'')
-    .replace(/×/g,'*')
-    .replace(/,/g,'.');
-}
-function isValidFinalAnswer(p,got){
-  const raw=compactCalc(got);
-
-  if(p.text==="Hugo bought 3 pens at 5 euros each and a comic book for 7 euros. How much did he spend?"){
-    const accepted=[
-      "22",
-      "15+7",
-      "15+7=22",
-      "5+5+5+7",
-      "5+5+5+7=22",
-      "3*5+7",
-      "3*5+7=22"
-    ];
-    return accepted.includes(raw);
-  }
-
-  return normalize(got)===normalize(p.answer);
-}
-
-function normalize(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/€/g,'').trim()}
-function renderAnswer(p){
-if(p.choices){answerZone.innerHTML=p.choices.map(c=>`<button class="btn navy choice" data-value="${esc(c)}">${esc(c)}</button>`).join('');document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>{x.classList.remove('green');x.dataset.selected=''});b.classList.add('green');b.dataset.selected='1'}));}
-else{const ph=p.kind==='target'?"e.g. 10 + 7 + 4":(p.cat==='deux'?"Answer or calculation":"Write your answer");answerZone.innerHTML=`<input id="answer" class="answer" autocomplete="off" inputmode="${(p.kind==='target'||p.cat==='deux')?'text':'numeric'}" placeholder="${ph}">`;}
-}
-function currentAnswer(){const p=list[idx];if(p.choices){const b=document.querySelector('.choice[data-selected="1"]');return b?b.dataset.value:''}const a=document.getElementById('answer');return a?a.value:''}
-function render(){answered=false;document.getElementById('clearBtn').disabled=false;checkBtn.disabled=false;feedback.textContent='';nextBtn.classList.add('hidden');checkBtn.classList.remove('hidden');const p=list[idx];document.getElementById('counter').textContent=`Problem ${idx+1} / ${list.length}`;document.getElementById('atelier').textContent=`Workshop ${p.atelier}`;document.getElementById('score').textContent=`Score: ${score} / ${list.length}`;document.getElementById('prog').style.width=`${(idx/list.length)*100}%`;problemText.textContent=p.text;barArea.innerHTML=renderBar(p);renderAnswer(p);
-document.querySelectorAll('.compare-question input').forEach(inp=>{
-  inp.addEventListener('click',e=>e.stopPropagation());
-  inp.addEventListener('mousedown',e=>e.stopPropagation());
-  inp.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
-});
-}
-function check(){if(answered)return;const p=list[idx],got=currentAnswer();if(!got){feedback.innerHTML="Write or choose an answer.";return}let ok=isValidFinalAnswer(p,got);answered=true;document.getElementById('clearBtn').disabled=true;document.querySelectorAll('#gamePage input, .choice').forEach(el=>el.disabled=true);if(ok){score++;feedback.innerHTML="<span class=\"ok\">Well done! Correct answer.</span>"}else{feedback.innerHTML=`Expected answer: ${esc(p.answer)}.</span>`}document.getElementById('score').textContent=`Score: ${score} / ${list.length}`;checkBtn.disabled=true;nextBtn.classList.remove('hidden')}
-function start(cat){list=cat==='all'?[...ALL]:ALL.filter(p=>p.cat===cat);idx=0;score=0;document.getElementById('catTitle').textContent=TITLES[cat];menuPage.classList.add('hidden');gamePage.classList.remove('hidden');render()}
-document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>start(b.dataset.cat)));
-checkBtn.addEventListener('click',check);
-document.getElementById('clearBtn').addEventListener('click',()=>{
- if(answered)return;
- document.querySelectorAll('#gamePage input').forEach(el=>{el.value=''});
- document.querySelectorAll('.choice').forEach(el=>{el.classList.remove('green');el.dataset.selected=''});
- feedback.textContent='';
- const first=document.querySelector('#gamePage input, .choice');if(first)first.focus();
-});
-nextBtn.addEventListener('click',()=>{if(idx<list.length-1){idx++;render()}else{document.getElementById('prog').style.width='100%';feedback.innerHTML=`Game finished: ${score} / ${list.length} — ${Math.round(score/list.length*1000)/10}% success.`;nextBtn.classList.add('hidden')}});
-document.getElementById('menuBtn').addEventListener('click',()=>{gamePage.classList.add('hidden');menuPage.classList.remove('hidden')});
-</script>
-</body>
-</html>
 
 
