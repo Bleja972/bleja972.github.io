@@ -227,10 +227,10 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
 @keyframes line10{from{left:var(--x);top:var(--y);width:min(9.8cqw,39cqh)}to{left:var(--line);top:82%;width:min(5.45cqw,25cqh)}}
 @keyframes pack10{from{left:var(--line);top:82%;width:min(5.45cqw,25cqh);transform:rotate(-80deg)}55%{transform:scale(1.1);z-index:3}}
 .ali11 .cookie10{width:min(6.3cqw,21cqh)}
-.ali11 .tin10{width:14%;height:92%;top:50%;border-width:1cqh;border-radius:3cqh}
+.ali11 .tin10{width:13.6%;height:80%;top:50%;border-width:1cqh;border-radius:3cqh}
 .ali11 .tin10:nth-child(4){background:#753477}.ali11 .tin10:nth-child(5){background:#8c4817}
 .ali11 .left10{top:12%;left:88%}
-.sort11 .cookie10{--waitSize:min(6cqw,16.9cqh);left:var(--tx);top:var(--ty);width:min(6cqw,16.9cqh);animation:sortAli .31s var(--wait) ease-in-out backwards,queueAli .4s ease-in-out}
+.sort11 .cookie10{--waitSize:min(6cqw,16.9cqh);left:var(--tx);top:var(--ty);width:min(5.9cqw,14.7cqh);animation:sortAli .31s var(--wait) ease-in-out backwards,queueAli .4s ease-in-out}
 .sort11 .loose11{--waitSize:min(4.5cqw,14cqh);width:min(7.7cqw,23cqh);animation-duration:.42s,.4s}
 @keyframes queueAli{from{left:var(--x);top:var(--y);width:min(6.3cqw,21cqh)}to{left:var(--qx);top:var(--qy);width:var(--waitSize)}}
 @keyframes sortAli{
@@ -240,6 +240,9 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
 .ali11 .ring11{position:absolute;inset:-1cqh;width:calc(100% + 2cqh);height:calc(100% + 2cqh);overflow:visible;pointer-events:none;filter:drop-shadow(0 0 1px #381100)}
 .ring11 rect{fill:none;stroke:#ffed29;stroke-width:clamp(2px,2.2cqh,6px);stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0;animation:drawTen .55s ease-out var(--full) backwards}
 @keyframes drawTen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.group11{position:absolute;left:1.55%;top:2%;width:77%;height:96%;overflow:visible;pointer-events:none;z-index:4;filter:drop-shadow(0 0 1px #401500)}
+.group11 rect{fill:none;stroke:#ffed29;stroke-width:clamp(2.5px,3cqh,8px);stroke-dasharray:1 1;animation:drawTen .95s ease-in-out var(--outline) backwards}
+.ali11 .ring11 rect{stroke:#fff1b2;stroke-width:clamp(1px,1cqh,3px)}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -431,12 +434,13 @@ function dress(){
  c.className='yori10 ali11'+(pack?' sort11':'')
  if(pack){
  for(let k=0;k<p.answer;k++)h+='<div class="tin10" style="--cx:'+(10+k*15)+'%;--wait:'+(k*step*p.size)+'s;--full:'+(.45+((k+1)*p.size-1)*step+.31)+'s"><svg class="ring11" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="7%" pathLength="1"/></svg></div>'
+ h+='<svg class="group11" aria-label="Les cinq boîtes de dix" style="--outline:'+(filled*step+1)+'s"><rect width="100%" height="100%" rx="5%" pathLength="1"/></svg>'
  h+='<div class="left10" style="--wait:'+(filled*step+.55)+'s">Reste</div>'
  }
  for(let j=0;j<p.total;j++){
  const loose=j>=filled,k=Math.floor(j/p.size),n=j%p.size
  const tx=loose?84+(n%2)*8:10+k*15+(n%2-.5)*6.2
- const ty=loose?33+Math.floor(n/2)*24:16+Math.floor(n/2)*17
+ const ty=loose?33+Math.floor(n/2)*24:20+Math.floor(n/2)*15
  const queueX=loose?94:25+k*15+(n%2-.5)*6.2
  const queueY=loose?12+n*15:16+Math.floor(n/2)*17
  h+='<div class="cookie10 '+(loose?'loose11':'inside11')+'" style="--qx:'+queueX+'%;--qy:'+queueY+'%;--x:'+(5.8+Math.floor(j/4)*6.8)+'%;--y:'+(17+(j%4)*22)+'%;--tx:'+tx+'%;--ty:'+ty+'%;--wait:'+(.45+Math.min(j,filled)*step)+'s;--spin:'+(j*73%360)+'deg"></div>'
