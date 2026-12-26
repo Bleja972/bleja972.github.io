@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="es" translate="no" class="notranslate">
-<head><script defer src="/assets/accueil-blanc.js?v=2612"></script><base href="https://bejewelled-kataifi-9328a8.netlify.app/">
+<head><script defer src="/assets/accueil-blanc.js?v=2612"></script><style id="espace-accueil">
+/* Réserver le coin gauche à la maison sans déplacer le jeu. */
+html body:has(#retour-blog-blanc) :is(.bleja-landscape-tools,header.arcade-player-bar){
+ box-sizing:border-box!important;
+ padding-left:calc(120px + env(safe-area-inset-left,0px))!important
+}
+@media(max-width:760px),(max-height:510px){
+ html body:has(#retour-blog-blanc) :is(.bleja-landscape-tools,header.arcade-player-bar){
+ padding-left:calc(52px + env(safe-area-inset-left,0px))!important
+ }
+}
+</style><base href="https://bejewelled-kataifi-9328a8.netlify.app/">
 <meta charset="UTF-8"><script defer data-visite-jeu src="https://bleja972.github.io/assets/visite-jeu.js?v=1"></script><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b8fa3">
