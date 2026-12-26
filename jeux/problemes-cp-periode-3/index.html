@@ -167,6 +167,19 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
  99%{visibility:visible;transform:translate(24%,-135%) rotate(9deg)}
  100%{visibility:hidden;transform:translate(24%,-136%) rotate(9deg)}
 }
+#opening:has(.tree4) #back{background-position:center 19%;filter:blur(2px) brightness(.77)}
+.limb4{position:absolute;top:69%;left:-8%;width:116%;height:14%;background:repeating-linear-gradient(178deg,#28100080 0 1px,transparent 2px 6px),linear-gradient(#c89957,#80532c 22%,#543019 50%,#281709 85%,#40230e);clip-path:polygon(0 0,10% 4%,23% 0,35% 5%,49% 1%,60% 4%,72% 0,83% 5%,100% 1%,100% 40%,80% 56%,62% 65%,52% 72%,37% 68%,22% 90%,16% 78%,0 100%)}
+.bird4{position:absolute;left:var(--pos);bottom:28%;width:min(10.3cqw,60cqh);aspect-ratio:1;translate:-50% 0;filter:drop-shadow(0 2px 2px #28120499)}
+.facing4{width:100%;height:100%;transform:scaleX(var(--dir))}
+.perched4{position:absolute;inset:0;background:url(oiseau.webp) center/contain no-repeat}
+#cast .wings4{position:absolute;inset:0;width:100%;max-width:none;visibility:hidden}
+.soaring{visibility:hidden;animation:depart4 .82s var(--start) ease-in both}
+.soaring .perched4{animation:hide4 .01s var(--start) forwards}
+#cast .soaring .wings4{animation:open4 .82s var(--start) both,beat4 .17s var(--start) 5;animation-delay:var(--start)!important}
+@keyframes depart4{0%{visibility:visible;transform:none}14%{transform:translateY(5%)}50%{transform:translate(calc(var(--dir)*5cqw),-35cqh)}99%{visibility:visible;transform:translate(calc(var(--dir)*14cqw),-105cqh)}100%{visibility:hidden;transform:translateY(-120cqh)}}
+@keyframes open4{0%,100%{visibility:hidden}1%,99%{visibility:visible}}
+@keyframes hide4{to{opacity:0}}
+@keyframes beat4{50%{transform:scaleY(.66) rotate(-8deg)}}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -301,7 +314,16 @@ function dress(){
  c.className='other';$('back').style.backgroundImage='url("'+sets[kind].src+'")'
  if(still){c.replaceChildren();return}
  let h=''
- if(idx===2){
+ if(idx===3){
+ const fly=tried.has(idx)
+ c.className='tree4'
+ h='<div class="limb4" aria-hidden="true"></div>'
+ for(let j=0;j<p.total;j++){
+ const order=[7,1,5,3].indexOf(j)
+ const away=fly&&order>=0
+ h+='<div class="bird4'+(away?' soaring':'')+'" role="img" aria-label="Oiseau '+(j+1)+'" style="--pos:'+(6+11*j)+'%;--dir:'+(j===1||j===3||j===6||j===8?-1:1)+';--start:'+(0.35+order*.9)+'s"><div class="facing4"><div class="perched4"></div>'+prop(7,'obj wings4')+'</div></div>'
+ }
+ }else if(idx===2){
  const take=tried.has(idx),left=p.parts[0].n
  const pencils=Array.from({length:p.total},(_,k)=>{
  const going=take&&k>=left
@@ -380,7 +402,7 @@ function verify(){
  }else if(p.rest!=null&&(!box||!typed)){$('status').textContent='Complète les deux réponses.';return}
  if(!typed){$('status').textContent='Écris un nombre.';return}
  tried.add(idx)
- if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<3)dress();$('status').textContent=idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
+ if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<4)dress();$('status').textContent=idx===3&&!still?'Compte les oiseaux qui s’envolent.':idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
  solved.add(idx);$('status').textContent='Bravo ! C’est juste.';update();bars()
  special();dress(true)
  stopVoice();play(clap);$('pick').querySelectorAll('option')[idx].textContent='✓ '+$('pick').querySelectorAll('option')[idx].textContent
