@@ -1,13 +1,43 @@
 const grades=['CE2','CM1','CM2'],modes=['Multiplications','Divisions','Mélange'],all=Array.from({length:10},(_,i)=>i+1),lanes=[...$('choices').children];
 let grade=Math.max(0,grades.indexOf(new URLSearchParams(location.search).get('niveau')?.toUpperCase())),mode=2,tables=[...all],audio,sound=true,playing=false,remaining,next,points,hits,tries,run,best,answer,deck=[],prev='',tick=0;
-function tone(freq,end,duration,vol=.065){
+const clips={},voices=new Map();
+let master,epoch=0;
+function wake(){
  if(!sound||!window.AudioContext)return;
- audio??=new AudioContext();if(audio.state==='suspended')audio.resume();
- let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
- o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
- o.connect(g).connect(audio.destination);o.start();o.stop(t+duration)
+ if(!audio){
+ audio=new AudioContext();master=audio.createDynamicsCompressor();master.threshold.value=-12;master.ratio.value=5;master.connect(audio.destination);
+ for(let n of ['launch','motor','air','boost','pass','brake'])clips[n]=fetch(n+'.mp3').then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).catch(()=>null)
+ }
+ if(audio.state==='suspended')audio.resume().catch(()=>{})
 }
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Son activé':'Son coupé';tone(440,880,.14)};
+function cut(n){
+ let v=voices.get(n);if(!v)return;
+ v.g.gain.setTargetAtTime(0,audio.currentTime,.009);v.s.stop(audio.currentTime+.05);voices.delete(n)
+}
+function silence(){epoch++;for(let n of voices.keys())cut(n)}
+async function fx(n,level,rate=1,pan=0,loop=false){
+ if(!sound||document.hidden||paused)return;
+ wake();let id=epoch,buf=await clips[n];if(!buf||id!==epoch||!sound||paused||document.hidden)return;
+ cut(n);
+ let s=audio.createBufferSource(),g=audio.createGain(),p=audio.createStereoPanner();
+ s.buffer=buf;s.loop=loop;s.playbackRate.value=rate;g.gain.value=loop?0:level;
+ p.pan.value=pan;s.connect(g).connect(p).connect(master);
+ let v={s,g};voices.set(n,v);s.onended=()=>{if(voices.get(n)===v)voices.delete(n)};
+ s.start();if(loop)drive()
+}
+function drive(){
+ if(!audio)return;
+ let t=audio.currentTime;
+ for(let n of ['motor','air']){
+ let v=voices.get(n);if(!v)continue;
+ v.s.playbackRate.setTargetAtTime(n==='motor'?.65+speed*.158:.91+speed*.04,t,.28);
+ v.g.gain.setTargetAtTime(n==='motor'?.21+speed*.035:.08+speed*.031,t,.26)
+ }
+}
+function engines(){fx('motor',.3,1,0,true);fx('air',.14,1,0,true)}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Son activé':'Son coupé';silence();if(sound&&playing&&!paused)engines();else if(sound&&!paused)fx('pass',.19,1.35)};
+document.addEventListener('pointerdown',wake,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 function panel(id){
@@ -23,7 +53,7 @@ function setup(){
 all.forEach(n=>{let b=document.createElement('button');b.textContent=n;$('tables').append(b)});
 for(let name of ['grades','modes','tables'])[...$(name).children].forEach((el,i)=>el.onclick=()=>{
  if(name==='grades')grade=i;else if(name==='modes')mode=i;else tables=tables.includes(i+1)?tables.filter(n=>n!==i+1):tables.concat(i+1).sort((a,b)=>a-b);
- setup();tone(420,650,.08)
+ setup();fx("pass",.13,1.6)
 });
 $('all').onclick=()=>{tables=tables.length===10?[]:[...all];setup()};setup();
 function random(a){return a[Math.floor(Math.random()*a.length)]}
@@ -48,30 +78,30 @@ function hud(){
  $('fill').style.width=remaining/600+'%';
 }
 function start(){
- points=hits=tries=run=best=0;deck=[];remaining=60000;aim=pos=0;speed=2;playing=true;paused=false;panel('');ask();hud();tick=performance.now();tone(140,1060,.46)
+ points=hits=tries=run=best=0;deck=[];remaining=60000;aim=pos=0;speed=2;playing=true;paused=false;panel('');ask();hud();tick=performance.now();silence();engines();fx("launch",.55)
 }
 function update(){
  if(!playing||paused)return;
  let now=performance.now(),dt=now-tick;tick=now;remaining=Math.max(0,remaining-dt);
  if(next){next-=dt;if(next<=0)ask()}
- hud();if(!remaining){playing=false;speed=1;tone(800,200,.55);scores(true)}
+ hud();if(!remaining){playing=false;speed=1;silence();fx("pass",.6,.72);scores(true)}
 }
 setInterval(update,40);
 function choose(i){
  update();if(!playing||paused||next)return;
- aim=i-1;tries++;let ok=+lanes[i].dataset.value===answer;
+ if(aim!==i-1)fx("pass",.38,1.1,(i-1-aim)*.43);aim=i-1;tries++;let ok=+lanes[i].dataset.value===answer;
  lanes.forEach(b=>{if(+b.dataset.value===answer)b.className='yes'});
  if(ok){
  hits++;run++;best=Math.max(best,run);let gain=100+10*Math.min(run-1,10);points+=gain;pulse=1;speed=2+Math.min(run,10)*.24;
- $('feedback').textContent='+'+gain+' pts';tone(420+run*8,1050,.24);next=460
+ $('feedback').textContent='+'+gain+' pts';cut("brake");fx("boost",.54,1+Math.min(run,10)*.04,aim*.24);drive();next=460
  }else{
- run=0;speed=1;lanes[i].className='no';$('feedback').textContent=$('question').textContent.replace('?',answer);tone(220,65,.4);next=1250
+ run=0;speed=1;lanes[i].className='no';$('feedback').textContent=$('question').textContent.replace('?',answer);cut("boost");fx("brake",.68,.94);drive();next=1250
  }
  hud()
 }
 lanes.forEach((b,i)=>b.onclick=()=>choose(i));
-function pause(){if(!playing||paused)return;update();if(!playing)return;paused=true;panel('stop')}
-$('pause').onclick=pause;$('resume').onclick=()=>{panel('');tick=performance.now();paused=false};
+function pause(){if(!playing||paused)return;update();if(!playing)return;paused=true;silence();panel('stop')}
+$('pause').onclick=pause;$('resume').onclick=()=>{panel('');tick=performance.now();paused=false;engines()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('keydown',e=>{if(e.repeat||!playing)return;
  if(e.key==='Escape'||e.key===' '){e.preventDefault();if(paused)$('resume').click();else pause();return}
@@ -98,4 +128,4 @@ $('form').onsubmit=e=>{
  $('form').hidden=true
 };
 $('go').onclick=$('again').onclick=start;$('ranking').onclick=()=>scores(false);
-$('back').onclick=$('quit').onclick=()=>{playing=paused=false;speed=1;aim=pos=0;panel('menu')};
+$('back').onclick=$('quit').onclick=()=>{silence();playing=paused=false;speed=1;aim=pos=0;panel('menu')};
