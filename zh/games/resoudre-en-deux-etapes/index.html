@@ -280,7 +280,7 @@ function scene(first=false){
 }
 function show(i,first=false){
  if(i<0||i>=all.length)return
- stopVoice();clap.pause();idx=i;p=all[i];nums=solved.has(i)?p.n.map(String):['',''];active=0;questions()
+ stopVoice();clap.pause();idx=i;p=all[i];nums=solved.has(i)?p.n.map(String):[passed.has(idx)?String(p.n[0]):'',''];active=passed.has(idx)?1:0;questions()
  kind=[7,8,9,10].includes(i)?2:[5,11,12].includes(i)?3:1
 
  $('story').innerHTML=p.story;$('question').textContent=p.question;$('pick').value=i
@@ -289,10 +289,16 @@ function show(i,first=false){
  $('status').textContent=solved.has(i)?'答对了，真棒！':'第'+(i+1)+'题，共13题'
  update();bars();scene(first)
 }
-let nums=['',''],active=0,choice=-1
+const passed=new Set()
+let nums=['',''],active=0
+function advance(){
+ passed.add(idx);active=1;bars(1);update()
+ $('status').textContent='第一步答对了！请继续做第二步。'
+}
 const drafts={}
 function stepName(i){return ui[1]+(document.documentElement.lang==='zh'?(i+1)+'步':' '+(i+1))}
 function bars(progress=solved.has(idx)?2:0){
+ if(passed.has(idx))progress=Math.max(progress,1)
  if(idx===0){
   $('bars').innerHTML=p.n.map((total,i)=>{
    const a=i?p.n[0]:p.start,b=total-a
@@ -310,7 +316,9 @@ function bars(progress=solved.has(idx)?2:0){
  const known=progress>i,hidden=i===1&&progress===0
  const pieces=parts.map((n,j)=>'<div class="part" style="--color:'+['#176499','#107358','#983d18','#833888','#ad345c'][j]+';width:'+n*100/sum+'%">'+(minus&&!j&&!known||hidden&&((minus&&j&&takeSecond())||(!minus&&!j))?'?':n)+'</div>').join('')
  const expr=hidden?formula.replace(String(p.n[0]),'?'):formula
- return '<div class="compareLine"><span>'+stepName(i)+'</span><div class="bar" title="'+expr+'">'+pieces+'</div></div>'
+ const carry=i===1&&minus&&!takeSecond()
+ const top=carry?'<div class="bar"><div class="part" style="width:100%;--color:#733885">总数 · '+(hidden?'?':p.n[0])+'</div></div>':''
+ return '<div class="compareLine'+(carry?' wholeStep':'')+'"><span>'+stepName(i)+'</span><div>'+top+'<div class="bar" title="'+expr+'">'+pieces+'</div></div></div>'
  }).join('')
  function takeSecond(){return [4,5,6,9].includes(idx)}
 }
@@ -325,7 +333,7 @@ function update(){
  for(let i=0;i<2;i++){
  const field=$('field'+i)
  field.innerHTML=stepName(i)+'<b>'+(nums[i]||'?')+'</b>'
- field.disabled=done
+ field.disabled=done||(i===0&&passed.has(idx))
  field.setAttribute('aria-pressed',String(i===active&&!done))
  field.onclick=()=>{active=i;update()}
  }
@@ -336,7 +344,7 @@ function enter(v){
  if(solved.has(idx))return
  const t=nums[active]
  nums[active]=v==='⌫'?t.slice(0,-1):v==='C'?'':t.length<2?String(Number(t+v)):v
- if(active===0&&nums[0].length===2&&!nums[1])active=1
+ if(active===0&&+nums[0]===p.n[0])return advance()
  $('status').textContent='';update()
 }
 for(let v of '123456789C0⌫'){
@@ -346,15 +354,18 @@ for(let v of '123456789C0⌫'){
 }
 function verify(){
  if(solved.has(idx))return
- if(nums.includes('')){$('status').textContent=ui[3];active=nums[0]?1:0;update();return}
- tried.add(idx)
+ if(!passed.has(idx)){
+  if(+nums[0]===p.n[0])advance()
+  else{ $('status').textContent=nums[0]?ui[4]+1+(document.documentElement.lang==='zh'?'步。':'.'):'请先完成第一步。';nums[0]='';active=0;update();return }
+ }
+ if(!nums[1])return advance()
  soundReady();stopVoice();if(!still&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})
  const bad=nums.findIndex((v,i)=>+v!==p.n[i])
  if(bad!==-1){
  active=bad;nums[bad]=''
- update();dress();$('status').textContent=ui[4]+(bad+1)+(document.documentElement.lang==='zh'?'步。':'.');return
+ update();bars(1);$('status').textContent=ui[4]+(bad+1)+(document.documentElement.lang==='zh'?'步。':'.');return
  }
- solved.add(idx);$('status').textContent='答对了，真棒！';update();if(idx!==0||still)bars()
+ tried.add(idx);solved.add(idx);$('status').textContent='答对了，真棒！';update();if(idx!==0||still)bars()
  dress();if(still)play(clap);$('pick').options[idx].textContent='✓ '+$('pick').options[idx].textContent
  if(!still)$('field1').animate([{scale:1},{scale:1.16},{scale:1}],{duration:550})
 }
@@ -370,7 +381,7 @@ $('next').onclick=()=>{
  $('result').showModal()
 }
 $('backTo').onclick=()=>$('result').close()
-$('continue').onclick=()=>{$('result').close();solved.clear();tried.clear();for(const key in drafts)delete drafts[key];for(let x of $('pick').options)x.textContent=x.textContent.replace('✓ ','');show(0)}
+$('continue').onclick=()=>{$('result').close();solved.clear();passed.clear();tried.clear();for(const key in drafts)delete drafts[key];for(let x of $('pick').options)x.textContent=x.textContent.replace('✓ ','');show(0)}
 $('again').onclick=()=>scene()
 $('toggle').onclick=()=>{shown=!shown;$('bars').hidden=!shown;$('toggle').textContent=shown?'隐藏条形图':'显示条形图'}
 $('hint').onclick=()=>{
