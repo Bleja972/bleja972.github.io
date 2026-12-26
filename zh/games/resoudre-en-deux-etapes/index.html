@@ -107,6 +107,9 @@ h1{font-family:"Kaiti SC",KaiTi,"Noto Serif CJK SC",serif;font-size:clamp(22px,2
 #bars .compareLine{grid-template-columns:5em 1fr}
 #question{display:none}
 @media(max-width:700px){.calcLine{font-size:13px}.calcLine input{width:32%}#bars .compareLine{grid-template-columns:4.7em 1fr}}
+#bars .wholeStep .part{height:clamp(21px,2.85vh,34px);font-size:clamp(14px,1.15vw,23px);animation:none}
+#bars .wholeStep .bar{margin:3px 0}
+#bars .wholeStep+.wholeStep{margin-top:5px}
 </style>
 <main><header><a href="https://bleja972.github.io/zh/" target="_top" title="网站首页">⌂ 首页</a><h1>数学小剧场</h1><label for=pick>选择题目</label><select id=pick></select><button id=sound>声音已开启</button><button id=full title="全屏" aria-label="全屏">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -290,6 +293,15 @@ let nums=['',''],active=0,choice=-1
 const drafts={}
 function stepName(i){return ui[1]+(document.documentElement.lang==='zh'?(i+1)+'步':' '+(i+1))}
 function bars(progress=solved.has(idx)?2:0){
+ if(idx===0){
+  $('bars').innerHTML=p.n.map((total,i)=>{
+   const a=i?p.n[0]:p.start,b=total-a
+   const whole=progress>i?total:'?',first=i&&progress===0?'?':a
+   const firstColor=i?'#12619a':'#13775b',wholeColor=i?'#733885':'#12619a'
+   return '<div class="compareLine wholeStep"><span>'+stepName(i)+'</span><div style="width:'+100*total/p.n[1]+'%"><div class="bar"><div class="part wholeValue" style="width:100%;--color:'+wholeColor+'">总数 · '+whole+'</div></div><div class="bar"><div class="part" style="width:'+100*a/total+'%;--color:'+firstColor+'">'+first+'</div><div class="part" style="width:'+100*b/total+'%;--color:#a34810">'+b+'</div></div></div></div>'
+  }).join('')
+  return
+ }
  $('bars').innerHTML=p.math.map((formula,i)=>{
  const values=formula.split(/ [−+×] /).map(Number)
  const minus=formula.includes('−')
@@ -342,7 +354,7 @@ function verify(){
  active=bad;nums[bad]=''
  update();dress();$('status').textContent=ui[4]+(bad+1)+(document.documentElement.lang==='zh'?'步。':'.');return
  }
- solved.add(idx);$('status').textContent='答对了，真棒！';update();bars()
+ solved.add(idx);$('status').textContent='答对了，真棒！';update();if(idx!==0||still)bars()
  dress();if(still)play(clap);$('pick').options[idx].textContent='✓ '+$('pick').options[idx].textContent
  if(!still)$('field1').animate([{scale:1},{scale:1.16},{scale:1}],{duration:550})
 }
