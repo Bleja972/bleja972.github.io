@@ -4,7 +4,7 @@
 :root{color-scheme:dark;--or:#ffe0a2;--ice:#9ffbff;--u:min(1vw,1.8svh);font-family:system-ui,sans-serif}
 body{margin:0;color:#fffbf0;background:#100e0b;font-size:clamp(15px,1.28vw,24px)}
 #cave,#stream{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#cave{background:url(vallee.webp) 42% center/cover no-repeat}
+#cave{background:url(fond.webp) 42% center/cover no-repeat}
 button{color:inherit;cursor:pointer;font:inherit;font-weight:650;border:1px solid #977144;border-radius:.56em;padding:.57em .8em;touch-action:manipulation;box-shadow:inset 0 1px #fff3,0 3px 4px #0006;background:linear-gradient(165deg,#574331,#302016 65%,#402b1e);transition:filter .15s,transform .15s}
 button:hover:enabled{filter:brightness(1.25);transform:translateY(-1px)}
 button:active:enabled{transform:translateY(2px)}button:focus-visible{outline:3px solid white;outline-offset:3px}
@@ -107,8 +107,8 @@ button.gold:not(#chest){background:#a7e955;color:#183100}
 #cart .stone{margin-top:-4%}
 @media(max-height:570px) and (orientation:landscape){h1{font-size:5vh}#home{padding:10px 20px}}
 @media(max-width:480px){#home{padding:18px 14px}h1{font-size:6.1vw}#modes button{font-size:.77em}}
-@media(max-aspect-ratio:6/5){#cave:before{content:"";position:absolute;inset:0;background:url(vallee.webp) 27% var(--y)/var(--width) var(--height) no-repeat;clip-path:inset(0 0 calc(100% - var(--cut) - 25px) 0)}}
-</style></head>
+@media(max-aspect-ratio:6/5){#cave:before{content:"";position:absolute;inset:0;background:url(fond.webp) 27% var(--y)/var(--width) var(--height) no-repeat;clip-path:inset(0 0 calc(100% - var(--cut) - 25px) 0)}}
+@media(max-aspect-ratio:6/5){nav{left:auto;right:1vw;font-size:min(2.6vw,14px)}nav button{padding:.52em!important}}</style></head>
 <body><div id="cave"></div><canvas id="stream" aria-hidden="true"></canvas>
 <nav><button id="back" hidden>‹ Tables</button><button id="sound" aria-pressed="true">Son activé</button><button id="full" aria-label="Plein écran">⛶</button></nav>
 <div id="track"><button id="chest" aria-label="Ouvrir mon coffre" title="Mon coffre"><img src="item2.webp" alt=""></button><div id="cart" aria-hidden="true"><img src="item0.webp" alt=""></div></div>
@@ -122,4 +122,4 @@ button.gold:not(#chest){background:#a7e955;color:#183100}
 <div class="tag" id="topic"></div><div id="equation" aria-live="polite"></div><div id="feedback" role="status"></div>
 <div id="pads"></div><button id="ok" class="gold">Vérifier</button></section>
 <section id="end" hidden><small>Vallée explorée</small><h2 id="title"></h2><div id="totals"></div><p id="summary"></p><div id="errors"></div><button id="retry">Revoir mes calculs</button><button id="again" class="gold">Rejouer</button><button id="change">Changer de tables</button></section>
-</main><dialog id="loot" aria-labelledby="trTitle"><h2 id="trTitle">Mon trésor</h2><img src="ouvert.webp" alt="Coffre ouvert rempli de cristaux"><p id="rich"></p><p id="detail"></p><form method="dialog"><button class="gold">Fermer le coffre</button></form></dialog><script src="water.js"></script><script src="jeu.js?v=blocs1"></script></body></html>
+</main><dialog id="loot" aria-labelledby="trTitle"><h2 id="trTitle">Mon trésor</h2><img src="ouvert.webp" alt="Coffre ouvert rempli de cristaux"><p id="rich"></p><p id="detail"></p><form method="dialog"><button class="gold">Fermer le coffre</button></form></dialog><script src="water.js?v=moulin3"></script><script src="jeu.js?v=blocs1"></script></body></html>
