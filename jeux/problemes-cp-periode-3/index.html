@@ -121,19 +121,25 @@ main:not(.still) #activity .warren{display:none}
 main:not(.still) #activity .warren{display:flex}
 #activity .warren button[data-b]{width:15.5%;margin:.5%}
 }
-#cast .rack,#activity .rack{display:grid;grid-template-columns:repeat(6,1fr);width:96%;margin:auto;justify-items:center;gap:4px}
-#cast .rack{font-size:min(6.6cqw,38cqh)}
+#cast .rack,#activity .rack{display:grid;grid-template-columns:repeat(8,1fr);width:96%;margin:auto;justify-items:center;gap:4px}
+#cast .rack{font-size:min(5.4cqw,36cqh)}
 .wafer{position:relative;display:flex;width:2em;height:2.48em;justify-content:center;isolation:isolate;filter:drop-shadow(0 3px 4px #32170099)}
 .wafer:before{content:'';position:absolute;inset:30% 6% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,#8c420866 0 2px,transparent 2px .17em),repeating-linear-gradient(-45deg,#8c420866 0 2px,transparent 2px .17em),linear-gradient(90deg,#bd641d,#ffda85,#d67e2e)}
 #cast .ball16,#activity .ball16{font-size:inherit;position:relative;width:1em;height:1em;margin:0;padding:0;border-radius:50%;border:1px solid #fff9;background:radial-gradient(circle at 30% 24%,#ffffffad,transparent 34%),var(--flavour);box-shadow:inset -.08em -.09em .12em #37090033,0 2px 3px #340b0066}
 .wafer span{position:absolute;top:48%;font:bold .32em Arial;color:white;background:#522009;border:1px solid #ffd481;border-radius:50%;width:1.55em;line-height:1.48em;text-align:center;pointer-events:none}
 .repeat span{background:#bb1922;outline:2px solid white}
-#activity .rack{font-size:min(6.7cqw,54px);margin-top:10px}
+#activity .rack{font-size:min(5.4cqw,54px);margin-top:10px}
 main:not(.still) #activity .rack{display:none}
 @media(max-width:900px),(max-height:540px){
 #cast .rack{display:none}
-main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-columns:repeat(3,1fr);font-size:min(14cqw,52px)}
+main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-columns:repeat(4,1fr);font-size:min(11.5cqw,52px)}
 }
+@keyframes halfTurn16{0%{transform:perspective(650px) rotateY(0)}38%,70%{transform:perspective(650px) rotateY(180deg)}100%{transform:perspective(650px) rotateY(0)}}
+@keyframes label16{0%,18%,86%,100%{opacity:1}20%,84%{opacity:0}}
+.match16{border-radius:18%;background:#ffdf7855;outline:2px solid #ffe799}
+.turn16{animation:halfTurn16 2.5s ease-in-out}
+.turn16 span{animation:label16 2.5s linear}
+@media(max-width:700px){#activity .palette button{font-size:clamp(11px,3vw,15px);padding:.6em 0;margin:2px}#activity .palette i{display:block;margin:0 auto .25em}}
 </style>
 <main><header><a href="https://bleja972.github.io/" target="_top" title="Accueil du blog">⌂ Accueil</a><h1>Le grand théâtre des problèmes</h1><label for=pick>Choisir un problème</label><select id=pick></select><button id=sound>Son activé</button><button id=full title="Plein écran" aria-label="Plein écran">⛶</button></header>
 <section id=stage><div id=opening class=closed><div id=back></div><div id=cast></div><div class=drape></div><div class=drape></div></div><div id=plaque></div></section>
@@ -143,7 +149,7 @@ main:not(.still) #activity .rack,#activity .rack{display:grid;grid-template-colu
 <div id=guide hidden aria-live="polite"></div><div id=activity hidden></div><section id=bars><div id=whole></div><div class=bar id=total></div><div class=bar id=parts></div><div class=legend id=legend></div></section></div>
 <aside><div id=summary hidden></div><button hidden id=retry>↻ Recommencer cet exercice</button><div id=double hidden><button id=q></button> <button id=r></button></div><div class=line id=reply>Ma réponse <output id=answer>?</output></div><div id=pad></div><button class=gold id=verify>Vérifier</button><div id=status role=status></div><div class=line><button id=prev>← Précédent</button><button id=next>Suivant →</button></div></aside></div>
 <dialog id=result><h2>Bravo, les artistes !</h2><p id=score></p><button id=backTo>Retour</button> <button id=continue class=gold>Atelier suivant</button></dialog></main>
-<script>const data=[{"title":"Dans la trousse","problems":[{"story":"Il y a <b>7</b> crayons dans la trousse. J’en ajoute <b>6</b>.","question":"Combien y a-t-il de crayons dans la trousse maintenant ?","total":13,"answer":13,"size":6,"unknownTotal":true,"whole":"Crayons maintenant","parts":[{"n":7,"label":"Au départ","color":"mint","unknown":false},{"n":6,"label":"Ajoutés","color":"orange","unknown":false}]},{"story":"Ce matin, j’avais <b>5</b> crayons dans ma trousse. Sara m’en a donné et maintenant j’en ai <b>9</b>.","question":"Combien de crayons Sara m’a-t-elle donnés ?","total":9,"answer":4,"size":9,"unknownTotal":false,"whole":"Crayons maintenant","parts":[{"n":5,"label":"Au départ","color":"mint","unknown":false},{"n":4,"label":"Reçus","color":"orange","unknown":true}]},{"story":"Ce matin, j’avais <b>12</b> crayons dans ma trousse. J’en ai donné à Yori et il m’en reste <b>7</b>.","question":"Combien de crayons ai-je donnés à Yori ?","total":12,"answer":5,"size":7,"unknownTotal":false,"whole":"Crayons au départ","parts":[{"n":7,"label":"Restants","color":"mint","unknown":false},{"n":5,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les collections","problems":[{"story":"Il y avait <b>9</b> oiseaux dans l’arbre. Il n’en reste plus que <b>5</b>.","question":"Combien d’oiseaux se sont envolés ?","total":9,"answer":4,"size":5,"unknownTotal":false,"whole":"Oiseaux au départ","parts":[{"n":5,"label":"Restants","color":"mint","unknown":false},{"n":4,"label":"Envolés","color":"orange","unknown":true}]},{"story":"Flora a <b>18</b> billes. Après avoir gagné des billes à la récréation, elle en a <b>23</b>.","question":"Combien de billes Flora a-t-elle gagnées ?","total":23,"answer":5,"size":23,"unknownTotal":false,"whole":"Billes maintenant","parts":[{"n":18,"label":"Au départ","color":"mint","unknown":false},{"n":5,"label":"Gagnées","color":"orange","unknown":true}]},{"story":"J’avais <b>10</b> dinosaures dans ma boîte. J’en ai donné à Lou et il m’en reste <b>3</b>.","question":"Combien de dinosaures ai-je donnés à Lou ?","total":10,"answer":7,"size":3,"unknownTotal":false,"whole":"Dinosaures au départ","parts":[{"n":3,"label":"Restants","color":"mint","unknown":false},{"n":7,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les boîtes de biscuits","problems":[{"story":"Ali apporte <b>3</b> boîtes de biscuits. Il y a <b>7</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":21,"answer":21,"size":7,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":7,"label":"Boîte 1","color":"mint","unknown":false},{"n":7,"label":"Boîte 2","color":"orange","unknown":false},{"n":7,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Sara apporte <b>4</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":20,"answer":20,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false},{"n":5,"label":"Boîte 4","color":"blue","unknown":false}]},{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>4</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":12,"answer":12,"size":4,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":4,"label":"Boîte 1","color":"mint","unknown":false},{"n":4,"label":"Boîte 2","color":"orange","unknown":false},{"n":4,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Remplir les boîtes","problems":[{"story":"Yori a <b>17</b> biscuits et veut remplir le plus possible de boîtes de <b>5</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":17,"answer":3,"rest":2,"size":5,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":15,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":2,"label":"Reste","color":"orange","unknown":true}]},{"story":"Ali a <b>56</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":56,"answer":5,"rest":6,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":50,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":6,"label":"Reste","color":"orange","unknown":true}]},{"story":"Sara a <b>20</b> biscuits et veut remplir le plus possible de boîtes de <b>4</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":20,"answer":5,"rest":0,"size":4,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":20,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":0,"label":"Reste","color":"orange","unknown":true}]}]},{"title":"À la biscuiterie","problems":[{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>6</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":18,"answer":18,"size":6,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":6,"label":"Boîte 1","color":"mint","unknown":false},{"n":6,"label":"Boîte 2","color":"orange","unknown":false},{"n":6,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Flora a <b>73</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":73,"answer":7,"rest":3,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":70,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":3,"label":"Reste","color":"orange","unknown":true}]},{"story":"Un client achète <b>3</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":15,"answer":15,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Glaces et lapins","problems":[{"story":"Vanille en jaune, fraise en rose, chocolat en marron.","question":"Colorie les deux boules de chaque cornet. Trouve 6 cornets différents.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]},{"story":"Il y a <b>23 lapins</b>. Après le coloriage, il doit y avoir un lapin marron de plus que de lapins blancs.","question":"Colorie les lapins marron.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]}]}],sequences=data.flatMap(g=>g.problems).map((_,i)=>[i]);
+<script>const data=[{"title":"Dans la trousse","problems":[{"story":"Il y a <b>7</b> crayons dans la trousse. J’en ajoute <b>6</b>.","question":"Combien y a-t-il de crayons dans la trousse maintenant ?","total":13,"answer":13,"size":6,"unknownTotal":true,"whole":"Crayons maintenant","parts":[{"n":7,"label":"Au départ","color":"mint","unknown":false},{"n":6,"label":"Ajoutés","color":"orange","unknown":false}]},{"story":"Ce matin, j’avais <b>5</b> crayons dans ma trousse. Sara m’en a donné et maintenant j’en ai <b>9</b>.","question":"Combien de crayons Sara m’a-t-elle donnés ?","total":9,"answer":4,"size":9,"unknownTotal":false,"whole":"Crayons maintenant","parts":[{"n":5,"label":"Au départ","color":"mint","unknown":false},{"n":4,"label":"Reçus","color":"orange","unknown":true}]},{"story":"Ce matin, j’avais <b>12</b> crayons dans ma trousse. J’en ai donné à Yori et il m’en reste <b>7</b>.","question":"Combien de crayons ai-je donnés à Yori ?","total":12,"answer":5,"size":7,"unknownTotal":false,"whole":"Crayons au départ","parts":[{"n":7,"label":"Restants","color":"mint","unknown":false},{"n":5,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les collections","problems":[{"story":"Il y avait <b>9</b> oiseaux dans l’arbre. Il n’en reste plus que <b>5</b>.","question":"Combien d’oiseaux se sont envolés ?","total":9,"answer":4,"size":5,"unknownTotal":false,"whole":"Oiseaux au départ","parts":[{"n":5,"label":"Restants","color":"mint","unknown":false},{"n":4,"label":"Envolés","color":"orange","unknown":true}]},{"story":"Flora a <b>18</b> billes. Après avoir gagné des billes à la récréation, elle en a <b>23</b>.","question":"Combien de billes Flora a-t-elle gagnées ?","total":23,"answer":5,"size":23,"unknownTotal":false,"whole":"Billes maintenant","parts":[{"n":18,"label":"Au départ","color":"mint","unknown":false},{"n":5,"label":"Gagnées","color":"orange","unknown":true}]},{"story":"J’avais <b>10</b> dinosaures dans ma boîte. J’en ai donné à Lou et il m’en reste <b>3</b>.","question":"Combien de dinosaures ai-je donnés à Lou ?","total":10,"answer":7,"size":3,"unknownTotal":false,"whole":"Dinosaures au départ","parts":[{"n":3,"label":"Restants","color":"mint","unknown":false},{"n":7,"label":"Donnés","color":"orange","unknown":true}]}]},{"title":"Les boîtes de biscuits","problems":[{"story":"Ali apporte <b>3</b> boîtes de biscuits. Il y a <b>7</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":21,"answer":21,"size":7,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":7,"label":"Boîte 1","color":"mint","unknown":false},{"n":7,"label":"Boîte 2","color":"orange","unknown":false},{"n":7,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Sara apporte <b>4</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":20,"answer":20,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false},{"n":5,"label":"Boîte 4","color":"blue","unknown":false}]},{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>4</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":12,"answer":12,"size":4,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":4,"label":"Boîte 1","color":"mint","unknown":false},{"n":4,"label":"Boîte 2","color":"orange","unknown":false},{"n":4,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Remplir les boîtes","problems":[{"story":"Yori a <b>17</b> biscuits et veut remplir le plus possible de boîtes de <b>5</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":17,"answer":3,"rest":2,"size":5,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":15,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":2,"label":"Reste","color":"orange","unknown":true}]},{"story":"Ali a <b>56</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-il remplir ? Combien de biscuits reste-t-il ?","total":56,"answer":5,"rest":6,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":50,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":6,"label":"Reste","color":"orange","unknown":true}]},{"story":"Sara a <b>20</b> biscuits et veut remplir le plus possible de boîtes de <b>4</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":20,"answer":5,"rest":0,"size":4,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":20,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":0,"label":"Reste","color":"orange","unknown":true}]}]},{"title":"À la biscuiterie","problems":[{"story":"Jules apporte <b>3</b> boîtes de biscuits. Il y a <b>6</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":18,"answer":18,"size":6,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":6,"label":"Boîte 1","color":"mint","unknown":false},{"n":6,"label":"Boîte 2","color":"orange","unknown":false},{"n":6,"label":"Boîte 3","color":"pink","unknown":false}]},{"story":"Flora a <b>73</b> biscuits et veut remplir le plus possible de boîtes de <b>10</b> biscuits.","question":"Combien de boîtes peut-elle remplir ? Combien de biscuits reste-t-il ?","total":73,"answer":7,"rest":3,"size":10,"unknownTotal":false,"whole":"Biscuits en tout","parts":[{"n":70,"label":"Dans les boîtes","color":"mint","unknown":true},{"n":3,"label":"Reste","color":"orange","unknown":true}]},{"story":"Un client achète <b>3</b> boîtes de biscuits. Il y a <b>5</b> biscuits dans chaque boîte.","question":"Combien y a-t-il de biscuits en tout ?","total":15,"answer":15,"size":5,"unknownTotal":true,"whole":"Biscuits en tout","parts":[{"n":5,"label":"Boîte 1","color":"mint","unknown":false},{"n":5,"label":"Boîte 2","color":"orange","unknown":false},{"n":5,"label":"Boîte 3","color":"pink","unknown":false}]}]},{"title":"Glaces et lapins","problems":[{"story":"Vanille en jaune, fraise en rose, chocolat en marron.","question":"Sur ces 8 cornets, colorie 6 cornets différents à deux boules. Laisse les 2 autres blancs.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]},{"story":"Il y a <b>23 lapins</b>. Après le coloriage, il doit y avoir un lapin marron de plus que de lapins blancs.","question":"Colorie les lapins marron.","unknownTotal":false,"whole":"Biscuits en tout","parts":[]}]}],sequences=data.flatMap(g=>g.problems).map((_,i)=>[i]);
 const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
 const clap=new Audio('../problemes-cp-periode-2/applause.mp3'),curtain=new Audio('../problemes-cp-periode-2/curtain.mp3')
 clap.volume=.48;curtain.volume=.4
@@ -174,21 +180,36 @@ function prop(id,cls='',delay=0){
 }
 
 const sets=['cirque','classe','village','jardin'].map(name=>{let img=new Image();img.src='../problemes-cp-periode-2/'+name+'.webp';return img})
-let box='',field=0,buns=new Set(),balls=Array(12).fill(-1),paint=0
+let box='',field=0,buns=new Set(),balls=Array(16).fill(-1),paint=0
 const shades=['#ffdc38','#ff89b6','#864321'],names=['Vanille','Fraise','Chocolat']
 function dot(k){return '<i style="background:'+shades[k]+'"></i>'}
 function keys16(){
- return Array.from({length:6},(_,i)=>{
+ return Array.from({length:8},(_,i)=>{
  const two=balls.slice(2*i,2*i+2)
  return two.includes(-1)?'':two.sort().join('')
  })
 }
 function count16(){return new Set(keys16().filter(Boolean)).size}
+function complete16(){return count16()===6&&balls.filter(v=>v!==-1).length===12}
+function turn16(i){
+ const keys=keys16(),j=keys.findIndex((k,n)=>n!==i&&k&&k===keys[i])
+ if(j<0)return
+ $('status').textContent='Les cornets '+(j+1)+' et '+(i+1)+' sont identiques.'
+ const flip=balls[2*i]!==balls[2*i+1]&&balls[2*i]===balls[2*j+1]
+ for(const rack of document.querySelectorAll('.rack')){
+   const a=rack.children[i],b=rack.children[j]
+   if(!a?.offsetWidth)continue
+   a.classList.add('match16');b.classList.add('match16')
+   if(!flip)continue
+   a.classList.add('turn16')
+   a.addEventListener('animationend',()=>a.classList.remove('turn16'),{once:true})
+ }
+}
 function feedback16(){
  const keys=keys16()
  const i=keys.findIndex((k,j)=>k&&keys.indexOf(k)!==j)
  if(i>=0)return 'Les cornets '+(keys.indexOf(keys[i])+1)+' et '+(i+1)+' sont identiques. Change une boule.'
- return keys.includes('')?'Colorie les boules blanches.':'Bravo, six cornets différents ! Touche Vérifier.'
+ return complete16()?'Bravo, six cornets différents ! Touche Vérifier.':count16()===6?'Efface les boules en trop.':'Complète les cornets à deux boules.'
 }
 function cones16(){
  const keys=keys16()
@@ -200,7 +221,7 @@ function cones16(){
 const hues=['Jaune','Rose','Marron']
 function palette(){
 
- return '<div class="palette">'+names.map((n,j)=>'<button data-c="'+j+'" aria-pressed="'+(paint===j)+'">'+dot(j)+n+'</button>').join('')+'</div>'
+ return '<div class="palette">'+names.map((n,j)=>'<button data-c="'+j+'" aria-pressed="'+(paint===j)+'">'+dot(j)+n+'</button>').join('')+'<button data-c="-1" aria-pressed="'+(paint===-1)+'">Gomme</button></div>'
 }
 
 const rabbitCount=23, brownGoal=(rabbitCount+1)/2
@@ -221,7 +242,7 @@ function special(){
  $('summary').textContent=ice?(count16()+' / 6 cornets différents'):(buns.size+' marron · '+(rabbitCount-buns.size)+' blancs')
  $('summary').hidden=false
  $('guide').hidden=false
- $('guide').textContent=lock?'Activité réussie !':ice?(count16()===6?'Tes six cornets sont prêts. Touche Vérifier.':'Choisis un parfum, puis touche une boule. Tu peux changer sa couleur. Un cornet retourné reste le même.'):'Touche un lapin pour le colorier. Touche-le encore pour le remettre en blanc.'
+ $('guide').textContent=lock?'Activité réussie !':ice?(complete16()?'Tes six cornets sont prêts. Touche Vérifier.':'Choisis un parfum, puis touche une boule. Pour effacer, choisis la gomme et touche la boule.'):'Touche un lapin pour le colorier. Touche-le encore pour le remettre en blanc.'
 }
 function interact(e){
  const b=e.target.closest('button')
@@ -238,6 +259,7 @@ function interact(e){
    }
  }
  special();dress()
+ if(idx===15&&d.ball!=null)turn16(Math.floor(+d.ball/2))
 }
 $('activity').onclick=$('cast').onclick=interact
 $('retry').onclick=()=>{
@@ -313,7 +335,7 @@ for(let v of '123456789C0⌫'){
 function verify(){
  if(solved.has(idx))return
  if(idx===15||idx===16){
- if(idx===15&&count16()!==6||idx===16&&buns.size!==brownGoal){$('status').textContent=idx===15?(feedback16()):(buns.size<brownGoal?'Il faut plus de lapins marron.':'Remets un ou plusieurs lapins en blanc.');return}
+ if(idx===15&&!complete16()||idx===16&&buns.size!==brownGoal){$('status').textContent=idx===15?(feedback16()):(buns.size<brownGoal?'Il faut plus de lapins marron.':'Remets un ou plusieurs lapins en blanc.');return}
  typed='1'
  }else if(p.rest!=null&&(!box||!typed)){$('status').textContent='Complète les deux réponses.';return}
  if(!typed){$('status').textContent='Écris un nombre.';return}
@@ -360,7 +382,7 @@ $('listen').onclick=()=>{
  const queue=sequences[idx].slice()
  function read(){
   if(!reading||!queue.length)return stopVoice()
-  narrator.src='voix/'+queue.shift()+'.mp3'+(idx===15?'?v=cornets6':'')
+  narrator.src='voix/'+queue.shift()+'.mp3'+(idx===15?'?v=cornets8':'')
   narrator.onended=read
   narrator.play().catch(e=>{if(e.name!=='AbortError'){stopVoice();$('status').textContent='Lecture interrompue. Réessaie.'}})
  }
