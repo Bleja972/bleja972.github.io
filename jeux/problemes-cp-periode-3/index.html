@@ -388,7 +388,7 @@ function dress(){
  h+='<div class="dino6'+(away?' gift6':'')+'" style="--wait:'+(.32+.59*rank)+'s"></div>'
  }
  h+='</div>'
- }else if(idx===6||idx===7){
+ }else if(idx>=6&&idx<=8){
  c.className=idx===7?'ali7 sara8':'ali7'
  const interval=p.size*.41+.48
  const reveal=tried.has(idx)
@@ -460,7 +460,7 @@ function verify(){
  }else if(p.rest!=null&&(!box||!typed)){$('status').textContent='Complète les deux réponses.';return}
  if(!typed){$('status').textContent='Écris un nombre.';return}
  tried.add(idx)
- if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<8)dress();$('status').textContent=(idx===6||idx===7)&&!still?'Compte les biscuits de chaque boîte.':idx===5&&!still?'Compte les dinosaures donnés à Lou.':idx===4&&!still?'Compte les billes gagnées par Flora.':idx===3&&!still?'Compte les oiseaux qui s’envolent.':idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
+ if(idx<15&&(p.rest!=null?(+box!==p.answer||+typed!==p.rest):Number(typed)!==p.answer)){typed='';update();if(idx<9)dress();$('status').textContent=(idx>=6&&idx<=8)&&!still?'Compte les biscuits de chaque boîte.':idx===5&&!still?'Compte les dinosaures donnés à Lou.':idx===4&&!still?'Compte les billes gagnées par Flora.':idx===3&&!still?'Compte les oiseaux qui s’envolent.':idx===2&&!still?'Compte les crayons donnés à Yori.':idx===1&&!still?'Compte les crayons ajoutés par Sara.':idx===0&&!still?'Essaie encore. Compte les crayons.':'Essaie encore. Observe les barres.';return}
  solved.add(idx);$('status').textContent='Bravo ! C’est juste.';update();bars()
  special();dress(true)
  stopVoice();play(clap);$('pick').querySelectorAll('option')[idx].textContent='✓ '+$('pick').querySelectorAll('option')[idx].textContent
