@@ -17,7 +17,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 </style>
 <link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>:is(#board,#answer).puzzle{position:relative;min-height:0;align-items:center;text-align:center;--u:min(10vw,11vh,125px);grid-auto-rows:var(--u)}
 :is(#board,#answer).q1{--u:min(10vw,11vh,130px)}
-.chains{position:absolute;width:100%;inset:0;pointer-events:none}
+:is(#board,#answer).puzzle.q1{width:calc(4 * var(--u));height:calc(4 * var(--u));padding:0;gap:0}.chains{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 :is(#board,#answer).q1 button{width:68%;height:68%;justify-self:center;border-radius:50%;background:#28150d;border:2px solid #dcb277;padding:3%}
 :is(#board,#answer) button.given{outline:3px solid #acf1ff;opacity:1}
 :is(#board,#answer) button.given i:before{filter:grayscale(1)}
