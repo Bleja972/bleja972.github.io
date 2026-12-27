@@ -1,358 +1,250 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mission −9, −19, −29 — Year 3 · Up to 999</title>
-<link rel="stylesheet" href="/evaluation_periode1_numeration/arcade.css?v=mission-orbitale-1">
+<!doctype html><html lang="en"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Amazing Chocolate Factory · Grade 2 · −9, −19, −29</title><meta name="description" content="Six levels up to 999. Remove 10, 20 or 30 chocolates, then add one square."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/choco-m929-en.webp">
 <style>
-.wrap .layout{grid-template-columns:1fr}
-#game .arena-top{flex-wrap:wrap;gap:16px}
-.modes,.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.modes button[aria-pressed="true"]{outline:2px solid #ffe675;outline-offset:3px}
-.equation{display:flex;justify-content:center;align-items:center;gap:clamp(5px,2vw,18px);font-size:clamp(1.65rem,6vw,4.2rem);font-weight:900;color:#ffe675;white-space:nowrap;margin:0 auto 18px}
-#answer{width:2.25em;min-width:0;font:inherit;text-align:center;color:#ffe675;background:#061727;border:2px solid #55ecff;border-radius:12px;padding:.1em;box-shadow:0 0 13px #37eaff50}
-#game .mission{text-align:center}
-#game .grouped-material{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.tray{border:1px solid #34788f;border-radius:15px;background:#090e19;padding:10px;min-width:0}
-.tray h3{text-align:center;color:#ffe675;margin:0 0 10px}
-.pieces{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:5px;min-height:clamp(65px,14vw,135px)}
-.bundle{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:4px}
-.bundle + .bundle{margin-inline-start:10px}
-.pieces .block10,.pieces .block1{position:relative}
-/* Les dizaines isolées réutilisent exactement le visuel des dizaines de la centaine. */
-#tens .hundred-ten{display:block;flex:none;width:calc((clamp(100px,20vw,156px) - 30px)/10);min-width:0;position:relative}
-.unit-removed::after{content:"";position:absolute;inset:45% -12% auto;height:3px;background:#fff;box-shadow:0 0 4px #ff395d,0 0 8px #ff395d;transform:rotate(-45deg)}
-.pieces .arriving{animation:arrive .52s ease-out both}
-@keyframes arrive{0%{opacity:0;transform:translateY(-36px) scale(.7);filter:brightness(2.5)}70%{transform:translateY(3px) scale(1.06)}100%{opacity:1;transform:none}}
-#game .feedback{min-height:2.2em;text-align:center;color:#eefaff;margin:14px 0 0}
-#game .feedback.good{color:#a3ffd1}
-#game .feedback.bad{color:#ffacbb}
-.controls button:disabled{opacity:.6}
+*{box-sizing:border-box}body{margin:0;color:#fff4d6;background:#351904;font:600 clamp(13px,1.22vw,22px) Arial,sans-serif;user-select:none}main{isolation:isolate;position:relative;height:100dvh;min-height:320px;overflow:hidden;background:linear-gradient(#1b080590,transparent 23%,transparent 69%,#1f090794),url(/assets/choco-m929/bg.webp) center/cover;display:grid;grid-template-rows:auto 1fr auto;gap:1.6vh;padding:2.1vh 3vw}
+h1,h2,p{margin:0}h1,h2,.sum,.digit{font-family:Georgia,serif}h1{font-size:clamp(23px,3.05vw,58px);letter-spacing:-.04em;text-shadow:0 2px 3px #200905,0 1px 14px #230802;line-height:1.04}h1 em{color:#ffdc91}small,.label{font:bold .73em Arial;letter-spacing:.14em;text-transform:uppercase;color:#ffd88d}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.55em}header{min-height:8vh}header>div:first-child{filter:drop-shadow(0 1px 2px #321003)}
+button,select{cursor:pointer;touch-action:manipulation;color:#fff0d3;background:linear-gradient(#663519,#371709 78%,#47230c);border:1px solid #e8ad69;padding:.68em .88em;font:inherit;border-radius:.74em;box-shadow:inset 0 1px #ffefbf52,0 3px #240e05,0 5px 10px #24110555}button:hover,select:hover{filter:brightness(1.13)}button:active{translate:0 2px}button:disabled{opacity:.48;cursor:default;filter:saturate(.6)}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}
+.gold,button[aria-pressed=true]{color:#371902;background:linear-gradient(#fff0b0,#ffcd69 55%,#e59637);border-color:#ffeab3;box-shadow:inset 0 2px #fffffa61,0 3px #844012,0 5px 10px #210c0455}option{background:#391909}
+#bench{display:grid;grid-template-columns:1fr minmax(222px,23%);gap:2vw;min-height:0;align-items:center}#left{display:grid;grid-template-rows:1fr minmax(0,39vh) auto;gap:1.7vh;align-self:stretch;min-height:0;min-width:0}
+#sign{align-self:center;justify-self:center;position:relative;min-width:48%;text-align:center;background:radial-gradient(ellipse at top,#612c19,#2a100a);box-shadow:inset 0 0 0 4px #39180a,inset 0 0 0 5px #c38951,0 8px 18px #24100780;border:2px solid #ffdb90;padding:.52em 2.4em;border-radius:1.7em}
+#sign:before,#sign:after{content:'✦';position:absolute;left:4%;top:43%;color:#e6ac63}#sign:after{left:auto;right:4%}.sum{font-weight:bold;font-size:min(7.5vh,5.4vw);line-height:1.11;color:#fff5da;text-shadow:0 3px #2c0c06}.sum span{color:#ffd579}
+#machine,.case,dialog{background:linear-gradient(125deg,#df974c,#7b3818 14%,#fedc92 30%,#934a23 52%,#e6a966 70%,#793610 94%,#f2b764);padding:.45em;border-radius:1.45em;border:1px solid #ffe4a0;box-shadow:0 5px 0 #52240c,0 12px 24px #17080588}
+#machine{position:relative;display:flex;min-height:0;flex-direction:column;gap:.32em;overflow:hidden}
+#trays{display:flex;flex:1;min-height:0;gap:.28em}
+.tray{display:flex;flex-direction:column;flex:1;min-width:0;background:linear-gradient(#34170e,#562715);border-radius:1em;box-shadow:inset 0 0 0 1px #4d1f0e;overflow:hidden}
+.tray h2{font-size:1.13em;line-height:2;color:#fff1ce;text-align:center}.tray h2 span{color:#ffd38b;font:600 .72em Arial;margin-left:.5em}
+.mat{flex:1;position:relative;border-radius:.72em;min-height:0;margin:0 .28em .28em;background:radial-gradient(ellipse,#fff1ce,#d8a46d);box-shadow:inset 0 4px 12px #5d300d9c;overflow:hidden}
+#belt{height:1.1em;background:repeating-linear-gradient(90deg,#1d0b06 0 2px,#613323 3px,#95664b 8px,#301a10 15px,#170802 18px);border:2px solid #451d0d;border-radius:12px;animation:belt 1.8s linear infinite}
+@keyframes belt{to{background-position:72px 0}}
+.choc{position:absolute;background-image:url(/assets/choco-m929/square.webp);background-size:100% 100%;filter:drop-shadow(0 2px 1px #471d08ab);cursor:default}
+.tens{background-size:100% 10%}.hundreds{background-size:10% 10%}.hot{cursor:pointer;outline:2px solid #fffbcb;outline-offset:1px;border-radius:4px}
+#instruction{padding:.68em .9em;text-align:center;font-size:1.06em;line-height:1.25;color:#fff4ce;background:#2c1109ed;border:1px solid #dfaa61;border-radius:14px;min-height:2.55em;display:grid;place-items:center}
+#actions{display:flex;gap:.5em;justify-content:center}#actions button{flex:1;padding:.8em .23em}
+.case{width:100%;position:relative}.inner{background:radial-gradient(ellipse at top,#592710,#280e08);padding:1em;border-radius:1.03em;text-align:center}
+#answer{margin:.5em auto .3em;display:block;background:#1f0a05;border:1px solid #b37943;border-radius:.4em;font:bold min(6vh,4.2vw) Georgia;color:#ffdc83;line-height:1.35;box-shadow:inset 0 2px 9px #000b}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}#keys button{font-size:min(3.65vh,2.4vw);padding:.31em 0;border-radius:.42em;color:#3a1909;background:linear-gradient(#fff3cb,#edbd79);border:1px solid #fff0c8;box-shadow:0 3px #965020}
+#check{width:100%;margin-top:.7em;padding:.72em .1em;background:linear-gradient(#b4422e,#7c1d16);border-color:#ffb689}#check.next{background:linear-gradient(#648a3c,#3d6223)}
+#dots{display:flex;gap:4px;max-width:36vw;flex-wrap:wrap;justify-content:center}
+#dots i{display:block;width:1em;height:1em;background:#1b0904aa;border:1px solid #ebbd7a;border-radius:25%}#dots i.y{background:linear-gradient(135deg,#fff1b1,#e19734)}#dots i.n{background:#c26a4c}#dots i.here{outline:2px solid #fff5c8;outline-offset:1px}
+#progress{padding:.65em 1em;border-radius:16px;background:#281108ed;color:#ffe4aa;border:1px solid #bc8446}footer{min-height:6vh}#setup{max-width:40vw}#setup span{color:#ffd990}
+#claw{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-92%);height:46%;filter:drop-shadow(0 3px 4px #26100466)}
+#gift,#mental{position:absolute;inset:.45em;border-radius:1em;background:radial-gradient(ellipse,#743b1c,#261006);color:#ffe7b0;display:grid;place-items:center;text-align:center;align-content:center;gap:.65em}
+#gift img{max-height:23vh;max-width:70%;filter:drop-shadow(0 6px 8px #1c0806aa)}
+#gift h2,#mental h2{font-size:1.55em}#mental{background:linear-gradient(#240901cf,#240901bf),url(/assets/choco-m929/bg.webp) center 60%/cover}
+dialog{max-width:min(94vw,560px);max-height:94dvh;color:#fff2d6;width:95%;padding:.4em}dialog::backdrop{background:#1b0906a1;backdrop-filter:blur(4px)}dialog .inner{padding:1.25em}dialog h2{font-size:1.65em;color:#ffd580;margin-bottom:.6em}dialog p{margin:.7em 0;line-height:1.5}dialog .row{justify-content:center;flex-wrap:wrap}label{display:block;text-align:left;margin:.86em 0;color:#ffdfaa}select{display:block;width:100%;margin-top:.34em}#choice button{flex:1}#printSheet{display:none}#results{overflow:auto;max-height:40vh}table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.42em;border-bottom:1px solid #dfab645e}#marks{color:#ffe1a0}
 [hidden]{display:none!important}
-@media(max-width:520px){#game .grouped-material{grid-template-columns:1fr}.pieces{min-height:50px}.controls button{flex:1 1 135px}}
-
-#game .btn[data-add="9"], #game #add { --button-neon:#24eaff; }
-#game .btn[data-add="19"], #game #remove { --button-neon:#ff72cf; }
-#game .btn[data-add="29"] { --button-neon:#c68aff; }
-#game #check { --button-neon:#ffe15c; }
-#game #next { --button-neon:#8cff54; }
-#game #sound { --button-neon:#ffb44d; }
-#game :is(.modes,.controls,.arena-top) .btn {
-  border:2px solid var(--button-neon);
-  background:linear-gradient(155deg,color-mix(in srgb,var(--button-neon) 26%,#07111e),#060913 82%);
-  color:#fff;
-  text-shadow:0 0 8px color-mix(in srgb,var(--button-neon) 65%,transparent);
-  box-shadow:0 5px 0 #020409,0 0 12px color-mix(in srgb,var(--button-neon) 62%,transparent),inset 0 1px #fff5;
-}
-#game :is(.modes,.controls,.arena-top) .btn:is(:hover,[aria-pressed="true"]):not(:disabled) {
-  box-shadow:0 5px 0 #020409,0 0 19px color-mix(in srgb,var(--button-neon) 80%,transparent),inset 0 1px #fff8;
-}
-#game :is(.modes,.controls,.arena-top) .btn:disabled {box-shadow:none;opacity:.52}
-
-#game .game-display.bleja-landscape-tools {position:static;width:auto;padding:0;max-width:100%}
-#game .game-display #horizontal-toggle {
-  border-color:#c68aff;background:#211536;color:#fff;box-shadow:0 0 11px #c68aff80,0 4px #0c0616;
-}
-#game #horizontal-status {background:#111c30;color:#eefaff;border-color:#537f9e}
-#game .keypad {
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;
-  width:min(100%,32rem);margin:0 auto 16px;
-}
-#game .keypad button {
-  min-height:44px;padding:3px;border:2px solid var(--key-neon);border-radius:11px;
-  background:linear-gradient(#17243a,#070b15);color:#fff;font-size:1.32rem;font-weight:900;
-  box-shadow:0 4px #030409,0 0 9px color-mix(in srgb,var(--key-neon) 65%,transparent);
-}
-#game .keypad button:active {transform:translateY(2px)}
-#game .keypad .erase {grid-column:span 2;font-size:1rem}
-@media(max-width:420px){#game .keypad{gap:6px}}
-@media(orientation:landscape) and (max-height:550px) {
-  .wrap .mast {padding-block:8px}
-  .mast h1{font-size:clamp(1.05rem,4vw,1.7rem);margin:0}
-  #game .arena-head,#game .panel{padding-block:8px}
-  #game .equation{font-size:clamp(1.5rem,5vw,2.45rem);margin-bottom:9px}
-  #game .grouped-material{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
-  #game .pieces{min-height:60px}
-  #game .keypad{grid-template-columns:repeat(12,minmax(0,1fr));width:min(100%,42rem)}
-}
-
-#game .level-two {--button-neon:#66dbff}
-#game .level-three {--button-neon:#ff79cf}
-#game #answer {width:2.8em}
-#game #hundredsTray {grid-column:1/-1}
-#game #hundreds {gap:12px;justify-content:center}
-.hundred {
-  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;
-  width:clamp(100px,20vw,156px);padding:5px;border:1px solid #6786a4;
-  border-radius:8px;background:#101b29;
-}
-.hundred-ten {
-  height:clamp(53px,9vw,92px);border-radius:2px;
-  background:repeating-linear-gradient(to bottom,#0006 0 1px,transparent 1px 10%),var(--rod);
-}
-@media(max-width:390px){#game .equation{font-size:clamp(1.25rem,7vw,1.65rem)}}
-.mast .print-pdf {
-  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
-  padding:9px 20px;border:2px solid #fff29b;border-radius:12px;
-  background:linear-gradient(#fff384 0%,#ffc83c 49%,#ffa824 51%,#f48a15 100%);
-  color:#241200;font-weight:900;text-decoration:none;text-shadow:0 1px #fff8;
-  box-shadow:inset 0 2px 0 #fff9,0 6px 0 #8c4307,0 0 17px #ffbd527d;
-  transition:transform .12s,box-shadow .12s;
-}
-.mast .print-pdf:hover {filter:brightness(1.09)}
-.mast .print-pdf:active {transform:translateY(4px);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #8c4307,0 0 12px #ffbd527d}
-.mast .print-pdf:focus-visible {outline:2px solid #fff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.mast .print-pdf {transition:none}}
-.mast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-</style>
-<link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head>
-<body class="mission-unified mission-single">
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="wrap">
-<header class="mast"><div class="mastbar"><div class="masttext">
-<span class="eyebrow">ORBITAL LAB · YEAR 3 · MENTAL MATHS</span>
-<h1>MISSION <em>−9, −19, −29</em></h1>
-<p>Two levels · Subtract a multiple of 10, then add 1.</p>
-</div><div class="mast-actions"><a class="btn print-pdf" href="/pdf/mission-enlever-9-19-29-exercices-en.pdf" target="_blank" rel="noopener">🖨 Print PDF</a><a href="/en/#catalogue" target="_top" class="status-pill"><i></i> All games</a></div></div></header>
-<div class="layout"><main id="game" class="arena">
-<div class="arena-head"><div class="arena-top">
-<div class="horizontal-tools game-display" data-landscape-in-flow><button id="horizontal-toggle" type="button">↻ Landscape mode</button></div>
-<div class="modes" role="group" aria-label="Level">
-<button class="btn ghost level-two" type="button" data-size="2" aria-pressed="true">Level 1 · 2 digits</button>
-<button class="btn pink level-three" type="button" data-size="3" aria-pressed="false">Level 2 · 3 digits</button>
+@media(min-aspect-ratio:2/1),(max-height:580px) and (orientation:landscape){body{font-size:min(2.9vh,1.65vw)}main{padding:1.6vh 2vw;gap:1.2vh}#left{gap:1.25vh;grid-template-rows:1fr 40vh auto}h1{font-size:5.6vh}#bench{grid-template-columns:1fr 24%}.inner{padding:.65em}#answer{font-size:5.5vh}#keys button{font-size:4.7vh}#actions button{padding:.58em .16em}#instruction{padding:.45em .2em;min-height:2.2em}#sign{padding:.35em 2.5em}.sum{font-size:7.8vh}button{padding:.55em .6em}}
+@media(max-aspect-ratio:1/1){body{font-size:min(3.4vw,1.95dvh)}main{padding:1.5dvh 2.6vw;gap:1.1dvh}header{min-height:0}h1{font-size:5.35vw;max-width:47vw}header small{display:none}header button,footer button{padding:.6em .47em}#bench{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:1.5dvh}#left{grid-template-rows:1fr 27dvh auto;gap:1dvh}#sign{padding:.4em 2em}.sum{font-size:min(8.7vw,5.4dvh)}#instruction{min-height:3.4em;padding:.36em}#actions button{font-size:.92em;padding:.68em .1em}#actions{gap:.35em}.tray h2{font-size:.95em}.tray h2 span{display:none}#belt{height:.68em}.case .inner{display:grid;grid-template-columns:27% 1fr;grid-template-rows:auto 1fr auto;gap:.34em;padding:.68em}#answer{margin:0;align-self:center;font-size:6.4vw}.case .label{align-self:center}#keys{grid-area:1/2/4/3;gap:.4em}#keys button{font-size:min(4.5vw,2.7vh);padding:.26em 0}#check{font-size:.92em;margin:0;padding:.6em 0}#progress{flex-direction:column;padding:.44em .55em;gap:.32em}#dots{max-width:34vw;gap:2px}#dots i{width:.68em;height:.68em}footer{min-height:0}#setup{max-width:38vw}#gift img{max-height:14dvh}#claw{height:27%}#gift h2,#mental h2{font-size:1.22em}}
+@media print{@page{size:A4;margin:13mm}body{background:white;color:black;font:13pt Arial}main,dialog,dialog::backdrop{display:none!important}#printSheet{display:block}#printSheet h2{margin-bottom:1em}#printSheet p{margin:1em 0}td,th{padding:4px;border-bottom:1px solid #aaa;text-align:center}}
+.pdf{color:#ffdc95;text-decoration:none;background:#26140ce6;border-radius:.6em;border:1px solid #deb776;padding:.55em .6em}
+ @media(max-width:520px){header .row,footer .row{gap:.3em}footer,header button{font-size:.9em}#actions button{font-size:.86em}h1{font-size:4.85vw}#setup{max-width:31vw}#progress{max-width:33vw}#dots{max-width:30vw}}
+ </style><link rel="canonical" href="https://bleja972.github.io/en/games/subtraction-mission-9-19-29-up-to-999/"></head>
+<body><main>
+<header><div><small>Mental maths workshop　·　Grade 2</small><h1>The Amazing <em>Chocolate Factory</em></h1></div><div class=row><button id=sound>Sound on</button><button id=help>Help</button><button id=full aria-label="Full screen" title="Full screen">⛶</button></div></header>
+<div id=bench><div id=left>
+<div id=sign><div id=order class=label></div><div class=sum id=question></div></div>
+<section id=machine><div id=trays>
+<div class=tray id=hundredTray><h2>Hundreds<span>100</span></h2><div class=mat id=hundreds></div></div>
+<div class=tray><h2>Tens<span>10</span></h2><div class=mat id=tens></div></div>
+<div class=tray><h2>Ones<span>1</span></h2><div class=mat id=units></div></div>
+</div><div id=belt></div>
+<div id=mental hidden><h2>Your turn!</h2><button id=show>Show chocolates</button></div>
+<div id=gift hidden><img src="/assets/choco-m929/box.webp" alt="Box of chocolates"><h2 id=reward></h2></div></section>
+<div><div id=instruction role=status></div><div id=actions style="margin-top:.62em"><button id=add>− 10 · Remove</button><button id=split>Split a block</button><button id=take>+ 1 · Add</button></div></div>
 </div>
-<div class="modes" aria-label="Choose subtraction">
-<button type="button" class="btn ghost" data-add="9" aria-pressed="true">−9</button>
-<button type="button" class="btn pink" data-add="19" aria-pressed="false">−19</button>
-<button type="button" class="btn orange" data-add="29" aria-pressed="false">−29</button>
-</div><button id="sound" type="button" class="btn ghost" aria-pressed="true">♫ Sound: ON</button>
-</div></div>
-<div class="panel">
-
-<form id="exercise">
-<div class="equation"><span id="operation"></span><input id="answer" aria-label="Subtraction result" type="text" inputmode="none" autocomplete="off" maxlength="3"></div>
-<div class="keypad" id="keypad" role="group" aria-label="Number pad">
-<button type="button" data-digit="1" style="--key-neon:#24eaff">1</button>
-<button type="button" data-digit="2" style="--key-neon:#ff72cf">2</button>
-<button type="button" data-digit="3" style="--key-neon:#c68aff">3</button>
-<button type="button" data-digit="4" style="--key-neon:#ffb44d">4</button>
-<button type="button" data-digit="5" style="--key-neon:#8cff54">5</button>
-<button type="button" data-digit="6" style="--key-neon:#ff687e">6</button>
-<button type="button" data-digit="7" style="--key-neon:#ffe15c">7</button>
-<button type="button" data-digit="8" style="--key-neon:#66dbff">8</button>
-<button type="button" data-digit="9" style="--key-neon:#ed66f6">9</button>
-<button type="button" data-digit="0" style="--key-neon:#a3ffbc">0</button>
-<button type="button" class="erase" data-digit="erase" style="--key-neon:#ff9865">Clear</button>
-</div>
-<p class="mission" id="instruction"></p>
-<div class="grouped-material">
-<section class="tray" id="hundredsTray" hidden><h3>Hundreds</h3><div class="pieces" id="hundreds"></div></section>
-<section class="tray"><h3>Tens</h3><div class="pieces" id="tens"></div></section>
-<section class="tray"><h3>Ones</h3><div class="pieces" id="ones"></div></section>
-</div>
-<div class="controls">
-<button class="btn primary" id="add" type="button">Take away 10</button>
-<button class="btn pink" id="remove" type="button">Add 1</button>
-<button class="btn orange" id="check" type="submit">Check</button>
-<button class="btn primary" id="next" type="button" hidden>Next →</button>
-</div>
-<p class="feedback" id="feedback" role="status"></p>
-</form>
-</div></main></div></div>
-<script data-numeric-pad>
-'use strict';
-const get = id => document.getElementById(id);
-const buttons = [...document.querySelectorAll('[data-add]')];
-const answer = get('answer'), feedback = get('feedback');
-const levels=[...document.querySelectorAll('[data-size]')];
-const rodColors=['#24eaff','#ff72cf','#b384ff','#ffac4d','#85fa58','#ff5b73','#ffe75b','#5ea2ff','#32f0bc','#ff884f'];
-let digits=2;
-function eligibleNumbers(digitCount, add) {
-  const min=Math.max(digitCount===2?10:100,add+1);
-  const max=digitCount===2?99:999;
-  return Array.from({length:max-min+1},(_,i)=>min+i).filter(n=>n%10!==9 && n>=add+1);
+<section class=case><div class=inner><div class=label>Your answer</div><output id=answer>?</output><div id=keys></div><button id=check>Check</button></div></section></div>
+<footer><button id=setup></button><div id=progress class=row><span id=marks></span><div id=dots></div></div><div class=row><a class=pdf href="/pdf/choco-m929-en.pdf" target="_blank" rel="noopener">PDF</a><button id=restart>Settings</button></div></footer>
+<img id=claw src="/assets/choco-m929/claw.webp" hidden alt="">
+</main><dialog id=modal></dialog><div id=printSheet></div>
+<script>
+const $=x=>document.getElementById(x),on=(x,f)=>$(x).onclick=f, modes=['Guided learning','Practice','Test'],levels=['Two digits · no regrouping','Two digits · make a ten','Split a block','Three digits · no regrouping','Three digits · regrouping','Mixed challenge']
+const sounds=['/assets/choco-m929/amb.mp3','/assets/choco-m929/lever.mp3','/assets/choco-m929/snap.mp3','/assets/choco-m929/ding.mp3'].map(src=>new Audio(src))
+sounds[0].loop=true;sounds[0].volume=.24;sounds.slice(1).forEach(a=>a.volume=.7)
+let opened=false,muted=false,lv=1,mode=0,total=10,adds=[9],deck=[],index=0,records=[],n,a,added,removed,broken,typed,attempts,assist,done,busy,visible,epoch=0
+const pick=xs=>xs[Math.floor(Math.random()*xs.length)]
+function shuffle(xs){for(let i=xs.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs}
+function play(i){if(muted||document.hidden)return;let s=sounds[i];if(i)s.currentTime=0;if(s.paused)s.play().catch(()=>{})}
+function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}
+document.addEventListener('pointerdown',()=>play(0));document.addEventListener('keydown',()=>play(0))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sounds.forEach(s=>s.pause());else play(0)})
+on('full',()=>document.fullscreenElement?document.exitFullscreen():full())
+on('sound',()=>{muted=!muted;$('sound').textContent=muted?'Sound off':'Sound on';if(muted)sounds.forEach(s=>s.pause());else play(0)})
+function pool(l,k){
+ const list=[]
+ for(let x=k+1;x<=999;x++){
+ const low=x<100,carry=x%10===9,borrow=x%100<k+1
+ const tier=low?(carry?2:1):borrow?3:(carry?5:4)
+ if(tier===l)list.push(x)
+ }
+ return list
 }
-let addend=9, number=0, added=0, crossed=false, complete=false;
-let muted=false, audio;
-
-function sound(kind) {
-  if(muted)return;
-  try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if(audio.state==='suspended')audio.resume().catch(()=>{});
-    const frequencies = kind==='good'?[440,660,880,1320]:kind==='bad'?[230,150]:[450];
-    frequencies.forEach((frequency,index)=>{
-      const success=kind==='good';
-      const oscillator=audio.createOscillator(), gain=audio.createGain(), t=audio.currentTime+index*(success ? .075:.09);
-      const duration=success&&index===frequencies.length-1 ? .28 : .15;
-      oscillator.type=success&&index%2===0?'sine':'triangle';
-      oscillator.frequency.setValueAtTime(success?frequency*.78:frequency,t);
-      if(success)oscillator.frequency.exponentialRampToValueAtTime(frequency,t+.05);
-      gain.gain.setValueAtTime(.0001,t);
-      gain.gain.exponentialRampToValueAtTime(success ? .065:.04,t+.012);
-      gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-      oscillator.connect(gain).connect(audio.destination);
-      oscillator.start(t);
-      oscillator.stop(t+duration+.01);
-    });
-  } catch {}
+function series(){
+ let group=[],ks=[],seen=new Set(),out=[]
+ for(let i=0;i<total;i++){
+ if(!group.length)group=shuffle([1,2,3,4,5]);if(!ks.length)ks=shuffle([...adds])
+ let l=lv===6?group.pop():lv,k=ks.pop(),list=pool(l,k),unused=list.filter(x=>!seen.has(x+':'+k)),x=pick(unused.length?unused:list)
+ if(i===0&&lv===1&&k===9&&mode===0)x=46
+ seen.add(x+':'+k);out.push([x,k])
+ }return out
 }
-function showFeedback(message='', kind='') {
-  feedback.textContent=message;
-  feedback.className='feedback '+kind;
+function begin(){deck=series();index=0;records=[];exercise()}
+function exercise(){
+ epoch++;opened=false;busy=done=broken=assist=false;added=removed=attempts=0;typed='';[n,a]=deck[index];visible=mode===0
+ $('claw').hidden=true;$('gift').hidden=true;$('check').textContent='Check';$('check').className=''
+ $('order').textContent='Order '+(index+1)+' / '+total
+ $('question').innerHTML=n+' <span>− '+a+'</span> = ?'
+ $('setup').innerHTML='<span>Level '+lv+'</span> · '+['Guided','Practice','Test'][mode]+' ▾'
+ $('hundredTray').hidden=n<100
+ $('show').hidden=mode===2
+ $('mental').querySelector('h2').textContent=mode===2?'Work it out on your own.':'Your turn!'
+ update();draw();guide();progress()
 }
-function pieces(id, type, count, decorate='') {
-  const holder=get(id);
-  holder.replaceChildren();
-  let group;
-  for(let index=0;index<count;index++){
-    if(index%5===0){
-      group=document.createElement('div');
-      group.className='bundle';
-      holder.append(group);
-    }
-    const block=document.createElement('span');
-    const extra=decorate==='arriving' && id==='tens' ? decorate : index===count-1?decorate:'';
-    block.className=(type==='block10'?'hundred-ten':type)+(extra?' '+extra:'');
-    if(type==='block10')block.style.setProperty('--rod',rodColors[index%rodColors.length]);
-    block.setAttribute('role','img');
-    block.setAttribute('aria-label',type==='block10'?'One ten':extra==='unit-removed'?'One crossed-out unit':'One unit');
-    group.append(block);
-  }
+function parts(){
+ const v=n-added*10+removed
+ return [Math.floor(v/100)-Number(opened),Math.floor(v/10)%10+10*Number(opened),v%10]
 }
-function updateButtons() {
-  const required=(addend+1)/10;
-  get('add').disabled=complete||added===required;
-  get('remove').disabled=complete||added!==required||crossed;
-  const remaining=required-added;
-  get('instruction').textContent=remaining
-    ? 'Remove '+remaining+(remaining===1?' ten.':' tens, one at a time.')
-    : crossed?'Count the hundreds, tens and ones.':'Add one unit.';
+function needOpen(){return added<(a+1)/10&&parts()[1]===0}
+function stage(){return needOpen()?'split':added<(a+1)/10?'add':removed<1?'take':'answer'}
+function guide(){
+ let k=stage(),left=(a+1)/10-added
+ let str=!visible?(mode===1?'Work it out in your head or use the chocolates.':'Type your answer and check it.') :
+ k==='add'?(added===0?'To subtract '+a+', take away '+(a+1)+' then add 1.':'Remove '+left+' more strip'+(left>1?'s':'')+' of ten.') :
+ needOpen()?'Split a block of 100 into ten strips.':k==='split'?'You need more squares. Break a strip of ten.' :
+ k==='take'?'Add one square back.' :
+ 'Count the squares left and type the answer.'
+ $('instruction').textContent=str
 }
-get('keypad').addEventListener('click',event=>{
-  const key=event.target.closest('[data-digit]')?.dataset.digit;
-  if(!key||answer.readOnly)return;
-  let start=answer.selectionStart??answer.value.length;
-  const end=answer.selectionEnd??start;
-  if(key==='erase'){
-    if(start===end)start=Math.max(0,start-1);
-    answer.setRangeText('',start,end,'end');
-  }else if(answer.value.length-(end-start)<answer.maxLength){
-    answer.setRangeText(key,start,end,'end');
-  }
-  answer.focus({preventScroll:true});
-});
-function renderTens(animate=false) {
-  const tens=Math.floor(number/10)-added;
-  const hundreds=Math.floor(tens/10);
-  const exchanged=animate&&tens%10===9;
-  const holder=get('hundreds');
-  get('hundredsTray').hidden=hundreds===0;
-  holder.innerHTML=Array.from({length:hundreds},(_,i)=>{
-    const arrival='';
-    const rods=rodColors.map(color=>'<span class="hundred-ten" style="--rod:'+color+'"></span>').join('');
-    return '<span class="hundred'+arrival+'" role="img" aria-label="One hundred made of ten tens">'+rods+'</span>';
-  }).join('');
-  pieces('tens','block10',tens%10,exchanged?'arriving':'');
-  return exchanged;
+function progress(){
+ $('marks').textContent=mode===2?records.length+' / '+total:records.filter(r=>r.ok).length+' / '+total
+ $('dots').innerHTML=deck.map((_,i)=>'<i class="'+(records[i]?(mode===2||records[i].ok?'y':'n'):i===index?'here':'')+'"></i>').join('')
 }
-function newExercise() {
-  const candidates=eligibleNumbers(digits,addend).filter(n=>n!==number);
-  number=candidates[Math.floor(Math.random()*candidates.length)];
-  added=0;
-  crossed=false;
-  complete=false;
-  get('operation').textContent=number+' − '+addend+' =';
-  answer.value='';
-  answer.readOnly=false;
-  get('keypad').hidden=false;
-  get('check').hidden=false;
-  get('next').hidden=true;
-  renderTens();
-  pieces('ones','block1',number%10);
-  showFeedback();
-  updateButtons();
+function update(){
+ $('split').textContent=needOpen()?'Split a block':'Split a block';$('mental').hidden=visible||done
+ $('actions').hidden=!visible||done
+ for(let k of ['add','split','take']){let active=k===stage()&&!busy&&!done;$(k).disabled=!active;$(k).className=active?'gold':''}
+ $('answer').textContent=typed||'?'
+ $('check').disabled=busy||(!done&&visible&&stage()!=='answer')
+ $('keys').querySelectorAll('button').forEach(b=>b.disabled=busy||done)
 }
-get('add').onclick=()=>{
-  if(get('add').disabled)return;
-  added++;
-  const exchanged=renderTens(true);
-  showFeedback(exchanged?'Exchange one hundred for 10 tens and remove one ten.':'');
-  sound('tap');
-  updateButtons();
-  if(get('add').disabled)get('remove').focus();
-};
-get('remove').onclick=()=>{
-  if(get('remove').disabled)return;
-  crossed=true;
-  pieces('ones','block1',number%10+1,'arriving');
-  showFeedback();
-  sound('tap');
-  updateButtons();
-  answer.focus();
-};
-get('exercise').onsubmit=event=>{
-  event.preventDefault();
-  if(complete)return;
-  if(!crossed){showFeedback('Use the tens and ones first.');return;}
-  if(!answer.value.trim()){showFeedback('Enter the answer in the box above.');answer.focus();return;}
-  if(!/^\d{1,3}$/.test(answer.value.trim())||Number(answer.value)!==number-addend){
-    showFeedback('Try again. Count all the ones, including the one added.','bad');
-    sound('bad');
-    answer.select();
-    return;
-  }
-  complete=true;
-  answer.readOnly=true;
-  get('keypad').hidden=true;
-  showFeedback('Well done! '+number+' − '+addend+' = '+(number-addend)+'.','good');
-  sound('good');
-  updateButtons();
-  get('check').hidden=true;
-  get('next').hidden=false;
-  get('next').focus();
-};
-buttons.forEach(button=>{button.onclick=()=>{
-  addend=Number(button.dataset.add);
-  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
-};});
-levels.forEach(button=>{button.onclick=()=>{
-  digits=Number(button.dataset.size);
-  levels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  newExercise();
-};});
-get('next').onclick=()=>{newExercise();get('add').focus();};
-get('sound').onclick=()=>{
-  muted=!muted;
-  get('sound').textContent=muted?'♫ Sound: OFF':'♫ Sound: ON';
-  get('sound').setAttribute('aria-pressed',String(!muted));
-  if(!muted)sound('tap');
-};
-const canvas=get('stars'),ctx=canvas.getContext('2d');
-if(ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let stars=[];
-  function resize(){
-    canvas.width=innerWidth;
-    canvas.height=innerHeight;
-    stars=Array.from({length:70},()=>[Math.random()*canvas.width,Math.random()*canvas.height,Math.random()*1.2+.4]);
-  }
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#80daff70';
-    for(const star of stars){
-      star[1]=(star[1]+.3)%canvas.height;
-      ctx.beginPath();
-      ctx.arc(...star,0,2*Math.PI);
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  resize();
-  addEventListener('resize',resize);
-  requestAnimationFrame(draw);
+const ids=['hundreds','tens','units']
+function draw(){
+ let arr=parts()
+ ids.forEach((id,j)=>{
+ let mat=$(id),m=arr[j],w=mat.clientWidth,h=mat.clientHeight;mat.replaceChildren()
+ if(!m||!w||!h)return
+ let cols=1,size=0,ratio=j===1?10:1
+ for(let c=1;c<=m;c++){let d=Math.min(w/(c+.12),h/((ratio+.09)*Math.ceil(m/c)));if(d>size){cols=c;size=d}}
+ if(j===1){cols=m;size=Math.min(w/(m*1.14+.15),h/10.5)}
+ let rows=Math.ceil(m/cols),gap=size*(j===1?.13:.07)
+ if(j===2)size=Math.min(size,Math.min(w,h)*.31)
+ gap=size*(j===1?.13:.07)
+ let dx=size+gap,dy=size*ratio+gap
+ for(let i=0;i<m;i++){
+ let el=document.createElement('div'),action=j===1?'add':j===0?'split':''
+ el.className='choc '+id+(action&&stage()===action&&!busy&&!done?' hot':'')
+ el.style.cssText='width:'+size+'px;height:'+size*ratio+'px;left:'+((w-cols*dx+gap)/2+i%cols*dx)+'px;top:'+((h-rows*dy+gap)/2+Math.floor(i/cols)*dy)+'px'
+ if(action)el.onclick=()=>move(action,el)
+ mat.append(el)
+ }
+ })
 }
-newExercise();
-</script>
-<script defer src="/assets/affichage-horizontal.js?v=arcade-player-1"></script>
-</body></html>
+new ResizeObserver(draw).observe($('machine'))
+function fly(el,from,duration){
+ let r=el.getBoundingClientRect()
+ return el.animate([{transform:'translate('+(from.x-r.x)+'px,'+(from.y-r.y)+'px) scale(.5)',opacity:.4},{transform:'none',opacity:1}],{duration,easing:'ease-out'}).finished.catch(()=>{})
+}
+async function move(k,el){
+ if(!visible||done||busy||k!==stage()||$('modal').open)return
+ let token=epoch,old=parts();busy=true;update()
+ if(k==='take'){
+ play(1);removed++;draw()
+ const carry=old[2]===9,large=carry&&old[1]===9
+ const target=$(large?'hundreds':carry?'tens':'units').lastElementChild
+ if(carry)$('instruction').textContent=large?'10 strips of ten make a block of 100.':'10 squares make one strip of ten.'
+ if(target)await fly(target,{x:innerWidth,y:target.getBoundingClientRect().y},carry?920:470)
+ }else if(k==='split'&&needOpen()){
+ play(2);let origin=(el||$('hundreds').lastElementChild).getBoundingClientRect();opened=true;draw()
+ $('instruction').textContent='100 squares = 10 strips of ten.'
+ await Promise.all([...$('tens').children].map((u,i)=>fly(u,{x:origin.x+i*origin.width/10,y:origin.y},520+i*43)))
+ }else{
+ play(1);let block=el||$('tens').lastElementChild,r=block.getBoundingClientRect(),cl=$('claw')
+ cl.hidden=false;cl.style.left=r.x+r.width/2+'px';cl.style.top=r.y+r.height*.42+'px'
+ cl.animate([{translate:'0 -85vh'},{translate:'0 0',offset:.42},{translate:'0 0',offset:.56},{translate:'0 -85vh'}],{duration:790,easing:'ease-in-out'})
+ await block.animate([{translate:'0 0'},{translate:'0 0',offset:.56},{translate:'0 -85vh'}],{duration:790,easing:'ease-in-out'}).finished.catch(()=>{})
+ if(token!==epoch)return
+ cl.hidden=true;added++;opened=false
+ }
+ if(token!==epoch)return
+ busy=false;update();draw();guide()
+}
+for(let id of ['add','split','take'])on(id,()=>move(id))
+on('show',()=>{assist=visible=true;update();draw();guide()})
+function type(k){
+ if($('modal').open||busy)return
+ if(k==='✓'){check();return}
+ if(done)return
+ if(k==='⌫')typed=typed.slice(0,-1)
+ else if(typed.length<3)typed=String(+(typed+k))
+ $('answer').textContent=typed||'?'
+}
+for(let k of '123456789⌫0✓'){let button=document.createElement('button');button.textContent=k;button.onclick=()=>type(k);if(k==='✓')button.ariaLabel='Check';if(k==='⌫')button.ariaLabel='Delete';$('keys').append(button)}
+on('check',check)
+document.addEventListener('keydown',e=>{if($('modal').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;let k=/^\d$/.test(e.key)?e.key:({Backspace:'⌫',Delete:'⌫',Enter:'✓'})[e.key];if(k){e.preventDefault();type(k)}})
+function check(){
+ if(busy||$('modal').open)return
+ if(done){if(index+1===total)report();else{index++;exercise()}return}
+ if(visible&&stage()!=='answer'){guide();return}
+ if(!typed){$('instruction').textContent='Use the keypad to enter your answer.';return}
+ let ok=+typed===n-a
+ if(!ok&&mode!==2){
+ attempts++;typed='';update();$('instruction').textContent=visible?'Count the blocks, strips and squares again.':'Subtract '+(a+1)+' then add 1. Try again!'
+ $('answer').animate([{translate:'-6px'},{translate:'6px'},{translate:'0'}],{duration:220});return
+ }
+ records.push({n,a,ok,typed,attempts,assist});done=true;update();progress()
+ $('check').textContent=index+1===total?'Results':'Next →';$('check').className='next'
+ if(mode===2){$('instruction').textContent='Answer saved.';$('mental').hidden=false;return}
+ $('question').innerHTML=n+' − '+a+' = <span>'+(n-a)+'</span>'
+ $('instruction').textContent=n+' − '+(a+1)+' = '+(n-a-1)+'　then　'+(n-a-1)+' + 1 = '+(n-a)
+ $('reward').textContent='Well done! '+(n-a)+' chocolates packed.'
+ $('gift').hidden=false;play(3)
+ $('gift').animate([{opacity:0},{opacity:1}],{duration:350})
+ $('gift').querySelector('img').animate([{translate:'-80% 0',opacity:0},{translate:'3% 0',opacity:1,offset:.77},{translate:'0 0'}],{duration:730,easing:'ease-out'})
+}
+function modal(html){
+ let d=$('modal');d.innerHTML='<div class=inner>'+html+'</div>';if(!d.open)d.showModal()
+}
+function setup(){
+ let choices=adds.slice()
+ modal('<h2>Choose a set</h2><label>Level<select id=level>'+levels.map((x,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+x+'</option>').join('')+'</select></label><div class=row id=choice></div><label>Mode<select id=mode>'+modes.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></label><label>Set size<select id=len><option value=10>10 questions</option><option value=20>20 questions</option></select></label><p>Choose one or more numbers to subtract.</p><div class=row><button id=back>Back</button><button class=gold id=go>Start</button></div>')
+ $('level').value=lv;$('mode').value=mode;$('len').value=total
+ for(let k of [9,19,29]){
+ let b=document.createElement('button');b.textContent='−'+k;b.setAttribute('aria-pressed',choices.includes(k))
+ b.onclick=()=>{if(choices.includes(k))choices=choices.filter(x=>x!==k);else choices.push(k);b.setAttribute('aria-pressed',choices.includes(k));$('go').disabled=!choices.length};$('choice').append(b)
+ }
+ on('back',()=>$('modal').close())
+ on('go',()=>{lv=+$('level').value;mode=+$('mode').value;total=+$('len').value;adds=choices;$('modal').close();full();begin()})
+}
+on('setup',setup);on('restart',setup)
+on('help',()=>{
+ modal('<h2>The chocolate maker’s secret</h2><p>1 block = 100 squares<br>1 strip = 10 squares</p><p><b>− 9</b>　→　− 10 then + 1<br><b>− 19</b>　→　− 20 then + 1<br><b>− 29</b>　→　− 30 then + 1</p><p>Remove one strip at a time. If you run out, split a block into ten strips. Then add one square. Ten squares make a strip.</p><p>Tap the strips to remove them or use the buttons. Type your answer and press ✓ or Enter.</p><button id=worksheet>Print this set</button> <button class=gold id=back>Back</button>')
+ on('back',()=>$('modal').close())
+})
+function summary(){return '<p>'+modes[mode]+' · Level '+lv+' · '+records.filter(r=>r.ok&&!r.attempts).length+' / '+total+' correct on the first try</p>'}
+function table(bilan){
+ return '<table><thead><tr><th>No.</th><th>Problem</th>'+(bilan?'<th>Answer</th><th>Correct answer</th><th>Review</th>':'<th>Answer</th>')+'</tr></thead><tbody>'+deck.map(([x,k],i)=>{
+ let r=records[i];return '<tr><td>'+(i+1)+'</td><td>'+x+' − '+k+'</td>'+(bilan?'<td>'+r.typed+'</td><td>'+(x-k)+'</td><td>'+(!r.ok?'Review':r.attempts?'Corrected':r.assist?'With help':'Correct')+'</td>':'<td>____________</td>')+'</tr>'}).join('')+'</tbody></table>'
+}
+function printPage(bilan){
+ $('printSheet').innerHTML='<h2>The Amazing Chocolate Factory · Grade 2</h2><p>Name ____________________　 Date ___________</p>'+(bilan?summary():'<p>Subtract the tens, then add 1.</p>')+table(bilan)
+ let was=$('modal').open;if(was)$('modal').close();window.print();if(was)report()
+}
+document.addEventListener('click',e=>{if(e.target.id==='worksheet'){$('modal').close();printPage(false)}})
+function report(){
+ modal('<h2>Your results</h2>'+summary()+'<div id=results>'+table(true)+'</div><p></p><div class=row><button id=export>Print</button><button id=again>Play again</button><button id=change class=gold>New set</button></div>')
+ on('export',()=>printPage(true));on('again',()=>{$('modal').close();begin()});on('change',setup)
+}
+const opts=new URLSearchParams(location.search)
+mode=Math.max(0,['learn','practice','test'].indexOf(opts.get('mode')))
+total=opts.get('questions')==='20'?20:10
+begin()
+</script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
