@@ -1,0 +1,169 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>La pâtisserie extraordinaire • CM1</title>
+<link rel="canonical" href="https://bleja972.github.io/jeux/patisserie-fractions-cm1/"><meta name="description" content="50 questions en 10 missions pour représenter, comparer et décomposer des fractions, calculer une fraction de quantité et lire les fractions décimales."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/patisserie-cm1-fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>header a{color:inherit;text-decoration:none;padding:.25em}header{flex-wrap:wrap}:root{--MORE:url(/assets/patisserie-ce1/0.webp)}:root{--FOOD:url(/assets/patisserie-ce1/1.webp)}:root{--BG:url(/assets/patisserie-ce1/2.webp)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd6;font:clamp(16px,1.3vw,34px) system-ui;background:#291309}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b080477,#24100a30 60%,#170800a3),var(--BG) center/cover;z-index:-1}
+button{color:inherit;font:inherit;font-weight:650;border:1px solid #deb06d99;background:#28130cec;border-radius:2em;padding:.6em 1.1em;cursor:pointer;transition:transform .18s,filter .2s}button:hover:not(:disabled),button:focus-visible{filter:brightness(1.2);transform:translateY(-3px);outline:2px solid #ffd585}button:disabled{opacity:.55;cursor:default}
+header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;padding:1.6vh 3vw;font-size:.86em}main{text-align:center;width:94%;margin:auto;padding-bottom:2vh}
+h1,h2,p{margin:.28em auto}h1,h2{font:italic bold min(5.2vw,9vh) Georgia;color:#ffebbf;text-shadow:0 3px 8px #170804}h2{font-size:clamp(27px,3vw,70px)}small,.tag{font:bold .74em system-ui;text-transform:uppercase;letter-spacing:.16em;color:#ffda99;text-shadow:0 1px 5px #150601}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1em;width:min(84vw,158vh);margin:3vh auto}.tile{border-radius:1em;padding:0;overflow:hidden;background:linear-gradient(#612919,#210e08);box-shadow:0 6px 21px #18060077;position:relative}.tile b{display:grid;place-items:center;min-height:3.1em;font:600 1.04em Georgia;padding:.3em}.tile small{position:absolute;left:.6em;top:.6em;background:#270f08ed;border:1px solid #ecc389;padding:.42em .6em;border-radius:2em}.pic{display:block;background-image:var(--FOOD);background-size:200% 200%;background-position:var(--x) var(--y);height:clamp(95px,19vh,23vw)}.extra{background-image:var(--MORE)}
+.gold,.answer{background:linear-gradient(#fff4d5,#eec083);color:#441a0a;box-shadow:0 .2em #783f20}.answer{font:bold 1.45em Georgia;min-width:4em}.panel{margin:1vh auto;width:min(96%,58em);padding:1.2em;background:linear-gradient(120deg,#36170df7,#1f0e08ed);border:1px solid #ffcc85;border-radius:1.5em;box-shadow:0 12px 45px #20080580}.stage{display:flex;align-items:center;justify-content:space-evenly;gap:2em;margin:1.2em auto}.work{width:48%}.work p{font-weight:550;line-height:1.45}
+.plate{position:relative;width:min(32vw,44vh);aspect-ratio:1;border-radius:100%;background:radial-gradient(#d5c8ae 59%,#fff5de 64%,#ba8743 65%,#fff7dd 66%,#e0cba6 69%,#ac7540 70%);box-shadow:0 12px 20px #0007;margin:auto}.square{border-radius:8%;background:linear-gradient(135deg,#fff3d6,#c0a885);border:4px double #c4914c}.piece{position:absolute;inset:7%;background-size:224% 224%;background-position:var(--px) var(--py);background-image:var(--FOOD);clip-path:var(--cut);transition:filter .65s,opacity .65s,translate .65s;animation:serve .65s both;animation-delay:var(--delay)}.dim{filter:grayscale(1);opacity:.19}.mac{background-image:var(--MORE);background-size:200%;background-position:left top;border-radius:50%;inset:auto;clip-path:circle(48%)}
+@keyframes serve{from{transform:translate(var(--dx),var(--dy)) scale(.92)}to{transform:none}}
+.knife{width:75%;position:absolute;top:45%;left:46%;transform-origin:5% 50%;animation:slice 1s both;pointer-events:none}@keyframes slice{0%{opacity:0;transform:translate(20%,-60%) rotate(-85deg)}25%{opacity:1}75%{transform:rotate(25deg);opacity:1}100%{opacity:0;transform:translate(55%,20%) rotate(35deg)}}
+.fr{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;min-width:1em;margin:0 .2em}.fr>*+*{border-top:.08em solid}.eq{font:bold 1.75em Georgia;margin:.4em}.fr input{font:inherit;width:1.65em;text-align:center;color:#431908;background:#fff2cf;border-radius:.2em;border:0;margin:.08em}.fr input:focus{outline:3px solid #f49941}.fr input:disabled{background:transparent;color:inherit}.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:.32em;margin:.8em auto;max-width:23em}.pad button{padding:.37em .1em;background:#64301e;border-radius:.55em}.pad button:last-child{grid-column:span 2}.mini{width:min(18vw,22vh);margin:.6em auto}.mini .knife{display:none}#feedback{min-height:1.7em;font-weight:650;color:#ffda91}.cake{height:auto;position:relative;width:min(39vh,70vw);aspect-ratio:1;margin:1em auto;border-radius:1em}.fire{position:absolute;width:3%;height:7%;background:radial-gradient(ellipse at bottom,#fff,#ffca39 56%,#ff6100);border-radius:90% 15% 60% 50%;box-shadow:0 0 15px orange;animation:burn .23s infinite alternate}@keyframes burn{to{transform:skew(11deg) scaleY(.8)}}
+.crumb{position:fixed;top:-4vh;pointer-events:none;animation:fall 1.7s ease-in forwards;width:.55em;height:.85em;border-radius:40% 5%;background:#ffcf74}@keyframes fall{to{transform:translate(7vw,112vh) rotate(680deg)}}
+@media(max-width:850px){.grid{width:98%;grid-template-columns:repeat(2,1fr);gap:.6em}.pic{height:13vh}.tile b{font-size:.94em}h1{font-size:9vw}.stage{flex-direction:column;gap:.8em}.work{width:100%}.plate{width:min(48vw,25vh)}.mini{width:19vw}.panel{padding:.65em;width:100%}header{font-size:12px}nav{gap:.3em}.row{gap:.4em}.eq{font-size:1.4em}.answer{min-width:2.5em;padding:.48em}.tag{letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.knife,.crumb{display:none}}
+.topping{position:absolute;top:0;width:10%;aspect-ratio:1;animation:drop 1s both;pointer-events:none}.berry{background:var(--FOOD) 12% 9%/970%;border-radius:65% 60% 75% 35%;box-shadow:1px 3px 4px #32080377}.chip{background:linear-gradient(120deg,#ad6040,#341106 54%,#914c31);height:4%;border-radius:50% 10%;box-shadow:2px 3px #371308}
+@keyframes drop{0%{transform:translateY(-13vh) rotate(-60deg);opacity:0}25%{opacity:1}72%{transform:translateY(17vh) rotate(130deg)}84%{transform:translateY(15vh) rotate(149deg)}100%{transform:translateY(17vh) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.topping{display:none}}
+@media(min-width:851px){.work p{font-size:1.26em}.panel{margin-top:3vh}}
+ 
+.tablet2{position:relative;width:min(35vw,55vh);display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1.5px,.105vw,3px);background:#000;padding:1.6%;border-radius:.7em;box-shadow:0 0 0 3px #ffd9a1,0 12px 19px #10050099;margin:auto}
+.tablet2 i{aspect-ratio:1;border-radius:2%;background:var(--FOOD) 58.9% 57.8%/900% 900%;box-shadow:inset 0 0 0 1px #431d0e,inset 2px 2px 4px #fff5;animation:place2 .35s backwards}
+.tablet2 .grey{background:linear-gradient(135deg,#f1f3f5,#b1b8c0);box-shadow:inset 2px 2px 3px white,inset -3px -3px 4px #67717c}
+.tablet2 .grey:before{content:'';display:block;margin:11%;aspect-ratio:1;border-radius:6%;background:linear-gradient(145deg,#c7cdd3,#e6e9ed);border:1px solid #9fa5aa}
+@keyframes place2{from{transform:translateY(-8%);opacity:0}}
+@media(max-width:850px){.tablet2{width:min(78vw,38vh)}}
+@media(prefers-reduced-motion:reduce){.tablet2 i{animation:none}}
+ .dessert{width:min(26vw,38vh);height:auto;aspect-ratio:1;border-radius:1em;box-shadow:0 6px 21px #190802;border:1px solid #e8ba81}.work p{margin-bottom:1em}.answer{font:bold 1.15em Georgia;padding:.55em .75em;min-width:2.6em}.tablet2{padding:.35em}.piece[role],.tablet2 i[role]{cursor:pointer}.piece[role]:focus-visible,.tablet2 i[role]:focus-visible{filter:drop-shadow(0 0 8px gold) brightness(1.6)}.eq input,#word{font:inherit;width:3em;border:1px solid #dcac62;background:#ffedd2;border-radius:.28em;color:#411b09;text-align:center;padding:.12em}#word{display:block;width:94%;padding:.55em;margin:1em auto}.measure{display:block}.measure .work{width:96%;margin:auto}.ruler{position:relative;width:90%;height:4px;background:#ffe8b6;margin:5em auto 4em}.tick{position:absolute;top:50%;transform:translate(-50%,-50%);border:none;background:none;width:5%;height:3.5em;padding:0;opacity:1!important;transition:none}.tick:hover:not(:disabled){transform:translate(-50%,-50%);background:#ffd87844}.tick:before{content:'';position:absolute;width:3px;height:1.15em;background:#ffe8b6;top:50%;left:50%;transform:translate(-50%,-50%)}.big:before{height:2em}.tick span,.tick b{position:absolute;left:50%;transform:translateX(-50%);top:85%}.tick b{top:-30%;color:#ffcb6e}.marked:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1.1em;aspect-ratio:1;background:#ff6177;border:2px solid white;border-radius:100%}.ribbon{position:absolute;bottom:.95em;height:1.2em;left:0;background:linear-gradient(#ffb625,#fff2a1,#cc7620);border-right:2px solid #ffe7b5;animation:stretch .75s both;transform-origin:left}@keyframes stretch{from{transform:scaleX(0)}}.panel{max-width:95vw}
+@media(max-width:850px){.dessert{width:min(38vw,19vh)}.ruler{width:98%}.measure .work{width:100%}.tick{width:6%}.work p{margin-bottom:.55em}.answer{font-size:1.05em}.eq input{width:2.9em}}
+</style>
+<header><nav><a href="/">⌂ Accueil</a><button onclick="menu()">← Vitrine</button></nav><nav><a href="/pdf/patisserie-cm1-fr.pdf" target="_blank">Exercices et corrigé · PDF</a><button id=sound onclick="mute()">Son activé</button><button onclick="screenMode()">Plein écran</button></nav></header><main id=app></main>
+<script>
+const titlesCM=['Lire et écrire','Les parts de tarte','La chocolaterie','Les rubans','Les commandes','La droite graduée','Encadrer','Comparer','Ranger','Dixièmes et centièmes']
+titlesCM[9]='Fractions décimales'
+const choice=(ask,expect,...opts)=>({ask,expect,opts:[expect,...opts]})
+const number=(ask,expect,hint)=>({ask,expect:String(expect),hint})
+const parts=(n,k,paint=false)=>({n,k,paint,expect:k+'/'+n,ask:paint?'Décore '+k+'/'+n+' de la tarte. Touche les parts.':'Écris la fraction décorée en comptant toutes les parts égales.'})
+const line=(n,k,t='place')=>({n,k,t,expect:k+'/'+n,ask:t==='place'?'Place '+k+'/'+n+' sur la droite.':t==='read'?'Écris la position de A avec le dénominateur '+n+'.':''+({4:'Mesure le ruban de la boîte de macarons en quarts d’unité.',3:'Le ruban dépasse une unité. Écris sa longueur en tiers d’unité.',5:'Lis la longueur du ruban de la boîte de truffes en cinquièmes d’unité.',8:'Quelle fraction de l’unité le ruban doré couvre-t-il ? Compte les huitièmes.',6:'Pour entourer le gâteau, mesure le ruban en sixièmes d’unité.'})[n]+''})
+const sortQ=(list,down=false)=>({ask:'Range les fractions dans l’ordre '+(down?'décroissant.':'croissant.'),order:true,down,opts:list.split(' '),expect:list.split(' ').sort((a,b)=>(val(a)-val(b))*(down?-1:1)).join(' | ')})
+function val(v){let [a,b]=v.split('/');return a/(b||1)}
+const compare=(a,b)=>({ask:'Choisis le signe qui convient.',eq:a+'　?　'+b,opts:['<','=','>'],expect:val(a)===val(b)?'=':val(a)<val(b)?'<':'>'})
+const lesson=[
+[choice('Comment lit-on 5/2 ?','cinq demis','deux cinquièmes','cinq tiers'),number('Écris en chiffres « treize vingtièmes ».','13/20'),choice('Comment lit-on 9/4 ?','neuf quarts','quatre neuvièmes','neuf demis'),number('Écris en chiffres « quatre tiers ».','4/3'),{ask:'Écris 7/8 en lettres.',word:true,expect:'sept huitièmes'}],
+[parts(4,3),parts(6,5,true),parts(8,3),parts(10,7,true),parts(12,5)],
+[{...parts(8,3),ask:'Quelle fraction de la tablette est marron ? Compte les carrés.'},{...parts(12,5,true),ask:'Colorie 5/12 de cette tablette.'},number('Maxime prend 2/8 des 24 carrés. Combien de carrés prend-il ?',6,'Partage 24 en 8 groupes, puis prends 2 groupes.'),number('Lilly prend 1/3 de la tablette entière de 24 carrés. Combien en prend-elle ?',8,'Partage les 24 carrés en 3 groupes égaux.'),number('Sur 24 carrés, Maxime en prend 6 et Lilly 8. Quelle fraction reste-t-il ? Garde 24 en bas.','10/24','Retire les deux parts de 24.')],
+[4,3,5,8,6].map((n,j)=>line(n,[3,5,7,5,11][j],'ribbon')),
+[number('La moitié des 30 macarons est à la rose. Combien sont à la rose ?',15,'Partage les 30 macarons en deux.'),number('Sur 24 éclairs, 2/3 sont au chocolat. Combien ne sont pas au chocolat ?',8,'Il reste un tiers de la boîte.'),number('Calcule 3/4 de 12 tartelettes.',9,'Divise 12 par 4, puis multiplie par 3.'),number('Tu livres 3/5 de 10 brioches. Combien en livres-tu ?',6,'Calcule la valeur d’un cinquième.'),number('Tu décores 5/6 de 24 cupcakes. Combien en décores-tu ?',20,'Un sixième de 24 vaut 4.')],
+[line(4,3),line(3,5,'read'),line(5,8),line(6,13,'read'),line(4,11)],
+...[ [[7,4],[11,3],[13,5],[17,4],[23,6]].map(([k,n],j)=>({ask:j%2?'Décompose en un entier et une fraction inférieure à 1.':'Encadre entre deux entiers consécutifs.',form:j%2?'split':'bounds',n,k,expect:Math.floor(k/n)+'|'+(j%2?k%n:Math.floor(k/n)+1)})) ].map(x=>x),
+[compare('3/4','1'),compare('8/8','1'),compare('9/5','1'),compare('1/3','1/5'),compare('3/4','6/8')],
+[sortQ('5/8 1/8 7/8 3/8'),sortQ('1/2 1/6 1/4 1/3',true),sortQ('3/2 2/4 5/4 4/4'),sortQ('1/5 8/5 4/5 6/5',true),choice('Quelle fraction faut-il retirer pour rétablir l’ordre croissant ?  1/8 < 6/8 < 3/8 < 4/8 < 7/8','6/8','3/8','4/8')],
+[number('Écris « vingt-huit millièmes » en chiffres.','28/1000'),choice('Comment lit-on 32/100 ?','trente-deux centièmes','trente-deux dixièmes','trente-deux millièmes'),line(10,7),number('Complète cette égalité.  4/10 = ?/100',40,'Un dixième vaut dix centièmes.'),{ask:'Décompose en unités et dixièmes.',form:'split',k:43,n:10,expect:'4|3'}]
+].map(q=>({q}))
+
+const $=id=>document.getElementById(id),app=$('app'),titles=titlesCM,pics=[0,1,3,5,4,0,1,2,6,7],sounds=["/assets/patisserie-ce1/3.mp3", "/assets/patisserie-ce1/4.mp3", "/assets/patisserie-ce1/5.mp3", "/assets/patisserie-ce1/6.mp3", "/assets/patisserie-ce1/7.mp3", "/assets/patisserie-ce1/8.mp3"].map(src=>new Audio(src))
+let m,i,q,tries,correct,chosen,field,locked,quiet=false,scores={},timer
+try{scores=JSON.parse(localStorage.patissCM1fr||'{}')}catch{}
+function stop(){sounds.forEach(a=>a.pause());clearTimeout(timer)}
+function play(k){stop();if(quiet)return;let a=sounds[k];a.currentTime=0;a.volume=.45;a.play().catch(()=>{})}
+function mute(){quiet=!quiet;stop();$('sound').textContent=quiet?'Son coupé':'Son activé'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+async function screenMode(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('sound').nextElementSibling.textContent='Utilise le plein écran du navigateur'}}
+function photo(j,c=''){return '<span class="pic '+(j>=4?'extra ':'')+c+'" style="--x:'+j%2*100+'%;--y:'+Math.floor(j%4/2)*100+'%"></span>'}
+function menu(){stop();let count=Object.keys(scores).length;app.innerHTML='<div class="tag">Paris　✦　Fractions • CM1</div><h1>La pâtisserie extraordinaire</h1><p>Choisis ta mission　·　'+count+' / 10 réussies</p><div class="grid">'+titles.map((t,j)=>'<button class="tile" onclick="start('+j+')">'+photo(pics[j])+'<small>'+String(j+1).padStart(2,'0')+(scores[j]!=null?' ✓ '+scores[j]+'/'+lesson[j].q.length:'')+'</small><b>'+t+'</b></button>').join('')+'</div><button class="gold" onclick="'+(count===10?'finale()':'start('+titles.findIndex((t,j)=>scores[j]==null)+')')+'">'+(count===10?'Voir le gâteau final':'Continuer la tournée →')+'</button>'}
+function start(j){if(!document.fullscreenElement&&navigator.userActivation?.isActive&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});m=j;i=correct=0;render()}
+function frac(s){return String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>')}
+function knife(){return '<svg class="knife" viewBox="0 0 260 40"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a1acb4"/><stop offset="1" stop-color="white"/></linearGradient></defs><path fill="url(#steel)" stroke="#626162" d="M1 7H168V34Q35 37 1 7"/><rect x="163" y="5" width="95" height="22" rx="8" fill="#311610" stroke="#ce9655"/><circle cx="185" cy="16" r="4" fill="gold"/><circle cx="238" cy="16" r="4" fill="gold"/></svg>'}
+function plate(n,k,kind,mini=false){
+if(false)return '<div class="tablet2" style="--cols:'+(n===5?5:n/2)+'">'+Array.from({length:n},(_,j)=>'<i class="'+(j<k?'brown':'grey')+'" style="animation-delay:'+j*.055+'s"></i>').join('')+'</div>'
+
+let sq=kind===2||kind===3,mac=kind===4,s='<div class="plate '+(sq||mac?'square ':'')+(mini?'mini':'')+'">'
+for(let j=0;j<n;j++){
+let cut,style='',a=2*Math.PI*(j+.5)/n,dx=16*Math.sin(a),dy=-16*Math.cos(a)
+if(mac){let cols=Math.ceil(n/2);style='width:21%;height:21%;left:'+(50+(j%cols-(Math.min(cols,n-Math.floor(j/cols)*cols)-1)/2)*23-10.5)+'%;top:'+(j<cols?23:55)+'%;'}
+else if(sq){let cols=(m===6||m===0)?2:n,rows=n/cols,x=j%cols,y=Math.floor(j/cols);cut='inset('+(100*y/rows )+'% '+(100-100*(x+1)/cols )+'% '+(100-100*(y+1)/rows )+'% '+(100*x/cols )+'%)';dx=8*(x-(cols-1)/2);dy=8*(y-(rows-1)/2)}
+else{let points=['50% 50%'];for(let l=0;l<=64;l++){let t=2*Math.PI*(j+l/64)/n;points.push((50+49.95*Math.sin(t))+'% '+(50-49.95*Math.cos(t))+'%')}cut='polygon('+points.join(',')+')'}
+s+='<div class="piece '+(mac?'mac ':'')+(j>=k?'dim':'')+'" style="'+style+'--px:'+(kind%2?95:5)+'%;--py:'+(kind>1?95:5)+'%;--cut:'+cut+';--dx:'+dx+'%;--dy:'+dy+'%;--delay:'+j*.045+'s"></div>'
+ }
+if(!mac){
+ let d=sq?'M50 0V100 M0 50H100':''
+ if(!sq)for(let j=0;j<n;j++){
+ let t=2*Math.PI*j/n
+ d+='M50 50L'+(50+49.95*Math.sin(t))+' '+(50-49.95*Math.cos(t))
+ }
+ s+='<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;left:7%;top:7%;width:86%;height:86%;pointer-events:none"><path d="'+d+'" stroke="black" style="stroke-width:clamp(1.4px,.105vw,3px)" vector-effect="non-scaling-stroke" fill="none"/></svg>'
+}
+return s+(!mini&&!mac?knife():'')+'</div>'}
+const partsHint=['Le dénominateur indique le nom des parts.','En bas, compte toutes les parts. En haut, compte celles qui sont décorées.','Les carrés marron et gris ont la même taille.','Compte les intervalles entre 0 et 1, puis jusqu’au bout du ruban.','Divise par le dénominateur, puis multiplie par le numérateur.','Compte les intervalles depuis zéro.','Cherche combien de fois le dénominateur tient dans le numérateur.','Compare chaque fraction à 1 ou utilise des parts de même taille.','Observe le sens du classement et compare les parts.','Dixièmes, centièmes et millièmes correspondent à 10, 100 et 1 000.']
+const F=v=>frac(String(v).replaceAll('<','&lt;').replaceAll('>','&gt;'))
+function ruler(o){
+ let end=Math.max(1,Math.ceil(o.k/o.n)),total=end*o.n
+ return '<div class="ruler">'+(o.t==='ribbon'?'<div class="ribbon" style="width:'+100*o.k/total+'%"></div>':'')+Array.from({length:total+1},(_,j)=>'<button type="button" class="tick '+(j%o.n?'':'big')+'" style="left:'+100*j/total+'%" '+(o.t==='place'?'onclick="markTick(this,'+j+')"':'disabled')+' aria-label="Graduation '+(j+1)+'">'+(j%o.n?'':'<span>'+j/o.n+'</span>')+(o.t==='read'&&j===o.k?'<b>A</b>':'')+'</button>').join('')+'</div>'
+}
+function markTick(el,j){if(locked)return;app.querySelectorAll('.tick').forEach(e=>e.classList.remove('marked'));el.classList.add('marked');chosen=[j];play(3)}
+function visual(o,j){
+ if(o.t)return ruler(o)
+ if(o.paint!==undefined){
+ let k=o.paint?0:o.k
+ if(j===2)return '<div class="tablet2" style="--cols:'+({8:4,12:4}[o.n])+'">'+Array.from({length:o.n},(_,z)=>'<i class="'+(z<k?'brown':'grey')+'"></i>').join('')+'</div>'
+ return plate(o.n,k,i%2)
+ }
+ return photo(pics[j],'dessert')
+}
+function promptEq(o,a,b){
+ if(o.form==='bounds')return a+' &lt; '+F(o.k+'/'+o.n)+' &lt; '+b
+ if(o.form==='split')return F(o.k+'/'+o.n)+' = '+a+' + <span class="fr"><span>'+b+'</span><span>'+o.n+'</span></span>'
+ return o.expect.includes('/')?'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>':a
+}
+function solution(o){return o.form?promptEq(o,...o.expect.split('|')):o.order?F(o.expect.split(' | ').join(o.down?' > ':' < ')):o.eq?F(o.eq.replace('?',o.expect)):F(o.expect)}
+function render(){
+ q=lesson[m].q[i];locked=false;tries=0;chosen=[];field=null
+ let ctrl='',scene=visual(q,m)
+ const inp=(label)=>'<input autocomplete="off" aria-label="'+label+'" inputmode="none" maxlength="4" onfocus="field=this" placeholder="?">'
+ if(q.opts){
+ let list=q.opts.slice();if(!q.eq)for(let j=list.length-1;j>0;j--){let z=Math.floor(Math.random()*(j+1));[list[j],list[z]]=[list[z],list[j]]}
+ ctrl=(q.eq?'<div class="eq">'+F(q.eq)+'</div>':'')+'<div class="row">'+list.map(v=>'<button class="answer" onclick="pick('+q.opts.indexOf(v)+',this)">'+F(v)+'</button>').join('')+'</div>'
+ if(q.order)ctrl+='<div id="order" class="eq">…</div><button onclick="undo()">Annuler le dernier choix</button>'
+ }else{
+ if(q.word)ctrl='<input id="word" aria-label="Fraction en lettres" placeholder="Ta réponse" autocomplete="off">'
+ else if(!q.paint&&q.t!=='place')ctrl='<div class="eq">'+promptEq(q,inp(q.form?'Entier':q.expect.includes('/')?'Numérateur':'Réponse'),inp(q.form?'Deuxième nombre':'Dénominateur'))+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,0,'⌫'].map(v=>'<button onclick="digit(\''+v+'\')">'+v+'</button>').join('')+'</div>'
+ ctrl+='<button class="gold" onclick="submitCM()">Vérifier</button>'
+ }
+ app.innerHTML='<small>Mission '+(m+1)+' / 10　·　Commande '+(i+1)+' / 5</small><h2>'+titles[m]+'</h2><section class="panel"><div class="stage '+(q.t?'measure':'')+'"><div class="model">'+scene+'</div><div class="work"><p>'+F(q.ask)+'</p>'+ctrl+'</div></div><div id="feedback" role="status"></div><div id="next"></div></section>'
+ if(q.paint)app.querySelectorAll('.piece,.tablet2 i').forEach((el,j)=>{
+ el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Part '+(j+1));el.setAttribute('aria-pressed','false')
+ el.onclick=()=>{if(locked)return;el.classList.toggle(m===2?'grey':'dim');el.setAttribute('aria-pressed',!el.matches('.grey,.dim'));play(m===2?1:0)}
+ el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.click()}}
+ })
+ field=app.querySelector('.eq input');field?.focus({preventScroll:true});play([3,0,1,2,3,2,0,1,2,3][m])
+}
+function digit(v){if(!field||locked)return;field.value=v==='⌫'?field.value.slice(0,-1):(field.value+v).slice(0,4);field.focus();let fields=app.querySelectorAll('.eq input');if(fields.length===2&&field===fields[0]&&field.value.length===q.expect.split(/[|/]/)[0].length&&v!=='⌫')fields[1].focus()}
+function submitCM(){
+ if(q.paint)return check(app.querySelectorAll('.piece:not(.dim),.tablet2 i:not(.grey)').length+'/'+q.n)
+ if(q.t==='place')return chosen.length?check(chosen[0]+'/'+q.n):$('feedback').textContent='Touche une graduation.'
+ if(q.word)return check($('word').value.trim().toLowerCase().replace(/[- ]+/g,' '))
+ let values=[...app.querySelectorAll('.eq input')].map(e=>e.value)
+ if(values.includes(''))return $('feedback').textContent='Complète chaque case.'
+ check(values.join(q.form?'|':'/'))
+}
+document.addEventListener('keydown',e=>{if(locked||!app.querySelector('input'))return;if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submitCM()}else if(field&&(/^\d$/.test(e.key)||e.key==='Backspace')){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}})
+function undo(){if(locked)return;let v=chosen.pop();if(v)app.querySelectorAll('.answer').forEach(el=>{if(el.dataset.picked===v)el.disabled=false});$('order').innerHTML=F(chosen.join(q.down?' > ':' < '))||'…'}
+function pick(j,b){if(locked)return;let v=q.opts[j];if(!q.order)return check(v);chosen.push(v);b.disabled=true;b.dataset.picked=v;$('order').innerHTML=F(chosen.join(q.down?' > ':' < '));if(chosen.length===q.opts.length)check(chosen.join(' | '))}
+function check(value){
+ if(locked)return
+ let fb=$('feedback'),sol=solution(q)
+ if(value!==q.expect){
+ tries++;play(3);fb.innerHTML=tries>1?'Essaie avec　'+sol:(q.hint||partsHint[m])
+ if(q.order){chosen=[];app.querySelectorAll('.answer').forEach(b=>b.disabled=false);$('order').textContent='…'}
+ if(field){app.querySelectorAll('.eq input').forEach(el=>el.value='');app.querySelector('.eq input').focus()}
+ return}
+ locked=true;if(!tries)correct++
+ app.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+ fb.innerHTML=(tries?'Bien corrigé !　':'Bravo !　')+sol
+ play(4);sprinkle(12)
+ $('next').innerHTML='<button class="gold" onclick="advance()">'+(i===4?'Voir mon résultat':'Commande suivante →')+'</button>';$('next').firstChild.focus({preventScroll:true})
+}
+
+function sprinkle(n){if(n===12&&q.paint!==undefined){
+let plateEl=app.querySelector('.plate,.tablet2')
+for(let j=0;j<5;j++){let fruit=document.createElement('i');fruit.className='topping '+(m===2?'chip':'berry');fruit.style.cssText='left:'+(24+11*j)+'%;animation-delay:'+j*.068+'s';plateEl.appendChild(fruit);setTimeout(()=>fruit.remove(),1600)}
+}for(let j=0;j<n;j++){let el=document.createElement('i');el.className='crumb';el.style.cssText='left:'+Math.random()*93+'%;animation-delay:'+Math.random()*.65+'s;background:'+['#ffce67','#ff6c78','#fff1db','#b47244'][j%4];document.body.append(el);setTimeout(()=>el.remove(),2500)}}
+function advance(){if(++i<lesson[m].q.length)return render()
+scores[m]=Math.max(scores[m]||0,correct);try{localStorage.patissCM1fr=JSON.stringify(scores)}catch{}
+let next=titles.findIndex((t,j)=>j>m&&scores[j]==null);if(next<0)next=titles.findIndex((t,j)=>scores[j]==null)
+app.innerHTML='<section class="panel"><small>Mission '+(m+1)+' réussie</small><h2>'+titles[m]+'</h2>'+photo(pics[m],'cake')+'<p>'+correct+' / '+i+' du premier coup</p><nav><button onclick="start(m)">Rejouer</button><button class="gold" onclick="'+(next<0?'finale()':'start('+next+')')+'">'+(next<0?'Le gâteau final':'Mission suivante →')+'</button></nav></section>';play(4)}
+function finale(){app.innerHTML='<section class="panel"><small>10 missions réussies</small><h2>Bravo, chef pâtissier !</h2>'+photo(7,'cake')+'<p>Meilleurs scores cumulés　'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 50</p><button class="gold" onclick="blow(this)">Souffler les bougies</button></section>';document.querySelector('.cake').innerHTML=[43,49,54.5].map(x=>'<i class="fire" style="left:'+x+'%;top:-3%"></i>').join('');play(4);sprinkle(55)}
+function blow(b){play(5);document.querySelectorAll('.fire').forEach((e,j)=>setTimeout(()=>e.remove(),220+j*130));b.textContent='Retour à la vitrine';b.onclick=menu;sprinkle(70)}
+menu()
+</script></html>
