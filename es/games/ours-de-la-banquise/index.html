@@ -1,24 +1,173 @@
-<!doctype html>
-<html lang="es" translate="no"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script>
-<meta charset="utf-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>El oso del hielo — Codificación</title>
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://bleja972.github.io/es/games/ours-de-la-banquise/">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font:16px/1.4 Arial,sans-serif;background:#030816;color:#fff}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 15px;background:#101e3b;border-bottom:1px solid #4c83d4}
-h1{font-size:clamp(15px,2.5vw,21px);margin:0;color:#ffe868}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{color:#ffe868;background:#203963;border:1px solid #6586cf;padding:7px 11px;border-radius:11px;text-decoration:none;font-weight:800}
-main{height:calc(100dvh - 70px);min-height:470px}
-iframe{display:block;border:0;width:100%;height:100%;background:#050a16}
-#translation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:620px){main{height:calc(100dvh - 105px)}}
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>El reino de las auroras boreales • 2.º</title>
+<link rel="canonical" href="https://bleja972.github.io/es/games/ours-de-la-banquise/"><meta name="description" content="Guía a Nanuq por el hielo. Programa sus movimientos para pescar en 20 retos con dos modos de juego."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/nanuq-ce1-es.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>:root{--WILD:url(/assets/nanuq-ce1/0.webp)}:root{--ATLAS:url(/assets/nanuq-ce1/1.webp)}:root{--WALK:url(/assets/nanuq-ce1/2.webp)}:root{--BACK:url(/assets/nanuq-ce1/3.webp)}
+*{box-sizing:border-box}body{margin:0;color:white;background:#09152b;font:clamp(14px,1.9vh,32px) system-ui,sans-serif;overflow-x:hidden}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#0002,transparent 58%,#01162b44),var(--BACK) center/cover;z-index:-5}canvas{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-2}
+header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em}header{padding:1.6vh 3vw}button,select,a{font:inherit;font-weight:650;color:white;background:#082533cf;border:1px solid #b2ebff70;padding:.58em .9em;border-radius:1em;cursor:pointer;text-decoration:none;transition:filter .15s,transform .15s}button:hover:not(:disabled),a:hover{filter:brightness(1.24);transform:translateY(-2px)}button:active:not(:disabled){transform:translateY(2px)}:focus-visible{outline:3px solid #ffe595}button:disabled,select:disabled{opacity:.55;cursor:default}select option{background:#072537}
+h1{font:italic bold min(5.3vh,4.4vw) Georgia,serif;text-shadow:0 2px 6px #021327,0 0 25px #08365a;margin:0;text-align:center}small{font-size:.77em;letter-spacing:.13em;text-transform:uppercase;color:#b8ffe6;font-weight:bold}header nav{font-size:.84em}main{display:flex;justify-content:center;align-items:center;gap:3vw;padding:1vh 2vw}#island{width:min(75vh,51vw);flex-shrink:0}.bar{margin-bottom:.55em;background:#03192ac7;padding:.45em .8em;border-radius:1.1em;border:1px solid #b4eaf966}.bar select{padding:.32em .6em}.bar label{font-weight:bold}
+#grid{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;border-radius:2%;background:repeating-radial-gradient(ellipse at 30% 0%,transparent 0 7px,#7ffcff15 8px,transparent 11px),linear-gradient(130deg,#096a86ce,#001c36ce 55%,#0488a6c4);box-shadow:0 0 0 2px #c9faff7a,0 14px 40px #001c32c4;animation:ripple 10s infinite alternate;background-size:130% 110%,100% 100%}
+@keyframes ripple{to{background-position:60% 85%,center}}
+.cell{position:relative;display:grid;place-items:center}.cell:before,.salmon,.won,#family{background-image:var(--ATLAS);background-size:200% 200%;background-repeat:no-repeat}.cell:before{content:'';position:absolute;inset:0;transform:rotate(var(--turn));filter:drop-shadow(0 3px 1px #00385588)}.water:before{display:none}.water{box-shadow:inset 0 0 0 1px #94e1f32b}.salmon{position:absolute;inset:1%;background-position:100% 0;filter:drop-shadow(0 2px 2px #001423) saturate(1.5);animation:flop 3s infinite;z-index:1}.salmon:before{content:'';position:absolute;inset:13% 3%;border:2px solid #ffbd51;border-radius:50%;box-shadow:0 0 10px #ffc14c}.track:after{content:'••';font-size:1.4em;letter-spacing:.14em;color:#35678999;transform:rotate(-35deg)}
+@keyframes flop{0%,74%,100%{transform:rotate(-13deg)}81%,94%{transform:rotate(7deg) translateY(-5%)}87%{transform:rotate(-20deg)}}
+#bear{position:absolute;width:12.5%;height:12.5%;z-index:4;transition:left var(--time) ease-in-out,top var(--time) ease-in-out;pointer-events:none}#cub{position:absolute;inset:-22%;background-image:var(--WALK);background-size:300% 300%;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #003e64) drop-shadow(0 0 2px #07385d);transform:scaleX(var(--face,1));transform-origin:center 75%}#cub.won{background-image:var(--ATLAS);background-size:200% 200%;background-position:left bottom!important;animation:yay .65s ease-out}#cub.dive{animation:dive .85s both}@keyframes dive{50%{translate:0 28%;clip-path:inset(0 0 60%)}100%{clip-path:inset(0)}}@keyframes yay{50%{translate:0 -17%}}
+aside{width:min(34vw,58vh);background:linear-gradient(145deg,#08283bd9,#0c1e39e8);border:1px solid #bdefff91;box-shadow:0 15px 40px #02132580,inset 0 1px #ffffff57;backdrop-filter:blur(14px);border-radius:1.7em;padding:1.15em}h2{font-size:1.2em;margin:0}.modes{display:flex;background:#0004;border-radius:1em;padding:.2em;margin:.7em 0;gap:.2em}.modes button{flex:1;background:none;border:none;font-size:.87em;padding:.65em .2em}.modes [aria-pressed=true],.go{background:linear-gradient(#bafee7,#52dabc);color:#082e38;box-shadow:0 3px 0 #14766c}
+#queue{display:grid;grid-template-columns:repeat(8,1fr);gap:.26em;margin:.65em 0}#queue button{padding:0;aspect-ratio:1;border-radius:.34em;min-width:0;background:#ffffff0b;font-size:1.35em;line-height:1;border-color:#95dcff35}#queue button.filled{background:#ceeffe;color:#092949;opacity:1}#queue button.current{background:#ffdf89;box-shadow:0 0 9px #ffc66a;color:#402000}.edit button{font-size:.82em;background:transparent;padding:.42em .7em}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;width:84%;margin:.8em auto}.pad button{font-size:1.56em;height:1.8em;padding:0;border-radius:.45em;border:1px solid #edffff;background:linear-gradient(150deg,#ffffffed,#b4e2f5 46%,#88c6e7 47%,#d1feff);box-shadow:0 .12em #3779a2,inset 0 0 .25em white;color:#08243e}.pad .go{background:linear-gradient(#bbffe6,#42dfb2);border-color:#baffec;box-shadow:0 .12em #167a67;font-size:1.18em;height:100%}#eat{width:100%;color:#ffe49e;margin-bottom:.6em}
+footer{font-size:.88em}footer>*{flex:1;padding:.55em .2em}#message{font-size:.94em;line-height:1.32;min-height:2.75em;margin:.8em 0 .1em;color:#d9f9ff;text-align:center}.good{color:#93ffcc!important}.error{color:#ffe39c!important}.wild{background:var(--WILD) no-repeat;background-size:200% 200%;width:11vw;aspect-ratio:1;position:fixed;z-index:-3;pointer-events:none}.seal{bottom:4%;left:0;animation:peek 18s infinite}.whale{background-position:0 100%;bottom:32%;right:0;animation:peek 30s -9s infinite}.tern{background-position:100% 100%;width:5vw;top:15%;animation:fly 34s linear infinite}.nar{background-position:100% 0;bottom:15%;animation:fly 50s linear infinite reverse}
+@keyframes peek{0%,35%,100%{clip-path:inset(0 0 100%);translate:0 55%}8%,25%{clip-path:inset(0 0 18%);translate:0 0}}@keyframes fly{from{left:-15%}to{left:110%}}
+dialog{background:radial-gradient(#245376,#061e33);text-align:center;color:white;max-width:min(90vw,30em);border:1px solid #a6ffea;border-radius:2em;padding:1.5em}dialog::backdrop{background:#021225a8;backdrop-filter:blur(5px)}#family{background-position:100% 100%;width:min(28vh,65vw);aspect-ratio:1;margin:auto}
+@media(max-aspect-ratio:6/5),(max-width:760px){header{flex-wrap:wrap}h1{order:-1;width:100%;font-size:clamp(22px,6.1vw,40px)}main{flex-direction:column}#island,aside{width:min(94vw,62vh)}aside{padding:.75em}body{font-size:14px}.pad{width:75%;margin:.5em auto}.line{gap:.15em}.bar{font-size:.91em}.modes{margin:.45em 0}#queue button{max-height:2em}header nav{font-size:12px}.wild{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wild{display:none}}
+ .pad [data-a]{font-family:Arial,sans-serif;font-weight:900;-webkit-text-stroke:.035em}
+#queue button.filled{font-family:Arial,sans-serif}
+.seal{mask-image:linear-gradient(black 63%,transparent 84%)}
+#cub{inset:-13%;clip-path:inset(5% 0)}
+@media(max-width:600px){
+header{padding:.5em 3vw;gap:.3em}header nav>*{padding:.35em .6em}main{gap:.65em;padding-top:0}#island{width:min(90vw,41vh)}aside{width:95vw;padding:.55em .75em}aside h2{display:none}.modes{margin:.35em 0}.modes button{padding:.38em 0}#queue{margin:.35em auto;width:min(100%,302px);gap:3px}#queue button{max-height:30px;aspect-ratio:auto;height:7.6vw}.pad{grid-template-columns:repeat(5,1fr);width:100%;margin:.65em 0;gap:.3em}.pad span{display:none}.pad button{height:1.9em}.pad .go{order:6}.pad [data-a=L]{order:-1}.pad [data-a=R]{order:4}.bar{margin-bottom:.4em}.edit button{padding:.25em .6em}#message{font-size:.87em;margin:.4em 0 0}#eat{padding:.3em;margin-bottom:.45em}}
+
+#cub{inset:-5%;clip-path:none;transform-origin:center;transform:rotate(var(--heading,0deg));transition:transform var(--turntime,180ms) cubic-bezier(.35,.05,.22,1);filter:drop-shadow(0 2px 2px #002338) drop-shadow(0 0 1px #07385d)}
+#cub.won{transition:none;transform:none}
+.pad{gap:.46em;margin:.92em auto}
+.pad button[data-a],#queue button.filled{
+background:linear-gradient(133deg,#fff9 0 8%,transparent 9% 67%,#fff5 68% 71%,transparent 72%),linear-gradient(23deg,transparent 58%,#fff6 59%,#fff1 63%),radial-gradient(ellipse at 42% 25%,#fff,#abf4ff 56%,#38b4e8 90%,#125882);
+border:1px solid #ecffff;box-shadow:inset 0 0 0 2px #ffffff90,inset 0 -4px 5px #1984c0aa,0 2px #3eafe2,0 5px #12517d,0 7px 7px #00152899;
+display:grid;place-items:center;overflow:hidden}
+.pad button[data-a]{border-radius:24% / 38%}
+.pad .go{border-radius:25% / 40%;border:2px solid #9dffea;letter-spacing:.07em;color:#003e38;background:radial-gradient(ellipse at 50% 20%,#f2fff9,#65ffd0 48%,#009578 100%);box-shadow:inset 0 -3px 4px #006a62,0 4px #005f55,0 0 14px #55ffc657;font-weight:900;text-shadow:0 1px white}
+.pad button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px #1486ad}
+.arrow3{width:1.55em;height:1.55em;pointer-events:none;filter:drop-shadow(0 1px 0 white) drop-shadow(0 2px 1px #00336380)}
+#queue button.filled{box-shadow:inset 0 -2px 2px #4297ca,0 2px #12517d}
+#queue button.current{background:linear-gradient(#fff9ca,#ffbb32);border-color:#ffe8a6;box-shadow:0 0 8px #ffc753}
+#queue .arrow3{width:1.06em;height:1.06em}
+footer button,footer select,header button,header a,.edit button,#eat{background:linear-gradient(174deg,#376587,#163d59 50%,#102d48 51%,#245171);box-shadow:inset 0 1px #bdefff77,0 2px #031225,0 3px 4px #00172788;border-color:#95d5f588}
+@media(max-width:600px){.pad{margin:.65em 0;gap:.3em}}
+@media(prefers-reduced-motion:reduce){#cub{transition:none}}
 </style>
-<script defer src="/assets/traducciones/numeracion-mental-es.js?v=es-codage-20261220"></script>
-<link rel="stylesheet" href="/assets/cinema/boutons-cinema.css?v=or27"></head><body>
-<header><h1>El oso del hielo — Codificación</h1><nav><a href="/es/">← Juegos en español</a><a href="/jeux/ours-de-la-banquise/" lang="fr">Versión francesa</a><a data-cine-resource id="polar-bear-pdf" href="/L_ours_de_la_banquise_CE1_es.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="PDF para imprimir" style="display:inline-flex!important;align-items:center;justify-content:center;min-width:74px;padding:8px 14px;margin:3px 8px;border:2px solid #65d9ff;border-radius:6px;background:linear-gradient(180deg,#287ed1,#123873);color:#fff;font:bold 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #071b40,0 0 10px #42c8ff55">PDF</a></nav></header>
-<p id="translation-status" role="status" aria-live="polite">Cargando el juego</p>
-<main><iframe id="translated-game" title="El oso del hielo — Codificación" src="/jeux/ours-de-la-banquise/" loading="eager" allow="fullscreen; autoplay"></iframe></main>
-<script id="polar-hide-fr-pdf">for(const f of document.querySelectorAll('iframe')){const hide=()=>{try{f.contentDocument.querySelector('#polar-bear-pdf')?.remove()}catch{}};f.addEventListener('load',hide);hide()}</script></body></html>
+<body><canvas id="sky"></canvas><div class="wild seal"></div><div class="wild whale"></div><div class="wild tern"></div><div class="wild nar"></div>
+<header><nav><a href="/es/">⌂ Inicio</a><a href="/pdf/nanuq-ce1-es.pdf" target="_blank">PDF</a></nav><h1>El reino de las auroras boreales</h1><nav><button id="sound">Sonido activado</button><button id="full">Pantalla completa</button></nav></header>
+<main><section id="island"><div class="line bar"><label>Reto <select id="level"></select></label><span id="caught"></span><span id="medals"></span></div><div id="grid" aria-label="Cuadrícula de hielo de ocho por ocho"></div></section>
+<aside><div class="line"><small>2.º de primaria · Programación</small><span id="count"></span></div>
+<div class="modes"><button id="auto" aria-pressed="true">Recogida automática</button><button id="manual" aria-pressed="false">Con «Comer»</button></div>
+<h2>Mi programa</h2><div id="queue"></div><div class="line edit"><button id="undo">↶ Deshacer</button><button id="clear">Borrar todo</button></div>
+<div class="pad"><span></span><button data-a="U" aria-label="Arriba">↑</button><span></span><button data-a="L" aria-label="Izquierda">←</button><button id="run" class="go">GO</button><button data-a="R" aria-label="Derecha">→</button><span></span><button data-a="D" aria-label="Abajo">↓</button></div>
+<button id="eat" data-a="E" hidden>Comer el pez</button>
+<footer><button id="step">Paso a paso</button><select id="speed" aria-label="Velocidad"><option value="950">Lento</option><option value="580" selected>Normal</option><option value="320">Rápido</option></select><button id="next">Reto siguiente</button></footer>
+<p id="message" aria-live="polite"></p></aside></main>
+<dialog id="end"><small>20 retos superados</small><div id="family"></div><h2>¡Nanuq ha encontrado a su osezno!</h2><p>¡Muy bien! Has cruzado todo el reino.</p><button class="go" onclick="$('end').close()">Volver al hielo</button></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const arrows={U:'↑',D:'↓',L:'←',R:'→',E:'C'},delta={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]};
+function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function neighbors(p){let y=Math.floor(p/8),x=p%8;return Object.entries(delta).map(([k,[dy,dx]])=>[k,y+dy,x+dx]).filter(a=>a[1]>=0&&a[1]<8&&a[2]>=0&&a[2]<8).map(([k,r,c])=>[k,r*8+c])}
+function shortest(start,targets,water){let queue=[[start,0,0]],seen=new Set([start+',0']),all=(1<<targets.length)-1;for(let i=0;i<queue.length;i++){let [p,mask,d]=queue[i];for(let j=0;j<targets.length;j++)if(targets[j]===p)mask|=1<<j;if(mask===all)return d;for(const [,n] of neighbors(p)){let key=n+','+mask;if(!water.has(n)&&!seen.has(key)){seen.add(key);queue.push([n,mask,d+1])}}}return Infinity}
+function makeLevel(n){if(n===0)return {start:51,targets:[19],water:new Set([5,6,7,14,15,23,40,48,49,56,57,58])};let rand=random(38171+n*831),start=51;for(let attempt=0;attempt<300;attempt++){let water=new Set;for(let i=0;i<64;i++)if(i!==start&&rand()<Math.min(.12+n*.008,.27))water.add(i);let pool=Array.from({length:64},(_,i)=>i).filter(i=>i!==start&&!water.has(i)),targets=[];for(let j=0;j<(n<5?1:n<13?2:3);j++)targets.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);let d=shortest(start,targets,water);if(d>=4&&d+targets.length<=24&&d<=20)return {start,targets,water}}return {start,targets:[19],water:new Set}}
+const headings={U:0,R:90,D:180,L:270}
+let angle=0
+function arrow3(a){
+ if(!(a in headings))return a==='E'?'C':''
+ return '<svg class="arrow3" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate('+headings[a]+' 32 32)"><path d="M32 3L60 32 53 39 42 32V56L32 62 22 56V32L11 39 4 32Z" fill="#052144" stroke="#031e40" stroke-linejoin="round" stroke-width="2"/><path d="M32 4L58 31 32 19 6 31Z" fill="#198dd8"/><path d="M32 4L32 19 6 31Z" fill="#66dfff"/><path d="M6 31L32 19 22 28 11 35Z" fill="#074583"/><path d="M32 19L58 31 53 35 42 28Z" fill="#042d65"/><path d="M32 19L42 28V54L32 59Z" fill="#06478e"/><path d="M32 19L22 28V54L32 59Z" fill="#108ed3"/><path d="M7 30L32 5 54 27M32 20V56" stroke="#cffbff" stroke-width="1.7" fill="none"/></g></svg>'
+}
+document.querySelectorAll('.pad [data-a]').forEach(el=>el.innerHTML=arrow3(el.dataset.a))
+const levels=Array.from({length:20},(_,i)=>makeLevel(i));
+const sounds=["/assets/nanuq-ce1/4.mp3", "/assets/nanuq-ce1/5.mp3", "/assets/nanuq-ce1/6.mp3", "/assets/nanuq-ce1/7.mp3", "/assets/nanuq-ce1/8.mp3", "/assets/nanuq-ce1/9.mp3"].map((src,i)=>{let a=new Audio(src);a.volume=[.15,.42,.45,.48,.54,.23][i];a.loop=i===0;return a})
+let quiet=false,level=0,mode=0,board,pos,fish,prog=[],cur=0,busy=false,done=false,fail=false,selected=-1,won=new Set,walk=0
+try{won=new Set(JSON.parse(localStorage.nanuqStarses||'[]'))}catch{}
+function fx(i){if(quiet||document.hidden)return;let a=sounds[i];if(i)a.currentTime=0;a.play().catch(()=>{})}
+function hush(){sounds.forEach(s=>s.pause())}
+document.addEventListener('visibilitychange',()=>document.hidden?hush():fx(0))
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='sound')fx(0)})
+$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'Sonido desactivado':'Sonido activado';quiet?hush():fx(0)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{say('Activa la pantalla completa del navegador.')}} 
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'
+const grid=$('grid'),sel=$('level'),delay=t=>new Promise(r=>setTimeout(r,t)),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function say(s,c=''){$('message').className=c;$('message').textContent=s}
+function place(x){$('bear').style.left=x%8*12.5+'%';$('bear').style.top=Math.floor(x/8)*12.5+'%'}
+function medals(){$('medals').textContent='★ '+won.size+' / 20';sel.replaceChildren(...levels.map((_,j)=>new Option((j+1)+' / 20'+(won.has(j)?' ✓':''),j)));sel.value=level}
+function reset(){
+ angle=0;board=levels[level];pos=board.start;fish=new Set(board.targets);cur=0;fail=done=false;selected=-1
+ grid.innerHTML=Array.from({length:64},(_,i)=>'<div class="cell '+(board.water.has(i)?'water':'')+'" style="--turn:'+i*90+'deg">'+(fish.has(i)?'<div class="salmon" aria-label="Pez"></div>':'')+'</div>').join('')+'<div id="bear"><div id="cub" aria-label="Nanuq"></div></div>'
+ place(pos);medals();say(mode?'Añade «Comer» cuando Nanuq llegue a un pez.':'Guía a Nanuq hasta los peces. Cada flecha mueve una casilla.');queue()
+}
+function queue(){
+ $('count').textContent=prog.length+' / 24';$('caught').textContent='Peces　'+(board.targets.length-fish.size)+' / '+board.targets.length
+ $('queue').innerHTML=Array.from({length:24},(_,j)=>'<button aria-label="Instrucción '+(j+1)+'" class="'+(prog[j]?'filled':'')+((j===selected||((busy||fail)&&j===cur))?' current':'')+'" '+(prog[j]&&!busy?'draggable="true"':'disabled')+'>'+arrow3(prog[j])+'</button>').join('')
+ Array.from($('queue').children).forEach((el,j)=>{
+ el.ondragstart=e=>e.dataTransfer.setData('text/plain',j)
+ el.ondragover=e=>e.preventDefault()
+ el.ondrop=e=>{e.preventDefault();let from=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(from)&&prog[from]&&!busy)move(from,j)}
+ el.onclick=()=>{if(selected<0){selected=j;queue();say('Elige otro lugar para esta instrucción.')}else move(selected,j)}
+ })
+ document.querySelectorAll('aside button:not(#queue button),#level').forEach(el=>el.disabled=busy)
+ $('eat').hidden=!mode;$('run').textContent=busy?'•••':'GO'
+}
+function move(from,to){let a=prog.splice(from,1)[0];prog.splice(to,0,a);reset()}
+function edit(a){if(busy)return;if(a&&prog.length===24)return say('Máximo 24 instrucciones. Quita una flecha.','error')
+ if(a)prog.push(a);else prog.pop();fx(5);if(done||fail||cur>prog.length||(!a&&cur===prog.length))reset();else{selected=-1;queue();say('Pulsa GO o avanza paso a paso.')}}
+document.querySelectorAll('[data-a]').forEach(el=>el.onclick=()=>edit(el.dataset.a))
+$('undo').onclick=()=>edit(null)
+$('clear').onclick=()=>{prog=[];reset()}
+sel.onchange=()=>{level=+sel.value;prog=[];reset()}
+$('next').onclick=()=>{level=(level+1)%20;prog=[];reset()}
+for(let id of ['auto','manual'])$(id).onclick=()=>{mode=+(id==='manual');$('auto').setAttribute('aria-pressed',!mode);$('manual').setAttribute('aria-pressed',!!mode);prog=[];reset()}
+function collect(){fish.delete(pos);grid.children[pos].replaceChildren();fx(2);if(!reduced)$('cub').animate([{rotate:'0deg'},{rotate:'12deg',scale:'1.09'},{rotate:'0deg'}],{duration:420})}
+async function run(step){
+ if(busy)return;if(!prog.length)return say('Añade al menos una flecha.','error')
+ if(fail||done||cur>=prog.length)reset()
+ selected=-1;busy=true;fx(0)
+ do{
+ queue();let a=prog[cur],ms=+$('speed').value
+ say('Instrucción '+(cur+1)+'　·　'+({U:'Arriba',L:'Izquierda',R:'Derecha',D:'Abajo',E:'Comer'})[a])
+ if(a==='E'){if(!fish.has(pos)){say('Aquí no hay peces. Revisa la C amarilla.','error');fail=true;break}collect();await delay(ms)}
+ else{
+ let target=neighbors(pos).find(x=>x[0]===a)?.[1]
+ if(target===undefined){say('Esta flecha lleva a Nanuq fuera del tablero. Cámbiala.','error');fail=true;break}
+ let turn=((headings[a]-angle)%360+540)%360-180
+ if(turn){
+ angle+=turn
+ let duration=Math.min(260,ms*.33)*(Math.abs(turn)===180?1.35:1)
+ $('cub').style.setProperty('--turntime',duration+'ms')
+ $('cub').style.setProperty('--heading',angle+'deg')
+ if(!reduced)await delay(duration)
+ }
+ $('bear').style.setProperty('--time',ms+'ms');grid.children[pos].classList.add('track');fx(1);place(target)
+ let start=performance.now()
+ if(!reduced)walk=setInterval(()=>{let k=Math.min(8,Math.floor((performance.now()-start)*9/ms));$('cub').style.backgroundPosition=k%3*50+'% '+Math.floor(k/3)*50+'%'},32)
+ await delay(ms);clearInterval(walk);$('cub').style.backgroundPosition='0 0'
+ if(board.water.has(target)){fx(3);$('cub').className='dive';say('¡Chof! La flecha amarilla lleva al agua. Cambia la ruta.','error');await delay(850);place(pos);await delay(ms);fail=true;break}
+ pos=target
+ if(!mode&&fish.has(pos)){collect();await delay(420)}
+ }
+ cur++
+ if(!fish.size){
+ done=true;won.add(level);try{localStorage.nanuqStarses=JSON.stringify([...won])}catch{}
+ medals();$('cub').className='won';fx(4);say('¡Bravo! Nanuq ha pescado todos los peces.','good');if(won.size===20)$('end').showModal();break
+ }
+ if(fish.has(pos)&&mode)say('Nanuq está sobre un pez. Usa C para comerlo.')
+ else say(cur===prog.length?'Añade instrucciones para llegar a los demás peces.':'Continúa con GO o Paso a paso.')
+ }while(!step&&cur<prog.length)
+ busy=false;queue()
+}
+$('run').onclick=()=>run(false);$('step').onclick=()=>run(true)
+document.addEventListener('keydown',e=>{if(busy||e.target.tagName==='SELECT'||$('end').open)return;let a={ArrowUp:'U',ArrowLeft:'L',ArrowDown:'D',ArrowRight:'R'}[e.key];if(a){e.preventDefault();edit(a)}else if(e.key==='Backspace'){e.preventDefault();edit(null)}else if(e.key.toLowerCase()==='c'&&mode)edit('E')})
+reset()
+const sky=$('sky'),ctx=sky.getContext('2d')
+let last=0
+function lights(t){
+ if(!reduced)requestAnimationFrame(lights)
+ if(t-last<65&&last)return;last=t
+ let w=Math.min(innerWidth,920),h=Math.round(w*innerHeight/innerWidth)
+ if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
+ ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter'
+ for(let k=0;k<2;k++){
+ let grad=ctx.createLinearGradient(0,-h*.23,0,0)
+ grad.addColorStop(0,'transparent');grad.addColorStop(.49,k?'#7b29fc38':'#119ba941');grad.addColorStop(.89,k?'#7841eb90':'#14ef9fca');grad.addColorStop(1,'transparent')
+ ctx.save()
+ for(let x=0;x<w;x+=2){
+ let u=x/w,z=t*.00037+k*3,base=.19+.09*k+.08*Math.sin(u*6+z)+.035*Math.sin(u*13+z*2)+.012*Math.sin(u*39+z)
+ ctx.setTransform(1,0,-.24+.15*Math.sin(z+u*5),1,x,base*h)
+ ctx.globalAlpha=(.62+.23*Math.sin(u*190+z)+.12*Math.cos(u*485-z))*(k?.62:.87)
+ ctx.fillStyle=grad;ctx.fillRect(0,-.23*h,2.4,.23*h)
+ }ctx.restore()
+ }
+ ctx.globalAlpha=.72;ctx.fillStyle='#edffff'
+ for(let i=1;i<110;i++){let size=i%3*.55+.6;ctx.beginPath();ctx.arc((i*253.4+t*.012+14*Math.sin(i+t*.0008))%w,(i*183.52+t*size*.026)%h,size,0,Math.PI*2);ctx.fill()}
+}
+lights(1)
+</script></body></html>
