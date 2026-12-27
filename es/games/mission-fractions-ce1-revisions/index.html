@@ -1,208 +1,151 @@
-<!doctype html>
-<html lang="es"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Misión Fracciones — Repaso · Juego Pygame</title>
-<meta name="description" content="Diez misiones de fracciones: representar, comparar, ordenar, sumar y restar.">
-<link rel="canonical" href="https://bleja972.github.io/es/games/mission-fractions-ce1-revisions/">
-<style>
-:root{color-scheme:dark;--cyan:#35ecff;--pink:#ff56ce;--yellow:#ffe057;--red:#ff486e}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#f5fcff;font-family:system-ui,Arial,sans-serif}
-body{background:radial-gradient(ellipse at 12% 0,#122454,transparent 36%),radial-gradient(ellipse at 90% 12%,#301038,transparent 35%),#000;overflow-x:hidden}
-#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.65}
-main{position:relative;max-width:1320px;margin:0 auto;padding:16px 16px 64px}
-.back{display:inline-block;color:#bbf8ff;margin:3px 0 12px;text-decoration:none;font-weight:800}
-header{position:relative;border:2px solid var(--cyan);border-radius:22px;background:linear-gradient(140deg,#070d1b,#000 65%,#150721);padding:22px;text-align:center;box-shadow:0 0 25px #00e5ff66,inset 0 0 23px #08e1ff13}
-h1{margin:0;font-size:clamp(29px,5.2vw,65px);font-family:Impact,'Arial Black',sans-serif;font-weight:1000;letter-spacing:.07em;color:#000;-webkit-text-stroke:1.7px #7cf7ff;text-shadow:0 0 7px #ccffff,0 0 23px #07dbff,0 0 39px #008dff}
-h1 span{display:block;font-size:.42em;margin:10px 0 0;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 12px #ff53ca;letter-spacing:.12em}
-header p{font-size:clamp(14px,1.8vw,18px);color:#fff1b1;margin:14px 0 5px}
-.arcade{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:15px 0}
-.pill{background:#030713;border:1.5px solid #43dfff;color:#ccfcff;padding:7px 12px;border-radius:40px;font-weight:850;box-shadow:0 0 13px #12caff55}
-.layout{display:grid;grid-template-columns:minmax(185px,240px) minmax(0,1fr);gap:18px;margin-top:16px}
-.sidebar,.play{border:2px solid #315f8b;background:linear-gradient(155deg,#07101eea,#020308ef);border-radius:20px;padding:16px;box-shadow:0 0 22px #08d7ff31;min-width:0}
-.sidebar h2{font-size:17px;margin:4px 0 13px;color:#f5deff}.mission-list{display:grid;gap:10px}
-button{font:inherit;cursor:pointer;touch-action:manipulation;transition:transform .13s,filter .13s}
-button:focus-visible,input:focus-visible{outline:3px solid #ffe65b;outline-offset:3px}
-button:disabled{opacity:.56;cursor:default}
-.mission-btn,.btn,.choice,.sort-option{color:#eefaff;background:linear-gradient(150deg,#151c2d,#020409 68%);border:2px solid #34dfff;border-top-color:#b3faff;border-radius:13px;font-weight:900;text-shadow:0 0 8px #22cfff;box-shadow:inset 0 2px #a7f7ff42,0 5px 0 #072944,0 0 14px #11cfff6b;min-height:47px;padding:9px 12px}
-.mission-btn{width:100%;text-align:left;display:flex;align-items:center;gap:11px;font-size:13px}
-.mission-btn .number{font-size:19px;color:#ffe170}.mission-btn.active{border-color:#ff70d4;color:#fff;box-shadow:0 0 18px #ff39be90,0 5px 0 #571044}
-button:hover:not(:disabled){filter:brightness(1.24);transform:translateY(-2px)}
-button:active:not(:disabled){transform:translateY(3px)}
-.playhead{display:flex;align-items:start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#title{margin:2px 0 7px;font-family:Impact,'Arial Black',sans-serif;font-size:clamp(24px,3.6vw,42px);letter-spacing:.04em;color:#fff;text-shadow:0 0 13px #ff63da}
-#subtitle{margin:0;color:#e0f7ff;font-size:15px;max-width:620px}.score{border:2px solid #fece57;border-radius:13px;color:#ffe776;padding:9px 13px;font-size:20px;font-weight:900;box-shadow:0 0 16px #ffc63d75}
-.progress{margin:18px 0;border:1px solid #295c87;background:#040b17;height:14px;border-radius:12px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#14f3ea,#b453ff,#fe64b9);box-shadow:0 0 16px #57e6ff;transition:width .35s}
-#questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.problem{background:linear-gradient(155deg,#0b1527,#02050b);border:1.6px solid #376a91;border-radius:18px;padding:14px;min-width:0;box-shadow:inset 0 0 15px #1395ff19}
-.problem.ok{border-color:#37ffb1;box-shadow:0 0 16px #1afd9d70}.problem.no{border-color:#ff466a;box-shadow:0 0 16px #ff2b5b72}
-.problem-head{font-size:14px;color:#b5ecff;font-weight:900;margin-bottom:10px}.problem-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:13px;font-size:20px;font-weight:800;min-height:80px}
-.figure{width:140px;height:130px;max-width:100%;filter:drop-shadow(0 0 4px #5ff0ff65)}
-.statement{max-width:100%;line-height:1.55;text-align:center}.statement strong{color:#ffe16a}
-.frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;min-width:37px;line-height:1.12;font-size:1.13em;margin:0 4px}.frac .bar{width:100%;border-top:3px solid currentColor;margin:3px 0}.frac .top,.frac .bottom{min-height:21px}
-.answer{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:center;width:63px;margin:0 5px}
-.answer input{width:60px;height:43px;max-width:100%;background:#000;color:#ffe36c;font-size:23px;font-weight:900;text-align:center;border:2px solid #4eeaff;border-radius:10px;box-shadow:0 0 11px #20dfff55;outline-offset:3px}
-.answer .bar{width:55px;border-top:3px solid #fff;margin:5px 0}
-.answer input:disabled{opacity:1}
-.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;margin:10px 0 2px}
-.choice{min-width:85px;font-size:17px}.choice.selected{border-color:#ffdc52;box-shadow:0 0 17px #ffd44c}
-.sort-options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}.sort-option{font-size:20px;min-width:70px}.sort-option.used{opacity:.38}
-.sort-seq{min-height:56px;margin-top:9px;padding:10px;border:2px dashed #ed9cfa;border-radius:12px;color:#ffe36b;font-size:24px;font-weight:900;text-align:center}
-.note{min-height:22px;margin-top:12px;font-size:14px;color:#b8e9ff;text-align:center}.ok .note{color:#65ffbf}.no .note{color:#ffb3bf}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.actions .btn{min-width:150px;flex:1 1 180px;font-size:16px}
-.btn.primary{border-color:#ffcf60;color:#fff0bd;text-shadow:0 0 12px #ffbe3f;box-shadow:inset 0 2px #ffeab16c,0 5px 0 #6b3a04,0 0 17px #ffbb4970}
-.btn.pink{border-color:#f78aff;color:#ffe5ff;text-shadow:0 0 10px #e94fff;box-shadow:inset 0 2px #fff5,0 5px 0 #5b206f,0 0 17px #ea70ff72}
-#result{margin-top:16px;background:#000;border:2px solid #2dffb6;border-radius:15px;box-shadow:0 0 22px #18ffa05e;padding:17px;text-align:center;font-size:18px;font-weight:850}
-#result[hidden]{display:none}#result .big{font-size:clamp(36px,5vw,58px);font-family:Impact,sans-serif;color:#ffe36b;text-shadow:none}
-#result.perfect .big{animation:flash 1.5s steps(1,end) infinite}
-@keyframes flash{0%,100%{color:#ffde47}25%{color:#ff6290}50%{color:#64e9ff}75%{color:#b58bff}}
-footer{margin:17px auto 0;text-align:center;color:#aad6e5;font-size:13px}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.mission-list{grid-template-columns:repeat(5,minmax(0,1fr));display:grid}.mission-btn{display:grid;justify-items:center;text-align:center;gap:3px;padding:7px 3px;font-size:11px}.mission-btn .number{font-size:22px}}
-@media(max-width:640px){main{padding:9px 8px 35px}header{padding:18px 9px;border-radius:14px}.sidebar,.play{padding:10px;border-radius:14px}.mission-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#questions{grid-template-columns:minmax(0,1fr)}.problem{padding:11px}.figure{width:112px;height:110px}.problem-body{font-size:18px}.answer input{width:53px;height:43px}.answer{width:55px}.frac{min-width:29px}.mission-btn{min-height:49px}.actions .btn{min-width:110px}.playhead{align-items:center}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* Mission 1 : titre jaune net, sans halo ni effet néon. */
-body.mission-one #title{color:#ffe047!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
-/* Couleurs très contrastées et différentes pour chaque illustration. */
-.figure{filter:none!important}
-.figure path,.figure rect{stroke-linejoin:round}
-/* Boutons des dix missions : chacun possède sa propre couleur de bordure et son halo. */
-.mission-btn{--mission-glow:#23eaff;border-color:var(--mission-glow)!important;border-top-color:var(--mission-glow)!important;color:#faffff!important;background:linear-gradient(150deg,#13121e,#000 76%)!important;text-shadow:0 0 7px var(--mission-glow)!important;box-shadow:inset 0 1px #fff6,0 5px 0 #090813,0 0 11px var(--mission-glow),0 0 22px color-mix(in srgb,var(--mission-glow) 57%,transparent)!important}
-.mission-btn:nth-child(10n+1){--mission-glow:#ffce36}
-.mission-btn:nth-child(10n+2){--mission-glow:#ff5d9a}
-.mission-btn:nth-child(10n+3){--mission-glow:#27e2ff}
-.mission-btn:nth-child(10n+4){--mission-glow:#b678ff}
-.mission-btn:nth-child(10n+5){--mission-glow:#55ffa0}
-.mission-btn:nth-child(10n+6){--mission-glow:#ff813f}
-.mission-btn:nth-child(10n+7){--mission-glow:#ed66f6}
-.mission-btn:nth-child(10n+8){--mission-glow:#66dbff}
-.mission-btn:nth-child(10n+9){--mission-glow:#e2ed45}
-.mission-btn:nth-child(10n+10){--mission-glow:#ff4f61}
-.mission-btn.active{border-width:3px!important;background:linear-gradient(160deg,#24202d,#050509)!important;box-shadow:inset 0 1px #fff8,0 5px 0 #080910,0 0 18px var(--mission-glow),0 0 37px color-mix(in srgb,var(--mission-glow) 68%,transparent)!important}
-.mission-btn:hover:not(:disabled){box-shadow:inset 0 1px #fff9,0 7px 0 #080910,0 0 20px var(--mission-glow),0 0 33px color-mix(in srgb,var(--mission-glow) 72%,transparent)!important}
-.statement{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
-.statement .answer{margin-inline:7px}
-
-/* Titres des dix missions : jaune franc, sans néon ni ombre. */
-#title,body.mission-one #title{color:#ffe047!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
-
-/* Questions plus grandes et plus lisibles sur tous les écrans. */
-.problem-head{font-size:clamp(19px,2.05vw,25px)!important;line-height:1.35!important;font-weight:900!important;color:#f9fbff!important;margin-bottom:13px!important}
-@media(max-width:640px){.problem-head{font-size:clamp(19px,5vw,23px)!important}}
-.print-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;margin:6px auto 10px;border:2px solid #fff29b;border-radius:12px;background:linear-gradient(#fff384 0%,#ffc83c 49%,#ffa824 51%,#f48a15 100%);color:#241200;font-weight:900;text-decoration:none;text-shadow:0 1px #fff8;box-shadow:inset 0 2px 0 #fff9,0 5px 0 #8c4307,0 0 14px #ffbd527d}.print-pdf:hover{filter:brightness(1.12)}.print-pdf:active{transform:translateY(3px)}</style><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"></head><body class="mission-unified"><canvas id="stars" aria-hidden="true"></canvas><main>
-<a class="back" href="/es/">← Volver a los juegos</a>
-<header><h1>MISIÓN FRACCIONES </h1><p></p><div class="arcade"><span class="pill">🔷 Figuras interactivas</span><span class="pill">⚡ Efectos arcade</span><span class="pill">🏅 Puntuaciones y correcciones</span><span class="pill">📱 Móvil y tableta</span></div><a class="print-pdf" href="/mission-fractions-ce1-cahier-es.pdf" target="_blank" rel="noopener">🖨 PDF para imprimir · 12 páginas</a></header>
-<div class="layout"><aside class="sidebar"><h2>ELIGE TU MISIÓN</h2><div class="mission-list" id="missions"></div></aside><section class="play"><div class="playhead"><div><h2 id="title"></h2><p id="subtitle"></p></div><div class="score" id="score">0 / 0</div></div><div class="progress"><div class="fill" id="fill"></div></div><div id="questions"></div><div class="actions"><button class="btn primary" id="verify">✓ COMPROBAR</button><button class="btn" id="reset">↺ REINICIAR</button><button class="btn pink" id="next">SIGUIENTE MISIÓN →</button></div><div id="result" hidden aria-live="polite"></div></section></div>
-<footer></footer>
-</main>
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>La pastelería extraordinaria · Fracciones • 2.º</title>
+<link rel="canonical" href="https://bleja972.github.io/es/games/mission-fractions-ce1-revisions/"><meta name="description" content="Reparte tartas y tabletas de chocolate para leer, comparar, ordenar, sumar y restar fracciones en 10 misiones con 37 preguntas."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/patisserie-ce1-es.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>header a{color:inherit;text-decoration:none;padding:.35em}:root{--MORE:url(/assets/patisserie-ce1/0.webp)}:root{--FOOD:url(/assets/patisserie-ce1/1.webp)}:root{--BG:url(/assets/patisserie-ce1/2.webp)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd6;font:clamp(16px,1.3vw,34px) system-ui;background:#291309}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b080477,#24100a30 60%,#170800a3),var(--BG) center/cover;z-index:-1}
+button{color:inherit;font:inherit;font-weight:650;border:1px solid #deb06d99;background:#28130cec;border-radius:2em;padding:.6em 1.1em;cursor:pointer;transition:transform .18s,filter .2s}button:hover:not(:disabled),button:focus-visible{filter:brightness(1.2);transform:translateY(-3px);outline:2px solid #ffd585}button:disabled{opacity:.55;cursor:default}
+header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;padding:1.6vh 3vw;font-size:.86em}main{text-align:center;width:94%;margin:auto;padding-bottom:2vh}
+h1,h2,p{margin:.28em auto}h1,h2{font:italic bold min(5.2vw,9vh) Georgia;color:#ffebbf;text-shadow:0 3px 8px #170804}h2{font-size:clamp(27px,3vw,70px)}small,.tag{font:bold .74em system-ui;text-transform:uppercase;letter-spacing:.16em;color:#ffda99;text-shadow:0 1px 5px #150601}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1em;width:min(84vw,158vh);margin:3vh auto}.tile{border-radius:1em;padding:0;overflow:hidden;background:linear-gradient(#612919,#210e08);box-shadow:0 6px 21px #18060077;position:relative}.tile b{display:grid;place-items:center;min-height:3.1em;font:600 1.04em Georgia;padding:.3em}.tile small{position:absolute;left:.6em;top:.6em;background:#270f08ed;border:1px solid #ecc389;padding:.42em .6em;border-radius:2em}.pic{display:block;background-image:var(--FOOD);background-size:200% 200%;background-position:var(--x) var(--y);height:clamp(95px,19vh,23vw)}.extra{background-image:var(--MORE)}
+.gold,.answer{background:linear-gradient(#fff4d5,#eec083);color:#441a0a;box-shadow:0 .2em #783f20}.answer{font:bold 1.45em Georgia;min-width:4em}.panel{margin:1vh auto;width:min(96%,58em);padding:1.2em;background:linear-gradient(120deg,#36170df7,#1f0e08ed);border:1px solid #ffcc85;border-radius:1.5em;box-shadow:0 12px 45px #20080580}.stage{display:flex;align-items:center;justify-content:space-evenly;gap:2em;margin:1.2em auto}.work{width:48%}.work p{font-weight:550;line-height:1.45}
+.plate{position:relative;width:min(32vw,44vh);aspect-ratio:1;border-radius:100%;background:radial-gradient(#d5c8ae 59%,#fff5de 64%,#ba8743 65%,#fff7dd 66%,#e0cba6 69%,#ac7540 70%);box-shadow:0 12px 20px #0007;margin:auto}.square{border-radius:8%;background:linear-gradient(135deg,#fff3d6,#c0a885);border:4px double #c4914c}.piece{position:absolute;inset:7%;background-size:224% 224%;background-position:var(--px) var(--py);background-image:var(--FOOD);clip-path:var(--cut);transition:filter .65s,opacity .65s,translate .65s;animation:serve .65s both;animation-delay:var(--delay)}.dim{filter:grayscale(1);opacity:.19}.mac{background-image:var(--MORE);background-size:200%;background-position:left top;border-radius:50%;inset:auto;clip-path:circle(48%)}
+@keyframes serve{from{transform:translate(var(--dx),var(--dy)) scale(.92)}to{transform:none}}
+.knife{width:75%;position:absolute;top:45%;left:46%;transform-origin:5% 50%;animation:slice 1s both;pointer-events:none}@keyframes slice{0%{opacity:0;transform:translate(20%,-60%) rotate(-85deg)}25%{opacity:1}75%{transform:rotate(25deg);opacity:1}100%{opacity:0;transform:translate(55%,20%) rotate(35deg)}}
+.fr{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;min-width:1em;margin:0 .2em}.fr>*+*{border-top:.08em solid}.eq{font:bold 1.75em Georgia;margin:.4em}.fr input{font:inherit;width:1.65em;text-align:center;color:#431908;background:#fff2cf;border-radius:.2em;border:0;margin:.08em}.fr input:focus{outline:3px solid #f49941}.fr input:disabled{background:transparent;color:inherit}.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:.32em;margin:.8em auto;max-width:23em}.pad button{padding:.37em .1em;background:#64301e;border-radius:.55em}.pad button:last-child{grid-column:span 2}.mini{width:min(18vw,22vh);margin:.6em auto}.mini .knife{display:none}#feedback{min-height:1.7em;font-weight:650;color:#ffda91}.cake{height:auto;position:relative;width:min(39vh,70vw);aspect-ratio:1;margin:1em auto;border-radius:1em}.fire{position:absolute;width:3%;height:7%;background:radial-gradient(ellipse at bottom,#fff,#ffca39 56%,#ff6100);border-radius:90% 15% 60% 50%;box-shadow:0 0 15px orange;animation:burn .23s infinite alternate}@keyframes burn{to{transform:skew(11deg) scaleY(.8)}}
+.crumb{position:fixed;top:-4vh;pointer-events:none;animation:fall 1.7s ease-in forwards;width:.55em;height:.85em;border-radius:40% 5%;background:#ffcf74}@keyframes fall{to{transform:translate(7vw,112vh) rotate(680deg)}}
+@media(max-width:850px){.grid{width:98%;grid-template-columns:repeat(2,1fr);gap:.6em}.pic{height:13vh}.tile b{font-size:.94em}h1{font-size:9vw}.stage{flex-direction:column;gap:.8em}.work{width:100%}.plate{width:min(48vw,25vh)}.mini{width:19vw}.panel{padding:.65em;width:100%}header{font-size:12px}nav{gap:.3em}.row{gap:.4em}.eq{font-size:1.4em}.answer{min-width:2.5em;padding:.48em}.tag{letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.knife,.crumb{display:none}}
+.topping{position:absolute;top:0;width:10%;aspect-ratio:1;animation:drop 1s both;pointer-events:none}.berry{background:var(--FOOD) 12% 9%/970%;border-radius:65% 60% 75% 35%;box-shadow:1px 3px 4px #32080377}.chip{background:linear-gradient(120deg,#ad6040,#341106 54%,#914c31);height:4%;border-radius:50% 10%;box-shadow:2px 3px #371308}
+@keyframes drop{0%{transform:translateY(-13vh) rotate(-60deg);opacity:0}25%{opacity:1}72%{transform:translateY(17vh) rotate(130deg)}84%{transform:translateY(15vh) rotate(149deg)}100%{transform:translateY(17vh) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.topping{display:none}}
+@media(min-width:851px){.work p{font-size:1.26em}.panel{margin-top:3vh}}
+ 
+.tablet2{position:relative;width:min(35vw,55vh);display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1.5px,.105vw,3px);background:#000;padding:1.6%;border-radius:.7em;box-shadow:0 0 0 3px #ffd9a1,0 12px 19px #10050099;margin:auto}
+.tablet2 i{aspect-ratio:1;border-radius:2%;background:var(--FOOD) 58.9% 57.8%/900% 900%;box-shadow:inset 0 0 0 1px #431d0e,inset 2px 2px 4px #fff5;animation:place2 .35s backwards}
+.tablet2 .grey{background:linear-gradient(135deg,#f1f3f5,#b1b8c0);box-shadow:inset 2px 2px 3px white,inset -3px -3px 4px #67717c}
+.tablet2 .grey:before{content:'';display:block;margin:11%;aspect-ratio:1;border-radius:6%;background:linear-gradient(145deg,#c7cdd3,#e6e9ed);border:1px solid #9fa5aa}
+@keyframes place2{from{transform:translateY(-8%);opacity:0}}
+@media(max-width:850px){.tablet2{width:min(78vw,38vh)}}
+@media(prefers-reduced-motion:reduce){.tablet2 i{animation:none}}
+</style>
+<header><nav><a href="/es/">⌂ Inicio</a><button onclick="menu()">← Vitrina</button></nav><nav><a href="/pdf/patisserie-ce1-es.pdf" target="_blank">Ficha y soluciones · PDF</a><button id=sound onclick="mute()">Sonido activado</button><button onclick="screenMode()">Pantalla completa</button></nav></header><main id=app></main>
 <script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s);
 const lesson=[
-{title:'Reconocer un medio y un cuarto',sub:'Elige SÍ si está coloreada exactamente la fracción indicada.',q:[
- {type:'choice',label:'a) ¿Está coloreada la mitad?',shape:'bar',n:2,k:1,expect:'Sí'},
- {type:'choice',label:'a) ¿Está coloreada la mitad?',shape:'wedge',n:2,k:1,expect:'Sí'},
- {type:'choice',label:'a) ¿Está coloreada la mitad?',shape:'triangle',n:2,k:1,expect:'Sí'},
- {type:'choice',label:'a) ¿Está coloreada la mitad?',shape:'circle',n:2,k:1,expect:'Sí'},
- {type:'choice',label:'b) ¿Está coloreado un cuarto?',shape:'square',n:4,k:1,expect:'Sí'},
- {type:'choice',label:'b) ¿Está coloreado un cuarto?',shape:'bar',n:2,k:1,expect:'No'},
- {type:'choice',label:'b) ¿Está coloreado un cuarto?',shape:'wedge',n:4,k:1,expect:'Sí'},
- {type:'choice',label:'b) ¿Está coloreado un cuarto?',shape:'diamond',n:4,k:1,expect:'Sí'}]},
-{title:'Leer la parte coloreada',sub:'Escribe el numerador encima de la barra y el denominador debajo.',q:[
+{"title": "¿Mitad o cuarto?", "q": [{"type": "choice", "n": 2, "k": 1, "kind": 0, "label": "¿Qué fracción de la tarta de fresas está en color?", "options": ["Un medio", "Un cuarto"], "expect": "Un medio", "why": "Una de dos partes iguales es la mitad."}, {"type": "choice", "n": 4, "k": 1, "kind": 1, "label": "¿Cuántos cuartos de la tarta de limón están en color?", "options": ["Dos", "Uno", "Tres"], "expect": "Uno", "why": "Solo una de las cuatro partes está en color."}, {"type": "choice", "n": 4, "k": 2, "kind": 2, "label": "¿Los dos trozos marrones forman medio brownie?", "options": ["Sí", "No"], "expect": "Sí", "why": "Dos cuartos forman una mitad."}, {"type": "choice", "n": 4, "k": 3, "kind": 0, "label": "¿Qué fracción de la tarta de fresas está en gris?", "options": ["Un medio", "Un cuarto"], "expect": "Un cuarto", "why": "Una de las cuatro partes está en gris."}, {"type": "choice", "n": 8, "k": 2, "kind": 1, "label": "¿Está en color la mitad o un cuarto de la tarta?", "options": ["Un cuarto", "Un medio"], "expect": "Un cuarto", "why": "Dos octavos forman un cuarto."}, {"type": "choice", "n": 4, "k": 1, "kind": 3, "label": "¿Cuántos cuadrados hay que añadir al marrón para tener media tableta?", "options": ["Tres", "Dos", "Uno"], "expect": "Uno", "why": "Necesitas dos de los cuatro cuadrados. Ya tienes uno."}, {"type": "choice", "n": 8, "k": 4, "kind": 0, "label": "Lina quiere un cuarto de tarta. ¿Hay demasiadas porciones en color?", "options": ["No", "Sí"], "expect": "Sí", "why": "Un cuarto son dos de ocho porciones. Hay cuatro en color."}, {"type": "choice", "n": 8, "k": 6, "kind": 1, "label": "Se sirven todas las porciones en color. ¿Qué fracción de la tarta queda?", "options": ["Un medio", "Un cuarto", "La tarta entera"], "expect": "Un cuarto", "why": "Quedan dos de ocho porciones, un cuarto."}]},
+{q:[
  {type:'fraction',label:'',shape:'hex',n:6,k:1,expect:'1/6'},
  {type:'fraction',label:'',shape:'wedge',n:8,k:1,expect:'1/8'},
  {type:'fraction',label:'',shape:'bar',n:5,k:1,expect:'1/5'}]},
-{title:'Formar una unidad',sub:'Completa la fracción para que sea igual a 1.',q:[
- {type:'fraction',label:'a) Una unidad en tres tercios',statement:'1 unidad =',expect:'3/3',fixedDen:3},
- {type:'fraction',label:'b) Siete partes forman una unidad',statement:'1 unidad =',expect:'7/7',fixedNum:7}]},
-{title:'El complemento a 1',sub:'Encuentra la fracción que falta para completar una unidad.',q:[
- {type:'fraction',label:'a) Completa',statement:'2/6 + ___ = 1',expect:'4/6'},
- {type:'fraction',label:'b) Completa',statement:'7/8 + ___ = 1',expect:'1/8'}]},
-{title:'La parte de una unidad',sub:'',q:[
+{q:[
+ {type:'fraction',label:'',statement:'1 entero =',expect:'3/3',fixedDen:3},
+ {type:'fraction',label:'',statement:'1 entero =',expect:'7/7',fixedNum:7}]},
+{q:[
+ {type:'fraction',label:'',statement:'2/6 + ___ = 1',expect:'4/6'},
+ {type:'fraction',label:'',statement:'7/8 + ___ = 1',expect:'1/8'}]},
+{q:[
  {type:'fraction',label:'',shape:'bar',n:6,k:1,expect:'1/6'},
  {type:'fraction',label:'',shape:'bar',n:7,k:1,expect:'1/7'}]},
-{title:'Comparar fracciones',sub:'Elige la fracción menor o mayor.',q:[
- {type:'compare',label:'a) La menor',options:['1/2','1/4'],expect:'1/4'},
- {type:'compare',label:'b) La menor',options:['1/3','1/2'],expect:'1/3'},
- {type:'compare',label:'c) La mayor',options:['1/8','1/6'],expect:'1/6'},
- {type:'compare',label:'d) La mayor',options:['1/3','1/8'],expect:'1/3'}]},
-{title:'Fracciones de cuadrados',sub:'Lee los cuadrados y ordena las fracciones de mayor a menor.',q:[
- {type:'fraction',label:'a) Cuadrado 1',shape:'square',n:4,k:1,expect:'1/4'},
- {type:'fraction',label:'a) Cuadrado 2',shape:'square',n:4,k:3,expect:'3/4'},
- {type:'fraction',label:'a) Cuadrado 3',shape:'square',n:4,k:2,expect:'2/4'},
- {type:'order',label:'b) De mayor a menor',options:['1/4','3/4','2/4'],expect:'3/4|2/4|1/4',sign:'>'}]},
-{title:'Fracciones de círculos',sub:'Observa los octavos y ordena las fracciones de menor a mayor.',q:[
- {type:'fraction',label:'a) Círculo 1',shape:'circle',n:8,k:4,expect:'4/8',fixedDen:8},
- {type:'fraction',label:'a) Círculo 2',shape:'circle',n:8,k:3,expect:'3/8',fixedDen:8},
- {type:'fraction',label:'a) Círculo 3',shape:'circle',n:8,k:6,expect:'6/8',fixedDen:8},
- {type:'order',label:'b) De menor a mayor',options:['4/8','3/8','6/8'],expect:'3/8|4/8|6/8',sign:'<'}]},
-{title:'Sumar fracciones',sub:'Suma los numeradores. El denominador no cambia.',q:[
- {type:'fraction',label:'a) Cálculo',statement:'1/5 + 2/5 =',expect:'3/5'},
- {type:'fraction',label:'b) Cálculo',statement:'4/7 + 3/7 =',expect:'7/7'},
- {type:'fraction',label:'c) Cálculo',statement:'2/8 + 3/8 =',expect:'5/8'},
- {type:'fraction',label:'d) Cálculo',statement:'4/9 + 5/9 =',expect:'9/9'}]},
-{title:'Restar fracciones',sub:'Resta los numeradores cuando los denominadores sean iguales.',q:[
- {type:'fraction',label:'a) Cálculo',statement:'4/7 − 2/7 =',expect:'2/7'},
- {type:'fraction',label:'b) Cálculo',statement:'1 − 7/8 =',expect:'1/8'},
- {type:'fraction',label:'c) Cálculo',statement:'4/5 − 3/5 =',expect:'1/5'},
- {type:'fraction',label:'d) Cálculo',statement:'1 − 4/9 =',expect:'5/9'}]}
+{q:[
+ {type:'compare',label:'',options:['1/2','1/4'],expect:'1/4'},
+ {type:'compare',label:'',options:['1/3','1/2'],expect:'1/3'},
+ {type:'compare',label:'',options:['1/8','1/6'],expect:'1/6'},
+ {type:'compare',label:'',options:['1/3','1/8'],expect:'1/3'}]},
+{q:[
+ {type:'fraction',label:'',shape:'square',n:4,k:1,expect:'1/4'},
+ {type:'fraction',label:'',shape:'square',n:4,k:3,expect:'3/4'},
+ {type:'fraction',label:'',shape:'square',n:4,k:2,expect:'2/4'},
+ {type:'order',label:'',options:['1/4','3/4','2/4'],expect:'3/4|2/4|1/4',sign:'>'}]},
+{q:[
+ {type:'fraction',label:'',shape:'circle',n:8,k:4,expect:'4/8',fixedDen:8},
+ {type:'fraction',label:'',shape:'circle',n:8,k:3,expect:'3/8',fixedDen:8},
+ {type:'fraction',label:'',shape:'circle',n:8,k:6,expect:'6/8',fixedDen:8},
+ {type:'order',label:'',options:['4/8','3/8','6/8'],expect:'3/8|4/8|6/8',sign:'<'}]},
+{q:[
+ {type:'fraction',label:'',statement:'1/5 + 2/5 =',expect:'3/5'},
+ {type:'fraction',label:'',statement:'4/7 + 3/7 =',expect:'7/7'},
+ {type:'fraction',label:'',statement:'2/8 + 3/8 =',expect:'5/8'},
+ {type:'fraction',label:'',statement:'4/9 + 5/9 =',expect:'9/9'}]},
+{q:[
+ {type:'fraction',label:'',statement:'4/7 − 2/7 =',expect:'2/7'},
+ {type:'fraction',label:'',statement:'1 − 7/8 =',expect:'1/8'},
+ {type:'fraction',label:'',statement:'4/5 − 3/5 =',expect:'1/5'},
+ {type:'fraction',label:'',statement:'1 − 4/9 =',expect:'5/9'}]}
 ];
-let mission=0,finished=false,state=[],audio=null,scores={};
-const nameList=['Medio y cuarto','Fracción coloreada','Una unidad','Complementos a 1','Parte de una unidad','Comparar','Cuadrados','Círculos','Sumas','Restas'];
-function beep(kind){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const seq=kind==='win'?[523,659,784]:kind==='bad'?[230,180]:[420];seq.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;o.type=kind==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
-function fracHtml(str){const a=String(str).split('/');return a.length!==2?str:'<span class="frac"><span class="top">'+a[0]+'</span><span class="bar"></span><span class="bottom">'+a[1]+'</span></span>'}
-function mathHtml(s){return String(s).replace(/\d+\/\d+/g,t=>fracHtml(t)).replaceAll('___','<strong>?</strong>')}
-function pathSlice(cx,cy,r,start,end){const a=start*Math.PI/180,b=end*Math.PI/180;const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b);return 'M'+cx+' '+cy+'L'+x1+' '+y1+'A'+r+' '+r+' 0 '+(end-start>180?1:0)+' 1 '+x2+' '+y2+'Z'}
-function figureSvg(shape,n,k,index=0){
- const colors=['#ffce32','#fb4484','#22d6f5','#a65bff','#27ed9b','#ff802a','#ed4ff8','#54d9ff','#f9ed3c','#ff5963','#4bf7c8','#da72ff'];
- const col=colors[(index+mission*3)%colors.length],empty='#080b17',stroke='#f3f7ff';
- let body='';
- if(shape==='bar'){for(let j=0;j<n;j++){const hh=96/n;body+='<rect x="28" y="'+(17+j*hh)+'" width="74" height="'+hh+'" fill="'+(j<k?col:empty)+'" stroke="'+stroke+'" stroke-width="1.8"/>'}}
- else if(shape==='square'){for(let i=0;i<4;i++){const x=23+(i%2)*42,y=23+Math.floor(i/2)*42;body+='<rect x="'+x+'" y="'+y+'" width="42" height="42" fill="'+(i<k?col:empty)+'" stroke="'+stroke+'" stroke-width="1.8"/>'}}
- else if(shape==='triangle'){body='<path d="M65 18L112 103H18Z" fill="'+empty+'" stroke="'+stroke+'" stroke-width="2"/><path d="M65 18L65 103H18Z" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.3"/><path d="M65 18V103" stroke="'+stroke+'" stroke-dasharray="4 3"/>'}
- else if(shape==='diamond'){
-  // Un losange en quatre triangles égaux : distinct du disque de la question 7.
-  const triangles=[
-   '65,13 117,65 65,65','117,65 65,117 65,65',
-   '65,117 13,65 65,65','13,65 65,13 65,65'
-  ];
-  triangles.forEach((pts,i)=>{body+='<polygon points="'+pts+'" fill="'+(i<k?col:empty)+'" stroke="'+stroke+'" stroke-width="2"/>'});
+const $=id=>document.getElementById(id),app=$('app'),titles=['¿Mitad o cuarto?','Leer una fracción','Formar un entero','Completar la unidad','Los macarons','Comparar','Los brownies','Los octavos','Sumar','Restar'],pics=[0,3,1,5,4,0,2,1,6,5],sounds=["/assets/patisserie-ce1/3.mp3", "/assets/patisserie-ce1/4.mp3", "/assets/patisserie-ce1/5.mp3", "/assets/patisserie-ce1/6.mp3", "/assets/patisserie-ce1/7.mp3", "/assets/patisserie-ce1/8.mp3"].map(src=>new Audio(src))
+let m,i,q,tries,correct,chosen,field,locked,quiet=false,scores={},timer
+try{scores=JSON.parse(localStorage.patisserie1es||'{}')}catch{}
+function stop(){sounds.forEach(a=>a.pause());clearTimeout(timer)}
+function play(k){stop();if(quiet)return;let a=sounds[k];a.currentTime=0;a.volume=.45;a.play().catch(()=>{})}
+function mute(){quiet=!quiet;stop();$('sound').textContent=quiet?'Sonido desactivado':'Sonido activado'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+async function screenMode(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('sound').nextElementSibling.textContent='Usa la pantalla completa del navegador'}}
+function photo(j,c=''){return '<span class="pic '+(j>=4?'extra ':'')+c+'" style="--x:'+j%2*100+'%;--y:'+Math.floor(j%4/2)*100+'%"></span>'}
+function menu(){stop();let count=Object.keys(scores).length;app.innerHTML='<div class="tag">Paris　✦　Fracciones • 2.º</div><h1>La pastelería extraordinaria</h1><p>Elige una misión　·　'+count+' / 10 completadas</p><div class="grid">'+titles.map((t,j)=>'<button class="tile" onclick="start('+j+')">'+photo(pics[j])+'<small>'+String(j+1).padStart(2,'0')+(scores[j]!=null?' ✓ '+scores[j]+'/'+lesson[j].q.length:'')+'</small><b>'+t+'</b></button>').join('')+'</div><button class="gold" onclick="'+(count===10?'finale()':'start('+titles.findIndex((t,j)=>scores[j]==null)+')')+'">'+(count===10?'Ver la tarta final':'Continuar →')+'</button>'}
+function start(j){if(!document.fullscreenElement&&navigator.userActivation?.isActive&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});m=j;i=correct=0;render()}
+function frac(s){return String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>')}
+function knife(){return '<svg class="knife" viewBox="0 0 260 40"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a1acb4"/><stop offset="1" stop-color="white"/></linearGradient></defs><path fill="url(#steel)" stroke="#626162" d="M1 7H168V34Q35 37 1 7"/><rect x="163" y="5" width="95" height="22" rx="8" fill="#311610" stroke="#ce9655"/><circle cx="185" cy="16" r="4" fill="gold"/><circle cx="238" cy="16" r="4" fill="gold"/></svg>'}
+function plate(n,k,kind,mini=false){
+if(m===1)return '<div class="tablet2" style="--cols:'+(n===5?5:n/2)+'">'+Array.from({length:n},(_,j)=>'<i class="'+(j<k?'brown':'grey')+'" style="animation-delay:'+j*.055+'s"></i>').join('')+'</div>'
+
+let sq=kind===2||kind===3,mac=kind===4,s='<div class="plate '+(sq||mac?'square ':'')+(mini?'mini':'')+'">'
+for(let j=0;j<n;j++){
+let cut,style='',a=2*Math.PI*(j+.5)/n,dx=16*Math.sin(a),dy=-16*Math.cos(a)
+if(mac){let cols=Math.ceil(n/2);style='width:21%;height:21%;left:'+(50+(j%cols-(Math.min(cols,n-Math.floor(j/cols)*cols)-1)/2)*23-10.5)+'%;top:'+(j<cols?23:55)+'%;'}
+else if(sq){let cols=(m===6||m===0)?2:n,rows=n/cols,x=j%cols,y=Math.floor(j/cols);cut='inset('+(100*y/rows )+'% '+(100-100*(x+1)/cols )+'% '+(100-100*(y+1)/rows )+'% '+(100*x/cols )+'%)';dx=8*(x-(cols-1)/2);dy=8*(y-(rows-1)/2)}
+else{let points=['50% 50%'];for(let l=0;l<=64;l++){let t=2*Math.PI*(j+l/64)/n;points.push((50+49.95*Math.sin(t))+'% '+(50-49.95*Math.cos(t))+'%')}cut='polygon('+points.join(',')+')'}
+s+='<div class="piece '+(mac?'mac ':'')+(j>=k?'dim':'')+'" style="'+style+'--px:'+(kind%2?95:5)+'%;--py:'+(kind>1?95:5)+'%;--cut:'+cut+';--dx:'+dx+'%;--dy:'+dy+'%;--delay:'+j*.045+'s"></div>'
  }
- else if(shape==='hex'){for(let i=0;i<6;i++){const a=i*60-90,b=a+60;body+='<path d="'+pathSlice(65,65,47,a,b)+'" fill="'+(i<k?col:empty)+'" stroke="'+stroke+'" stroke-width="1.8"/>'}}
- else{for(let i=0;i<n;i++){const a=-90+i*360/n,b=a+360/n;const shift=(mission===7&&shape==='circle')?[1,4,6][index%3]:0;const colored=((i-shift+n)%n)<k;body+='<path d="'+pathSlice(65,65,45,a,b)+'" fill="'+(colored?col:empty)+'" stroke="'+stroke+'" stroke-width="1.8"/>'}}
- // Les disques sont circulaires : ne pas ajouter un carré autour.
- return '<svg class="figure" viewBox="0 0 130 130" role="img" aria-label="'+k+' partes coloreadas de '+n+'">'+body+'</svg>'
-}
-function answerHtml(q){const [num,den]=q.expect.split('/');return '<span class="answer"><input inputmode="numeric" pattern="[0-9]*" aria-label="Numerador" data-num type="text" maxlength="3" '+(q.fixedNum?'value="'+q.fixedNum+'" readonly':'')+'><span class="bar"></span><input inputmode="numeric" pattern="[0-9]*" aria-label="Denominador" data-den type="text" maxlength="3" '+(q.fixedDen?'value="'+q.fixedDen+'" readonly':'')+'></span>'}
-function renderCard(q,i){let content='',controls='';
- if(q.shape)content+=figureSvg(q.shape,q.n,q.k,i);
- if(q.statement){
-  let statement=mathHtml(q.statement);
-  if(mission===3&&q.type==='fraction')statement=statement.replace('<strong>?</strong>',answerHtml(q));
-  content+='<span class="statement">'+statement+'</span>';
+if(!mac){
+ let d=sq?'M50 0V100 M0 50H100':''
+ if(!sq)for(let j=0;j<n;j++){
+ let t=2*Math.PI*j/n
+ d+='M50 50L'+(50+49.95*Math.sin(t))+' '+(50-49.95*Math.cos(t))
  }
- if(q.type==='fraction'){controls=(mission===3)?'':answerHtml(q)}
- else if(q.type==='choice'||q.type==='compare')controls='<div class="choices">'+(q.options||['Sí','No']).map((x,j)=>'<button type="button" class="choice" data-select="'+j+'" aria-pressed="false">'+(x.includes('/')?fracHtml(x):x)+'</button>').join('')+'</div>';
- else if(q.type==='order')controls='<div class="sort-options">'+q.options.map((x,j)=>'<button type="button" class="sort-option" data-sort="'+j+'">'+fracHtml(x)+'</button>').join('')+'</div><div class="sort-seq" aria-label="Orden elegido">Elige las tres fracciones</div><button type="button" class="btn undo" data-undo style="min-height:39px;font-size:12px;margin-top:8px">↶ Borrar la última elección</button>';
- return '<article class="problem" data-q="'+i+'">'+(q.label?'<div class="problem-head">'+q.label.replace(/^[a-d]\)\s*/i,'')+'</div>':'')+'<div class="problem-body">'+content+controls+'</div><div class="note" aria-live="polite"></div></article>'
+ s+='<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;left:7%;top:7%;width:86%;height:86%;pointer-events:none"><path d="'+d+'" stroke="black" style="stroke-width:clamp(1.4px,.105vw,3px)" vector-effect="non-scaling-stroke" fill="none"/></svg>'
 }
-function scoreProgress(){const l=lesson[mission].q;let answered=state.filter((s,i)=>{let card=document.querySelector('[data-q="'+i+'"]');if(l[i].type==='fraction')return Array.from(card.querySelectorAll('input')).every(x=>x.value.trim()!=='');if(l[i].type==='order')return s.length===3;return s!==null}).length;$('#fill').style.width=Math.round(answered/l.length*100)+'%';$('#score').textContent=answered+' / '+l.length}
-function render(){document.body.classList.toggle('mission-one',mission===0);finished=false;state=lesson[mission].q.map(q=>q.type==='order'?[]:null);$('#title').textContent='MISIÓN '+(mission+1)+' · '+lesson[mission].title.toUpperCase();$('#subtitle').textContent=lesson[mission].sub;$('#missions').innerHTML=nameList.map((s,i)=>'<button class="mission-btn '+(i===mission?'active':'')+'" data-m="'+i+'"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span>'+s+'</span></button>').join('');$('#questions').innerHTML=lesson[mission].q.map(renderCard).join('');$('#fill').style.width='0%';$('#score').textContent='0 / '+lesson[mission].q.length;$('#result').hidden=true;$('#result').className='';$('#verify').disabled=false;$('#next').textContent=mission===9?'VOLVER A LA MISIÓN 1 ↻':'SIGUIENTE MISIÓN →';attach()}
-function attach(){
- document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mission=+b.dataset.m;beep('tap');render()});
- document.querySelectorAll('[data-q]').forEach(card=>{
- let i=+card.dataset.q,q=lesson[mission].q[i];
- card.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,3);scoreProgress()}));
- card.querySelectorAll('[data-select]').forEach(btn=>btn.onclick=()=>{if(finished)return;card.querySelectorAll('[data-select]').forEach(b=>{b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn))});state[i]=q.type==='choice'?['Sí','No'][+btn.dataset.select]:q.options[+btn.dataset.select];beep('tap');scoreProgress()});
- function renderSort(){card.querySelectorAll('[data-sort]').forEach(b=>b.classList.toggle('used',state[i].includes(q.options[+b.dataset.sort])));card.querySelector('.sort-seq').innerHTML=state[i].length?state[i].map(fracHtml).join('<span style="color:#fff;padding:0 6px">'+q.sign+'</span>'):'Elige las tres fracciones';scoreProgress()}
- card.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(finished)return;const v=q.options[+b.dataset.sort];if(state[i].includes(v)||state[i].length>=q.options.length)return;state[i].push(v);renderSort();beep('tap')});
- const undo=card.querySelector('[data-undo]');if(undo)undo.onclick=()=>{if(finished)return;state[i].pop();renderSort();beep('tap')};
- })}
-function verify(){if(finished)return;finished=true;let right=0;lesson[mission].q.forEach((q,i)=>{const card=document.querySelector('[data-q="'+i+'"]');let actual;if(q.type==='fraction'){const a=card.querySelector('[data-num]').value.trim(),b=card.querySelector('[data-den]').value.trim();actual=a&&b?a+'/'+b:''}
- else if(q.type==='order')actual=state[i].join('|');else actual=state[i]||'';
- const good=actual===q.expect;if(good)right++;card.classList.add(good?'ok':'no');card.querySelector('.note').innerHTML=good?'✓ ¡MUY BIEN!':'Respuesta correcta: '+(q.type==='order'?q.expect.split('|').map(fracHtml).join(' '+q.sign+' '):q.expect.includes('/')?fracHtml(q.expect):q.expect);card.querySelectorAll('input').forEach(el=>el.readOnly=true);card.querySelectorAll('button').forEach(el=>el.disabled=true)});
- const n=lesson[mission].q.length,pct=Math.round(100*right/n);scores[mission]=pct;$('#score').textContent=right+' / '+n;$('#fill').style.width='100%';$('#verify').disabled=true;const perfect=right===n;$('#result').className=perfect?'perfect':'';$('#result').hidden=false;$('#result').innerHTML='<div class="big">'+(perfect?'¡MUY BIEN!':pct+' %')+'</div><div>'+right+' respuestas correctas de '+n+' · '+pct+' %</div><p style="font-size:14px;font-weight:600">Las correcciones aparecen debajo de las preguntas.</p>';beep(perfect?'win':right>0?'tap':'bad');if(perfect)confetti()}
-function confetti(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#44faff','#ffe352','#ff62cf','#61ffb0','#9c81ff'];for(let i=0;i<28;i++){let s=document.createElement('span');s.style.cssText='position:fixed;z-index:30;pointer-events:none;width:8px;height:15px;border-radius:3px;left:'+Math.random()*100+'vw;top:-10px;background:'+colors[i%5]+';transition:transform 1.6s ease-in,opacity 1.6s';document.body.append(s);requestAnimationFrame(()=>{s.style.transform='translate('+(Math.random()*200-100)+'px,100vh) rotate(680deg)';s.style.opacity='0'});setTimeout(()=>s.remove(),1800)}}
-$('#verify').onclick=verify;$('#reset').onclick=()=>{render();beep('tap')};$('#next').onclick=()=>{mission=(mission+1)%10;render();beep('tap');document.querySelector('.play').scrollIntoView({behavior:'smooth',block:'start'})};
-const canvas=$('#stars'),ctx=canvas.getContext('2d');if(ctx&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let dots=[],w=0,h=0;function size(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;dots=Array.from({length:Math.min(85,Math.max(30,Math.floor(w*h/14500)))},()=>({x:Math.random()*w,y:Math.random()*h,s:.15+Math.random()*.36,r:.5+Math.random()*1.2}))}size();window.addEventListener('resize',size,{passive:true});function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#a4dfff';dots.forEach(s=>{s.y=(s.y+s.s)%h;ctx.globalAlpha=.12+.24*(s.r/1.7);ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}requestAnimationFrame(draw)}
-render();
-})();
-</script></body></html>
+return s+(!mini&&!mac?knife():'')+'</div>'}
+function ask(){return [q.label,'¿Qué fracción de la tableta es marrón?','Completa la fracción para formar una tarta entera.','¿Qué fracción falta para completar la tarta?','¿Qué fracción de los macarons está en color?',(i<2?'¿Qué fracción es menor?':'¿Qué fracción es mayor?'), '¿Qué fracción del brownie es marrón?', '¿Qué fracción de la tarta está en color?', 'Junta las porciones. ¿Qué fracción obtienes?', 'Sirve las porciones. ¿Qué fracción queda?'][m]}
+function render(){
+q=lesson[m].q[i];tries=0;chosen=[];locked=false;let order=q.type==='order',cmp=q.type==='compare',n=q.n||+q.expect.split('/')[1],k=q.k||[0,0,n,n-parseInt(q.expect),0,0,0,0,parseInt(q.statement),q.statement?.startsWith('1 −')?n:parseInt(q.statement)][m],kind=q.kind??[0,3,1,0,4,1,2,1,0,1][m],controls='',scene='',prompt=order?(m===6?'Ordena las fracciones de mayor a menor.':'Ordena las fracciones de menor a mayor.'):ask()
+if(cmp||order){controls='<div class="row">'+q.options.map((o,j)=>'<button class="answer" onclick="pick('+j+',this)">'+plate(+o.split('/')[1],parseInt(o),kind,true)+frac(o)+'</button>').join('')+'</div>'+(order?'<div id="order" class="eq">…</div><button onclick="chosen=[];resetOrder()">Borrar</button>':'')}
+else{
+scene='<div>'+plate(n,k,kind)+'</div>'
+if(m===0)controls='<div class="row">'+q.options.map((opt,j)=>'<button class="answer" style="font-size:1.15em" onclick="check(q.options['+j+'])">'+opt+'</button>').join('')+'</div>'
+else{
+let inputs='<span class="fr">'+[q.fixedNum,q.fixedDen].map((v,j)=>'<span><input aria-label="'+(j?'Denominador':'Numerador')+'" inputmode="none" maxlength="1" placeholder="?" onfocus="field=this" '+(v?'disabled value="'+v+'"':'')+'></span>').join('')+'</span>'
+controls='<div class="eq">'+(m===3?frac(q.statement).replace('___',inputs):frac(q.statement||'')+inputs)+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,0,'⌫'].map(v=>'<button onclick="digit(\''+v+'\')">'+v+'</button>').join('')+'</div><button class="gold" onclick="submitFrac()">Comprobar</button>'
+}}
+app.innerHTML='<small>Misión '+(m+1)+' / 10　·　Pedido '+(i+1)+' / '+lesson[m].q.length+'</small><h2>'+titles[m]+'</h2><section class="panel"><div class="stage">'+scene+'<div class="'+(scene?'work':'')+'"><p>'+prompt+'</p>'+controls+'</div></div><div id="feedback" role="status"></div><div id="next"></div></section>'
+field=app.querySelector('input:enabled');field?.focus({preventScroll:true});play([0,1,2,0,3,3,1,2,0,2][m])
+}
+function digit(v){if(!field||locked)return;let fields=[...app.querySelectorAll('input:enabled')];if(v==='⌫'){if(!field.value)field=fields[0];field.value=''}else{field.value=v;if(field===fields[0]&&fields.length>1)field=fields[1]}field.focus()}
+function submitFrac(){let a=[...app.querySelectorAll('input')].map(e=>e.value);if(a.includes(''))return $('feedback').textContent='Completa los dos números.';check(a.join('/'))}
+document.addEventListener('keydown',e=>{if(!app.querySelector('input:enabled'))return;if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}else if(e.key==='Enter'){e.preventDefault();submitFrac()}})
+function resetOrder(){app.querySelectorAll('.answer').forEach(b=>b.disabled=false);$('order').textContent='…'}
+function pick(j,b){if(locked)return;if(q.type==='compare')return check(q.options[j]);chosen.push(q.options[j]);b.disabled=true;$('order').innerHTML=frac(chosen.join(' '+q.sign+' '));if(chosen.length===3)check(chosen.join('|'))}
+function check(value){
+if(locked)return
+let ok=value===q.expect,sol=frac(q.expect.split('|').join(' '+q.sign+' ')),fb=$('feedback')
+if(!ok){
+tries++;play(3)
+fb.innerHTML=tries>1?'Prueba esta respuesta　'+sol: [q.why,'Arriba, cuenta los cuadrados marrones. Abajo, todos.','En un entero, los dos números son iguales.','Cuenta las partes grises. Deja el total abajo.','Cuenta todos los macarons para hallar el denominador.','Compara el tamaño de las partes en color.','Cuenta los cuartos marrones.','Cuenta los octavos en color.','Suma los numeradores. Conserva el denominador.','Quita las porciones servidas. Conserva el denominador.'][m]
+if(q.type==='order'){chosen=[];$('order').textContent='…';app.querySelectorAll('.answer').forEach(b=>b.disabled=false);if(tries===1)fb.textContent='Fíjate en las cantidades en color y en el orden.'}
+if(field){app.querySelectorAll('input:enabled').forEach(e=>e.value='');field=app.querySelector('input:enabled');field.focus()}
+return}
+locked=true;if(!tries)correct++
+app.querySelectorAll('button,input').forEach(b=>b.disabled=true)
+fb.innerHTML=(tries?'¡Bien corregido!　':'¡Muy bien!　')+(m===0?q.why:sol)
+if([3,8,9].includes(m))app.querySelectorAll('.piece').forEach((el,j)=>{if(m===9&&j>=parseInt(q.expect)&&!el.classList.contains('dim'))el.style.translate='35% -20%';el.classList.toggle('dim',m!==3&&j>=parseInt(q.expect))})
+play(m===9?3:4);sprinkle(12)
+$('next').innerHTML='<button class="gold" onclick="advance()">'+(i+1===lesson[m].q.length?'Ver mi resultado':'Siguiente pedido →')+'</button>';$('next').firstChild.focus({preventScroll:true})
+}
+function sprinkle(n){if(n===12&&[0,1,6,8].includes(m)){
+let plateEl=app.querySelector('.plate,.tablet2')
+for(let j=0;j<5;j++){let fruit=document.createElement('i');fruit.className='topping '+([1,6].includes(m)?'chip':'berry');fruit.style.cssText='left:'+(24+11*j)+'%;animation-delay:'+j*.068+'s';plateEl.appendChild(fruit);setTimeout(()=>fruit.remove(),1600)}
+}for(let j=0;j<n;j++){let el=document.createElement('i');el.className='crumb';el.style.cssText='left:'+Math.random()*93+'%;animation-delay:'+Math.random()*.65+'s;background:'+['#ffce67','#ff6c78','#fff1db','#b47244'][j%4];document.body.append(el);setTimeout(()=>el.remove(),2500)}}
+function advance(){if(++i<lesson[m].q.length)return render()
+scores[m]=Math.max(scores[m]||0,correct);try{localStorage.patisserie1es=JSON.stringify(scores)}catch{}
+let next=titles.findIndex((t,j)=>j>m&&scores[j]==null);if(next<0)next=titles.findIndex((t,j)=>scores[j]==null)
+app.innerHTML='<section class="panel"><small>Misión '+(m+1)+' completada</small><h2>'+titles[m]+'</h2>'+photo(pics[m],'cake')+'<p>'+correct+' / '+i+' al primer intento</p><nav><button onclick="start(m)">Repetir</button><button class="gold" onclick="'+(next<0?'finale()':'start('+next+')')+'">'+(next<0?'La tarta final':'Siguiente misión →')+'</button></nav></section>';play(4)}
+function finale(){app.innerHTML='<section class="panel"><small>10 misiones completadas</small><h2>¡Bravo, chef!</h2>'+photo(7,'cake')+'<p>Suma de mejores resultados　'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 37</p><button class="gold" onclick="blow(this)">Soplar las velas</button></section>';document.querySelector('.cake').innerHTML=[43,49,54.5].map(x=>'<i class="fire" style="left:'+x+'%;top:-3%"></i>').join('');play(4);sprinkle(55)}
+function blow(b){play(5);document.querySelectorAll('.fire').forEach((e,j)=>setTimeout(()=>e.remove(),220+j*130));b.textContent='Volver a la vitrina';b.onclick=menu;sprinkle(70)}
+menu()
+</script></html>
