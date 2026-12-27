@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gauss and the Five Secrets of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefce;background:radial-gradient(ellipse at 60% 36%,#67412250,transparent 65%),repeating-linear-gradient(92deg,#fff1ce03 1px,transparent 3px 8px),#160e0b;font:17px system-ui;min-height:100vh}header,nav,footer,.row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 4%;border-bottom:1px solid #b78a523f;background:#110d0b}b,small{font-size:13px;letter-spacing:2px;color:#edc983}button{color:inherit;font:inherit;cursor:pointer;border:1px solid #946d43;border-radius:12px;background:linear-gradient(#422e23,#211710);padding:11px 16px;touch-action:manipulation}button:hover{filter:brightness(1.25)}button:active{transform:scale(.94)}button:disabled{opacity:.42;cursor:default}.on,.gold{color:#291809;background:linear-gradient(#fff0b0,#d69b44);font-weight:bold;box-shadow:0 2px 14px #ffa72b26}nav{margin:22px auto}nav button{font-size:15px}main{width:min(1200px,94%);margin:auto;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:3%}h1{font:italic 600 clamp(38px,4vw,65px)/1.06 Georgia;margin:13px 0;color:#ffda8d}p{line-height:1.55;margin:14px 0}#note{color:#e0c3a1;font-size:16px}article{padding:4%}section{border:6px ridge #d1a462;border-radius:32px;box-shadow:0 18px 45px #000b,inset 0 0 0 6px #372013,inset 0 0 0 8px #b58b51,inset 0 0 70px #000;background:radial-gradient(ellipse,#46240c,#1a0d04 72%);position:relative;padding:28px 14px;display:grid;justify-items:center;gap:20px}section:before,section:after{content:"✧";position:absolute;color:#f5ce83;font-size:36px;left:18px;top:10px}section:after{left:auto;top:auto;bottom:10px;right:18px}
+:is(#board,#answer){display:grid;align-content:center;min-height:min(43vh,440px);--u:min(9vh,8vw,99px);grid-template-columns:repeat(var(--n),var(--u))}:is(#board,#answer) button{height:var(--u);border-radius:5px;padding:7%;border:1px solid #966d45;box-shadow:inset 0 5px 15px #000b;background:#14191099;position:relative}:is(#board,#answer) .diag{background:#af872f99}:is(#board,#answer) .bad{outline:3px solid #ff8464;outline-offset:-5px}:is(#board,#answer) .zone{border-radius:0;border-color:#ffe4a0;box-shadow:none}:is(#board,#answer) .locked:after{content:"◆";color:#fff3bf;font-size:10px;position:absolute;bottom:0;right:2px}
+i{font:bold min(3.9vh,3vw) Georgia;font-style:normal;width:100%;height:100%;border-radius:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 32% 14%,#fffc,transparent 25%),radial-gradient(circle at 54% 76%,var(--c),#0007 60%,#000b 74%,var(--c)),var(--c);box-shadow:inset 0 0 0 2px #fff8,0 4px 5px #0009,inset 0 -3px 5px #fff6;text-shadow:0 2px 3px #000;font-family:Arial;animation:drop .26s ease-out;color:white}i.light{color:#211709;text-shadow:0 1px #fff8}#tray{gap:7px;max-width:96%}#tray button{height:min(4.7vw,60px);width:min(4.7vw,60px);border-radius:100%;padding:2px;border:none;background:#170e09}#tray i{font-size:min(2vw,26px)}#tray .sel{outline:3px solid #ffda7c;box-shadow:0 0 20px #ffbd3c;transform:translateY(-4px)}#tray .tool{width:auto;border-radius:10px;padding:7px 12px;border:1px solid #cfa15c}#msg{text-align:center;color:#ffdf91;min-height:26px;font-weight:600}footer{font-size:13px;color:#c3a682;padding:24px}#piece{display:grid;grid-template-columns:repeat(3,19px)}em{width:19px;height:19px;border-radius:3px}.tile{border-radius:6px}#act{justify-content:start}#win{position:fixed;inset:0;pointer-events:none;overflow:hidden}#win span{position:absolute;color:#ffdb78;animation:fall 1.8s forwards;font-size:25px}@keyframes fall{to{transform:translateY(105vh) rotate(350deg);opacity:0}}@keyframes drop{from{transform:translateY(-12px) scale(1.12);opacity:.2}}@media(max-width:850px){main{display:block}header{padding:8px}header b{font-size:10px}button{padding:9px}nav{margin:10px;gap:5px}nav button{font-size:13px}article{padding:6px 6px 14px}h1{font-size:32px;margin:6px 0}p,#note{font-size:15px;margin:6px 0}section{padding:22px 9px;gap:15px}:is(#board,#answer){--u:min(14vw,75px);min-height:0}#tray button{height:40px;width:40px}#tray i,i{font-size:20px}section:before,section:after{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+i{position:relative;isolation:isolate;box-shadow:0 .12em .13em #000a,inset 0 0 0 1px #fff9,inset -.08em -.1em .14em #0007; background:radial-gradient(ellipse 20% 11% at 31% 16%,white,transparent),radial-gradient(ellipse 30% 15% at 60% 83%,#fff9,transparent),radial-gradient(circle at 54% 60%,transparent 14%,#0007 52%,#fff6 66%,#0009 71%),var(--c)}
+i:before,i:after{content:"";position:absolute;inset:5%;border-radius:inherit;pointer-events:none}
+i:before{background:linear-gradient(125deg,transparent 25%,#fff8 47%,transparent 65%) 130% 0/400% 100% no-repeat;transition:background-position .65s}
+button:hover i:before,.sel i:before{background-position:-25% 0}
+i:after{background:radial-gradient(ellipse 46% 22% at 50% 12%,#fff7,transparent),radial-gradient(ellipse 7% 3% at 75% 23%,white,transparent);box-shadow:inset 1px 2px 2px #fff5}
+i.coin{background:repeating-conic-gradient(#603000 0deg,#ffdf81 2deg,#fff1ad 3deg,#653000 4deg);color:#4a2106;text-shadow:0 1px #ffffca,0 -1px #120700;font-family:Georgia;font-weight:900;box-shadow:0 2px #784514,0 4px #402009,2px 6px 6px #000b}
+i.coin:before{inset:6%;z-index:-1;background:repeating-linear-gradient(15deg,#fff1 0 1px,transparent 1px 3px),conic-gradient(from 25deg,#fbd275,#9e560f,#ffedab,#e29828,#fff2ac,#b77114,#fbd275);border:1px solid #fff0a5;box-shadow:inset 0 0 0 2px #8f500e,inset 0 0 0 3px #ffdf79,inset 0 0 .24em #7a3d08}
+i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,transparent 37%,#0003 70%,#fff5),repeating-conic-gradient(from 45deg,#0002 0deg 45deg,#fff2 45deg 90deg),var(--c)!important;border:1px solid #ffdf92;box-shadow:inset 2px 2px 3px #fffc,inset -3px -4px 4px #0008,0 4px 5px #000a}
+.tile:after{inset:13%;background:linear-gradient(140deg,#fff6,transparent 45%,#0003),var(--c);border:1px solid #fffc}
+#sound{font-size:14px;padding:8px}header b{flex:1;text-align:center}:is(#board,#answer){--u:min(9.8vh,9vw,162px)}@media(max-width:850px){:is(#board,#answer){--u:min(14vw,75px)}header{gap:4px}header b{letter-spacing:1px}}
+</style>
+<link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ Home</button><b>Gauss and the Five Secrets of Mathematics</b><button id="melody" onclick="toggleMusic()">♫ Music</button><button id="sound" onclick="toggleSound()" aria-pressed="true">Sound ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="Full screen">⛶</button></header>
+<div id="intro"><div><small>GÖTTINGEN  ✦  1830</small><strong>Gauss</strong><h2>and the Five Secrets of Mathematics</h2><p>A mysterious manuscript lies in a safe in the study of mathematician Carl Friedrich Gauss. Explore five rooms and solve their puzzles to open the five locks.</p><button class="gold" id="start" onclick="begin()">Start the adventure →</button></div></div>
+<dialog id="sol"><h2>One possible solution</h2><div id="answer" inert></div><p id="explain"></p><button class="gold" onclick="$('#sol').close()">Back to my attempt</button></dialog>
+<dialog id="end"><small>ALL FIVE LOCKS ARE OPEN</small><h2>Gauss’s manuscript</h2><div id="vault"><div id="letter" style="visibility:hidden">To add 1 to 10, pair the ends. 1 + 10, 2 + 9, 3 + 8… Each pair makes 11. Five pairs make 55!<br><br>Well done, young mathematician!</div><div id="door"><span><b>G</b></span></div></div><button id="open" class="gold" onclick="unlock()">Turn the key</button> <button onclick="$('#end').close()">Back</button></dialog>
+<nav></nav><main><article><small id="score"></small><h1></h1><p id="rule"></p><p id="note"></p><div class="row" id="act"><button onclick="undo()">↶ Undo</button><button onclick="hint()">Hint</button><button class="gold" onclick="solution()">Solution</button><button onclick="resetGame()">Clear</button></div></article>
+<section><div id="board"></div><div class="row" id="tray"></div><div id="msg" role="status"></div><button class="gold" id="check" onclick="verify()">Check</button></section></main>
+<footer>Puzzles 1–5 · Adapted from “50 défis mathématiques” by IREM de Lyon</footer><div id="win"></div>
+<script>
+let enabled=true, ctx, sounds=[], playing=[]
+const waves=Array.from({length:5},(_,i)=>fetch('/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
+function activate(){
+ if(!window.AudioContext)return
+ if(!ctx){ctx=new AudioContext();sounds=waves.map(async p=>{let b=await p;return b?ctx.decodeAudioData(b):null})}
+ if(ctx.state==='suspended')ctx.resume()
+}
+document.addEventListener('pointerdown',activate,{once:true})
+async function fx(i){
+ if(!enabled)return
+ try{activate();const b=await sounds[i];if(!enabled||!b)return
+ const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=b;src.playbackRate.value=.965+Math.random()*.07;gain.gain.value=.78;src.connect(gain).connect(ctx.destination);playing.push(src);src.onended=()=>playing=playing.filter(x=>x!==src);src.start()}catch{}
+}
+function toggleSound(){enabled=!enabled;sync();playing.forEach(x=>x.stop());$('#sound').textContent=enabled?'Sound ✓':'Muted';$('#sound').setAttribute('aria-pressed',enabled);if(enabled)fx(0)}
+
+const $=s=>document.querySelector(s),titles=['Staircase','Five colours, five zones','Six marbles','Latin square','Tiling'],rules=[
+'Use each number from 1 to 9 once. Two numbers that follow each other must never share a row, column or diagonal, even if they are far apart.',
+'Place each colour once in every row, column and gold-bordered zone. The first row is fixed.',
+'Line up six marbles. Leave one marble between the green ones, two between the red ones and three between the blue ones.',
+'Use 1 to 4 once in each row, each column and each of the two golden diagonals.',
+'Cover all 12 squares with four L-shaped pieces. No overlaps or overhangs.'],
+tips=['Try 1 at the bottom right. Where can 2 go?','Rule out colours already in the row, column or zone.','If the first blue marble is second, where does the other go?','Fill the first row. Both corners also belong to diagonals.','Try placing the bend just below the top square.'],
+colors=['#237aff','#29ef88','#fafafa','#ffcc18','#ff3434'],symbols=['◆','▲','●','★','♥'],names=['blue','green','white','yellow','red'],zones='0001102113021332244324443',layouts=['..xxx.xxx.xxx..','x'.repeat(25),'xxxxxx','x'.repeat(16),'...x...xxx.xxx.xxx...xx..'],width=[5,5,6,4,5],states=titles.map((_,k)=>({a:Array(k===4?25:layouts[k].length).fill(null),hist:[],done:false}));states[1].a.splice(0,5,0,1,2,3,4)
+let k,s,n,pick,rot=0,bad=[],passed=false
+function opts(){return [[1,2,3,4,5,6,7,8,9],[0,1,2,3,4],[0,4,1],[1,2,3,4],[]][k]}
+function go(j){scene(j);k=j;s=states[k];n=width[k];pick=opts()[0];rot=0;refresh()}
+function ball(v){let c=k===1||k===2;return '<i class="'+(c&&[2,3].includes(v)||!c&&k!==4?'light ':'')+(k===4?'tile':c?(v===1?'emerald':''):'coin')+'" style="--c:'+(c||k===4?colors[v]:'#ffce73')+'">'+(c?symbols[v]:k===4?'':v)+'</i>'}
+function refresh(m=''){bad=[];passed=false;draw(m)}
+function renderBoard(b,cells,solving){b.style.setProperty('--n',n);b.innerHTML=''
+cells.forEach((v,i)=>{if(layouts[k][i]!== 'x'){b.append(document.createElement('span'));return}
+let x=document.createElement('button');x.innerHTML=v===null?'':ball(v);x.onclick=()=>put(i);x.setAttribute('aria-label','Row '+(1+Math.floor(i/n))+' column '+(i%n+1)+' '+(v===null?'empty':k===1||k===2?names[v]:v))
+if(k===1){x.className='zone';x.style.background=['#643b27','#332026','#59404b','#332331','#704f31'][zones[i]];x.style.borderWidth=[i-5,i%5===4?-1:i+1,i+5,i%5?i-1:-1].map(j=>zones[j]===zones[i]?'0.5px':'3px').join(' ');if(i<5)x.classList.add('locked')}
+if(k===3&&(i%5===0||[3,6,9,12].includes(i)))x.classList.add('diag')
+if(!solving&&bad.includes(i))x.classList.add('bad');b.append(x)})
+}
+function draw(m){
+$('nav').innerHTML=titles.map((t,j)=>'<button onclick="go('+j+')" class="'+(k===j?'on':'')+'">'+(states[j].done?'✓ ':j+1+' · ')+t+'</button>').join('')
+$('#score').textContent='✦  '+states.filter(x=>x.done).length+' / 5 LOCKS OPEN'
+$('h1').textContent=rooms[k];$('#rule').textContent=rules[k];$('#note').textContent=k===4?'Rotate the piece and tap the square for its bend (✦). Tap a piece to remove it.':'Choose a counter, then tap a square. Tap a placed counter to remove it.'
+renderBoard($('#board'),s.a,false);let free=[0,1,3,4].find(v=>!s.a.includes(v))
+$('#tray').innerHTML=k!==4?opts().map(v=>'<button aria-label="'+(k===1||k===2?names[v]:v)+'" class="'+(pick===v?'sel':'')+'" onclick="fx(2);pick='+v+';refresh()" '+(available(v)?'':'disabled')+'>'+ball(v)+'</button>').join(''):free===undefined?'4 pieces placed':'<div id="piece">'+Array.from({length:9},(_,i)=>'<em style="background:'+([4,4+dirs(3)[0],4+dirs(3)[1]].includes(i)?colors[free]:'transparent')+'">'+(i===4?'✦':'')+'</em>').join('')+'</div><button class="tool" onclick="fx(1);rot=(rot+1)%4;refresh()">↻ Rotate</button>'
+$('#msg').textContent=m;$('#check').textContent=passed?(states.every(x=>x.done)?'Go to the safe →':'Next puzzle →'):'Check'}
+function available(v){return s.a.filter(z=>z===v).length<[1,5,2,4][k]}
+function dirs(w){return [-w,1,w,-1,-w].slice(rot,rot+2)}
+function put(i){if(k===1&&i<5)return refresh('The first row is fixed.')
+let a=s.a.slice()
+if(k===4){if(a[i]!=null)a=a.map(v=>v===a[i]?null:v)
+else{let v=[0,1,3,4].find(z=>!a.includes(z)),cells=[i,...dirs(5).map(d=>i+d)]
+if(cells.some(j=>layouts[4][j]!=='x'||a[j]!=null||Math.abs(j%5-i%5)>1))return refresh('It won’t fit here. Try rotating it.')
+cells.forEach(j=>a[j]=v)}}
+else if(a[i]!=null){pick=a[i];a[i]=null}
+else{if(!available(pick))return refresh('Choose another counter.');a[i]=pick}
+fx(s.a[i]!=null?2:k===1||k===2?0:4);s.hist.push(s.a);s.a=a;if(k!==4&&!available(pick))pick=opts().find(available);refresh()}
+function undo(){if(s.hist.length)fx(2);if(s.hist.length)s.a=s.hist.pop();go(k)}
+function resetGame(){s.hist.push(s.a);s.a=s.a.map((v,i)=>k===1&&i<5?v:null);go(k)}
+function hint(){refresh(tips[k])}
+function verify(){if(passed){if(states.every(x=>x.done))return finish();for(let j=1;j<=5;j++)if(!states[(k+j)%5].done)return go((k+j)%5)}
+let a=s.a;bad=[]
+a.forEach((v,i)=>a.forEach((w,j)=>{if(i>=j||v==null||w==null)return
+let r=Math.floor(i/n),t=Math.floor(j/n),c=i%n,d=j%n,line=r===t||c===d,diag=Math.abs(r-t)===Math.abs(c-d)
+if([Math.abs(v-w)===1&&(line||diag),v===w&&(line||zones[i]===zones[j]),v===w&&j-i!==({1:2,4:3,0:4})[v],v===w&&(line||(((r===c&&t===d)||(r+c===3&&t+d===3)))),false][k])bad.push(i,j)}))
+if(bad.length)return draw(['These consecutive numbers are in line.','A colour repeats in a row, column or zone.','Count the marbles between the marked squares again.','A number repeats in a row, column or main diagonal.'][k])
+if(a.some((v,i)=>v===null&&layouts[k][i]==='x'))return draw('Good start! Fill the remaining squares.')
+fx(3);s.done=passed=true;draw(states.every(x=>x.done)?'Well done! All five puzzles solved!':'Well done! All rules met.')
+$('#win').innerHTML=Array.from({length:38},()=>'<span style="left:'+Math.random()*98+'%;animation-delay:'+Math.random()*.45+'s">✦</span>').join('');setTimeout(()=>$('#win').innerHTML='',2400)}
+const rooms=['Gauss’s staircase','The colour room','Göttingen Observatory','The library of numbers','Gauss’s secret study']
+let musicOn=true,started=false
+function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
+function sync(){let audio=$('#music');audio.volume=.14;if(enabled&&musicOn&&started&&!document.hidden)audio.play().catch(()=>{});else audio.pause();$('#melody').textContent=musicOn?'♫ Music ✓':'♫ Music off'}
+document.addEventListener('visibilitychange',sync)
+function toggleMusic(){musicOn=!musicOn;sync()}
+function home(){document.body.classList.add('start');scene(4);$('#start').textContent=started?'Resume →':'Start the adventure →'}
+function begin(){document.body.classList.remove('start');if(!started)go(0);else scene(k);started=true;sync();fx(1)}
+function solution(){
+const seq=['924357681','0123443021301422431012403','401410','1234341243212143','010031133444'][k]
+let z=0;renderBoard($('#answer'),s.a.map((_,i)=>layouts[k][i]==='x'?Number(seq[z++]):null),true)
+$('#explain').textContent=['Follow 1 to 9. Each move changes row and column without following a diagonal.','Check one colour at a time in the five zones with thick borders.','One marble separates the greens, two the reds and three the blues.','Read both diagonals. The four numbers appear in a different order.','Each colour shows a piece of three squares. Find the four bends.'][k]
+$('#sol').showModal()
+}
+function finish(){$('#end').showModal();fx(1)}
+function unlock(){if($('#vault').classList.contains('open'))return location.reload()
+$('#vault').classList.add('open');fx(1);setTimeout(()=>{$('#letter').style.visibility='visible';fx(3);$('#open').textContent='Play again'},700)}
+$('#dust').innerHTML=Array.from({length:44},()=>'<span style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*10+'s"></span>').join('')
+go(0);home()
+</script></html>
