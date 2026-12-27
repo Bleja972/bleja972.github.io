@@ -87,17 +87,24 @@ function activateCatalogue(source) {
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const staticCards = new Map(all('#catalog-grid [data-game]').map(card => [card.dataset.game, card]));
+  const previousPaths = new Set(["/fiches/patisserie-fractions-cm2/","/fiches/patisserie-partages-cp/","/fiches/patisserie-fractions-ce2/","/fiches/patisserie-fractions-cm1/","/fiches/droite-numerique-t-rex-ce2/","/fiches/mission-enlever-8-18-28-ce1/","/fiches/mission-ajouter-8-18-28-ce1/","/fiches/mission-ajouter-9-19-29-ce1/","/fiches/mission-enlever-9-19-29-ce1/","/fiches/mission-ajouter-9-19-29/","/fiches/mission-fractions-ce1-revisions/","/fiches/le-genre-des-noms-masculin-ou-feminin/","/fiches/ours-de-la-banquise-neon/","/fiches/le-chemin-du-kangourou/","/fiches/les-droites-du-t-rex-ce1/","/fiches/mission-accord-groupe-nom-ce1/","/en/fiches/patisserie-fractions-cm2/","/en/fiches/patisserie-partages-cp/","/en/fiches/patisserie-fractions-ce2/","/en/fiches/patisserie-fractions-cm1/","/en/fiches/droite-numerique-t-rex-ce2/","/en/fiches/mission-ajouter-8-18-28-ce1/","/en/fiches/mission-enlever-8-18-28-ce1/","/en/fiches/mission-ajouter-9-19-29-ce1/","/en/fiches/mission-enlever-9-19-29-ce1/","/en/fiches/mission-ajouter-9-19-29/","/en/fiches/mission-fractions-ce1-revisions/","/en/fiches/ours-de-la-banquise-neon/","/en/fiches/le-chemin-du-kangourou/","/en/fiches/les-droites-du-t-rex-ce1/","/es/fiches/patisserie-fractions-cm2/","/es/fiches/patisserie-partages-cp/","/es/fiches/patisserie-fractions-ce2/","/es/fiches/patisserie-fractions-cm1/","/es/fiches/droite-numerique-t-rex-ce2/","/es/fiches/mission-ajouter-8-18-28-ce1/","/es/fiches/mission-enlever-8-18-28-ce1/","/es/fiches/mission-ajouter-9-19-29-ce1/","/es/fiches/mission-enlever-9-19-29-ce1/","/es/fiches/mission-ajouter-9-19-29/","/es/fiches/mission-fractions-ce1-revisions/","/es/fiches/ours-de-la-banquise-neon/","/es/fiches/le-chemin-du-kangourou/","/es/fiches/les-droites-du-t-rex-ce1/","/zh/fiches/patisserie-fractions-cm2/","/zh/fiches/patisserie-partages-cp/","/zh/fiches/patisserie-fractions-ce2/","/zh/fiches/patisserie-fractions-cm1/","/zh/fiches/droite-numerique-t-rex-ce2/","/zh/fiches/mission-enlever-8-18-28-ce1/","/zh/fiches/mission-ajouter-8-18-28-ce1/","/zh/fiches/mission-ajouter-9-19-29-ce1/","/zh/fiches/mission-enlever-9-19-29-ce1/","/zh/fiches/mission-ajouter-9-19-29/","/zh/fiches/mission-fractions-ce1-revisions/","/zh/fiches/ours-de-la-banquise-neon/","/zh/fiches/le-chemin-du-kangourou/","/zh/fiches/les-droites-du-t-rex-ce1/"]);
+  function relatedCard(g) {
+    if (!g.ficheUrl) return '';
+    const anchor = previousPaths.has(g.ficheUrl) ? '#parcours-jeux' : '#jeux-lies';
+    const label = localise('Jeux associés','Related games','相关游戏','Juegos relacionados');
+    return '<a class="quiet-link related-card" target="_blank" rel="noopener" href="'+escape(g.ficheUrl+anchor)+'" aria-label="'+escape(label+' · '+g.title)+'">'+label+'</a>';
+  }
   const extraLinks = '.card-extra, .card-actions a:not(.play)';
   const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
-    const extras = card ? all(extraLinks, card).map(link => {
+    const extras = card ? all(extraLinks, card).filter(link=>!link.classList.contains("related-card")).map(link => {
       const copy = link.cloneNode(true);
       delete copy.dataset.goatcounterBound;
       return copy;
     }) : [];
     return {
       ...game,
-      ficheUrl: card?.querySelector('a[href*="/fiches/"]')?.getAttribute('href') || game.ficheUrl,
+      ficheUrl: game.ficheUrl || card?.querySelector('a[href*="/fiches/"]')?.getAttribute('href'),
       image: game.thumb || game.image || card?.querySelector('img')?.getAttribute('src'),
       capture: game.screenshotUrl || game.image,
       alt: game.imageAlt,
@@ -377,7 +384,7 @@ function activateCatalogue(source) {
         ${language === 'fr' && game.accessibility?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${game.accessibility.map(a => `<span style="font-size:.78rem;border:1px solid #769bdd;border-radius:6px;padding:3px 7px">${a === 'audio' ? '🔊 Audio' : 'Aide DYS'}</span>`).join('')}</div>` : ''}
         <div class="card-actions">
           <a class="control control-outline play" href="${escape(playHref(game.id, game.url, state.niveau))}" aria-label="${playLabel(game)}: ${escape(game.title)}"${trackingAttributes(game.tracking)}>${icon('play')} ${playLabel(game)}</a>
-          ${cardPdfLinks(game)}
+          ${cardPdfLinks(game)}${relatedCard(game)}
           <button class="icon-button fav-button" data-favorite="${game.id}" type="button" aria-pressed="false" style="position:static;inset:auto;transform:none;width:44px;height:44px;color:#ffdf99;background:#17110b;border:1px solid #916835">${icon('heart')}</button>
           ${game.extras.filter(link=>!isPdfLink(link)).map(link => link.outerHTML).join('')}
           ${language === 'fr' && game.ficheUrl && !game.extras.some(link => link.getAttribute('href') === game.ficheUrl) ? `<a class="quiet-link" href="${escape(game.ficheUrl)}" aria-label="${escape('Fiche pédagogique de '+game.title)}">Fiche</a>` : ''}
@@ -484,7 +491,7 @@ function activateCatalogue(source) {
     if (list.length === 1) return card(list[0]);
     const sorted = [...list].sort((a,b) => a.variantLabel.localeCompare(b.variantLabel,'fr',{numeric:true}));
     const first = sorted[0];
-    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>' +cardPdfLinks(g)+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
+    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>' +cardPdfLinks(g)+relatedCard(g)+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
   }
   function renderResults(results = visibleGames()) {
     const entries = state.niveau !== 'tous' && state.domaine !== 'tous' ? results.map(game => [game]) : groupResults(results);
