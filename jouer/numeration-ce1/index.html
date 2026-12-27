@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script defer src="/assets/accueil-blanc.js?v=2612"></script><style id="espace-accueil">
+/* Réserver le coin gauche à la maison sans déplacer le jeu. */
+html body:has(#retour-blog-blanc) :is(.bleja-landscape-tools,header.arcade-player-bar){
+ box-sizing:border-box!important;
+ padding-left:calc(120px + env(safe-area-inset-left,0px))!important
+}
+@media(max-width:760px),(max-height:510px){
+ html body:has(#retour-blog-blanc) :is(.bleja-landscape-tools,header.arcade-player-bar){
+ padding-left:calc(52px + env(safe-area-inset-left,0px))!important
+ }
+}
+</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
@@ -14,9 +25,7 @@
 <body class="arcade-player">
   <header class="horizontal-tools arcade-player-bar" data-landscape-in-flow>
     <span class="arcade-sparks" aria-hidden="true"></span>
-    <a class="arcade-player-home" href="/" aria-label="Accueil">
-      <img src="/assets/accueil-arcade/logo.svg" alt="" width="38" height="38">
-    </a>
+    <a class="arcade-player-home" hidden style="display:none!important" aria-hidden="true" tabindex="-1"></a>
     <h1 id="game-title" class="arcade-player-title">Numération CE1</h1>
     <nav class="game-links arcade-player-links" aria-label="Navigation du jeu">
       <a id="catalogue-link" href="/#catalogue" class="control control-outline">Catalogue</a>
