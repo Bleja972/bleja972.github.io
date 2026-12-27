@@ -1,0 +1,304 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’atelier du menuisier • CM1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4db;font:clamp(16px,1.45vw,22px) system-ui,sans-serif;background:#1f1109;--a:#ffda8b;--b:#ffeccf;--g:#085450}body{--workshop:url(/assets/menuisier-ce1/1.webp)}body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,#150c07eb,transparent 71%),linear-gradient(0deg,#130905e8,transparent 48%),var(--workshop) center/cover}body.play:before{background:linear-gradient(#160c0680,#160c0660),url(/assets/menuisier-ce1/2.webp) center/cover}
+header,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;padding:15px 4%;background:linear-gradient(#120a06bb,transparent)}header b,.cap,small{font-size:.73em;letter-spacing:.13em;text-transform:uppercase;color:var(--a);font-weight:750}
+button,select{cursor:pointer;font:inherit;font-weight:650;color:inherit;background:linear-gradient(#433225,#21140d);border:1px solid #d6a86f99;border-radius:13px;padding:.62em 1em;box-shadow:0 4px 8px #190b082f,inset 0 1px #fff2;transition:filter .2s,transform .15s;touch-action:manipulation}button:enabled:hover{filter:brightness(1.19);transform:translateY(-2px)}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:4px solid #e6a339;outline-offset:3px}header button,select{font-size:.8em;padding:.6em .85em}option{color:#22150b;background:#ffedc5}.gold{background:linear-gradient(#ffe3a2,#e3a34e);color:#32200e;border-color:#ffe6ae;box-shadow:inset 0 1px white,0 4px #96581d,0 6px 12px #160a0733}.green,.choice button{background:linear-gradient(#15756c,#064340);color:white;border-color:#49998a;box-shadow:0 4px #042c2b}
+main{width:min(92%,1450px);margin:auto}#menu{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:3vh 0}.intro{max-width:660px;text-shadow:0 2px 12px #1c0c05}.intro p{max-width:470px;line-height:1.55;font-size:1em}.intro .row{justify-content:flex-start}h1,h2,h3,p{margin:0 0 .65em}h1{font:normal clamp(40px,min(5.5vw,9vh),98px)/.98 Georgia,serif;letter-spacing:-.043em;margin:.22em 0}em{color:#ffda8b}h1 em{display:block}h2{font:normal clamp(26px,2.4vw,44px)/1.15 Georgia,serif}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cards button{text-align:left;padding:.8em;display:flex;align-items:center;gap:.7em;font-size:.88em;background:linear-gradient(125deg,#432918f7,#1b110af7);min-height:4.7em}.cards strong{color:var(--a);font:italic 1.65em Georgia}.cards small{display:block;font-size:.68em;margin-top:5px}.cards .done{background:#084743ef}.cap{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:12px}
+#panel{margin:1vh auto 20px;width:min(100%,1080px);text-align:center;padding:clamp(14px,2.4vw,36px);background:#35190d;color:#392212;border-radius:23px;border:3px double #cda56a;box-shadow:0 10px 40px #12080199}#panel .cap{color:#755025}#panel .cap button{color:white;letter-spacing:normal;font-size:1em}progress{width:100%;height:10px;display:block;margin-bottom:1em;accent-color:var(--g)}.question{font-weight:680;line-height:1.4;font-size:1.13em;max-width:840px;margin:12px auto}.big{font:bold clamp(28px,4.2vw,68px)/1.3 Georgia;color:var(--g);margin:18px auto}.choice{margin:18px auto;gap:15px}.choice button{min-width:3.4em;font-size:1.18em}.choice button.bad{background:#96391f;box-shadow:0 3px #65200c}.slot{min-height:63px;background:#d7b87e44;border:2px dashed #b39461;border-radius:12px;margin:14px auto;padding:7px}.slot button{color:white;padding:.38em .6em}.note{font-size:.84em;color:#735738}.msg{min-height:1.8em;font-weight:700;color:#9e3b13;margin:14px auto 0}.ok{color:var(--g)}#next{margin-top:8px}#tools{margin:12px auto 2px}.tiny{font-size:.8em;padding:.43em .75em;background:#fff9ed;color:#604322;border-color:#c49c64}input[type=range]{width:min(60%,550px);accent-color:#066059;height:34px;cursor:grab}input[type=text]{font:700 1.4em system-ui;width:5em;border:2px solid #856d46;border-radius:12px;padding:8px;text-align:center;background:#fffdf6;color:#124844}.keys{gap:5px;margin:12px auto;max-width:760px}.keys button{color:white;min-width:2.35em;padding:.48em .5em;background:linear-gradient(#92542c,#563015)}svg{max-width:100%;vertical-align:middle}.board{display:block;width:100%;max-height:26vh;touch-action:none;cursor:ew-resize;margin:10px auto;user-select:none}.house{width:min(80%,520px);max-height:40vh;filter:drop-shadow(0 10px 10px #30190455)}.pop{animation:pop .7s both}@keyframes pop{from{transform:translateY(-35px);opacity:0}70%{transform:translateY(3px)}}.chip{position:fixed;pointer-events:none;z-index:5;animation:fly 1.25s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(510deg);opacity:0}}.saw{animation:saw .27s linear 6 alternate}@keyframes saw{to{transform:translateY(32px)}}.offcut{animation:drop .7s 1.25s forwards;transform-box:fill-box;transform-origin:left}@keyframes drop{to{transform:translateY(170px) rotate(25deg)}}.mote{position:fixed;z-index:-1;background:#ffe5a2;box-shadow:0 0 8px #fff2a1;border-radius:50%;animation:float 9s infinite linear;opacity:0}@keyframes float{45%{opacity:.8}to{transform:translate(5vw,-30vh)}}[hidden]{display:none!important}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr);gap:7px}.cards button{font-size:14px;padding:9px;min-height:66px}.intro{max-width:90%}header{padding:10px 3%}header .row{gap:5px}header button,select{padding:9px 7px}.intro p{max-width:330px}.keys{max-width:340px}.keys button{width:14%;min-width:0}.cap{letter-spacing:.05em}.choice button{font-size:1em;padding:.75em}.choice{gap:9px}.board{max-height:none}#panel{padding:12px}body:not(.play):before{background-position:66% center}.intro{background:linear-gradient(90deg,#170b0670,transparent)}}
+@media(max-width:540px){main{width:96%}header b{font-size:11px}#menu{padding:2vh 6px}.intro p{font-size:15px}h1{font-size:38px}.intro .row{gap:7px}.intro button{font-size:14px}#panel .cap{font-size:11px}.row{gap:7px}.board{width:104%;max-width:104%;margin-left:-2%}.question{font-size:1em}.cards strong{font-size:1.35em}.cap{font-size:11px}}
+@media(max-height:650px) and (min-width:800px){#panel{padding:12px}.big{margin:6px auto}#menu{gap:12px;padding:0}.intro p{margin-bottom:9px}header{padding:8px 4%}.cards button{min-height:55px;padding:8px}.board{max-height:26vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#panel{
+ --vis:radial-gradient(circle,#3c1d08 0 1px,#ffdf94 2px,#a06b2c 4px,#2a1005 5px,transparent 6px);
+ color:#fff9e9;position:relative;
+ background:var(--vis) left 7px top 7px/14px 14px no-repeat,var(--vis) right 7px top 7px/14px 14px no-repeat,var(--vis) left 7px bottom 7px/14px 14px no-repeat,var(--vis) right 7px bottom 7px/14px 14px no-repeat,linear-gradient(115deg,#260b0355,#18090278 52%,#32140742),url(/assets/menuisier-ce1/3.webp) center/cover,#3e1b0e;
+ border:2px solid #bb884c;box-shadow:0 12px 0 -3px #241106,0 23px 42px #0e0504da,inset 0 0 0 4px #27100599,inset 0 0 0 5px #ffe0a272,inset 0 0 38px #150500b5;
+ text-shadow:0 2px 4px #100400
+}
+#panel .cap{color:#ffdc94;padding:0 12px}
+#panel h2,.big{color:#ffe0a1;text-shadow:0 2px 5px #170800}
+#panel .note{color:#ffe6c4}#panel .msg{color:#ffcb98}#panel .ok{color:#adffce}
+#panel .slot{background:#16080078;border-color:#dfa857}
+#panel input[type=text]{background:#180e0bcc;border-color:#d6a652;color:#fff4d6;box-shadow:inset 0 3px 8px #000b}
+#panel .tiny,.keys button{background:linear-gradient(#8d492584,#311206ab),url(/assets/menuisier-ce1/4.webp) center/cover;color:#fff3dc;border:1px solid #daaa6c;box-shadow:inset 0 1px #ffdead70,0 3px #210c02,0 5px 8px #14040077;text-shadow:0 1px 3px #170801}
+#panel .choice button,#panel .green{border:1px solid #bd985a}
+#panel input[type=range],progress{accent-color:#f5bc5c}
+progress{background:#1b0a03;border:1px solid #be8f57;border-radius:20px;overflow:hidden}
+progress::-webkit-progress-bar{background:#190d07}progress::-webkit-progress-value{background:linear-gradient(#fff0aa,#d69237)}
+.board{filter:drop-shadow(0 5px 4px #10030080)}
+@media(max-width:800px){#panel .cap{padding:0 15px}#panel{padding-top:17px;padding-bottom:18px}}
+.board,.board text,.house{text-shadow:none}
+@media(min-width:801px) and (max-height:850px){#panel{padding:18px 26px}.msg:empty{min-height:0;margin:0}#next:empty{margin:0}.board{margin:3px auto}.question{margin:7px auto}.keys{margin-bottom:5px}}
+#panel.measure #tools input{width:min(35%,350px)}
+.measure #tools button:last-child{background:linear-gradient(#ffdf94,#dca054);color:#28180d;text-shadow:none}
+.measure #drawing{touch-action:none}
+.measure .msg:empty{display:none}
+.measure #alignNote{font-weight:600;margin:9px auto 12px}
+.measure #next:not(:empty){margin-bottom:6px}
+@media(max-width:650px){#panel.measure #tools input{width:53%}.measure #tools{max-width:330px}.measure #tools button{min-width:40px;min-height:36px}.measure #alignNote{font-size:14px}}
+@media(min-width:801px) and (max-height:820px){#panel.measure .board{max-height:22vh}.measure .keys{margin-top:8px}.measure #next button{padding:.42em .9em}.measure .msg{margin-top:8px}}
+.ruleKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:660px;margin:12px auto}
+.ruleKeys button{background:linear-gradient(#16776c,#053f3c);color:white;border-color:#e3ba70;font-size:clamp(15px,1.3vw,20px);padding:9px 1px;min-height:44px;white-space:nowrap;box-shadow:0 3px #14211a}
+.measureResult{color:#bcffcd;margin:12px 0 20px;font-weight:bold}
+#manual{font-size:.86em}#manual input[type=text]{font-size:18px;width:62px}#manual button{padding:10px 15px}
+@media(max-width:500px){.ruleKeys{gap:5px}.ruleKeys button{font-size:14px}#manual label{font-size:12px}}
+:root{--noble:url(/assets/menuisier-ce1/5.webp);--palissandre:50%;--erable:7%;--ebene:93%}
+body :is(button,select,summary){
+ --essence:var(--palissandre);--teinte:#300f058a;--bord:#6c2b0d;--fil:#f5bf7d;--grain:33%;
+ background:linear-gradient(to bottom,#ffefd030,transparent 11%,#13050011 45%,#11050055 90%,#24070099),linear-gradient(var(--teinte),var(--teinte)),var(--noble) var(--grain) var(--essence)/auto 460%,#511c0c!important;
+ color:#fff6de!important;text-shadow:0 2px 3px #1c0802,0 0 4px #210c05;
+ border:1px solid var(--fil)!important;border-radius:12px;
+ box-shadow:inset 0 2px 1px #ffecbf88,inset 0 -3px 4px #16030080,inset 0 0 0 4px #39150052,0 3px 0 var(--bord),0 5px 0 #200a02,0 7px 10px #0f050377!important;
+ font-weight:700;transition:transform .12s,filter .15s;
+}
+body summary{width:fit-content;margin:14px auto;padding:10px 18px}
+body button:nth-child(2n){--grain:74%}body button:nth-child(3n){--grain:12%}body button:nth-child(5n){--grain:94%}
+body header :is(button,select),body .keys button,body .cards button:nth-child(even),body #panel button.tiny{--essence:var(--ebene);--teinte:#180a0540;--bord:#401e0b}
+body button.gold,body button.green,body #panel #tools button:last-child,body .cards button.done{--essence:var(--erable);--teinte:#ffbd4933;--fil:#fff0af;--bord:#8c4817;color:#241003!important;text-shadow:0 1px 2px #fff3bd!important}
+body .cards button.done :is(strong,small){color:#441904;text-shadow:0 1px 1px #ffeca4}
+body .cards button{background-size:cover,cover,auto 460%,auto!important}
+body .cards button:not(.done) small{color:#ffde9a}body .cards button strong{padding-right:.35em;border-right:1px solid #ffdb995e}
+body #panel button.bad{--teinte:#8d1609bd;--fil:#ff9771}
+body :is(button,summary):active:enabled{transform:translateY(3px);box-shadow:inset 0 3px 5px #1e0804aa,0 2px 0 #361408!important}
+body :is(button,select,summary):focus-visible{outline:3px solid #fff4bf;outline-offset:4px}
+body :is(.keys,.ruleKeys){row-gap:11px}
+body .ruleKeys button{font-variant-numeric:tabular-nums}
+body select option{background:#321706;color:#fff4d2}
+#panel input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--noble) center 7%/auto 460%;border-radius:50%;border:2px solid #ffe199}
+@media(max-width:540px){.cards{row-gap:10px}body .cards button{gap:6px}body .cards button strong{padding-right:5px}}
+h1 svg{display:block;width:min(100%,40vw,70vh);filter:drop-shadow(0 3px 4px #190700);overflow:visible}@media(max-width:800px){h1 svg{width:min(97%,410px)}} #menu .intro{width:fit-content;text-align:center}#menu .intro p{margin:0 auto 1em;text-wrap:balance}#menu .intro .row{justify-content:center}#menu h1{margin:.06em auto .16em}#menu h1 svg{width:min(41vw,68vh,660px);margin:auto}#menu .intro small{letter-spacing:.22em}@media(max-width:800px){#menu h1 svg{width:min(80vw,400px)}#menu .intro{margin:auto}}@media(max-height:540px) and (orientation:landscape){#menu h1 svg{width:55vh}} body:not(.play){background:#100905;isolation:isolate}
+body:not(.play):before{background:radial-gradient(ellipse at 74% 38%,transparent 23%,#11090540 63%,#070403bb 105%),linear-gradient(90deg,#090604ed,#180d06bc 29%,#1a0c0233 52%,transparent 78%),linear-gradient(0deg,#0c0603f0 1%,#1208029c 20%,transparent 44%,transparent 83%,#10080399),var(--workshop) center/cover}
+body:not(.play):after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(122deg,transparent 46%,#ffc56c12 50%,transparent 52%,#ffd98018 56%,transparent 65%),radial-gradient(ellipse at 76% 4%,#ffe8ab3b,transparent 34%);mix-blend-mode:screen;animation:sunlight 10s ease-in-out infinite alternate}
+@keyframes sunlight{from{opacity:.52}to{opacity:1}}
+#menu .intro small{color:#f3c780;font-size:.67em;letter-spacing:.32em}
+#menu h1 svg{filter:drop-shadow(0 3px 4px #0e0502) drop-shadow(0 0 15px #fbc56930)}
+#menu .intro p{font-size:.96em;color:#ffefdc}
+#menu .cards{gap:14px 12px}
+#menu .cards button{--teinte:#260e0591;--fil:#b38651;--bord:#49240f;border-radius:9px;min-height:4.15em}
+#menu .cards button.done{--teinte:#f4b24c2b}
+#menu .cards button strong{font:italic 1.65em Georgia;color:#ffdc95}
+#menu .cards button small{letter-spacing:.18em}
+#menu .cap{font-size:.69em;letter-spacing:.23em}
+#menu .cap:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#eac383a6,transparent);margin:0 12px}
+#menu .cap select{order:1}
+#menu .intro{animation:appear8 1.2s ease-out both}
+@keyframes appear8{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+header b{font-size:.64em;letter-spacing:.19em}
+body.play #panel{box-shadow:0 12px 0 -3px #241106,0 23px 42px #0e0504da,inset 0 0 0 4px #27100599,inset 0 0 0 5px #ffe0a272,inset 0 0 54px #150500b5}
+body.play #panel h2{color:#ffdc9b;font-style:italic;letter-spacing:.015em}
+@media(max-width:800px){body:not(.play):before{background:linear-gradient(0deg,#0c0603e8,transparent 56%),linear-gradient(180deg,#100704dc,#1007049c 36%,transparent 57%),var(--workshop) 70% center/cover}#menu .cards{gap:11px 8px}#menu .intro small{letter-spacing:.2em}#menu .cap{letter-spacing:.1em}#menu .cap:after{margin:0}#menu .cards button{font-size:13px;min-height:65px}#menu .intro p{font-size:.93em}#menu .intro{margin:12px auto 28px}}
+@media(prefers-reduced-motion:reduce){body:not(.play):after,#menu .intro{animation:none!important}}
+</style>
+<style>#panel .ruleKeys{display:flex;flex-wrap:wrap;justify-content:center}#panel .ruleKeys button{width:auto;padding-inline:12px}#panel #num{min-width:5.6em}#frameArt svg{display:block;margin:auto}#panel:has(#frameArt) h2{margin:2px}#panel:has(#frameArt) .question{margin:.25em}#panel:has(#frameArt) .row{margin:5px auto}#panel:has(#frameArt) .msg{margin:0}#panel .big{font-size:clamp(20px,3vw,44px)}</style><style>header a{color:#ffdc94;font-size:.78em;text-decoration:none;padding:6px 8px}header a:hover{text-decoration:underline}@media(max-width:800px){header{justify-content:center;gap:4px}header .row{gap:4px}header a{font-size:13px}}</style><link rel="canonical" href="https://bleja972.github.io/jeux/atelier-du-menuisier-cm1/"><header><b>CM1 · Les longueurs</b><div class="row"><a href="/" aria-label="Accueil">⌂ Accueil</a><a href="/pdf/menuisier-cm1-fr.pdf" target="_blank" rel="noopener">PDF · Corrigé</a><a href="/fiches/atelier-du-menuisier-cm1/#jeux-lies" target="_blank" rel="noopener">Jeux associés</a><button id="home" onclick="menu()">Atelier</button><button id="voice" onclick="readIt()">Écouter</button><button id="vol" onclick="sound()">Son activé</button><button onclick="full()">⛶ Plein écran</button></div></header>
+<main id="root"></main>
+<script>
+const $=id=>document.getElementById(id),root=$('root'),clips=["/assets/menuisier-ce1/6.mp3","/assets/menuisier-ce1/7.mp3","/assets/menuisier-ce1/8.mp3","/assets/menuisier-ce1/9.mp3","/assets/menuisier-ce1/10.mp3","/assets/menuisier-ce1/11.mp3","/assets/menuisier-ce1/12.mp3","/assets/menuisier-ce1/13.mp3","/assets/menuisier-ce1/14.mp3"].map(s=>new Audio(s)),names=['Les repères','La règle de précision','Le ruban en mètres','La coupe sur mesure','Les comparaisons','Les quatre mesures','Du mm au km','Le tour du cadre','Les assemblages','Les commandes'],parts=['Le plancher','Les murs','Les poteaux','La charpente','La toiture','La porte','Les volets','La balustrade','Les marches','Les lanternes'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('ebenisteCM1v1'))||{}}catch{}
+let mode='atelier',on=true,m,q,locked,errors,score,ans,hint,sentence,arr,chosen,timer,rot,move,max,update,read,qid=0;
+function save(){try{localStorage.setItem('ebenisteCM1v1',JSON.stringify(saved))}catch{}}
+
+const volumes=[.36,.62,.65,.42,.55,.29,.45,.29,.52],lastSound=Array(9).fill(-1000);
+function fx(i){
+ if(!on||document.hidden)return;
+ try{
+ const a=clips[i],now=performance.now();
+ if(i!=5&&now-lastSound[i]<(i==6?190:i==2?600:50))return;
+ lastSound[i]=now;
+ a.volume=i==5&&window.speechSynthesis?.speaking ? .045 :volumes[i];
+ if(i!=5){a.currentTime=0;if([0,4,6,7].includes(i)){a.preservesPitch=false;a.playbackRate=.95+Math.random()*.1}}
+ a.play().catch(()=>{});
+ }catch{}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,summary,select');if(!b||b.disabled||b.id=='vol')return;
+ if(clips[5].paused)fx(5);
+ if(!b.closest('.keys,.ruleKeys,.choice,.slot,#tools')&&!b.matches('.green'))fx(7)
+},true);
+clips[5].loop=true;
+function sound(){on=!on;$('vol').textContent=on?'Son activé':'Son coupé';if(on)fx(5);else clips.forEach(a=>a.pause())}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function readIt(){if(!window.speechSynthesis){$('voice').textContent='Voix indisponible';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sentence.replace(/\bmm\b/g,'millimètres').replace(/\bkm\b/g,'kilomètres').replace(/\bcm\b/g,'centimètres').replace(/\bdm\b/g,'décimètres').replace(/\bm\b/g,'mètres').replaceAll('…',' combien de '));u.lang='fr-FR';u.rate=.88;u.onstart=()=>clips[5].volume=.045;u.onend=u.onerror=()=>clips[5].volume=volumes[5];speechSynthesis.speak(u)}
+function btn(t,action,cl=''){return '<button class="'+cl+'" onclick="'+action+'">'+t+'</button>'}
+function dots(){for(let i=0;i<54;i++){let d=document.createElement('i');d.className='mote';d.style.cssText='width:3px;height:3px;left:'+Math.random()*98+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*10+'s';document.body.append(d)}}dots()
+function clean(){clearTimeout(timer);window.speechSynthesis?.cancel();clips[5].volume=volumes[5];document.body.classList.add('play');$('home').hidden=false;scrollTo(0,0);qid++}
+function total(){return names.filter((_,i)=>saved[i]?.done).length}
+function resetGame(){if(confirm('Effacer la progression de cet appareil et reconstruire la maison ?')){saved={};save();menu()}}
+function menu(){clean();document.body.classList.remove('play');$('home').hidden=true;sentence='Bienvenue dans l’atelier du menuisier. Choisis une mission pour construire ta maison créole.';let n=mode=='atelier'?names.findIndex((_,i)=>saved[i]?.q&&!saved[i]?.done):-1;if(n<0)n=names.findIndex((_,i)=>!saved[i]?.done);
+root.innerHTML=`<section id="menu"><div class="intro"><small>Martinique &nbsp; ◆ &nbsp; 10 missions</small><h1 aria-label="L’atelier du menuisier"><svg viewBox="0 0 5200 2200" aria-hidden="true"><defs><linearGradient id="gilt" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset=".54" stop-color="#ffe2a1"/><stop offset="1" stop-color="#efb765"/></linearGradient><linearGradient id="lueur8" x1="-1" x2="0"><stop stop-color="#efb765"/><stop offset=".4" stop-color="#ffe2a1"/><stop offset=".53" stop-color="#ffffea"/><stop offset=".67" stop-color="#ffdc8a"/><stop offset="1" stop-color="#efb765"/><animate attributeName="x1" values="-1;1;1" keyTimes="0;.48;1" dur="9s" repeatCount="indefinite"/><animate attributeName="x2" values="0;2;2" keyTimes="0;.48;1" dur="9s" repeatCount="indefinite"/></linearGradient></defs><path transform="translate(810.0 990) scale(1.1087023846392072)" fill="#fff5dc" d="M185 -543V-85Q185 -58 191.0 -44.0Q197 -30 214.5 -25.5Q232 -21 265 -21H374Q432 -21 466.0 -57.5Q500 -94 510 -153Q510 -156 515.5 -155.5Q521 -155 521 -152Q518 -125 515.0 -86.5Q512 -48 512 -15Q512 0 497 0H35Q33 0 33.0 -6.0Q33 -12 35 -12Q71 -12 89.5 -17.0Q108 -22 114.0 -37.0Q120 -52 120 -81V-544Q120 -573 114.0 -587.5Q108 -602 89.5 -607.5Q71 -613 35 -613Q33 -613 33.0 -619.0Q33 -625 35 -625Q59 -625 89.0 -623.5Q119 -622 152 -622Q187 -622 217.0 -623.5Q247 -625 270 -625Q273 -625 273.0 -619.0Q273 -613 270 -613Q234 -613 215.5 -607.5Q197 -602 191.0 -587.0Q185 -572 185 -543ZM624 -633Q654 -633 671.5 -611.5Q689 -590 689 -546Q689 -499 668.5 -459.0Q648 -419 613 -381Q609 -378 606.0 -381.5Q603 -385 605 -388Q630 -422 636.5 -450.5Q643 -479 643 -510Q643 -539 634.5 -555.5Q626 -572 616 -582L653 -589Q654 -572 644.0 -563.0Q634 -554 618 -554Q599 -554 588.5 -565.0Q578 -576 578 -593Q578 -613 590.0 -623.0Q602 -633 624 -633ZM1047 6Q1043 8 1039 8Q1026 8 1014.0 -13.5Q1002 -35 1002 -76V-265Q1002 -327 984.5 -352.0Q967 -377 939 -377Q914 -377 898.0 -364.5Q882 -352 874.5 -335.0Q867 -318 864 -303Q861 -289 854.0 -275.5Q847 -262 826 -262Q809 -262 801.0 -271.5Q793 -281 793 -292Q793 -311 811.5 -329.0Q830 -347 858.5 -362.5Q887 -378 918.5 -387.0Q950 -396 975 -396Q1016 -396 1037.0 -369.5Q1058 -343 1058 -295V-108Q1058 -73 1067.0 -57.0Q1076 -41 1096 -41Q1114 -41 1146 -54Q1151 -56 1153.0 -50.5Q1155 -45 1150 -43ZM867 7Q829 7 809.0 -13.5Q789 -34 789 -62Q789 -82 799.5 -98.5Q810 -115 833.0 -129.0Q856 -143 892 -156L1012 -201L1015 -188L909 -147Q891 -140 879.0 -131.0Q867 -122 861.5 -111.0Q856 -100 856 -87Q856 -64 871.0 -47.0Q886 -30 912 -30Q922 -30 933.0 -33.0Q944 -36 960 -46L1023 -84L1025 -71L951 -23Q927 -7 907.5 0.0Q888 7 867 7ZM1344 12Q1320 12 1298.0 4.5Q1276 -3 1262.0 -21.0Q1248 -39 1248 -70V-305Q1248 -329 1245.0 -341.0Q1242 -353 1231.0 -356.5Q1220 -360 1197 -360Q1193 -360 1193.0 -366.5Q1193 -373 1197 -373Q1237 -374 1262.5 -395.0Q1288 -416 1291 -449Q1291 -452 1298.5 -452.0Q1306 -452 1306 -449V-104Q1306 -63 1326.5 -43.0Q1347 -23 1385 -23Q1411 -23 1431.5 -31.5Q1452 -40 1465 -51Q1469 -53 1472.5 -48.5Q1476 -44 1472 -41Q1435 -13 1405.5 -0.5Q1376 12 1344 12ZM1441 -337Q1402 -347 1366.0 -350.0Q1330 -353 1289 -353V-375Q1329 -375 1366.0 -378.0Q1403 -381 1445 -385Q1447 -385 1449.5 -378.0Q1452 -371 1452 -361Q1452 -354 1448.5 -345.0Q1445 -336 1441 -337ZM1717 12Q1657 12 1616.0 -15.5Q1575 -43 1554.5 -87.0Q1534 -131 1534 -180Q1534 -241 1562.0 -289.5Q1590 -338 1638.5 -366.5Q1687 -395 1745 -395Q1802 -395 1831.5 -365.0Q1861 -335 1861 -281Q1861 -268 1858.5 -261.5Q1856 -255 1849 -255H1793Q1797 -316 1775.0 -345.5Q1753 -375 1712 -375Q1659 -375 1629.5 -333.0Q1600 -291 1600 -218Q1600 -161 1618.0 -117.0Q1636 -73 1671.0 -48.0Q1706 -23 1756 -23Q1790 -23 1812.0 -33.0Q1834 -43 1856 -56Q1858 -58 1861.5 -53.5Q1865 -49 1863 -46Q1828 -15 1791.5 -1.5Q1755 12 1717 12ZM1582 -254 1581 -267 1808 -271V-255ZM1950 0Q1947 0 1947.0 -6.0Q1947 -12 1950 -12Q1989 -12 2001.0 -25.5Q2013 -39 2013 -81V-598Q2013 -633 2006.0 -649.5Q1999 -666 1981 -666Q1966 -666 1935 -652Q1932 -650 1929.0 -656.0Q1926 -662 1930 -663L2058 -724Q2060 -725 2063 -725Q2065 -725 2068.5 -722.5Q2072 -720 2072 -717V-81Q2072 -39 2083.0 -25.5Q2094 -12 2134 -12Q2137 -12 2137.0 -6.0Q2137 0 2134 0Q2117 0 2093.0 -1.0Q2069 -2 2042 -2Q2016 -2 1991.5 -1.0Q1967 0 1950 0ZM2225 0Q2223 0 2223.0 -6.0Q2223 -12 2225 -12Q2264 -12 2276.5 -25.5Q2289 -39 2289 -81V-268Q2289 -303 2282.0 -319.5Q2275 -336 2256 -336Q2248 -336 2237.0 -332.5Q2226 -329 2211 -322Q2207 -321 2204.5 -326.5Q2202 -332 2205 -334L2335 -394Q2338 -395 2339 -395Q2341 -395 2344.0 -392.5Q2347 -390 2347 -387Q2347 -379 2346.0 -348.0Q2345 -317 2345 -269V-81Q2345 -39 2356.5 -25.5Q2368 -12 2408 -12Q2411 -12 2411.0 -6.0Q2411 0 2408 0Q2390 0 2366.5 -1.0Q2343 -2 2317 -2Q2291 -2 2267.5 -1.0Q2244 0 2225 0ZM2309 -512Q2289 -512 2277.0 -523.0Q2265 -534 2265 -554Q2265 -574 2277.0 -585.0Q2289 -596 2309 -596Q2329 -596 2340.0 -585.0Q2351 -574 2351 -554Q2351 -512 2309 -512ZM2668 12Q2608 12 2567.0 -15.5Q2526 -43 2505.5 -87.0Q2485 -131 2485 -180Q2485 -241 2513.0 -289.5Q2541 -338 2589.5 -366.5Q2638 -395 2696 -395Q2753 -395 2782.5 -365.0Q2812 -335 2812 -281Q2812 -268 2809.5 -261.5Q2807 -255 2800 -255H2744Q2748 -316 2726.0 -345.5Q2704 -375 2663 -375Q2610 -375 2580.5 -333.0Q2551 -291 2551 -218Q2551 -161 2569.0 -117.0Q2587 -73 2622.0 -48.0Q2657 -23 2707 -23Q2741 -23 2763.0 -33.0Q2785 -43 2807 -56Q2809 -58 2812.5 -53.5Q2816 -49 2814 -46Q2779 -15 2742.5 -1.5Q2706 12 2668 12ZM2533 -254 2532 -267 2759 -271V-255ZM3004 -271 3000 -282Q3037 -327 3061.0 -351.5Q3085 -376 3102.5 -385.5Q3120 -395 3136 -395Q3157 -395 3177.5 -383.0Q3198 -371 3198 -354Q3198 -341 3189.5 -332.0Q3181 -323 3165 -323Q3152 -323 3143.0 -331.0Q3134 -339 3124.0 -346.0Q3114 -353 3098 -353Q3089 -353 3079.0 -348.0Q3069 -343 3052.0 -325.5Q3035 -308 3004 -271ZM2906 0Q2903 0 2903.0 -6.0Q2903 -12 2906 -12Q2945 -12 2956.5 -25.5Q2968 -39 2968 -81V-279Q2968 -312 2960.5 -327.5Q2953 -343 2933 -343Q2923 -343 2909.5 -339.0Q2896 -335 2879 -328Q2875 -327 2872.5 -332.0Q2870 -337 2874 -339L2990 -394Q2993 -395 2996 -395Q3003 -395 3014.0 -374.0Q3025 -353 3025 -313V-81Q3025 -53 3032.0 -37.5Q3039 -22 3060.0 -17.0Q3081 -12 3122 -12Q3126 -12 3126.0 -6.0Q3126 0 3122 0Q3098 0 3065.5 -1.0Q3033 -2 2997 -2Q2971 -2 2947.0 -1.0Q2923 0 2906 0Z"/><path transform="translate(125.0 1870) scale(1.0716605325828101)" fill="url(#lueur8)" d="M105 13Q80 13 59.0 -0.5Q38 -14 28.5 -44.5Q19 -75 27 -126Q37 -182 63.5 -231.0Q90 -280 127.5 -318.0Q165 -356 208.0 -377.5Q251 -399 295 -399Q323 -399 347.0 -383.5Q371 -368 374 -332L332 -246Q302 -171 265.5 -112.5Q229 -54 189.0 -20.5Q149 13 105 13ZM137 -35Q170 -35 201.0 -61.0Q232 -87 257.5 -126.5Q283 -166 300.0 -207.0Q317 -248 323 -278Q331 -320 312.5 -342.0Q294 -364 259 -364Q196 -363 147.5 -312.5Q99 -262 82 -166Q71 -100 87.5 -67.5Q104 -35 137 -35ZM316 9Q290 9 284.0 -13.0Q278 -35 288 -89L388 -619Q394 -655 379.0 -664.0Q364 -673 318 -651Q314 -649 312.0 -655.0Q310 -661 314 -662L444 -725Q447 -727 451.0 -723.0Q455 -719 454 -717L338 -89Q332 -59 337.5 -45.0Q343 -31 355 -31Q366 -31 383.0 -43.5Q400 -56 421 -77Q424 -81 428.5 -77.0Q433 -73 429 -69Q395 -32 369.0 -11.5Q343 9 316 9ZM580 13Q537 13 522.0 -18.5Q507 -50 521 -119L557 -297Q563 -328 558.0 -341.5Q553 -355 541 -355Q530 -355 513.0 -342.5Q496 -330 475 -309Q471 -305 467.0 -309.0Q463 -313 467 -317Q500 -355 527.0 -375.0Q554 -395 580 -395Q604 -395 611.5 -373.0Q619 -351 608 -297L576 -138Q563 -80 573.0 -53.0Q583 -26 612 -26Q645 -26 680.0 -67.0Q715 -108 746.5 -187.0Q778 -266 798 -379L811 -378Q791 -261 755.5 -173.0Q720 -85 675.0 -36.0Q630 13 580 13ZM775 9Q750 9 744.0 -12.5Q738 -34 747 -87L798 -379Q801 -394 830 -394Q845 -394 849.5 -392.0Q854 -390 854 -388Q854 -384 849.0 -361.0Q844 -338 839 -312L798 -89Q788 -30 814 -30Q826 -30 844.0 -42.0Q862 -54 884 -76Q887 -80 891.0 -75.5Q895 -71 892 -68Q857 -29 829.5 -10.0Q802 9 775 9ZM1702 9Q1677 9 1670.5 -13.0Q1664 -35 1674 -89L1703 -248Q1713 -305 1705.0 -332.5Q1697 -360 1669 -360Q1639 -360 1604.5 -319.5Q1570 -279 1539.5 -200.0Q1509 -121 1488 -7L1477 -8Q1497 -125 1531.5 -213.5Q1566 -302 1610.0 -350.5Q1654 -399 1702 -399Q1742 -399 1755.5 -368.0Q1769 -337 1756 -267L1724 -89Q1719 -59 1723.5 -45.0Q1728 -31 1740 -31Q1752 -31 1768.5 -43.5Q1785 -56 1806 -77Q1810 -81 1814.0 -77.0Q1818 -73 1814 -69Q1782 -32 1755.0 -11.5Q1728 9 1702 9ZM1237 8Q1222 8 1218.0 6.5Q1214 5 1214 2Q1214 -2 1219.0 -24.0Q1224 -46 1228 -69L1270 -297Q1280 -356 1253 -356Q1242 -356 1224.0 -344.0Q1206 -332 1184 -310Q1181 -306 1176.5 -310.5Q1172 -315 1176 -318Q1210 -357 1238.5 -376.0Q1267 -395 1293 -395Q1317 -395 1323.5 -373.5Q1330 -352 1321 -299L1269 -7Q1265 8 1237 8ZM1457 8Q1443 8 1438.5 6.5Q1434 5 1434 2Q1434 -2 1439.5 -26.5Q1445 -51 1449 -74L1482 -248Q1490 -305 1482.5 -332.5Q1475 -360 1449 -360Q1419 -360 1384.5 -319.0Q1350 -278 1319.5 -198.5Q1289 -119 1269 -7L1256 -8Q1276 -125 1310.5 -213.0Q1345 -301 1389.5 -350.0Q1434 -399 1482 -399Q1520 -399 1534.5 -368.5Q1549 -338 1535 -267L1488 -7Q1486 8 1457 8ZM1990 12Q1937 12 1906.5 -16.0Q1876 -44 1866.5 -89.0Q1857 -134 1867 -185Q1873 -222 1893.5 -260.5Q1914 -299 1945.0 -330.0Q1976 -361 2014.0 -380.0Q2052 -399 2095 -399Q2132 -399 2149.5 -384.5Q2167 -370 2163 -345Q2158 -321 2135.0 -299.0Q2112 -277 2076.0 -259.5Q2040 -242 1995.5 -229.0Q1951 -216 1903 -211L1905 -224Q1982 -235 2034.5 -259.5Q2087 -284 2096 -324Q2103 -351 2087.0 -361.5Q2071 -372 2051 -372Q2017 -372 1992.0 -351.0Q1967 -330 1951.0 -295.0Q1935 -260 1928 -218Q1917 -162 1925.5 -118.0Q1934 -74 1960.0 -48.0Q1986 -22 2028 -22Q2052 -22 2078.0 -29.0Q2104 -36 2129 -55Q2132 -57 2135.5 -53.0Q2139 -49 2136 -46Q2098 -15 2062.0 -1.5Q2026 12 1990 12ZM2519 9Q2493 9 2486.5 -13.0Q2480 -35 2490 -89L2519 -248Q2542 -360 2482 -360Q2450 -360 2415.0 -319.0Q2380 -278 2348.5 -199.0Q2317 -120 2296 -7L2284 -8Q2305 -125 2340.0 -213.0Q2375 -301 2420.5 -350.0Q2466 -399 2515 -399Q2558 -399 2572.5 -368.0Q2587 -337 2573 -267L2540 -89Q2535 -59 2540.0 -45.0Q2545 -31 2557 -31Q2568 -31 2585.0 -43.5Q2602 -56 2623 -77Q2626 -81 2630.5 -77.0Q2635 -73 2631 -69Q2599 -32 2572.0 -11.5Q2545 9 2519 9ZM2264 8Q2250 8 2245.5 6.5Q2241 5 2241 2Q2241 -2 2246.5 -25.0Q2252 -48 2256 -74L2297 -297Q2307 -356 2280 -356Q2269 -356 2251.0 -344.0Q2233 -332 2211 -310Q2208 -306 2203.5 -310.5Q2199 -315 2203 -318Q2237 -357 2265.5 -376.0Q2294 -395 2320 -395Q2344 -395 2350.5 -373.5Q2357 -352 2348 -299L2296 -7Q2294 8 2264 8ZM2783 13Q2740 13 2725.0 -18.5Q2710 -50 2724 -119L2760 -297Q2766 -328 2761.0 -341.5Q2756 -355 2744 -355Q2733 -355 2716.0 -342.5Q2699 -330 2678 -309Q2674 -305 2670.0 -309.0Q2666 -313 2670 -317Q2703 -355 2730.0 -375.0Q2757 -395 2783 -395Q2807 -395 2814.5 -373.0Q2822 -351 2811 -297L2779 -138Q2766 -80 2776.0 -53.0Q2786 -26 2815 -26Q2848 -26 2883.0 -67.0Q2918 -108 2949.5 -187.0Q2981 -266 3001 -379L3014 -378Q2994 -261 2958.5 -173.0Q2923 -85 2878.0 -36.0Q2833 13 2783 13ZM2978 9Q2953 9 2947.0 -12.5Q2941 -34 2950 -87L3001 -379Q3004 -394 3033 -394Q3048 -394 3052.5 -392.0Q3057 -390 3057 -388Q3057 -384 3052.0 -361.0Q3047 -338 3042 -312L3001 -89Q2991 -30 3017 -30Q3029 -30 3047.0 -42.0Q3065 -54 3087 -76Q3090 -80 3094.0 -75.5Q3098 -71 3095 -68Q3060 -29 3032.5 -10.0Q3005 9 2978 9ZM3229 9Q3205 9 3197.0 -12.0Q3189 -33 3200 -89L3241 -297Q3252 -356 3224 -356Q3213 -356 3194.5 -344.0Q3176 -332 3155 -310Q3152 -306 3147.5 -310.5Q3143 -315 3147 -318Q3181 -357 3209.0 -376.0Q3237 -395 3263 -395Q3288 -395 3295.0 -373.5Q3302 -352 3291 -299L3251 -89Q3245 -59 3250.0 -45.0Q3255 -31 3267 -31Q3278 -31 3296.0 -42.5Q3314 -54 3335 -75Q3339 -79 3343.0 -75.0Q3347 -71 3343 -67Q3310 -30 3282.5 -10.5Q3255 9 3229 9ZM3292 -513Q3272 -513 3260.5 -524.0Q3249 -535 3249 -556Q3249 -575 3260.5 -586.0Q3272 -597 3292 -597Q3313 -597 3323.5 -586.0Q3334 -575 3334 -556Q3334 -513 3292 -513ZM3472 11Q3434 11 3406.0 -7.0Q3378 -25 3382 -51Q3384 -65 3393.0 -72.0Q3402 -79 3412 -79Q3425 -79 3431.5 -68.5Q3438 -58 3445.0 -45.0Q3452 -32 3465.0 -21.5Q3478 -11 3502 -11Q3529 -11 3545.5 -26.0Q3562 -41 3566 -72Q3570 -103 3557.0 -125.5Q3544 -148 3521.5 -166.0Q3499 -184 3477.5 -202.5Q3456 -221 3443.5 -244.0Q3431 -267 3437 -298Q3443 -329 3463.5 -351.0Q3484 -373 3512.5 -384.5Q3541 -396 3570 -396Q3606 -396 3630.0 -381.5Q3654 -367 3651 -346Q3648 -332 3638.5 -325.5Q3629 -319 3620 -319Q3606 -319 3598.0 -327.0Q3590 -335 3582.5 -346.0Q3575 -357 3564.5 -365.5Q3554 -374 3534 -374Q3515 -374 3500.0 -364.0Q3485 -354 3482 -334Q3477 -304 3490.5 -282.0Q3504 -260 3526.0 -241.0Q3548 -222 3570.0 -202.5Q3592 -183 3604.5 -159.0Q3617 -135 3612 -103Q3607 -74 3587.5 -47.5Q3568 -21 3538.0 -5.0Q3508 11 3472 11ZM3786 9Q3762 9 3754.0 -12.0Q3746 -33 3757 -89L3798 -297Q3809 -356 3781 -356Q3770 -356 3751.5 -344.0Q3733 -332 3712 -310Q3709 -306 3704.5 -310.5Q3700 -315 3704 -318Q3738 -357 3766.0 -376.0Q3794 -395 3820 -395Q3845 -395 3852.0 -373.5Q3859 -352 3848 -299L3808 -89Q3802 -59 3807.0 -45.0Q3812 -31 3824 -31Q3835 -31 3853.0 -42.5Q3871 -54 3892 -75Q3896 -79 3900.0 -75.0Q3904 -71 3900 -67Q3867 -30 3839.5 -10.5Q3812 9 3786 9ZM3849 -513Q3829 -513 3817.5 -524.0Q3806 -535 3806 -556Q3806 -575 3817.5 -586.0Q3829 -597 3849 -597Q3870 -597 3880.5 -586.0Q3891 -575 3891 -556Q3891 -513 3849 -513ZM4083 12Q4030 12 3999.5 -16.0Q3969 -44 3959.5 -89.0Q3950 -134 3960 -185Q3966 -222 3986.5 -260.5Q4007 -299 4038.0 -330.0Q4069 -361 4107.0 -380.0Q4145 -399 4188 -399Q4225 -399 4242.5 -384.5Q4260 -370 4256 -345Q4251 -321 4228.0 -299.0Q4205 -277 4169.0 -259.5Q4133 -242 4088.5 -229.0Q4044 -216 3996 -211L3998 -224Q4075 -235 4127.5 -259.5Q4180 -284 4189 -324Q4196 -351 4180.0 -361.5Q4164 -372 4144 -372Q4110 -372 4085.0 -351.0Q4060 -330 4044.0 -295.0Q4028 -260 4021 -218Q4010 -162 4018.5 -118.0Q4027 -74 4053.0 -48.0Q4079 -22 4121 -22Q4145 -22 4171.0 -29.0Q4197 -36 4222 -55Q4225 -57 4228.5 -53.0Q4232 -49 4229 -46Q4191 -15 4155.0 -1.5Q4119 12 4083 12ZM4386 -7 4376 -8Q4384 -53 4398.5 -105.5Q4413 -158 4432.0 -209.0Q4451 -260 4473.0 -302.0Q4495 -344 4518.0 -369.5Q4541 -395 4564 -395Q4578 -395 4591.0 -387.5Q4604 -380 4612.5 -368.0Q4621 -356 4618 -341Q4615 -328 4606.5 -321.0Q4598 -314 4586 -314Q4571 -314 4563.5 -322.0Q4556 -330 4550.5 -338.5Q4545 -347 4535 -347Q4521 -347 4504.0 -323.5Q4487 -300 4469.0 -261.5Q4451 -223 4434.5 -177.5Q4418 -132 4405.0 -87.0Q4392 -42 4386 -7ZM4354 8Q4340 8 4336.0 6.5Q4332 5 4332 2Q4332 -2 4337.5 -26.5Q4343 -51 4347 -74L4380 -259Q4388 -299 4386.0 -319.5Q4384 -340 4377.0 -348.0Q4370 -356 4362 -356Q4348 -356 4332.0 -344.0Q4316 -332 4301 -319Q4299 -316 4295.0 -320.0Q4291 -324 4293 -327Q4323 -361 4349.0 -378.0Q4375 -395 4401 -395Q4419 -395 4429.0 -383.5Q4439 -372 4440.0 -343.0Q4441 -314 4431 -261L4386 -7Q4383 8 4354 8Z"/><g fill="#ffd58d"><path d="M470 2100L2330 2088L2450 2100L2330 2112Z M4730 2100L2870 2088L2750 2100L2870 2112Z M2600 2044L2700 2100L2600 2156L2500 2100Z"/><path fill="none" stroke="#f8cb7c" stroke-width="10" d="M2150 2100Q2280 2010 2400 2050T2600 2100T2800 2050T3050 2100 M2150 2100Q2280 2190 2400 2150T2600 2100T2800 2150T3050 2100"/></g></svg></h1><p>Mesure, découpe et assemble les pièces de ta maison créole. Chaque mission ajoute un élément à ta maquette.</p><div class="row">${btn(n<0?'Rejouer':saved[n]?.q?'Continuer →':'Commencer →','start('+Math.max(0,n)+')','gold')}${btn('Ma maison · '+total()+'/10','reward(false)')}</div></div><div><div class="cap">Choisis ta mission<select aria-label="Mode de jeu" onchange="mode=this.value;menu()"><option value="atelier">Entraînement</option><option value="test" ${mode=='test'?'selected':''}>Évaluation</option></select></div><div class="cards">${names.map((x,i)=>btn('<strong>'+String(i+1).padStart(2,'0')+'</strong><div>'+x+'<small>'+(saved[i]?.done?'✓ Construite':(mode=='atelier'&&saved[i]?.q||0)+' / 10')+'</small></div>','start('+i+')',saved[i]?.done?'done':'')).join('')}</div></div></section>`}
+function start(i){m=i;let s=mode=='atelier'&&!saved[i]?.done?saved[i]:null;q=s?.q||0;score=s?.score||0;fx(5);question()}
+const estimates=[
+['l’épaisseur d’une feuille de placage fin','1 mm','1 dm','1 m'],['la hauteur d’une porte','2 m','2 dm','2 dam'],['la longueur d’un crayon neuf','18 cm','18 mm','18 dm'],['la largeur d’une paume d’enfant','7 cm','7 dm','7 mm'],['la longueur d’un terrain de football à onze','1 hm','1 dam','1 km'],['la hauteur de deux étages de maison','6 m','6 hm','6 dm'],['un trajet de vingt minutes à pied à allure normale','1,5 km','1,5 hm','1,5 dam'],['la longueur d’une grande salle de classe','1 dam','1 hm','1 dm'],['la largeur d’une feuille A4','2,1 dm','2,1 m','2,1 cm'],['la hauteur d’un tabouret ordinaire','0,45 m','4,5 m','0,45 dm']];
+const mix=[['2,4 m','239 cm','>'],['6,5 cm','65 mm','='],['8 dm','0,85 m','<'],['1,05 km','105 m','>'],['2,4 dam','24 m','='],['0,7 hm','72 m','<'],['¾ m','7 dm','>'],['1,25 m','12 dm 5 cm','='],['0,32 km','33 dam','<'],['4,08 m','4 m 8 mm','>']];
+const problems=[
+['Un cadre triangulaire a des côtés de 24 cm, 35 cm et 29 cm. Quelle longueur de moulure faut-il pour en faire le tour ?',88,'cm','Ajoute les longueurs des trois côtés.'],
+['Un miroir carré mesure 45 cm de côté. Quelle longueur de baguette faut-il pour son contour ?',180,'cm','Le contour comporte quatre côtés de même longueur.'],
+['Un cadre rectangulaire mesure 1,2 m sur 65 cm. Quel est son périmètre en centimètres ?',370,'cm','Il y a deux côtés de 120 cm et deux de 65 cm.'],
+['Un triangle a un périmètre de 42 cm. Deux côtés mesurent 13 cm et 15 cm. Combien mesure le troisième ?',14,'cm','Retire les deux longueurs connues du périmètre.'],
+['Le tour d’un plateau carré mesure 2,4 m. Quelle est la longueur d’un côté en centimètres ?',60,'cm','Partage 240 cm en quatre longueurs égales.'],
+['Un cadre rectangulaire a un périmètre de 3 m et deux longueurs de 95 cm. Quelle est sa largeur ?',55,'cm','Retire deux fois 95 cm de 300 cm. Partage le reste en deux.'],
+['Le contour d’un pentagone mesure 85 cm. Quatre côtés mesurent 12, 14, 18 et 21 cm. Combien mesure le dernier ?',20,'cm','Additionne les quatre côtés connus et complète jusqu’à 85 cm.'],
+['Une terrasse rectangulaire mesure 6 m sur 4 m. On garde une ouverture de 90 cm. Quelle longueur de garde-corps faut-il en mètres ?',19.1,'m','Calcule le tour complet puis enlève 0,90 m.'],
+['Deux cadres carrés de 35 cm de côté sont fabriqués dans une baguette de 3 m. Sans perte à la coupe, combien reste-t-il en cm ?',20,'cm','Compte huit côtés de 35 cm et compare à 300 cm.'],
+['Une fenêtre de 1,4 m sur 90 cm et un hublot carré de 45 cm de côté sont à encadrer. Quelle longueur totale faut-il en mètres ?',6.4,'m','Additionne les quatre côtés de chaque cadre dans une même unité.']];
+const dec=n=>String(n).replace('.',',');
+const lengths=[[32,43,65,84],[52,60,78,97],[21,47,63,92],[42,55,61,72],[46,63,77,91],[31,54,78,93],[22,45,57,79],[41,56,69,87],[24,56,65,81],[32,53,62,99]];
+const fmt=n=>{let i=lengths[q].indexOf(Number(n));return q<5?[n*10+' mm',dec(n/100)+' m',n+' cm',dec(n/10)+' dm'][(i+q)%4]:[dec(n/10)+' hm',n*10+' m',dec(n/100)+' km',n+' dam'][(i+q)%4]};
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function units(n){return n<100?n+' cm':Math.floor(n/100)+' m'+(n%100?' '+n%100+' cm':'')}
+function opts(a){return '<div class="row choice">'+a.map((v,i)=>btn(v,'check(this.textContent,this)')).join('')+'</div>'}
+function number(unit){return '<form onsubmit="event.preventDefault();submitNum()"><div class="row"><input type="text" inputmode="decimal" id="num" maxlength="8" autocomplete="off" aria-label="Ta réponse en '+unit+'"><b>'+unit+'</b><button class="green">Valider</button></div><div class="keys row">'+[1,2,3,4,5,6,7,8,9,0,',','⌫'].map(x=>'<button type="button" onclick="keyNum(this.textContent)">'+x+'</button>').join('')+'</div></form>'}
+function keyNum(v){if(locked)return;$('msg').textContent='';let n=$('num');n.value=v=='⌫'?n.value.slice(0,-1):(n.value+v).slice(0,8);fx(7)}
+function submitNum(){let a=$('num').value.trim().replace(',','.');if(/^\d+(?:\.\d+)?$/.test(a))check(+a);else $('msg').textContent='Écris une mesure, par exemple 2,35.'}
+function answerStrip(){let v=Math.round(ans*10),o=shuffle([v,v-1,v+1,v+5,v-5]);return '<div class="ruleKeys">'+o.map(n=>'<button type="button" data-cm="'+n/10+'">'+dec(n/10)+' cm</button>').join('')+'</div><div class="row" id="manual"><label for="num">Au clavier</label><input id="num" autocomplete="off" type="text" inputmode="decimal" maxlength="5" placeholder="?" aria-label="Longueur en cm"><b>cm</b><button type="button" class="green" id="confirmMeasure">Valider</button></div>'}
+function prepareRule(){
+const field=$('num'),go=$('confirmMeasure');
+function send(){
+ if(locked)return;
+ const raw=field.value.trim().replace(',','.');
+ if(!/^\d+(?:\.\d+)?$/.test(raw)){$('msg').textContent='Choisis une mesure ou écris un nombre.';return}
+ const value=Number(raw);
+ check(value);
+ if(!locked){field.value='';return}
+ const answer=document.createElement('div');
+ answer.className='measureResult';
+ answer.textContent=$('msg').textContent;
+ if(value===ans)answer.textContent+='  '+dec(value)+' cm';
+ const next=document.createElement('button');
+ next.className='gold';next.textContent=q===9?'Voir le bilan →':'Défi suivant →';
+ next.addEventListener('click',advance,{once:true});
+ $('work').replaceChildren($('drawing'),answer,next);
+ $('msg').textContent='';$('next').replaceChildren();
+ next.focus({preventScroll:true});
+ if(next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({block:'center'});
+}
+for(const button of document.querySelectorAll('[data-cm]')){
+ button.addEventListener('click',()=>{field.value=button.dataset.cm.replace('.',',');send()})
+}
+go.addEventListener('click',send);
+field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)send()}});
+}
+function question(){
+clean();locked=false;errors=0;rot=0;move=0;let task='',body='',info='',unit='',need=0;read='';hint='';
+if(m==0){let [obj,...a]=estimates[q];task='Quelle mesure te paraît réaliste pour '+obj+' ?';ans=a[0];a=shuffle(a);body=opts(a);hint='Pense à une règle de 30 cm, à une porte de 2 m ou à une longue route.';read=a.join(', ')}
+if([1,2,3].includes(m)){
+need=[[4.2,7.5,3.8,8.1,6.6,9.3,5.7,2.4,10.5,1.9],[60,90,120,75,105,140,130,45,115,150],[35,62,48,75,91,24,106,59,83,117],[3,6,2,8,5,1,7,9,4,10]][[1,2,3,7].indexOf(m)][q];ans=m==2?need/100:need;
+task=m==1?'Aligne le zéro de la règle sur le début de la latte. Combien mesure-t-elle ?':m==2?'Aligne le trait rouge du ruban sur le bout de la planche. Quelle est sa longueur en mètres ? Le ruban est gradué en cm.':m==3?'Place la scie pour garder '+(q%3===0?dec(need/10)+' cm':q%3===1?dec(need/100)+' dm':Math.floor(need/10)+' cm '+need%10+' mm')+' de bois à gauche.':'Entre quels centimètres entiers se termine la baguette ?';
+if(ruleStartValue()){task='Règle cassée ! Aligne le '+ruleStartValue()+' sur le début de la latte. Combien mesure-t-elle ?'}
+max=m==2?160:m==1?4:120;move=m==1?(q%2?0:4):0;rot=m==1&&q>=5?1:0;
+body='<div id="drawing"></div>';
+if(m!=7)body+='<div class="row" id="tools">'+btn(m==1?'←':'−','slide(move-'+(m==2?5:1)+')','tiny')+'<input type="range" min="0" max="'+max+'" step="'+(m==2?5:1)+'" value="'+move+'" oninput="slide(+this.value)" aria-label="Position de l’outil">'+btn(m==1?'→':'+','slide(move+'+(m==2?5:1)+')','tiny')+(m==1?btn('Pivoter ↻','turnRule()','tiny')+btn('Aligner la règle','alignRule()','tiny'):'')+'</div><p class="note">'+(m==1?'Déplace la règle. Si les nombres sont à l’envers, fais-la pivoter.':m==2?'Chaque petit intervalle vaut 5 cm.':'Déplace la scie puis valide ta coupe.')+' Échelle virtuelle.</p>';
+body+=m==1?answerStrip():m==3?btn('Scier la planche','check(move)','green'):number('m');
+hint=['','Place le 0 à gauche, sous le bord de la latte. Lis le nombre sous l’autre bord.','Chaque intervalle vaut 5 cm. Pour passer des cm aux m, divise par 100.','10 mm valent 1 cm. Les nombres indiquent les centimètres.'][m]||'Compte 10 mm par centimètre entier, puis les petits intervalles restants.';
+if(m===1){task='Combien mesure la latte ? Choisis ta réponse.';hint='Chaque petite graduation vaut un dixième de centimètre.';if(q===0){move=2;rot=0}if(ruleStartValue())task='Règle cassée · Quelle est la longueur de la latte ?'}if(ruleStartValue())hint='Soustrais la graduation du début à celle de la fin.';update=()=>{drawBoard(need);if(m==1){$('msg').textContent='';let aligned=move==2&&!rot;$('alignNote').textContent=rot?'Appuie sur « Pivoter » pour remettre la règle à l’endroit.':aligned?(ruleStartValue()?'Règle alignée. Retire '+ruleStartValue()+' au nombre lu à droite.':'Règle alignée. Lis la graduation sous le bord droit.'):'Déplace la règle vers la '+(move>2?'gauche ←':'droite →')+' ou appuie sur « Aligner la règle ».';$('alignNote').classList.toggle('ok',aligned)}}
+}
+if(m==4){let [a,b,v]=mix[q];ans=v;task='Compare les deux longueurs.';read=a+' et '+b;body='<div class="big">'+a+' &nbsp;?&nbsp; '+b+'</div>'+opts(['&lt;','=','&gt;']);hint='Écris les deux mesures dans la même unité. Pour trois quarts de mètre, compte trois fois 25 cm.'}
+if(m==5){task='Range ces mesures de la plus courte à la plus longue.';arr=lengths[q].slice();ans=arr.join();arr=shuffle(arr);if(arr.join()==ans)arr.reverse();chosen=[];read=arr.map(fmt).join(', ');body='<div id="sort"></div>'+btn('Vérifier','verifyOrder()','green');hint=q<5?'Convertis chaque longueur en cm.':'Convertis chaque distance en mètres.'}
+if(m==6||m==8){
+let [a,b,u]=(m==6?[['34 mm',3.4,'cm'],['41 cm',0.41,'m'],['2 m 15 cm',2.15,'m'],['¾ m',75,'cm'],['0,8 dm',80,'mm'],['1,6 km',1600,'m'],['12,3 hm',1230,'m'],['27 m',2.7,'dam'],['350 m',3.5,'hm'],['45 dam',0.45,'km']]:[['45 cm + 8 mm',45.8,'cm'],['2 m − 65 cm',1.35,'m'],['½ m + 3 dm',80,'cm'],['1,2 m + 3,5 dm',1.55,'m'],['2,4 dam − 8 m',16,'m'],['8,2 m + 0,43 dam',12.5,'m'],['3 × ¼ m',75,'cm'],['1 km − 2,5 hm',750,'m'],['1,25 m + 85 cm + 4 dm',2.5,'m'],['3 hm − 0,12 km',18,'dam']])[q];
+ans=b;task=m==6?'Exprime la mesure dans l’unité demandée.':'Calcule dans une même unité.';read=a+' en '+u;body='<div class="big">'+a+' = … '+u+'</div>'+number(u);hint='1 km = 10 hm = 100 dam = 1 000 m. Un mètre vaut 10 dm, 100 cm ou 1 000 mm.';
+if(mode=='atelier')body+='<details><summary>Repères de conversion</summary>km → hm → dam → m → dm → cm → mm<br>Vers la droite, multiplie par 10 à chaque pas. Vers la gauche, divise par 10.<br>¼ m = 25 cm · ½ m = 50 cm · ¾ m = 75 cm</details>'}
+if(m==7){let [w,h,kind]=[[4,4,0],[6,3,0],[4,3,1],[5,5,0],[8,3,0],[8,6,1],[7,5,2],[9,4,2],[5,12,1],[8,7,2]][q];
+let pts=kind==1?[[0,0],[w,0],[0,h]]:kind==2?[[0,0],[w,0],[w,2],[w-3,2],[w-3,h],[0,h]]:[[0,0],[w,0],[w,h],[0,h]];
+let sides=pts.map(([x,y],i)=>{let [a,b]=pts[(i+1)%pts.length];return Math.round(Math.hypot(a-x,b-y))});
+ans=sides.reduce((a,b)=>a+b);task='Mesure les côtés du cadre. Combien mesure son contour (son périmètre) en cm ?';hint='Le périmètre est la longueur du contour. Additionne tous les côtés, une seule fois chacun.';
+let k=134/Math.max(w,h),xy=([x,y])=>[110+(x-w/2)*k,85+(y-h/2)*k],i=0;
+body='<div id="frameArt"></div>'+btn('Mesurer un côté →','measureSide()','tiny')+number('cm');
+window.measureSide=()=>{if(!locked){i=i%sides.length+1;fx(6);render()}};
+function render(){let n=sides[i-1]||0,px=350/Math.max(...sides),sum=0;let svg='<svg viewBox="0 0 640 192" style="width:100%;max-height:24vh" aria-label="Cadre et règle en centimètres"><polygon points="'+pts.map(p=>xy(p).join(',')).join(' ')+'" fill="#411901" stroke="#ad6835" stroke-width="10"/>';
+pts.forEach((p,j)=>{if(j>=i)return;let [x,y]=xy(p),[a,b]=xy(pts[(j+1)%pts.length]);svg+='<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+(j==i-1?'#ffcd55':'#6bdec2')+'" stroke-width="7"/>'});
+svg+='<rect x="226" y="61" width="382" height="48" rx="5" fill="#ffda91"/>';
+for(let j=0;j<=Math.max(...sides);j++)svg+='<path d="M'+(242+j*px)+' 61v14" stroke="#311907" stroke-width="2"/><text x="'+(242+j*px)+'" y="98" font-size="18" text-anchor="middle">'+j+'</text>';
+svg+='<path d="M242 51h'+n*px+'" stroke="#ffc34e" stroke-width="11"/><text x="242" y="29" fill="white" font-size="19">'+(i?'Côté '+i+' / '+sides.length:'Commence par le premier côté')+' · cm</text>';
+sides.slice(0,i).forEach((v,j)=>{let u=350/ans;svg+='<rect x="'+(242+sum*u)+'" y="130" width="'+v*u+'" height="35" stroke="#341705" fill="'+(j==i-1?'#ffcd55':'#6bdec2')+'"/><text x="'+(242+(sum+v/2)*u)+'" y="154" text-anchor="middle" font-size="17">'+v+'</text>';sum+=v});
+$('frameArt').innerHTML=svg+'</svg>'}
+update=render}
+if(m==9){[task,ans,unit,hint]=problems[q];body=number(unit);read='Réponds en '+unit}
+sentence=task+' '+read;
+root.innerHTML=`<section id="panel"><div class="cap"><span>Mission ${m+1} · ${mode=='test'?'Évaluation':'Entraînement'}</span><span>Défi ${q+1} / 10</span></div><progress value="${q}" max="10"></progress><h2>${names[m]}</h2><p class="question">${task}</p><div id="work">${body}</div><div class="msg" role="status" id="msg"></div><div id="next"></div></section>`;
+if([2,6,7,8,9].includes(m)){
+ const input=$('num'),form=input.form,validate=form.querySelector('button.green');
+ validate.type='button';
+ validate.addEventListener('click',submitNum);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!e.repeat)submitNum()}});
+ form.removeAttribute('onsubmit');form.addEventListener('submit',e=>e.preventDefault());
+ form.before($('msg'));
+ input.addEventListener('input',()=>{$('msg').textContent=''});
+}
+if(m==1){prepareRule();$('tools').nextElementSibling.id='alignNote';$('alignNote').setAttribute('role','status');$('panel').classList.add('measure');$('num').addEventListener('input',()=>{if(!locked)$('msg').textContent=''})}if($('drawing'))update();if(m==5)sortView();if(m==7)update()
+}
+function sortView(){let label=n=>fmt(n);$('sort').innerHTML='<div class="row choice">'+arr.map(n=>chosen.includes(n)?'':btn(label(n),'pick('+n+')')).join('')+'</div><div class="row slot">'+(chosen.map(n=>btn(label(n),'removePick('+n+')')).join('')||'Place les lattes ici')+'</div><p class="note">Touche une latte placée pour la retirer.</p>'}
+function pick(n){chosen.push(n);fx(0);sortView()}function removePick(n){fx(6);chosen=chosen.filter(a=>a!=n);sortView()}function verifyOrder(){if(chosen.length<arr.length){$('msg').textContent='Place toutes les lattes.';return}check(chosen.join())}
+function ruleStartValue(){return m==1&&q>=8?(q==8?3:5):0}
+function alignRule(){if(locked)return;rot=0;if(move===2)fx(0);slide(2)}
+function turnRule(){if(locked)return;rot=1-rot;update();fx(6)}
+function slide(n){if(locked)return;n=Math.max(0,Math.min(max,n));if(m==2)n=Math.round(n/5)*5;if(n!==move&&(m==1||m==3))fx(6);if(m===2)$('msg').textContent='';if(m==2&&Math.abs(n-move)>=5&&clips[2].paused)fx(2);move=n;$('tools').querySelector('input').value=n;update()}
+function drawBoard(n){
+let w=m==2?4:m==1?43:m==3?5.3:53,x=m==1?122:55,length=m==7?n+[.4,.7,.2,.6,.3][q%5]:m==3?120:n,edge=x+w*length,a=m==1?36+move*w:x,end=m==2?160:m==3?120:12;
+let svg=`<svg class="board" viewBox="0 0 760 205" role="img" aria-label="Planche et graduations en centimètres"><defs><linearGradient id="oak" x2="0" y2="1"><stop stop-color="#f8c276"/><stop offset=".5" stop-color="#b97030"/><stop offset="1" stop-color="#89431c"/></linearGradient><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#f8c559"/><stop offset=".45" stop-color="#fff1a7"/><stop offset="1" stop-color="#df9c38"/></linearGradient><linearGradient id="blade"><stop stop-color="#716a60"/><stop offset=".5" stop-color="#fafafa"/><stop offset="1" stop-color="#817769"/></linearGradient></defs>`;
+function wood(left,width){let s='<rect x="'+left+'" y="43" width="'+width+'" height="61" fill="url(#oak)" stroke="#652f13" stroke-width="2" rx="3"/>';for(let i=0;i<11;i++)s+='<path d="M'+left+' '+(47+i*5)+' q '+width*.23+' '+(i%4-2)*3+' '+width*.5+' 0 t '+width*.5+' 0" stroke="#542104" fill="none" opacity=".23"/>';return s}
+svg+=m==3?wood(x,move*w)+'<g id="scrap">'+wood(x+move*w,(120-move)*w)+'</g>':wood(x,w*length);
+svg+='<path d="M'+edge+' 26v102 M'+x+' 26v90" stroke="#ffdd8a" stroke-width="3" stroke-dasharray="6 4"/>';
+let width=w*(m==2?move:end);
+svg+='<g transform="translate('+a+' 111) '+(rot?'rotate(180 258 39)':'')+'"><rect width="'+(width+26)+'" x="-13" height="78" fill="url(#brass)" stroke="#9b641f" stroke-width="2" rx="5"/>';
+for(let i=0;i<=(m==2?move:end);i+=m==2?5:1){
+if(m==3&&i%10)continue;
+if((m==3||m==7||m==1)&&i<end)for(let k=1;k<10;k++)svg+='<path d="M'+((i+k*(m==3?1:.1))*w)+' 0v'+(k==5?21:13)+'" stroke="#291608" stroke-width="1.6"/>';
+let numbered=m!=2||i%20==0;svg+='<path d="M'+i*w+' 0 v'+(numbered?27:i%10?12:19)+'" stroke="#291608" stroke-width="2.4"/>';if(numbered)svg+='<text x="'+i*w+'" y="61" font-size="29" text-anchor="middle" fill="#24150b" font-weight="bold">'+(m==3?i/10:i+ruleStartValue())+'</text>'}
+if(m==3||m==7)svg+='<text x="676" y="58" font-size="23" fill="#ffe8ae">cm</text>';svg+='</g>';
+if(ruleStartValue())svg+='<path d="M-13 0L-6 10L-13 22L-7 32L-13 43L-6 58L-13 78" stroke="#692e0e" fill="none" stroke-width="4" transform="translate('+a+' 111)"/>';
+if(m==1)svg+='<path d="M'+x+' 33V118 M'+edge+' 33V118" stroke="#ffefae" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="'+x+'" cy="110" r="5" fill="'+(move==2&&!rot?'#62efc1':'#ffb654')+'" stroke="#351706" stroke-width="1.5"/>';
+if(m==2)svg+='<path d="M'+(x+move*w)+' 86v52" stroke="#ff4636" stroke-width="4"/><g transform="translate('+(x+move*w+16)+' 108)"><rect width="44" height="80" rx="12" fill="#153b39"/><rect x="4" y="6" width="36" height="66" rx="12" fill="#da782b"/><circle cx="22" cy="38" r="13" fill="#333"/></g>';
+if(m==3)svg+='<g transform="translate('+(x+w*move)+' 0)"><g id="blade"><path d="M0 100 L-14 90 -7 85 -14 80 -7 75 -14 70 -7 65 -14 60 -7 55 -14 50 -7 45 -14 40 -7 35 -14 30 L18 26 6 96Z" fill="url(#blade)" stroke="#4b4039"/><rect x="-21" y="2" width="48" height="29" rx="9" stroke="#512509" stroke-width="3" fill="#a54312"/><rect x="-11" y="8" width="28" height="14" rx="6" fill="#35190d"/></g><path d="M0 32 V137" stroke="#bc2615" stroke-width="3"/></g>';
+$('drawing').innerHTML=svg+'</svg>';
+let d=$('drawing');d.onpointerdown=ev=>{if(locked||m==7)return;ev.preventDefault();let pos=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(d.firstChild.getScreenCTM().inverse()).x;let from=pos(ev),prev=move;d.setPointerCapture(ev.pointerId);let drag=e=>slide(Math.round(m==1?prev+(pos(e)-from)/w:(pos(e)-x)/w));if(m!=1)drag(ev);d.onpointermove=drag;d.onpointerup=e=>{if(m==1&&!locked&&Math.abs(pos(e)-from)<4&&move===prev)alignRule();d.onpointermove=null};d.onpointercancel=d.onlostpointercapture=()=>d.onpointermove=null}
+}
+function spark(count=25){for(let i=0;i<count;i++){let p=document.createElement('i');p.className='chip';p.style.cssText='left:'+ (35+Math.random()*30)+'%;top:48%;width:7px;height:13px;border-radius:4px;background:'+['#ffcb59','#ad6229','#29ad95','#f8eab4'][i%4]+';--x:'+(Math.random()-.5)*68+'vw;--y:'+(Math.random()-.6)*90+'vh';document.body.append(p);setTimeout(()=>p.remove(),1300)}}
+function check(v,b){
+if(locked)return;let msg=$('msg');
+if(m==1&&(move!=2||rot))alignRule();
+if(m===2&&Number(v)===ans&&move!==Math.round(ans*100))slide(Math.round(ans*100));
+let ok=String(v)==String(ans);
+if(!ok){if([2,6,7,8,9].includes(m)&&mode==='atelier')$('num').value='';errors++;fx(0);if(b)b.classList.add('bad');if(mode=='atelier'){msg.textContent=m==3?(move<ans?'La pièce serait trop courte. Avance la scie.':'La pièce serait trop longue. Recule la scie.'):hint;if($('num'))$('num').select();return}}
+locked=true;if(!errors)score++;if(ok){msg.className='msg ok';msg.textContent=m==3?'Coupe précise !':errors?'Bravo, tu as réussi !':'Bravo, du premier coup !';fx(m==3?1:4);spark();if(m==3){const scene=qid;setTimeout(()=>{if(qid===scene)fx(8)},1450);$('blade').classList.add('saw');$('scrap').classList.add('offcut')}}else msg.textContent='Réponse attendue : '+(m==5?ans.split(',').map(fmt).join(' • '):m==3?ans+' mm':m==1?dec(ans)+' cm':ans+' '+($('num')?.nextElementSibling?.textContent||''));
+$('work').querySelectorAll('button,input').forEach(el=>el.disabled=true);
+if([2,6,7,8,9].includes(m)){
+ const area=$('work'),drawing=$('drawing')||$('frameArt'),result=$('msg'),nextBtn=document.createElement('button');
+ const label=$('num').nextElementSibling.textContent;
+ const eq=area.querySelector('.big');
+ if(drawing)drawing.style.pointerEvents='none';
+ if(eq)eq.textContent=eq.textContent.replace('…',dec(ans));
+ result.textContent=(ok?'Bravo ! ':'Réponse attendue · ')+(m===2?'La planche mesure ':'')+dec(ans)+' '+label+'.';
+ nextBtn.type='button';nextBtn.className='gold';nextBtn.textContent=q===9?'Voir le bilan →':'Défi suivant →';
+ nextBtn.addEventListener('click',advance,{once:true});
+ area.replaceChildren(...[drawing,eq,result,nextBtn].filter(Boolean));
+ if(nextBtn.getBoundingClientRect().bottom>innerHeight)nextBtn.scrollIntoView({block:'center'});
+ return
+}
+if(m===1)return;let next=()=>{$('next').innerHTML=btn(q==9?'Voir le bilan →':'Défi suivant →','advance()','gold');$('next').firstChild.focus({preventScroll:true});if($('next').getBoundingClientRect().bottom>innerHeight)$('next').scrollIntoView({block:'end'})};
+if(ok&&m==3)timer=setTimeout(next,1850);else next()
+}
+function advance(){q++;if(q==10){if(mode=='atelier'||score==10){saved[m]={done:true,score:Math.max(score,saved[m]?.score||0)};save()}reward(true);return}if(mode=='atelier'&&!saved[m]?.done){saved[m]={q,score};save()}question()}
+function house(k){
+let r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#51301d" stroke-width="1.5" rx="2"/>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+let partsSVG=[
+r(50,223,400,17,'#91512b')+r(44,214,412,12,'#e1a158'),
+rep(10,i=>r(89,86+12.8*i,322,13,'#e9b873')),
+[60,163,325,428].map(x=>r(x,85,12,129,'#fff0ce')).join(''),
+'<path d="M38 90L123 14H377L462 90Z" fill="#b2743c" stroke="#593319" stroke-width="5"/>',
+rep(8,i=>'<path d="M'+(118-11*i)+' '+(12+i*10)+'h'+(264+i*22)+'l12 12H'+(106-11*i)+'Z" fill="'+(i%2?'#b74b26':'#cd6736')+'" stroke="#73331b"/>')+r(25,92,450,9,'#ffdea0'),
+r(203,112,94,102,'#6d3118')+r(211,119,78,95,'#0e7569')+r(219,127,62,47,'#ffd77e')+r(248,125,4,50,'#48321c')+r(275,183,6,6,'#ffd46b'),
+[102,344].map(x=>r(x,120,54,55,'#ffda88')+rep(7,i=>r(x,120+i*8,54,7,'#198779'))).join(''),
+[56,305].map(x=>rep(12,i=>r(x+12*i,178,5,36,'#ffe0ae'))+r(x-4,171,149,9,'#ffefd3')).join(''),
+rep(3,i=>r(195-i*9,217+i*11,110+i*18,11,'#cc8750')),
+[177,323].map(x=>'<circle cx="'+x+'" cy="137" r="40" fill="url(#light)"/>'+r(x-8,125,16,24,'#ffde72')+r(x-10,121,20,5,'#402714')).join('')];
+return '<svg class="house" viewBox="0 0 500 270"><defs><radialGradient id="light"><stop stop-color="#fffabc"/><stop offset="1" stop-color="#ffd135" stop-opacity="0"/></radialGradient></defs>'+partsSVG.map((s,i)=>'<g opacity="'+(i<k?1:.095)+'" class="'+(i==k-1?'pop':'')+'">'+s+'</g>').join('')+'</svg>'
+}
+function reward(end){clean();let k=total(),passed=mode=='atelier'||score==10,n=end?(m+1<names.length?m+1:-1):names.findIndex((_,i)=>!saved[i]?.done);
+if(end&&passed){fx(3);spark(k==10?90:35)}
+sentence=end?(passed?'Bravo ! Mission terminée.':'Tu peux reprendre cette mission pour construire la pièce.'):'Ta maison créole. '+k+' éléments sur dix.';
+root.innerHTML='<section id="panel"><div class="cap">Ma maison créole · '+k+' / 10</div><h2>'+(end&&!passed?'Bilan de la mission':k==10?'La maison est prête !':k?parts[k-1]+' · étape '+k:'Le plan de construction')+'</h2>'+(k==10?'<div style="width:100%;height:min(40vh,400px);background:var(--workshop) center / contain no-repeat #29180d;border-radius:14px;margin-bottom:12px" class="pop" role="img" aria-label="Ta maison créole terminée"></div>':house(k))+(end?'<p>'+names[m]+' · <b>'+score+'/10</b> du premier coup</p>':'')+'<p class="note">'+(k==10?'Les dix éléments sont en place. Bravo pour ton travail !':mode=='test'?'En évaluation, 10 bonnes réponses débloquent une pièce.':'Termine une mission de ton choix pour ajouter une pièce.')+'</p><div class="row">'+btn(end&&m===9?'Retour à l’atelier':'Atelier','menu()',end&&m===9?'gold':'')+(end?btn('Rejouer','startAgain()'):'')+(n>=0?btn('Mission '+(n+1)+' · '+names[n]+' →','start('+n+')','gold'):'')+(!end?btn('Recommencer à zéro','resetGame()','tiny'):'')+'</div></section>'}
+function startAgain(){if(mode=="atelier"&&!saved[m]?.done){delete saved[m];save()}start(m)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clips[5].pause();else if(on&&lastSound[5]>=0)fx(5)});
+menu()
+</script><script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
