@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Amazing Marble Factory · Year 6</title>
+<!doctype html><html lang="en"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Extraordinary Marble Factory · Year 6</title>
 <style>
 @font-face{font-family:book;src:url(/jeux/fabrique-ce1/book.woff)}
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -186,10 +186,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE /jeux/fabrique-ce1/book.woff SOFTWARE OR FROM
 OTHER DEALINGS IN THE /jeux/fabrique-ce1/book.woff SOFTWARE.
-*/</style><meta name="description" content="Practise the 1 to 10 times tables. Group the marbles into tens or work out the answers mentally."><script defer src="/assets/onglet-pdf-jeux.js?v=fabAll2412"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
+*/</style><meta name="description" content="Practise the times tables from 1 to 10. Group the marbles into tens or work out the answers mentally."><script defer src="/assets/onglet-pdf-jeux.js?v=fabAll2412"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
 <body><main id="stage">
 <img class="gear" src="/jeux/fabrique-ce1/gear.webp" alt=""><img class="gear small" src="/jeux/fabrique-ce1/gear.webp" alt="">
-<header><h1>The Amazing Marble Factory · Year 6</h1><div class="tools"><button id="sound">Sound on</button><button id="full">Full screen</button></div></header>
+<header><h1>The Extraordinary Marble Factory · Year 6</h1><div class="tools"><button id="sound">Sound on</button><button id="full">Full screen</button></div></header>
 <nav id="tables" aria-label="Times tables"></nav>
 <div class="modes"><button id="withBalls">With marbles</button><button id="mental">Mental maths</button><button id="restart">Restart</button></div>
 <div class="tray"><div id="visual" class="left"><div class="brass"><div id="plate"><div id="grid" role="img"></div></div></div><button id="swap">Group into tens</button></div>
@@ -229,7 +229,7 @@ function start(){
  rounds=shuffle((table?[table]:steps).flatMap(t=>Array.from({length:10},(_,i)=>[t,i+1]))).slice(0,table?10:15)
  pos=points=rewarded=0;finished=false;$('tank').replaceChildren()
  document.querySelectorAll('.rain').forEach(x=>x.remove())
- $('sheet').innerHTML='<h2>The Amazing Marble Factory · Year 6</h2><p>Name ..................................　Date ...................</p><article>'+rounds.map(([x,y])=>'<div>'+x+' × '+y+' = ........</div>').join('')+'</article>'
+ $('sheet').innerHTML='<h2>The Extraordinary Marble Factory · Year 6</h2><p>Name ..................................　Date ...................</p><article>'+rounds.map(([x,y])=>'<div>'+x+' × '+y+' = ........</div>').join('')+'</article>'
  question()
 }
 function counter(){$('score').textContent='Score: '+points+' / '+rounds.length}

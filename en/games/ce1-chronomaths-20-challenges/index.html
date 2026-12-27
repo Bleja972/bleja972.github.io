@@ -86,7 +86,7 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),seqs=Object.keys(SOURCE_DATA).map(Number);let seq=1,exercise=0,inputs=[],evaluated=false,scores={},timingStarted=false,deadline=0,interval=null,audioCtx=null,muted=false;
-const fmt=n=>Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' ');
+const fmt=n=>Number(n).toLocaleString('en-GB').replace(/[\u202f\u00a0]/g,' ');
 function audioStart(){if(muted)return null;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch{return null}}
 function beep(freq,dur,type='sine',gain=.07,delay=0,slide=0){const a=audioStart();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
 function sound(kind){if(kind==='good'){beep(490,.12,'triangle',.055);beep(740,.14,'sine',.065,.105);beep(988,.2,'triangle',.055,.22)}else if(kind==='bad'){beep(235,.16,'sawtooth',.035,0,-105);beep(140,.2,'triangle',.043,.14,-60)}else if(kind==='end'){[440,587,740,988].forEach((f,i)=>beep(f,.15,'triangle',.065,i*.105))}else beep(360,.08,'sine',.033,0,105)}

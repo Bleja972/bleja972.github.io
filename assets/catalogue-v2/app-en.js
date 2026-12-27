@@ -71,7 +71,7 @@ function syncControls(){
  const chips=$('#active-filters');chips.replaceChildren();
  for(const key of ['niveau','matiere','domaine','competence']){
   const val=state[key];if(['tous','toutes'].includes(val))continue;
-  const display={CP:'Year 2',CE1:'Year 3',CE2:'Year 4',CM1:'Year 5 (CM1)',Mathématiques:'Maths',Français:'French'};const text=key==='domaine'?groupNames[val]:key==='competence'?controls.competence.selectedOptions[0]?.text:(display[val]||val);
+  const display={CP:'Year 2',CE1:'Year 3',CE2:'Year 4',CM1:'Year 5 (CM1)',CM2:'Year 6 (CM2)',Mathématiques:'Maths',Français:'French'};const text=key==='domaine'?groupNames[val]:key==='competence'?controls.competence.selectedOptions[0]?.text:(display[val]||val);
   const button=document.createElement('button');button.type='button';button.className='active-chip';button.textContent=text+' ×';button.setAttribute('aria-label','Remove filter '+text);button.addEventListener('click',()=>change({[key]:key==='niveau'||key==='domaine'?'tous':'toutes'}));chips.append(button);
  }
 }

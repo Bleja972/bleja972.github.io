@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script defer src="/assets/accueil-blanc.js?v=2612"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Decimal Mission – Grade 4</title>
+<title>Decimal Mission – Year 5</title>
 <style>
 :root{--b:#163a59;--g:#2c9b58;--o:#ed8a2f;--v:#7355c8;--r:#d94b4b}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#dff5ff,#fff0bd);color:#243746}
@@ -610,27 +610,27 @@ body::after{background:repeating-linear-gradient(transparent 0px,transparent 5px
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 <header class="mast"><div class="mastbar"><div class="masttext">
-<span class="eyebrow">ORBITAL LAB · GRADE 4 · PLACE VALUE</span>
+<span class="eyebrow">ORBITAL LAB · YEAR 5 · PLACE VALUE</span>
 <h1>DECIMAL <em>MISSION</em></h1>
-<p>Practice decimals to the hundredths place · 9 skills and a mixed challenge</p>
+<p>Practise decimals to hundredths · 9 skills and a mixed challenge</p>
 </div><a data-cine-home class="status-pill" href="/en/catalogue/" target="_top"><i></i> All games</a></div></header>
 <div class="layout">
 <aside id="menu" class="menu" aria-label="Mission menu">
 <h2>Choose a mission</h2><div class="seq-list">
-<button type="button" class="skill seq-btn" data-s="mn1" aria-pressed="false"><span class="seq-num">01</span><span class="seq-title"><small>Skill 1</small>Count blocks</span></button>
+<button type="button" class="skill seq-btn" data-s="mn1" aria-pressed="false"><span class="seq-num">01</span><span class="seq-title"><small>Skill 1</small>Count place-value blocks</span></button>
 <button type="button" class="skill seq-btn" data-s="mn2" aria-pressed="false"><span class="seq-num">02</span><span class="seq-title"><small>Skill 2</small>Compare</span></button>
 <button type="button" class="skill seq-btn" data-s="mn3" aria-pressed="false"><span class="seq-num">03</span><span class="seq-title"><small>Skill 3</small>Put in order</span></button>
 <button type="button" class="skill seq-btn" data-s="mn4" aria-pressed="false"><span class="seq-num">04</span><span class="seq-title"><small>Skill 4</small>Read and write</span></button>
 <button type="button" class="skill seq-btn" data-s="mn5" aria-pressed="false"><span class="seq-num">05</span><span class="seq-title"><small>Skill 5</small>Listen and write</span></button>
 <button type="button" class="skill seq-btn" data-s="mn6" aria-pressed="false"><span class="seq-num">06</span><span class="seq-title"><small>Skill 6</small>Skip counting</span></button>
-<button type="button" class="skill seq-btn" data-s="mn7" aria-pressed="false"><span class="seq-num">07</span><span class="seq-title"><small>Skill 7</small>Build and split numbers</span></button>
+<button type="button" class="skill seq-btn" data-s="mn7" aria-pressed="false"><span class="seq-num">07</span><span class="seq-title"><small>Skill 7</small>Build and partition numbers</span></button>
 <button type="button" class="skill seq-btn" data-s="mn8" aria-pressed="false"><span class="seq-num">08</span><span class="seq-title"><small>Skill 8</small>Number patterns</span></button>
 <button type="button" class="skill seq-btn" data-s="mn9" aria-pressed="false"><span class="seq-num">09</span><span class="seq-title"><small>Skill 9</small>Number lines</span></button>
 <button type="button" class="skill seq-btn" data-s="eval" aria-pressed="false"><span class="seq-num">10</span><span class="seq-title"><small>Challenge</small>🏆 Mixed challenge</span></button>
 </div></aside>
 <main id="game" class="arena">
 <div class="arena-head"><div class="arena-top"><div>
-<h2 id="skillName" tabindex="-1"></h2><p class="sub">Decimal practice · Grade 4</p>
+<h2 id="skillName" tabindex="-1"></h2><p class="sub">Decimal practice · Year 5</p>
 </div><button class="btn ghost" id="sound" aria-pressed="true" type="button">♫ Sound on</button></div>
 <div class="hud">
 <div class="hud-box"><span>Skill</span><strong id="skillCounter"></strong></div>
@@ -654,7 +654,7 @@ const digits=s=>String(s).replace(/\s/g,'').replace(/,/g,'.');
 const readNumber=s=>{const raw=digits(s);if(!/^\d+(?:\.\d{1,2})?$/.test(raw))return NaN;const [w,f='']=raw.split('.');const n=Number(w)*100+Number(f.padEnd(2,'0'));return Number.isSafeInteger(n)&&n>=0&&n<=10000?n:NaN;};
 const fmtList=(nums,sep=' ; ')=>nums.map(fmt).join(sep);
 let mode='mn1',i=0,score=0,current=null,evalSkills=[];
-const names={mn1:'MN1 • Count blocks',mn2:'MN2 • Compare',mn3:'MN3 • Put in order',mn4:'MN4 • Read and write',mn5:'MN5 • Listen and write',mn6:'MN6 • Skip counting',mn7:'MN7 • Build and split numbers',mn8:'MN8 • Number patterns',mn9:'MN9 • Number lines'};
+const names={mn1:'MN1 • Count place-value blocks',mn2:'MN2 • Compare',mn3:'MN3 • Put in order',mn4:'MN4 • Read and write',mn5:'MN5 • Listen and write',mn6:'MN6 • Skip counting',mn7:'MN7 • Build and partition numbers',mn8:'MN8 • Number patterns',mn9:'MN9 • Number lines'};
 function total(){
   if(mode==='eval') return evalSkills.length;
   if(mode==='mn4') return readingTasks.length;
