@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>奇妙糕点屋 • 三年级</title>
+<link rel="canonical" href="https://bleja972.github.io/zh/games/patisserie-fractions-ce2/"><meta name="description" content="10关共50题。分果挞、比较分数、测量丝带长度，练习分数加减法。"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/patisserie-ce2-zh.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>header a{color:inherit;text-decoration:none;padding:.25em}header{flex-wrap:wrap}:root{--MORE:url(/assets/patisserie-ce1/0.webp)}:root{--FOOD:url(/assets/patisserie-ce1/1.webp)}:root{--BG:url(/assets/patisserie-ce1/2.webp)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd6;font:clamp(16px,1.3vw,34px) system-ui;background:#291309}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b080477,#24100a30 60%,#170800a3),var(--BG) center/cover;z-index:-1}
+button{color:inherit;font:inherit;font-weight:650;border:1px solid #deb06d99;background:#28130cec;border-radius:2em;padding:.6em 1.1em;cursor:pointer;transition:transform .18s,filter .2s}button:hover:not(:disabled),button:focus-visible{filter:brightness(1.2);transform:translateY(-3px);outline:2px solid #ffd585}button:disabled{opacity:.55;cursor:default}
+header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;padding:1.6vh 3vw;font-size:.86em}main{text-align:center;width:94%;margin:auto;padding-bottom:2vh}
+h1,h2,p{margin:.28em auto}h1,h2{font:italic bold min(5.2vw,9vh) Georgia;color:#ffebbf;text-shadow:0 3px 8px #170804}h2{font-size:clamp(27px,3vw,70px)}small,.tag{font:bold .74em system-ui;text-transform:uppercase;letter-spacing:.16em;color:#ffda99;text-shadow:0 1px 5px #150601}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1em;width:min(84vw,158vh);margin:3vh auto}.tile{border-radius:1em;padding:0;overflow:hidden;background:linear-gradient(#612919,#210e08);box-shadow:0 6px 21px #18060077;position:relative}.tile b{display:grid;place-items:center;min-height:3.1em;font:600 1.04em Georgia;padding:.3em}.tile small{position:absolute;left:.6em;top:.6em;background:#270f08ed;border:1px solid #ecc389;padding:.42em .6em;border-radius:2em}.pic{display:block;background-image:var(--FOOD);background-size:200% 200%;background-position:var(--x) var(--y);height:clamp(95px,19vh,23vw)}.extra{background-image:var(--MORE)}
+.gold,.answer{background:linear-gradient(#fff4d5,#eec083);color:#441a0a;box-shadow:0 .2em #783f20}.answer{font:bold 1.45em Georgia;min-width:4em}.panel{margin:1vh auto;width:min(96%,58em);padding:1.2em;background:linear-gradient(120deg,#36170df7,#1f0e08ed);border:1px solid #ffcc85;border-radius:1.5em;box-shadow:0 12px 45px #20080580}.stage{display:flex;align-items:center;justify-content:space-evenly;gap:2em;margin:1.2em auto}.work{width:48%}.work p{font-weight:550;line-height:1.45}
+.plate{position:relative;width:min(32vw,44vh);aspect-ratio:1;border-radius:100%;background:radial-gradient(#d5c8ae 59%,#fff5de 64%,#ba8743 65%,#fff7dd 66%,#e0cba6 69%,#ac7540 70%);box-shadow:0 12px 20px #0007;margin:auto}.square{border-radius:8%;background:linear-gradient(135deg,#fff3d6,#c0a885);border:4px double #c4914c}.piece{position:absolute;inset:7%;background-size:224% 224%;background-position:var(--px) var(--py);background-image:var(--FOOD);clip-path:var(--cut);transition:filter .65s,opacity .65s,translate .65s;animation:serve .65s both;animation-delay:var(--delay)}.dim{filter:grayscale(1);opacity:.19}.mac{background-image:var(--MORE);background-size:200%;background-position:left top;border-radius:50%;inset:auto;clip-path:circle(48%)}
+@keyframes serve{from{transform:translate(var(--dx),var(--dy)) scale(.92)}to{transform:none}}
+.knife{width:75%;position:absolute;top:45%;left:46%;transform-origin:5% 50%;animation:slice 1s both;pointer-events:none}@keyframes slice{0%{opacity:0;transform:translate(20%,-60%) rotate(-85deg)}25%{opacity:1}75%{transform:rotate(25deg);opacity:1}100%{opacity:0;transform:translate(55%,20%) rotate(35deg)}}
+.fr{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;min-width:1em;margin:0 .2em}.fr>*+*{border-top:.08em solid}.eq{font:bold 1.75em Georgia;margin:.4em}.fr input{font:inherit;width:1.65em;text-align:center;color:#431908;background:#fff2cf;border-radius:.2em;border:0;margin:.08em}.fr input:focus{outline:3px solid #f49941}.fr input:disabled{background:transparent;color:inherit}.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:.32em;margin:.8em auto;max-width:23em}.pad button{padding:.37em .1em;background:#64301e;border-radius:.55em}.pad button:last-child{grid-column:span 2}.mini{width:min(18vw,22vh);margin:.6em auto}.mini .knife{display:none}#feedback{min-height:1.7em;font-weight:650;color:#ffda91}.cake{height:auto;position:relative;width:min(39vh,70vw);aspect-ratio:1;margin:1em auto;border-radius:1em}.fire{position:absolute;width:3%;height:7%;background:radial-gradient(ellipse at bottom,#fff,#ffca39 56%,#ff6100);border-radius:90% 15% 60% 50%;box-shadow:0 0 15px orange;animation:burn .23s infinite alternate}@keyframes burn{to{transform:skew(11deg) scaleY(.8)}}
+.crumb{position:fixed;top:-4vh;pointer-events:none;animation:fall 1.7s ease-in forwards;width:.55em;height:.85em;border-radius:40% 5%;background:#ffcf74}@keyframes fall{to{transform:translate(7vw,112vh) rotate(680deg)}}
+@media(max-width:850px){.grid{width:98%;grid-template-columns:repeat(2,1fr);gap:.6em}.pic{height:13vh}.tile b{font-size:.94em}h1{font-size:9vw}.stage{flex-direction:column;gap:.8em}.work{width:100%}.plate{width:min(48vw,25vh)}.mini{width:19vw}.panel{padding:.65em;width:100%}header{font-size:12px}nav{gap:.3em}.row{gap:.4em}.eq{font-size:1.4em}.answer{min-width:2.5em;padding:.48em}.tag{letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.knife,.crumb{display:none}}
+.topping{position:absolute;top:0;width:10%;aspect-ratio:1;animation:drop 1s both;pointer-events:none}.berry{background:var(--FOOD) 12% 9%/970%;border-radius:65% 60% 75% 35%;box-shadow:1px 3px 4px #32080377}.chip{background:linear-gradient(120deg,#ad6040,#341106 54%,#914c31);height:4%;border-radius:50% 10%;box-shadow:2px 3px #371308}
+@keyframes drop{0%{transform:translateY(-13vh) rotate(-60deg);opacity:0}25%{opacity:1}72%{transform:translateY(17vh) rotate(130deg)}84%{transform:translateY(15vh) rotate(149deg)}100%{transform:translateY(17vh) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.topping{display:none}}
+@media(min-width:851px){.work p{font-size:1.26em}.panel{margin-top:3vh}}
+ 
+.tablet2{position:relative;width:min(35vw,55vh);display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1.5px,.105vw,3px);background:#000;padding:1.6%;border-radius:.7em;box-shadow:0 0 0 3px #ffd9a1,0 12px 19px #10050099;margin:auto}
+.tablet2 i{aspect-ratio:1;border-radius:2%;background:var(--FOOD) 58.9% 57.8%/900% 900%;box-shadow:inset 0 0 0 1px #431d0e,inset 2px 2px 4px #fff5;animation:place2 .35s backwards}
+.tablet2 .grey{background:linear-gradient(135deg,#f1f3f5,#b1b8c0);box-shadow:inset 2px 2px 3px white,inset -3px -3px 4px #67717c}
+.tablet2 .grey:before{content:'';display:block;margin:11%;aspect-ratio:1;border-radius:6%;background:linear-gradient(145deg,#c7cdd3,#e6e9ed);border:1px solid #9fa5aa}
+@keyframes place2{from{transform:translateY(-8%);opacity:0}}
+@media(max-width:850px){.tablet2{width:min(78vw,38vh)}}
+@media(prefers-reduced-motion:reduce){.tablet2 i{animation:none}}
+ .dessert{width:min(26vw,38vh);height:auto;aspect-ratio:1;border-radius:1em;box-shadow:0 6px 21px #190802;border:1px solid #e8ba81}.work p{margin-bottom:1em}.answer{font:bold 1.15em Georgia;padding:.55em .75em;min-width:2.6em}.tablet2{padding:.35em}.piece[role],.tablet2 i[role]{cursor:pointer}.piece[role]:focus-visible,.tablet2 i[role]:focus-visible{filter:drop-shadow(0 0 8px gold) brightness(1.6)}.eq input,#word{font:inherit;width:3em;border:1px solid #dcac62;background:#ffedd2;border-radius:.28em;color:#411b09;text-align:center;padding:.12em}#word{display:block;width:94%;padding:.55em;margin:1em auto}.measure{display:block}.measure .work{width:96%;margin:auto}.ruler{position:relative;width:90%;height:4px;background:#ffe8b6;margin:5em auto 4em}.tick{position:absolute;top:50%;transform:translate(-50%,-50%);border:none;background:none;width:5%;height:3.5em;padding:0;opacity:1!important;transition:none}.tick:hover:not(:disabled){transform:translate(-50%,-50%);background:#ffd87844}.tick:before{content:'';position:absolute;width:3px;height:1.15em;background:#ffe8b6;top:50%;left:50%;transform:translate(-50%,-50%)}.big:before{height:2em}.tick span,.tick b{position:absolute;left:50%;transform:translateX(-50%);top:85%}.tick b{top:-30%;color:#ffcb6e}.marked:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1.1em;aspect-ratio:1;background:#ff6177;border:2px solid white;border-radius:100%}.ribbon{position:absolute;bottom:.95em;height:1.2em;left:0;background:linear-gradient(#ffb625,#fff2a1,#cc7620);border-right:2px solid #ffe7b5;animation:stretch .75s both;transform-origin:left}@keyframes stretch{from{transform:scaleX(0)}}.panel{max-width:95vw}
+@media(max-width:850px){.dessert{width:min(38vw,19vh)}.ruler{width:98%}.measure .work{width:100%}.tick{width:6%}.work p{margin-bottom:.55em}.answer{font-size:1.05em}.eq input{width:2.9em}}
+</style>
+<header><nav><a href="/zh/">⌂ 首页</a><button onclick="menu()">← 展示柜</button></nav><nav><a href="/pdf/patisserie-ce2-zh.pdf" target="_blank">练习与答案 · PDF</a><button id=sound onclick="mute()">声音开</button><button onclick="screenMode()">全屏</button></nav></header><main id=app></main>
+<script>
+const titlesCM=[]
+const choice=(ask,expect,...opts)=>({ask,expect,opts:[expect,...opts]})
+const number=(ask,expect,hint)=>({ask,expect:String(expect),hint})
+const parts=(n,k,paint=false)=>({n,k,paint,expect:k+'/'+n,ask:paint?'请装饰果挞的'+k+'/'+n+'。点击相应的挞块。':'装饰部分占整个果挞的几分之几？请按图中的等份填写。'})
+const line=(n,k,t='place')=>({n,k,t,expect:k+'/'+n,ask:t==='place'?'把'+k+'/'+n+'标在数轴上。':t==='read'?'写出A点表示的分数，分母为'+n+'.':''+({4:'用四分之一作单位，量出马卡龙盒丝带的长度。',3:'丝带超过一个单位。用三分之几表示长度。',5:'用五分之几表示松露巧克力盒丝带的长度。',8:'金色丝带长八分之几个单位？',6:'用六分之几表示蛋糕丝带的长度。'})[n]+''})
+const sortQ=(list,down=false)=>({ask:'请把分数'+(down?'从大到小排列。':'从小到大排列。'),order:true,down,opts:list.split(' '),expect:list.split(' ').sort((a,b)=>(val(a)-val(b))*(down?-1:1)).join(' | ')})
+function val(v){let [a,b]=v.split('/');return a/(b||1)}
+const compare=(a,b)=>({ask:'选择正确的符号。',eq:a+'　?　'+b,opts:['<','=','>'],expect:val(a)===val(b)?'=':val(a)<val(b)?'<':'>'})
+const W=["读写分数;分果挞;巧克力板;比较大小;相等的分数;糕点师的尺子;丝带;再比分数;食谱;订单", "用分数表示", "二分之一;三分之二;四分之三;十分之七;十二分之十一", "棕色部分占整板巧克力的几分之几？请数方格。", "给巧克力板的以下部分涂色", "填入缺少的数。", "量丝带。每小格为", "个单位", "计算。分母用", "同分母时比较分子。一个整体分的等份越多，每份越小。", "每份再平分，整体不变。", "从最后一个整数刻度开始数小格。", "分子相同时比较每份大小，否则先通分。", "先通分，再把分子相加或相减。", "莉娜先卖了果挞的2/8，又卖了3/8。一共卖了几分之几？", "蛋糕还剩7/10。诺亚又分出整个蛋糕的4/10。还剩几分之几？", "草莓占果挞的1/2，芒果另占1/4。水果共占几分之几？", "先用了整板巧克力的1/3，又用了整板的1/6。还剩几分之几？", "三位顾客分别买走同一个布丁的1/10、3/10和2/10。还剩几分之几？"]
+const tw=W[0].split(';')
+titlesCM.splice(0,10,...tw)
+const lesson=[
+['1/2','2/3','3/4','7/10','11/12'].map((a,j)=>number(W[1]+' · '+W[2].split(';')[j],a)),
+[parts(4,1),parts(8,5,true),parts(6,4),parts(10,9,true),parts(12,7)],
+[[8,3],[12,5],[12,8],[8,7],[12,11]].map(([n,k],j)=>({...parts(n,k,j%2===1),ask:j%2?W[4]+' · '+k+'/'+n:W[3]})),
+[compare('1/2','1/4'),compare('2/5','4/5'),compare('1/9','1/6'),compare('7/8','3/8'),sortQ('5/7 2/7 6/7 1/7')],
+[['1/2 = ?/10',5],['2/3 = ?/6',4],['6/8 = ?/4',3],['3/4 = ?/12',9],['2/4 = 1/?',2]].map(([s,a])=>({...number(W[5]+'   '+s,a),work:s.replace('?',a)})),
+[line(4,3),line(5,2,'read'),line(8,7),line(10,9,'read'),{...line(10,5),ask:line(2,1).ask}],
+[[4,3],[5,4],[4,5],[3,5],[4,9]].map(([n,k])=>{let u=Math.floor(k/n),r=k%n,p=u?u+' + ':'',a=W[6]+' 1/'+n+' '+W[7]+'. ';return {...line(n,k,'ribbon'),ask:a+p+'?/'+n,expect:String(r),work:p+r+'/'+n}}),
+[compare('2/3','2/5'),compare('3/8','3/4'),compare('1/2','4/8'),compare('7/10','3/5'),compare('2/3','9/12')],
+[['2/7 + 3/7','5/7'],['7/9 − 2/9','5/9'],['1/2 + 1/8','5/8','4/8 + 1/8'],['5/6 − 1/3','3/6','5/6 − 2/6'],['3/4 + 3/12','12/12','9/12 + 3/12']].map(([s,a,b])=>({...number(W[8]+' '+a.split('/')[1]+'   ·   '+s,a),work:s+' = '+(b?b+' = ':'')+a})),
+['5/8','3/10','3/4','3/6','4/10'].map((a,j)=>({...number(W[14+j],a),work:['2/8 + 3/8','7/10 − 4/10','2/4 + 1/4','6/6 − 2/6 − 1/6','10/10 − 1/10 − 3/10 − 2/10'][j]+' = '+a}))
+].map(q=>({q}))
+const $=id=>document.getElementById(id),app=$('app'),titles=titlesCM,pics=[0,1,3,5,4,0,1,2,6,7],sounds=["/assets/patisserie-ce1/3.mp3", "/assets/patisserie-ce1/4.mp3", "/assets/patisserie-ce1/5.mp3", "/assets/patisserie-ce1/6.mp3", "/assets/patisserie-ce1/7.mp3", "/assets/patisserie-ce1/8.mp3"].map(src=>new Audio(src))
+let m,i,q,tries,correct,chosen,field,locked,quiet=false,scores={},timer
+try{scores=JSON.parse(localStorage.patissCE2zh||'{}')}catch{}
+function stop(){sounds.forEach(a=>a.pause());clearTimeout(timer)}
+function play(k){stop();if(quiet)return;let a=sounds[k];a.currentTime=0;a.volume=.45;a.play().catch(()=>{})}
+function mute(){quiet=!quiet;stop();$('sound').textContent=quiet?'声音关':'声音开'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+async function screenMode(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('sound').nextElementSibling.textContent='请使用浏览器全屏模式'}}
+function photo(j,c=''){return '<span class="pic '+(j>=4?'extra ':'')+c+'" style="--x:'+j%2*100+'%;--y:'+Math.floor(j%4/2)*100+'%"></span>'}
+function menu(){stop();let count=Object.keys(scores).length;app.innerHTML='<div class="tag">Paris　✦　分数 • 三年级</div><h1>奇妙糕点屋</h1><p>选择任务　·　'+count+' / 10 已完成</p><div class="grid">'+titles.map((t,j)=>'<button class="tile" onclick="start('+j+')">'+photo(pics[j])+'<small>'+String(j+1).padStart(2,'0')+(scores[j]!=null?' ✓ '+scores[j]+'/'+lesson[j].q.length:'')+'</small><b>'+t+'</b></button>').join('')+'</div><button class="gold" onclick="'+(count===10?'finale()':'start('+titles.findIndex((t,j)=>scores[j]==null)+')')+'">'+(count===10?'查看庆祝蛋糕':'继续 →')+'</button>'}
+function start(j){if(!document.fullscreenElement&&navigator.userActivation?.isActive&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});m=j;i=correct=0;render()}
+function frac(s){return String(s).replace(/([0-9?]+)\/([0-9?]+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>')}
+function knife(){return '<svg class="knife" viewBox="0 0 260 40"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a1acb4"/><stop offset="1" stop-color="white"/></linearGradient></defs><path fill="url(#steel)" stroke="#626162" d="M1 7H168V34Q35 37 1 7"/><rect x="163" y="5" width="95" height="22" rx="8" fill="#311610" stroke="#ce9655"/><circle cx="185" cy="16" r="4" fill="gold"/><circle cx="238" cy="16" r="4" fill="gold"/></svg>'}
+function plate(n,k,kind,mini=false){
+if(false)return '<div class="tablet2" style="--cols:'+(n===5?5:n/2)+'">'+Array.from({length:n},(_,j)=>'<i class="'+(j<k?'brown':'grey')+'" style="animation-delay:'+j*.055+'s"></i>').join('')+'</div>'
+
+let sq=kind===2||kind===3,mac=kind===4,s='<div class="plate '+(sq||mac?'square ':'')+(mini?'mini':'')+'">'
+for(let j=0;j<n;j++){
+let cut,style='',a=2*Math.PI*(j+.5)/n,dx=16*Math.sin(a),dy=-16*Math.cos(a)
+if(mac){let cols=Math.ceil(n/2);style='width:21%;height:21%;left:'+(50+(j%cols-(Math.min(cols,n-Math.floor(j/cols)*cols)-1)/2)*23-10.5)+'%;top:'+(j<cols?23:55)+'%;'}
+else if(sq){let cols=(m===6||m===0)?2:n,rows=n/cols,x=j%cols,y=Math.floor(j/cols);cut='inset('+(100*y/rows )+'% '+(100-100*(x+1)/cols )+'% '+(100-100*(y+1)/rows )+'% '+(100*x/cols )+'%)';dx=8*(x-(cols-1)/2);dy=8*(y-(rows-1)/2)}
+else{let points=['50% 50%'];for(let l=0;l<=64;l++){let t=2*Math.PI*(j+l/64)/n;points.push((50+49.95*Math.sin(t))+'% '+(50-49.95*Math.cos(t))+'%')}cut='polygon('+points.join(',')+')'}
+s+='<div class="piece '+(mac?'mac ':'')+(j>=k?'dim':'')+'" style="'+style+'--px:'+(kind%2?95:5)+'%;--py:'+(kind>1?95:5)+'%;--cut:'+cut+';--dx:'+dx+'%;--dy:'+dy+'%;--delay:'+j*.045+'s"></div>'
+ }
+if(!mac){
+ let d=sq?'M50 0V100 M0 50H100':''
+ if(!sq)for(let j=0;j<n;j++){
+ let t=2*Math.PI*j/n
+ d+='M50 50L'+(50+49.95*Math.sin(t))+' '+(50-49.95*Math.cos(t))
+ }
+ s+='<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;left:7%;top:7%;width:86%;height:86%;pointer-events:none"><path d="'+d+'" stroke="black" style="stroke-width:clamp(1.4px,.105vw,3px)" vector-effect="non-scaling-stroke" fill="none"/></svg>'
+}
+return s+(!mini&&!mac?knife():'')+'</div>'}
+const partsHint=['分母决定每份的名称。','分母填总份数，分子填装饰的份数。','棕色和灰色方块一样大。','先数0到1之间的小格，再数从0到丝带末端的小格。','先除以分母，再乘分子。','从零开始数小格。','用分子除以分母，看看商是多少。','与1比较，或把分母化成相同的数。','注意排序方向，比较各分数。','十分之几、百分之几、千分之几的分母分别是10、100和1000。']
+partsHint.splice(3,7,W[9],W[10],partsHint[5],W[11],W[12],W[13],W[13])
+const F=v=>frac(String(v).replaceAll('<','&lt;').replaceAll('>','&gt;'))
+function ruler(o){
+ let end=Math.max(1,Math.ceil(o.k/o.n)),total=end*o.n
+ return '<div class="ruler">'+(o.t==='ribbon'?'<div class="ribbon" style="width:'+100*o.k/total+'%"></div>':'')+Array.from({length:total+1},(_,j)=>'<button type="button" class="tick '+(j%o.n?'':'big')+'" style="left:'+100*j/total+'%" '+(o.t==='place'?'onclick="markTick(this,'+j+')"':'disabled')+' aria-label="刻度'+(j+1)+'">'+(j%o.n?'':'<span>'+j/o.n+'</span>')+(o.t==='read'&&j===o.k?'<b>A</b>':'')+'</button>').join('')+'</div>'
+}
+function markTick(el,j){if(locked)return;app.querySelectorAll('.tick').forEach(e=>e.classList.remove('marked'));el.classList.add('marked');chosen=[j];play(3)}
+function visual(o,j){
+ if(o.t)return ruler(o)
+ if(j===4||j===7||j===8||j===3&&!o.order){
+ let ss=(o.eq||o.ask).match(/[0-9]+\/[0-9]+/g)||[]
+ if(ss.length)return '<div style="width:90%;margin:auto">'+ss.map(s=>{let [k,n]=s.split('/').map(Number);return '<div style="margin:15px 0">'+F(s)+'<div style="display:flex;border:1px solid black">'+Array.from({length:n},(_,z)=>'<i style="flex:1;height:38px;border-right:1px solid black;background:'+(z<k?'linear-gradient(#ffa747,#bd5005)':'#eee')+'"></i>').join('')+'</div></div>'}).join('')+'</div>'}
+
+ if(o.paint!==undefined){
+ let k=o.paint?0:o.k
+ if(j===2)return '<div class="tablet2" style="--cols:'+({8:4,12:4}[o.n])+'">'+Array.from({length:o.n},(_,z)=>'<i class="'+(z<k?'brown':'grey')+'"></i>').join('')+'</div>'
+ return plate(o.n,k,i%2)
+ }
+ return photo(pics[j],'dessert')
+}
+function promptEq(o,a,b){
+ if(o.form==='bounds')return a+' &lt; '+F(o.k+'/'+o.n)+' &lt; '+b
+ if(o.form==='split')return F(o.k+'/'+o.n)+' = '+a+' + <span class="fr"><span>'+b+'</span><span>'+o.n+'</span></span>'
+ return o.expect.includes('/')?'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>':a
+}
+function solution(o){if(o.work)return F(o.work);return o.form?promptEq(o,...o.expect.split('|')):o.order?F(o.expect.split(' | ').join(o.down?' > ':' < ')):o.eq?F(o.eq.replace('?',o.expect)):F(o.expect)}
+function render(){
+ q=lesson[m].q[i];locked=false;tries=0;chosen=[];field=null
+ let ctrl='',scene=visual(q,m)
+ const inp=(label)=>'<input autocomplete="off" aria-label="'+label+'" inputmode="none" maxlength="4" onfocus="field=this" placeholder="?">'
+ if(q.opts){
+ let list=q.opts.slice();if(!q.eq)for(let j=list.length-1;j>0;j--){let z=Math.floor(Math.random()*(j+1));[list[j],list[z]]=[list[z],list[j]]}
+ ctrl=(q.eq?'<div class="eq">'+F(q.eq)+'</div>':'')+'<div class="row">'+list.map(v=>'<button class="answer" onclick="pick('+q.opts.indexOf(v)+',this)">'+F(v)+'</button>').join('')+'</div>'
+ if(q.order)ctrl+='<div id="order" class="eq">…</div><button onclick="undo()">撤销上次选择</button>'
+ }else{
+ if(q.word)ctrl='<input id="word" aria-label="分数读法" placeholder="你的答案" autocomplete="off">'
+ else if(!q.paint&&q.t!=='place')ctrl='<div class="eq">'+promptEq(q,inp(q.form?'整数':q.expect.includes('/')?'分子':'答案'),inp(q.form?'第二个数':'分母'))+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,0,'⌫'].map(v=>'<button onclick="digit(\''+v+'\')">'+v+'</button>').join('')+'</div>'
+ ctrl+='<button class="gold" onclick="submitCM()">检查</button>'
+ }
+ app.innerHTML='<small>任务 '+(m+1)+' / 10　·　题目 '+(i+1)+' / 5</small><h2>'+titles[m]+'</h2><section class="panel"><div class="stage '+(q.t?'measure':'')+'"><div class="model">'+scene+'</div><div class="work"><p>'+F(q.ask)+'</p>'+ctrl+'</div></div><div id="feedback" role="status"></div><div id="next"></div></section>'
+ if(q.paint)app.querySelectorAll('.piece,.tablet2 i').forEach((el,j)=>{
+ el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','第'+(j+1));el.setAttribute('aria-pressed','false')
+ el.onclick=()=>{if(locked)return;el.classList.toggle(m===2?'grey':'dim');el.setAttribute('aria-pressed',!el.matches('.grey,.dim'));play(m===2?1:0)}
+ el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.click()}}
+ })
+ field=app.querySelector('.eq input');field?.focus({preventScroll:true});play([3,0,1,2,3,2,0,1,2,3][m])
+}
+function digit(v){if(!field||locked)return;field.value=v==='⌫'?field.value.slice(0,-1):(field.value+v).slice(0,4);field.focus();let fields=app.querySelectorAll('.eq input');if(fields.length===2&&field===fields[0]&&field.value.length===q.expect.split(/[|/]/)[0].length&&v!=='⌫')fields[1].focus()}
+function submitCM(){
+ if(q.paint)return check(app.querySelectorAll('.piece:not(.dim),.tablet2 i:not(.grey)').length+'/'+q.n)
+ if(q.t==='place')return chosen.length?check(chosen[0]+'/'+q.n):$('feedback').textContent='点击刻度。'
+ if(q.word)return check($('word').value.trim().toLowerCase().replace(/[- ]+/g,' '))
+ let values=[...app.querySelectorAll('.eq input')].map(e=>e.value)
+ if(values.includes(''))return $('feedback').textContent='请填满所有空格。'
+ check(values.join(q.form?'|':'/'))
+}
+document.addEventListener('keydown',e=>{if(locked||!app.querySelector('input'))return;if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submitCM()}else if(field&&(/^\d$/.test(e.key)||e.key==='Backspace')){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}})
+function undo(){if(locked)return;let v=chosen.pop();if(v)app.querySelectorAll('.answer').forEach(el=>{if(el.dataset.picked===v)el.disabled=false});$('order').innerHTML=F(chosen.join(q.down?' > ':' < '))||'…'}
+function pick(j,b){if(locked)return;let v=q.opts[j];if(!q.order)return check(v);chosen.push(v);b.disabled=true;b.dataset.picked=v;$('order').innerHTML=F(chosen.join(q.down?' > ':' < '));if(chosen.length===q.opts.length)check(chosen.join(' | '))}
+function check(value){
+ if(locked)return
+ let fb=$('feedback'),sol=solution(q)
+ if(value!==q.expect&&!(m===9&&/^[1-9]\d*\/[1-9]\d*$/.test(value)&&val(value)===val(q.expect))){
+ tries++;play(3);fb.innerHTML=tries>1?'请试试　'+sol:(q.hint||partsHint[m])
+ if(q.order){chosen=[];app.querySelectorAll('.answer').forEach(b=>b.disabled=false);$('order').textContent='…'}
+ if(field){app.querySelectorAll('.eq input').forEach(el=>el.value='');app.querySelector('.eq input').focus()}
+ return}
+ locked=true;if(!tries)correct++
+ app.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+ fb.innerHTML=(tries?'改对了！　':'真棒！　')+sol
+ play(4);sprinkle(12)
+ $('next').innerHTML='<button class="gold" onclick="advance()">'+(i===4?'查看成绩':'下一单 →')+'</button>';$('next').firstChild.focus({preventScroll:true})
+}
+
+function sprinkle(n){if(n===12&&q.paint!==undefined){
+let plateEl=app.querySelector('.plate,.tablet2')
+for(let j=0;j<5;j++){let fruit=document.createElement('i');fruit.className='topping '+(m===2?'chip':'berry');fruit.style.cssText='left:'+(24+11*j)+'%;animation-delay:'+j*.068+'s';plateEl.appendChild(fruit);setTimeout(()=>fruit.remove(),1600)}
+}for(let j=0;j<n;j++){let el=document.createElement('i');el.className='crumb';el.style.cssText='left:'+Math.random()*93+'%;animation-delay:'+Math.random()*.65+'s;background:'+['#ffce67','#ff6c78','#fff1db','#b47244'][j%4];document.body.append(el);setTimeout(()=>el.remove(),2500)}}
+function advance(){if(++i<lesson[m].q.length)return render()
+scores[m]=Math.max(scores[m]||0,correct);try{localStorage.patissCE2zh=JSON.stringify(scores)}catch{}
+let next=titles.findIndex((t,j)=>j>m&&scores[j]==null);if(next<0)next=titles.findIndex((t,j)=>scores[j]==null)
+app.innerHTML='<section class="panel"><small>任务 '+(m+1)+' 已完成</small><h2>'+titles[m]+'</h2>'+photo(pics[m],'cake')+'<p>'+correct+' / '+i+' 首次答对</p><nav><button onclick="start(m)">再玩一次</button><button class="gold" onclick="'+(next<0?'finale()':'start('+next+')')+'">'+(next<0?'庆祝蛋糕':'下一关 →')+'</button></nav></section>';play(4)}
+function finale(){app.innerHTML='<section class="panel"><small>已完成10关</small><h2>糕点师，你真棒！</h2>'+photo(7,'cake')+'<p>各关最高分之和　'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 50</p><button class="gold" onclick="blow(this)">吹蜡烛</button></section>';document.querySelector('.cake').innerHTML=[43,49,54.5].map(x=>'<i class="fire" style="left:'+x+'%;top:-3%"></i>').join('');play(4);sprinkle(55)}
+function blow(b){play(5);document.querySelectorAll('.fire').forEach((e,j)=>setTimeout(()=>e.remove(),220+j*130));b.textContent='返回展示柜';b.onclick=menu;sprinkle(70)}
+menu()
+</script></html>
