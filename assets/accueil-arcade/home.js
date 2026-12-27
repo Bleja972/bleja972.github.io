@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if(id==='atelier-du-menuisier-ce1')return href;
     if (id === 'mission-ajouter-9-19-29' || id === 'en-mission-ajouter-9-19-29') return href;
   if(language==="fr" && id==="mission-problemes-ce2-periode-2")return "/jeux/mission-problemes-ce2-periode-2/";
   if(id==='pirates-caraibes-soustractions')return '/jeux/pirates-des-caraibes/';
@@ -95,7 +96,7 @@ function activateCatalogue(source) {
     return '<a class="quiet-link related-card" target="_blank" rel="noopener" href="'+escape(g.ficheUrl+anchor)+'" aria-label="'+escape(label+' · '+g.title)+'">'+label+'</a>';
   }
   const extraLinks = '.card-extra, .card-actions a:not(.play)';
-  const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
+  const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','mesures','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
     const extras = card ? all(extraLinks, card).filter(link=>!link.classList.contains("related-card")).map(link => {
       const copy = link.cloneNode(true);
@@ -183,7 +184,7 @@ function activateCatalogue(source) {
   const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º', CM2: '5.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
   const levelLine = game => game.levels.map(levelLabel).join(' · ');
-  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'codage', 'logique', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];
+  const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'mesures', 'codage', 'logique', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];
   const groups = new Map(catalogue.map(game => [
     game.group, isEnglish && game.group === 'numeration' ? 'Number skills' : game.groupName,
   ]));
