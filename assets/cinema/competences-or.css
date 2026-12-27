@@ -1,0 +1,74 @@
+@font-face{font-family:GoldScript;src:url(GreatVibes.woff) format("woff");font-display:swap}
+html:has(body.gold-level),body.gold-level{background:#000;color:#f6eddb}
+body.gold-level :is(main,nav,.wrap){box-sizing:border-box;width:min(100%,1200px);max-width:100%;margin-inline:auto;padding:clamp(14px,2vw,28px)}
+body.gold-level nav{display:flex;flex-wrap:wrap;gap:12px;background:#000}
+body.gold-level a{color:#ffe5af;overflow-wrap:anywhere}
+body.gold-level :is(h1,h2,h3){color:#fff3d9;text-shadow:none;line-height:1.28;text-wrap:balance}
+body.gold-level:not(:lang(zh)) :is(h1,h2){font:400 clamp(36px,3vw,64px)/1.28 GoldScript,Georgia,serif}
+body.gold-level:lang(zh) :is(h1,h2){font:500 clamp(26px,2vw,54px)/1.45 "Songti SC","SimSun",serif}
+body.gold-level :is(.card,section[style],.body){background:#100d08!important;border-color:#785a34!important;color:#f7ecd9}
+body.gold-level .card img{background:#080705}
+body.gold-level .card p{color:#e2d4be}
+body.gold-level .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(265px,20vw,525px)),1fr))}
+body.gold-level .groups,body.repertoire main section:has(>.domain-grid){padding:clamp(12px,1.6vw,32px);margin-block:24px;box-sizing:border-box}
+body.gold-level main .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:12px}
+body.gold-level main a.group{display:flex;align-items:center;text-align:center;text-decoration:none}
+body:is(.gold-level,.repertoire) main:not(#cine) :is(.buttons a,.card-actions a,a.play):not([hidden]),body.gold-level :is(nav>a,main>a:first-child,main>h1+p>a:only-child){
+ display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 15px!important;box-sizing:border-box;max-width:100%;text-align:center;text-decoration:none!important;
+ font:600 clamp(14px,.78vw,24px)/1.35 system-ui,sans-serif!important;color:#ffe5af!important;text-shadow:none!important;
+ border:1px solid transparent!important;border-radius:11px!important;
+ background:linear-gradient(155deg,#2c2114,#151009 53%,#0c0906) padding-box,linear-gradient(120deg,#765126,#eac383 27%,#765126 56%,#513818 76%,#c19451) border-box!important;
+ box-shadow:inset 0 1px #ffefbf20,0 4px 12px #0005!important;overflow-wrap:anywhere
+}
+body.gold-level a:focus-visible,body.repertoire main .buttons a:focus-visible{outline:2px solid #ffdc92;outline-offset:3px}
+body.gold-level a:hover,body.repertoire main .buttons a:hover{filter:brightness(1.2)}
+@media(max-width:600px){body.gold-level main .groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.gold-level main .grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1600px){body.gold-level :is(main,nav,.wrap){width:min(78vw,2880px);max-width:100%;font-size:clamp(16px,.76vw,26px)}}
+@media(min-width:1600px){
+ body.repertoire main:has(.domain-tile) a.domain-tile{font-size:clamp(16px,.83vw,30px)!important;line-height:1.35;min-height:5.7em;padding:1em}
+ body.repertoire main:has(.domain-tile) a.domain-tile span{font-size:.85em}
+ body.repertoire main:has(.domain-tile) .domain-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr));font-size:clamp(16px,.83vw,30px)}
+}
+body.gold-level main>a.group{width:fit-content;margin-block:1em}
+@media(min-width:1600px){body.gold-level main>a.group{font-size:clamp(16px,.83vw,30px)!important}}
+
+body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups){border:1px solid #856333!important;border-radius:16px;background:linear-gradient(120deg,#1b130b,#090705 60%,#171007)!important}
+body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups) h3,body:is(.repertoire,.gold-level) main .count{color:#efcc8e!important}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button){
+ box-sizing:border-box;min-width:0;max-width:100%;border:1px solid transparent!important;border-radius:11px!important;
+ background:linear-gradient(155deg,#2c2114,#151009 53%,#0c0906) padding-box,linear-gradient(120deg,#765126,#eac383 27%,#765126 56%,#513818 76%,#c19451) border-box!important;
+ box-shadow:inset 0 1px #ffefbf18,0 4px 12px #0005!important;
+ color:#ffe5af!important;text-shadow:none!important;text-decoration:none!important;
+ font:600 15px/1.35 system-ui,sans-serif;letter-spacing:.01em;overflow-wrap:anywhere;transition:filter .18s,transform .18s
+}
+body:is(.repertoire,.gold-level) main a.conjugaison-button{padding:11px 17px}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group){justify-content:center;gap:6px;padding:14px;min-height:84px}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group) strong{color:#ffe5af!important;text-shadow:none!important;font-weight:650}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group) span{color:#e2d4be!important;font-weight:400;font-size:14px}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button):focus-visible{outline:3px solid #ffdc92;outline-offset:3px}
+@media(hover:hover){body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button):hover{filter:brightness(1.23);border-color:#ffdc92!important;transform:translateY(-2px)}}
+@media(max-width:480px){body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group){padding:10px;font-size:14px}}
+@media(max-width:360px){body:is(.repertoire,.gold-level) main .domain-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button):hover{transform:none;transition:none}}
+/* Découpe dorée et reflets vectoriels, du mobile à l’UHD */
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button){
+ position:relative;isolation:isolate;overflow:hidden;
+ box-shadow:inset 0 1px 0 #fff1bd40,inset 0 -3px 7px #0008,0 5px 13px #0008!important
+}
+body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 52% 3px at 30% 0%,#ffedb9aa,transparent),linear-gradient(116deg,transparent 35%,#fff2bf19 49%,transparent 63%) 110% 0/300% 100% no-repeat
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body:is(.repertoire,.gold-level) main a:is(.domain-tile,.group,.conjugaison-button):hover::before{background-position:0 0,-10% 0;transition:background-position .8s ease}
+}
+@media(min-width:1600px){
+ body:is(.repertoire,.gold-level) main:has(.domain-grid,.groups){width:min(78vw,2880px)}
+ body:is(.repertoire,.gold-level) main:has(.domain-grid,.groups) :is(.count,.conjugaison-button,:is(section:has(>.domain-grid),.groups) a:is(.domain-tile,.group)){font-size:clamp(16px,.83vw,30px)!important}
+ body:is(.repertoire,.gold-level) main:has(.domain-grid,.groups) .conjugaison-button{padding:.68em 1.2em;border-radius:.68em!important}
+ body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups){padding:1.6vw;border-radius:1vw}
+ body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups) h3{font-size:clamp(20px,1vw,38px)}
+ body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid) .domain-grid,.groups){grid-template-columns:repeat(6,minmax(0,1fr));gap:.85vw}
+ body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups) a:is(.domain-tile,.group){min-height:5.7em;padding:1em;gap:.45em;border-radius:.68em!important}
+ body:is(.repertoire,.gold-level) main :is(section:has(>.domain-grid),.groups) a:is(.domain-tile,.group) span{font-size:.85em}
+}
