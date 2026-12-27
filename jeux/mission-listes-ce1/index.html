@@ -54,10 +54,10 @@ h2{font-size:clamp(21px,3vw,27px);text-align:center;margin:0 0 7px;color:var(--g
 @media(max-width:600px){.wrap{padding:12px 9px 24px}.panel{padding:13px 10px;border-radius:18px;margin-top:16px}.actions{width:100%;justify-content:flex-end}.tile{padding:8px 10px;min-height:42px;font-size:18px}.bank{gap:8px;padding:10px 5px 13px}.punctuation{margin:13px 0 17px}.editor{padding:10px 6px}.control{font-size:15px;padding:10px 12px}.preview{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/cinema/boutons-cinema.css?v=or27"></head>
 <body>
 <main class="wrap">
-<header><div><div class="eyebrow">PRODUCTION ÉCRITE · CE1</div><h1>⚡ Mission Listes</h1><p class="lead">Assemble les étiquettes et écris une phrase avec une énumération.</p></div><div class="actions"><a href="/niveau/ce1/production-ecrits/" class="small" style="color:inherit;text-decoration:none;padding:10px 12px;border:1px solid #3a547c;border-radius:10px">⌂ Accueil</a><button id="sound" class="small" aria-pressed="true">🔊 Sons : OUI</button><button id="restart" class="small">↻ Recommencer</button></div></header>
+<header><div><div class="eyebrow">PRODUCTION ÉCRITE · CE1</div><h1>⚡ Mission Listes</h1><p class="lead">Assemble les étiquettes et écris une phrase avec une énumération.</p></div><div class="actions"><a data-cine-home href="/niveau/ce1/production-ecrits/" class="small" style="color:inherit;text-decoration:none;padding:10px 12px;border:1px solid #3a547c;border-radius:10px">⌂ Accueil</a><button id="sound" class="small" aria-pressed="true">🔊 Sons : OUI</button><button id="restart" class="small">↻ Recommencer</button></div></header>
 <section class="panel">
 <div class="status"><label for="exercise">Phrase <select id="exercise"></select></label><span id="score" class="score">⭐ 0 / 6</span></div>
 <div class="track" role="progressbar" aria-label="Phrases réussies" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress"><div id="bar" class="bar"></div></div>

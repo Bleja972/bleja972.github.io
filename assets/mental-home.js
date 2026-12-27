@@ -6,7 +6,7 @@ var paths=new Set(["/CHRONOMATHS_CE1/","/CHRONOMATHS_CE2/","/CHRONOMATHS_CE22/",
 var normal=function(p){return p.replace(/index\.html$/,'').replace(/\/?$/,'/');};
 if(!paths.has(normal(location.pathname))&&!/^\/(?:jeux|activites|jouer|(?:en|es|zh)\/games)\//.test(location.pathname))return;
 function install(){
- if(document.getElementById('bleja-blog-home')||document.querySelector('a.arcade-player-home'))return;
+ if(window.__accueilBlanc||document.getElementById('retour-blog-blanc')||document.getElementById('bleja-blog-home')||document.querySelector('a.arcade-player-home'))return;
  var language=(location.pathname.match(/^\/(en|es|zh)\//)||[])[1]||(document.documentElement.lang||'fr').toLowerCase().split('-')[0];
  var labels={fr:'Accueil',en:'Home',es:'Inicio',zh:'首页'};
  if(!labels[language])language='fr';
@@ -14,7 +14,7 @@ function install(){
  var existing=Array.from(document.querySelectorAll('a[href]')).find(function(el){try{var u=new URL(el.href,location.href);return u.origin===location.origin&&u.pathname===home&&!u.search&&!u.hash&&el.getClientRects().length&&/accueil|home|inicio|首页|返回主页|todos los juegos|all games|tous les jeux/i.test((el.textContent||'')+' '+(el.getAttribute('aria-label')||''));}catch(e){return false;}});
  if(existing)return;
  var a=document.createElement('a');a.id='bleja-blog-home';a.href=language==='fr'?'/':'/'+language+'/';a.target='_top';a.textContent='⌂ '+labels[language];a.setAttribute('aria-label',labels[language]);
- var style=document.createElement('style');style.textContent='#bleja-blog-home{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 14px;border:2px solid #45caff;border-radius:10px;background:#080e18;color:#e3f7ff!important;font:700 15px system-ui,sans-serif;text-decoration:none!important;box-shadow:0 0 9px #45caff75;white-space:nowrap;position:relative;z-index:20;margin:6px}#bleja-blog-home:focus-visible{outline:3px solid #ffe66c;outline-offset:3px}#bleja-blog-home:hover{background:#18334e}#bleja-blog-home.bleja-home-floating{position:fixed;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));z-index:2147482000;margin:0}@media print{#bleja-blog-home{display:none!important}}';document.head.appendChild(style);
+ var style=document.createElement('style');style.textContent='#bleja-blog-home{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 14px;border:2px solid #0002;border-radius:22px;background:#fff;color:#252525!important;font:700 15px system-ui,sans-serif;text-decoration:none!important;box-shadow:0 0 9px #0003;white-space:nowrap;position:relative;z-index:20;margin:6px}#bleja-blog-home:focus-visible{outline:3px solid #ffe66c;outline-offset:3px}#bleja-blog-home:hover{background:#ffefd2}#bleja-blog-home.bleja-home-floating{position:fixed;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));z-index:2147482000;margin:0}@media print{#bleja-blog-home{display:none!important}}';document.head.appendChild(style);
  var header=document.querySelector('header .header-actions,header .actions,header');
  if(header&&header.getClientRects().length){header.appendChild(a);}else{a.className='bleja-home-floating';document.body.appendChild(a);}
 }

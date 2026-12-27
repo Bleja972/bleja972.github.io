@@ -37,7 +37,7 @@ dialog{position:fixed;margin:auto;inset:0;border:2px solid #765529;border-radius
 dialog::backdrop{background:#070b13a6}
 h2{font-size:21px;margin:4px 42px 10px 0}p{font-size:15px;margin:0 0 16px;font-weight:500;overflow-wrap:anywhere}
 #close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;color:#fff4d2;background:#442718;font-size:23px}
-a{display:block;padding:13px;border-radius:9px;color:white;background:#15413c;text-decoration:none;margin-top:8px;overflow-wrap:anywhere;text-align:center}
+a{display:block;padding:13px;border-radius:9px;color:white;background:linear-gradient(155deg,#342816,#100c07);border:1px solid #bd9557;text-decoration:none;margin-top:8px;overflow-wrap:anywhere;text-align:center}
 a:hover{background:#7d3617}
 </style><button id="tab" aria-haspopup="dialog" aria-controls="panel"><svg aria-hidden="true" viewBox="0 0 20 22"><path d="M3 1h9l5 5v15H3z M12 1v6h5 M6 11h8 M6 15h6"/></svg>PDF</button><dialog id="panel" aria-labelledby="heading"><button id="close">×</button><h2 id="heading"></h2><p></p></dialog>`;
 const tab=root.getElementById('tab'),panel=root.getElementById('panel'),dismiss=root.getElementById('close');

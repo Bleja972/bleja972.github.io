@@ -46,3 +46,5 @@ body :focus-visible{outline:3px solid #ffdc8d;outline-offset:3px}
 }
 @media(max-width:900px){body .featured-grid{grid-template-columns:1fr}body>nav{display:flex;flex-wrap:wrap;gap:6px}body>nav :is(a,strong){padding:.55em;font-size:.86em}.studio{background-position:62% center}.studio p{font-size:.92em}.studio h1{font-size:clamp(32px,7vw,50px)}}
 }
+
+@media screen{html body:not(#cine):not(#catalogue) :is(.capture-button,.capture-link){background-color:#100d08!important;border-color:#96703c!important;box-shadow:none!important;color:#ffe5af!important}}

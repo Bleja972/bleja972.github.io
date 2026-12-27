@@ -84,3 +84,24 @@ body[data-cine-fr] :is(.language-flags-top a,.language-flags-top svg){max-height
 body[data-cine-fr] .print-hero-image {background:#100d08!important;color:#fff4df!important}
 body[data-cine-fr] :is(.resource h3,.panel h2,.tile,.game h3){line-height:1.35}
 @media(max-width:740px){body[data-cine-fr] .topnav{gap:4px}body[data-cine-fr] .header .head-inner{justify-content:space-between}body[data-cine-fr] .print-hero{gap:16px;padding:20px}body[data-cine-fr] .print-library .content-page{padding-inline:14px}}
+
+/* Commandes noir et or • écran uniquement */
+@media screen{
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.blog-language-flags a,.collection,.favorite-top,.side-subject,main .buttons a,main .button,main a.play,main .game-fav,main a.pdf,main .parcours-play,main .print):not([hidden]){
+ background:linear-gradient(155deg,#2c2114,#151009 53%,#0c0906) padding-box,linear-gradient(120deg,#765126,#eac383 27%,#765126 56%,#513818 76%,#c19451) border-box!important;
+ color:#ffe5af!important;border:1px solid transparent!important;border-radius:11px!important;
+ box-shadow:inset 0 1px #ffefbf28,0 3px 7px #0005!important;text-shadow:none!important;
+ text-decoration:none!important;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;
+}
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.blog-language-flags a,.collection,.favorite-top,.side-subject,main .buttons a,main .button,main a.play,main .game-fav,main a.pdf,main .parcours-play,main .print):not([hidden]):is([aria-current=page],[aria-pressed=true],.active,.selected,.is-active,.guide-play,.control-primary,.play:not(.pdf),.primary){
+ background:linear-gradient(112deg,#bb823c,#ffe4a0 33%,#fff1c8 48%,#edbb68 80%,#ca9143) padding-box,linear-gradient(120deg,#765126,#eac383,#765126) border-box!important;color:#221404!important
+}
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.blog-language-flags a,.collection,.favorite-top,.side-subject,main .buttons a,main .button,main a.play,main .game-fav,main a.pdf,main .parcours-play,main .print):not([hidden]):focus-visible{outline:3px solid #ffdc92!important;outline-offset:3px}
+@media(hover:hover){html body:not(#cine):not(#catalogue):not(#print-page) :is(.blog-language-flags a,.collection,.favorite-top,.side-subject,main .buttons a,main .button,main a.play,main .game-fav,main a.pdf,main .parcours-play,main .print):not([hidden]):not(:disabled):hover{filter:brightness(1.18);border-color:#ffdc92!important}}
+@media(prefers-reduced-motion:no-preference){html body:not(#cine):not(#catalogue):not(#print-page) :is(.blog-language-flags a,.collection,.favorite-top,.side-subject,main .buttons a,main .button,main a.play,main .game-fav,main a.pdf,main .parcours-play,main .print):not([hidden]){transition:filter .2s,border-color .2s}}
+}
+
+@media screen{html body:not(#cine):not(#catalogue) :is(.capture-button,.capture-link){background-color:#100d08!important;border-color:#96703c!important;box-shadow:none!important;color:#ffe5af!important}}
+
+/* Drapeaux */
+@media screen{html body #blog-language-flags a{box-shadow:0 2px 6px #0005!important}html body #blog-language-flags a:focus-visible{outline-color:#ffda90!important}html body a.hero-game{border-color:#b08a54!important;box-shadow:none!important;background-color:#100d08!important}}

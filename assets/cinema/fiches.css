@@ -52,3 +52,21 @@ body.cinema-guide #contenu .guide-original,body.cinema-guide.guide-wrap .guide-o
 .cinema-guide.guide-wrap>a:not(.guide-original){display:inline-block;margin:3px;padding:.3em .65em;background:#1a130a!important;color:#ffe2ae!important;border:1px solid #73562f;border-radius:8px}
 .cinema-guide .guide-picture figure img{max-height:58vh;object-fit:contain}
 }
+
+/* Commandes noir et or • écran uniquement */
+@media screen{
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.guide-play,.guide-close,.guide-pdf,.game-fav,.play,a.pdf,a.btn,a.button,a.action,.actions a,.buttons a,.card-extra,.number-line-generator-link,a[class$="-print-pdf"],a.dict-p2-file,a[href*=".pdf"]:not(:has(img)),.detail-buttons a,.favorite-top,.skip,nav a:not(.brand,.guide-home):not(:has(img)),.real-pdf-preview a):not([hidden]){
+ background:linear-gradient(155deg,#2c2114,#151009 53%,#0c0906) padding-box,linear-gradient(120deg,#765126,#eac383 27%,#765126 56%,#513818 76%,#c19451) border-box!important;
+ color:#ffe5af!important;border:1px solid transparent!important;border-radius:11px!important;
+ box-shadow:inset 0 1px #ffefbf28,0 3px 7px #0005!important;text-shadow:none!important;
+ text-decoration:none!important;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;
+}
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.guide-play,.guide-close,.guide-pdf,.game-fav,.play,a.pdf,a.btn,a.button,a.action,.actions a,.buttons a,.card-extra,.number-line-generator-link,a[class$="-print-pdf"],a.dict-p2-file,a[href*=".pdf"]:not(:has(img)),.detail-buttons a,.favorite-top,.skip,nav a:not(.brand,.guide-home):not(:has(img)),.real-pdf-preview a):not([hidden]):is([aria-current=page],[aria-pressed=true],.active,.selected,.is-active,.guide-play,.control-primary,.play:not(.pdf),.primary){
+ background:linear-gradient(112deg,#bb823c,#ffe4a0 33%,#fff1c8 48%,#edbb68 80%,#ca9143) padding-box,linear-gradient(120deg,#765126,#eac383,#765126) border-box!important;color:#221404!important
+}
+html body:not(#cine):not(#catalogue):not(#print-page) :is(.guide-play,.guide-close,.guide-pdf,.game-fav,.play,a.pdf,a.btn,a.button,a.action,.actions a,.buttons a,.card-extra,.number-line-generator-link,a[class$="-print-pdf"],a.dict-p2-file,a[href*=".pdf"]:not(:has(img)),.detail-buttons a,.favorite-top,.skip,nav a:not(.brand,.guide-home):not(:has(img)),.real-pdf-preview a):not([hidden]):focus-visible{outline:3px solid #ffdc92!important;outline-offset:3px}
+@media(hover:hover){html body:not(#cine):not(#catalogue):not(#print-page) :is(.guide-play,.guide-close,.guide-pdf,.game-fav,.play,a.pdf,a.btn,a.button,a.action,.actions a,.buttons a,.card-extra,.number-line-generator-link,a[class$="-print-pdf"],a.dict-p2-file,a[href*=".pdf"]:not(:has(img)),.detail-buttons a,.favorite-top,.skip,nav a:not(.brand,.guide-home):not(:has(img)),.real-pdf-preview a):not([hidden]):not(:disabled):hover{filter:brightness(1.18);border-color:#ffdc92!important}}
+@media(prefers-reduced-motion:no-preference){html body:not(#cine):not(#catalogue):not(#print-page) :is(.guide-play,.guide-close,.guide-pdf,.game-fav,.play,a.pdf,a.btn,a.button,a.action,.actions a,.buttons a,.card-extra,.number-line-generator-link,a[class$="-print-pdf"],a.dict-p2-file,a[href*=".pdf"]:not(:has(img)),.detail-buttons a,.favorite-top,.skip,nav a:not(.brand,.guide-home):not(:has(img)),.real-pdf-preview a):not([hidden]){transition:filter .2s,border-color .2s}}
+}
+
+@media screen{html body:not(#cine):not(#catalogue) :is(.capture-button,.capture-link){background-color:#100d08!important;border-color:#96703c!important;box-shadow:none!important;color:#ffe5af!important}}
