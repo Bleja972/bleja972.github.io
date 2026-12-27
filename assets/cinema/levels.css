@@ -72,3 +72,25 @@ body.repertoire main a:is(.domain-tile,.conjugaison-button):focus-visible{outlin
 @media(max-width:480px){body.repertoire main a.domain-tile{padding:10px;font-size:14px}}
 @media(max-width:360px){body.repertoire main .domain-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body.repertoire main a:is(.domain-tile,.conjugaison-button):hover{transform:none;transition:none}}
+/* Découpe dorée et reflets vectoriels, du mobile à l’UHD */
+body.repertoire main a:is(.domain-tile,.conjugaison-button){
+ position:relative;isolation:isolate;overflow:hidden;
+ box-shadow:inset 0 1px 0 #fff1bd40,inset 0 -3px 7px #0008,0 5px 13px #0008!important
+}
+body.repertoire main a:is(.domain-tile,.conjugaison-button)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 52% 3px at 30% 0%,#ffedb9aa,transparent),linear-gradient(116deg,transparent 35%,#fff2bf19 49%,transparent 63%) 110% 0/300% 100% no-repeat
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body.repertoire main a:is(.domain-tile,.conjugaison-button):hover::before{background-position:0 0,-10% 0;transition:background-position .8s ease}
+}
+@media(min-width:1600px){
+ body.repertoire main.wrap:has(#ce1-domain-menu){width:min(78vw,2880px)}
+ body.repertoire main:has(#ce1-domain-menu) :is(.count,.conjugaison-button,#ce1-domain-menu a.domain-tile){font-size:clamp(16px,.83vw,30px)!important}
+ body.repertoire main:has(#ce1-domain-menu) .conjugaison-button{padding:.68em 1.2em;border-radius:.68em!important}
+ body.repertoire main #ce1-domain-menu{padding:1.6vw;border-radius:1vw}
+ body.repertoire main #ce1-domain-menu h3{font-size:clamp(20px,1vw,38px)}
+ body.repertoire main #ce1-domain-menu .domain-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.85vw}
+ body.repertoire main #ce1-domain-menu a.domain-tile{min-height:5.7em;padding:1em;gap:.45em;border-radius:.68em!important}
+ body.repertoire main #ce1-domain-menu a.domain-tile span{font-size:.85em}
+}
