@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>伽利略与六次日食 · 一至五年级</title><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#321908 url(/jeux/galilee-six-eclipses/florence.webp) 22% center/cover fixed;color:#fff4d7;font:17px/1.35 system-ui;min-height:100svh}
+header,nav,.bar,footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between;padding:12px 3%;background:linear-gradient(#130b05e6,transparent)}
+button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit;background:linear-gradient(#442615,#20140d);border:1px solid #b78a54;border-radius:12px;padding:10px 14px;box-shadow:0 3px 7px #160a0455}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid white}
+.active,#check,.gold{background:linear-gradient(#fff0b0,#e4a344);color:#28180b;font-weight:700}
+main{width:min(96vw,1600px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:3vw;margin:1vh auto 0}article,section,dialog{background:linear-gradient(125deg,#2b170cf5,#130d08f2);border:1px solid #dfb46b;box-shadow:inset 0 0 0 5px #261409,inset 0 0 0 6px #b58b5149,0 12px 36px #16080280;border-radius:24px;padding:clamp(17px,2vw,32px)}
+article{width:min(100%,520px);justify-self:end;margin-bottom:1vh}h1{font:italic bold clamp(42px,5vw,86px)/1 Georgia;margin:0;color:#ffdc91}h2{font:italic bold 28px Georgia;color:#ffdb91;margin:10px 0}small{font-size:13px;font-weight:bold;letter-spacing:2px;color:#edc894}p{margin:12px 0}#instructions{color:#ecd7bd;font-size:16px}
+section{text-align:center;width:clamp(490px,48vw,845px);padding:17px;backdrop-filter:blur(7px)}
+nav{margin:0 0 10px}nav button{padding:7px 12px;font-size:16px}nav span{color:#ffd994;font-weight:bold}
+.board{width:min(100%,53vh,39vw);margin:12px auto;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px;border:5px ridge #e2a95b;border-radius:14px;background:#41200c;box-shadow:0 6px 15px #0009}
+.quad,.piece{position:relative;display:grid;aspect-ratio:1;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:0;border:0;border-radius:3px;background:repeating-linear-gradient(86deg,#fff1,transparent 4px,#a55c2214 8px),linear-gradient(135deg,#ffe4aa,#d59a53);box-shadow:inset 0 0 8px #723d15}
+.dot{align-self:center;justify-self:center;display:grid;place-items:center;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 32% 14%,#fff,transparent 21%),radial-gradient(circle at 56% 65%,var(--c),#0007 60%,#fff9 78%),var(--c);box-shadow:inset 0 0 0 1px #fff6,0 3px 5px #0007;color:white;text-shadow:0 1px 3px #000;font-weight:bold;font-size:clamp(12px,1.3vw,24px)}
+.R{--c:#ff2934}.N{--c:#232227}.J{--c:#ffda00;color:#241503;text-shadow:none}.B{--c:#196aff}
+.cover{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(1px 3px 2px #23140299);animation:down .21s ease-out}
+.cell{position:absolute;width:33.34%;height:33.34%;background:repeating-linear-gradient(14deg,#fff1,transparent 2px 6px),linear-gradient(135deg,#469f61,#257043);box-shadow:inset 0 0 1px #245433}
+.cover>b{position:absolute;display:grid;place-items:center;color:#ffedb7;font:bold clamp(14px,1.5vw,26px) Georgia;inset:0;text-shadow:0 1px 4px #000}
+#tray{display:flex;justify-content:center;gap:12px;margin:14px auto}.piece{width:min(19%,11vh);background:#130d08;box-shadow:0 0 0 1px #866a45;border-radius:0}
+.piece:disabled{opacity:.36}.selected{outline:3px solid #ffdb66;outline-offset:3px;box-shadow:0 0 22px #ffbd34aa}
+#msg{min-height:1.5em;color:#ffdfa3;font-weight:bold}#target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(20px,1.65vw,31px);font-weight:bold;margin:13px 0}#target .dot{width:32px;font-size:15px}
+footer{padding:15px;text-shadow:0 1px 5px black;font-size:13px;background:linear-gradient(transparent,#130701a8)}
+dialog{color:inherit;text-align:center;width:min(95vw,680px)}dialog::backdrop{background:#100908b9;backdrop-filter:blur(4px)}dialog .board{width:min(95%,52vh)}#paper{display:none}
+@keyframes down{from{transform:translateY(-8px);opacity:.2}}
+@media(max-width:900px){main{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12vh}section,article{width:min(100%,610px);margin:0;padding:16px}header{gap:4px;padding:8px;justify-content:center}button,nav button{font-size:14px;padding:9px 10px}h1{font-size:35px}article p,#instructions{font-size:15px;margin:6px 0}.board{width:min(96%,51vh)}nav{gap:5px}#target{margin:6px 0}nav span{font-size:13px}.piece{width:19%}body{background-position:22% top}}
+@media(max-height:760px) and (min-width:901px){.board{width:min(42vh,38vw)}section{padding:12px}#tray{margin:10px}.piece{width:9vh}button{padding:8px 11px}article{padding:19px}#msg{font-size:15px}}
+@page{size:A4;margin:15mm}
+@media print{body{background:white;color:black;font:13pt Arial}body>*:not(#paper){display:none!important}#paper{display:block}.page{break-after:page}.page:last-child{break-after:auto}.board{display:grid;width:156mm;gap:0;border:0;padding:0;box-shadow:none;background:white;margin:14mm auto}.quad,.cut{width:78mm;height:78mm;outline:1px dashed black;background:white;box-shadow:none}.dot{background:var(--c);print-color-adjust:exact;color:#fff;font-size:17pt}.J{color:#111}.cut{display:grid;grid-template-columns:repeat(3,26mm);grid-template-rows:repeat(3,26mm)}.keep{background:#9cdba6;print-color-adjust:exact;border:1px solid #446646;display:grid;place-items:center}.cutgrid{display:grid;grid-template-columns:78mm 78mm;gap:8mm;margin:12mm auto;width:164mm}}
+
+@media screen{
+.board{background:linear-gradient(125deg,#2c1007a8,#66311599,#220c04b8),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;padding:clamp(10px,1vw,20px);gap:7px;border:3px solid #c79147;border-radius:20px;box-shadow:0 2px 0 #f7d486,0 6px 0 #522708,0 9px 0 #251005,0 17px 20px #000b,inset 0 2px 3px #fff7,inset 0 -3px 4px #160702;isolation:isolate}
+.quad{background:#c38950 url(/jeux/galilee-six-eclipses/noyer.webp) center/100% 100%;box-shadow:0 0 0 2px #351609,inset 0 0 13px #532605a6;border-radius:5px}
+.quad:nth-child(even){background-position:30% 70%;background-size:120%}
+.dot{width:77%;position:relative;background:none;box-shadow:none;isolation:isolate}
+.dot:before,.dot:after{position:absolute;content:"";inset:0;border-radius:50%}
+.dot:before{inset:-6%;background:linear-gradient(140deg,#1d0d04 18%,#75401e 68%,#ffda8b);box-shadow:0 1px 2px #ffe4a8,inset 1px 2px 3px #220c05}
+.B{--ball:url(/jeux/galilee-six-eclipses/boisB.webp)}.J{--ball:url(/jeux/galilee-six-eclipses/boisJ.webp)}.R{--ball:url(/jeux/galilee-six-eclipses/boisR.webp)}.N{--ball:url(/jeux/galilee-six-eclipses/boisN.webp)}
+.dot:after{background:var(--ball) center/contain no-repeat;filter:drop-shadow(2px 4px 2px #180500bc);transform:translate(-1%,-3%)}
+#target .dot:before{background:#c49647}
+.cover{background-size:100% 100%;background-repeat:no-repeat;transform:rotate(var(--angle));filter:drop-shadow(0 2px 0 #143521) drop-shadow(1px 4px 3px #180903ad);animation:none}
+.selected{outline:2px solid #ffd678;outline-offset:2px;box-shadow:0 0 13px #f7a425aa;z-index:2}
+.piece{border-radius:8px;box-shadow:inset 0 3px 9px #000,0 1px 0 #ae7f42;background:#170b05}
+.piece .cover{inset:6%}
+.piece:after{content:attr(data-name);position:absolute;bottom:-8px;right:-5px;color:#3e1a02;background:linear-gradient(#fff0ad,#d29433);font:bold 12px Georgia;padding:2px 5px;border-radius:4px;box-shadow:0 1px 3px #000}
+#tray{margin:17px auto 21px}
+#rotate,.bar button[aria-label^="Tourner"]{color:#ffdc91;font-weight:bold}
+@media(max-width:500px){section .bar{gap:4px}section button:not(.quad,.piece){font-size:13px;padding:8px 7px}}
+}
+@media print{.dot{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen{
+body{background-position:22% center}
+article,section,dialog{background:linear-gradient(125deg,#211509f5,#100b08f2);border-color:#ceaa69}
+.astro,#sky{display:flex;align-items:center;gap:7px}.astro{justify-content:space-between;margin-bottom:10px}
+#sky span{width:17px;height:17px;display:block;border-radius:50%;border:1px solid #eabb78;background:#170f09}
+#sky .now{box-shadow:inset 5px -2px #ffd783,0 0 8px #fbc16888}
+#sky .done{background:radial-gradient(circle at 30% 25%,#fff5ce,#e8b960 65%,#8c5518);box-shadow:0 0 9px #fbc16888}
+h1{font-size:clamp(46px,4.7vw,78px);font-weight:500;line-height:1;letter-spacing:-.03em}
+h1 span{display:block;font-size:.67em;letter-spacing:0}
+#target{margin:8px 0}
+#instructions{font-size:15px}
+article{justify-self:start;margin-left:2vw;max-width:95%}
+@media(max-width:900px){main{margin-top:27vh}body{background-position:19% top}article{margin:0}h1{font-size:38px}h1 span{display:inline}#sky span{height:13px;width:13px}#sky{gap:4px}small{font-size:11px}}
+@media(min-width:901px) and (max-height:795px){article{padding:18px}h1{font-size:44px}article p{margin:7px 0}main{margin-top:0}}
+}.series{display:block;width:94%;margin:12px auto}#modal button{margin-bottom:8px}#modal nav button{margin:0}
+@media(max-width:550px){header .bar{gap:4px}header .bar button{font-size:12px;padding:8px 6px}nav button{padding:7px 8px}}
+@media screen{
+.picker{display:flex;align-items:center;gap:9px;color:#ffe1a3;background:#1f110be8;padding:4px 5px 4px 13px;border:1px solid #c39354;border-radius:12px;font-weight:600;font-size:15px}
+#mission{background:#ffdfa0;color:#2a1708;font:600 16px system-ui;border:0;border-radius:8px;padding:8px;max-width:min(36vw,385px);cursor:pointer}
+#mission:focus-visible{outline:3px solid white}
+#story{font:16px/1.43 system-ui;border-block:1px solid #dcb77166;padding:10px 0;color:#fff4df}
+#story strong{color:#ffda90;display:block;margin-bottom:3px}
+@media(min-width:901px) and (max-height:820px){#story{font-size:15px;padding:6px 0}#story strong{display:inline}article{padding:16px}article button{font-size:15px}}
+@media(max-width:900px){header .bar{display:contents}.picker{width:100%;order:2;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px}#mission{max-width:100%;width:100%}#story{font-size:15px}main{margin-top:13vh}}
+}@media screen{
+article,section,dialog{background:linear-gradient(115deg,#1008029e,#100805bb),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#ad844d;box-shadow:inset 0 0 0 4px #261308,inset 0 0 0 5px #ad8149,inset 0 0 28px 5px #130a03c9,0 13px 32px #0009}
+article,dialog{background-position:20% 65%;background-image:linear-gradient(#130904b5,#130904ce),url(/jeux/galilee-six-eclipses/noyer.webp)}
+.board{background:linear-gradient(#6f311333,#1e0e0633),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#be9152;box-shadow:0 2px #e0b978,0 5px #532c15,0 8px #2c1309,0 14px 18px #090300b5,inset 0 0 0 3px #44200d,inset 0 0 0 4px #cfaa68,inset 0 0 13px #160903}
+.board .quad{background:linear-gradient(#a2531c24,#e9914226),url(/jeux/galilee-six-eclipses/noyer.webp) 0 0/201% 201%;box-shadow:0 0 0 2px #1e0c04,0 2px 1px 2px #c99864,inset 0 0 10px 1px #150601aa}
+.board .quad:nth-child(2){background-position:100% 0}
+.board .quad:nth-child(3){background-position:0 100%}
+.board .quad:nth-child(4){background-position:100% 100%}
+.cover{filter:drop-shadow(0 1px 0 #97511f) drop-shadow(0 2px 0 #613212) drop-shadow(1px 4px 3px #100500bd)}
+.piece{background:linear-gradient(#1107029c,#0c0501ab),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;box-shadow:inset 0 3px 8px #100600,0 1px 0 #ad7a47}
+.piece:after{background:#dcb677;color:#321807}
+.board .selected{outline-color:#ffdc91}
+.dot:before{background:linear-gradient(145deg,#170803 24%,#542b16 58%,#b07a44);box-shadow:0 1px 1px #c48b51,inset 1px 2px 4px #0e0502}
+}
+</style>
+<header><button onclick="menu()" style="color:white">⌂ 首页</button><div class="bar"><label class="picker">选择挑战 <select id="mission" onchange="jump(Number(this.value))"></select></label><button onclick="window.print()">打印</button><button id="sound" onclick="sound()">声音 ✓</button><button aria-label="全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶</button></div></header>
+<main><article><div class="astro"><small id="chapter"></small><div id="sky"></div></div><h1 id="title"></h1><p id="story"><strong>伽利略是谁？</strong> 400多年前，伽利略在意大利用望远镜观察天空。他看到了月球上的山！他还发现了四颗绕木星转的卫星。</p><p>帮伽利略遮住星星，只露出</p><div id="target"></div><p id="instructions">选一块遮板，点击棋盘上的一个区域放下。再点一次或用箭头旋转，也可以拖动遮板。</p><div class="bar"><button onclick="hint()">提示</button><button onclick="solve()">答案</button><button onclick="reset()">重置</button></div></article>
+<section><nav></nav><div id="msg" role="status"></div><div class="board" id="board"></div><div id="tray"></div><div class="bar"><button aria-label="向左转" onclick="turn(-1)">↺ 90°</button><button aria-label="向右转" id="rotate" onclick="turn()">↻ 90°</button><button id="remove" onclick="removePiece()">取回</button><button id="check" onclick="check()">检查</button></div></section></main>
+<footer>第17和19题 · IREM de Lyon, « 50 défis mathématiques » · 原始创意来自 SmartGames</footer>
+<dialog id="modal"><h2 id="heading"></h2><div id="content"></div><button class="gold" onclick="modal.close()">返回游戏</button></dialog><div id="paper"></div>
+<script>
+let $=q=>document.querySelector(q),boards=[['NRNB..NRN','.NN.NB..R','NNB.RNBNN','NBR.NNR.N'],['NRNN..NRJ','.JN.NN..R','JNN.RJNNN','JNR.NNR.J']],holes=[[1,4],[2,7],[3,5],[0,1,8]],targets=['BBBBB','RRRRR','RRRRR','JJJJ','JRRRRRR','JRR'],answers=['03133321','21320310','21320310','01122032','21110133','01322010'],names='ABCD',colors={B:'bleu',J:'jaune',R:'rouge',N:'noir'},states=targets.map(fresh)
+const more=[[["N.NN.J..N", ".NBNB..NN", ".NBBNNNN.", "NNRRBN..N"], "BBB", "23311102"], [["JBRR.NNB.", "RRNNRNN..", "NRNRNBNN.", "NRNRR.NNN"], "RRRR", "03321122"], [["..NNNRRRJ", "NBNNJ.NNN", "NJ.JBRNJN", ".N.JNRJJN"], "JJJJJ", "30012110"], [[".JBNB.NNR", "..RNNNJ.N", "N.BBB.BNB", "R.NNNJBNN"], "BBBBB", "01213312"], [[".NNJ.BNRR", "RRJ...NNN", ".JNRBNJRR", "N.JN.NNRN"], "RRRRRR", "32001123"], [["NRNR.NR.N", ".BJJ..NNJ", "JRJJNJNNJ", "J.BNBBRRJ"], "JJJJJJ", "02112030"], [[".NNNNNBB.", "NJNNB.NRJ", "NRBRNRJNB", ".NNNB.NN."], "BBRR", "32012213"], [["JJBRJ.NNB", "BN.NBNNJJ", ".JNNNNN..", "N..NNJNRN"], "JJJRR", "03103021"], [[".NNBB.JNN", ".NJBNRJNJ", ".JB.NNBNJ", "N.JJ.NRJN"], "BBBBJ", "22113300"], [[".J.NNNNRN", "NJNRN.NRN", ".RNNNNBBJ", "JNRR..NNB"], "JJRRRR", "10213003"], [["NN.RNNNNR", "NNR.BNBNJ", "RRNNNJNBN", "RB.BRJ.NR"], "BBBRRR", "11032333"], [["BNNBJNNNJ", "J.N.NJNNJ", "RBNBJRBNR", "N.BNJJNJJ"], "BJJJJRR", "03301321"], [["NNB.N.NRB", "RN..NN.NB", "NJN..JNN.", "NJJBR.BNN"], "BJR", "11332201"], [["NRRN..NB.", "JBNNRNBN.", "N.NRNNJ.N", "NNRNJNNRN"], "BBJRR", "02302110"], [["BR.N.NJNN", "N.NN.NBJB", "BNRJ.NJNN", "JN..NNNBN"], "BJJJRR", "00213310"], [["N.NJBNB.N", "NBJ..N.NN", "RNJRRNNN.", "RJB.NNNBN"], "BBJJRR", "12330321"], [["NNNBNBNJR", "..JNNBNJN", "JRNJ.JR.R", "NNNBJ.NNR"], "BBBJJRR", "22133001"], [["NNNJNBJRN", "NJN.R.RBN", "BNRNNNN.J", "BRRNBNRNN"], "BBJJJRRR", "22003212"]]
+const packs=[{boards,targets,answers,states,last:0},...[0,1,2].map(n=>{let rows=more.slice(n*6,n*6+6);return {boards:rows.map(x=>x[0]),targets:rows.map(x=>x[1]),answers:rows.map(x=>x[2]),states:rows.map(fresh),last:0}})]
+let pack=0
+const titles=['原题','一种颜色','两种颜色','三种颜色']
+function indexOfBoard(i){return pack?i:Number(i>=2)}
+function selectSet(){
+ popup('选择系列','<p>每组有六关。</p>'+packs.map((x,j)=>'<button class="series '+(j===pack?'active':'')+'" onclick="switchSet('+j+')">'+titles[j]+' · '+x.states.filter(y=>y.won).length+' / 6</button>').join(''))
+}
+function jump(n){switchSet(Math.floor(n/6),n%6)}
+function updatePicker(){
+ const select=$('#mission')
+ const stamp=packs.flatMap(g=>g.states.map(x=>+x.won)).join('')
+ if(select.dataset.stamp!==stamp){
+ select.innerHTML=packs.map((g,j)=>'<optgroup label="'+(j?'新棋盘 · '+titles[j]:'六道原题')+'">'+g.targets.map((t,i)=>'<option value="'+(6*j+i)+'">'+(g.states[i].won?'✓ ':'')+'挑战 '+(6*j+i+1)+' · '+goal(t)+'</option>').join('')+'</optgroup>').join('')
+ select.dataset.stamp=stamp
+ }
+ select.value=String(pack*6+k)
+}
+function switchSet(j,idx){
+ packs[pack].last=k;pack=j;({boards,targets,answers,states}=packs[j]);go(idx??packs[j].last);printPack()
+}
+function again(){states=packs[pack].states=targets.map(fresh);go(0)}
+function fresh(){return {slots:[null,null,null,null],rot:[0,0,0,0],sel:0,won:false}}
+document.addEventListener('dragend',()=>drag=null);let k=0,s=states[0],muted=false,drag=null,valid=false
+function fx(i){if(!muted){let a=new Audio('/jeux/galilee-six-eclipses/f'+i+'.wav');a.volume=.55;a.play().catch(()=>{})}}
+function sound(){muted=!muted;$('#sound').textContent=muted?'静音':'声音 ✓';fx(2)}
+function openings(id,r){let h=holes[id];for(let j=0;j<r;j++)h=h.map(x=>3*(x%3)+2-Math.floor(x/3));return h}
+function cover(id,r){return '<div class="cover" data-cache="'+id+'" style="--angle:'+r*90+'deg;background-image:url(/jeux/galilee-six-eclipses/olivier'+id+'.webp)"></div>'}
+function dot(c){return c==='.'?'<span></span>':'<span class="dot '+c+'" role="img" aria-label="'+col[c]+'"></span>'}
+function board(b,state,play=false){return boards[b].map((str,i)=>{let id=state?.slots[i],tag=play?'button':'div';return '<'+tag+' class="quad '+(play&&id===state.sel?'selected':'')+'" '+(play?'aria-label="区域 '+(i+1)+(id==null?'':' · 遮板 '+names[id])+'" onclick="place('+i+')" ondragover="event.preventDefault()" ondrop="dropPiece(event,'+i+')" '+(id==null?'':'draggable="true" ondragstart="startDrag(event,'+id+')"'):'')+'>'+Array.from(str,dot).join('')+(id==null?'':cover(id,state.rot[id]))+'</'+tag+'>'}).join('')}
+const col={"B": "蓝", "R": "红", "J": "黄", "N": "黑"};function goal(t){return [...new Set(t)].map(c=>{let n=t.split(c).length-1;return n+'颗'+col[c]+'球'}).join('和')}
+function levels(){if(pack)return '<span>'+titles[pack]+'</span>'+states.map((x,i)=>'<button class="'+(k===i?'active':'')+'" onclick="go('+i+')">'+(x.won?'✓ ':'')+(i+1)+'</button>').join('')
+return targets.map((t,i)=>(i===0||i===2?'<span>棋盘 '+(i?2:1)+'</span>':'')+'<button class="'+(k===i?'active':'')+'" onclick="go('+i+')" aria-label="'+goal(t)+'">'+(states[i].won?'✓ ':'')+(i<2?i+1:i-1)+'</button>').join('')}
+function go(i){$('#modal').close();k=i;s=states[i];valid=false;draw()}
+function draw(message=''){
+ updatePicker()
+ $('#title').innerHTML='伽利略<span>与六次日食</span>'
+ $('#sky').innerHTML=states.map((x,j)=>'<span class="'+(x.won?'done':j===k?'now':'')+'" aria-hidden="true"></span>').join('')
+ $('#chapter').textContent='日食 '+(k+1)+' / 6  ·  一至五年级'
+ $('#target').innerHTML=goal(targets[k])+[...new Set(targets[k])].map(dot).join('')
+ $('nav').innerHTML=levels()
+ $('#board').innerHTML=board(indexOfBoard(k),s,true)
+ $('#board').querySelectorAll('.quad').forEach((q,i)=>{const v=s.slots[i];if(v!=null)q.querySelectorAll('.dot').forEach(d=>{if(!openings(v,s.rot[v]).includes([...q.children].indexOf(d)))d.setAttribute("aria-hidden","true")})})
+ $('#tray').innerHTML=holes.map((h,id)=>'<button class="piece '+(s.sel===id?'selected':'')+'" data-name="'+names[id]+'" aria-label="遮板 '+names[id]+'" onclick="choose('+id+')" draggable="true" ondragstart="startDrag(event,'+id+')" '+(s.slots.includes(id)?'disabled':'')+'>'+cover(id,s.rot[id])+'</button>').join('')
+ $('#msg').textContent=message||(!s.slots.includes(null)?'四块遮板已放好。':'遮板 '+names[s.sel]+' 已选中')
+ $('#remove').disabled=!s.slots.includes(s.sel)
+ $('#check').textContent=valid?(states.every(x=>x.won)?'成绩':'下一关 →'):'检查'
+}
+function startDrag(e,id){drag=id;e.dataTransfer.setData('text/plain',String(id))}
+function dropPiece(e,i){e.preventDefault();if(drag==null)return;let id=drag;drag=null;move(id,i)}
+function choose(i){s.sel=i;fx(2);draw()}
+function turn(dir=1){valid=false;s.rot[s.sel]=(s.rot[s.sel]+dir+4)%4;fx(1);draw('遮板 '+names[s.sel]+' 已旋转');let i=s.slots.indexOf(s.sel),el=$(i<0?'#tray .selected .cover':'#board .selected .cover');if(el?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let a=s.rot[s.sel]*90;el.animate([{transform:'rotate('+(a-dir*90)+'deg)'},{transform:'rotate('+(a-45*dir)+'deg) scale(1.055)'},{transform:'rotate('+a+'deg)'}],{duration:340,easing:'ease-in-out'})}}
+function move(id,i){let old=s.slots.indexOf(id);if(old!==-1)s.slots[old]=s.slots[i];s.slots[i]=id;s.sel=id;valid=false;fx(4);draw('遮板 '+names[id]+' 已放好')}
+function place(i){if(s.slots[i]!=null){s.sel=s.slots[i];turn()}else move(s.slots.includes(s.sel)?[0,1,2,3].find(v=>!s.slots.includes(v)):s.sel,i)}
+function removePiece(){let i=s.slots.indexOf(s.sel);if(i<0)return;s.slots[i]=null;valid=false;fx(2);draw()}
+function reset(){let won=s.won;s=states[k]=fresh();s.won=won;valid=false;draw()}
+function visible(b,x){return x.slots.flatMap((id,i)=>openings(id,x.rot[id]).map(j=>boards[b][i][j])).filter(c=>c!=='.').sort().join('')}
+function solution(i){let x=fresh();for(let j=0;j<4;j++){let id=+answers[i][2*j];x.slots[j]=id;x.rot[id]=+answers[i][2*j+1]}return x}
+function check(){
+ if(valid){if(states.every(x=>x.won))return popup('六关全部通过！','<p>六次日食都记入了伽利略的笔记本。真棒！</p><button onclick="again()">再玩一次</button> <button onclick="selectSet()">更换系列</button>');for(let j=1;j<=6;j++)if(!states[(k+j)%6].won)return go((k+j)%6)}
+ if(s.slots.includes(null))return draw('请先放好四块遮板。')
+ let v=visible(indexOfBoard(k),s);if(v!==targets[k])return draw(v?'你看到了'+goal(v)+'。再试一次。':'所有球都被遮住了。')
+ s.won=valid=true;fx(3);draw('真棒！'+states.filter(x=>x.won).length+(states.filter(x=>x.won).length===1?' / 6 关已完成。':' / 6 关已完成。'))
+}
+function popup(t,h){$('#heading').textContent=t;$('#content').innerHTML=h;if(!$('#modal').open)$('#modal').showModal()}
+function hint(){let x=solution(k),j=x.slots.findIndex((v,i)=>s.slots[i]!==v);draw(j<0?'检查遮板的方向，数一数每种颜色的球。':'试试遮板 '+names[x.slots[j]]+' '+['放在左上角','放在右上角','放在左下角','放在右下角'][j]+'.')}
+function solve(){popup('答案 · '+goal(targets[k]),'<div class="board">'+board(indexOfBoard(k),solution(k))+'</div>')}
+function menu(){popup('伽利略与六次日食','<p>请选择关卡。切换时会保留进度。</p><nav>'+levels()+'</nav><button onclick="selectSet()">全部系列</button>')}
+function printPack(){$('#paper').innerHTML=boards.map((b,i)=>'<div class="page"><h1 style="font:32px Georgia;color:black">伽利略与六次日食 · 棋盘 '+(i+1)+'</h1>'+(pack?[targets[i]]:targets.slice(i?2:0,i?6:2)).map((t,j)=>'<p>'+(j+1)+'. 只露出'+goal(t)+'.</p>').join('')+'<div class="board">'+board(i,null)+'</div>'+(pack?'新棋盘 · '+titles[pack]:'IREM de Lyon · 挑战 '+(i?19:17))+'</div>').join('')+'<div class="page"><h3>四块遮板 · 第17和19题</h3>沿轮廓剪下每块遮板。保留带字母的格子，剪去空白格。字母朝上，可以旋转，不能翻面。<div class="cutgrid">'+holes.map((h,j)=>'<div class="cut">'+Array.from({length:9},(_,i)=>h.includes(i)?'<div></div>':'<div class="keep">'+names[j]+'</div>').join('')+'</div>').join('')+'</div>IREM de Lyon · 50 défis mathématiques</div>'
+}
+printPack();draw()
+</script></html>

@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if(id==='galilee-six-eclipses' && href)return href;
   if(id==='gauss-defis-6-10-ce1' && href)return href;
   if(id==='gauss-cinq-secrets-ce1' && href)return href;
   if(href && ['volcano','abyss','pulse'].some(n=>href.startsWith('/jeux/'+n+'/'))) return href;
@@ -84,7 +85,7 @@ function activateCatalogue(source) {
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const staticCards = new Map(all('#catalog-grid [data-game]').map(card => [card.dataset.game, card]));
   const extraLinks = '.card-extra, .card-actions a:not(.play)';
-  const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
+  const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','codage'].includes(game.group)).map(game => {
     const card = staticCards.get(game.id);
     const extras = card ? all(extraLinks, card).map(link => {
       const copy = link.cloneNode(true);
