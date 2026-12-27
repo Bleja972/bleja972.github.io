@@ -50,3 +50,39 @@ body.repertoire #catalogue .card-actions :is(.pdf-menu,a.card-pdf){color:#ffe2a4
  body.repertoire .top-nav{display:flex;flex-wrap:wrap!important;max-width:100%;min-width:0;gap:4px;justify-content:center}
  body.repertoire .top-nav a{min-width:0;white-space:normal}
 }
+
+/* Parcours et ressources du catalogue */
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes){
+ --route-gold:linear-gradient(112deg,#bb823c,#ffe4a0 33%,#fff1c8 48%,#edbb68 80%,#ca9143);
+ --route-edge:linear-gradient(120deg,#765126,#eac383 27%,#765126 56%,#513818 76%,#c19451)
+}
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links{display:flex;flex-wrap:wrap;gap:12px}
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;
+ min-height:46px;max-width:100%;padding:11px 17px;
+ font:600 15px/1.35 system-ui,sans-serif;letter-spacing:.01em;
+ white-space:normal;text-decoration:none;text-shadow:none!important;
+ border:1px solid transparent!important;border-radius:10px;
+ background:linear-gradient(155deg,#2c2114,#151009 53%,#0c0906) padding-box,var(--route-edge) border-box!important;
+ color:#ffe2a6!important;box-shadow:inset 0 1px #ffefbf20,0 4px 12px #0007!important;
+ transition:transform .2s,filter .2s
+}
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control::before,
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control::after{content:none}
+body.repertoire #imprimer{border:1px solid #856333;border-radius:16px;background:linear-gradient(120deg,#22180e,#0d0a07 60%,#191107);box-shadow:inset 0 1px #ffefbf18}
+body.repertoire #imprimer .print-icon{background:#211608;color:#ffdd97;border-color:#96703c;box-shadow:none}
+body.repertoire #imprimer .print-links a.control.control-primary{background:var(--route-gold) padding-box,var(--route-edge) border-box!important;color:#221404!important;font-weight:750}
+body.repertoire #sites-recommandes .print-links{margin-top:14px}
+body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control:focus-visible{outline:3px solid #ffdc92;outline-offset:4px}
+@media(hover:hover){
+ body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control:hover{filter:brightness(1.23);border-color:#ffdc92!important;transform:translateY(-2px)}
+}
+@media(max-width:1100px){body.repertoire #imprimer{grid-template-columns:1fr}}
+@media(max-width:620px){
+ body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control{font-size:14px;padding:10px 6px}
+ body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ body.repertoire :is(#parcours,#imprimer,#sites-recommandes) .print-links a.control{transition:none;transform:none}
+}
