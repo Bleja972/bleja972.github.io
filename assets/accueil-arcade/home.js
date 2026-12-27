@@ -9,6 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
+  if(id==='pirates-caraibes-soustractions')return '/jeux/pirates-des-caraibes/';
   if(id==='galilee-six-eclipses' && href)return href;
   if(id==='gauss-defis-6-10-ce1' && href)return href;
   if(id==='gauss-cinq-secrets-ce1' && href)return href;
