@@ -84,7 +84,11 @@ article,dialog{background-position:20% 65%;background-image:linear-gradient(#130
 .board .selected{outline-color:#ffdc91}
 .dot:before{background:linear-gradient(145deg,#170803 24%,#542b16 58%,#b07a44);box-shadow:0 1px 1px #c48b51,inset 1px 2px 4px #0e0502}
 }
-</style>
+@media screen{
+.board .quad{background-color:#f1ce94;background-blend-mode:soft-light,soft-light;box-shadow:0 0 0 2px #321906,inset 0 0 10px #78401770,inset 0 2px 3px #fff1c5}
+.board .dot:before{background:linear-gradient(140deg,#693b19,#d4a774 50%,#fff5cf);box-shadow:0 1px 2px #fff2c4,inset 1px 2px 2px #57300b8a}
+.board .N:before{background:linear-gradient(135deg,#d0a469,#ffefc1);box-shadow:0 1px 2px #fff2cf,inset 1px 1px 3px #80502e}
+}</style>
 <header><button onclick="menu()" style="color:white">⌂ Home</button><div class="bar"><label class="picker">Choose a challenge <select id="mission" onchange="jump(Number(this.value))"></select></label><button onclick="window.print()">Print</button><button id="sound" onclick="sound()">Sound ✓</button><button aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶</button></div></header>
 <main><article><div class="astro"><small id="chapter"></small><div id="sky"></div></div><h1 id="title"></h1><p id="story"><strong>Who was Galileo?</strong> Over 400 years ago, Galileo watched the sky through a telescope in Italy. He saw mountains on the Moon! He also discovered four moons orbiting Jupiter.</p><p>Help Galileo hide the stars. Leave visible only</p><div id="target"></div><p id="instructions">Choose a piece and tap a quarter of the board to place it. Tap it again or use the arrows to turn it. You can also drag it.</p><div class="bar"><button onclick="hint()">Hint</button><button onclick="solve()">Solution</button><button onclick="reset()">Reset</button></div></article>
 <section><nav></nav><div id="msg" role="status"></div><div class="board" id="board"></div><div id="tray"></div><div class="bar"><button aria-label="Turn left" onclick="turn(-1)">↺ 90°</button><button aria-label="Turn right" id="rotate" onclick="turn()">↻ 90°</button><button id="remove" onclick="removePiece()">Remove</button><button id="check" onclick="check()">Check</button></div></section></main>
