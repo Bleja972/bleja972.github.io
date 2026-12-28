@@ -110,7 +110,21 @@ body{overflow-x:hidden}.measure .ruler{margin:4em auto 3.2em}
 #award p{color:#4f2410}
 @media(min-width:851px){.ruler .tick{width:7%}}
 @media(max-width:850px){.tick{width:8%}.stage{gap:.65em}.work p{font-size:1.04em}}
- .tick{width:var(--step)!important}.ruler:after{content:'';position:absolute;left:100%;top:-.35em;border-left:.65em solid #371608;border-block:.38em solid transparent;pointer-events:none}.tablet2{padding:.32em}.tablet2 i.brown{aspect-ratio:1}.measure .work p{margin-bottom:.2em}.measure .pad{max-width:16em}.measure .ruler{margin-block:3.3em 3em}.model .dessert{margin:auto}@media(max-width:850px){.measure .ruler{width:95%}.measure .tick{font-size:.77em}.work p{font-size:1.04em}} </style>
+ .tick{width:var(--step)!important}.ruler:after{content:'';position:absolute;left:100%;top:-.35em;border-left:.65em solid #371608;border-block:.38em solid transparent;pointer-events:none}.tablet2{padding:.32em}.tablet2 i.brown{aspect-ratio:1}.measure .work p{margin-bottom:.2em}.measure .pad{max-width:16em}.measure .ruler{margin-block:3.3em 3em}.model .dessert{margin:auto}@media(max-width:850px){.measure .ruler{width:95%}.measure .tick{font-size:.77em}.work p{font-size:1.04em}} .bands{font:bold clamp(16px,1.3vw,25px)/1 Georgia,serif;color:#fff4d7;padding-right:.5em;--offset:2.7em}
+.bands .scale{display:flex;justify-content:space-between;margin-left:var(--offset);height:1.05em;align-items:center}
+.bands .scale span{width:0;display:flex;justify-content:center;font:600 .8em system-ui}
+.band{display:grid;grid-template-columns:var(--offset) 1fr;align-items:center;margin-top:.32em}
+.band .track{height:1.45em;background:#f8e9d8;position:relative;box-shadow:0 2px 6px #100501;overflow:hidden;border-radius:3px}
+.band .level{height:100%;background:linear-gradient(#ffdf80,#e7941b);transform-origin:left;animation:growFraction 1.05s ease-out both}
+.band:last-child .level{background:linear-gradient(#ffb8a7,#de6651)}
+.band .track>*:not(.level){position:absolute;top:0;bottom:0;transform:translateX(-50%);width:1px;background:#49220dbb}
+.band .track .major{width:2px;background:#381600}
+.band .track b{width:3px;background:white;box-shadow:0 0 2px 1px #49220d;animation:showEnd .18s 1s both}
+@keyframes growFraction{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes showEnd{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){.panel:has(.bands) .art{width:min(100%,36vh)}.panel:has(.bands) .stage{gap:.35em}.panel:has(.bands) .work p{margin:.25em}.panel:has(.bands) .eq{margin:.15em}}
+@media(prefers-reduced-motion:reduce){.band .track .level,.band .track b{animation:none}}
+</style>
 <canvas id="air" aria-hidden="true"></canvas><header><nav><a target="_blank" href="https://bleja972.github.io/">⌂ Accueil</a><button onclick="menu()">← Vitrine</button><a href="/fiches/patisserie-fractions-cm2/#parcours-jeux" target="_blank" rel="noopener">Autres niveaux</a></nav><nav><a href="/pdf/patisserie-cm2-fr.pdf" target="_blank">Exercices et corrigé · PDF</a><button id=sound onclick="mute()">Son activé</button><button onclick="screenMode()">Plein écran</button></nav></header><main id=app></main>
 <script>
 const titlesCM=[]
@@ -216,9 +230,22 @@ function submitCM(){
 document.addEventListener('keydown',e=>{if(locked||!app.querySelector('input'))return;if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submitCM()}else if(field&&(/^\d$/.test(e.key)||e.key==='Backspace')){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}})
 function undo(){if(locked)return;let v=chosen.pop();if(v)app.querySelectorAll('.answer').forEach(el=>{if(el.dataset.picked===v)el.disabled=false});$('order').innerHTML=F(chosen.join(q.down?' > ':' < '))||'…'}
 function pick(j,b){if(locked)return;let v=q.opts[j];if(!q.order)return check(v);chosen.push(v);b.disabled=true;b.dataset.picked=v;$('order').innerHTML=F(chosen.join(q.down?' > ':' < '));if(chosen.length===q.opts.length)check(chosen.join(' | '))}
+function showBands(){
+ const pair=q.eq.split('?').map(s=>s.trim()), units=Math.ceil(Math.max(...pair.map(val)))
+ const ticks=Array.from({length:units+1},(_,n)=>'<span>'+n+'</span>').join('')
+ const rows=pair.map((text,j)=>{
+  const [a,b]=text.split('/').map(Number),end=100*a/(b*units)
+  let marks=''
+  for(let n=1;n<units*b;n++)marks+='<i class="'+(n%b?'minor':'major')+'" style="left:'+100*n/(units*b)+'%"></i>'
+  return '<div class="band"><div>'+F(text)+'</div><div class="track"><div class="level" style="width:'+end+'%"></div>'+marks+'<b style="left:'+end+'%"></b></div></div>'
+ }).join('')
+ const model=app.querySelector('.model')
+ if(!model.querySelector('.bands'))model.insertAdjacentHTML('beforeend','<div class="bands" role="img" aria-label="Deux bandes à la même échelle pour comparer '+pair.join(' et ')+'"><div class="scale">'+ticks+'</div>'+rows+'</div>')
+}
 function check(value){
  if(locked)return
  let fb=$('feedback'),sol=solution(q)
+ if(m===3)showBands()
  if(value!==q.expect&&!(m===99&&/^[1-9]\d*\/[1-9]\d*$/.test(value)&&val(value)===val(q.expect))){
  tries++;fx(11,.18);fb.innerHTML=tries>1?'Essaie avec　'+sol:(q.hint||partsHint[m])
  if(q.order){chosen=[];app.querySelectorAll('.answer').forEach(b=>b.disabled=false);$('order').textContent='…'}
@@ -227,7 +254,8 @@ function check(value){
  locked=true;if(!tries)correct++
  app.querySelectorAll('button,input').forEach(el=>el.disabled=true)
  fb.innerHTML=(tries?'Bien corrigé !　':'Bravo !　')+sol
- app.classList.add('ok');document.querySelector('.art')?.resume?.();fx([7,11,1,12,0,15,2,11,4,13][m]);sprinkle(12)
+ if(m===3)app.querySelector('.work .eq').innerHTML=F(q.eq.replace('?',q.expect))
+ app.classList.add('ok');document.querySelector('.art')?.resume?.();fx([7,11,1,12,0,15,2,11,4,13][m]);if(m!==3)sprinkle(12)
  $('next').innerHTML='<button class="gold" onclick="advance()">'+(i===4?'Voir mon résultat':'Commande suivante →')+'</button>';$('next').firstChild.focus({preventScroll:true})
 }
 
