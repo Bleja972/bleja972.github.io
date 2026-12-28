@@ -79,7 +79,7 @@ header nav{flex-wrap:wrap;justify-content:center}
 .bin:before{content:attr(data-top);top:calc(var(--divide)/2)}
 .bin.parted:after{content:attr(data-bottom);top:calc(50% + var(--divide)/2);color:#ffc479}
 @media(max-width:600px){.bin:before,.bin.parted:after{font-size:10px}.bin .gift:after{top:0;right:-3px}}
-</style></head>
+</style><style>#board{position:relative}#route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:18;filter:drop-shadow(0 1px 2px #4c2400) drop-shadow(0 0 4px #ffb620)}#dotted{transform-box:fill-box}.incoming.transported{position:absolute;translate:-50% -50%;filter:drop-shadow(0 0 8px #ffc14c)}.transported svg{width:88%;height:88%}</style></head>
 <body><main>
 <header><div><h1>Leonardo’s Machine</h1><div class="cap">Leonardo’s workshop　✧　Addition with regrouping · Grade 2</div></div>
 <nav><a id="leo-home" href="/en/" target="_top" title="Home" aria-label="Home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></svg><span>Home</span></a><button id="son">Sound on</button><button id="slow" aria-pressed="false">Slow motion</button><button id="full">Full screen</button></nav></header>
@@ -221,22 +221,56 @@ function paint(){
 async function regroup(){
  busy=true;paint()
  const machine=document.querySelector('.machine');machine.classList.add('running')
- const bin=$('bin'+i),rect=bin.getBoundingClientRect(),to=$('bin'+(i-1)).getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,dx=to.left+to.width/2-x
- const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:slow?2100:980
- const pieces=[...bin.children].slice(0,10);bin.removeAttribute('data-top')
- say('10 '+plural[i]+' = 1 '+names[i-1]+'. Write '+(total(i)%10)+' and carry 1.','good')
- let token=document.createElement('div')
- token.className='incoming minted';token.innerHTML=blocks[i-1]
- token.style.cssText='left:'+x+'px;top:'+y+'px;opacity:0'
- document.body.append(token)
+ const bin=$('bin'+i),target=$('bin'+(i-1)),pieces=[...bin.children].slice(0,10)
+ const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:slow?1950:940
+  say('10 '+plural[i]+' = 1 '+names[i-1]+'. Write '+(total(i)%10)+' and carry 1.','good')
+ const board=$('board'),base=board.getBoundingClientRect()
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.id='route';svg.setAttribute('aria-hidden','true')
+ const gift=document.createElement('button')
+ gift.disabled=true;gift.className='piece gift';gift.innerHTML=blocks[i-1];gift.style.visibility='hidden'
+ target.insertBefore(gift,target.children[n[i-1]]||null);arrange(target,i-1);target.dataset.top=n[i-1]
+ const r=pieces[0].getBoundingClientRect(),s=pieces[9].getBoundingClientRect(),dest=gift.getBoundingClientRect()
+ const left=r.left-base.left,top=r.top-base.top+1,w=s.right-r.left,h=s.bottom-r.top-2
+ const x=left+w/2,y=top+h/2,u=dest.left+dest.width/2-base.left,v=dest.top+dest.height/2-base.top
+ const curve='M'+x+' '+y+' Q'+(x+u)/2+' '+Math.max(3,Math.min(y,v)-h*.75)+' '+u+' '+v
+ const width=Math.max(2,Math.min(4,base.width/240))
+ svg.innerHTML='<rect id="bundle" x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="'+Math.min(22,w*.14)+'" pathLength="1" stroke="#ffde61" stroke-width="'+width+'" stroke-dasharray="1" fill="#ffd44218"/><path id="dotted" d="'+curve+'" fill="none" stroke="#fff1a8" stroke-linecap="round" stroke-width="'+width*1.35+'" stroke-dasharray="0.1 '+width*3.2+'"/><circle cx="'+u+'" cy="'+v+'" r="'+width*2.7+'" stroke="#ffdf72" stroke-width="2" fill="#5b2709"/>'
+ board.append(svg)
+ const line=svg.querySelector('path'),ring=svg.firstChild,dot=svg.lastChild
+ const token=document.createElement('div')
+ token.className='incoming transported';token.innerHTML=blocks[i-1]
+ token.style.cssText='left:'+x+'px;top:'+y+'px;width:'+dest.width+'px;height:'+dest.height+'px;opacity:0'
+ board.append(token)
  try{
+ if(ms){
+ line.style.opacity=dot.style.opacity=0
+ await ring.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:ms*.78,easing:'ease-in-out'}).finished
+ tap(.78)
+ const len=line.getTotalLength(),frames=[]
+ for(let j=0;j<=60;j++){
+   const t=j/60,z=line.getPointAtLength(len*t)
+   frames.push({transform:'translate('+(z.x-x)+'px,'+(z.y-y)+'px) scale('+(1+.35*Math.sin(t*Math.PI))+')',offset:t})
+ }
+ line.style.opacity=dot.style.opacity=1
+ dot.animate([{opacity:0},{opacity:1}],{duration:ms*.6})
+ await line.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],{duration:ms*.7,fill:'both'}).finished
  await Promise.all(pieces.map((p,j)=>{
- let r=p.getBoundingClientRect(),a=x-r.left-r.width/2,b=y-r.top-r.height/2
- return p.animate([{filter:'drop-shadow(0 0 7px gold)'},{transform:'translate('+a+'px,'+b+'px) scale(.5)',opacity:0}],{duration:ms*.52,delay:ms*.035*j,fill:'forwards',easing:'ease-in'}).finished}))
- pieces.forEach(p=>p.style.visibility='hidden');tap(.61)
- await token.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.15)',offset:.22},{opacity:1,transform:'translate('+dx*.52+'px,-46px)',offset:.6},{opacity:1,transform:'translate('+dx+'px,0) scale(.74)'}],{duration:ms,easing:'ease-in-out'}).finished
- await travel();carry[i-1]=1;n[i-1]++;tap(.9)
- }finally{machine.classList.remove('running');token.remove();busy=false}
+  let q=p.getBoundingClientRect()
+  return p.animate([{transform:'none',opacity:1},{transform:'translate('+(base.left+x-q.left-q.width/2)+'px,'+(base.top+y-q.top-q.height/2)+'px) scale(.18)',opacity:0}],{duration:ms*.56,delay:j*ms*.021,fill:'forwards',easing:'ease-in'}).finished
+ }))
+ pieces.forEach(p=>p.style.visibility='hidden')
+ bin.dataset.top=total(i)%10
+ tap(.61);ring.style.opacity=.32
+ token.style.opacity=1
+ await token.animate([{transform:'scale(.15)'},{transform:'scale(1)'}],{duration:ms*.25}).finished
+ await token.animate(frames,{duration:ms*1.35,easing:'ease-in-out',fill:'forwards'}).finished
+ }
+ token.remove();svg.remove()
+ gift.style.visibility='visible';target.dataset.top=n[i-1]+1
+ tap(.89)
+ await travel();carry[i-1]=1;n[i-1]++
+ }finally{machine.classList.remove('running');svg.remove();token.remove();busy=false}
 }
 function hint(){say(expr(i)+' = '+total(i)+' · '+words[4])}
 $('validate').onclick=async()=>{
