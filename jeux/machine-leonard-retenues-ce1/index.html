@@ -70,6 +70,15 @@ header nav{flex-wrap:wrap;justify-content:center}
 #voyage b{display:grid;place-items:center;position:absolute;inset:-.5em;width:1em;height:1em;color:#7a1b05;-webkit-text-stroke:1px #711609}
 #voyage b:last-child{color:#d92409;-webkit-text-stroke:.025em #ffdf82;text-shadow:0 0 9px #fff3a1}
 #op .held{background:#ffdf91;border-radius:6px}
+</style><style>.bin{position:relative;display:block;padding:0;isolation:isolate}
+.bin.parted{background:linear-gradient(to bottom,#ffcf7508 calc(var(--divide) - 1px),#cb914a calc(var(--divide) - 1px),#cb914a var(--divide),#a55b2133 var(--divide))}
+.bin .piece{position:absolute;display:grid;place-items:center}
+.bin .piece svg{width:88%;height:88%}
+.bin .piece.other svg{filter:sepia(.26) saturate(1.7) brightness(.92) drop-shadow(1px 3px 2px #000b)}
+.bin:before,.bin.parted:after{font:bold clamp(12px,1.3vw,23px) Georgia;position:absolute;left:1%;color:#ffe2a6;transform:translateY(-50%)}
+.bin:before{content:attr(data-top);top:calc(var(--divide)/2)}
+.bin.parted:after{content:attr(data-bottom);top:calc(50% + var(--divide)/2);color:#ffc479}
+@media(max-width:600px){.bin:before,.bin.parted:after{font-size:10px}.bin .gift:after{top:0;right:-3px}}
 </style></head>
 <body><main>
 <header><div><h1>La machine de Léonard</h1><div class="cap">L’atelier de Vinci　✧　Additions avec retenues · CE1</div></div>
@@ -167,20 +176,41 @@ function guide(){
  if(i<0)return say('Bravo ! '+a+' + '+b+' = '+(a+b)+(idx===9?' · Série terminée !':''),'good')
  say(expr(i)+' = ? '+(carry[i]?words[1]+' ':'')+(entry?words[2]:words[0]))
 }
+function arrange(bin,k){
+ const all=[...bin.children],up=all.filter(b=>!b.classList.contains('other')),down=all.filter(b=>b.classList.contains('other'))
+ const parted=down.length>0||(!B[k]&&done[k]===''&&i!==k)
+ const edge=parted?Math.max(.5,Math.ceil(up.length/5)/(Math.ceil(up.length/5)+2)):1
+ bin.classList.toggle('parted',parted)
+ bin.style.setProperty('--divide',edge*100+'%')
+ bin.dataset.top=up.length
+ bin.dataset.bottom='+'+down.length
+ function place(items,offset,h){
+  const count=items.length,most=Math.max(up.length,down.length),cols=most<=3?3:most<=4?4:5,rows=Math.ceil((up.length<=10?most:count)/cols)
+  const width=86/cols
+  items.forEach((b,j)=>{
+    let row=Math.floor(j/cols),num=Math.min(cols,count-row*cols)
+    b.style.left=(12+(86-num*width)/2+j%cols*width)+'%'
+    b.style.top=(offset+h*(row+(rows-Math.ceil(count/cols))/2)/rows)+'%'
+    b.style.width=width+'%';b.style.height=h/rows+'%'
+  })
+ }
+ place(up,0,edge*100);place(down,edge*100,(1-edge)*100)
+}
 function paint(){
  const ready=i>=0&&!busy
  $('count').textContent='Défi '+(idx+1)+' / 10'
  $('board').innerHTML=rep(3,k=>{
    const finished=done[k]!=='',size=finished?+done[k]:total(k)
    const content=rep(size,v=>{
-    const slot=!finished&&v>=n[k]&&!marked.has(v),gift=!finished&&carry[k]&&v===A[k]
-    return '<button class="piece '+(slot?'slot':gift?'gift':!finished&&v>=n[k]?'added':'')+'" data-v="'+v+'" aria-label="'+(slot?'Ajouter une '+names[k]:gift?'Retenue':names[k]+' '+(v+1))+'" '+(k!==i||busy||v<n[k]?'disabled':'')+'>'+(slot?'+':blocks[k])+'</button>'
+    const slot=!finished&&v>=n[k]&&!(i===k&&marked.has(v)),gift=!finished&&carry[k]&&v===A[k]
+    return '<button class="piece '+(slot?'other':gift?'gift':!finished&&v>=n[k]?'added':'')+'" data-v="'+v+'" aria-label="'+(slot?'Ajouter une '+names[k]:gift?'Retenue':names[k]+' '+(v+1))+'" '+(k!==i||busy||v<n[k]?'disabled':'')+'>'+blocks[k]+'</button>'
    })
    return '<div class="col '+(i===k?'active':'')+'"><h2>'+['Centaines','Dizaines','Unités'][k]+'</h2><div class="bin '+(size>9?'many':'')+'" id="bin'+k+'">'+content+'</div><div class="expr">'+expr(k)+(finished?' = '+total(k):'')+'</div></div>'
  })
+ for(let col=0;col<3;col++)arrange($('bin'+col),col)
  let left=i<0?0:B[i]-marked.size
  $('exchange').disabled=busy||!left
- $('exchange').textContent=i<0?'Terminé':!left?'Pièces réunies':'Ajouter '+left+' '+names[i]+(left>1?'s':'')
+ $('exchange').textContent=i<0?'Terminé':!left?'Pièces réunies':'Réunir '+left+' '+names[i]+(left>1?'s':'')
  $('again').disabled=busy||!marked.size
  $('level').disabled=$('reset').disabled=busy
  for(let e of $('pad').children)e.disabled=!ready
@@ -193,7 +223,7 @@ async function regroup(){
  const machine=document.querySelector('.machine');machine.classList.add('running')
  const bin=$('bin'+i),rect=bin.getBoundingClientRect(),to=$('bin'+(i-1)).getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,dx=to.left+to.width/2-x
  const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:slow?2100:980
- const pieces=[...bin.children].slice(0,10)
+ const pieces=[...bin.children].slice(0,10);bin.removeAttribute('data-top')
  say('10 '+names[i]+'s = 1 '+names[i-1]+'. Je garde '+(total(i)%10)+' et je retiens 1.','good')
  let token=document.createElement('div')
  token.className='incoming minted';token.innerHTML=blocks[i-1]
@@ -203,7 +233,7 @@ async function regroup(){
  await Promise.all(pieces.map((p,j)=>{
  let r=p.getBoundingClientRect(),a=x-r.left-r.width/2,b=y-r.top-r.height/2
  return p.animate([{filter:'drop-shadow(0 0 7px gold)'},{transform:'translate('+a+'px,'+b+'px) scale(.5)',opacity:0}],{duration:ms*.52,delay:ms*.035*j,fill:'forwards',easing:'ease-in'}).finished}))
- tap(.61)
+ pieces.forEach(p=>p.style.visibility='hidden');tap(.61)
  await token.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.15)',offset:.22},{opacity:1,transform:'translate('+dx*.52+'px,-46px)',offset:.6},{opacity:1,transform:'translate('+dx+'px,0) scale(.74)'}],{duration:ms,easing:'ease-in-out'}).finished
  await travel();carry[i-1]=1;n[i-1]++;tap(.9)
  }finally{machine.classList.remove('running');token.remove();busy=false}
@@ -248,16 +278,16 @@ async function run(replay,one){
  try{
   for(const k of order){
    const el=$('bin'+col).children[k]
+   const bin=el.parentNode,items=[...bin.children],before=items.map(b=>b.getBoundingClientRect())
+   set.add(k);el.className='piece added';arrange(bin,col)
    if(duration){
-    const from=$('exchange').getBoundingClientRect(),to=el.getBoundingClientRect()
-    const f=document.createElement('div')
-    f.className='incoming';f.innerHTML=blocks[col]
-    f.style.cssText='left:'+to.left+'px;top:'+to.top+'px;width:'+to.width+'px;height:'+to.height+'px'
-    document.body.append(f)
-    const x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2
-    try{await f.animate([{transform:'translate('+x+'px,'+y+'px) scale(.3)',opacity:.4},{transform:'translate('+x*.42+'px,'+(y*.45-25)+'px) scale(.9)',offset:.55},{transform:'none'}],{duration,easing:'ease-out'}).finished}finally{f.remove()}
+    const moves=items.map((b,j)=>{
+     let r=b.getBoundingClientRect(),q=before[j],dx=q.left+q.width/2-r.left-r.width/2,dy=q.top+q.height/2-r.top-r.height/2
+     let start='translate('+dx+'px,'+dy+'px) scale('+(q.width/r.width)+','+(q.height/r.height)+')'
+     return b.animate([{transform:start},{transform:'none'}],{duration,easing:'ease-in-out'}).finished
+    })
+    await Promise.all(moves)
    }
-   set.add(k);el.className='piece added';el.innerHTML=blocks[col]
    say(n[col]+' + '+set.size+' = '+(n[col]+set.size))
    tap(.82+set.size*.065)
   }
