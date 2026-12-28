@@ -1,420 +1,209 @@
-<!DOCTYPE html>
-<html lang="en-GB" translate="no">
-<head>
-<meta charset="UTF-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Year 3 Mental Maths · Term 2</title>
-<link rel="stylesheet" href="/jeux/calcul-mental-periode-2/jouer/orbite.css?v=4">
-<script defer data-numeric-pad data-game-numeric-pad data-numeric-pad-theme="orbite" src="/assets/pave-numerique.js?v=20261111-tactile"></script>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Train of Wonders • Year 3 • Term 2</title>
 <style>
-.pdf-download-3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;max-width:100%;padding:12px 19px;margin:10px 0 6px;border-radius:14px;border:2px solid #b7faff;background:linear-gradient(155deg,#7bf4ff 0%,#13b7e6 58%,#0875bc 100%);color:#03192d!important;font:900 15px/1.25 Arial,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 5px 0 #064970,0 8px 18px #01ceff55,inset 0 2px 1px #ffffff9e;text-shadow:0 1px #ffffff66;transition:transform .14s,box-shadow .14s}
-.pdf-download-3d:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 7px 0 #064970,0 11px 22px #01ceff77,inset 0 2px 1px #ffffff9e}
-.pdf-download-3d:active{transform:translateY(4px);box-shadow:0 1px 0 #064970,0 2px 6px #01ceff66}
-.pdf-download-3d:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media(max-width:520px){.pdf-download-3d{width:100%;font-size:14px;padding:13px 12px}}
-</style>
-<meta name="google" content="notranslate"><link rel="canonical" href="https://bleja972.github.io/en/games/mental-maths-term-2/"><link rel="stylesheet" href="/assets/game-core/mission-unified-v1.css"><script src="/assets/export-calcul-ce1.js?v=4"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-</head>
-<body class="mission-unified mission-period">
-<div class="app"><div class="shell">
-<header>
-  <div class="brand">Orbital Lab · Year 3</div>
-  <h1>Mental maths <span>· Term 2</span></h1>
-  <p class="sub">3 minutes per set. The timer starts with your first answer.</p>
-  <button class="sound" id="soundBtn" type="button" aria-pressed="true">♫ Sound on</button>
-  <a class="pdf-download-3d" href="/pdf/calcul-mental-ce1-periode-2-en.pdf" download="mental-maths-term-2-en.pdf" type="application/pdf" aria-label="Download Term 2 mental maths worksheets, one page per skill">📄 Download 7 printable worksheets · Year 3</a>
-</header>
-
-<section id="menuView" class="menuview">
-  <h2 id="menuTitle" tabindex="-1">Choose a skill</h2>
-  <div id="exerciseMenu" class="exercise-menu"></div>
-</section>
-
-<section id="gameView" class="hidden">
-  <div class="topbar">
-    <div class="box">Exercise<strong id="num">1 / 14</strong></div>
-    <div class="box">Time<strong id="timer" class="timer">3:00</strong></div>
-    <div class="box">Score<strong id="score">0 / 0</strong></div>
-  </div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="content">
-    <div class="titleline">
-      <div class="exercise-title" id="exerciseTitle"></div>
-      <div class="skill" id="skill"></div>
-    </div>
-    <div class="notice">Complete as many calculations as you can.</div>
-    <div class="startnote" id="startNote">The timer starts when you enter your first answer.</div>
-    <div class="grid" id="grid"></div>
-    <div class="feedback" id="feedback" role="status"></div>
-    <div class="actions">
-      <button class="check" id="checkBtn" type="button">Check now</button>
-      <button class="restart" id="restartBtn" type="button">Restart</button>
-      <button class="menu" id="menuBtn" type="button">Choose a skill</button>
-      <button class="next" id="nextBtn" type="button">Next exercise</button>
-    </div>
-  </div>
-</section>
-
-<section id="endView" class="end">
-  <h2>Well done!</h2>
-  <p id="endText"></p>
-  <button class="menu" id="endMenuBtn" type="button">Back to exercises</button>
-</section>
-</div></div>
-
+@font-face{font-family:Plume;src:url(/assets/train-merveilles/GreatVibes.woff)}*{box-sizing:border-box}body{margin:0;color:#fff4d5;background:#0e0906;font:600 clamp(13px,1.9vmin,22px) system-ui,sans-serif;user-select:none}main{isolation:isolate;position:relative;height:100dvh;min-height:510px;overflow:hidden}#world,#shade,canvas,.land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#world{z-index:-3;background:#100a08}.land{object-fit:cover;object-position:30% center;animation:travel 23s ease-in-out infinite alternate;transition:opacity 1.15s}#shade{z-index:-2;background:linear-gradient(180deg,#0e0603da,transparent 31%,transparent 55%,#09030160 82%,#070401f2),linear-gradient(90deg,transparent 30%,#10050375)}
+@keyframes travel{from{transform:scale(1.13) translateX(4%)}to{transform:scale(1.13) translateX(-4%)}}
+header,nav,.line{display:flex;align-items:center;gap:.6em;justify-content:space-between}header{position:relative;z-index:5;height:12%;padding:0 3vw}h1,h2,p{margin:0}h1{font:normal min(5.2vw,7.3vh) Plume;color:#ffdf91;text-shadow:0 2px 6px #000}small,.kicker{font-size:.77em;letter-spacing:.17em;text-transform:uppercase;color:#f6cb7e}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #bc904c;background:#140b05da;padding:.58em .93em;border-radius:2em;box-shadow:0 2px 6px #0007}button:focus-visible,button:hover{outline:2px solid #ffe39d;outline-offset:1px;color:#ffebbe}button:active{translate:0 2px}button:disabled{opacity:.52;pointer-events:none}
+#desk{position:absolute;top:13%;right:3%;width:44%;height:83%;max-width:96vw;padding:clamp(12px,2.4vmin,34px);background:linear-gradient(120deg,#1d0f09f2,#120b05ed);box-shadow:0 12px 40px #100703a3,inset 0 0 0 5px #27150f,inset 0 0 0 6px #846039;backdrop-filter:blur(8px);border:1px solid #ecc87a;border-radius:2vmin;overflow:auto;scrollbar-width:thin}
+#desk section{height:100%;display:flex;flex-direction:column;gap:1.2vh}h2{font:bold min(3.55vh,2.7vw) Georgia;color:#ffdf93}#routes{display:grid;grid-template-rows:repeat(7,1fr);flex:1;gap:.76vh}#routes button{display:flex;align-items:center;gap:.86em;text-align:left;border-radius:.7em;padding:.35em .6em;border-color:#95683989;background:linear-gradient(110deg,#5b371d92,#120a05);line-height:1.2}#routes button:hover{background:#683c1d}#routes b{font:700 min(2.55vh,1.9vw) Georgia}#routes span{display:block;color:#eedfc8;font-size:.88em;margin-top:.18em}#routes em{font:normal 1em Georgia;color:#fbd88e}#routes img{width:15%;height:5.7vh;object-fit:cover;border-radius:.3em}#routes i{margin-left:auto;color:#f2c571;font-style:normal}#ticket{position:absolute;left:4%;top:16%;width:38%;max-width:650px;transform:rotate(-2.2deg);background:repeating-linear-gradient(45deg,#693c1c09 0 1px,transparent 1px 5px),linear-gradient(112deg,#e7bc6c,#fff2bf 55%,#d09a48);padding:.52em;color:#3d1c0c;filter:drop-shadow(0 5px 9px #0802008c);clip-path:polygon(0 0,100% 0,100% 43%,98% 50%,100% 57%,100% 100%,0 100%,0 57%,2% 50%,0 43%)}
+#ticket>div{display:flex;align-items:center;border:3px double #6c3813;padding:.58em 1em;gap:.95em}#ticket strong{font:700 min(3.15vw,4.6vh) Georgia;color:#30150c}#ticket aside{border-left:2px dashed #713c2388;padding-left:1em;margin-left:auto;text-align:center}#ticket small{color:#633812;font-size:.69em}#ticket span{display:block;font:600 .85em Georgia}#marks{display:flex;justify-content:center;gap:.45em;flex-wrap:wrap;margin:.6em 0;min-height:1em}#marks i{width:.9em;height:.9em;border-radius:50%;border:1px solid #d59a50;background:#110904}#marks .punched{background:radial-gradient(#391300 20%,#ffc658 28%,#e69b35);box-shadow:0 0 7px #ffae46;animation:punch .36s}
+@keyframes punch{from{transform:scale(1.7)}to{transform:scale(1)}}
+#intro,#result{text-align:center;justify-content:center;align-items:stretch}#intro p,#result p{line-height:1.5;margin:1vh 0}#portrait{height:24vh;width:100%;object-fit:contain;filter:drop-shadow(0 4px 10px #0007);mask-image:linear-gradient(#000 84%,transparent)}.gold{background:linear-gradient(#ffedac,#d49a3e);color:#2e1505!important;border-color:#ffe8a6}.line>*{flex:1}.switch{background:#170d06;padding:5px;border-radius:2em;display:flex;gap:.3em}.switch button{flex:1;border:0;background:none}.switch .active{color:#311d0e;background:#f5ce86}#play{text-align:center}#math{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.21em;font:700 min(4vw,6.2vh) Georgia;font-variant-numeric:tabular-nums;color:#211308;min-height:14vh;background:linear-gradient(125deg,#b8782b,#ffe69f 26%,#d9a753 58%,#ffe8a3 81%,#b9792e);border:4px ridge #e2b363;border-radius:14px;box-shadow:inset 0 1px 12px #44200085;text-shadow:0 1px #fff3bd}
+#hole{color:#6d2106;border-bottom:2px solid #7d411b;min-width:1em}#hole.right{color:#164425}#help{color:#ffe7b0;min-height:2.6em;display:grid;place-items:center}#pad{display:grid;flex:1;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:1vh .7vw;min-height:20vh;padding-bottom:.5vh}
+#pad button{font:700 min(3.9vh,3vw) Georgia;border:1px solid #d29558;color:#fff4ce;text-shadow:0 2px 3px #160903;padding:0;border-radius:.36em;background:linear-gradient(#572e1350,#19090681),url(/assets/train-merveilles/wood.webp) center/cover;box-shadow:inset 0 2px 2px #ffdf97a1,inset 0 -3px 4px #13040294,0 3px #6a3719,0 5px 6px #0007}#pad button:nth-child(odd){background-position:30% 67%}#pad button:last-child{font:bold min(2.6vh,2vw) system-ui;background:linear-gradient(#ffdf87,#ad6622);color:#2d0e03;text-shadow:none}#pad button:active{translate:0 3px}
+#recap{overflow:auto;max-height:28vh;line-height:1.7;color:#ffe1a0}#caption{position:absolute;left:2%;bottom:1.7%;width:47%;text-align:center;text-shadow:0 2px 4px black;font:italic 600 1.1em Georgia}#gallery{margin:auto;border:0;padding:0;background:black;color:white;width:100vw;max-width:none;height:100dvh;max-height:none;text-align:center}#gallery img{width:100%;height:100%;object-fit:contain}#gallery nav{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000e);padding:4em 4vw 1.4em}#close{position:absolute;top:2%;right:2%}#label{font:normal 1.6em Georgia;text-shadow:0 2px 4px black}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){header{flex-direction:column;height:auto;gap:.2em;padding:1vh 1vw}h1{font-size:min(9vw,5.6vh)}nav{font-size:clamp(11px,3vw,16px)}nav button{padding:.49em .73em}#ticket{left:3%;top:15%;width:56%;font-size:2.5vw}#ticket strong{font-size:4.7vw}#ticket>div{padding:.32em .6em}#ticket aside{padding-left:.6em}#caption{display:none}#desk{inset:39% 2.5% 1.5%;width:95%;height:auto;padding:1.6vh 3vw}#desk section{gap:.65vh}h2{font-size:min(5.4vw,3vh)}#routes button{font-size:min(3.15vw,1.9vh);padding:.25em .6em}#routes b{font-size:1.2em}#routes img{height:3.9vh}#routes{gap:.44vh}#portrait{height:13vh}#math{font-size:min(8vw,5.5vh);min-height:8.5vh}#marks{margin:.5vh;gap:.28em}#marks i{width:2.6vw;height:2.6vw}#pad button{font-size:3.6vh}#pad button:last-child{font-size:2.2vh}#help{font-size:1.65vh;min-height:2em}#play .line{font-size:1.65vh}#recap{max-height:16vh}#intro p{font-size:1.75vh}#pad{gap:1vh 2vw}}
+@media(max-height:540px) and (orientation:landscape){main{min-height:320px}body{font-size:11px}nav button{padding:.34em .6em}#desk{padding:10px 12px}#desk section{gap:.5vh}#routes{gap:.42vh}#routes button{font-size:9px;padding:.18em .5em}#routes b{font-size:11px}#routes span{margin:0}#marks{margin:.15em}#math{min-height:10vh}#help{min-height:1.1em}#portrait{height:15vh}#pad{gap:1.5vh .7vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ticketDots{position:absolute;bottom:.1em;left:8%;width:84%;display:flex;justify-content:space-evenly;pointer-events:none}
+#ticketDots i{width:min(1.05vw,1.42vh);aspect-ratio:1;border-radius:50%;border:1px dashed #69411870;background:#e4ba74}
+#ticketDots .hit{background:#211407;box-shadow:inset 0 2px 3px #000,0 1px 1px #fff5c3;border:0;animation:punch .36s}
+#ticket>div{padding-bottom:.9em}
+@media(max-aspect-ratio:1/1){#ticketDots i{width:1.55vw}}
+#desk:has(#play:not([hidden])){transform:scale(.6);transform-origin:right center}@media(max-aspect-ratio:1/1){#desk:has(#play:not([hidden])){transform-origin:center top}}.land{animation:none}#gallery #albumHD{width:100%;height:100%}#gallery #close{z-index:5}#shade{opacity:.82}@media(max-width:500px){header nav{gap:.4em;font-size:clamp(10px,2.9vw,14px)}} </style>
+<main><div id="world"></div><div id="shade"></div><canvas></canvas>
+<header><h1>The Train of Wonders</h1><nav><a style="color:#ffdc94" href="/pdf/train-ce1-p2-en.pdf" target="_blank" rel="noopener" title="Worksheet and answer key">PDF</a><button id="home">Stations</button><button id="album">Album</button><button id="sound">Sound ✓</button><button id="fs" aria-label="Full screen">⛶</button></nav></header>
+<div id="ticket"><div><div><small>Train ticket · Year 3</small><br><strong id="dest"></strong><span>Term 2 · Around the World</span></div><aside><small>Mission</small><br><strong id="num"></strong></aside></div><footer id="ticketDots"></footer></div>
+<div id="caption"></div>
+<div id="desk">
+<section id="menu"><div class="line"><h2>Choose your destination</h2><small>Term 2</small></div><div id="routes"></div></section>
+<section id="intro" hidden><img id="portrait" src="/assets/train-merveilles/chef.webp" alt="The conductor"><small id="where"></small><h2 id="skill"></h2><p id="desc"></p><div class="switch" id="series"></div><div class="line"><button class="gold" id="free">Practice</button><button id="timed">3-minute challenge</button></div><p>Type the missing number, then press Check.<br>Each correct answer earns a punch on your ticket.</p></section>
+<section id="play" hidden><div class="line"><span id="counter"></span><span id="pts"></span><span id="time"></span></div><h2 id="topic"></h2><div id="marks"></div><div id="math"></div><div id="help" role="status"></div><div id="pad"></div></section>
+<section id="result" hidden><small id="endplace"></small><h2 id="finish"></h2><p id="bilan"></p><div id="recap"></div><div class="line"><button id="again">Play again</button><button class="gold" id="next"></button></div><button id="print">Print questions and answers</button></section>
+</div>
+<dialog id="gallery"><canvas id="albumHD"></canvas><img hidden id="big" alt=""><button id="close">Close</button><nav><button id="prev">‹</button><div id="label"></div><button id="forward">›</button></nav></dialog></main>
 <script>
-const E = (left,right,ans) => ({left,right,ans});
-const exercises = [
-{
- title:"Make the next ten", skill:"Find how much more is needed to make the next ten",
- items:[
-  E("33 +","= 40",7),E("67 +","= 70",3),E(""," + 26 = 30",4),E(""," + 75 = 80",5),
-  E("52 +","= 60",8),E("91 +","= 100",9),E("148 +","= 150",2),E("384 +","= 390",6),
-  E("739 +","= 740",1),E("455 +","= 460",5),E(""," + 623 = 630",7),E(""," + 803 = 810",7)
- ]},
-{
- title:"Make the next ten", skill:"Find how much more is needed to make the next ten",
- items:[
-  E("41 +","= 50",9),E("92 +","= 100",8),E(""," + 38 = 40",2),E(""," + 57 = 60",3),
-  E("72 +","= 80",8),E("23 +","= 30",7),E("894 +","= 900",6),E("777 +","= 780",3),
-  E("639 +","= 640",1),E("405 +","= 410",5),E(""," + 841 = 850",9),E(""," + 286 = 290",4)
- ]},
-{
- title:"Add a number from 1 to 8", skill:"Add a number from 1 to 8 to a number",
- items:[
-  E("33 + 8 =","",41),E("67 + 4 =","",71),E("6 + 89 =","",95),E("7 + 78 =","",85),
-  E("157 + 7 =","",164),E("352 +","= 360",8),E("438 + 5 =","",443),E("798 +","= 800",2),
-  E("514 + 8 =","",522),E("945 + 6 =","",951),E("7 + 289 =","",296),E("3 + 678 =","",681)
- ]},
-{
- title:"Add a number from 1 to 8", skill:"Add a number from 1 to 8 to a number",
- items:[
-  E("45 + 7 =","",52),E("83 + 8 =","",91),E("7 + 69 =","",76),E("4 + 98 =","",102),
-  E("235 + 8 =","",243),E("347 +","= 350",3),E("684 + 7 =","",691),E("896 +","= 901",5),
-  E("528 + 3 =","",531),E("876 + 5 =","",881),E("6 + 328 =","",334),E("2 + 849 =","",851)
- ]},
-{
- title:"Add or subtract tens", skill:"Add or subtract whole tens",
- items:[
-  E("33 + 40 =","",73),E("67 - 20 =","",47),E("16 + 80 =","",96),E("79 - 30 =","",49),
-  E("157 + 10 =","",167),E("567 - 40 =","",527),E("438 + 50 =","",488),E("670 - 60 =","",610),
-  E("54 + 70 =","",124),E("352 - 10 =","",342),E("389 + 30 =","",419),E("873 - 50 =","",823)
- ]},
-{
- title:"Add or subtract tens", skill:"Add or subtract whole tens",
- items:[
-  E("83 + 20 =","",103),E("75 - 40 =","",35),E("73 + 30 =","",103),E("99 - 50 =","",49),
-  E("324 + 30 =","",354),E("628 - 10 =","",618),E("369 + 40 =","",409),E("751 - 30 =","",721),
-  E("92 + 90 =","",182),E("471 - 60 =","",411),E("873 + 20 =","",893),E("251 - 40 =","",211)
- ]},
-{
- title:"Add or subtract hundreds", skill:"Add or subtract whole hundreds",
- items:[
-  E("433 + 400 =","",833),E("367 - 200 =","",167),E("600 + 300 =","",900),E("790 - 500 =","",290),
-  E("100 + 425 =","",525),E("251 + 600 =","",851),E("638 + 200 =","",838),E("700 + 160 =","",860),
-  E("400 + 600 =","",1000),E("753 - 200 =","",553),E("389 + 300 =","",689),E("1000 - 500 =","",500)
- ]},
-{
- title:"Add or subtract hundreds", skill:"Add or subtract whole hundreds",
- items:[
-  E("851 + 200 =","",1051),E("432 - 300 =","",132),E("600 + 200 =","",800),E("780 - 400 =","",380),
-  E("500 + 152 =","",652),E("269 + 700 =","",969),E("571 + 300 =","",871),E("300 + 443 =","",743),
-  E("400 + 300 =","",700),E("937 - 800 =","",137),E("486 + 400 =","",886),E("640 - 100 =","",540)
- ]},
-{
- title:"Add 9, 19 or 29", skill:"Add 9, 19 or 29 to a number",
- items:[
-  E("23 + 9 =","",32),E("67 + 9 =","",76),E("42 + 19 =","",61),E("9 + 74 =","",83),E("9 + 86 =","",95),
-  E("157 + 9 =","",166),E("682 + 9 =","",691),E("720 + 19 =","",739),E("9 + 374 =","",383),E("9 + 806 =","",815),
-  E("37 + 19 =","",56),E("56 + 29 =","",85),E("80 + 19 =","",99),E("29 + 73 =","",102),E("19 + 563 =","",582)
- ]},
-{
- title:"Add 9, 19 or 29", skill:"Add 9, 19 or 29 to a number",
- items:[
-  E("34 + 9 =","",43),E("43 + 9 =","",52),E("75 + 19 =","",94),E("9 + 87 =","",96),E("9 + 59 =","",68),
-  E("163 + 9 =","",172),E("826 + 9 =","",835),E("354 + 19 =","",373),E("9 + 520 =","",529),E("9 + 747 =","",756),
-  E("42 + 29 =","",71),E("60 + 29 =","",89),E("58 + 19 =","",77),E("29 + 66 =","",95),E("19 + 872 =","",891)
- ]},
-{
- title:"Subtract 9", skill:"Subtract 9 from a number",
- items:[
-  E("44 - 9 =","",35),E("67 - 9 =","",58),E("32 - 9 =","",23),E("59 - 9 =","",50),E("70 - 9 =","",61),
-  E("148 - 9 =","",139),E("267 - 9 =","",258),E("300 - 9 =","",291),E("652 - 9 =","",643),E("403 - 9 =","",394),
-  E("987 - 9 =","",978),E("359 - 9 =","",350),E("951 - 9 =","",942),E("753 - 9 =","",744),E("258 - 9 =","",249)
- ]},
-{
- title:"Subtract 9", skill:"Subtract 9 from a number",
- items:[
-  E("83 - 9 =","",74),E("91 - 9 =","",82),E("64 - 9 =","",55),E("48 - 9 =","",39),E("72 - 9 =","",63),
-  E("1000 - 9 =","",991),E("256 - 9 =","",247),E("471 - 9 =","",462),E("395 - 9 =","",386),E("667 - 9 =","",658),
-  E("901 - 9 =","",892),E("476 - 9 =","",467),E("820 - 9 =","",811),E("209 - 9 =","",200),E("777 - 9 =","",768)
- ]},
-{
- title:"Subtract a number from 1 to 8", skill:"Subtract a number from 1 to 8 from a number less than 100",
- items:[
-  E("30 - 4 =","",26),E("60 - 3 =","",57),E("20 - 7 =","",13),E("50 - 8 =","",42),E("70 - 5 =","",65),
-  E("48 - 6 =","",42),E("67 - 7 =","",60),E("32 - 8 =","",24),E("71 - 3 =","",68),E("43 - 5 =","",38),
-  E("82 - 3 =","",79),E("35 - 7 =","",28),E("91 - 5 =","",86),E("73 - 8 =","",65),E("22 - 4 =","",18)
- ]},
-{
- title:"Subtract a number from 1 to 8", skill:"Subtract a number from 1 to 8 from a number less than 100",
- items:[
-  E("20 - 6 =","",14),E("40 - 4 =","",36),E("60 - 5 =","",55),E("80 - 3 =","",77),E("50 - 8 =","",42),
-  E("36 - 7 =","",29),E("63 - 6 =","",57),E("31 - 5 =","",26),E("77 - 8 =","",69),E("42 - 3 =","",39),
-  E("83 - 5 =","",78),E("75 - 8 =","",67),E("54 - 6 =","",48),E("72 - 4 =","",68),E("91 - 7 =","",84)
- ]}
-];
 
-let exIndex=0;
-let seconds=180;
-let timerId=null;
-let started=false;
-let locked=false;
-let audio;
-let soundEnabled = true;
-try { soundEnabled = localStorage.getItem("calcul-p2-sound") !== "off"; } catch {}
-const soundBtn = document.getElementById("soundBtn");
-const menuTitle = document.getElementById("menuTitle");
-
-function updateSoundButton(){
-  soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-  soundBtn.textContent = soundEnabled ? "♫ Sound on" : "♫ Sound off";
+const thumbs=["/assets/train-merveilles/th7.webp", "/assets/train-merveilles/th8.webp", "/assets/train-merveilles/th9.webp", "/assets/train-merveilles/th10.webp", "/assets/train-merveilles/th11.webp", "/assets/train-merveilles/th12.webp", "/assets/train-merveilles/th13.webp"],hints=["Count on to the next multiple of 10.","Use the nearest ten to help you.","Keep the ones digit.","Keep the tens and ones digits.","Add 10, 20 or 30, then subtract 1.","Subtract 10, then add 1.","Use the nearest ten to help you."];const $=id=>document.getElementById(id),P=2,M=[{"title":"Make the next multiple of 10","times":[180,180],"groups":[[{"text":"33 + _ = 40","answer":7},{"text":"67 + _ = 70","answer":3},{"text":"_ + 26 = 30","answer":4},{"text":"_ + 75 = 80","answer":5},{"text":"52 + _ = 60","answer":8},{"text":"91 + _ = 100","answer":9},{"text":"148 + _ = 150","answer":2},{"text":"384 + _ = 390","answer":6},{"text":"739 + _ = 740","answer":1},{"text":"455 + _ = 460","answer":5},{"text":"_ + 623 = 630","answer":7},{"text":"_ + 803 = 810","answer":7}],[{"text":"41 + _ = 50","answer":9},{"text":"92 + _ = 100","answer":8},{"text":"_ + 38 = 40","answer":2},{"text":"_ + 57 = 60","answer":3},{"text":"72 + _ = 80","answer":8},{"text":"23 + _ = 30","answer":7},{"text":"894 + _ = 900","answer":6},{"text":"777 + _ = 780","answer":3},{"text":"639 + _ = 640","answer":1},{"text":"405 + _ = 410","answer":5},{"text":"_ + 841 = 850","answer":9},{"text":"_ + 286 = 290","answer":4}]]},{"title":"Add a number less than 9","times":[180,180],"groups":[[{"text":"33 + 8 = _","answer":41},{"text":"67 + 4 = _","answer":71},{"text":"6 + 89 = _","answer":95},{"text":"7 + 78 = _","answer":85},{"text":"157 + 7 = _","answer":164},{"text":"352 + _ = 360","answer":8},{"text":"438 + 5 = _","answer":443},{"text":"798 + _ = 800","answer":2},{"text":"514 + 8 = _","answer":522},{"text":"945 + 6 = _","answer":951},{"text":"7 + 289 = _","answer":296},{"text":"3 + 678 = _","answer":681}],[{"text":"45 + 7 = _","answer":52},{"text":"83 + 8 = _","answer":91},{"text":"7 + 69 = _","answer":76},{"text":"4 + 98 = _","answer":102},{"text":"235 + 8 = _","answer":243},{"text":"347 + _ = 350","answer":3},{"text":"684 + 7 = _","answer":691},{"text":"896 + _ = 901","answer":5},{"text":"528 + 3 = _","answer":531},{"text":"876 + 5 = _","answer":881},{"text":"6 + 328 = _","answer":334},{"text":"2 + 849 = _","answer":851}]]},{"title":"Add or subtract tens","times":[180,180],"groups":[[{"text":"33 + 40 = _","answer":73},{"text":"67 − 20 = _","answer":47},{"text":"16 + 80 = _","answer":96},{"text":"79 − 30 = _","answer":49},{"text":"157 + 10 = _","answer":167},{"text":"567 − 40 = _","answer":527},{"text":"438 + 50 = _","answer":488},{"text":"670 − 60 = _","answer":610},{"text":"54 + 70 = _","answer":124},{"text":"352 − 10 = _","answer":342},{"text":"389 + 30 = _","answer":419},{"text":"873 − 50 = _","answer":823}],[{"text":"83 + 20 = _","answer":103},{"text":"75 − 40 = _","answer":35},{"text":"73 + 30 = _","answer":103},{"text":"99 − 50 = _","answer":49},{"text":"324 + 30 = _","answer":354},{"text":"628 − 10 = _","answer":618},{"text":"369 + 40 = _","answer":409},{"text":"751 − 30 = _","answer":721},{"text":"92 + 90 = _","answer":182},{"text":"471 − 60 = _","answer":411},{"text":"873 + 20 = _","answer":893},{"text":"251 − 40 = _","answer":211}]]},{"title":"Add or subtract hundreds","times":[180,180],"groups":[[{"text":"433 + 400 = _","answer":833},{"text":"367 − 200 = _","answer":167},{"text":"600 + 300 = _","answer":900},{"text":"790 − 500 = _","answer":290},{"text":"100 + 425 = _","answer":525},{"text":"251 + 600 = _","answer":851},{"text":"638 + 200 = _","answer":838},{"text":"700 + 160 = _","answer":860},{"text":"400 + 600 = _","answer":1000},{"text":"753 − 200 = _","answer":553},{"text":"389 + 300 = _","answer":689},{"text":"1000 − 500 = _","answer":500}],[{"text":"851 + 200 = _","answer":1051},{"text":"432 − 300 = _","answer":132},{"text":"600 + 200 = _","answer":800},{"text":"780 − 400 = _","answer":380},{"text":"500 + 152 = _","answer":652},{"text":"269 + 700 = _","answer":969},{"text":"571 + 300 = _","answer":871},{"text":"300 + 443 = _","answer":743},{"text":"400 + 300 = _","answer":700},{"text":"937 − 800 = _","answer":137},{"text":"486 + 400 = _","answer":886},{"text":"640 − 100 = _","answer":540}]]},{"title":"Add 9, 19 or 29","times":[180,180],"groups":[[{"text":"23 + 9 = _","answer":32},{"text":"67 + 9 = _","answer":76},{"text":"42 + 19 = _","answer":61},{"text":"9 + 74 = _","answer":83},{"text":"9 + 86 = _","answer":95},{"text":"157 + 9 = _","answer":166},{"text":"682 + 9 = _","answer":691},{"text":"720 + 19 = _","answer":739},{"text":"9 + 374 = _","answer":383},{"text":"9 + 806 = _","answer":815},{"text":"37 + 19 = _","answer":56},{"text":"56 + 29 = _","answer":85},{"text":"80 + 19 = _","answer":99},{"text":"29 + 73 = _","answer":102},{"text":"19 + 563 = _","answer":582}],[{"text":"34 + 9 = _","answer":43},{"text":"43 + 9 = _","answer":52},{"text":"75 + 19 = _","answer":94},{"text":"9 + 87 = _","answer":96},{"text":"9 + 59 = _","answer":68},{"text":"163 + 9 = _","answer":172},{"text":"826 + 9 = _","answer":835},{"text":"354 + 19 = _","answer":373},{"text":"9 + 520 = _","answer":529},{"text":"9 + 747 = _","answer":756},{"text":"42 + 29 = _","answer":71},{"text":"60 + 29 = _","answer":89},{"text":"58 + 19 = _","answer":77},{"text":"29 + 66 = _","answer":95},{"text":"19 + 872 = _","answer":891}]]},{"title":"Subtract 9","times":[180,180],"groups":[[{"text":"44 − 9 = _","answer":35},{"text":"67 − 9 = _","answer":58},{"text":"32 − 9 = _","answer":23},{"text":"59 − 9 = _","answer":50},{"text":"70 − 9 = _","answer":61},{"text":"148 − 9 = _","answer":139},{"text":"267 − 9 = _","answer":258},{"text":"300 − 9 = _","answer":291},{"text":"652 − 9 = _","answer":643},{"text":"403 − 9 = _","answer":394},{"text":"987 − 9 = _","answer":978},{"text":"359 − 9 = _","answer":350},{"text":"951 − 9 = _","answer":942},{"text":"753 − 9 = _","answer":744},{"text":"258 − 9 = _","answer":249}],[{"text":"83 − 9 = _","answer":74},{"text":"91 − 9 = _","answer":82},{"text":"64 − 9 = _","answer":55},{"text":"48 − 9 = _","answer":39},{"text":"72 − 9 = _","answer":63},{"text":"1000 − 9 = _","answer":991},{"text":"256 − 9 = _","answer":247},{"text":"471 − 9 = _","answer":462},{"text":"395 − 9 = _","answer":386},{"text":"667 − 9 = _","answer":658},{"text":"901 − 9 = _","answer":892},{"text":"476 − 9 = _","answer":467},{"text":"820 − 9 = _","answer":811},{"text":"209 − 9 = _","answer":200},{"text":"777 − 9 = _","answer":768}]]},{"title":"Subtract a number less than 9","times":[180,180],"groups":[[{"text":"30 − 4 = _","answer":26},{"text":"60 − 3 = _","answer":57},{"text":"20 − 7 = _","answer":13},{"text":"50 − 8 = _","answer":42},{"text":"70 − 5 = _","answer":65},{"text":"48 − 6 = _","answer":42},{"text":"67 − 7 = _","answer":60},{"text":"32 − 8 = _","answer":24},{"text":"71 − 3 = _","answer":68},{"text":"43 − 5 = _","answer":38},{"text":"82 − 3 = _","answer":79},{"text":"35 − 7 = _","answer":28},{"text":"91 − 5 = _","answer":86},{"text":"73 − 8 = _","answer":65},{"text":"22 − 4 = _","answer":18}],[{"text":"20 − 6 = _","answer":14},{"text":"40 − 4 = _","answer":36},{"text":"60 − 5 = _","answer":55},{"text":"80 − 3 = _","answer":77},{"text":"50 − 8 = _","answer":42},{"text":"36 − 7 = _","answer":29},{"text":"63 − 6 = _","answer":57},{"text":"31 − 5 = _","answer":26},{"text":"77 − 8 = _","answer":69},{"text":"42 − 3 = _","answer":39},{"text":"83 − 5 = _","answer":78},{"text":"75 − 8 = _","answer":67},{"text":"54 − 6 = _","answer":48},{"text":"72 − 4 = _","answer":68},{"text":"91 − 7 = _","answer":84}]]}],D=[["Kyoto","Japan",7],["Ha Long Bay","Vietnam",8],["Jaipur","India",9],["Giza","Egypt",7],["Venice","Italy",8],["Cappadocia","Türkiye",7],["Istanbul","Türkiye",8]],S=["/assets/train-merveilles/src7.webp", "/assets/train-merveilles/src8.webp", "/assets/train-merveilles/src9.webp", "/assets/train-merveilles/src10.webp", "/assets/train-merveilles/src11.webp", "/assets/train-merveilles/src12.webp", "/assets/train-merveilles/src13.webp", "/assets/train-merveilles/src14.webp", "/assets/train-merveilles/src15.webp", "/assets/train-merveilles/src16.webp"],A=["/assets/train-merveilles/0.mp3", "/assets/train-merveilles/1.mp3", "/assets/train-merveilles/2.mp3", "/assets/train-merveilles/3.mp3", "/assets/train-merveilles/4.mp3", "/assets/train-merveilles/5.mp3", "/assets/train-merveilles/6.mp3", "/assets/train-merveilles/7.mp3", "/assets/train-merveilles/8.mp3", "/assets/train-merveilles/9.mp3"].map(s=>new Audio(s)),key='merveilles-v1-'+P
+let m=0,g=0,mode='menu',timed=false,start=0,deadline=0,q=0,typed='',wrong=false,rows=[],list=[],saved={},timer,muted=false,photo=0,back=-1,pause=0,scene=0,arrival=0
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function fx(i,v=.4){if(muted||document.hidden)return;let a=A[i];a.currentTime=0;a.volume=v;a.play().catch(()=>{})}
+function sync(){let live=!muted&&!document.hidden&&!$('gallery').open
+ A.forEach((a,i)=>{if(!live)a.pause();else if(i===0||i>=6){let should=i===0?mode==='play':i===back
+ if(should){a.volume=i?.26:.35;a.loop=true;a.play().catch(()=>{})}else a.pause()}})}
+function show(k){mode=k;if(k==='intro'||k==='menu')$('ticketDots').replaceChildren();for(let s of ['menu','intro','play','result'])$(s).hidden=s!==k;$('desk').scrollTop=0;$('home').disabled=k==='menu';$('album').hidden=k==='play';sync()}
+function ticket(){let x=D[m];$('dest').textContent=x[0];$('num').textContent='0'+(m+1);$('caption').textContent=x[1]}
+function paintHD(img,out,cover){
+ const w=img.naturalWidth,h=img.naturalHeight
+ const d=Math.min(devicePixelRatio,3,3840/out.clientWidth,3840/out.clientHeight)
+ if(!w||!out.clientWidth||!out.clientHeight)return
+ const cw=Math.round(out.clientWidth*d),ch=Math.round(out.clientHeight*d)
+ const scale=cover?Math.max(cw/w,ch/h):Math.min(cw/w,ch/h)
+ const width=cover?cw:Math.round(w*scale),height=cover?ch:Math.round(h*scale)
+ out.width=cw;out.height=ch
+ const cx=out.getContext('2d',{alpha:false}),sx=cover?.30*(w-width/scale):0,sy=cover?.50*(h-height/scale):0
+ const raw=document.createElement('canvas');raw.width=w;raw.height=h
+ const rt=raw.getContext('2d',{willReadFrequently:true});rt.drawImage(img,0,0)
+ const src=rt.getImageData(0,0,w,h).data
+ const sinc=x=>Math.abs(x)<.00001?1:Math.sin(Math.PI*x)/(Math.PI*x)
+ const rate=Math.min(1,scale),radius=Math.min(10,Math.ceil(3/rate)),n=2*radius
+ function lut(len,start,bound,stride){
+  const pos=new Int32Array(n*len),weight=new Float32Array(n*len)
+  for(let i=0;i<len;i++){
+   let x=start+(i+.5)/scale-.5,base=Math.floor(x)-radius+1,sum=0
+   for(let j=0;j<n;j++){let v=(x-base-j)*rate,k=i*n+j
+    pos[k]=stride*Math.max(0,Math.min(bound-1,base+j));sum+=weight[k]=Math.abs(v)<3?sinc(v)*sinc(v/3):0}
+   for(let j=0;j<n;j++)weight[i*n+j]/=sum
+  }return [pos,weight]
+ }
+ const [xx,wx]=lut(width,sx,w,4),[yy,wy]=lut(height,sy,h,width*3)
+ const tmp=new Uint8ClampedArray(width*h*3)
+ for(let y=0,k=0;y<h;y++)for(let x=0;x<width;x++){
+  let r=0,g=0,b=0
+  for(let j=x*n;j<x*n+n;j++){let p=4*y*w+xx[j],v=wx[j];r+=src[p]*v;g+=src[p+1]*v;b+=src[p+2]*v}
+  tmp[k++]=r;tmp[k++]=g;tmp[k++]=b
+ }
+ let pic=cx.createImageData(width,height),a=pic.data
+ for(let y=0,k=0;y<height;y++)for(let x=0;x<width;x++){
+  let r=0,g=0,b=0
+  for(let j=y*n;j<y*n+n;j++){let p=yy[j]+x*3,v=wy[j];r+=tmp[p]*v;g+=tmp[p+1]*v;b+=tmp[p+2]*v}
+  a[k++]=r;a[k++]=g;a[k++]=b;a[k++]=255
+ }
+ const l=new Uint8Array(width*height)
+ for(let i=0;i<l.length;i++)l[i]=(a[4*i]*54+a[4*i+1]*183+a[4*i+2]*19)>>8
+ const step=Math.max(1,Math.round(scale)),v=step*width
+ for(let y=step;y<height-step;y++)for(let x=step;x<width-step;x++){
+  let k=y*width+x,edge=l[k]-(l[k-step]+l[k+step]+l[k-v]+l[k+v])*.25
+  const delta=Math.min(10,Math.max(-10,edge*.37))
+  a[k*4]+=delta;a[k*4+1]+=delta;a[k*4+2]+=delta
+ }
+ cx.putImageData(pic,Math.floor((cw-width)/2),Math.floor((ch-height)/2))
 }
-
-function armAudio(){
-  if(!soundEnabled) return;
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if(!Audio) return;
-  try{
-    if(!audio) audio = new Audio();
-    if(audio.state === "suspended") audio.resume().catch(()=>{});
-  }catch{}
+let currentPhoto,resizeHD
+function showPhoto(n){
+ const img=new Image;img.src=S[n];currentPhoto=img
+ img.decode().then(()=>{
+ if(img!==currentPhoto)return
+ const out=document.createElement('canvas');out.className='land';out.style.opacity=0
+ const world=$('world');world.append(out);paintHD(img,out,true)
+ requestAnimationFrame(()=>out.style.opacity=1)
+ setTimeout(()=>{if(out.isConnected)while(out.previousSibling)out.previousSibling.remove()},1250)
+ })
 }
+function drawAlbum(){if($('gallery').open&&$('big').naturalWidth)paintHD($('big'),$('albumHD'),false)}
+$('big').onload=drawAlbum
+window.addEventListener('resize',()=>{clearTimeout(resizeHD);resizeHD=setTimeout(()=>{let out=$('world').lastElementChild;if(out&&currentPhoto?.naturalWidth)paintHD(currentPhoto,out,true);drawAlbum()},160)})
 
-function playCorrection(hasCorrect, hasError){
-  if(!soundEnabled || !audio) return;
-  function play(){
-    if(!soundEnabled || audio.state !== "running") return;
-    const start = audio.currentTime + .015;
-    function note(frequency, offset, duration, shape){
-      const when = start + offset;
-      const tone = audio.createOscillator();
-      const gain = audio.createGain();
-      tone.type = shape;
-      tone.frequency.value = frequency;
-      gain.gain.setValueAtTime(.0001, when);
-      gain.gain.exponentialRampToValueAtTime(.045, when + .018);
-      gain.gain.exponentialRampToValueAtTime(.0001, when + duration);
-      tone.connect(gain);
-      gain.connect(audio.destination);
-      tone.start(when);
-      tone.stop(when + duration + .02);
-    }
-    if(hasCorrect) [523.25, 659.25, 783.99].forEach((pitch,i)=>note(pitch,i*.075,.18,"sine"));
-    if(hasError){
-      const offset = hasCorrect ? .38 : 0;
-      note(293.66,offset,.13,"triangle");
-      note(196,offset+.13,.20,"triangle");
-    }
-  }
-  if(audio.state === "suspended") audio.resume().then(play).catch(()=>{});
-  else play();
+function scenery(n){
+ if(scene!==n||!$('world').children.length){
+ scene=n;showPhoto(n)
+ }
+ back=mode==='menu'?-1:n===9?-1:n===7?6:n===8?9:D[m][2];sync();if(n===9)fx(5,.46)
+}
+function routes(){
+ clearTimeout(timer);show('menu');ticket();scenery(m);$('routes').replaceChildren()
+ M.forEach((a,i)=>{let b=document.createElement('button'),v=a.groups.filter((_,k)=>saved[i+'-'+k]).length
+ b.innerHTML='<em>0'+(i+1)+'</em><img src="'+thumbs[i]+'" alt=""><div><b>'+D[i][0]+'</b><span>'+a.title+'</span></div><i>'+(v===a.groups.length?'✓':v?'1/2':'›')+'</i>';b.onclick=()=>select(i,0);$('routes').append(b)})
+}
+function select(i,k){
+ clearTimeout(timer);m=i;g=k;ticket();show('intro');scenery(m);fx(4,.26)
+ $('where').textContent=D[m][0]+' · '+D[m][1];$('skill').textContent=M[m].title
+ $('series').hidden=P===1;$('series').replaceChildren()
+ M[m].groups.forEach((group,h)=>{let b=document.createElement('button');b.textContent='Set '+(h+1)+(saved[m+'-'+h]?' ✓':'');b.className=h===g?'active':'';b.onclick=()=>select(m,h);$('series').append(b)})
+ $('desc').textContent=M[m].groups[g].length+' questions · '+(saved[m+'-'+g]?'Personal best · '+saved[m+'-'+g].n+' right first time':'New ticket')
+}
+function go(t){
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})
+ clearTimeout(timer);timed=t;rows=[];q=0;list=M[m].groups[g];start=deadline=pause=0;show('play');scenery(m);fx(1,.34)
+ $('marks').innerHTML='<i></i>'.repeat(list.length);$('ticketDots').innerHTML=$('marks').innerHTML;$('topic').textContent=M[m].title
+ $('time').textContent=timed?'3:00':'Untimed';ask()
+}
+function ask(){
+ mode='play';typed='';wrong=false;$('counter').textContent='Question '+(q+1)+' / '+list.length
+ $('math').innerHTML=list[q].text.replace('_','<b id="hole">?</b>')
+ $('help').textContent=timed&&!start?'The timer starts when you type the first digit.':'Which number is missing?'
+ $('pts').textContent=rows.filter(x=>x.good).length+' right first time'
+}
+function enter(k){
+ if(mode!=='play')return
+ if(deadline&&Date.now()>=deadline)return finish(false)
+ if(k==='OK'){
+ if(!typed)return
+ let a=list[q]
+ if(+typed!==a.answer){wrong=true;typed='';$('hole').textContent='?';$('help').textContent='Try again. '+hints[m];return}
+ mode='yes';rows.push({...a,good:!wrong});$('marks').children[q].className='punched';$('ticketDots').children[q].className='hit';$('hole').className='right';$('help').textContent='Well done! Ticket punched.';fx(3,.6);q++
+ let step=list.length===12?3:4
+ if(q%step===0&&q<list.length)scenery([m,7,9,8][q/step])
+ timer=setTimeout(()=>{if(q===list.length)finish(true);else if(deadline&&Date.now()>=deadline)finish(false);else ask()},680)
+ return}
+ if(k==='⌫')typed=typed.slice(0,-1)
+ else if(/^\d$/.test(k)&&typed.length<4){if(!start){start=Date.now();if(timed)deadline=start+180000}typed+=k}
+ $('hole').textContent=typed||'?'
+}
+function finish(done){
+ clearTimeout(timer);arrival=performance.now();show('result');scenery(m);fx(2);let n=rows.filter(r=>r.good).length
+ let id=m+'-'+g
+ if(done){if(!saved[id]||saved[id].n<n)saved[id]={n};try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
+ $('endplace').textContent=D[m][0]+' · '+M[m].title;$('finish').textContent=done?'You’ve arrived!':'Time’s up!'
+ $('bilan').textContent=q+' completed out of '+list.length+' · '+n+' right first time.'
+ let again=list.filter((_,i)=>!rows[i]?.good)
+ $('recap').innerHTML=again.length?'<b>Try these again</b><br>'+again.map(a=>a.text.replace('_','<strong>'+a.answer+'</strong>')).join('<br>'):'You got them all right first time!'
+ $('next').textContent=!done?'Untimed':g+1<M[m].groups.length?'Set 2':m===6?'Stations':'Next station'
+ $('next').onclick=()=>!done?go(false):g+1<M[m].groups.length?select(m,g+1):m===6?routes():select(m+1,0)
 }
 
-updateSoundButton();
-soundBtn.addEventListener("click",()=>{
-  soundEnabled = !soundEnabled;
-  try { localStorage.setItem("calcul-p2-sound", soundEnabled ? "on" : "off"); } catch {}
-  updateSoundButton();
-  armAudio();
-});
-
-const menuView=document.getElementById("menuView");
-const gameView=document.getElementById("gameView");
-const endView=document.getElementById("endView");
-const exerciseMenu=document.getElementById("exerciseMenu");
-const num=document.getElementById("num");
-const timer=document.getElementById("timer");
-const score=document.getElementById("score");
-const progressBar=document.getElementById("progressBar");
-const exerciseTitle=document.getElementById("exerciseTitle");
-const skill=document.getElementById("skill");
-const grid=document.getElementById("grid");
-const feedback=document.getElementById("feedback");
-const startNote=document.getElementById("startNote");
-
-function menu(){
-  stopTimer();
-  gameView.classList.add("hidden");
-  endView.style.display="none";
-  menuView.classList.remove("hidden");
-  menuTitle.focus();
+for(let k of '123456789⌫0V'){let b=document.createElement('button');b.textContent=k==='V'?'Check':k;b.onclick=()=>enter(k==='V'?'OK':k);$('pad').append(b)}
+$('home').onclick=routes;$('free').onclick=()=>go(false);$('timed').onclick=()=>go(true);$('again').onclick=()=>go(timed)
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'Sound ×':'Sound ✓';sync()}
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})
+if(!document.fullscreenEnabled)$('fs').hidden=true
+function picture(i){photo=(i+S.length)%S.length;$('big').src=S[photo];$('label').textContent=photo<7?D[photo].slice(0,2).join(' · '):['The Great Crossing','The dining car','Leaving the tunnel'][photo-7];A.forEach(a=>a.pause());fx(photo<7?D[photo][2]:[0,9,5][photo-7],.34)}
+$('album').onclick=()=>{$('gallery').showModal();picture(m)}
+$('gallery').onclose=()=>{A.forEach(x=>x.pause());sync()}
+$('close').onclick=()=>$('gallery').close();$('prev').onclick=()=>picture(photo-1);$('forward').onclick=()=>picture(photo+1)
+document.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.repeat)return
+ if($('gallery').open){if(e.key==='ArrowRight')picture(photo+1);if(e.key==='ArrowLeft')picture(photo-1);return}
+ if(!['play','yes'].includes(mode))return
+ if(/^[0-9]$/.test(e.key)||['Enter','Backspace','Delete'].includes(e.key)){e.preventDefault();enter(e.key==='Enter'?'OK':e.key.length>1?'⌫':e.key)}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause=Date.now();else if(pause&&deadline)deadline+=Date.now()-pause;sync()})
+$('print').onclick=()=>{let w=window.open('','_blank');if(!w)return;w.document.write('<html lang="en"><meta charset=utf-8><title>'+M[m].title+'</title><style>body{font:18px Arial}section{break-before:page}section:first-of-type{break-before:auto}li{margin:18px}b{color:#953600}@media print{button{display:none}}.land{animation:none}#gallery #albumHD{width:100%;height:100%}#gallery #close{z-index:5}#shade{opacity:.82}</style><button onclick="print()">Print or save as PDF</button>'+[0,1].map(key=>'<section><p>Year 3 · Term 2 · '+D[m][0]+' · Set '+(g+1)+'</p><h2>'+M[m].title+'</h2>'+(key?'Answer key':'Name ____________________ Date ____________')+'<ol>'+list.map(a=>'<li>'+a.text.replace('_',key?'<b>'+a.answer+'</b>':'_____')+'</li>').join('')+'</ol></section>').join('')+'</html>');w.document.close()}
+setInterval(()=>{if(mode==='play'&&deadline&&!document.hidden){let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finish(false)}},150)
+const engine=new Image;engine.src='/assets/train-merveilles/engine.webp'
+const cv=document.querySelector('main>canvas'),c=cv.getContext('2d')
+let W,H,dpr
+function size(){W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio,2);cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size)
+let spin=0,prevT=0,progress=0
+function animate(ms){
+ requestAnimationFrame(animate);if(!engine.naturalWidth||ms-prevT<25)return
+ let dt=Math.min(.06,(ms-prevT)/1000);prevT=ms
+ let moving=mode==='play'||mode==='yes',speed=moving?1:mode==='result'?Math.max(0,1-(ms-arrival)/2400):0
+ spin+=dt*speed*5;let z=ms/1000,portrait=W<=H,base=H*(portrait?.38:.915),width=Math.min(W*(portrait?.5:.43),H*(portrait?.41:.87)),k=width/550
+ c.clearRect(0,0,W,H)
+ c.fillStyle='#160e0b';c.fillRect(0,base,W,10);c.fillStyle='#cfb797';c.fillRect(0,base,W,2)
+ for(let x=-(spin*42*k)%(65*k);x<W;x+=65*k){c.fillStyle='#3e2113';c.fillRect(x,base+6,30*k,10*k)}
+ progress+=((moving?q/list.length:0)-progress)*.05
+ c.save();c.translate(portrait?W*.465:W*(.026+.047*progress),base-280*k);c.scale(k,k)
+ for(let i=0;i<34;i++){let p=(z*.44+i*.618)%1,x=465-p*(140+speed*235)+Math.cos(i*44+p*6)*p*53,y=33-199*p+17*p*Math.sin(i+z),r=11+p*60
+ let grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,'rgba(255,251,238,'+(.35*(1-p))+')');grad.addColorStop(1,'#faf6f000');c.fillStyle=grad;c.fillRect(x-r,y-r,2*r,2*r)}
+ c.drawImage(engine,0,0,550,309.5)
+ for(let [x,y,r] of [[118,235,38],[222,235,38],[319,235,38],[412,254,21],[485,254,21]]){
+ c.save();c.translate(x,y);c.rotate(spin*42/r);c.beginPath();c.arc(0,0,r,0,7);c.clip();c.drawImage(engine,-x,-y,550,309.5);c.restore()}
+ let u=18*Math.cos(spin),v=18*Math.sin(spin)
+ for(let [col,w] of [['#281508',9],['#cfbda3',5],['#fff2cd',1]]){c.beginPath();c.moveTo(117+u,235+v);c.lineTo(320+u,235+v);c.lineTo(384,215);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ for(let x of [118,222,319]){c.fillStyle='#56310e';c.beginPath();c.arc(x+u,235+v,6,0,7);c.fill();c.stroke()}
+ c.restore()
+ if(scene===7&&moving){c.strokeStyle='#e6edff44';c.lineWidth=1;for(let i=0;i<72;i++){let y=((z*.93+i*.618)%1)*H,x=W*((i*.79)%1)-.3*y;c.beginPath();c.moveTo(x,y);c.lineTo(x-9,y+26);c.stroke()}}
 }
-function buildMenu(){
-  const accents = ["cyan","mint","violet","amber","cyan","violet","mint"];
-  for(let index=0; index<exercises.length; index+=2){
-    const first = exercises[index];
-    const card = document.createElement("section");
-    const heading = document.createElement("h3");
-    const options = document.createElement("div");
-    card.className = "skill-card";
-    card.dataset.accent = accents[index/2];
-    heading.textContent = first.title;
-    options.className = "series";
-    [first, exercises[index+1]].forEach((exercise, series)=>{
-      const button = document.createElement("button");
-      const count = document.createElement("span");
-      button.className = "exbtn";
-      button.type = "button";
-      button.textContent = `Set ${series+1}`;
-      button.setAttribute("aria-label",`${first.title}, set ${series+1}, ${exercise.items.length} calculations`);
-      count.className = "series-count";
-      count.textContent = `${exercise.items.length} calculations`;
-      button.append(count);
-      button.addEventListener("click",()=>startExercise(index+series));
-      options.append(button);
-    });
-    card.append(heading,options);
-    exerciseMenu.append(card);
-  }
-}
-function startExercise(i){
-  armAudio();
-  exIndex=i;
-  menuView.classList.add("hidden");
-  endView.style.display="none";
-  gameView.classList.remove("hidden");
-  renderExercise();
-}
-function renderExercise(){
-  stopTimer();
-  seconds=180;started=false;locked=false;
-  updateTimer();
-  const ex=exercises[exIndex];
-  num.textContent=`${exIndex+1} / ${exercises.length}`;
-  exerciseTitle.textContent=`${ex.title} · Set ${exIndex%2+1}`;
-  skill.textContent=ex.skill;
-  score.textContent=`0 / ${ex.items.length}`;
-  progressBar.style.width=`${(exIndex/exercises.length)*100}%`;
-  feedback.textContent="";
-  delete feedback.dataset.result;
-  startNote.textContent="The timer starts when you enter your first answer.";
-  grid.innerHTML="";
-  ex.items.forEach((item,idx)=>{
-    const card=document.createElement("div");
-    card.className="calc answer-entry";
-    const row=document.createElement("div");
-    row.className="equation-row";
-    const left=item.left.match(/\d+|[+=-]/g) || [];
-    const right=item.right.match(/\d+|[+=-]/g) || [];
-    // Estimate the row's width in em so longer equations also fit on narrow cards.
-    const terms=[...left,...right];
-    const termsWidth=terms.reduce((width,term)=>width+(/^[0-9]/.test(term)?term.length*.79:.86),0);
-    row.style.setProperty("--equation-width",String(4.2 + termsWidth + terms.length*.17));
-    function appendTerms(terms){
-      for(const term of terms){
-        const span=document.createElement("span");
-        span.textContent=term === "-" ? "−" : term;
-        if(/^[0-9]/.test(term)) span.className="operand";
-        row.appendChild(span);
-      }
-    }
-    appendTerms(left);
-    const input=document.createElement("input");
-    input.type="text";
-    input.inputMode="numeric";
-    input.autocomplete="off";
-    input.maxLength=4;
-    input.dataset.index=idx;
-    input.setAttribute("aria-label",`Answer ${idx+1} : ${item.left} … ${item.right}`.trim());
-    input.addEventListener("input",()=>{
-      input.value=input.value.replace(/[^0-9]/g,"");
-      input.classList.remove("good","bad");
-      if(!started && input.value!=="") startTimer();
-    });
-    input.addEventListener("keydown",e=>{
-      if(e.key==="Enter"){
-        const inputs=[...grid.querySelectorAll("input")];
-        const pos=inputs.indexOf(input);
-        if(pos<inputs.length-1) inputs[pos+1].focus();
-      }
-    });
-    row.appendChild(input);
-    appendTerms(right);
-    card.appendChild(row);
-    grid.appendChild(card);
-  });
-  const first=grid.querySelector("input");
-  if(first)setTimeout(()=>first.focus(),50);
-}
-function startTimer(){
-  if(started||locked)return;
-  started=true;
-  startNote.textContent="Timer running.";
-  timerId=setInterval(()=>{
-    seconds--;
-    updateTimer();
-    if(seconds<=0){
-      seconds=0;
-      updateTimer();
-      finishExercise(true);
-    }
-  },1000);
-}
-function stopTimer(){
-  if(timerId){clearInterval(timerId);timerId=null}
-}
-function updateTimer(){
-  const m=Math.floor(seconds/60);
-  const s=seconds%60;
-  timer.textContent=`${m}:${String(s).padStart(2,"0")}`;
-  timer.classList.remove("warn","danger");
-  if(seconds<=30)timer.classList.add("danger");
-  else if(seconds<=60)timer.classList.add("warn");
-}
-function finishExercise(timeUp=false){
-  if(locked)return;
-  locked=true;
-  stopTimer();
-  const ex=exercises[exIndex];
-  const inputs=[...grid.querySelectorAll("input")];
-  let good=0,answered=0;
-  inputs.forEach((inp,i)=>{
-    inp.disabled=true;
-    if(inp.value!=="")answered++;
-    if(inp.value!==""&&Number(inp.value)===ex.items[i].ans){
-      good++;inp.classList.add("good");
-    }else if(inp.value!==""){
-      inp.classList.add("bad");
-      inp.setAttribute("aria-invalid","true");
-    }
-  });
-  score.textContent=`${good} / ${ex.items.length}`;
-  feedback.dataset.result=good===ex.items.length?"correct":answered>good?"error":"partial";
-  playCorrection(good>0,answered>good);
-  feedback.textContent=(timeUp?"Time is up! ":"")+`${good} correct answer${good===1?"":"s"} out of ${ex.items.length}. ${answered} calculation${answered===1?"":"s"} answered.`;
-  startNote.textContent="Exercise complete.";
-  progressBar.style.width=`${((exIndex+1)/exercises.length)*100}%`;
-}
-document.getElementById("checkBtn").addEventListener("click",()=>{
-  armAudio();
-  finishExercise(false);
-});
-document.getElementById("restartBtn").addEventListener("click",renderExercise);
-const pdfExport=document.createElement('button');pdfExport.type='button';pdfExport.className=document.getElementById("restartBtn").className;pdfExport.textContent="Export calculations as PDF";pdfExport.onclick=()=>window.exportCalculCE1(exercises[exIndex].title,exercises[exIndex].items.map(x=>[x.left,'_',x.right].join(' ').trim().replace(/-/g,'−')),{lang:"en"});document.getElementById("restartBtn").after(pdfExport);
-
-document.getElementById("menuBtn").addEventListener("click",menu);
-document.getElementById("nextBtn").addEventListener("click",()=>{
-  if(exIndex<exercises.length-1)startExercise(exIndex+1);
-  else{
-    stopTimer();
-    gameView.classList.add("hidden");
-    endView.style.display="block";
-    document.getElementById("endText").textContent="You completed all 14 Term 2 review exercises.";
-  }
-});
-document.getElementById("endMenuBtn").addEventListener("click",menu);
-buildMenu();
-</script>
-</body>
-</html>
+routes();requestAnimationFrame(animate)
+</script><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script></html>
