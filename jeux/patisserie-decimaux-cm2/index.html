@@ -1,5 +1,6 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Des fractions décimales aux nombres décimaux • CM2</title>
-<link rel="canonical" href="https://bleja972.github.io/jeux/patisserie-decimaux-cm2/"><meta name="description" content="100 défis pour passer des fractions décimales aux nombres à virgule, du dixième au millième."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/patisserie-decimaux-cm2-fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>header a{color:inherit;text-decoration:none;padding:.25em}header{flex-wrap:wrap}:root{--MORE:url(/assets/patisserie-ce1/0.webp)}:root{--FOOD:url(/assets/patisserie-ce1/1.webp)}:root{--BG:url(/assets/patisserie-ce2/bg.webp);--fresh:url(/assets/patisserie-ce2/food.webp);--props:url(/assets/patisserie-ce2/props.webp)}
+
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Des fractions décimales aux nombres décimaux • CM2</title><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/patisserie-decimaux-cm2/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/patisserie-decimaux-cm2/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/patisserie-decimaux-cm2/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/patisserie-decimaux-cm2/"><link rel="canonical" href="https://bleja972.github.io/jeux/patisserie-decimaux-cm2/"><meta name="description" content="100 défis sur les dixièmes, centièmes et millièmes. Compare des quantités et passe des fractions décimales aux nombres décimaux."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/patisserie-decimaux-cm2-fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script>
+<style>header a{color:inherit;text-decoration:none;padding:.25em}header{flex-wrap:wrap}:root{--MORE:url(/assets/patisserie-ce1/0.webp)}:root{--FOOD:url(/assets/patisserie-ce1/1.webp)}:root{--BG:url(/assets/patisserie-ce2/bg.webp);--fresh:url(/assets/patisserie-ce2/food.webp);--props:url(/assets/patisserie-ce2/props.webp)}
 *{box-sizing:border-box}body{margin:0;color:#ffefd6;font:clamp(16px,1.3vw,34px) system-ui;background:#291309}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b080477,#24100a30 60%,#170800a3),var(--BG) center/cover;z-index:-1}
 button{color:inherit;font:inherit;font-weight:650;border:1px solid #deb06d99;background:#28130cec;border-radius:2em;padding:.6em 1.1em;cursor:pointer;transition:transform .18s,filter .2s}button:hover:not(:disabled),button:focus-visible{filter:brightness(1.2);transform:translateY(-3px);outline:2px solid #ffd585}button:disabled{opacity:.55;cursor:default}
 header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;padding:1.6vh 3vw;font-size:.86em}main{text-align:center;width:94%;margin:auto;padding-bottom:2vh}
@@ -129,7 +130,21 @@ body{overflow-x:hidden}.measure .ruler{margin:4em auto 3.2em}
 .linebox .target:after{content:'▼';position:absolute;bottom:100%;left:50%;color:#ffc652;transform:translateX(-50%);font-size:1.7em}
 #feedback{line-height:1.6}.work .eq{line-height:1.3}.model p{margin:1em 0 0}.ok .pad{display:none}
 @media(max-width:850px){.matrix{width:min(70vw,33vh)}.units .matrix{width:min(29%,12vh)}.units .matrix:only-child{width:min(48vw,25vh)}.units .strip,.units .strip:only-child{width:72%}.model .dessert{width:min(50vw,22vh)}.work p{margin:5px auto}.stage{margin:.5em auto}.model p{margin:.4em}.linebox{margin:2em auto}.work .eq{font-size:1.2em}}
-</style>
+.bands{font:bold clamp(16px,1.3vw,25px)/1 Georgia,serif;color:#fff4d7;padding-right:.5em;--offset:2.7em}
+.bands .scale{display:flex;justify-content:space-between;margin-left:var(--offset);height:1.05em;align-items:center}
+.bands .scale span{width:0;display:flex;justify-content:center;font:600 .8em system-ui}
+.band{display:grid;grid-template-columns:var(--offset) 1fr;align-items:center;margin-top:.32em}
+.band .track{height:1.45em;background:#f8e9d8;position:relative;box-shadow:0 2px 6px #100501;overflow:hidden;border-radius:3px}
+.band .level{height:100%;background:linear-gradient(#ffdf80,#e7941b);transform-origin:left;animation:growFraction 1.05s ease-out both}
+.band:last-child .level{background:linear-gradient(#ffb8a7,#de6651)}
+.band .track>*:not(.level){position:absolute;top:0;bottom:0;transform:translateX(-50%);width:1px;background:#49220dbb}
+.band .track .major{width:2px;background:#381600}
+.band .track b{width:3px;background:white;box-shadow:0 0 2px 1px #49220d;animation:showEnd .18s 1s both}
+@keyframes growFraction{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes showEnd{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){.panel:has(.bands) .art{width:min(100%,36vh)}.panel:has(.bands) .stage{gap:.35em}.panel:has(.bands) .work p{margin:.25em}.panel:has(.bands) .eq{margin:.15em}}
+@media(prefers-reduced-motion:reduce){.band .track .level,.band .track b{animation:none}}
+.bands{--offset:4.2em}.model:has(.bands) .art{max-height:23vh;object-fit:contain}</style>
 <style>@font-face{font-family:Plume;src:url(/assets/cinema/GreatVibes.woff) format("woff");font-weight:400;font-display:swap}#app h1,.signature{font:400 min(4.85vw,8.35vh)/1.24 Plume,cursive;letter-spacing:normal;font-synthesis:none;text-shadow:0 2px 6px #160500,0 0 16px #2c0f01;color:#ffe9b2;margin:.1em auto;text-wrap:balance}#app h1 span{white-space:nowrap}#app .signature{font-size:clamp(25px,3vw,60px);text-transform:none;text-shadow:none;color:inherit}@media(max-width:850px){#app h1{font-size:8.8vw;line-height:1.13}#app h1 span{display:block}}</style><canvas id="air" aria-hidden="true"></canvas><header><nav><a href="/">⌂ Accueil</a><button onclick="menu()">← Vitrine</button></nav><nav><a target="_blank" href="/pdf/patisserie-decimaux-cm2-fr.pdf?v=46adbb50">PDF et corrigé</a><a href="/fiches/patisserie-decimaux-cm2/#jeux-lies" target="_blank">Jeux associés</a><button id=sound onclick="mute()">Son activé</button><button onclick="screenMode()">Plein écran</button></nav></header><main id=app></main>
 <script>
 const titlesCM=['Les dixièmes','Les centièmes','Le chocolatier','La balance','Les millièmes','Le livre des recettes','La règle du chef','Les étiquettes','Le nappage','Les commandes']
@@ -182,7 +197,7 @@ if(m===0||m===1){
 let parts=Math.ceil(q.n/q.d),c=''
 for(let r=0;r<parts;r++){let k=Math.min(q.d,q.n-r*q.d);c+='<div class="matrix '+(q.d===10?'strip':'')+'">'+seq(j=>q.d===10?'<i class="'+(j<k?'filled':'')+'"></i>':seq(h=>'<i class="'+(j*10+h<k?'filled':'')+'"></i>').join('')).join('')+'</div>'}
 return '<div class="units">'+c+'</div><p>Une tablette = 1 unité</p>'}
-if(m===2)return '<div class="matrix edit '+(q.d===10?'strip':'')+'">'+Array.from({length:q.d},(_,j)=>'<button aria-label="Case '+(j+1)+'" aria-pressed="false" onclick="paint(this)"></button>').join('')+'</div><p id="dose"></p>'
+if(m===2)return '<div class="matrix edit '+(q.d===10?'strip':'')+'">'+Array.from({length:q.d},(_,j)=>'<button aria-label="Case '+(j+1)+'" aria-pressed="false" onclick="paint(this)"></button>').join('')+'</div><p><strong id="unit">Une tablette = 1 unité</strong><br><span id="dose"></span></p>'
 if(m===3||m===8)return '<canvas class="art" width="1120" height="560"></canvas>'
 if(m===6)return '<div class="linebox">'+Array.from({length:11},(_,j)=>'<button aria-label="Graduation '+(j+1)+'" '+(i%2?'disabled':'onclick="check('+j+')"')+' class="'+(i%2&&j===q.k?'target':'')+'">'+(j===0||j===10?'<span>'+D(q.b+j,q.d)+'</span>':'')+'</button>').join('')+'</div><p>Un intervalle = '+frac('1/'+q.d)+'</p>'
 if(m===5)return '<div class="book"></div>'
@@ -204,7 +219,21 @@ if(m===2)refresh();animateScene();fx([16,0,1,12,0,15,2,11,14,13][m])
 }
 function digit(v){if(locked)return;field.value=v==='⌫'?field.value.slice(0,-1):(field.value+v).slice(0,9)}
 function submitCM(){let v=field.value.trim().replace('.',',');if(!(/^\d+(,\d+)?$/).test(v)||m===7&&v.includes(',')){$('feedback').textContent=m===7?'Écris un nombre entier.':'Écris un nombre, par exemple 0,25.';return}check(v)}
+function showBands(){
+ const val=t=>t.includes('/')?Number(t.split('/')[0])/Number(t.split('/')[1]):Number(t.replace(',','.'))
+ const pair=q.eq.split('?').map(s=>s.trim()), units=Math.ceil(Math.max(...pair.map(val)))
+ const ticks=Array.from({length:units+1},(_,n)=>'<span>'+n+'</span>').join('')
+ const rows=pair.map((text,j)=>{
+  const b=10,end=100*val(text)/units
+  let marks=''
+  for(let n=1;n<units*b;n++)marks+='<i class="'+(n%b?'minor':'major')+'" style="left:'+100*n/(units*b)+'%"></i>'
+  return '<div class="band"><div>'+frac(text)+'</div><div class="track"><div class="level" style="width:'+end+'%"></div>'+marks+'<b style="left:'+end+'%"></b></div></div>'
+ }).join('')
+ const model=app.querySelector('.model')
+ if(!model.querySelector('.bands'))model.insertAdjacentHTML('beforeend','<div class="bands" role="img" aria-label="Deux bandes à la même échelle pour comparer '+pair.join(' et ')+'"><div class="scale">'+ticks+'</div>'+rows+'</div>')
+}
 function check(value){
+ if(m===3)showBands()
 if(locked)return
 let v=String(value),ok=v===q.expect||field&&Number(v.replace(',','.'))===Number(q.expect.replace(',','.'))
 if(!ok){tries++;fx(11,.2);$('feedback').innerHTML=tries>1?'Reprends avec cette égalité · '+frac(q.sol):q.hint;if(field){field.value='';if(!matchMedia('(pointer:coarse)').matches)field.focus()}return}
