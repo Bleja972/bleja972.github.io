@@ -106,6 +106,7 @@ function activateCatalogue(source) {
     }) : [];
     return {
       ...game,
+      levels: language === 'fr' && /^Chronomaths\b.*\bCE1\b/.test(game.title) ? ['CE1'] : game.levels,
       ficheUrl: game.ficheUrl || card?.querySelector('a[href*="/fiches/"]')?.getAttribute('href'),
       image: game.thumb || game.image || card?.querySelector('img')?.getAttribute('src'),
       capture: game.screenshotUrl || game.image,
@@ -184,7 +185,7 @@ function activateCatalogue(source) {
   const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级', CM2: '五年级' };
   const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º', CM2: '5.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
-  const levelLine = game => game.levels.map(levelLabel).join(' · ');
+  const levelLine = game => state.niveau === 'tous' ? game.levels.map(levelLabel).join(' · ') : levelLabel(state.niveau);
   const groupOrder = ['numeration', 'mental', 'pose', 'problemes', 'geometrie', 'mesures', 'codage', 'logique', 'lecture', 'orthographe', 'grammaire', 'conjugaison', 'vocabulaire', 'ecriture'];
   const groups = new Map(catalogue.map(game => [
     game.group, isEnglish && game.group === 'numeration' ? 'Number skills' : game.groupName,
@@ -216,7 +217,7 @@ function activateCatalogue(source) {
   const normalize = value => String(value).toLocaleLowerCase(language).normalize('NFD')
     .replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/[^a-z0-9\p{Script=Han}]+/gu, ' ').trim();
   const searchIndex = new Map(catalogue.map(game => {
-    const content = [game.title, game.subject, subjects[subjectOf(game)], game.groupName, game.skillName, game.short, game.description, game.objective, game.levels.join(' '), levelLine(game), ...(game.accessibility || []), game.localHeritage].join(' ');
+    const content = [game.title, game.subject, subjects[subjectOf(game)], game.groupName, game.skillName, game.short, game.description, game.objective, game.levels.join(' '), game.levels.map(levelLabel).join(' · '), ...(game.accessibility || []), game.localHeritage].join(' ');
     return [game.id, normalize(content)];
   }));
 
@@ -365,7 +366,18 @@ function activateCatalogue(source) {
 
   const playLabel = game => localise('Jouer', game.contentLanguage === 'fr' ? 'Play in French' : 'Play', game.contentLanguage === 'fr' ? '法语游戏' : '开始游戏', game.contentLanguage === 'fr' ? 'Jugar en francés' : 'Jugar');
 
+  function forLevel(game) {
+    if (!game || language !== 'fr' || state.niveau === 'tous') return game;
+    const extras = game.extras.filter(link => {
+      const grades = link.textContent.match(/\b(?:CP|CE1|CE2|CM1|CM2)\b/g);
+      return !grades || grades.includes(state.niveau);
+    });
+    const short = (game.short || '').replace('Choisis le niveau CP, CE1 ou CE2.', 'Choisis le niveau ' + state.niveau + '.');
+    return {...game, extras, title:game.title.replace(/ · CE1 et CE2$/, ''),
+      short:state.niveau === 'CP' ? short : short.replace(/\. Au CP[ :,].*$/, '.')};
+  }
   function card(game, eager = false) {
+    game = forLevel(game);
     const image = game.image
       ? `<button data-preview="${game.id}" class="image-button" type="button" aria-label="${previewLabel}${escape(game.title)}">
            <img src="${escape(game.image)}" alt="${escape(game.alt || game.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
@@ -493,7 +505,7 @@ function activateCatalogue(source) {
     if (list.length === 1) return card(list[0]);
     const sorted = [...list].sort((a,b) => a.variantLabel.localeCompare(b.variantLabel,'fr',{numeric:true}));
     const first = sorted[0];
-    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape([...new Set(sorted.flatMap(g=>g.levels))].join(' · '))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>' +cardPdfLinks(g)+relatedCard(g)+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
+    return '<article class="game-card" data-card-subject="'+subjectOf(first)+'"><div class="game-image"><button class="image-button" type="button" data-preview="'+escape(first.id)+'" aria-label="'+escape(previewLabel+first.title)+'"><img src="'+escape(first.image)+'" alt="'+escape(first.alt || first.title)+'" loading="lazy" decoding="async"></button></div><div class="card-body"><p class="card-meta">'+escape(state.niveau === 'tous' ? [...new Set(sorted.flatMap(g=>g.levels))].join(' · ') : levelLine(first))+' / '+escape(first.groupName)+'</p><h3 class="card-title">'+escape(familyTitles[first.family])+'</h3><p class="card-description">'+sorted.length+' variantes disponibles. Choisis ton exercice.</p><div style="display:grid;gap:6px">'+sorted.map(g=>'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><a class="control control-outline play" style="flex:1" href="'+escape(playHref(g.id,g.url,state.niveau))+'" rel="noopener"'+trackingAttributes(g.tracking)+'>'+icon('play')+' '+escape(g.variantLabel)+'</a>' +cardPdfLinks(g)+relatedCard(g)+(g.ficheUrl ? '<a class="quiet-link" href="'+escape(g.ficheUrl)+'" aria-label="'+escape('Fiche pédagogique de '+g.title)+'">'+escape(g.title)+'</a>' : '')+'<button type="button" class="icon-button" data-preview="'+escape(g.id)+'" aria-label="'+escape(previewLabel+g.title)+'">'+icon('zoom')+'</button><button type="button" class="icon-button" data-favorite="'+escape(g.id)+'" aria-pressed="false">'+icon('heart')+'</button></div>').join('')+'</div></div></article>';
   }
   function renderResults(results = visibleGames()) {
     const entries = state.niveau !== 'tous' && state.domaine !== 'tous' ? results.map(game => [game]) : groupResults(results);
@@ -519,6 +531,17 @@ function activateCatalogue(source) {
   }
 
   function render() {
+    const selection = weekly.filter(levelMatches);
+    $('#weekly-grid').innerHTML = selection.map(game => card(game, true)).join('');
+    const section = $('#weekly-grid').closest('section');
+    if (section) section.hidden = !selection.length;
+    for (const link of all('#cine .csubjects a, #cine a[href*="#search"]')) {
+      const url = new URL(link.href);
+      if (url.pathname !== location.pathname) continue;
+      if (state.niveau === 'tous') url.searchParams.delete('niveau');
+      else url.searchParams.set('niveau', state.niveau);
+      link.href = url.href;
+    }
     $('#catalogue-title').textContent = collectionLabels[state.collection] || localise('Le catalogue des jeux', 'Game catalogue', '游戏目录', 'Catálogo de juegos');
     $('#catalogue-intro').textContent = state.collection === 'favoris'
       ? localise('Retrouve les jeux enregistrés sur cet appareil.', 'Find the games you saved on this device.', '在这里查看你在此设备上收藏的游戏。', 'Encuentra los juegos guardados en este dispositivo.')
@@ -539,7 +562,7 @@ function activateCatalogue(source) {
   }
 
   function openPreview(button) {
-    const game = games.get(button.dataset.preview);
+    const game = forLevel(games.get(button.dataset.preview));
     previewTrigger = button;
     $('#preview-title').textContent = game.title;
     $('#preview-meta').textContent = levelLine(game) + ' / ' + game.groupName;
@@ -572,7 +595,7 @@ function activateCatalogue(source) {
     if (link) {
       if (language === 'fr' && link.hasAttribute('data-level-link') && link.getAttribute('href')?.startsWith('/niveau/')) return;
       event.preventDefault();
-      const patch = { ...defaults, niveau: link.dataset.levelLink || 'tous' };
+      const patch = { ...defaults, niveau: link.dataset.levelLink || (link.hasAttribute('data-all-classes') ? 'tous' : state.niveau) };
       if ('favoritesLink' in link.dataset) patch.collection = 'favoris';
       if ('weeklyLink' in link.dataset) patch.collection = 'semaine';
       if ('newLink' in link.dataset) patch.collection = 'nouveautes';
@@ -637,7 +660,7 @@ function activateCatalogue(source) {
   renderLevelLinks();
   const weeklyIds = $('#weekly-grid').dataset.weeklyGames?.split(' ') || ['jeu-1', 'jeu-3', 'jeu-4'];
   const weekly = weeklyIds.map(id => games.get(id)).filter(Boolean);
-  if (weekly.length) $('#weekly-grid').innerHTML = weekly.map(game => card(game, true)).join('');
+
   render();
   $('#catalogue').classList.add('catalogue-ready');
   if (location.hash === '#search') {
