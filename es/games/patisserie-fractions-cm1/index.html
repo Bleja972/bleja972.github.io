@@ -27,6 +27,19 @@ h1,h2,p{margin:.28em auto}h1,h2{font:italic bold min(5.2vw,9vh) Georgia;color:#f
 @media(prefers-reduced-motion:reduce){.tablet2 i{animation:none}}
  .dessert{width:min(26vw,38vh);height:auto;aspect-ratio:1;border-radius:1em;box-shadow:0 6px 21px #190802;border:1px solid #e8ba81}.work p{margin-bottom:1em}.answer{font:bold 1.15em Georgia;padding:.55em .75em;min-width:2.6em}.tablet2{padding:.35em}.piece[role],.tablet2 i[role]{cursor:pointer}.piece[role]:focus-visible,.tablet2 i[role]:focus-visible{filter:drop-shadow(0 0 8px gold) brightness(1.6)}.eq input,#word{font:inherit;width:3em;border:1px solid #dcac62;background:#ffedd2;border-radius:.28em;color:#411b09;text-align:center;padding:.12em}#word{display:block;width:94%;padding:.55em;margin:1em auto}.measure{display:block}.measure .work{width:96%;margin:auto}.ruler{position:relative;width:90%;height:4px;background:#ffe8b6;margin:5em auto 4em}.tick{position:absolute;top:50%;transform:translate(-50%,-50%);border:none;background:none;width:5%;height:3.5em;padding:0;opacity:1!important;transition:none}.tick:hover:not(:disabled){transform:translate(-50%,-50%);background:#ffd87844}.tick:before{content:'';position:absolute;width:3px;height:1.15em;background:#ffe8b6;top:50%;left:50%;transform:translate(-50%,-50%)}.big:before{height:2em}.tick span,.tick b{position:absolute;left:50%;transform:translateX(-50%);top:85%}.tick b{top:-30%;color:#ffcb6e}.marked:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1.1em;aspect-ratio:1;background:#ff6177;border:2px solid white;border-radius:100%}.ribbon{position:absolute;bottom:.95em;height:1.2em;left:0;background:linear-gradient(#ffb625,#fff2a1,#cc7620);border-right:2px solid #ffe7b5;animation:stretch .75s both;transform-origin:left}@keyframes stretch{from{transform:scaleX(0)}}.panel{max-width:95vw}
 @media(max-width:850px){.dessert{width:min(38vw,19vh)}.ruler{width:98%}.measure .work{width:100%}.tick{width:6%}.work p{margin-bottom:.55em}.answer{font-size:1.05em}.eq input{width:2.9em}}
+.tablet2.whole{width:min(36vw,57vh);gap:3px}
+.duel{width:min(36vw,50vh);font:bold clamp(18px,1.55vw,30px) Georgia;color:#fff4d7}
+.duel>div{display:grid;grid-template-columns:2.4em 1fr;align-items:center;margin:.55em 0;min-height:2.6em}
+.duel .rail{position:relative;display:flex;height:1.55em;gap:0;box-shadow:0 3px 8px #170801}
+.duel .part{flex:1;background:#f8e9d8;border:1px solid #48230e;box-sizing:border-box}
+.duel .fill{background:linear-gradient(#ffdf80,#e7941b);animation:fillBar .35s backwards}
+.duel .lower .fill{background:linear-gradient(#ffb8a7,#de6651)}
+.duel .axis{height:1.2em;font:600 .8em system-ui;display:flex;justify-content:space-between;margin-left:3em}
+.duel .unit{position:absolute;top:-.25em;bottom:-.25em;width:3px;background:#ffe5a0;box-shadow:0 0 0 1px #492607}
+.duel .end{position:absolute;top:-.22em;bottom:-.22em;border-right:3px solid white;box-shadow:1px 0 2px #4c2412}
+@keyframes fillBar{from{transform:scaleX(0);transform-origin:left}}
+@media(max-width:850px){.duel{width:min(76vw,420px);font-size:18px}.tablet2.whole{width:min(75vw,39vh)}}
+@media(prefers-reduced-motion:reduce){.duel .fill{animation:none}}
 </style>
 <header><nav><a href="/es/">⌂ Inicio</a><button onclick="menu()">← Vitrina</button><a href="/es/fiches/patisserie-fractions-cm1/#parcours-jeux" target="_blank" rel="noopener">Otros cursos</a></nav><nav><a href="/pdf/patisserie-cm1-es.pdf" target="_blank">Ejercicios y soluciones · PDF</a><button id=sound onclick="mute()">Sonido activado</button><button onclick="screenMode()">Pantalla completa</button></nav></header><main id=app></main>
 <script>
@@ -92,7 +105,18 @@ function ruler(o){
  return '<div class="ruler">'+(o.t==='ribbon'?'<div class="ribbon" style="width:'+100*o.k/total+'%"></div>':'')+Array.from({length:total+1},(_,j)=>'<button type="button" class="tick '+(j%o.n?'':'big')+'" style="left:'+100*j/total+'%" '+(o.t==='place'?'onclick="markTick(this,'+j+')"':'disabled')+' aria-label="Marca '+(j+1)+'">'+(j%o.n?'':'<span>'+j/o.n+'</span>')+(o.t==='read'&&j===o.k?'<b>A</b>':'')+'</button>').join('')+'</div>'
 }
 function markTick(el,j){if(locked)return;app.querySelectorAll('.tick').forEach(e=>e.classList.remove('marked'));el.classList.add('marked');chosen=[j];play(3)}
+function comparison(){
+ const vals=q.eq.split('?').map(t=>t.trim())
+ const units=Math.ceil(Math.max(...vals.map(val)))
+ const rows=vals.map((label,j)=>{
+  const [a,b=1]=label.split('/').map(Number)
+  const cells=Array.from({length:units*b},(_,k)=>'<span class="part '+(k<a?'fill':'')+'" style="animation-delay:'+k*.05+'s"></span>').join('')
+  return '<div class="'+(j?'lower':'upper')+'"><span>'+F(label)+'</span><span class="rail">'+cells+(units===2?'<span class="unit" style="left:50%"></span>':'')+'<span class="end" style="left:calc('+(a/(b*units)*100)+'% - 2px)"></span></span></div>'
+ })
+ return '<div class="duel" role="img" aria-label="Dos barras a la misma escala para comparar '+vals.join(' y ')+'"><div class="axis"><span>0</span>'+(units===2?'<span>1</span>':'')+'<span>'+units+'</span></div>'+rows.join('')+'</div>'
+}
 function visual(o,j){
+ if(j===2&&o.paint===undefined)return '<div class="tablet2 whole" role="img" aria-label="Tableta de 24 cuadrados en 4 filas de 6" style="--cols:6">'+'<i class="brown"></i>'.repeat(24)+'</div>'
  if(o.t)return ruler(o)
  if(o.paint!==undefined){
  let k=o.paint?0:o.k
@@ -143,6 +167,7 @@ function pick(j,b){if(locked)return;let v=q.opts[j];if(!q.order)return check(v);
 function check(value){
  if(locked)return
  let fb=$('feedback'),sol=solution(q)
+ if(m===7)app.querySelector('.model').innerHTML=comparison()
  if(value!==q.expect){
  tries++;play(3);fb.innerHTML=tries>1?'Prueba con　'+sol:(q.hint||partsHint[m])
  if(q.order){chosen=[];app.querySelectorAll('.answer').forEach(b=>b.disabled=false);$('order').textContent='…'}
@@ -151,7 +176,8 @@ function check(value){
  locked=true;if(!tries)correct++
  app.querySelectorAll('button,input').forEach(el=>el.disabled=true)
  fb.innerHTML=(tries?'¡Bien corregido!　':'¡Muy bien!　')+sol
- play(4);sprinkle(12)
+ if(m===7)app.querySelector('.work .eq').innerHTML=sol
+ play(4);if(m!==7)sprinkle(12)
  $('next').innerHTML='<button class="gold" onclick="advance()">'+(i===4?'Ver mi resultado':'Siguiente pedido →')+'</button>';$('next').firstChild.focus({preventScroll:true})
 }
 
