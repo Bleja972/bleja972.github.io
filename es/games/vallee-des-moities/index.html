@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Calcula dobles y mitades para que nazcan 10 crías y descubre seis dinosaurios."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/oeufs-ce1-es.webp"><title>El valle de los huevos de dinosaurio • 2.º de Primaria</title>
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Calcula dobles y mitades para que nazcan 10 crías y descubre seis dinosaurios."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/oeufs-ce1-es.webp"><title>El valle de los huevos de dinosaurio • 2.º de primaria</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#23160c;color:#fff4d8;font:bold 17px Arial,sans-serif;overflow:hidden;user-select:none}main{height:100dvh;position:relative;overflow:hidden;background:center center/cover url(/assets/oeufs-ce1/bg.webp);isolation:isolate}
 main:before{content:"";position:absolute;inset:0;z-index:-3;background:inherit}main:after{content:'';position:absolute;inset:0;background:linear-gradient(#1b1009a6,transparent 25%,transparent 73%,#140b04c9);z-index:-1}
@@ -134,7 +134,7 @@ function finish(win){
 }
 document.addEventListener('click',e=>{if(e.target.id!=='print')return
  let questions=[];while(questions.length<20)questions.push(...fill())
- $('sheet').innerHTML='<h2>El valle de los huevos · 2.º de Primaria</h2><p>Nombre ____________________　 Fecha __________</p><p>Calcula '+(twice?'el doble':'la mitad')+' de cada número.</p><div>'+questions.slice(0,20).map(x=>'<p>'+x+' → ______</p>').join('')+'</div>';let d=$('modal');d.close();window.print();$('help').click()})
+ $('sheet').innerHTML='<h2>El valle de los huevos · 2.º de primaria</h2><p>Nombre ____________________　 Fecha __________</p><p>Calcula '+(twice?'el doble':'la mitad')+' de cada número.</p><div>'+questions.slice(0,20).map(x=>'<p>'+x+' → ______</p>').join('')+'</div>';let d=$('modal');d.close();window.print();$('help').click()})
 const scene=$('scene'),ctx=scene.getContext('2d'),fx=$('fx'),f=fx.getContext('2d')
 function resize(){for(let c of [scene,fx]){c.width=innerWidth;c.height=innerHeight}}
 resize();window.addEventListener('resize',resize)

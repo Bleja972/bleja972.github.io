@@ -165,11 +165,11 @@ window.exportCalculCE1=function(title,items,options={}){
  const labels={
  fr:["Commence une série avant de l’exporter.","Autorise les fenêtres contextuelles pour exporter la fiche.","CE1","Imprimer / Enregistrer en PDF","MATHÉMATIQUES • CE1 • CALCUL MENTAL","Prénom : __________________    Date : ______________","Calcule et complète les réponses.","Calcul mental CE1"],
  en:["Start a set before exporting.","Allow pop-ups to export the worksheet.","Year 3","Print / Save as PDF","MATHEMATICS • YEAR 3 • MENTAL MATHS","Name: __________________    Date: ______________","Calculate and fill in the answers.","Year 3 mental maths"],
- es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","2.º de Primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 2.º DE PRIMARIA • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 2.º de Primaria"],
+ es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","2.º de primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 2.º de primaria • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 2.º de primaria"],
  zh:["请先开始一组练习，再导出。","请允许弹出窗口以导出练习。","二年级","打印 / 保存为 PDF","数学 • 二年级 • 心算","姓名：__________________    日期：______________","请计算并填写答案。","二年级心算"]
  };
  const t=(labels[locale]||labels.fr).slice();
- if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
+ if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
 
  const perPage=options.chain?5:options.compact?20:16;
  const rows=items.map(x=>typeof x==="string"?x:x.text).filter(x=>typeof x==="string"&&x.includes("_"));
@@ -198,7 +198,7 @@ window.exportCalculCE1=function(title,items,options={}){
 </main><dialog id="board"><small>Vuelta a Martinica en yola</small><h2 id="heading">Regata de campeones</h2><div>¡Consigue 440 de 600 puntos para ganar! Responde rápido y a la primera.</div><p id="note"></p><table><thead><tr><th>Puesto</th><th>Apodo</th><th>Regata</th><th>Puntos</th><th>Intentos</th></tr></thead><tbody></tbody></table><button id="close">Volver</button></dialog></div><script>
 'use strict';const $=id=>document.getElementById(id);const TOTAL=20;let soundOn=true,phase='intro',sequence=[],index=0,points=0,tries=0,rows=[],questionStart=0,pausedAt=0,clock=null,advanceTimer=null,typed='';
 let best=0;try{best=Number(localStorage.getItem('yoles100-best-es')||0)}catch(e){}$('bestIntro').textContent=best?'Tu récord en este dispositivo • '+best+' puntos':'';
-const pilots=['Lambi','Corail','Iguane','Tortue','Colibri','Pélican','Crabe','Dauphin','Étoile','Soleil','Frégate','Hippocampe'].flatMap(a=>['Azur','Rubis','Jade','Or'].map(b=>a+' '+b));
+const pilots=['Caracola','Coral','Iguana','Tortuga','Colibrí','Pelícano','Cangrejo','Delfín','Estrella','Sol','Fragata','Caballito de mar'].flatMap(a=>['Azul','Rubí','Jade','Oro'].map(b=>a+' '+b));
 for(const name of pilots)$('pilot').add(new Option(name,name));
 let ranks=[],saved=false,latest=null,persistent=true;
 const storeKey='yoles-100-top10-es';

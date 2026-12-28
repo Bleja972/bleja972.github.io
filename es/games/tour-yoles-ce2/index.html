@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La vuelta de las yolas de Martinica · 3.º de Primaria</title><link rel="canonical" href="https://bleja972.github.io/es/games/tour-yoles-ce2/"><meta name="description" content="Completa hasta la centena o el millar siguiente."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/tour-yoles-ce2-es.webp"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>@media(max-width:680px){#scene #bleja-blog-home{display:none!important}#scene:has(#intro:not(.hidden)) #bleja-blog-home{display:inline-flex!important;padding:3px!important;font-size:12px!important;min-height:26px!important;margin:0!important}}
+<!doctype html><html lang="es"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La vuelta de las yolas de Martinica · 3.º de primaria</title><link rel="canonical" href="https://bleja972.github.io/es/games/tour-yoles-ce2/"><meta name="description" content="Completa hasta la centena o la unidad de millar siguiente."><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/tour-yoles-ce2-es.webp"><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>@media(max-width:680px){#scene #bleja-blog-home{display:none!important}#scene:has(#intro:not(.hidden)) #bleja-blog-home{display:inline-flex!important;padding:3px!important;font-size:12px!important;min-height:26px!important;margin:0!important}}
 *{box-sizing:border-box}
 body{margin:0;color:#f6fff9;background:#021611;font:600 clamp(14px,1.35vw,25px) system-ui,sans-serif}
 #scene{position:relative;isolation:isolate;height:100dvh;overflow:hidden;background:linear-gradient(#00131033,transparent 70%,#010d1680),none center/cover}
@@ -168,11 +168,11 @@ window.exportCalculCE2=function(title,items,options={}){
  const labels={
  fr:["Commence une série avant de l’exporter.","Autorise les fenêtres contextuelles pour exporter la fiche.","CE2","Imprimer / Enregistrer en PDF","MATHÉMATIQUES • CE2 • CALCUL MENTAL","Prénom : __________________    Date : ______________","Calcule et complète les réponses.","Calcul mental CE2"],
  en:["Start a set before exporting.","Allow pop-ups to export the worksheet.","Year 3","Print / Save as PDF","MATHEMATICS • YEAR 3 • MENTAL MATHS","Name: __________________    Date: ______________","Calculate and fill in the answers.","Year 3 mental maths"],
- es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","2.º de Primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 2.º DE PRIMARIA • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 2.º de Primaria"],
+ es:["Inicia una serie antes de exportarla.","Permite las ventanas emergentes para exportar la ficha.","3.º de primaria","Imprimir / Guardar como PDF","MATEMÁTICAS • 3.º de primaria • CÁLCULO MENTAL","Nombre: __________________    Fecha: ______________","Calcula y completa las respuestas.","Cálculo mental de 3.º de primaria"],
  zh:["请先开始一组练习，再导出。","请允许弹出窗口以导出练习。","二年级","打印 / 保存为 PDF","数学 • 二年级 • 心算","姓名：__________________    日期：______________","请计算并填写答案。","二年级心算"]
  };
  const t=(labels[locale]||labels.fr).slice();
- if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de Primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de Primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
+ if(options.grade===3||options.grade===4){const levels=options.grade===3?{fr:'CE2',en:'Year 4',es:'3.º de primaria',zh:'三年级'}:{fr:'CM1',en:'Grade 4',es:'4.º de primaria',zh:'四年级'};const g=levels[locale]||levels.fr;for(const i of [4,7]){t[i]=t[i].split(t[2]).join(g).split(t[2].toUpperCase()).join(g.toUpperCase());}t[2]=g;}
 
  const perPage=options.chain?5:options.compact?20:16;
  const rows=items.map(x=>typeof x==="string"?x:x.text).filter(x=>typeof x==="string"&&x.includes("_"));
@@ -193,7 +193,7 @@ window.exportCalculCE2=function(title,items,options={}){
 </div></header>
 
 <div id="progress"><div id="dots"></div><span id="steps">0 / 20</span></div>
-<main><section id="intro"><small>Cálculo mental • 3.º de Primaria</small><h2>La vuelta de las <em>yolas de Martinica</em></h2><p>Pilotas la yola roja y blanca. Toca la boya que te permite llegar a la centena siguiente y después al millar siguiente.</p><button id="start" class="gold">▶ Jugar</button><button id="highscores">🏆 Puntuaciones</button><p id="bestIntro"></p></section>
+<main><section id="intro"><small>Cálculo mental • 3.º de primaria</small><h2>La vuelta de las <em>yolas de Martinica</em></h2><p>Pilotas la yola roja y blanca. Toca la boya que te permite llegar a la centena siguiente y después al millar siguiente.</p><button id="start" class="gold">▶ Jugar</button><button id="highscores">🏆 Puntuaciones</button><p id="bestIntro"></p></section>
 <section id="play" class="hidden"><div class="stats"><div>Cálculo<b id="round"></b></div><div>Puntos<b id="points">0</b></div><div>Tiempo<b id="timer"></b></div></div>
 <div class="eq"><span id="given"></span><i>+</i><span id="missing">?</span><i>=</i><span id="goal"></span></div>
 <p id="feedback" role="status"></p><div id="answers" class="keys"></div></section>

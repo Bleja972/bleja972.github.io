@@ -115,7 +115,7 @@ const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image()
 function unitArt(label,color){
  let body=''
  if(label==='euro')body='<circle cx="16" cy="16" r="15" fill="#ca8b21"/><circle cx="16" cy="16" r="11.5" fill="#fff3c1" stroke="#925c0b"/><text x="16" y="21" font-size="14" font-weight="bold" text-anchor="middle" fill="#613905">1€</text>'
- else if(['élèves','filles','garçons'].includes(label))body='<path d="M2 30Q2 16 16 16T30 30Z" fill="'+color+'"/><circle cx="16" cy="10" r="9" fill="#eab484"/><path d="M7 11Q5 0 16 0T25 11L17 5Z" fill="#553827"/><path d="M13 11h1m4 0h1" stroke="#332818" stroke-width="2"/>'
+ else if(['élèves','filles','garçons','alumnos','alumnas','niñas','niños'].includes(label))body='<path d="M2 30Q2 16 16 16T30 30Z" fill="'+color+'"/><circle cx="16" cy="10" r="9" fill="#eab484"/><path d="M7 11Q5 0 16 0T25 11L17 5Z" fill="#553827"/><path d="M13 11h1m4 0h1" stroke="#332818" stroke-width="2"/>'
  else if(label==='animaux')body='<g fill="'+color+'"><ellipse cx="16" cy="21" rx="11" ry="9"/><circle cx="5" cy="11" r="4"/><circle cx="14" cy="6" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="28" cy="17" r="3"/></g>'
  else if(['vaches','chevaux','moutons'].includes(label)){
  const cow=label==='vaches',horse=label==='chevaux'

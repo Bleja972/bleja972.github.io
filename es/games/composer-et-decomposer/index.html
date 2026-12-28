@@ -730,8 +730,8 @@ $("check").onclick=()=>{
   const done=i+1;
   const pct=Math.round((score/done)*100);
   $('fb').innerHTML=ok
-    ? `<span class="good">¡Muy bien!</span><span class="successPct">Tasa de éxito: ${pct} %</span>`
-    : `<span class="bad">Respuesta correcta: ${current.a==='even'?'par':current.a==='odd'?'impar':current.a}</span><span class="successPct">Tasa de éxito: ${pct} %</span>`;
+    ? `<span class="good">¡Muy bien!</span><span class="successPct">Porcentaje de aciertos: ${pct} %</span>`
+    : `<span class="bad">Respuesta correcta: ${current.a==='even'?'par':current.a==='odd'?'impar':current.a}</span><span class="successPct">Porcentaje de aciertos: ${pct} %</span>`;
   $("score").textContent=`Puntuación ${score}`;
   $("check").classList.add('hidden');
   $("next").classList.remove('hidden');
@@ -745,7 +745,7 @@ $("next").onclick=()=>{
     const pct=Math.round((score/total())*100);
     $('prog').style.width='100%';
     $('exTitle').textContent="Práctica completa";
-    $('ex').innerHTML=`<div class="prompt">Puntuación ${score} / ${total()}</div><div class="finalPct">Tasa de éxito: ${pct} %</div>`;
+    $('ex').innerHTML=`<div class="prompt">Puntuación ${score} / ${total()}</div><div class="finalPct">Porcentaje de aciertos: ${pct} %</div>`;
     $('fb').innerHTML=score>=Math.ceil(total()*.75)
       ? "<span class=\"good\">¡Excelente práctica!</span>"
       : "<span class=\"bad\">Juega de nuevo para mejorar esta habilidad.</span>";

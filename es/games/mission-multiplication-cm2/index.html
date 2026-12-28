@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La fábrica de canicas extraordinarias · 5.º de Primaria</title>
+<!doctype html><html lang="es"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La fábrica de canicas extraordinarias · 5.º de primaria</title>
 <style>
 @font-face{font-family:book;src:url(/jeux/fabrique-ce1/book.woff)}
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -189,7 +189,7 @@ OTHER DEALINGS IN THE /jeux/fabrique-ce1/book.woff SOFTWARE.
 */</style><meta name="description" content="Practica las tablas del 1 al 10. Agrupa las canicas de diez en diez o calcula mentalmente."><script defer src="/assets/onglet-pdf-jeux.js?v=fabAll2412"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></head>
 <body><main id="stage">
 <img class="gear" src="/jeux/fabrique-ce1/gear.webp" alt=""><img class="gear small" src="/jeux/fabrique-ce1/gear.webp" alt="">
-<header><h1>La fábrica de canicas extraordinarias · 5.º de Primaria</h1><div class="tools"><button id="sound">Sonido activo</button><button id="full">Pantalla completa</button></div></header>
+<header><h1>La fábrica de canicas extraordinarias · 5.º de primaria</h1><div class="tools"><button id="sound">Sonido activo</button><button id="full">Pantalla completa</button></div></header>
 <nav id="tables" aria-label="Tablas de multiplicar"></nav>
 <div class="modes"><button id="withBalls">Con canicas</button><button id="mental">Cálculo mental</button><button id="restart">Reiniciar</button></div>
 <div class="tray"><div id="visual" class="left"><div class="brass"><div id="plate"><div id="grid" role="img"></div></div></div><button id="swap">Agrupar de diez en diez</button></div>
@@ -229,7 +229,7 @@ function start(){
  rounds=shuffle((table?[table]:steps).flatMap(t=>Array.from({length:10},(_,i)=>[t,i+1]))).slice(0,table?10:15)
  pos=points=rewarded=0;finished=false;$('tank').replaceChildren()
  document.querySelectorAll('.rain').forEach(x=>x.remove())
- $('sheet').innerHTML='<h2>La fábrica de canicas extraordinarias · 5.º de Primaria</h2><p>Nombre ..................................　Fecha ...................</p><article>'+rounds.map(([x,y])=>'<div>'+x+' × '+y+' = ........</div>').join('')+'</article>'
+ $('sheet').innerHTML='<h2>La fábrica de canicas extraordinarias · 5.º de primaria</h2><p>Nombre ..................................　Fecha ...................</p><article>'+rounds.map(([x,y])=>'<div>'+x+' × '+y+' = ........</div>').join('')+'</article>'
  question()
 }
 function counter(){$('score').textContent='Puntos: '+points+' / '+rounds.length}

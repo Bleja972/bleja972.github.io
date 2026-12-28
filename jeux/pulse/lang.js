@@ -45,14 +45,14 @@ Réussite|Correct|Aciertos|答对题数
 Classement sur cet appareil, pour ces réglages.|Scores on this device for these settings.|Clasificación en este dispositivo con estos ajustes.|本设备上相同设置下的排名
 Rejouer|Race again|Volver a jugar|再玩一次
 Retour au menu|Back to menu|Volver al menú|返回菜单
-Les 5 meilleurs scores sur cet appareil pour ces réglages.|Top five scores on this device with these settings.|Los 5 mejores resultados en este dispositivo con estos ajustes.|本设备上相同设置下的前五名
-Aucun score enregistré pour ces réglages.|No scores yet with these settings.|Aún no hay resultados con estos ajustes.|当前设置下还没有成绩。
-Tables 1 à 10|1 to 10 times tables|Tablas del 1 al 10|1 至 10 的乘法表
+Les 5 meilleurs scores sur cet appareil pour ces réglages.|Top five scores on this device with these settings.|Las cinco mejores puntuaciones en este dispositivo con estos ajustes.|本设备上相同设置下的前五名
+Aucun score enregistré pour ces réglages.|No scores yet with these settings.|Aún no hay puntuaciones guardadas con estos ajustes.|当前设置下还没有成绩。
+Tables 1 à 10|1 to 10 times tables|Tablas de multiplicar del 1 al 10|1 至 10 的乘法表
 Arrivée !|Finish!|¡Meta!|到达终点！
 Classement|Leaderboard|Clasificación|排行榜
 Entre une à trois lettres ou chiffres.|Enter 1–3 letters or digits.|Escribe de 1 a 3 letras o cifras.|请输入一至三个汉字、字母或数字。
 Ton score est en dehors des cinq premières places.|You finished outside the top five.|Tu puntuación no está entre las cinco mejores.|本次成绩未进入前五名。
-Scores disponibles pendant cette visite.|Scores are available for this visit only.|Los resultados solo se guardarán durante esta sesión.|成绩仅在本次访问期间保留。
+Scores disponibles pendant cette visite.|Scores are available for this visit only.|Las puntuaciones solo se conservan durante esta sesión.|成绩仅在本次访问期间保留。
  pts| pts| pts| 分
  · Turbo +2 s| · Turbo +2 s| · Turbo +2 s| · 加速 +2 秒
  · Série record × | · Best streak × | · Mejor racha × | · 最长连对 × 

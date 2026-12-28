@@ -3,7 +3,7 @@
 <head><script defer src="/assets/accueil-blanc.js?v=2612"></script>
 <base href="https://bleja972.github.io/en/games/ce2-chronomaths-20-challenges/"><meta charset="utf-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cronomates — 20 retos de 3.º de Primaria</title>
+<title>Cronomates — 20 retos de 3.º de primaria</title>
 <style>
 :root{
   --bg1:#eef8ff;
@@ -260,7 +260,7 @@ button,select,.answer{touch-action:manipulation}
 <body class="mission-unified mission-legacy mission-legacy-chrono"><nav style="padding:12px;text-align:center"><a href="/es/?lang=es">← Todos los juegos de matemáticas</a></nav>
 <main>
   <header>
-    <h1>Cronomates — 20 retos de 3.º de Primaria</h1>
+    <h1>Cronomates — 20 retos de 3.º de primaria</h1>
     <p>20 cálculos por hoja · 3 minutos · tu puntuación y porcentaje de aciertos al final</p>
   </header>
 
@@ -341,7 +341,7 @@ function taskMarkup(parsed, i){
     return `
       <div class="expression" aria-label="${parsed.aria}">
         <span class="chunk">${parsed.before}</span>
-        <input id="${id}" class="answer hole" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Fill in the missing number in ${parsed.aria}">
+        <input id="${id}" class="answer hole" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Completa el número que falta en ${parsed.aria}">
         <span class="chunk">${parsed.after}</span>
       </div>`;
   }
@@ -349,7 +349,7 @@ function taskMarkup(parsed, i){
     return `
       <div class="expression" aria-label="${parsed.aria}">
         <span class="chunk">${parsed.parts[0]}</span>
-        <input id="${id}" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Answer to ${parsed.aria}">
+        <input id="${id}" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Respuesta a ${parsed.aria}">
       </div>`;
   }
   return `
@@ -357,7 +357,7 @@ function taskMarkup(parsed, i){
       <span class="chunk">${parsed.parts[0]}</span>
       <span class="chunk">${parsed.middle}</span>
       <span class="chunk">${parsed.parts[1]}</span>
-      <input id="${id}" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Answer to ${parsed.aria}">
+      <input id="${id}" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Respuesta a ${parsed.aria}">
     </div>`;
 }
 
