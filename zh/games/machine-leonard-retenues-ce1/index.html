@@ -64,7 +64,13 @@ header nav{flex-wrap:wrap;justify-content:center}
 @media(min-width:851px){main{max-width:1580px;padding-inline:5vw}header{min-height:clamp(115px,23vh,280px)}.expr{font-size:clamp(16px,1.3vw,24px)}}
 @media(min-width:851px) and (max-height:850px){header{min-height:16vh}h1{font-size:52px}#op{font-size:26px}article,aside{gap:6px;padding:12px}.bin{min-height:150px}.machine{min-height:55px}}
 @media(max-width:600px){.expr{font-size:12px}.gift:after{font-size:9px;padding:1px 3px}#tip{min-height:3.4em}.line select{max-width:46%}}
-</style><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>html:lang(zh) h1{font:600 clamp(32px,4vw,70px) serif} html:lang(es) h1{font-size:clamp(34px,4.2vw,80px)}@media(max-width:850px){html:lang(es) h1{font-size:31px}}</style></head>
+</style><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>html:lang(zh) h1{font:600 clamp(32px,4vw,70px) serif} html:lang(es) h1{font-size:clamp(34px,4.2vw,80px)}@media(max-width:850px){html:lang(es) h1{font-size:31px}}</style><style>#op .writing{display:flex;justify-content:center;align-items:center;font-variant-numeric:tabular-nums;letter-spacing:0;border:2px solid #995411;box-shadow:0 0 10px #ffc543}
+#op .launch{color:#ae2610}
+#voyage{position:fixed;pointer-events:none;z-index:95;transform-style:preserve-3d;font-family:Georgia,serif;font-weight:900;line-height:1}
+#voyage b{display:grid;place-items:center;position:absolute;inset:-.5em;width:1em;height:1em;color:#7a1b05;-webkit-text-stroke:1px #711609}
+#voyage b:last-child{color:#d92409;-webkit-text-stroke:.025em #ffdf82;text-shadow:0 0 9px #fff3a1}
+#op .held{background:#ffdf91;border-radius:6px}
+</style></head>
 <body><main>
 <header><div><h1>达·芬奇的机器</h1><div class="cap">达·芬奇工作室　✧　进位加法 · 二年级</div></div>
 <nav><a id="leo-home" href="/zh/" target="_top" title="首页" aria-label="首页"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></svg><span>首页</span></a><button id="son">声音开</button><button id="slow" aria-pressed="false">慢放</button><button id="full">全屏</button></nav></header>
@@ -122,10 +128,44 @@ function op(){
  $('op').innerHTML=row(['百','十','个'],'tiny')+row(carry.map(v=>v||''),'ink')+row(A,'first')+row(B.map((v,j)=>j===0&&!v?'':v),'second','+')+row(done.map((x,j)=>j===i?entry||'?':x),'result')
 }
 const expr=k=>A[k]+' + '+B[k]+(carry[k]?' + 1':''),total=k=>n[k]+B[k]
+const words=['把这一列的和填在黄色方框里。', '别忘了加上红色的1。', '继续输入或点“检查”。', '请检查这一列的和。', '把这个和写在黄色方框里。', '进位的1移到左边一列的上方。']
+async function travel(){
+ const box=document.querySelector('#op .writing'),dest=document.querySelectorAll('#op .ink')[i-first]
+ box.innerHTML='<b class="launch">1</b><b>'+entry[1]+'</b>'
+ const one=box.firstChild,stay=box.lastChild
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(box.getBoundingClientRect().bottom>innerHeight||dest.getBoundingClientRect().top<0)box.closest('#sheet').scrollIntoView({block:'center',behavior:'instant'})
+ const r=one.getBoundingClientRect(),end=dest.getBoundingClientRect(),s=box.getBoundingClientRect()
+ const x=r.left+r.width/2,y=r.top+r.height/2,dx=end.left+end.width/2-x,dy=end.top+end.height/2-y
+ const sz=parseFloat(getComputedStyle(box).fontSize),duration=slow?3850:1960
+ const mover=document.createElement('div')
+ mover.id='voyage';mover.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+sz+'px'
+ mover.innerHTML=rep(10,k=>'<b style="transform:translateZ('+k*.85+'px)">1</b>')
+ document.body.append(mover)
+ one.style.visibility='hidden'
+ stay.animate([{transform:'none'},{transform:'translateX('+(-r.width/2)+'px)'}],{duration:duration*.23,fill:'forwards'})
+ const arc=Math.min(innerWidth-x-sz,sz*2.2)
+ const path=t=>[dx*t+arc*Math.sin(Math.PI*t),dy*t]
+ let frames=[]
+ for(let j=0;j<=80;j++){
+  const t=j/80,[u,v]=path(t),z=Math.sin(Math.PI*t)
+  frames.push({transform:'translate3d('+u+'px,'+v+'px,0px) perspective(550px) translateZ('+z*195+'px) rotateY('+(-37*Math.sin(2*Math.PI*t))+'deg) rotateX('+z*18+'deg) scale('+(1-.27*t+.43*z)+')',offset:t})
+ }
+ const trail=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ trail.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90'
+ trail.innerHTML='<polyline points="'+frames.map((_,j)=>{let [u,v]=path(j/80);return (x+u)+','+(y+v)}).join(' ')+'" fill="none" stroke="#ad4816" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7"/>'
+ document.body.append(trail)
+ try{
+ say(words[5],'good')
+ tap(.73)
+ await mover.animate(frames,{duration,easing:'cubic-bezier(.36,0,.25,1)',fill:'forwards'}).finished
+ tap(1.05)
+ }finally{trail.remove();mover.remove()}
+ }
+}
 function guide(){
  if(i<0)return say('真棒！'+a+' + '+b+' = '+(a+b)+(idx===9?' · 本组已完成！':''),'good')
- if(entry!=='')return say('你填了'+entry+'。请检查或选择其他数字。')
- say((carry[i]?'别忘了加上进位的1。':'')+expr(i)+' = ? 填入'+names[i]+'位上的数字。'+(total(i)>=10?'机器会自动进位。':''))
+ say(expr(i)+' = ? '+(carry[i]?words[1]+' ':'')+(entry?words[2]:words[0]))
 }
 function paint(){
  const ready=i>=0&&!busy
@@ -165,22 +205,19 @@ async function regroup(){
  return p.animate([{filter:'drop-shadow(0 0 7px gold)'},{transform:'translate('+a+'px,'+b+'px) scale(.5)',opacity:0}],{duration:ms*.52,delay:ms*.035*j,fill:'forwards',easing:'ease-in'}).finished}))
  tap(.61)
  await token.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.15)',offset:.22},{opacity:1,transform:'translate('+dx*.52+'px,-46px)',offset:.6},{opacity:1,transform:'translate('+dx+'px,0) scale(.74)'}],{duration:ms,easing:'ease-in-out'}).finished
- carry[i-1]=1;n[i-1]++;tap(.9)
+ await travel();carry[i-1]=1;n[i-1]++;tap(.9)
  }finally{machine.classList.remove('running');token.remove();busy=false}
 }
-function hint(){
- const t=total(i)
- say(expr(i)+' = '+t+'. '+(t>=10?'写'+t%10+'，向'+names[i-1]+'位进1。':'在'+names[i]+'位写'+t+'。'))
-}
+function hint(){say(expr(i)+' = '+total(i)+' · '+words[4])}
 $('validate').onclick=async()=>{
  if(busy)return
  if(i<0){if(idx===9)start();else{idx++;load()}return}
- if(!entry)return say('请在'+names[i]+'位填入一个数字。')
- if(+entry!==total(i)%10){tap(.5);entry='';op();return say(carry[i]?'记得加上红色的1。再试一次。':'再试一次。数一数积木或点“提示”。','bad')}
+ if(!entry)return say(words[0])
+ if(entry!==String(total(i))){tap(.5);entry='';op();return say(words[3]+' '+(carry[i]?words[1]:words[0]),'bad')}
  if(marked.size<B[i])await run(false)
  let exchanged=total(i)>=10
  if(exchanged)await regroup()
- done[i]=entry;entry='';i--;if(i<first)i=-1
+ done[i]=entry.slice(-1);entry='';i--;if(i<first)i=-1
  marked.clear();tap(.95);paint()
  if(exchanged)document.querySelectorAll('.held,.gift').forEach(el=>el.animate([{transform:'scale(1.6)',filter:'brightness(1.6)'},{transform:'none'}],{duration:550}))
 }
@@ -191,7 +228,7 @@ $('board').onclick=e=>{
 }
 function enter(v){
  if(busy||i<0)return
- entry=v==='⌫'?'':v;tap(.8);op();guide()
+ entry=v==='⌫'?entry.slice(0,-1):entry.length===2||entry==='0'?v:entry+v;tap(.8);op();guide()
 }
 $('pad').innerHTML=Array.from('789456123⌫0').map(v=>'<button aria-label="'+(v==='⌫'?'删除':v)+'">'+v+'</button>').join('')+'<button>提示</button>'
 $('pad').onclick=e=>{if(busy||i<0||e.target.tagName!=='BUTTON')return;let v=e.target.textContent;if(v==='提示'&&i>=0)hint();else enter(v)}
