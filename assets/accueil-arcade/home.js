@@ -9,7 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
-  if(id==='atelier-du-menuisier-ce1'||id==='atelier-du-menuisier-ce2'||id==='atelier-du-menuisier-cm1')return href;
+  if(id==='atelier-du-menuisier-ce1'||id==='atelier-du-menuisier-ce2'||id==='atelier-du-menuisier-cm1'||id==='patisserie-decimaux-cm2')return href;
     if (id === 'mission-ajouter-9-19-29' || id === 'en-mission-ajouter-9-19-29') return href;
   if(language==="fr" && id==="mission-problemes-ce2-periode-2")return "/jeux/mission-problemes-ce2-periode-2/";
   if(id==='pirates-caraibes-soustractions')return '/jeux/pirates-des-caraibes/';
