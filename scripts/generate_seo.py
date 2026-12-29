@@ -42,7 +42,7 @@ def render(g, route, pdf):
         {"@type":"LearningResource","@id":canonical+"#resource","name":title,
          "url":canonical,"description":description,"inLanguage":"fr",
          "educationalLevel":levels,"teaches":objective,"learningResourceType":"Jeu éducatif",
-         "isAccessibleForFree":True,"about":{"@id":canonical+"#game"}},
+         "isAccessibleForFree":True,"about":[{"@type":"Thing","name":g.get("subject") or "Mathématiques"},{"@id":canonical+"#game"}]},
         {"@type":"VideoGame","@id":canonical+"#game","name":title,
          "url":play,"applicationCategory":"EducationalApplication","inLanguage":"fr"},
         {"@type":"BreadcrumbList","itemListElement":crumbs}]}
