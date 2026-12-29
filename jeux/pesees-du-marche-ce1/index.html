@@ -50,13 +50,34 @@ button.mass{width:24%;margin:0;vertical-align:bottom}
 .pan .item.silver b{font-size:1.65cqw}
 .mass i{font-size:min(1.95vh,1.35vw)}
 @media(max-width:730px){.mass i{font-size:2.7vw}.red+aside .item{max-width:12vh}}
-#page:has(.rob) #next{min-height:3.5em}</style><main id="root"></main><script>
+#page:has(.rob) #next{min-height:3.5em}button,section>a,button.mass{
+ display:inline-block;text-decoration:none;color:#280e03!important;font-weight:750;text-shadow:0 1px 1px #ffedc5;
+ border:1px solid #ffc688;border-radius:1.6em;
+ background:linear-gradient(180deg,#fff3ca85,#d67e3540 12%,#ffc58666 50%,#e9975366 78%,#923b12aa),linear-gradient(105deg,#7f2408aa,#ffd69b44 25%,#ab471355 55%,#fff5b877 75%,#a54411aa),url(/assets/pesees-ce1/7.webp) 5% 44%/285% 1640%;
+ box-shadow:inset 0 2px 2px #fff3cc,inset 0 -4px 5px #722901,inset 0 0 0 3px #8a4218,0 3px 0 #692a0d,0 6px 9px #080200ad;
+ transition:filter .15s,transform .15s
+}
+button:active{transform:translateY(3px)}
+section>a{padding:.5em 1em;margin:.5em}
+button.mass{border-radius:1em;width:22%;margin:1%;padding:.17em;background-position:center,center,5% 44%}
+button.mass .item{filter:drop-shadow(1px 3px 3px #351402)}
+.mass .item b{font-size:1.08em}
+.case{width:53%;padding:1em;text-align:left;font-size:1.15em}
+.case .item{width:min(35%,19vh);display:block;margin:auto}
+#entry{display:inline-block;color:#ffdb97;border-bottom:2px solid #d88546;min-width:5ch;text-align:center;font-size:1.5em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;margin:auto;width:min(100%,47vh)}
+button.key{background:none;box-shadow:none;border:0;margin:0;padding:0;width:100%;border-radius:10%}
+.key .item{width:min(100%,12vh);filter:sepia(.25) hue-rotate(-14deg) saturate(1.45) drop-shadow(0 3px 2px black)}
+.key b{font:bold min(3.8vh,5vw) Arial;top:44%;color:#200900}
+.keys button:not(.key){font-size:.8em;padding:.6em}
+@media(max-width:730px){button.mass{width:18%}.case{width:100%;padding:0;font-size:1em}.case .item{float:left;width:20%;margin-right:1em}.keys{width:min(90%,40vh)}.key .item{width:min(100%,10vh)}.mass .item b{font-size:2.4vw}}
+</style><main id="root"></main><script>
 const $=i=>document.getElementById(i),names=['Comparer les masses','La balance de Roberval','Le cadran en g','Le cadran en kg','La balance électronique','Le défi du kilo'],btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>'
 let n,sum,weights,tare
-function menu(){$('root').innerHTML='<section><a style="color:white" href="/niveau/ce1/">‹ Accueil</a>　<small>MARTINIQUE　 •　 CE1</small><h1>Les pesées<br>du marché</h1><p>6 défis · 24 exercices</p>'+names.map((x,i)=>btn((i+1)+' · '+x,'start('+i+')')).join('')+'<p>'+btn('⛶ Plein écran','full()')+'</p></section>'}
+function menu(){$('root').innerHTML='<section><a style="color:white" href="/niveau/ce1/">‹ Accueil</a>　<small>MARTINIQUE　 •　 CE1</small><h1>Les pesées<br>du marché</h1><p>7 défis · 29 exercices</p>'+names.map((x,i)=>btn((i+1)+' · '+x,'start('+i+')')).join('')+'<p>'+btn('⛶ Plein écran','full()')+'</p></section>'}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
-let q,target,base;function start(i,j=0){q=j;base=[0,500,700,900][q];target=[[1,0,1,2],[350,85,12,421],[350,150,650,900],[3,1,4,2],[85,72,98,105],[1000,1000,1000,1000]][i][q];n=i;sum=0;weights=i===5?[[],[500],[500,200],[500,200,200]][q]:[];tare=false;$('root').innerHTML='<div id="page"><header>'+btn('‹ Marché','menu()')+'<small>DÉFI '+(i+1)+' / 6 · EXERCICE '+(q+1)+' / 4</small>'+btn('⛶','full()')+'</header><h2>'+names[i]+'</h2><article><div class="photo" style="background-position:'+['100% 100%','0 100%','0 0','0 0','100% 0','0 100%'][i]+'"></div><aside id="work"></aside></article><div id="msg" role="status"></div><div id="next"></div></div>';draw()}
-function result(ok,text){$('msg').textContent=(ok?'Bravo ! ':'')+text;$('next').innerHTML=ok?q<3?btn('Exercice suivant →','start('+n+','+(q+1)+')'):btn(n===5?'Retour au marché':'Défi suivant →',n===5?'menu()':'start('+(n+1)+')'):''}
+let q,target,base;function start(i,j=0){q=j;base=[0,500,700,900][q];target=[[1,0,1,2],[350,85,12,421],[350,150,650,900],[3,1,4,2],[85,72,98,105],[1000,1000,1000,1000],[]][i][q];n=i;sum=0;weights=i===5?[[],[500],[500,200],[500,200,200]][q]:[];tare=false;$('root').innerHTML='<div id="page"><header>'+btn('‹ Marché','menu()')+'<small>DÉFI '+(i+1)+' / 7 · EXERCICE '+(q+1)+' / '+(i===6?5:4)+'</small>'+btn('⛶','full()')+'</header><h2>'+names[i]+'</h2><article><div class="photo" style="background-position:'+['100% 100%','0 100%','0 0','0 0','100% 0','0 100%','center'][i]+'"></div><aside id="work"></aside></article><div id="msg" role="status"></div><div id="next"></div></div>';draw()}
+function result(ok,text){$('msg').textContent=(ok?'Bravo ! ':'')+text;$('next').innerHTML=ok?q<(n===6?4:3)?btn('Exercice suivant →','start('+n+','+(q+1)+')'):btn(n===6?'Retour au marché':'Défi suivant →',n===6?'menu()':'start('+(n+1)+')'):''}
 
 function answer(x){
  let ok=x===target
@@ -115,7 +136,7 @@ function movePans(p,d){
  p.frame=requestAnimationFrame(paint)
 }
 function weigh(){let t=target;result(sum===t,sum===t?weights.join(' + ')+' = '+sum+' g'+(n===5?' = 1 kg.':' pour '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.'):sum<t?'Ajoute une masse à droite.':'Le plateau droit est trop bas. Retire une masse.')}
-function draw(){let w=$('work');$('msg').textContent='';$('next').innerHTML='';if(!n&&q){
+function draw(){if(n===6)return problem();let w=$('work');$('msg').textContent='';$('next').innerHTML='';if(!n&&q){
  let a=[null,[1,'Mangue · 350 g',5,'Citron · 85 g'],[6,'Piment · 12 g',5,'Citron · 85 g'],[3,'Ananas · 1 kg',2,'Bananes · 1 000 g']][q]
  let p=document.querySelector('.photo');p.style.cssText='background:none;border:none;aspect-ratio:auto'
  p.innerHTML='<div style="display:flex">'+item(a[0],'','width:50%')+item(a[2],'','width:50%')+'</div>'
@@ -135,4 +156,37 @@ right.innerHTML=weights.map((v,i)=>'<div onclick="dropAt('+i+')" style="flex:non
 let d=Math.sign(t-sum)
 movePans(photo,d)
 w.innerHTML='<p>'+(n===1?'Pèse '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.':(base?'Complète les '+base+' g pour obtenir 1 kg.':'Forme 1 kg avec les masses en grammes.'))+'</p><div>'+[500,200,100,50,20,10,5,2,1].map(x=>btn(item(0,x+' g'),'loadMass('+x+')','mass')).join('')+'</div><p>'+(weights.length?(weights.length===1?sum+' g':weights.join(' + ')+' = '+sum+' g'):'Choisis tes masses.')+'</p>'+btn('Retirer','loadMass(-1)')+btn('Vérifier','weigh()')}
+let digits='',done=false
+const esp=document.documentElement.lang==='es',tr=(f,e)=>esp?e:f
+names.push(tr('Les problèmes du marché','Problemas del mercado'))
+const tasks=[
+ [1,475,'g','350 + 125 = 475 g',tr('Une mangue pèse 350 g et une orange 125 g. Combien pèsent les deux fruits ensemble ?','Un mango pesa 350 g y una naranja pesa 125 g. ¿Cuánto pesan las dos frutas juntas?')],
+ [2,5,'kg','8 − 3 = 5 kg',tr('Mila a 8 kg de bananes. Elle en vend 3 kg. Combien de kilogrammes lui reste-t-il ?','Mila tiene 8 kg de plátanos. Vende 3 kg. ¿Cuántos kilos le quedan?')],
+ [7,150,'g','450 − 300 = 150 g',tr('Un avocat pèse 450 g et une mangue 300 g. De combien de grammes l’avocat est-il plus lourd ?','Un aguacate pesa 450 g y un mango pesa 300 g. ¿Cuántos gramos más pesa el aguacate que el mango?')],
+ [5,400,'g','1 000 − 600 = 400 g',tr('Noé veut acheter 1 kg de citrons verts. Il en a déjà posé 600 g sur la balance. Quelle masse doit-il encore ajouter en grammes ?','Noé quiere comprar 1 kg de limas. Ya ha puesto 600 g en la balanza. ¿Cuántos gramos le faltan?')],
+ [11,10,'kg','4 + 4 + 2 = 10 kg',tr('Inès achète deux pastèques de 4 kg chacune et un ananas de 2 kg. Combien pèsent tous ces fruits ?','Inés compra dos sandías de 4 kg cada una y una piña de 2 kg. ¿Cuánto pesan todas las frutas juntas?')]
+]
+function problem(){
+ const [img,val,u,calc,story]=tasks[q]
+ digits='';done=false
+ const box=document.querySelector('.photo')
+ box.className='case'
+ box.innerHTML=item(img)+'<p>'+story+'</p>'+tr('Ma réponse','Mi respuesta')+'　<strong id="entry" aria-live="polite">…</strong> '+u
+ $('work').innerHTML='<div class="keys">'+[1,2,3,4,5,6,7,8,9,-1,0,-2].map(x=>btn(x===-1?tr('Effacer','Borrar'):x===-2?tr('Vérifier','Comprobar'):item(0,String(x)),'keyIn('+x+')',x>=0?'key':'')).join('')+'</div>'
+}
+function keyIn(x){
+ if(done||n!==6||!$('entry'))return
+ if(x===-2){
+  done=digits!==''&&Number(digits)===tasks[q][1]
+  result(done,done?tasks[q][3]:tr('Vérifie ton calcul et l’unité.','Revisa la operación y la unidad.'))
+  return
+ }
+ digits=x<0?digits.slice(0,-1):(digits+x).replace(/^0+(?=\d)/,'').slice(0,4)
+ $('entry').textContent=digits||'…';$('msg').textContent=''
+}
+document.addEventListener('keydown',e=>{
+ if(n!==6||!$('entry')||done||e.ctrlKey||e.altKey||e.metaKey)return
+ if(/^\d$/.test(e.key)||['Enter','Backspace'].includes(e.key)){e.preventDefault();keyIn(e.key==='Enter'?-2:e.key==='Backspace'?-1:Number(e.key))}
+})
+
 menu()</script><script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
