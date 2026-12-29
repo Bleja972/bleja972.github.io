@@ -117,7 +117,7 @@ body{overflow-x:hidden}.measure .ruler{margin:4em auto 3.2em}
 .work p{font-size:1.28em}.tablet2{padding:.25em}.tray .sweet:disabled{opacity:1}
 @media(max-width:850px){.tray{width:min(100%,33vh,calc(var(--n)*3.3em));padding:.35em}.work p{font-size:1.1em}}
 </style>
-<canvas id="air" aria-hidden="true"></canvas><header><nav><a href="/zh/">⌂ 首页</a><button onclick="menu()">← 展示柜</button><a href="/zh/fiches/patisserie-partages-cp/#parcours-jeux" target="_blank" rel="noopener">其他年级</a></nav><nav><a href="/pdf/patisserie-cp-zh.pdf" target="_blank">练习与答案 · PDF</a><button id=sound onclick="mute()">声音开</button><button onclick="screenMode()">全屏</button></nav></header><main id=app></main>
+<canvas id="air" aria-hidden="true"></canvas><header><nav><a href="/zh/">⌂ 首页</a><button onclick="menu()">← 展示柜</button><a href="/zh/fiches/patisserie-partages-cp/#parcours-jeux" target="_blank" rel="noopener">其他年级</a></nav><nav><button id=sound onclick="mute()">声音开</button><button onclick="screenMode()">全屏</button></nav></header><main id=app></main>
 <script>
 const W=["马卡龙;果挞;巧克力;加倍;一半;平均分;装袋;天平;装盒;订单", "有几个马卡龙？", "装饰果挞的一半。", "给一半的小方格涂色。", "# 的两倍是多少？", "# 的一半是多少？", "把 # 个马卡龙平均分给 @ 个小朋友。每人分几个？", "把 # 个马卡龙每 @ 个装一袋。能装几袋？", "选择正确的符号。", "盒里有 # 个马卡龙。还差几个才有 @ 个？", "一个一个数。", "分成同样多的两组。", "把这个数再加一次。", "每人分一个，再接着分。", "圈出每一组。", "开口对着较大的数。", "数一数空位。", "莉娜有5个果挞，又做了3个。现在有几个？", "10个蛋糕卖了4个，还剩几个？", "两盒饼干，每盒7块。一共几块？", "米娅把16颗糖的一半送人了。送了几颗？", "把15个泡芙平均装进3个盒子。每盒几个？", "画图或用小圆片摆一摆。", "姓名", "答案", "关卡", "给果挞的一半涂色。"]
 const titlesCM=W[0].split(';'),lesson=Array.from({length:10},(_,j)=>({q:Array.from({length:5},(_,z)=>{

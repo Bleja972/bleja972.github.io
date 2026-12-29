@@ -197,7 +197,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="factor"></div><div id="hint" role="status"></div><div class="numbers" id="keys"></div>
 <button id="lever">检查</button><div id="tank" aria-label="金色弹珠罐"></div>
 </div></div></div>
-<div class="base"><button id="again">重播动画</button><button id="print">打印本组</button><button id="restart">重新开始</button><button id="pdf">PDF</button><button onclick="location.href='/zh/catalogue/?niveau=CE2#catalogue'">首页</button></div>
+<div class="base"><button id="again">重播动画</button><button id="print">打印本组</button><button id="restart">重新开始</button><button onclick="location.href='/zh/catalogue/?niveau=CE2#catalogue'">首页</button></div>
 </main><section id="sheet"></section>
 <script>
 'use strict'
@@ -222,7 +222,7 @@ for(let i=0;i<100;i++)make(grid,'div','socket')
 function shuffle(list){for(let i=list.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
 $('group').onclick=()=>{group=true;start()}
 $('share').onclick=()=>{group=false;start()}
-$('pdf').onclick=()=>{let a=document.createElement('a');a.href='/pdf/Fabrique-des-partages-CE2-zh.pdf';a.download='Division-zh.pdf';a.click()}
+
 function start(){
  active($('group'),group);active($('share'),!group)
  document.querySelectorAll('[data-table]').forEach(x=>active(x,+x.dataset.table===table))

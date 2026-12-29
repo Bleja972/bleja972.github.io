@@ -125,7 +125,7 @@ body{--u:min(9vw,10svh,105px)}
 <div id="world"></div>
 <div id="status"><div id="progress"><div class="row"><small><svg viewBox="0 0 24 24"><path d="M3 20V10a9 9 0 0118 0v10zM12 2v18M8 10v3m8-3v3"/></svg>宝藏</small><span id="gg">0 / 10</span></div><div id="gems"></div></div>
 <div id="options"><select class="pill" id="level" aria-label="难度"><option value="1" >1 · 两位数</option><option value="2" selected>2 · 三位数</option><option value="3" >3 · 含零的数</option><option value="4" >4 · 打乱的石板</option><option value="5" >5 · 神秘石板</option></select><button class="tool" style="background:#392313ed" id="help" aria-label="帮助" title="帮助">?</button></div></div>
-<button id="print" aria-label="练习单 PDF"><svg viewBox="0 0 22 22"><path d="M4 1h9l5 5v15H4z M13 1v6h5 M8 11h6 M8 15h6"/></svg>PDF</button>
+
 <div id="tiles"></div>
 <section id="reward" hidden><h2>你找到宝藏了！</h2><p>你答对了10道题，打开了金字塔的大门！</p><button id="again">再玩一次</button></section>
 </div>
@@ -251,7 +251,7 @@ on('hint',hint)
 on('teacher',()=>{show('教师工具','<p>选择10到999之间的一个数，系统会自动选择合适的关卡并开始新一轮练习。</p><input id="pick" type="number" aria-label="数字" value="'+n+'"><span id="err"></span><button id="apply">使用这个数</button><button id="reset">新一轮</button>')
  on('apply',()=>{let x=+$('pick').value;if(!Number.isInteger(x)||x<10||x>999)return $('err').textContent=' 请输入10到999之间的整数。';lev=x<100?1:String(x).includes('0')?3:lev>=4?lev:2;$('level').value=lev;modal.close();reset(x)})
  on('reset',()=>{modal.close();reset()})})
-on('print',()=>show('打印练习单','<p>每关一张练习单，每张10道题，共5张，另附两页参考答案。</p><a download="Khufu-zh.pdf" href="exercises.pdf">下载 PDF</a>'))
+
 if(!document.fullscreenEnabled)$('full').hidden=true
 on('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert("请在新标签页中打开游戏以使用全屏模式。")}})
 document.addEventListener('fullscreenchange',()=>{let b=$('full');b.title=document.fullscreenElement?'退出全屏':'全屏';b.setAttribute('aria-label',b.title)})

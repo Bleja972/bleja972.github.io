@@ -32,7 +32,7 @@ h2{font:normal 2em Georgia;color:var(--sun)}article>* ,dialog>*{margin:.65em aut
 @media print{body>*:not(#paper),body:before{display:none!important}#paper{display:block;color:black}#paper div{columns:3;font-size:16pt;line-height:2}}
 header a{color:#ffdc91} @media(max-width:600px){header{font-size:11px}nav button{padding:.52em .7em}} @media(max-height:500px) and (orientation:landscape){header{font-size:10px}} </style>
 <body><canvas id="sea"></canvas>
-<header><strong>深海任务</strong><nav><a target="_blank" rel="noopener" href="/pdf/mission-abysses-zh.pdf">PDF</a><button id="sound">声音开</button><button id="fs">全屏</button><button id="quit" hidden>退出</button></nav></header>
+<header><strong>深海任务</strong><nav><button id="sound">声音开</button><button id="fs">全屏</button><button id="quit" hidden>退出</button></nav></header>
 <section id="intro"><small>口算　•　和为 11 至 19</small><h1><i>深海</i>任务</h1><p>在算式沉到海底前，点选答案正确的气泡。你有 90 秒！</p><button class="gold" id="start">开始潜水</button><nav><button id="listen">听动物的声音</button><button id="top">排行榜</button></nav></section>
 <section id="play" hidden><div><div class="stats"><span id="clockchip">时间 <b id="timer"></b></span><span>得分 <b id="points"></b></span><span>答对 <b id="correct"></b></span><span>错误 <b id="missed"></b></span></div><div id="timebar" role="progressbar" aria-label="剩余时间" aria-valuemax="90"><div id="timefill"></div></div></div>
 <div id="scene"><span id="depth"></span><span id="fallSpeed"></span><div id="falling"><span id="expression"></span> = <span id="questionmark">?</span></div><span id="species"></span></div><div id="feedback" aria-live="polite"></div><div id="answers"></div></section>

@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh" translate="no"><head><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta charset="utf-8"><script defer src="/assets/onglet-pdf-jeux.js?v=2312a"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>沙洲上的螃蟹 — 奇数和偶数</title><meta name="description" content="辨认20到999之间的奇数和偶数，帮助螃蟹穿过沙洲。"><link rel="canonical" href="https://bleja972.github.io/zh/games/crabes-du-tombolo/">
 <link rel="stylesheet" href="/jeux/crabes-du-tombolo/tombolo.css"><link rel="stylesheet" href="/jeux/crabes-du-tombolo/cinema.css?v=hd2"><style>html:lang(es) #menu h1{font-size:min(6vw,9vh)}html:lang(zh) #menu h1{letter-spacing:.04em}html:lang(zh) #instruction{letter-spacing:.03em}html:lang(zh) #view .deck button{font-size:min(3vw,4vh)}@media(orientation:portrait){html:lang(es) #menu h1{font-size:8.6vw}html:lang(zh) #menu h1 span{display:inline}html:lang(zh) #view .deck button{font-size:6vw}html:lang(es) #view #instruction{font-size:5.1vw}} </style></head><body><main><div id="view"><div id="scenery" data-hd="/assets/tombolo-ce2/tombolo-hd.webp" aria-hidden="true"><canvas id="surf"></canvas><div id="dusk"></div><canvas id="sky"></canvas></div>
-<nav><a href="/zh/catalogue/?niveau=CE1#catalogue" target="_top">‹ 二年级</a><div><button id="ranking">成绩</button> <button id="sheets">PDF</button> <button id="motion" aria-pressed="true">动画</button> <button id="fullscreen">全屏</button></div></nav>
+<nav><a href="/zh/catalogue/?niveau=CE1#catalogue" target="_top">‹ 二年级</a><div><button id="ranking">成绩</button>  <button id="motion" aria-pressed="true">动画</button> <button id="fullscreen">全屏</button></div></nav>
 <section id="menu"><header><div class="location">马提尼克  ◆  圣玛丽</div><h1>沙洲上的<span>螃蟹</span></h1><div id="level-label">二年级 · 20 到 999</div></header>
 <div id="dock"><canvas class="mascot" aria-hidden="true"></canvas><div class="deck"><h2>哪些螃蟹能过沙洲？</h2>
 <div class="actions"><button data-mode="0">偶数</button><button data-mode="1">奇数</button></div><p>共5轮，每轮选出3只螃蟹。</p></div><canvas class="mascot" aria-hidden="true"></canvas></div></section>
@@ -10,7 +10,7 @@
 <div id="scene"><div id="lane" role="group" aria-label="选择螃蟹"></div></div>
 <div class="actions"><button id="restart">再玩一次</button><button id="next" hidden>下一轮</button><button id="menu-button">菜单</button></div></section></div>
 <dialog id="bonus"><button id="close">关闭</button><section id="board"><h2>我的成绩</h2><div id="scores"></div></section>
-<section id="pdf" hidden><h2>沙洲上的螃蟹练习单</h2><p>三份奇数和偶数练习单及参考答案。</p><a class="button" href="/pdf/crabes-tombolo-pairs-impairs-zh.pdf" download data-goatcounter-click="telecharger-crabes-tombolo-ce1">下载 PDF</a></section></dialog>
+<section id="pdf" hidden><h2>沙洲上的螃蟹练习单</h2><p>三份奇数和偶数练习单及参考答案。</p></section></dialog>
 <dialog id="end"><h2>闯关成功！</h2><p id="result"></p><button id="again">再玩一次</button><button id="leave">菜单</button></dialog></main>
 <script>
 'use strict';

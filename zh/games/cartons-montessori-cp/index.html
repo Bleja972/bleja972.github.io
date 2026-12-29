@@ -96,7 +96,7 @@ header .tool,#assist button{background:#462811;color:#ffe4a4}
 <div id="world"><canvas id="falls" width="360" height="672"></canvas><div id="door"><div></div><div></div></div></div>
 <div id="status"><div id="progress"><div class="row"><small><svg viewBox="0 0 24 24"><path d="M3 20V10a9 9 0 0118 0v10zM12 2v18M8 10v3m8-3v3"/></svg>宝藏</small><span id="gg">0 / 10</span></div><div id="gems"></div></div>
 <div id="options"><select class="pill" id="level" aria-label="难度"><option value="1">第1关 · 11–59</option><option value="2">第2关 · 60–99</option></select><button class="tool" style="background:#392313ed" id="help" aria-label="帮助" title="帮助">?</button></div></div>
-<button id="print" aria-label="练习单 PDF"><svg viewBox="0 0 22 22"><path d="M4 1h9l5 5v15H4z M13 1v6h5 M8 11h6 M8 15h6"/></svg>PDF</button>
+
 <div id="tiles"><button class="rock" id="ten" aria-label="整十数石板"><b>4</b><b>0</b></button><span id="sum">+</span><button class="rock" id="unit" aria-label="个位数石板"><b>7</b></button></div>
 <section id="reward" hidden><h2>你找到宝藏了！</h2><p>你答对了10道题，打开了神庙大门！</p><button id="again">再玩一次</button></section>
 </div>
@@ -199,7 +199,7 @@ on('teacher',()=>{
  on('apply',()=>{let x=+$('pick').value;if(!Number.isInteger(x)||x<11||x>99||!(x%10))return $('err').textContent=' 请换一个数。';$('level').value=x<60?1:2;modal.close();task(x)})
  on('reset',()=>{modal.close();reset()})
 })
-on('print',()=>show('打印练习单','<p>两份练习单及参考答案，共4页A4纸。</p><a download="maya-zh.pdf" href="exercises.pdf">下载 PDF</a>'))
+
 task(47)
 let burst=-5000
 const c=$('falls').getContext('2d'),f=$('fireflies').getContext('2d'),R=Math.random,particles=Array.from({length:300},()=>[R(),R(),R()]),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches

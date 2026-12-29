@@ -43,7 +43,7 @@ main:has(#giant:not([hidden])) > :not(#giant):not(canvas){display:none!important
 <div id=stage><div id=ask></div><div id=egg><div class=shell></div><div id=num></div></div><div class=pet id=baby hidden></div><div id=feedback role=status></div></div>
 <div id=paradeTitle hidden>10只小恐龙都出壳了！</div><img id=giant src="/assets/oeufs-ce1/giant.webp" hidden alt="腕龙">
 <section class=panel id=pad><div id=modes><button id=half>一半</button><button id=double>两倍</button></div><select id=levels aria-label="难度"></select><output id=ans aria-label="答案">?</output><div id=keys></div></section>
-<footer><div class=row><button id=timed>计时挑战</button><a class=worksheet target="_blank" rel="noopener" href="/pdf/vallee-des-moities-exercices-4-pages-zh.pdf">PDF</a><button id=help>帮助</button></div><div id=rail></div><div class=row><button id=collection>图鉴</button><button id=top>前十名</button></div></footer><canvas id=fx></canvas></main><dialog id=modal></dialog>
+<footer><div class=row><button id=timed>计时挑战</button><button id=help>帮助</button></div><div id=rail></div><div class=row><button id=collection>图鉴</button><button id=top>前十名</button></div></footer><canvas id=fx></canvas></main><dialog id=modal></dialog>
 <script>
 const $=id=>document.getElementById(id),on=(id,f)=>$(id).onclick=f
 const names=['三角龙','霸王龙','剑龙','副栉龙','甲龙','腕龙'],ranges=[[4,10],[10,20],[20,50],[50,100],[100,200],[2,200]],sounds=['/assets/oeufs-ce1/amb.mp3','/assets/oeufs-ce1/crack.mp3','/assets/oeufs-ce1/roar.mp3'].map(s=>new Audio(s))

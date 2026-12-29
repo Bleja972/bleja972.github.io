@@ -37,7 +37,7 @@ aside{position:relative;height:min(30vh,18vw);pointer-events:none}#track{positio
 <header><small>口算 &nbsp; • &nbsp; 三年级</small><h1>钻石矿洞</h1><nav><select id=level aria-label="选择方格"></select><button id=tables>乘法表</button><button id=timer>计时</button><button id=help>帮助</button></nav></header>
 <section><div class=flex id=stats><span id=score>0 / 20</span><span id=time>练习</span><button id=log>我的算式</button></div><div id=eq>… × … = …</div><div id=info aria-live=polite></div><div class=flex><button id=hint>提示</button><button id=reset>重新开始</button></div></section>
 <aside><div id=track></div><div id=cart><div id=pile></div><img src="/jeux/grille-mystere-ce1/diamant3.webp" alt="矿车"></div></aside>
-<div class=tools><button id=sound>声音开</button><button id=full>全屏</button><a class=pdf href="/pdf/grille-mystere-ce2-zh.pdf" target=_blank rel=noopener>PDF · 8 张练习单</a></div></main>
+<div class=tools><button id=sound>声音开</button><button id=full>全屏</button></div></main>
 <dialog id=box></dialog><dialog id=end></dialog>
 <script>
 const $=id=>document.getElementById(id),grid=$('grid'),cart=$('cart'),info=$('info'),eq=$('eq'),box=$('box'),end=$('end'),stone='/jeux/grille-mystere-ce1/diamant4.webp',all=[1,2,3,4,5,6,7,8,9,10],colors=['#70ffdc','#ffdc65','#ff94e9','#7fdcff','#c2ff76']

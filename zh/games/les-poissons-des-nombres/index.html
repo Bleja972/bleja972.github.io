@@ -443,7 +443,7 @@ box-shadow:inset 2px 3px 4px #fff9,inset -3px -4px 5px #28e6ff99,inset 0 -7px 10
 <button id="verify" class="action" type="button">检查答案</button>
 <button id="next" class="action" type="button" hidden>下一轮</button>
 <button id="newGame" class="action" type="button">重新开始</button>
-<a data-cine-resource id="fish-pdf-link" class="fish-pdf-3d" href="/pdf/fish-number-challenge-add-subtract-ce1-zh.pdf" target="_blank" rel="noopener noreferrer" aria-label="打开数字小鱼打印练习">📄 打印练习与答案 PDF</a>
+
 </div>
 </section>
 
@@ -641,7 +641,7 @@ for(const k of '123456789C0⌫'){
 document.addEventListener('click',e=>{if(!e.target.closest('#pearlPad,#fishGrid input,#verify,#clear'))hidePad()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePad()});
 const menu=$('options'),tray=menu.querySelector('div');
-for(const el of [$('clear'),$('newGame').nextElementSibling,$('newGame'),$('fish-pdf-link')])tray.insertBefore(el,tray.lastElementChild);
+for(const el of [$('clear'),$('newGame').nextElementSibling,$('newGame')])tray.insertBefore(el,tray.lastElementChild);
 function immersive(){
  const root=document.documentElement;
  const enter=root.requestFullscreen||root.webkitRequestFullscreen;
