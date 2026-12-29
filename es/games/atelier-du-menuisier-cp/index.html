@@ -1,0 +1,366 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El taller de carpintería junto al mar · CP</title><link rel="canonical" href="https://bleja972.github.io/es/games/atelier-du-menuisier-cp/">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4db;font:clamp(16px,1.45vw,22px) system-ui,sans-serif;background:#1f1109;--a:#ffda8b;--b:#ffeccf;--g:#085450}body{--workshop:url(atelier00.webp);--pine:url(atelier01.webp)}body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,#150c07eb,transparent 71%),linear-gradient(0deg,#130905e8,transparent 48%),var(--workshop) center/cover}body.play:before{background:linear-gradient(#160c0680,#160c0660),url(atelier02.webp) center/cover}
+header,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;padding:15px 4%;background:linear-gradient(#120a06bb,transparent)}header b,.cap,small{font-size:.73em;letter-spacing:.13em;text-transform:uppercase;color:var(--a);font-weight:750}
+button,select{cursor:pointer;font:inherit;font-weight:650;color:inherit;background:linear-gradient(#433225,#21140d);border:1px solid #d6a86f99;border-radius:13px;padding:.62em 1em;box-shadow:0 4px 8px #190b082f,inset 0 1px #fff2;transition:filter .2s,transform .15s;touch-action:manipulation}button:enabled:hover{filter:brightness(1.19);transform:translateY(-2px)}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:4px solid #e6a339;outline-offset:3px}header button,select{font-size:.8em;padding:.6em .85em}option{color:#22150b;background:#ffedc5}.gold{background:linear-gradient(#ffe3a2,#e3a34e);color:#32200e;border-color:#ffe6ae;box-shadow:inset 0 1px white,0 4px #96581d,0 6px 12px #160a0733}.green,.choice button{background:linear-gradient(#15756c,#064340);color:white;border-color:#49998a;box-shadow:0 4px #042c2b}
+main{width:min(92%,1450px);margin:auto}#menu{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:3vh 0}.intro{max-width:660px;text-shadow:0 2px 12px #1c0c05}.intro p{max-width:470px;line-height:1.55;font-size:1em}.intro .row{justify-content:flex-start}h1,h2,h3,p{margin:0 0 .65em}h1{font:normal clamp(40px,min(5.5vw,9vh),98px)/.98 Georgia,serif;letter-spacing:-.043em;margin:.22em 0}em{color:#ffda8b}h1 em{display:block}h2{font:normal clamp(26px,2.4vw,44px)/1.15 Georgia,serif}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cards button{text-align:left;padding:.8em;display:flex;align-items:center;gap:.7em;font-size:.88em;background:linear-gradient(125deg,#432918f7,#1b110af7);min-height:4.7em}.cards strong{color:var(--a);font:italic 1.65em Georgia}.cards small{display:block;font-size:.68em;margin-top:5px}.cards .done{background:#084743ef}.cap{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:12px}
+#panel{margin:1vh auto 20px;width:min(100%,1080px);text-align:center;padding:clamp(14px,2.4vw,36px);background:#35190d;color:#392212;border-radius:23px;border:3px double #cda56a;box-shadow:0 10px 40px #12080199}#panel .cap{color:#755025}#panel .cap button{color:white;letter-spacing:normal;font-size:1em}progress{width:100%;height:10px;display:block;margin-bottom:1em;accent-color:var(--g)}.question{font-weight:680;line-height:1.4;font-size:1.13em;max-width:840px;margin:12px auto}.big{font:bold clamp(28px,4.2vw,68px)/1.3 Georgia;color:var(--g);margin:18px auto}.choice{margin:18px auto;gap:15px}.choice button{min-width:3.4em;font-size:1.18em}.choice button.bad{background:#96391f;box-shadow:0 3px #65200c}.slot{min-height:63px;background:#d7b87e44;border:2px dashed #b39461;border-radius:12px;margin:14px auto;padding:7px}.slot button{color:white;padding:.38em .6em}.note{font-size:.84em;color:#735738}.msg{min-height:1.8em;font-weight:700;color:#9e3b13;margin:14px auto 0}.ok{color:var(--g)}#next{margin-top:8px}#tools{margin:12px auto 2px}.tiny{font-size:.8em;padding:.43em .75em;background:#fff9ed;color:#604322;border-color:#c49c64}input[type=range]{width:min(60%,550px);accent-color:#066059;height:34px;cursor:grab}input[type=text]{font:700 1.4em system-ui;width:5em;border:2px solid #856d46;border-radius:12px;padding:8px;text-align:center;background:#fffdf6;color:#124844}.keys{gap:5px;margin:12px auto;max-width:760px}.keys button{color:white;min-width:2.35em;padding:.48em .5em;background:linear-gradient(#92542c,#563015)}svg{max-width:100%;vertical-align:middle}.board{display:block;width:100%;max-height:26vh;touch-action:none;cursor:ew-resize;margin:10px auto;user-select:none}.house{width:min(80%,520px);max-height:40vh;filter:drop-shadow(0 10px 10px #30190455)}.pop{animation:pop .7s both}@keyframes pop{from{transform:translateY(-35px);opacity:0}70%{transform:translateY(3px)}}.chip{position:fixed;pointer-events:none;z-index:5;animation:fly 1.25s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(510deg);opacity:0}}.saw{animation:saw .27s linear 6 alternate}@keyframes saw{to{transform:translateY(32px)}}.offcut{animation:drop .7s 1.25s forwards;transform-box:fill-box;transform-origin:left}@keyframes drop{to{transform:translateY(170px) rotate(25deg)}}.mote{position:fixed;z-index:-1;background:#ffe5a2;box-shadow:0 0 8px #fff2a1;border-radius:50%;animation:float 9s infinite linear;opacity:0}@keyframes float{45%{opacity:.8}to{transform:translate(5vw,-30vh)}}[hidden]{display:none!important}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr);gap:7px}.cards button{font-size:14px;padding:9px;min-height:66px}.intro{max-width:90%}header{padding:10px 3%}header .row{gap:5px}header button,select{padding:9px 7px}.intro p{max-width:330px}.keys{max-width:340px}.keys button{width:14%;min-width:0}.cap{letter-spacing:.05em}.choice button{font-size:1em;padding:.75em}.choice{gap:9px}.board{max-height:none}#panel{padding:12px}body:not(.play):before{background-position:66% center}.intro{background:linear-gradient(90deg,#170b0670,transparent)}}
+@media(max-width:540px){main{width:96%}header b{font-size:11px}#menu{padding:2vh 6px}.intro p{font-size:15px}h1{font-size:38px}.intro .row{gap:7px}.intro button{font-size:14px}#panel .cap{font-size:11px}.row{gap:7px}.board{width:104%;max-width:104%;margin-left:-2%}.question{font-size:1em}.cards strong{font-size:1.35em}.cap{font-size:11px}}
+@media(max-height:650px) and (min-width:800px){#panel{padding:12px}.big{margin:6px auto}#menu{gap:12px;padding:0}.intro p{margin-bottom:9px}header{padding:8px 4%}.cards button{min-height:55px;padding:8px}.board{max-height:26vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#panel{
+ --vis:radial-gradient(circle,#3c1d08 0 1px,#ffdf94 2px,#a06b2c 4px,#2a1005 5px,transparent 6px);
+ color:#fff9e9;position:relative;
+ background:var(--vis) left 7px top 7px/14px 14px no-repeat,var(--vis) right 7px top 7px/14px 14px no-repeat,var(--vis) left 7px bottom 7px/14px 14px no-repeat,var(--vis) right 7px bottom 7px/14px 14px no-repeat,linear-gradient(115deg,#260b0355,#18090278 52%,#32140742),url(atelier03.webp) center/cover,#3e1b0e;
+ border:2px solid #bb884c;box-shadow:0 12px 0 -3px #241106,0 23px 42px #0e0504da,inset 0 0 0 4px #27100599,inset 0 0 0 5px #ffe0a272,inset 0 0 38px #150500b5;
+ text-shadow:0 2px 4px #100400
+}
+#panel .cap{color:#ffdc94;padding:0 12px}
+#panel h2,.big{color:#ffe0a1;text-shadow:0 2px 5px #170800}
+#panel .note{color:#ffe6c4}#panel .msg{color:#ffcb98}#panel .ok{color:#adffce}
+#panel .slot{background:#16080078;border-color:#dfa857}
+#panel input[type=text]{background:#180e0bcc;border-color:#d6a652;color:#fff4d6;box-shadow:inset 0 3px 8px #000b}
+#panel .tiny,.keys button{background:linear-gradient(#8d492584,#311206ab),url(atelier04.webp) center/cover;color:#fff3dc;border:1px solid #daaa6c;box-shadow:inset 0 1px #ffdead70,0 3px #210c02,0 5px 8px #14040077;text-shadow:0 1px 3px #170801}
+#panel .choice button,#panel .green{border:1px solid #bd985a}
+#panel input[type=range],progress{accent-color:#f5bc5c}
+progress{background:#1b0a03;border:1px solid #be8f57;border-radius:20px;overflow:hidden}
+progress::-webkit-progress-bar{background:#190d07}progress::-webkit-progress-value{background:linear-gradient(#fff0aa,#d69237)}
+.board{filter:drop-shadow(0 5px 4px #10030080)}
+@media(max-width:800px){#panel .cap{padding:0 15px}#panel{padding-top:17px;padding-bottom:18px}}
+.board,.board text,.house{text-shadow:none}
+@media(min-width:801px) and (max-height:850px){#panel{padding:18px 26px}.msg:empty{min-height:0;margin:0}#next:empty{margin:0}.board{margin:3px auto}.question{margin:7px auto}.keys{margin-bottom:5px}}
+#panel.measure #tools input{width:min(35%,350px)}
+.measure #tools button:last-child{background:linear-gradient(#ffdf94,#dca054);color:#28180d;text-shadow:none}
+.measure #drawing{touch-action:none}
+.measure .msg:empty{display:none}
+.measure #alignNote{font-weight:600;margin:9px auto 12px}
+.measure #next:not(:empty){margin-bottom:6px}
+@media(max-width:650px){#panel.measure #tools input{width:53%}.measure #tools{max-width:330px}.measure #tools button{min-width:40px;min-height:36px}.measure #alignNote{font-size:14px}}
+@media(min-width:801px) and (max-height:820px){#panel.measure .board{max-height:22vh}.measure .keys{margin-top:8px}.measure #next button{padding:.42em .9em}.measure .msg{margin-top:8px}}
+.ruleKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:660px;margin:12px auto}
+.ruleKeys button{background:linear-gradient(#16776c,#053f3c);color:white;border-color:#e3ba70;font-size:clamp(15px,1.3vw,20px);padding:9px 1px;min-height:44px;white-space:nowrap;box-shadow:0 3px #14211a}
+.measureResult{color:#bcffcd;margin:12px 0 20px;font-weight:bold}
+#manual{font-size:.86em}#manual input[type=text]{font-size:18px;width:62px}#manual button{padding:10px 15px}
+@media(max-width:500px){.ruleKeys{gap:5px}.ruleKeys button{font-size:14px}#manual label{font-size:12px}}
+:root{--noble:url(atelier05.webp);--palissandre:50%;--erable:7%;--ebene:93%}
+body :is(button,select,summary){
+ --essence:var(--palissandre);--teinte:#300f058a;--bord:#6c2b0d;--fil:#f5bf7d;--grain:33%;
+ background:linear-gradient(to bottom,#ffefd030,transparent 11%,#13050011 45%,#11050055 90%,#24070099),linear-gradient(var(--teinte),var(--teinte)),var(--noble) var(--grain) var(--essence)/auto 460%,#511c0c!important;
+ color:#fff6de!important;text-shadow:0 2px 3px #1c0802,0 0 4px #210c05;
+ border:1px solid var(--fil)!important;border-radius:12px;
+ box-shadow:inset 0 2px 1px #ffecbf88,inset 0 -3px 4px #16030080,inset 0 0 0 4px #39150052,0 3px 0 var(--bord),0 5px 0 #200a02,0 7px 10px #0f050377!important;
+ font-weight:700;transition:transform .12s,filter .15s;
+}
+body summary{width:fit-content;margin:14px auto;padding:10px 18px}
+body button:nth-child(2n){--grain:74%}body button:nth-child(3n){--grain:12%}body button:nth-child(5n){--grain:94%}
+body header :is(button,select),body .keys button,body .cards button:nth-child(even),body #panel button.tiny{--essence:var(--ebene);--teinte:#180a0540;--bord:#401e0b}
+body button.gold,body button.green,body #panel #tools button:last-child,body .cards button.done{--essence:var(--erable);--teinte:#ffbd4933;--fil:#fff0af;--bord:#8c4817;color:#241003!important;text-shadow:0 1px 2px #fff3bd!important}
+body .cards button.done :is(strong,small){color:#441904;text-shadow:0 1px 1px #ffeca4}
+body .cards button{background-size:cover,cover,auto 460%,auto!important}
+body .cards button:not(.done) small{color:#ffde9a}body .cards button strong{padding-right:.35em;border-right:1px solid #ffdb995e}
+body #panel button.bad{--teinte:#8d1609bd;--fil:#ff9771}
+body :is(button,summary):active:enabled{transform:translateY(3px);box-shadow:inset 0 3px 5px #1e0804aa,0 2px 0 #361408!important}
+body :is(button,select,summary):focus-visible{outline:3px solid #fff4bf;outline-offset:4px}
+body :is(.keys,.ruleKeys){row-gap:11px}
+body .ruleKeys button{font-variant-numeric:tabular-nums}
+body select option{background:#321706;color:#fff4d2}
+#panel input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--noble) center 7%/auto 460%;border-radius:50%;border:2px solid #ffe199}
+@media(max-width:540px){.cards{row-gap:10px}body .cards button{gap:6px}body .cards button strong{padding-right:5px}}
+h1 svg{display:block;width:min(100%,40vw,70vh);filter:drop-shadow(0 3px 4px #190700);overflow:visible}@media(max-width:800px){h1 svg{width:min(97%,410px)}} #menu .intro{width:fit-content;text-align:center}#menu .intro p{margin:0 auto 1em;text-wrap:balance}#menu .intro .row{justify-content:center}#menu h1{margin:.06em auto .16em}#menu h1 svg{width:min(41vw,68vh,660px);margin:auto}#menu .intro small{letter-spacing:.22em}@media(max-width:800px){#menu h1 svg{width:min(80vw,400px)}#menu .intro{margin:auto}}@media(max-height:540px) and (orientation:landscape){#menu h1 svg{width:55vh}} body:not(.play){background:#100905;isolation:isolate}
+body:not(.play):before{background:radial-gradient(ellipse at 74% 38%,transparent 23%,#11090540 63%,#070403bb 105%),linear-gradient(90deg,#090604ed,#180d06bc 29%,#1a0c0233 52%,transparent 78%),linear-gradient(0deg,#0c0603f0 1%,#1208029c 20%,transparent 44%,transparent 83%,#10080399),var(--workshop) center/cover}
+body:not(.play):after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(122deg,transparent 46%,#ffc56c12 50%,transparent 52%,#ffd98018 56%,transparent 65%),radial-gradient(ellipse at 76% 4%,#ffe8ab3b,transparent 34%);mix-blend-mode:screen;animation:sunlight 10s ease-in-out infinite alternate}
+@keyframes sunlight{from{opacity:.52}to{opacity:1}}
+#menu .intro small{color:#f3c780;font-size:.67em;letter-spacing:.32em}
+#menu h1 svg{filter:drop-shadow(0 3px 4px #0e0502) drop-shadow(0 0 15px #fbc56930)}
+#menu .intro p{font-size:.96em;color:#ffefdc}
+#menu .cards{gap:14px 12px}
+#menu .cards button{--teinte:#260e0591;--fil:#b38651;--bord:#49240f;border-radius:9px;min-height:4.15em}
+#menu .cards button.done{--teinte:#f4b24c2b}
+#menu .cards button strong{font:italic 1.65em Georgia;color:#ffdc95}
+#menu .cards button small{letter-spacing:.18em}
+#menu .cap{font-size:.69em;letter-spacing:.23em}
+#menu .cap:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#eac383a6,transparent);margin:0 12px}
+#menu .cap select{order:1}
+#menu .intro{animation:appear8 1.2s ease-out both}
+@keyframes appear8{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+header b{font-size:.64em;letter-spacing:.19em}
+body.play #panel{box-shadow:0 12px 0 -3px #241106,0 23px 42px #0e0504da,inset 0 0 0 4px #27100599,inset 0 0 0 5px #ffe0a272,inset 0 0 54px #150500b5}
+body.play #panel h2{color:#ffdc9b;font-style:italic;letter-spacing:.015em}
+@media(max-width:800px){body:not(.play):before{background:linear-gradient(0deg,#0c0603e8,transparent 56%),linear-gradient(180deg,#100704dc,#1007049c 36%,transparent 57%),var(--workshop) 70% center/cover}#menu .cards{gap:11px 8px}#menu .intro small{letter-spacing:.2em}#menu .cap{letter-spacing:.1em}#menu .cap:after{margin:0}#menu .cards button{font-size:13px;min-height:65px}#menu .intro p{font-size:.93em}#menu .intro{margin:12px auto 28px}}
+@media(prefers-reduced-motion:reduce){body:not(.play):after,#menu .intro{animation:none!important}}
+</style>
+<style>header a{color:#ffdc94;font-size:.78em;text-decoration:none;padding:6px 8px}header a:hover{text-decoration:underline}@media(max-width:800px){header{justify-content:center;gap:4px}header .row{gap:4px}header a{font-size:13px}}.vis{display:block;width:min(100%,760px);max-height:28vh;margin:8px auto;background:#160c07a8;border-radius:16px}.vis #shift{transition:transform .65s ease}.photo{width:min(34vh,72vw,340px);aspect-ratio:1;margin:8px auto 15px;border:3px solid #ecbb69;border-radius:16px;background-image:none;background-size:200% 200%;box-shadow:0 6px 20px #0007}.morePics{background-image:none}.photo:hover{cursor:zoom-in}.photo.zoom{width:min(62vh,85vw,600px);cursor:zoom-out}.mini{font-size:clamp(20px,3vw,34px);line-height:1.3;letter-spacing:1px;color:#ffdf91;margin:7px}.choice button{min-height:54px}.speak{font-size:18px;padding:8px 14px}#panel .question{margin-block:8px}#panel{max-height:none}#panel .row{flex-wrap:wrap}#work button{touch-action:manipulation}.unitIcon{display:block;font-size:26px}.cards strong{font-family:system-ui}</style><header><div class="row"><button id="home" onclick="menu()">Taller</button><button id="voice" onclick="readIt()">🔊 Escuchar</button><button id="autoVoice" aria-pressed="false" onclick="toggleVoice()">Voz automática · no</button><button id="vol" onclick="sound()">Sonidos · sí</button><button onclick="full()">⛶ Pantalla completa</button></div></header><style>body{--seaside:url(atelier06.webp)}
+body:not(.play):before{background:linear-gradient(0deg,#140a03cf,transparent 42%),linear-gradient(90deg,transparent 35%,#24170d35 57%,#160c04a8),var(--seaside) center/cover}
+body.play:before{background:linear-gradient(#1b100429,#28170440),var(--seaside) right center/auto max(135vh,76vw)}
+header{justify-content:flex-end}
+#menu .intro{align-self:flex-end;margin:0 2% 0 auto;background:radial-gradient(ellipse,#190f0794,transparent 74%);text-shadow:0 1px 5px #140800,0 2px 6px #140800}
+#menu .intro p{max-width:31em;font-weight:600}
+#menu .cap{text-shadow:0 1px 4px #190802,0 1px 6px #190802;color:#fff4d8}
+body :is(button,select,summary),body #panel button,body #menu button,body #menu select,body header button{
+ --woodshade:#ffdf9a85;--rim:#a86428;
+ background:linear-gradient(180deg,#fff1bc66,transparent 17%,transparent 80%,#99521730),linear-gradient(var(--woodshade),var(--woodshade)),var(--pine) var(--grain) var(--pos,34%)/cover,#e7b471!important;
+ color:#321a07!important;text-shadow:0 1px 1px #fff3cc!important;border-radius:4px 7px 4px 5px!important;border:1px solid #995a23!important;
+ box-shadow:inset 0 2px 1px #fff1bd,inset 0 -2px 2px #88451666,inset 2px 0 1px #fff3ce7a,0 3px var(--rim),0 5px 1px #4e230e,0 8px 11px #1e0e0459!important;
+}
+body #menu .cards button{position:relative;padding-inline:1.05em;gap:.45em;background-size:cover,cover,115% auto,cover!important}
+#menu .cards button:nth-child(2n){--pos:78%}
+#menu .cards button:nth-child(3n){--pos:9%}
+#menu .cards button:nth-child(5n){--pos:55%}
+#menu .cards button:before,#menu .cards button:after{content:'';position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);background:linear-gradient(135deg,transparent 42%,#443321 44% 56%,transparent 58%),radial-gradient(circle at 30% 25%,#fffbdd,#b78c4a 58%,#594124);box-shadow:0 1px 1px #fff6cf,0 -1px 1px #4d2a12}
+#menu .cards button:before{left:5px}#menu .cards button:after{right:5px}
+body #menu .cards button :is(strong,small){color:#492707!important;text-shadow:0 1px #ffe2af!important;border-color:#73381550}
+body #menu .cards button.done,body #panel button.gold,body #panel button.green,body #menu button.gold{--woodshade:#ffbd4799;--rim:#934918}
+body #panel button.bad{--woodshade:#ff987999}
+body #menu button:hover,body #panel button:hover,body header button:hover{filter:brightness(1.09)}
+@media(max-width:800px){#menu .intro{margin:auto;align-self:center;background:#2914037d;border-radius:12px;padding:8px}body:not(.play):before{background:linear-gradient(#1c10012b,#2116058c),var(--seaside) 29% center/cover}#menu .cards button{font-size:clamp(12px,3.55vw,16px);padding-inline:13px!important;gap:4px!important}#menu .cards button strong{font-size:1.35em}header{justify-content:center}}</style><style>.dimPic{position:relative;width:min(36vh,70vw,380px);aspect-ratio:1;margin:12px auto 18px;box-shadow:0 0 0 3px #efc880,0 6px 16px #1008;border-radius:12px}.dimPic div,.dimPic svg{position:absolute;inset:0;width:100%;height:100%;background-size:200% 200%;border-radius:12px;overflow:visible}.dimPic svg{filter:drop-shadow(0 0 1px white)}#msg:not(:empty){display:block;font-weight:bold;background:#31170afa;color:#ffdd9e;border:1px solid #e8ad56;border-radius:12px;padding:10px;margin:10px auto;max-width:680px}#msg.ok:not(:empty),#panel .measureResult{color:#fff3cb;background:linear-gradient(#35140599,#260c03af),var(--noble) center 46%/cover;border:2px solid #e8b366;border-radius:12px;padding:12px 16px;text-shadow:0 2px 3px #210c02;box-shadow:inset 0 2px 2px #ffdb9560,inset 0 -4px 6px #16070099,0 3px 6px #15080099;margin:12px auto;max-width:680px}#next:not(:empty){margin:12px auto}.entry{margin-top:12px}#panel input[type=text]{user-select:text;-webkit-user-select:text;caret-color:white}</style>
+<main id="root"></main>
+<script>
+const images=["atelier07.webp", "atelier08.webp", "atelier09.webp", "atelier10.webp", "atelier11.webp", "atelier12.webp", "atelier13.webp", "atelier14.webp", "atelier01.webp"],refs=[];
+images.push(...["atelier15.webp", "atelier16.webp", "atelier17.webp"]);
+function texture(i){return images[i]}
+const $=id=>document.getElementById(id),root=$('root'),clips=["atelier18.mp3","atelier19.mp3","atelier20.mp3","atelier21.mp3","atelier22.mp3","atelier23.mp3","atelier24.mp3","atelier25.mp3","atelier26.mp3"].map(s=>new Audio(s)),names=['Los tablones','Las dimensiones','Los segmentos','Unidades de medida','La regla de madera','El corte','¿Metro o centímetro?','La medida adecuada','Un metro en tiras','Los encargos'],parts=['El suelo','Las paredes','Los pilares','La estructura','El tejado','La puerta','Las contraventanas','La barandilla','Los escalones','Los faroles'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('carpinteriaCPes1'))||{}}catch{}
+let mode='atelier',on=true,m,q,locked,errors,score,ans,hint,sentence,arr,chosen,timer,rot,move,max,update,read,qid=0;
+function save(){try{localStorage.setItem('menuisierCPv1',JSON.stringify(saved))}catch{}}
+
+const volumes=[.36,.62,.65,.42,.55,.29,.45,.29,.52],lastSound=Array(9).fill(-1000);
+function fx(i){
+ if(!on||document.hidden)return;
+ try{
+ const a=clips[i],now=performance.now();
+ if(i!=5&&now-lastSound[i]<(i==6?190:i==2?600:50))return;
+ lastSound[i]=now;
+ a.volume=i==5&&window.speechSynthesis?.speaking ? .045 :volumes[i];
+ if(i!=5){a.currentTime=0;if([0,4,6,7].includes(i)){a.preservesPitch=false;a.playbackRate=.95+Math.random()*.1}}
+ a.play().catch(()=>{});
+ }catch{}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,summary,select');if(!b||b.disabled||b.id=='vol')return;
+ if(clips[5].paused)fx(5);
+ if(!b.closest('.keys,.ruleKeys,.choice,.slot,#tools')&&!b.matches('.green'))fx(7)
+},true);
+clips[5].loop=true;
+function sound(){on=!on;$('vol').textContent=on?'Sonidos · sí':'Sonidos · no';if(on)fx(5);else clips.forEach(a=>a.pause())}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+let autoVoice=false;
+function toggleVoice(){
+ autoVoice=!autoVoice;$('autoVoice').textContent='Voz automática · '+(autoVoice?'sí':'no');$('autoVoice').setAttribute('aria-pressed',String(autoVoice))
+ if(autoVoice)readIt();else window.speechSynthesis?.cancel()
+}
+function readIt(text=sentence){try{speakText(text)}catch(e){$('voice').textContent='Voz no disponible'}}function speakText(text){if(!window.speechSynthesis){$('voice').textContent='Voz no disponible';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text.replace(/\bkm\b/g,'kilómetros').replace(/\bcm\b/g,'centímetros').replace(/\bdm\b/g,'decímetros').replace(/\bm\b/g,'metros').replaceAll('…',' cuántos '));u.lang='es-ES';u.rate=.88;u.onstart=()=>clips[5].volume=.045;u.onend=u.onerror=()=>clips[5].volume=volumes[5];speechSynthesis.speak(u)}
+function btn(t,action,cl=''){return '<button class="'+cl+'" onclick="'+action+'">'+t+'</button>'}
+function dots(){for(let i=0;i<54;i++){let d=document.createElement('i');d.className='mote';d.style.cssText='width:3px;height:3px;left:'+Math.random()*98+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*10+'s';document.body.append(d)}}dots()
+function clean(){clearTimeout(timer);window.speechSynthesis?.cancel();clips[5].volume=volumes[5];document.body.classList.add('play');$('home').hidden=false;scrollTo(0,0);qid++}
+function total(){return names.filter((_,i)=>saved[i]?.done).length}
+function resetGame(){if(confirm('¿Quieres borrar tu progreso en este dispositivo y volver a construir la cabaña?')){saved={};save();menu()}}
+function menu(){clean();document.body.classList.remove('play');$('home').hidden=true;sentence='Te damos la bienvenida al taller de carpintería. Elige una misión para construir tu cabaña.';let n=mode=='atelier'?names.findIndex((_,i)=>saved[i]?.q&&!saved[i]?.done):-1;if(n<0)n=names.findIndex((_,i)=>!saved[i]?.done);
+root.innerHTML=`<section id="menu"><div class="intro"><h1 style="font:italic clamp(34px,5vw,86px)/1.07 Georgia;color:#ffdd97">El taller de<br>carpintería</h1><p>Mide, corta y monta las piezas de tu cabaña. Cada misión añade una pieza a tu maqueta.</p><div class="row">${btn(n<0?'Jugar de nuevo':saved[n]?.q?'Continuar →':'Empezar →','start('+Math.max(0,n)+')','gold')}${btn('Mi cabaña · '+total()+'/10','reward(false)')}</div></div><div><div class="cap">Elige tu misión<select aria-label="Modo de juego" onchange="mode=this.value;menu()"><option value="atelier">Práctica</option><option value="test" ${mode=='test'?'selected':''}>Evaluación</option></select></div><div class="cards">${names.map((x,i)=>btn('<strong>'+['🪵','↕','↔','📎','📏','🪚','🚪','✏️','📐','🧰'][i]+'</strong><div>'+x+'<small>'+(saved[i]?.done?'✓ Completada':(mode=='atelier'&&saved[i]?.q||0)+' / 10')+'</small></div>','start('+i+')',saved[i]?.done?'done':'')).join('')}</div></div></section>`}
+function start(i){m=i;let s=mode=='atelier'&&!saved[i]?.done?saved[i]:null;q=s?.q||0;score=s?.score||0;fx(5);question()}
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function units(n){return n<100?n+' cm':Math.floor(n/100)+' m'+(n%100?' '+n%100+' cm':'')}
+function opts(a){return '<div class="row choice">'+a.map((v,i)=>btn(v,'check(this.textContent,this)')).join('')+'</div>'}
+function number(unit){return '<div class="entry"><div class="row"><input type="text" inputmode="numeric" id="num" maxlength="5" autocomplete="off" aria-label="Tu respuesta en '+unit+'"><b>'+unit+'</b><button type="button" class="green" id="validateNumber" onclick="submitNum()">Comprobar</button></div><div class="keys row">'+[1,2,3,4,5,6,7,8,9,0,'⌫'].map(x=>'<button type="button" onclick="keyNum(this.textContent)">'+x+'</button>').join('')+'</div></div>'}
+function keyNum(v){if(locked)return;$('msg').textContent='';let n=$('num');n.value=v=='⌫'?n.value.slice(0,-1):(n.value+v).slice(0,4);fx(7)}
+function notice(text){const msg=$('msg');msg.textContent=text;msg.scrollIntoView({block:'nearest'});if(autoVoice)readIt(text)}
+document.addEventListener('keydown',e=>{
+ let f=$('num');if(!f||locked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+ if(e.key==='Enter'&&(e.target===f||e.target===document.body||e.target.closest('.keys'))){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)$('confirmMeasure')?$('confirmMeasure').click():submitNum();return}
+ if(!/^[0-9]$/.test(e.key)&&e.key!=='Backspace')return
+ e.preventDefault();let a=f.selectionStart??f.value.length,b=f.selectionEnd??a,t=e.key==='Backspace'?'':e.key
+ if(!t&&a===b)a=Math.max(0,a-1)
+ if(f.value.length-b+a+t.length<=f.maxLength)f.setRangeText(t,a,b,'end')
+ $('msg').textContent=''
+},true)
+function submitNum(){if(locked)return;let a=$('num').value.replace(/\s/g,'');if(/^\d+$/.test(a))check(+a);else notice('Escribe la respuesta con cifras y pulsa Comprobar.')}
+function answerStrip(){
+return '<div class="ruleKeys" aria-label="Elige la longitud">'+Array.from({length:10},(_,i)=>'<button type="button" data-cm="'+(i+1)+'">'+(i+1)+' cm</button>').join('')+'</div><div class="row" id="manual"><label for="num">Teclado</label><input id="num" autocomplete="off" type="text" inputmode="numeric" maxlength="2" placeholder="?" aria-label="Longitud en centímetros"><b>cm</b><button type="button" id="confirmMeasure" class="green">Comprobar</button></div>'
+}
+function prepareRule(){
+const field=$('num'),go=$('confirmMeasure');
+function send(){
+ if(locked)return;if(move!==2||rot){$('msg').textContent='Alinea el cero con el inicio del listón.';notice($('msg').textContent);return}
+ const raw=field.value.trim();
+ if(!/^[0-9]{1,2}$/.test(raw)){notice('Elige una medida o escribe un número.');return}
+ const value=Number(raw);
+ check(value);
+ if(!locked){field.value='';return}
+ const answer=document.createElement('div');
+ answer.className='measureResult';
+ answer.textContent=$('msg').textContent;
+ 
+ const next=document.createElement('button');
+ next.className='gold';next.textContent=q===9?'Ver resultados →':'Siguiente reto →';
+ next.addEventListener('click',advance,{once:true});
+ $('work').replaceChildren($('drawing'),answer,next);
+ $('next').replaceChildren();
+ next.focus({preventScroll:true});
+ if(next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({block:'center'});
+}
+for(const button of document.querySelectorAll('[data-cm]')){
+ button.addEventListener('click',()=>{field.value=button.dataset.cm;send()})
+}
+go.addEventListener('click',send);
+field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)send()}});
+}
+let placed=0,unitName='',explain='';
+function visual(s){return '<svg class="vis" viewBox="0 0 760 210" role="img" aria-label="Imagen del reto"><defs><linearGradient id="oak2" x2="0" y2="1"><stop stop-color="#ffe2a1"/><stop offset=".48" stop-color="#bd722f"/><stop offset="1" stop-color="#804116"/></linearGradient><marker id="arrow" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#40acff"/></marker></defs>'+s+'</svg>'}
+function plank(x,y,w,h){
+ let id='grain'+x+'_'+y+'_'+w,side=Math.min(6,h/8),dy=(m*193+q*79+y*3)%790
+ return `<g transform="translate(${x} ${y})"><defs><clipPath id="${id}"><rect width="${w}" height="${h}" rx="2"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="#b17033"/><image href="${texture(8)}" width="1000" height="1000" x="-${(q*31+m*19)%320}" y="-${dy}" preserveAspectRatio="none"/><path d="M0 ${h}h${w}v-${side}H0Z" fill="#391608" opacity=".55"/><path d="M0 1h${w}" stroke="#ffedbf" stroke-width="3"/><path d="M${w} 0v${h}" stroke="#573015" stroke-width="5"/></g></g>`
+}
+function pair(){
+ let [a,b]=[[9,5],[5,8],[6,6],[4,9],[8,7],[5,5],[8,4],[6,9],[7,7],[7,5]][q],offset=m===2&&q>2?100:0
+ ans=a>b?'más largo':a<b?'más corto':'igual de largo'
+ explain='A es '+ans+' que B.'
+ let s='<path d="M100 6v198" stroke="#fff1ce" stroke-dasharray="6 4" stroke-width="3"/>'
+ ;[a,b].forEach((v,i)=>{let y=53+104*i,x=100+(i?offset:0),w=v*57
+ s+='<text x="40" y="'+(y+11)+'" fill="#ffda91" font-size="35">'+('AB'[i])+'</text><g '+(i?'id="shift"':'')+'>'+(m===0?plank(x,y-26,w,52):'<path d="M'+x+' '+y+'h'+w+'m0 -17v34m-'+w+' 0v-34" stroke="'+(i?'#ffc665':'#6affdc')+'" stroke-width="8"/>')+'</g>'})
+ return visual(s)+(offset?btn('Alinear los extremos',"$('shift').style.transform='translateX(-100px)'","tiny"):'')+opts(['más corto','igual de largo','más largo'])
+}
+const dims=[
+[0,0,'la estantería',37,5,37,165],
+[1,1,'la cómoda',12,159,157,159],
+[9,2,'el libro',17,87,17,126],
+[3,1,'la ventana',13,154,157,154],
+[4,0,'el reloj',51,4,51,161],
+[8,2,'la tabla',17,90,17,125],
+[2,0,'la silla',24,12,24,159],
+[7,1,'el banco',7,154,163,154],
+[10,2,'la rodaja de madera',18,92,18,123],
+[6,0,'la lámpara',48,5,48,162]]
+function dimension(){
+ let [i,k,obj,x,y,X,Y]=dims[q]
+ ans=['altura','ancho','grosor'][k];explain=['La altura se mide de abajo arriba.','El ancho se mide de izquierda a derecha.','El grosor se mide entre las dos caras.'][k]
+ let path='M'+x+' '+y+' L'+X+' '+Y
+ let guide=k===1?'M'+x+' '+(y-14)+'v20 M'+X+' '+(Y-14)+'v20':'M'+(x-4)+' '+y+'h18 M'+(X-4)+' '+Y+'h18'
+ return `<div class="dimPic" role="img" aria-label="${obj} con una flecha azul"><div style="background-image:url(${texture(9+(i>>2))});background-position:${i%2*100}% ${i%4>1?100:0}%"></div><svg viewBox="0 0 170 170"><defs><marker id="tip" markerWidth="4" markerHeight="4" refX="3.9" refY="2" orient="auto-start-reverse"><path d="M0 0L4 2L0 4Z" fill="#006fe6"/></marker></defs><path d="${guide}" stroke="#00499c" stroke-width=".8" stroke-dasharray="2 1" fill="none"/><path d="${path}" stroke="white" stroke-width="2.7"/><path d="${path}" stroke="#006fe6" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/></svg></div>`+opts(['ancho','grosor','altura'])
+}
+function strips(){
+ let s=plank(50,22,82*ans,59)
+ for(let i=0;i<placed;i++)s+='<g transform="translate('+(50+82*i)+' 100)">'+(q<5?'<rect width="82" height="48" stroke="#231608" stroke-width="2" fill="'+(i%2?'#ffde91':'#fff3cd')+'"/>':'<path d="M62 7H17a17 17 0 0 0 0 34h54a11 11 0 0 0 0-22H22a6 6 0 0 0 0 12h36" transform="translate(3 0) scale(.93 1)" stroke="#cbe2f1" stroke-width="5" fill="none"/>')+'</g>'
+ $('strips').innerHTML=visual(s+'<path d="M50 10v150M'+(50+82*ans)+' 10v150" stroke="#ffd681" stroke-width="2" stroke-dasharray="5 5"/>')
+ $('place').disabled=placed===ans;$('back').disabled=!placed
+}
+function reportOne(n){if(locked)return;placed=Math.min(ans,Math.max(0,placed+n));fx(6);strips();$('msg').textContent=''}
+const items=[["la longitud del destornillador", 0, "20 cm"], ["el ancho del portón", 1, "3 m"], ["la longitud del tornillo", 2, "3 cm"], ["la altura del cocotero", 3, "10 m"], ["la longitud del clip", 4, "3 cm"], ["la longitud de la casa", 5, "12 m"], ["la longitud del coche de juguete", 6, "8 cm"], ["la altura del poste", 7, "8 m"], ["la longitud de las tijeras", 8, "15 cm"], ["la longitud de la pasarela", 9, "10 m"], ["la altura de la puerta", 16, "2 m"], ["la longitud del lápiz nuevo", 17, "18 cm"], ["la longitud de la goma", 18, "5 cm"], ["la longitud del martillo", 19, "30 cm"], ["la altura del taburete", 10, "45 cm"], ["la altura del faro", 11, "25 m"], ["el ancho del candado", 12, "4 cm"], ["la longitud del velero", 13, "9 m"], ["la longitud de la pinza de la ropa", 14, "7 cm"], ["la longitud de la escalera", 15, "4 m"]];
+function photo(i){
+ const name=items.find(a=>a[1]===i)?.[0]||['Dos listones','Una tabla cortada','Cinta y tijeras','Cuerda','Puerta y estantería','Tres cintas','Dos tablas','Cuerda pintada','Lápiz afilado','Dos cuerdas','Tabla para medir'][i-20]
+ return `<div data-photo="${i}" class="photo" role="img" aria-label="${name}" onclick="this.classList.toggle('zoom')" style="background-image:url(${texture(i>>2)});background-position:${i%2?99.4:0.6}% ${i%4>1?99.4:0.6}%;background-size:204% 204%"></div>`
+}
+function tape(){return visual(Array.from({length:10},(_,i)=>'<rect x="'+(30+70*i)+'" y="67" width="70" height="70" fill="'+(i%2?'#cf9145':'#ffd78a')+'" stroke="#462411"/><text x="'+(65+i*70)+'" y="111" text-anchor="middle" fill="#321b0d" font-size="22">10</text>').join('')+'<text x="380" y="44" text-anchor="middle" fill="#ffe9bd" font-size="35">1 m</text><text x="380" y="181" text-anchor="middle" fill="#ffe9bd" font-size="26">10 tiras de 10 cm</text>')}
+function activity(){
+ placed=0;unitName='';explain=''
+ let task='',body=''
+ if(m===0||m===2){task='El '+(m?'segmento':'listón')+' A es … que B.';body=pair();hint='Compara los extremos desde el mismo punto de partida.'}
+ if(m===1){task='Mira '+dims[q][2]+'. ¿Qué indica la flecha azul?';body=dimension();hint=explain}
+ if(m===3){ans=[3,5,4,7,6,4,6,3,8,5][q];unitName=q<5?'tiras':'clips';task='¿Cuánt'+(q<5?'as':'os')+' '+unitName+' necesitas para medir el listón?';body='<div id="strips"></div><div class="row"><button id="back" onclick="reportOne(-1)">Quitar</button><button id="place" class="gold" onclick="reportOne(1)">Colocar '+(q<5?'una tira':'un clip')+'</button></div>'+number(unitName);hint='Cuenta sin dejar huecos ni superponer las piezas.';explain='El listón mide '+ans+' '+unitName+'.'}
+ if(m===6||m===7){let [obj,i,v]=items[m===6?[2,7,0,9,1,6,5,4,8,3][q]:10+q],u=v.endsWith('cm')?'cm':'m'
+ task=m===6?'¿Qué unidad usarías para medir '+obj+'?':'¿Qué medida es adecuada para '+obj+'?'
+ ans=m===6?u:v;body=photo(i)+opts(m===6?['m','cm']:shuffle([v,v.split(' ')[0]+(u==='cm'?' m':' cm')]))
+ hint=u==='m'?'Compara con tu estatura.':'Compara con una regla escolar.';explain='La medida aproximada para '+obj+' es '+v+'.'}
+ if(m===8){let [t,v,u]=[['1 m = … cm',100,'cm'],['100 cm = … m',1,'m'],['¿Cuántos centímetros mide una cinta de 1 m?',100,'cm'],['¿Cuántas tiras de 10 cm forman 1 m?',10,'tiras'],['50 cm + … cm = 1 m',50,'cm'],['90 cm + … cm = 1 m',10,'cm'],['¿Cuántos centímetros hay en un metro?',100,'cm'],['80 cm + … cm = 1 m',20,'cm'],['¿Cuántos metros forman dos tiras de 50 cm?',1,'m'],['60 cm + … cm = 1 m',40,'cm']][q]
+ task=t;ans=v;unitName=u;body=tape()+number(u);hint='Cuenta las tiras de 10 cm. Un metro equivale a 100 cm.';explain='1 m = 100 cm. Respuesta correcta · '+v+' '+u}
+ if(m===9){let [t,v,u,h]=[['Juntas dos listones de 4 cm y 5 cm. ¿Cuánto miden en total?',9,'cm','4 + 5 = 9'],['Cortas 3 cm de un listón de 10 cm. ¿Cuánto queda?',7,'cm','10 − 3 = 7'],['Una puerta mide 2 m de alto y una estantería, 1 m. ¿Cuál es la diferencia de altura?',1,'m','2 − 1 = 1'],['Juntas tres cintas de 5 cm sin superponerlas. ¿Cuánto miden en total?',15,'cm','5 + 5 + 5 = 15'],['Una tabla mide 12 cm y es 2 cm más larga que otra. ¿Cuánto mide la más corta?',10,'cm','12 − 2 = 10'],['Cortas una cinta de 1 m en dos partes iguales. ¿Cuántos centímetros mide cada parte?',50,'cm','50 + 50 = 100'],['Has pintado 4 m de una cuerda de 6 m. ¿Cuántos metros te faltan por pintar?',2,'m','6 − 4 = 2'],['Un lápiz medía 15 cm. Al sacarle punta perdió 3 cm. ¿Cuánto mide ahora?',12,'cm','15 − 3 = 12'],['Añades 2 m a una cuerda de 8 m. ¿Cuánto mide ahora?',10,'m','8 + 2 = 10'],['Un listón mide 70 cm. ¿Cuántos centímetros le faltan para medir 1 m?',30,'cm','70 + 30 = 100']][q]
+ task=t;ans=v;unitName=u;body=photo([20,21,24,25,26,22,27,28,29,30][q])+'<div class=mini>'+['4 cm ＋ 5 cm','10 cm − 3 cm','2 m − 1 m','5 cm ＋ 5 cm ＋ 5 cm','12 cm − 2 cm','1 m → 2 partes','6 m − 4 m','15 cm − 3 cm','8 m ＋ 2 m','70 cm ＋ ? = 1 m'][q]+'</div>'+number(u);hint='Dibuja las longitudes y busca la parte que falta.';explain=h+' · '+v+' '+u}
+ sentence=([0,2].includes(m)?'Compara A y B. ¿Es A más corto, igual de largo o más largo que B?':task)+' '+(unitName?'Responde en '+unitName:'')
+ root.innerHTML=`<section id="panel"><div class="cap"><span>Misión ${m+1} · ${mode==='test'?'Evaluación':'Práctica'}</span><span>Reto ${q+1} / 10</span></div><progress value="${q}" max="10"></progress><h2>${names[m]}</h2><p class="question">${task}</p><div id="work">${body}</div><div class="msg" role="status" id="msg"></div><div id="next"></div></section>`
+ if(m===3)strips()
+if($('num')){let entry=$('num').closest('.entry');entry.before($('msg'));entry.after($('next'));$('num').oninput=()=>{$('msg').textContent=''}}
+ if(m===6)document.querySelectorAll('.choice button').forEach(b=>{let i=document.createElement('span');i.className='unitIcon';i.textContent=b.textContent==='m'?'🚪':'✏️';b.prepend(i);b.onclick=()=>check(b.lastChild.textContent,b)})
+ if(m===1||m===0||m===2)document.querySelectorAll('.choice button').forEach(b=>{let t=b.textContent;b.onclick=()=>check(t,b);b.innerHTML='<span class="unitIcon">'+({'altura':'↕','ancho':'↔','grosor':'▰','más largo':'━━━━','igual de largo':'━━━','más corto':'━━'})[t]+'</span>'+t})
+ if(m===6)sentence+=' ¿Metro o centímetro?'
+ if(m===7)sentence+=' '+Array.from(document.querySelectorAll('.choice button')).map(b=>b.textContent).join(' o ')+'?'
+ if(m===1)sentence+=' ¿La altura, el ancho o el grosor?'
+ if(autoVoice)readIt()
+}
+function question(){
+clean();locked=false;errors=0;rot=0;move=0;let task='',body='',info='',unit='',need=0;read='';hint='';
+if(m!==4&&m!==5)return activity();
+if([4,12,5,17].includes(m)){
+need=[[4,7,3,8,6,9,5,2,10,1],[60,90,120,75,105,140,130,45,115,150],[5,8,2,7,3,10,6,4,9,1],[3,6,2,8,5,1,7,9,4,10]][[4,12,5,17].indexOf(m)][q];ans=need;
+task=m==4?'Alinea el cero con el inicio del listón. ¿Cuánto mide?':m==12?'Alinea la marca roja con el extremo de la tabla. ¿Cuánto mide en cm?':m==5?'Coloca la sierra para dejar '+need+' cm de madera a la izquierda.':'¿Entre qué marcas termina la varilla?';
+if(ruleStartValue()){task='¡Regla rota! Alinea el '+ruleStartValue()+' con el inicio del listón. ¿Cuánto mide?'}
+max=m==12?160:m==4?4:12;move=m==4?(q%2?0:4):0;rot=m==4&&q>=5?1:0;
+body='<div id="drawing"></div>';
+if(m!=17)body+='<div class="row" id="tools">'+btn(m==4?'←':'−','slide(move-'+(m==12?5:1)+')','tiny')+'<input type="range" min="0" max="'+max+'" step="'+(m==12?5:1)+'" value="'+move+'" oninput="slide(+this.value)" aria-label="Posición de la herramienta">'+btn(m==4?'→':'+','slide(move+'+(m==12?5:1)+')','tiny')+(m==4?btn('Girar ↻','turnRule()','tiny')+btn('Alinear la regla','alignRule()','tiny'):'')+'</div><p class="note">'+(m==4?'Mueve la regla. Si los números están al revés, gírala.':m==12?'Cada marca pequeña equivale a 5 cm.':'Mueve la sierra y pulsa «Serrar la tabla».')+' Escala virtual.</p>';
+if(m==17){let f=n=>n+' y '+(n+1)+' cm';ans=f(need);body+=opts(shuffle([f(need-1),f(need),f(need+1)]))}
+else body+=m==4?answerStrip():m==5?btn('Serrar la tabla','check(move)','green'):number('cm');
+hint=['','Coloca el 0 bajo el extremo izquierdo. Lee el número del otro extremo.','Entre dos números hay cuatro espacios de 5 cm.','Cuenta los espacios desde cero.'][m]||'Lee los números a ambos lados del extremo de la varilla.';
+if(m===4){task='¿Cuánto mide el listón? Elige tu respuesta.';hint='Cuenta los espacios entre los extremos del listón.';if(q===0){move=2;rot=0}if(ruleStartValue())task='Regla rota · ¿Cuánto mide el listón?'}if(ruleStartValue())hint='Resta el número inicial al número final.';update=()=>{drawBoard(need);if(m==4){$('msg').textContent='';let aligned=move==2&&!rot;$('alignNote').textContent=rot?'Pulsa «Girar» para poner la regla del derecho.':aligned?(ruleStartValue()?'Regla alineada. Resta '+ruleStartValue()+' al número de la derecha.':'Regla alineada. Lee la marca del extremo derecho.'):'Mueve la regla a la '+(move>2?'izquierda ←':'derecha →')+' o pulsa «Alinear la regla».';$('alignNote').classList.toggle('ok',aligned)}}
+}
+sentence=task+' '+read;
+root.innerHTML=`<section id="panel"><div class="cap"><span>Misión ${m+1} · ${mode=='test'?'Evaluación':'Práctica'}</span><span>Reto ${q+1} / 10</span></div><progress value="${q}" max="10"></progress><h2>${names[m]}</h2><p class="question">${task}</p><div id="work">${body}</div><div class="msg" role="status" id="msg"></div><div id="next"></div></section>`;
+if(m==4){$('manual').before($('msg'));prepareRule();$('tools').nextElementSibling.id='alignNote';$('alignNote').setAttribute('role','status');$('panel').classList.add('measure');$('num').addEventListener('input',()=>{if(!locked)$('msg').textContent=''})}if($('drawing'))update();if(m===4)sentence='Pon el cero al principio del listón. ¿Cuántos centímetros mide?';if(autoVoice)readIt()
+}
+function ruleStartValue(){return 0}
+function alignRule(){if(locked)return;rot=0;if(move===2)fx(0);slide(2)}
+function turnRule(){if(locked)return;rot=1-rot;update();fx(6)}
+function slide(n){if(locked)return;n=Math.max(0,Math.min(max,n));if(m==12)n=Math.round(n/5)*5;if(n!==move&&(m==4||m==5))fx(6);if(m===12)$('msg').textContent='';if(m==12&&Math.abs(n-move)>=5&&clips[2].paused)fx(2);move=n;$('tools').querySelector('input').value=n;update()}
+function drawBoard(n){
+let w=m==12?4:m==4?43:53,x=m==4?122:55,length=m==17?n+[.4,.7,.2,.6,.3][q%5]:m==5?12:n,edge=x+w*length,a=m==4?36+move*w:x,end=m==12?160:12;
+let svg=`<svg class="board" viewBox="0 0 760 205" role="img" aria-label="Tabla y marcas en centímetros"><defs><linearGradient id="oak" x2="0" y2="1"><stop stop-color="#f8c276"/><stop offset=".5" stop-color="#b97030"/><stop offset="1" stop-color="#89431c"/></linearGradient><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#f8c559"/><stop offset=".45" stop-color="#fff1a7"/><stop offset="1" stop-color="#df9c38"/></linearGradient><linearGradient id="blade"><stop stop-color="#716a60"/><stop offset=".5" stop-color="#fafafa"/><stop offset="1" stop-color="#817769"/></linearGradient></defs>`;
+function wood(left,width){return width>0?plank(left,43,width,61):''}
+svg+=m==5?wood(x,move*w)+'<g id="scrap">'+wood(x+move*w,(12-move)*w)+'</g>':wood(x,w*length);
+svg+='<path d="M'+edge+' 26v102 M'+x+' 26v90" stroke="#ffdd8a" stroke-width="3" stroke-dasharray="6 4"/>';
+let width=w*(m==12?move:end);
+svg+='<g transform="translate('+a+' 111) '+(rot?'rotate(180 258 39)':'')+'"><rect width="'+(width+26)+'" x="-13" height="78" fill="url(#brass)" stroke="#9b641f" stroke-width="2" rx="5"/>';
+for(let i=0;i<=(m==12?move:end);i+=m==12?5:1){
+let numbered=m!=12||i%20==0;svg+='<path d="M'+i*w+' 0 v'+(numbered?27:i%10?12:19)+'" stroke="#291608" stroke-width="2.4"/>';if(numbered)svg+='<text x="'+i*w+'" y="61" font-size="29" text-anchor="middle" fill="#24150b" font-weight="bold">'+(i+ruleStartValue())+'</text>'}
+svg+='</g>';
+if(ruleStartValue())svg+='<path d="M-13 0L-6 10L-13 22L-7 32L-13 43L-6 58L-13 78" stroke="#692e0e" fill="none" stroke-width="4" transform="translate('+a+' 111)"/>';
+if(m==4)svg+='<path d="M'+x+' 33V118 M'+edge+' 33V118" stroke="#ffefae" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="'+x+'" cy="110" r="5" fill="'+(move==2&&!rot?'#62efc1':'#ffb654')+'" stroke="#351706" stroke-width="1.5"/>';
+if(m==12)svg+='<path d="M'+(x+move*w)+' 86v52" stroke="#ff4636" stroke-width="4"/><g transform="translate('+(x+move*w+16)+' 108)"><rect width="44" height="80" rx="12" fill="#153b39"/><rect x="4" y="6" width="36" height="66" rx="12" fill="#da782b"/><circle cx="22" cy="38" r="13" fill="#333"/></g>';
+if(m==5)svg+='<g transform="translate('+(x+w*move)+' 0)"><g id="blade"><path d="M0 100 L-14 90 -7 85 -14 80 -7 75 -14 70 -7 65 -14 60 -7 55 -14 50 -7 45 -14 40 -7 35 -14 30 L18 26 6 96Z" fill="url(#blade)" stroke="#4b4039"/><rect x="-21" y="2" width="48" height="29" rx="9" stroke="#512509" stroke-width="3" fill="#a54312"/><rect x="-11" y="8" width="28" height="14" rx="6" fill="#35190d"/></g><path d="M0 32 V137" stroke="#bc2615" stroke-width="3"/></g>';
+$('drawing').innerHTML=svg+'</svg>';
+let d=$('drawing');d.onpointerdown=ev=>{if(locked||m==17)return;ev.preventDefault();let pos=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(d.firstChild.getScreenCTM().inverse()).x;let from=pos(ev),prev=move;d.setPointerCapture(ev.pointerId);let drag=e=>slide(Math.round(m==4?prev+(pos(e)-from)/w:(pos(e)-x)/w));if(m!=4)drag(ev);d.onpointermove=drag;d.onpointerup=e=>{if(m==4&&!locked&&Math.abs(pos(e)-from)<4&&move===prev)alignRule();d.onpointermove=null};d.onpointercancel=d.onlostpointercapture=()=>d.onpointermove=null}
+}
+function spark(count=25){for(let i=0;i<count;i++){let p=document.createElement('i');p.className='chip';p.style.cssText='left:'+ (35+Math.random()*30)+'%;top:48%;width:7px;height:13px;border-radius:4px;background:'+['#ffcb59','#ad6229','#29ad95','#f8eab4'][i%4]+';--x:'+(Math.random()-.5)*68+'vw;--y:'+(Math.random()-.6)*90+'vh';document.body.append(p);setTimeout(()=>p.remove(),1300)}}
+
+function check(v,b){
+if(locked)return
+let msg=$('msg')
+if(m===3&&placed!==ans){if(Number(v)===ans){placed=ans;strips()}else{notice('Coloca las piezas seguidas sin dejar huecos para comprobar tu respuesta.');return}}
+let ok=String(v)===String(ans)
+if(m===4||m===5)explain='La longitud correcta es de '+ans+' cm.'
+if(!ok){errors++;fx(0);if(b)b.classList.add('bad');if(mode==='atelier'){
+msg.textContent=m===5?(move<ans?'Avance la scie vers la droite.':'Recule la scie vers la gauche.'):hint
+if($('num'))$('num').value=''
+notice(msg.textContent);return}}
+locked=true;if(!errors)score++
+msg.className='msg'+(ok?' ok':'')
+msg.textContent=(ok?'¡Muy bien! ':'Recuerda · ')+explain
+if(ok){spark();fx(m===5?1:4);if(m===5){$('blade').classList.add('saw');$('scrap').classList.add('offcut');let now=qid;setTimeout(()=>{if(now===qid)fx(8)},1450)}}
+if(autoVoice)readIt(msg.textContent)
+$('work').querySelectorAll('button,input').forEach(el=>el.disabled=true)
+if(m===4)return
+if($('num')){const entry=$('num').closest('.entry');if(entry)entry.hidden=true}
+let next=()=>{$('next').innerHTML=btn(q===9?'Ver la cabaña →':'Siguiente →','advance()','gold');$('next').scrollIntoView({block:'nearest'})}
+if(ok&&m===5)timer=setTimeout(next,1850);else next()
+}
+function advance(){q++;if(q==10){if(mode=='atelier'||score==10){saved[m]={done:true,score:Math.max(score,saved[m]?.score||0)};save()}reward(true);return}if(mode=='atelier'&&!saved[m]?.done){saved[m]={q,score};save()}question()}
+function house(k){
+let r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#51301d" stroke-width="1.5" rx="2"/>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+let partsSVG=[
+r(50,223,400,17,'#91512b')+r(44,214,412,12,'#e1a158'),
+rep(10,i=>r(89,86+12.8*i,322,13,'#e9b873')),
+[60,163,325,428].map(x=>r(x,85,12,129,'#fff0ce')).join(''),
+'<path d="M38 90L123 14H377L462 90Z" fill="#b2743c" stroke="#593319" stroke-width="5"/>',
+rep(8,i=>'<path d="M'+(118-11*i)+' '+(12+i*10)+'h'+(264+i*22)+'l12 12H'+(106-11*i)+'Z" fill="'+(i%2?'#b74b26':'#cd6736')+'" stroke="#73331b"/>')+r(25,92,450,9,'#ffdea0'),
+r(203,112,94,102,'#6d3118')+r(211,119,78,95,'#0e7569')+r(219,127,62,47,'#ffd77e')+r(248,125,4,50,'#48321c')+r(275,183,6,6,'#ffd46b'),
+[102,344].map(x=>r(x,120,54,55,'#ffda88')+rep(7,i=>r(x,120+i*8,54,7,'#198779'))).join(''),
+[56,305].map(x=>rep(12,i=>r(x+12*i,178,5,36,'#ffe0ae'))+r(x-4,171,149,9,'#ffefd3')).join(''),
+rep(3,i=>r(195-i*9,217+i*11,110+i*18,11,'#cc8750')),
+[177,323].map(x=>'<circle cx="'+x+'" cy="137" r="40" fill="url(#light)"/>'+r(x-8,125,16,24,'#ffde72')+r(x-10,121,20,5,'#402714')).join('')];
+return '<svg class="house" viewBox="0 0 500 270"><defs><radialGradient id="light"><stop stop-color="#fffabc"/><stop offset="1" stop-color="#ffd135" stop-opacity="0"/></radialGradient></defs>'+partsSVG.map((s,i)=>'<g opacity="'+(i<k?1:.095)+'" class="'+(i==k-1?'pop':'')+'">'+s+'</g>').join('')+'</svg>'
+}
+function reward(end){clean();let k=total(),passed=mode=='atelier'||score==10,n=end?(m+1<names.length?m+1:-1):names.findIndex((_,i)=>!saved[i]?.done);
+if(end&&passed){fx(3);spark(k==10?90:35)}
+sentence=end?(passed?'¡Muy bien! Misión terminada.':'Puedes repetir esta misión para construir la pieza.'):'Tu cabaña. '+k+' piezas de diez.';
+root.innerHTML='<section id="panel"><div class="cap">Mi cabaña · '+k+' / 10</div><h2>'+(end&&!passed?'Resultado de la misión':k==10?'¡Tu cabaña está lista!':k?parts[k-1]+' · paso '+k:'El plano de construcción')+'</h2>'+(k==10?'<div style="width:100%;height:min(40vh,400px);background:var(--workshop) center / contain no-repeat #29180d;border-radius:14px;margin-bottom:12px" class="pop" role="img" aria-label="Tu cabaña terminada"></div>':house(k))+(end?'<p>'+names[m]+' · <b>'+score+'/10</b> al primer intento</p>':'')+'<p class="note">'+(k==10?'¡Ya tienes las diez piezas! ¡Enhorabuena!':mode=='test'?'En la evaluación, 10 aciertos desbloquean una pieza.':'Completa una misión para añadir una pieza.')+'</p><div class="row">'+btn(end&&m===9?'Volver al taller':'Taller','menu()',end&&m===9?'gold':'')+(end?btn('Jugar de nuevo','startAgain()'):'')+(n>=0?btn('Misión '+(n+1)+' · '+names[n]+' →','start('+n+')','gold'):'')+(!end?btn('Empezar de cero','resetGame()','tiny'):'')+'</div></section>'}
+function startAgain(){if(mode=="atelier"&&!saved[m]?.done){delete saved[m];save()}start(m)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clips[5].pause();else if(on&&lastSound[5]>=0)fx(5)});
+menu()
+</script></html>
+<script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
