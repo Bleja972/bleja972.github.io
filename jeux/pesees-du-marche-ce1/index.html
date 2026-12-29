@@ -1,0 +1,138 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Les pesées du marché • CE1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#201206 url(/assets/pesees-ce1/0.webp) center/cover fixed;color:#fff4d2;font:clamp(17px,1.55vw,23px)/1.35 system-ui}main{min-height:100dvh;background:linear-gradient(90deg,transparent 35%,#170b03ac 62%,#120702ea);display:grid;align-items:center;padding:3vw}section{margin-left:auto;width:min(50%,740px);text-align:center}h1,h2{font:italic 3em/1 Georgia;color:#ffdf92;margin:.25em 0;text-shadow:0 3px 6px #160900}h2{font-size:1.75em}p{margin:.65em 0}small{letter-spacing:.14em;font-size:.68em;font-weight:700;color:#ffdc91}button{cursor:pointer;border:1px solid #c8893d;border-radius:8px;padding:.65em .8em;margin:5px;color:#391b05;font:bold .94em system-ui;background:linear-gradient(#ffebae88,#ac611924),url(/assets/pesees-ce1/1.webp) center/cover,#eeb363;box-shadow:inset 0 2px #ffe2a1,0 4px #854514,0 5px 10px #1006}button:hover,button:focus{filter:brightness(1.15);outline:2px solid #fff4bb}header{display:flex;justify-content:space-between;align-items:center}#page{width:min(100%,1080px);margin:auto;background:#251005ed;border:2px solid #c68843;border-radius:20px;padding:1em;text-align:center;box-shadow:0 18px 48px #160900aa}article{display:flex;align-items:center;gap:1em;justify-content:center}aside{width:53%}.photo{width:40%;aspect-ratio:1;background:url(/assets/pesees-ce1/2.webp) 0 0/200% 200%;border-radius:16px;border:2px solid #e1b870}svg{display:block;width:100%;max-height:37vh;margin:auto}output{display:block;font: bold 1.7em monospace;background:#d4dfb6;color:#232e1a;border:8px ridge #a09f92;border-radius:8px;padding:.35em;margin:.4em}#msg{min-height:2.8em;color:#ffdf92;font-weight:600}.w{background:linear-gradient(90deg,#946020,#ffdf79,#d59633,#fff3a7,#b17422);border-radius:18px 18px 6px 6px}#arm{transition:transform .65s ease}.needle{transform-box:fill-box;transform-origin:50% 100%;animation:swing 1.1s ease-out}@keyframes swing{from{transform:rotate(-125deg)}}@media(max-width:730px){main{background:#16090075}section{width:100%;margin-top:30vh;background:#190a03cc;padding:1em;border-radius:14px}article{flex-direction:column}aside{width:100%}.photo{width:min(55vw,25vh)}h1{font-size:2.1em}button{font-size:16px}#page{padding:.5em}}
+.photo{position:relative}.photo svg{position:absolute;width:52%;height:52%;max-height:none;left:19.8%;top:31.5%}.photo span{position:absolute;top:72.4%;left:50%;transform:translate(-50%,-50%);font:bold clamp(14px,2vw,28px) monospace;color:#161714}main:has(#page){padding:1vw}
+#page{width:min(100%,1400px);background:linear-gradient(125deg,#201307f7,#0f0905f5);padding:.7em}
+.photo.instrument{width:63%;flex:none;overflow:hidden;container-type:inline-size;background-size:100% 100%;background-position:center!important}
+.photo.red{width:min(53%,62vh);cursor:zoom-in}
+.photo.red.zoom{cursor:zoom-out}
+.red svg.face{position:absolute;max-height:none;transition:scale .35s}
+.red.zoom svg.face{scale:1.55}
+.item{display:inline-grid;place-items:center;vertical-align:bottom;aspect-ratio:1;background:url(/assets/pesees-ce1/3.webp) 0 0/200% 200%;filter:drop-shadow(0 3px 2px #2008);font-style:normal;position:relative}
+.item b{position:absolute;top:56%;font:bold 1em Georgia;color:#351700;text-shadow:0 1px 1px #ffedac}
+.f1{background-position:100% 0}.f2{background-position:0 100%}
+button.mass{background:none;border:none;box-shadow:none;padding:0;width:42%;max-width:145px;margin:2px}
+.mass i{width:min(100%,13vh)}
+.mass:hover{transform:translateY(-3px)}
+.pan{position:absolute;display:flex;justify-content:center;align-items:end;transition:transform .55s;transform:translateX(-50%);width:39%}
+.pan i{flex:none}
+.pan .item b{font-size:1.75cqw}
+.pan .item{cursor:pointer}
+.pan.left i{cursor:default}
+#msg{min-height:1.45em;margin-top:.4em}
+@media(max-width:730px){.photo.instrument{width:100%}.photo.red{width:min(100%,48vh)}button.mass{width:23%;margin:0}.mass b{font-size:3vw}article{gap:.4em}h2{font-size:1.3em}}
+.red{background-image:url(/assets/pesees-ce1/4.webp)}
+.red.zoom{background-size:158% 158%!important;background-position:48% 63%!important}
+.red svg.face{left:21.5%;top:27%;width:55%;height:55%}
+.red.zoom svg.face{scale:1.58;translate:1% -9%}
+.needle{filter:drop-shadow(2px 3px 2px #4117)}
+.photo.rob{aspect-ratio:1672/941;background:#23160c}
+.rob canvas{position:absolute;inset:0;width:100%;height:100%}
+.pan{bottom:56%;transition:none}
+.left{left:23%}.right{left:77%}
+.mass i{font-size:min(1.7vh,1.4vw)}
+
+.item.silver,.f5,.f6,.f7{background-image:url(/assets/pesees-ce1/5.webp)}
+.f5{background-position:100% 0}.f6{background-position:0 100%}.f7{background-position:100% 100%}
+button.mass{width:24%;margin:0;vertical-align:bottom}
+.mass i{width:min(100%,11vh);font-size:min(1.7vh,1.15vw)}
+.mass i.silver{width:min(91%,9vh)}
+.pan .item b{font-size:1.55cqw}
+.pan .item.silver b{font-size:1.45cqw;color:#111;text-shadow:0 1px white}
+#work p{margin:.45em 0}
+#work .pair{display:flex;justify-content:space-around}
+.pair div{width:45%}
+@media(max-width:730px){.mass i{font-size:2.6vw}button.mass{width:19%}.photo.rob{width:100%}}
+ 
+.f9,.f10,.f11,.f12{background-image:url(/assets/pesees-ce1/6.webp)}
+.f10{background-position:100% 0}.f11,.f3{background-position:0 100%}.f12,.f3{background-position:100% 100%}
+.pan .silver{transform:translateY(7%)}
+.pan .item b{font-size:1.75cqw}
+.pan .item.silver b{font-size:1.65cqw}
+.mass i{font-size:min(1.95vh,1.35vw)}
+@media(max-width:730px){.mass i{font-size:2.7vw}.red+aside .item{max-width:12vh}}
+#page:has(.rob) #next{min-height:3.5em}</style><main id="root"></main><script>
+const $=i=>document.getElementById(i),names=['Comparer les masses','La balance de Roberval','Le cadran en g','Le cadran en kg','La balance électronique','Le défi du kilo'],btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>'
+let n,sum,weights,tare
+function menu(){$('root').innerHTML='<section><a style="color:white" href="/niveau/ce1/">‹ Accueil</a>　<small>MARTINIQUE　 •　 CE1</small><h1>Les pesées<br>du marché</h1><p>6 défis · 24 exercices</p>'+names.map((x,i)=>btn((i+1)+' · '+x,'start('+i+')')).join('')+'<p>'+btn('⛶ Plein écran','full()')+'</p></section>'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+let q,target,base;function start(i,j=0){q=j;base=[0,500,700,900][q];target=[[1,0,1,2],[350,85,12,421],[350,150,650,900],[3,1,4,2],[85,72,98,105],[1000,1000,1000,1000]][i][q];n=i;sum=0;weights=i===5?[[],[500],[500,200],[500,200,200]][q]:[];tare=false;$('root').innerHTML='<div id="page"><header>'+btn('‹ Marché','menu()')+'<small>DÉFI '+(i+1)+' / 6 · EXERCICE '+(q+1)+' / 4</small>'+btn('⛶','full()')+'</header><h2>'+names[i]+'</h2><article><div class="photo" style="background-position:'+['100% 100%','0 100%','0 0','0 0','100% 0','0 100%'][i]+'"></div><aside id="work"></aside></article><div id="msg" role="status"></div><div id="next"></div></div>';draw()}
+function result(ok,text){$('msg').textContent=(ok?'Bravo ! ':'')+text;$('next').innerHTML=ok?q<3?btn('Exercice suivant →','start('+n+','+(q+1)+')'):btn(n===5?'Retour au marché':'Défi suivant →',n===5?'menu()':'start('+(n+1)+')'):''}
+
+function answer(x){
+ let ok=x===target
+ if(n===0)return result(ok,ok?['Les haricots sont plus lourds que le coton.','350 g > 85 g.','12 g < 85 g.','1 kg = 1 000 g.'][q]:'Compare encore les deux masses.')
+ if(n===4)return result(ok&&tare,!tare?'Appuie sur Tare.':ok?(target+120)+' g − 120 g = '+target+' g.':'Lis la masse du citron seul.')
+ result(ok,ok?'Tu as lu '+target+(n===2?' g.':' kg.'):(n===2?'Chaque intervalle vaut 50 g.':'Chaque intervalle vaut 1 kg.'))
+}
+function choices(a,unit){return a.map(x=>btn(x+' '+unit,'answer('+x+')')).join('')}
+function dial(){let g=n===2,max=g?20:5,angle=i=>-125+250*i/max,s='<svg class="face" viewBox="45 28 310 310"><defs><radialGradient id="pin"><stop stop-color="#fffacd"/><stop offset=".55" stop-color="#cb943e"/><stop offset="1" stop-color="#492a12"/></radialGradient></defs>';for(let i=0;i<=max;i++){let a=angle(i),b=a*Math.PI/180,large=!g||i%2===0;s+='<path stroke="#301c0e" stroke-width="'+(large?3:2)+'" transform="rotate('+a+' 200 183)" d="M200 70v'+(large?10:7)+'"/>';if(large)s+='<text x="'+(200+126*Math.sin(b))+'" y="'+(190-126*Math.cos(b))+'" font-size="'+(g?16:23)+'" font-weight="bold" text-anchor="middle">'+(g?50*i:i)+'</text>'}return s+'<text x="200" y="235" text-anchor="middle" font-size="26">'+(g?'g':'kg')+'</text><path class="needle" style="transform:rotate('+angle(g?target/50:target)+'deg)" d="M195 183L198 92L200 76L202 92L205 183Z" fill="#c51c0b"/><circle cx="200" cy="183" r="10" fill="url(#pin)"/></svg>'}
+function item(k,label='',style=''){return '<i class="item f'+k+(k===0&&parseInt(label)<=20&&label.endsWith(' g')?' silver':'')+'" style="'+style+'">'+(label?'<b>'+label+'</b>':'')+'</i>'}
+function loadMass(v){
+ if(v<0)weights.pop()
+ else if(weights.length>=4){result(false,'Le plateau est plein. Retire une masse pour en choisir une autre.');return}
+ else weights.push(v)
+ draw()
+}
+function dropAt(i){if(n===5&&base&&i<q)return;weights.splice(i,1);draw()}
+const scene=new Image()
+scene.src='/assets/pesees-ce1/7.webp'
+const market=new Image()
+market.src='/assets/pesees-ce1/8.webp'
+function movePans(p,d){
+ const c=p.querySelector('canvas'),ctx=c.getContext('2d')
+ cancelAnimationFrame(p.frame)
+ const initial=p.level||0
+ let start
+ function piece(path,x=0,y=0,angle=0,pivot=558){
+  ctx.save()
+  ctx.translate(x+838,y+pivot)
+  ctx.rotate(angle)
+  ctx.translate(-838,-pivot)
+  ctx.clip(new Path2D(path))
+  ctx.drawImage(scene,0,0)
+  ctx.restore()
+ }
+ function paint(now){
+  if(!p.isConnected)return
+  if(!scene.naturalWidth||!market.naturalWidth){p.frame=requestAnimationFrame(paint);return}
+  start??=now
+  const t=Math.min(1,(now-start)/550),v=p.level=initial+(d-initial)*(1-Math.cos(t*Math.PI))/2
+  const dy=35*v,a=-Math.asin(dy/460),dx=460*(1-Math.cos(a))
+  ctx.drawImage(market,0,0,1672,941)
+  piece('M0 682H310L327 663L340 657V641H429V650L477 634H1190L1247 650V640H1334L1356 682H1672V941H0Z')
+  piece('M364 603H1306V627H364Z',0,0,a,615)
+  piece('M365 513L766 510L780 497H896L911 510L1305 513V568H365Z',0,0,a)
+  piece('M22 400C31 355 734 346 748 392L746 399L735 405Q722 449 696 458Q640 481 446 483L440 505L428 513V597L414 607H329V525L348 517V492L322 488V483Q96 481 63 454Q45 441 36 411L23 406Z',dx,dy)
+  piece('M924 393C940 350 1627 350 1642 396L1641 403L1630 410Q1618 450 1588 460Q1537 478 1357 482L1356 488L1325 492V518L1346 525V605H1250L1245 517L1235 505V483Q1020 482 971 458Q951 450 936 405L925 401Z',-dx,-dy)
+  piece('M711 676L720 655L747 643L769 608L792 558L801 514L779 505L790 481L789 430Q771 411 791 403L807 414L829 393V381L816 380L815 372Q787 380 797 354Q813 333 828 358L825 330L839 306L853 331L847 356Q862 335 881 353Q889 379 861 373L860 381H846V392L870 413L887 405Q904 413 889 435L888 482L897 505L876 517L881 574L919 636L952 653L962 680L923 685L838 665L758 685Z')
+  for(const [side,sign] of [['left',1],['right',-1]]){
+   const el=p.querySelector('.'+side)
+   el.style.bottom=(56-sign*dy*100/941)+'%'
+   el.style.left=((sign===1?23:77)+sign*dx*100/1672)+'%'
+  }
+  if(t<1)p.frame=requestAnimationFrame(paint)
+ }
+ p.frame=requestAnimationFrame(paint)
+}
+function weigh(){let t=target;result(sum===t,sum===t?weights.join(' + ')+' = '+sum+' g'+(n===5?' = 1 kg.':' pour '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.'):sum<t?'Ajoute une masse à droite.':'Le plateau droit est trop bas. Retire une masse.')}
+function draw(){let w=$('work');$('msg').textContent='';$('next').innerHTML='';if(!n&&q){
+ let a=[null,[1,'Mangue · 350 g',5,'Citron · 85 g'],[6,'Piment · 12 g',5,'Citron · 85 g'],[3,'Ananas · 1 kg',2,'Bananes · 1 000 g']][q]
+ let p=document.querySelector('.photo');p.style.cssText='background:none;border:none;aspect-ratio:auto'
+ p.innerHTML='<div style="display:flex">'+item(a[0],'','width:50%')+item(a[2],'','width:50%')+'</div>'
+ w.innerHTML='<p>Quel côté est le plus lourd ?</p>'+[a[1],a[3],'Même masse'].map((x,i)=>btn(x,'answer('+i+')')).join('');return}
+if(!n){w.innerHTML='<p>Deux bocaux identiques, remplis au même niveau. Lequel est le plus lourd ?</p>'+['Le coton','Les haricots','Même masse'].map((x,i)=>btn(x,'answer('+i+')')).join('');return}
+if(n===2||n===3){let p=document.querySelector('.photo');p.classList.add('instrument','red');p.innerHTML=dial();p.onclick=()=>p.classList.toggle('zoom');w.innerHTML='<p>'+item(n===2?[1,9,7,10][q]:[2,12,11,3][q],'','width:43%')+'<br>Combien '+(n===2?['pèse la mangue','pèse l’orange','pèse l’avocat','pèse la papaye'][q]:['pèsent les bananes','pèse la noix de coco','pèse la pastèque','pèse l’ananas'][q])+' ?</p>'+btn('Agrandir / réduire',"document.querySelector('.red').click()")+'<br>'+choices(n===2?[[300,350,400],[150,200,250],[550,600,650],[850,900,950]][q]:[[2,3,4],[1,2,3],[2,3,4],[1,2,3]][q],n===2?'g':'kg');return}
+if(n===4){let read=(tare?target:target+120)+' g';document.querySelector('.photo').innerHTML='<span>'+read+'</span>';w.innerHTML='La plaque pèse 120 g. Quelle est la masse du citron seul ?<output>'+read+'</output>'+btn('Tare · retirer 120 g','tare=true;draw()')+'<p>'+choices([[85,120,205],[192,72,120],[120,218,98],[225,105,120]][q],'g')+'</p>';return}
+let t=target
+sum=weights.reduce((a,b)=>a+b,0)
+let photo=document.querySelector('.photo')
+if(!photo.classList.contains('instrument')){
+ photo.classList.add('instrument','rob')
+ photo.innerHTML='<canvas width="1672" height="941"></canvas><div class="pan left">'+(n===1?item([1,5,6,7][q],'','width:'+ [48,34,25,48][q]+'%'):item(0,'1 kg','width:48%'))+'</div><div class="pan right"></div>'
+}
+let right=photo.querySelector('.right')
+right.innerHTML=weights.map((v,i)=>'<div onclick="dropAt('+i+')" style="flex:none;width:'+Math.min(22+Math.sqrt(v),100/weights.length)+'%">'+item(0,v+' g','width:100%')+'</div>').join('')
+let d=Math.sign(t-sum)
+movePans(photo,d)
+w.innerHTML='<p>'+(n===1?'Pèse '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.':(base?'Complète les '+base+' g pour obtenir 1 kg.':'Forme 1 kg avec les masses en grammes.'))+'</p><div>'+[500,200,100,50,20,10,5,2,1].map(x=>btn(item(0,x+' g'),'loadMass('+x+')','mass')).join('')+'</div><p>'+(weights.length?(weights.length===1?sum+' g':weights.join(' + ')+' = '+sum+' g'):'Choisis tes masses.')+'</p>'+btn('Retirer','loadMass(-1)')+btn('Vérifier','weigh()')}
+menu()</script><script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
