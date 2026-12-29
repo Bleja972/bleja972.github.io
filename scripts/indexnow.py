@@ -33,10 +33,18 @@ def select(before, revision="HEAD"):
     else:
         from update_sitemaps import discover, main as build_sitemaps
     pages.update((local(url), url) for url in discover())
+    # New sitemap entries may refer to already-published pages whose HTML did not change.
+    old_sitemap = subprocess.check_output(["git", "show", f"{before}:sitemap.xml"])
+    old_urls = {e.text for e in ET.fromstring(old_sitemap).findall("*/{*}loc") if e.text}
+    new_urls = {url for path, url in pages.items() if url not in old_urls and Path(path).is_file()}
     names = subprocess.check_output(["git", "diff", "--name-only", "-z", before, revision])
     changed = set(os.fsdecode(names).split("\0")) - {""}
     files = {f for f in changed & pages.keys() if Path(f).is_file()}
-    urls = {pages[f] for f in files}
+    urls = {pages[f] for f in files} | new_urls
+    if new_urls:
+        files.update(local(url) for url in new_urls)
+        if "sitemap.xml" in changed:
+            files.add("sitemap.xml")
     # Resolve new captures from this commit, even before sitemap publication.
     catalogues = {p for p in changed if p.startswith("assets/catalogue-v2/catalogue") and p.endswith(".json")}
     if catalogues or any(p.lower().endswith((".webp",".jpg",".png",".jpeg",".gif",".avif",".svg")) for p in changed):
@@ -53,7 +61,7 @@ def select(before, revision="HEAD"):
                 prefix = ROOT + (lang + "/" if lang else "")
                 urls.update(p for p in (prefix, prefix + "catalogue/") if p in images)
                 files.add(f)
-    return urls, sorted(files, key=lambda x: (x not in pages, x))
+    return urls, sorted(files, key=lambda x: (x != "sitemap.xml", x not in pages, x))
 
 
 def fetch(request):

@@ -18,7 +18,7 @@ def local(url):
     return target if target.resolve().is_relative_to(ROOT) and target.is_file() else None
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__();self.images=[];self.noindex=False;self.canonical=None
+        super().__init__();self.images=[];self.links=[];self.noindex=False;self.canonical=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="meta" and (a.get("name") or "").lower() in {"robots", "bingbot"}:
@@ -31,6 +31,7 @@ class Page(HTMLParser):
         if a.get("data-src") and ("data-preview" in a or tag=="img"):
             self.images.append(a["data-src"])
         if tag=="img" and a.get("src"): self.images.append(a["src"])
+        if tag=="a" and a.get("href"): self.links.append(a["href"])
 def write(tree,path):
     ET.indent(tree,space="  ")
     tree.write(path,encoding="utf-8",xml_declaration=True)
@@ -38,6 +39,7 @@ def write(tree,path):
 # This is the last revision before automatic game discovery was enabled.
 BASELINE = "04a3901e84ba5cb9fa7b41285ab2580e51dc6ceb"
 GAME = re.compile(r"^(?:jeux|(?:en|es|zh)/games)/[^/]+/index\.html$")
+GENERATOR = re.compile(r"^/(?:generateurs|(?:en|es|zh)/generators)/(?:[^/]+/)?$")
 LISTING = re.compile(r"^/(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+|niveau/[^/]+/tous-les-jeux)/$")
 
 def discover():
@@ -56,6 +58,20 @@ def discover():
             if rel.endswith(".html") and rel not in legacy and url.netloc == urlsplit(BASE).netloc:
                 route = rel.removesuffix("index.html") if rel.endswith("/index.html") else rel
                 candidates.add(BASE + quote(route))
+    # Discover only generator pages linked from an actual language catalogue.
+    for route in ("/generateurs/","/en/generators/","/es/generators/","/zh/generators/"):
+        url = urljoin(BASE, route)
+        path = local(url)
+        if not path:
+            continue
+        candidates.add(url)
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8", errors="replace"))
+        for href in page.links:
+            target = urlsplit(urljoin(url, href))
+            if (target.scheme == "https" and target.netloc == urlsplit(BASE).netloc
+                    and not target.query and not target.fragment and GENERATOR.fullmatch(target.path)):
+                candidates.add(target.geturl())
     for path in ROOT.glob("**/index.html"):
         rel = path.relative_to(ROOT).as_posix()
         route = "/" + rel[:-len("index.html")]
@@ -94,7 +110,7 @@ def main(preview=False):
         if path.suffix.lower()==".html":
             content=path.read_text(encoding="utf-8",errors="replace")
             parser=Page()
-            full = ("data-preview" in content or LISTING.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/")
+            full = ("data-preview" in content or LISTING.match(route) or route in ("/","/en/","/es/","/zh/","/generateurs/","/en/generators/","/es/generators/","/zh/generators/")
                     or any(x in route for x in ("/ressources-a-imprimer/","/printables/","/niveau/","/level/","/nivel/","/grade/")))
             parser.feed(content if full else re.split(r"</head>|<body\b",content,1,flags=re.I)[0])
             if parser.noindex:
@@ -142,5 +158,13 @@ def main(preview=False):
             if urlsplit(url).path.lower().endswith(".pdf") == pdf_only:
                 subset.append(deepcopy(entry))
         write(ET.ElementTree(subset), ROOT / filename)
+    chinese = ET.Element(f"{{{NS}}}urlset")
+    for entry in sr.findall(f"{{{NS}}}url"):
+        url = entry.findtext(f"{{{NS}}}loc") or ""
+        route = urlsplit(url).path
+        if route.startswith("/zh/") and not route.lower().endswith(".pdf"):
+            chinese.append(deepcopy(entry))
+    chinese[:] = sorted(chinese, key=lambda e: e.findtext(f"{{{NS}}}loc") or "")
+    write(ET.ElementTree(chinese), ROOT / "sitemap-zh.xml")
     print(f"{len(seen)} verified sitemap URLs; {len(ir)} image pages")
 if __name__=="__main__": main()
