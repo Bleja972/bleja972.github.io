@@ -642,6 +642,17 @@ function formula(q,ok){
  return t.split(' = ').map(line=>'<span class="mathrow">'+line.replace(/([0-9?]+)\/(\d+)/g,'<span class="frac"><span>$1</span><span>$2</span></span>')+'</span>').join('<span class="equal"> = </span>')
 }
 function render(){
+ renderOriginal();
+ if(phase!=='ok')return;
+ for(const el of app.querySelectorAll('#msg,#answers,.left h2')){
+  const nodes=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(nodes.nextNode()){
+   const node=nodes.currentNode;
+   node.data=node.data.replace(/\d+(?:[.,]\d+)?/g,num=>num.replace(/^\d+/,whole=>whole.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')));
+  }
+ }
+}
+function renderOriginal(){
 let ok=phase=='ok',l=drill?drill.count:D[m].length
 app.innerHTML=`<div class=row><span class=zoneName>${titles[c]}</span><small>Mission ${pad(m+1)} / 28</small><span class="tag push" id=clock>${timed?'Chrono':'Entraînement'}</span></div>
 <div class="arena ${ok?'ready':''}"><section class="panel left"><div class=row><small>Séance ${m%4+1} / 4</small><small class=push>Défi ${pad(j+1-(drill?.start||0))} / ${l}</small></div><div class=bar><i style="width:${100*(j-(drill?.start||0)+Number(ok))/l}%"></i></div><div class=tag>${q.k}</div>
