@@ -203,7 +203,19 @@ body .arena #answers button{font-size:clamp(21px,1.65vw,38px)}
 body .arena #answers button small{display:block;max-width:100%}
 body .arena #answers button br{display:none}
 @media(max-width:1050px){body .arena .left h2:has(.frac){font-size:19px!important}.mathrow{white-space:normal}}
-</style><!--Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+body .arena #answers.verticalEntry{display:grid;grid-template-columns:minmax(5em,7em) minmax(0,auto);gap:8px 14px;align-items:center;justify-content:center;margin:14px auto;color:#ffdf9a}
+.verticalEntry button:nth-of-type(2){grid-column:1}.verticalEntry span{font:600 clamp(13px,1vw,19px) Manrope;overflow-wrap:anywhere}
+.verticalEntry i,.ratioCol i{display:block;height:3px;background:#ffe4a0;box-shadow:0 0 5px #f4ba48;border-radius:4px}
+.verticalEntry i{grid-column:1;width:100%}
+body .arena #answers.ratioSum{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffdf9a;font-size:clamp(18px,1.4vw,27px)}
+.ratioCol{display:grid;gap:7px;flex:0 1 4em;min-width:0;text-align:center}
+body .arena #answers:is(.verticalEntry,.ratioSum) button{width:100%;padding:7px 3px;min-height:42px}
+body .arena #answers:is(.verticalEntry,.ratioSum) button.sel{outline:2px solid #ffe394;box-shadow:0 0 15px #e7aa49}
+#msg .frac{margin:4px 2px}
+body .arena.ready .left h2:has(.equal){font-size:clamp(23px,2.4vw,48px)!important;row-gap:16px}
+ @media(max-width:1050px){body .arena.ready .left h2:has(.equal){font-size:22px!important}}
+ .verticalEntry button:disabled{opacity:1}</style><!--Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -606,23 +618,37 @@ ${q.cards?board():sonar()}<section class="panel pad"><div class="lock ${ok?'ok':
 <div class=row><small>${direct?'教师模式':skills[c]}</small>${direct?'<button class=push onclick="selectQ(m)">更换题目</button>':''}</div>`
 if(q.cards)cards();else if(!q.opt)fields();if(!ok&&innerWidth<=700)document.querySelector('.arena').scrollIntoView({block:'start'})
 }
-function fields(){$('answers').innerHTML=values.map((v,i)=>`<button class="answer ${field==i?'sel':''}" onclick="field=${i};fields()">${q.labels?'<small>'+q.labels[i]+'</small><br>':''}${v||'_'}</button>`).join('')}
-function key(k){if(phase!='ask'||q.cards||q.opt)return;let v=values[field];if(k=='⌫')v=v.slice(0,-1);else if((k==','||k=='.')&&!v.includes('.'))v=(v||'0')+'.';else if(/^\d$/.test(k)&&v.length<11)v+=k;values[field]=v;fields()}
+
+function stack(t){return t.replace(/(\d+)\/(\d+)/g,'<span class="frac"><span>$1</span><span>$2</span></span>')}
+function ratioInput(){
+ const a=$('answers'),locked=phase==='ok';
+ const btn=i=>'<button type="button" class="answer '+(!locked&&field===i?'sel':'')+'" '+(locked?'disabled':'')+' aria-label="'+(q.labels?.[i]||q.k)+'" onclick="field='+i+';fields()">'+(values[i]||'?')+'</button>';
+ if(q.dictate){
+ a.className='verticalEntry';
+ a.innerHTML=btn(0)+'<span>'+q.labels[0]+'</span><i></i>'+btn(1)+'<span>'+q.labels[1]+'</span>';return true}
+ const den=Array.from(q.t.matchAll(/\?\/(\d+)/g),x=>x[1])
+ if(den.length&&den.length===values.length){if(locked){a.hidden=true;a.style.display="none";return true}
+ a.className='ratioSum'
+ a.innerHTML=den.map((d,i)=>(i?(i===den.length-1?' = ':' + '):'')+'<span class="ratioCol">'+btn(i)+'<i></i>'+d+'</span>').join('');return true}
+ return false
+}
+function fields(){if(ratioInput())return;$('answers').innerHTML=values.map((v,i)=>`<button class="answer ${field==i?'sel':''}" onclick="field=${i};fields()">${q.labels?'<small>'+q.labels[i]+'</small><br>':''}${v||'_'}</button>`).join('')}
+function key(k){if(phase!='ask'||q.cards||q.opt)return;if(q.dictate&&(k==='/'||k==='ArrowDown'||k==='ArrowUp')){field=k==='ArrowUp'?0:1;fields();return}if((q.dictate||q.t.includes('?/'))&&k===',')return;let v=values[field];if(k=='⌫')v=v.slice(0,-1);else if((k==','||k=='.')&&!v.includes('.'))v=(v||'0')+'.';else if(/^\d$/.test(k)&&v.length<11)v+=k;values[field]=v;fields()}
 function choose(ix){values=[String(q.word?ix:q.opt[ix])];check()}
 let attempt=''
 function correction(){
 attempt=q.cards?(historyX.at(-1)||'组合无效'):q.word?q.opt[Number(values[0])]:values.join('和')
-miss=true;play(3);reveal(true)
+if(q.dictate)attempt=stack(values.join('/'));else if(q.t.includes('?/')){let k=0;attempt=stack(q.t.slice(q.t.indexOf(' = ')+3).replace(/\?/g,()=>values[k++]))}miss=true;play(3);reveal(true)
 }
 function feedback(){
 let answer=q.word?q.opt[q.y[0]]:q.y.map((y,i)=>(q.labels?q.labels[i]+' ':'')+F(y)).join(' • ')
-return '<div class=feedback>你的答案 : '+attempt+'<strong>正确答案 : '+answer+'</strong>'+solution()+'</div>'
+if(q.dictate)answer=stack(q.y.join('/'));else if(q.t.includes('?/'))answer=stack(q.h);return '<div class=feedback>你的答案 : '+attempt+'<strong>正确答案 : '+answer+'</strong>'+(q.dictate||q.t.includes('?/')?'':solution())+'</div>'
 }
 function check(){if(phase!='ask'||q.cards)return;let i=values.findIndex(v=>!v||v.endsWith('.'));if(i>=0){field=i;fields();return}if(values.every((v,k)=>Number(v.replace(',','.'))===q.y[k]))reveal();else{correction()}}
 function reveal(help=false){if(!help)play(0);canShoot=!!q.cards&&!help;phase='ok';impact=help?-100:performance.now()/1000;values=q.y.map(F);render();if(!canShoot&&innerWidth<=700)$('msg').scrollIntoView({block:'center'});if(canShoot&&innerWidth<=700)$('target').scrollIntoView({block:'center'})}
-function solution(){let s='';if(q.shift){let [a,b='']=F(q.y[0]).split('.'),digits=a.padStart(5,' ')+b.padEnd(4,' ');s=['万','千','百','十','个','十分','百分','千分','万分'].map((l,i)=>`<span class="digit ${i==4?'unit':''}"><small>${l}</small><em style="--x:${-q.shift*110}%">${digits[i]==' '?'&nbsp;':digits[i]}</em></span>`).join('')+'<p>数字移动一位，方向为'+(q.shift==1?'右':'左')+'.</p>'}
+function solution(){if(q.t.includes('?/')||q.dictate)return '';let s='';if(q.shift){let [a,b='']=F(q.y[0]).split('.'),digits=a.padStart(5,' ')+b.padEnd(4,' ');s=['万','千','百','十','个','十分','百分','千分','万分'].map((l,i)=>`<span class="digit ${i==4?'unit':''}"><small>${l}</small><em style="--x:${-q.shift*110}%">${digits[i]==' '?'&nbsp;':digits[i]}</em></span>`).join('')+'<p>数字移动一位，方向为'+(q.shift==1?'右':'左')+'.</p>'}
 if(q.b)s=A(q.q+Number(q.r>0),i=>'<span class=caps style="animation-delay:'+i*.09+'s">'+(i==q.q?'<i style="background:var(--g)"></i>':'<i></i>').repeat(i==q.q?q.r:q.b)+'</span>').join('')+'<br>'
-return '<div class=hint>'+s+(q.cards&&historyX.at(-1)?.endsWith('= '+q.y[0])?'达到目标！':q.chain?q.chain.map((x,i)=>'<span style="display:inline-block;animation:show .4s '+i*.45+'s both">'+(i?' → ':'')+x+'</span>').join(''):q.h)+'</div>'}
+return '<div class=hint>'+s+(q.cards&&historyX.at(-1)?.endsWith('= '+q.y[0])?'达到目标！':q.chain?q.chain.map((x,i)=>'<span style="display:inline-block;animation:show .4s '+i*.45+'s both">'+(i?' → ':'')+x+'</span>').join(''):stack(q.h))+'</div>'}
 function cards(){$('cards').innerHTML='<p>'+historyX.join('<br>')+'</p>'+(phase=='ok'?'':'<div class=row>'+deck.map((x,i)=>`<button class="${pick==i?'sel':''}" onclick="take(${i})">${x}</button>`).join('')+'</div><br><div class=row>'+['+','−','×','÷'].map(x=>`<button class="${sign==x?'sel':''}" onclick="sign='${x}';cards()">${x}</button>`).join('')+'</div>')}
 function take(i){if(pick<0||!sign||pick==i){pick=i;cards();return}let a=deck[pick],b=deck[i],z={'+':a+b,'−':a-b,'×':a*b,'÷':a/b}[sign];if(!Number.isInteger(z)||z<0){historyX.push(a+' '+sign+' '+b+' (运算无效)');correction();return}historyX.push(a+' '+sign+' '+b+' = '+z);deck=deck.filter((_,k)=>k!=pick&&k!=i);deck.push(z);sign='';pick=-1;cards();if(z==q.y[0])reveal();else if(deck.length==1){correction()}}
 function time(){let t=Math.floor((Date.now()-start)/1000);return pad(Math.floor(t/60))+' 分 '+pad(t%60)+' 秒'}
