@@ -15,7 +15,7 @@ button:hover{background:#307454}.primary{background:#397b57;color:#fff;border-co
 .colhead,.carry,.flying-one,.moving-number{text-shadow:none}.colhead.c{background:#d7efd3;color:#245e32}.colhead.d{background:#fff2bb;color:#745800}.colhead.u{background:#fce7e3;color:#a42526}
 
 /* Observatoire orbital : les couleurs de numération restent stables. */
-body{background:#030d1b url("galaxie.webp") center/cover fixed;color:#edf8ff;font-family:Arial,sans-serif;text-shadow:none;min-height:100vh}
+body{background:#030d1b url("/assets/espace-ce2/galaxie.webp") center/cover fixed;color:#edf8ff;font-family:Arial,sans-serif;text-shadow:none;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(110deg,#031022c9,#03102212 65%,#03102270);pointer-events:none}
 #orbit-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .top,main{max-width:1120px}.top{padding-top:22px}.top small{color:#9ceaff;letter-spacing:3px;font-size:12px}h1{font-size:clamp(29px,5vw,46px);color:#fff;text-shadow:0 0 25px #64cfff88;margin-top:12px}.top p{color:#d5e9f5}.panel{background:linear-gradient(130deg,#061b2eea,#10273ddb);backdrop-filter:blur(14px);border:1px solid #85dcff66;border-radius:24px;box-shadow:0 20px 65px #0007,inset 0 1px #d6f7ff22,0 0 24px #3fcaff13}
@@ -46,11 +46,11 @@ html:fullscreen{overflow:auto;background:#03101d}html:fullscreen body{min-height
 
 </style><link rel="canonical" href="https://bleja972.github.io/jeux/additions-en-orbite/"><meta name="description" content="10 additions avec échanges : observe les retenues voyager entre unités, dizaines et centaines dans un décor spatial. CE1 et CE2."><style id="additions-pdf-button-styles">
 .additions-pdf-button{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;padding:12px 18px!important;min-height:52px;border-radius:15px!important;border:2px solid #b67b12!important;border-top-color:#ffefae!important;background:linear-gradient(#ffeeb2,#ffbd34)!important;color:#3d2b05!important;font:bold 17px Arial,sans-serif!important;text-decoration:none!important;text-shadow:none!important;box-shadow:0 5px 0 #a56c0e,0 9px 16px #0004!important;transition:transform .12s,box-shadow .12s}.additions-pdf-button:hover{filter:brightness(1.05)}.additions-pdf-button:active{transform:translateY(4px);box-shadow:0 1px 0 #a56c0e!important}.additions-pdf-zone{padding:10px 0 18px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}.additions-pdf-zone small{font-size:14px;color:#f8f7e9}@media(max-width:650px){.additions-pdf-zone{justify-content:center}.additions-pdf-button{width:100%;text-align:center}}
-</style><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>body{background:#010309 url(galaxie.webp) center/cover fixed;isolation:isolate;color:#f5fbff;font-family:system-ui,sans-serif}
+</style><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>body{background:#010309 url(/assets/espace-ce2/galaxie.webp) center/cover fixed;isolation:isolate;color:#f5fbff;font-family:system-ui,sans-serif}
 body:before{display:none}
 #cosmos,#traffic{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-3}
 #traffic{z-index:-1}#orbit-fx{z-index:-2}
-#traffic i{position:absolute;left:0;top:0;background:url(flotte.webp) no-repeat;background-size:200% 300%;will-change:transform}
+#traffic i{position:absolute;left:0;top:0;background:url(/assets/espace-ce2/flotte.webp) no-repeat;background-size:200% 300%;will-change:transform}
 .planet{position:absolute;transform:translate(-50%,-50%);width:6vw}
 .planet canvas{display:block;width:100%;border-radius:50%;filter:drop-shadow(0 0 9px #8acbff36)}
 .p2{left:10%;top:32%;width:18vw}.p2 canvas{box-shadow:0 0 17px #3caaff55}
@@ -214,7 +214,7 @@ const worlds=buttons.slice(0,9).map((b,j)=>{
  for(let h=0;h<positions.length;h+=5){let k=positions[h],f=(base+positions[h+2]+((positions[h+1]-offset)%500+500)%500)*4,L=positions[h+3],edge=positions[h+4];a[k]=texture[f]*L+edge*.65;a[k+1]=texture[f+1]*L+edge*.85;a[k+2]=texture[f+2]*L+edge;a[k+3]=255}
  ctx.putImageData(out,0,0)}}
 });
-atlas.onload=()=>{let img=document.createElement('canvas');img.width=1536;img.height=1024;let c=img.getContext('2d');c.drawImage(atlas,0,0);texture=c.getImageData(0,0,1536,1024).data;worlds.forEach(w=>w.paint(0))};atlas.src='mondes.webp';
+atlas.onload=()=>{let img=document.createElement('canvas');img.width=1536;img.height=1024;let c=img.getContext('2d');c.drawImage(atlas,0,0);texture=c.getImageData(0,0,1536,1024).data;worlds.forEach(w=>w.paint(0))};atlas.src='/assets/espace-ce2/mondes.webp';
 const fleet=[1,2,3,4,5,3].map((id,j)=>{
  let el=document.createElement('i');traffic.append(el);el.style.backgroundPosition=(id%2*100)+'% '+(Math.floor(id/2)*50)+'%';
  return {el,j,period:[31000,41000,15000,23000,19000,28000][j],phase:[.12,.06,.65,.3,.85,.18][j]}});

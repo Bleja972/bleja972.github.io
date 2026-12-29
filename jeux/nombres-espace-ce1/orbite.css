@@ -1,5 +1,5 @@
 
-#menu{background:#010309 url(galaxie.webp) center/cover;isolation:isolate;overflow:hidden;padding:0;display:grid;place-items:center}
+#menu{background:#010309 url(/assets/espace-ce2/galaxie.webp) center/cover;isolation:isolate;overflow:hidden;padding:0;display:grid;place-items:center}
 #bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,1fr) auto;align-items:center;width:min(78vw,1160px);height:100vh;height:100dvh;min-height:570px;padding:1.6vh 0;gap:1vh 1vw;position:relative;z-index:2;counter-reset:mission}
 #bridge h1{grid-column:1/-1;font:600 clamp(23px,4.2vh,46px) system-ui;color:#f7f8fb;text-transform:none;text-shadow:0 2px 6px black;text-align:center;letter-spacing:0;margin:0}
 #bridge button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:100%;counter-increment:mission}
@@ -25,7 +25,7 @@
 #traffic{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 body.orbit .wrap{position:relative;z-index:1}
 #menu #traffic{position:absolute;z-index:1}
-#pilot,#traffic i{display:block;position:absolute;top:0;left:0;pointer-events:none;background-image:url(flotte.webp);background-size:200% 300%;background-repeat:no-repeat;will-change:transform}
+#pilot,#traffic i{display:block;position:absolute;top:0;left:0;pointer-events:none;background-image:url(/assets/espace-ce2/flotte.webp);background-size:200% 300%;background-repeat:no-repeat;will-change:transform}
 #pilot{z-index:4;width:clamp(60px,10vw,164px);aspect-ratio:1.5;transform-origin:center}
 #pilot:after{content:'';position:absolute;right:91%;top:44%;width:48%;height:13%;background:linear-gradient(90deg,transparent,#00adff,#f7ffff);clip-path:polygon(0 50%,100% 0,100% 100%);filter:blur(1px);opacity:.72}
 #pilot.flying:after{width:93%;opacity:1}
@@ -68,7 +68,7 @@ body.orbit .wrap{position:relative;z-index:1}
 #flight #exercise .material button.block[aria-pressed=true]{filter:grayscale(.95) brightness(.77);opacity:1;outline:none}
 #flight #exercise .material button.block[aria-pressed=true]::before{content:'✓';position:absolute;z-index:2;top:-9px;right:-6px;background:#fff;color:black;border-radius:50%;font:900 14px/19px system-ui;width:19px;height:19px}
 #flight #exercise :is(.rock,input,.track b,#docks b),#flight #exercise .pick button.rock:is(:hover,:focus-visible,[aria-pressed]){
- background:radial-gradient(ellipse 42% 34% at center,#07080ae6,transparent),url(meteorite.webp) center/100% 100% no-repeat!important;
+ background:radial-gradient(ellipse 42% 34% at center,#07080ae6,transparent),url(/assets/espace-ce2/meteorite.webp) center/100% 100% no-repeat!important;
  border:0!important;outline:none!important;box-shadow:none!important;border-radius:0!important;
  color:#fff8bb;font-weight:800;text-align:center;text-shadow:0 2px 3px black,0 0 7px #000;line-height:1.15;
  padding:0!important;min-width:0;aspect-ratio:1.35;min-height:0;

@@ -17,7 +17,7 @@ body:before{content:'';position:fixed;pointer-events:none;left:13%;top:61%;width
 .guide{font-size:.92em;color:#5e4358}
 #grove,#rack{display:grid;margin:10px auto;gap:6px;width:min(36vh,100%,400px);grid-template-columns:repeat(2,1fr)}
 #rack{grid-template-columns:repeat(4,1fr);width:min(32vh,100%,360px)}
-#grove button,#rack button{display:grid;position:relative;padding:0;aspect-ratio:1;border:1px solid #c59c64;border-radius:4px;grid-template-columns:repeat(3,1fr);background:linear-gradient(#23172388,#251d28a3),url(noyer.webp) center/cover;place-items:center}
+#grove button,#rack button{display:grid;position:relative;padding:0;aspect-ratio:1;border:1px solid #c59c64;border-radius:4px;grid-template-columns:repeat(3,1fr);background:linear-gradient(#23172388,#251d28a3),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;place-items:center}
 #grove img,#rack img{position:absolute;width:100%;height:100%;filter:sepia(.26) saturate(.72);transition:transform .35s}
 #rack .chosen{outline:3px solid #7652aa;outline-offset:2px}
 #rack .used{opacity:.35}

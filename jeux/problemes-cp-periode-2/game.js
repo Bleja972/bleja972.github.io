@@ -21,7 +21,7 @@ function prop(id,cls='',delay=0){
  return '<div class="prop '+cls+'" style="--x:'+(-100*(id%3))+'%;--y:'+(-100*Math.floor(id/3))+'%;animation-delay:'+delay+'s"></div>'
 }
 
-const sets=['cirque','classe','village','jardin'].map(name=>{let img=new Image();img.src=name+'.webp';return img})
+const sets=['cirque','classe','village','jardin'].map(name=>{let img=new Image();img.src='/jeux/problemes-cp-periode-1/'+name+'.webp';return img})
 function dress(reward=false){
  let c=$('cast'),html='',done=solved.has(idx)
  c.className='other';$('back').style.backgroundImage='url("'+sets[kind].src+'")'

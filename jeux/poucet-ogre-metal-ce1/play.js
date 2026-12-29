@@ -155,8 +155,8 @@ function trail(){
  drawTrail()
 }
 function drawTrail(){
- $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="olivier'+pieces[j]+'.webp">')+'</button>').join('')
- $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="olivier'+j+'.webp"></button>').join('')
+ $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
+ $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
  $('feedback').textContent=''
 }
 function take(j){let k=pieces.indexOf(j);if(k>=0)pieces[k]=-1;active=j;drawTrail()}

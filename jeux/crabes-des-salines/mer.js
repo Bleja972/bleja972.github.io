@@ -13,7 +13,7 @@ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?'Animer':'Pause'}
 motion.onclick=()=>{reduced=!reduced;sync()};sync();
 const beach=new Image(),birds=new Image(),surf=el('surf'),sky=el('sky'),c=surf.getContext('2d'),g=sky.getContext('2d');
-beach.src='salines.webp';birds.src='oiseaux.webp';
+beach.src='salines.webp';birds.src='/assets/tombolo-ce2/oiseaux.webp';
 let W=0,H=0,h=0,X=0,w=0,base=document.createElement('canvas'),time=0,last=0;
 const coast=[[0,.909],[.13,.852],[.25,.80],[.36,.77],[.45,.731],[.513,.698],[.49,.687],[.59,.66],[.636,.624],[.596,.607]];
 function resize(){

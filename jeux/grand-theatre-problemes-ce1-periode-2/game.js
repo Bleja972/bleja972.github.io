@@ -18,7 +18,7 @@ function bars(){
  $('legend').innerHTML=p.parts.map(x=>'<span><i style="background:'+colors[x.color]+'"></i>'+x.label+(x.n?'':' · '+(x.unknown&&!solved.has(idx)?'?':'0'))+'</span>').join('')
 }
 
-const sets=all.map(q=>{let im=new Image;im.src=q.bg+'.webp';return im})
+const sets=all.map(q=>{let im=new Image;im.src=(q.bg==='classe'?'/jeux/problemes-cp-periode-1/':'')+q.bg+'.webp';return im})
 function dress(reward=false){
  clearTimeout(entryTimer);const c=$('cast'),done=solved.has(idx),a=p.parts[0],b=p.parts[1]
  $('back').style.backgroundImage='url("'+sets[idx].src+'")'
