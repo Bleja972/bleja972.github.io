@@ -184,21 +184,34 @@ function colour(){
  document.querySelectorAll('.clue,.opt,#seq').forEach(el=>{el.classList.add('glass');el.innerHTML=el.textContent.replace(/[▲●◆■▶◀]/g,v=>'<span style="color:'+({'▲':'#ff917b','●':'#8dc8ff','◆':'#d6a5ff','■':'#ffd16a','▶':'#ff917b','◀':'#ff917b'})[v]+'">'+(v==='▶'||v==='◀'?v+'\uFE0E':v)+'</span>')})
 }
 const forest=['.NNBB.JNN','.NJBNRJNJ','.JB.NNBNJ','N.JJ.NRJN'],holes=[[1,4],[2,7],[3,5],[0,1,8]]
+let lifting=false
+function liftMode(){
+ lifting=!lifting
+ drawTrail()
+}
 function trail(){
+ lifting=false
  pieces=[-1,-1,-1,-1];angles=[0,0,0,0];active=0
- frame(2,'<div class="steps"><small>Énigme 2 / 4</small>'+buttons('Écouter','readQ()','light')+'</div><h2>La récolte cachée</h2><p>'+qs[9][1]+'</p><p class="guide">Choisis une pièce, puis un carré. Touche le carré pour la tourner ou la pièce du bas pour la reprendre.</p><div id="grove"></div><div id="rack"></div><div id="feedback" aria-live="polite" class="msg"></div><div class="foot">'+buttons('Indice','hintMe()','light')+buttons('Effacer','trail()','light')+buttons('Vérifier','testTrail()','gold')+'</div>')
+ frame(2,'<div class="steps"><small>Énigme 2 / 4</small>'+buttons('Écouter','readQ()','light')+'</div><h2>La récolte cachée</h2><p>'+qs[9][1]+'</p><p class="guide">Pose une pièce. Touche-la pour la tourner. Pour l’enlever, appuie sur « Retirer la pièce », puis touche-la.</p><div id="grove"></div><div id="rack"></div><div id="feedback" aria-live="polite" class="msg"></div><div class="foot">'+buttons('Indice','hintMe()','light')+'<button type="button" class="light" id="liftPiece" onclick="liftMode()">Retirer la pièce</button>'+buttons('Effacer','trail()','light')+buttons('Vérifier','testTrail()','gold')+'</div>')
  drawTrail()
 }
 function drawTrail(){
  $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
  $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
- $('feedback').textContent=''
+ const btn=$('liftPiece')
+ btn.disabled=pieces.every(p=>p<0)
+ btn.textContent=lifting?'Annuler le retrait':'Retirer la pièce'
+ btn.className=lifting?'gold':'light'
+ btn.setAttribute('aria-pressed',String(lifting))
+ $('feedback').textContent=lifting?'Touche la pièce à retirer.':''
+ if(lifting)pieces.forEach((v,j)=>{let b=$('grove').children[j];b.disabled=v<0;if(v>=0){b.style.outline='3px solid #ffdc88';b.setAttribute('aria-label','Retirer la pièce '+(v+1))}})
 }
-function take(j){let k=pieces.indexOf(j);if(k>=0)pieces[k]=-1;active=j;drawTrail()}
-function place(j){if(pieces[j]>=0){angles[j]++;$('grove').children[j].lastChild.style.transform='rotate('+angles[j]*90+'deg)';$('feedback').textContent='';return}
+function take(j){lifting=false;let k=pieces.indexOf(j);if(k>=0)pieces[k]=-1;active=j;drawTrail()}
+function place(j){if(lifting){if(pieces[j]<0)return;let p=pieces[j];angles[j]=0;take(p);$('feedback').textContent='Pièce retirée. Tu peux la reposer.';return}
+ if(pieces[j]>=0){angles[j]++;$('grove').children[j].lastChild.style.transform='rotate('+angles[j]*90+'deg)';$('feedback').textContent='';return}
  if(active<0)return
  pieces[j]=active;angles[j]=0;active=holes.findIndex((_,k)=>!pieces.includes(k));drawTrail()}
-function testTrail(){
+function testTrail(){if(lifting){lifting=false;drawTrail()}
  if(pieces.includes(-1))return $('feedback').textContent='Pose les quatre pièces avant de vérifier.'
  let v=pieces.flatMap((p,j)=>holes[p].map(k=>{for(let a=0;a<angles[j]%4;a++)k=k%3*3+2-Math.floor(k/3);return forest[j][k]}))
  if(v.filter(x=>x!=='.').sort().join('')!=='BBBBJ'){fx(false);$('feedback').textContent=v.some(x=>x==='N'||x==='R')?'Cache aussi les graines noires et les baies rouges.':'Compte les noisettes et les fleurs visibles.';return}
