@@ -1,1 +1,0 @@
-const sequences=Array.from({length:24},(_,i)=>[i])
