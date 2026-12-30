@@ -21,7 +21,7 @@ class Page(HTMLParser):
         super().__init__();self.images=[];self.links=[];self.noindex=False;self.canonical=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        if tag=="meta" and (a.get("name") or "").lower() in {"robots", "bingbot"}:
+        if tag=="meta" and (a.get("name") or "").lower() in {"robots", "googlebot", "bingbot"}:
             directives = re.split(r"[,\s]+", (a.get("content") or "").lower())
             if "noindex" in directives or "none" in directives: self.noindex = True
         if tag=="meta" and (a.get("http-equiv") or "").lower()=="refresh": self.noindex=True
@@ -40,7 +40,16 @@ def write(tree,path):
 BASELINE = "04a3901e84ba5cb9fa7b41285ab2580e51dc6ceb"
 GAME = re.compile(r"^(?:jeux|(?:en|es|zh)/games)/[^/]+/index\.html$")
 GENERATOR = re.compile(r"^/(?:generateurs|(?:en|es|zh)/generators)/(?:[^/]+/)?$")
-LISTING = re.compile(r"^/(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+|niveau/[^/]+/tous-les-jeux)/$")
+# Discover real landing pages, including international learning pathways.
+# Only existing HTML pages without noindex or a foreign canonical are added.
+LISTING = re.compile(
+    r"^/(?:"
+    r"(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+)"
+    r"|(?:parcours|competences)/[^/]+"
+    r"|(?:en|es|zh)/skills/[^/]+"
+    r"|(?:niveau|en/level|es/nivel|zh/grade)/(?:cp|ce1|ce2|cm1|cm2)(?:/[^/]+)?"
+    r")/$"
+)
 
 def catalogue_pdfs():
     # Keep only published, same-site PDF links from the four catalogues.
