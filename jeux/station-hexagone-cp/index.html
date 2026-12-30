@@ -1,164 +1,126 @@
-<!doctype html><html lang="fr"><meta charset=utf-8>
-<title>Station Hexagone · CP – Identifier le genre et le nombre du nom | Jeu</title><link rel="canonical" href="https://bleja972.github.io/jeux/station-hexagone-cp/"><meta name="description" content="Reconnais le masculin, le féminin, le singulier et le pluriel."><meta property="og:title" content="Station Hexagone · CP – Identifier le genre et le nombre du nom | Jeu"><meta property="og:description" content="Reconnais le masculin, le féminin, le singulier et le pluriel."><meta property="og:url" content="https://bleja972.github.io/jeux/station-hexagone-cp/"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/station-hexagone-cp.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Station Hexagone · CP – Identifier le genre et le nombre du nom | Jeu"><meta name="twitter:description" content="Reconnais le masculin, le féminin, le singulier et le pluriel."><meta name="twitter:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/station-hexagone-cp.webp"><link rel="related" href="https://bleja972.github.io/fiches/station-hexagone-cp/" title="Station Hexagone · CP – Identifier le genre et le nombre du nom | Fiche">
-<meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;background:#080b0f;color:#fff;font:600 clamp(14px,1.3vw,24px) system-ui;--gold:#ffda8b;--ice:#7cf4fa}
-button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #af9772;border-radius:12px;background:linear-gradient(#303238,#16191e);padding:.56em .85em;box-shadow:0 3px 6px #0006;touch-action:manipulation}
-button:hover,select:hover{border-color:white;filter:brightness(1.3)}button:active{transform:translateY(2px)}option{background:#232428}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.45em}
-header,footer{padding:0 3vw;background:#0e1013;border-bottom:1px solid #6c5134;height:10dvh;min-height:54px}
-header strong{font: bold 1.65em Georgia;color:var(--gold)}small{font-size:.72em;letter-spacing:.15em;color:var(--gold)}
-main{display:grid;grid-template-columns:48% 52%;min-height:81dvh}
-#view{position:relative;overflow:hidden;isolation:isolate;background:#07090c}
-#ocean{position:absolute;inset:0;background:url(https://bleja972-github-io.pages.dev/medias-jeux/a53c5cb4ea7e066fbdad1be344e07a195457ddd6.jpg) center/100% 100%;filter:brightness(1.6) saturate(1.3);transition:transform 3s ease-in-out}
-#ocean b{position:absolute;font-size:clamp(11px,1.04vw,21px);background:#05121dcc;padding:.22em .55em;border-radius:1em;transform:translate(.75em,-50%)}
-#ocean b:before{content:'';position:absolute;left:-1em;top:31%;width:.62em;height:.62em;background:var(--gold);border-radius:100%;box-shadow:0 0 .45em orange}
-#view.hide b{display:none}
-#frame{position:absolute;inset:0;background:url(https://bleja972-github-io.pages.dev/medias-jeux/1ce328f3a02ff807283a80b335dd1dd6e022999c.webp) center/100% 100%;mask:linear-gradient(black,black);pointer-events:none}
-#bot,#tag,#loc{z-index:2}#bot{position:absolute;width:55%;left:-9%;bottom:4%;aspect-ratio:1;animation:float 5s ease-in-out infinite;filter:drop-shadow(2px 6px 6px #0008);pointer-events:none}
-#bot i{position:absolute;inset:0;background:url(https://bleja972-github-io.pages.dev/medias-jeux/e902c7fa1aa0a9e604dad7c175f4e76fea630030.webp) center/contain}
-#bot i:first-child{clip-path:polygon(0 0,100% 0,100% 36%,60% 36%,60% 44%,64% 48%,64% 100%,0 100%);animation:nod 6s infinite}
-#bot i+i{clip-path:polygon(60% 36%,100% 36%,100% 82%,65% 82%,65% 48%,60% 44%);transform-origin:65% 42%;animation:wave 6s ease infinite}
-#bot:after{content:'';position:absolute;left:39%;top:20%;width:22%;height:6%;background:#050908;border-radius:40%;animation:blink 4s infinite}
-@keyframes blink{0%,44%,49%,100%{opacity:0}46%,47%{opacity:1}}
-@keyframes wave{30%,80%{transform:none}55%,65%{transform:rotate(-55deg)}}
-@keyframes float{50%{transform:translate(5%, -7%) rotate(5deg)}}
-@keyframes nod{50%{transform:rotate(2deg)}}
-#loc{position:absolute;top:5%;left:5%;text-shadow:0 2px 5px black}
-#tag{position:absolute;bottom:4%;right:5%;font-size:.83em}
-article{padding:2vh 4vw 2vh 2vw;background:radial-gradient(ellipse at 70% 30%,#27282a,#0d0e12 85%);display:flex;flex-direction:column;justify-content:space-evenly;gap:1vh}
-#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5em}
-.hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#736247;padding:2px;border:0;border-radius:0;height:min(7dvh,5.5vw);min-height:32px}
-.hex span{display:grid;place-items:center;clip-path:inherit;background:linear-gradient(#393637,#16191e);height:100%}
-.hex.pick,.hex.pick span,.gold{background:linear-gradient(#ffebae,#d69942);color:#281803}.hex.ok span{background:#195055;color:#96ffff}
-#modules{display:grid;grid-template-columns:repeat(6,1fr);gap:.5em}
-#modules i{background:#51483b;height:.34em;border-radius:4px}#modules i.on{background:var(--ice);box-shadow:0 0 10px cyan}
-#word{color:white;font-size:clamp(27px,min(3.55vw,6.6vh),78px);font-weight:750;text-align:center;line-height:1.15;letter-spacing:-.03em}
-#ask,#hint{text-align:center}#ask{font-size:1.25em;color:var(--gold)}#hint{min-height:2.7em;color:var(--ice);display:grid;place-items:center}
-#answers{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
-#answers button{font-size:1.2em;min-height:8vh;border-color:#d5a666;background:linear-gradient(170deg,#64472b,#30251d 74%);padding:.65em .18em}
-footer{height:9dvh;border-top:1px solid #694c31;font-size:.86em}footer a{color:#c6c7cb}mark{background:#ffdf94;border-radius:.2em}
-dialog{background:#15181e;border:1px solid var(--gold);border-radius:22px;color:white;text-align:center;width:min(90vw,540px);padding:2em}dialog::backdrop{background:#030408cb}h2{color:var(--gold)}
-#film{position:fixed;inset:0;background:#01060b;z-index:5;overflow:hidden}canvas{width:100%;height:100%}#call{position:absolute;top:6%;width:100%;text-align:center;font-size:clamp(22px,3vw,60px);text-shadow:0 2px 9px black}#skip{position:absolute;bottom:5%;right:3%}
-@media(max-aspect-ratio:1/1){main{grid-template-columns:100%}#view{height:36dvh}#frame{background-size:100% 100%}#bot{width:min(37%,33vh)}article{padding:2vh 5vw;gap:1.4vh}.hex{height:5vh}header,footer{height:auto;padding:8px;flex-wrap:wrap;justify-content:center}header strong{font-size:1.3em}#answers button{min-height:52px;font-size:1.08em}#ocean{inset:0 max(0px,50% - 21vh)}#view{background:#05142a}}
-@media(max-height:540px) and (orientation:landscape){header,footer{font-size:12px;min-height:38px}article{font-size:12px}#word{font-size:24px}.hex{min-height:24px}button,select{padding:.32em .5em}}
-#ocean{inset:auto;top:50%;left:50%;translate:-50% -50%;height:100%;aspect-ratio:1536/1500}#view{background:#041536}#ocean b{font-size:clamp(10px,min(1.04vw,1.9vh),22px)}@media(max-aspect-ratio:1/1){#ocean b{font-size:11px}}
-#labels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-#labels b{position:absolute;white-space:nowrap;font:700 clamp(15px,min(1.55vw,2.7vh),34px)/1.2 Arial,sans-serif;background:#061322;color:white;padding:.21em .46em;border-radius:.32em;box-shadow:0 0 0 1px #acd5fa88,0 2px 6px #0007}
-#labels b:before{content:"";position:absolute;left:calc(-1 * var(--line));top:50%;width:var(--line);height:2px;background:#ffe17f;box-shadow:0 1px 2px #0009}
-@media(max-aspect-ratio:1/1){#labels b{font-size:clamp(13px,3.55vw,20px)}}
-@media(max-width:540px){footer{font-size:11px;gap:6px;flex-wrap:wrap}} </style>
-<header><strong>Station Hexagone</strong><select id="level" aria-label="Mode"><option>1 · Genre</option><option>2 · Nombre</option><option>3 · Genre et nombre</option><option>4 · Expert</option></select><div class="row"><button id="son">Son activé</button><button id="full">Plein écran</button></div></header>
-<main><div id="view"><div style="position:absolute;inset:0;clip-path:polygon(19% 49%,32% 9%,68% 9%,81% 49%,68% 87%,32% 87%);z-index:1"><div id="ocean"></div></div><div id="labels"></div><div id="frame"></div><div id="bot"><i></i><i></i></div><small id="loc">MISSION ANTILLES</small><button id="tag">Masquer les noms</button></div>
-<article><div class="row"><small id="num"></small><span id="count"></span></div><div id="grid"></div><div id="modules"></div>
-<div id="ask"></div><div id="word"></div><div id="answers"></div><div id="hint" aria-live="polite"></div><div class="row"><button id="listen">▶ Écouter</button><button id="help">Un indice</button><button id="again">Recommencer</button></div></article></main>
-<footer><a href="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&BBOX=-64.2,12.5,-57.8,18.5&WIDTH=1536&HEIGHT=1500&FORMAT=image/jpeg" target="_blank" rel="noopener">NASA · Blue Marble</a><span id="station"></span><a href="/pdf/station-hexagone-cp.pdf" target="_blank" rel="noopener">PDF et corrigé</a><button id="scores">Mes scores</button></footer>
-<dialog id="modal"><h2 id="title"></h2><div id="msg"></div><button id="close">Retour</button> <button class="gold" id="restart">Rejouer</button></dialog>
-<div id="film" hidden><canvas id="cv"></canvas><div id="call"></div><button id="skip">Voir mon score</button></div>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cité secrète des abeilles — Genre et nombre · CP | Jeu</title><link rel="canonical" href="https://bleja972.github.io/jeux/station-hexagone-cp/"><meta name="description" content="La cité secrète des abeilles — Genre et nombre · CP. Classe 12 groupes nominaux selon leur genre et leur nombre pour remplir les alvéoles de miel. Quatre niveaux en CP, de la découverte aux groupes avec adjectif."><meta property="og:title" content="La cité secrète des abeilles — Genre et nombre · CP | Jeu"><meta property="og:description" content="La cité secrète des abeilles — Genre et nombre · CP. Classe 12 groupes nominaux selon leur genre et leur nombre pour remplir les alvéoles de miel. Quatre niveaux en CP, de la découverte aux groupes avec adjectif."><meta property="og:url" content="https://bleja972.github.io/jeux/station-hexagone-cp/"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/station-hexagone-cp.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="La cité secrète des abeilles — Genre et nombre · CP | Jeu"><meta name="twitter:description" content="La cité secrète des abeilles — Genre et nombre · CP. Classe 12 groupes nominaux selon leur genre et leur nombre pour remplir les alvéoles de miel. Quatre niveaux en CP, de la découverte aux groupes avec adjectif."><meta name="twitter:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/station-hexagone-cp.webp"><link rel="related" href="https://bleja972.github.io/fiches/station-hexagone-cp/" title="La cité secrète des abeilles — Genre et nombre · CP | Fiche">
+
+<script defer src="/assets/onglet-pdf-jeux.js?v=abeillesCP3012"></script><script async data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><style>
+@font-face{font-family:Plume;src:url(/jeux/hexaflash-ce1/plume.woff)}
+*{box-sizing:border-box}body{margin:0;background:#241005;color:#fff4d3;font:clamp(16px,2.2vh,29px) Arial,sans-serif;text-align:center}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#170800ba,transparent 28%,#18090042 55%,#140700dd),url(/jeux/hexaflash-ce1/ruche.webp) center/cover;z-index:-3}
+button,select{cursor:pointer;color:inherit;font:inherit;background:linear-gradient(#562908,#271000);border:1px solid #ecb858;border-radius:2em;padding:.6em 1em;box-shadow:0 4px 8px #17070077}option{background:#391a08}button:hover,select:hover{filter:brightness(1.19)}button:active{transform:translateY(3px)}:focus-visible{outline:3px solid white;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.6vh 3vw;font-size:.83em;gap:.5em}nav{display:flex;gap:.4em}h1{font:normal clamp(38px,7.5vh,110px)/1.2 Plume,cursive;color:#ffdf89;text-shadow:0 3px 4px #210800,0 0 15px #170500;margin:0 auto 1vh}
+#comb{--w:min(11vw,12vh);width:calc(6.5 * var(--w));margin:2vh auto 4vh;display:grid;grid-template-columns:repeat(6,var(--w));grid-auto-rows:calc(.875 * var(--w));filter:drop-shadow(0 6px 6px #240900)}
+.cell,.cell:before,.cell:after{clip-path:polygon(50% 0,99% 25%,99% 75%,50% 100%,1% 75%,1% 25%)}.cell{height:calc(var(--w)*1.145);position:relative;background:linear-gradient(120deg,#a35308,#fff6bc 36%,#b75804 50%,#ffda78 78%,#a94800);display:grid;place-items:center;color:#ffdc84;font:bold calc(.28 * var(--w)) Georgia}.cell:nth-child(n+7){left:50%}.cell:before,.cell:after{content:'';position:absolute;inset:6%;background:radial-gradient(ellipse at 48% 65%,#81400f,#3e1603 60%,#170800)}.cell:after{background:radial-gradient(ellipse at 33% 24%,white 1%,#fff5b4 4%,transparent 11%),radial-gradient(ellipse at 55% 70%,#ffe546,#ff9700 47%,#bd4100 73%,#ffe46b);transform:translateY(115%);transition:transform .65s}.full:after{transform:none}.active:before{background:#ffd878}.active,.full{color:#5d2300}.cell span{z-index:1}
+main{width:min(94%,52em);margin:auto;text-shadow:0 2px 6px #230900}section{padding:1.6vh 2vw;border-radius:2em;background:linear-gradient(90deg,transparent,#211003ed 18%,#211003ed 82%,transparent)}#status{color:#ffdc88;font-weight:bold;letter-spacing:.04em}#words{font-size:clamp(30px,5.7vh,86px);font-weight:bold;margin:1.3vh 0}mark{background:none;color:#ffd051;text-decoration:underline;text-underline-offset:.1em}#hint{min-height:2.6em;line-height:1.3;display:grid;place-content:center}#answers{display:flex;justify-content:center;gap:1vw;margin:1.3vh auto}#answers button,.gold{font-weight:bold;min-width:19%;font-size:1.14em;color:#411804;background:linear-gradient(#fff0af,#ffc34c 50%,#ee920f);border:2px solid #ffe29a;box-shadow:inset 0 2px white,0 5px #843700,0 9px 14px #20080099}footer{margin:2.4vh auto 1vh;font-size:.87em;text-shadow:0 1px 5px black}
+.bee{pointer-events:none;position:fixed;width:min(14vw,19vh);height:min(7.66vw,10.4vh);background:url(/jeux/hexaflash-ce1/abeilles.webp) center top/100% 200% no-repeat;filter:drop-shadow(0 6px 5px #33100099);z-index:5;left:79%;top:26%;animation:hovering 3s ease-in-out infinite alternate}@keyframes hovering{to{translate:-2vw 2vh;rotate:-9deg}}#queen{position:relative;inset:auto;margin:auto;width:min(38vw,38vh);height:min(20.8vw,20.8vh);background-position:bottom;animation:arrive 1.6s ease-out}@keyframes arrive{from{transform:translate(50vw,-20vh) rotate(-35deg)}}
+dialog{background:radial-gradient(#693907,#210d01);color:#fff3d4;border:2px solid #fbd479;border-radius:2em;width:min(92vw,32em);padding:1.5em}dialog::backdrop{background:#170800ad}h2{font:2.1em Plume;margin:.2em;color:#ffe091}
+@media(max-aspect-ratio:1/1){header{flex-wrap:wrap;justify-content:center}h1{font-size:10vw;margin:3vh auto}#comb{--w:13vw;margin:4vh auto}#answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}#answers button{font-size:1em;padding:.8em .4em}section{background:#210e03ce}.bee{left:84%;top:19%}}
+@media(max-height:570px) and (orientation:landscape){body{font-size:14px}h1{font-size:7vh}header{padding:1vh 2vw}button,select{padding:.35em .8em}#comb{--w:10vh;margin:1vh auto 3vh}#words{font-size:6vh}#hint{min-height:1.4em}footer{margin:2vh auto}}
+:root{--wax:url(/jeux/hexaflash-ce1/cire-hd.webp);--gold:url(/jeux/hexaflash-ce1/miel-hd.webp);--shape:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#comb{--w:min(11vw,11.8vh);margin:1vh auto 4.5vh}
+.cell,.cell:before,.cell:after{clip-path:none;inset:auto}
+.cell{background:var(--wax) center/100% 100% no-repeat;color:#fff4c9;text-shadow:0 2px 4px #391500;font-family:Arial,sans-serif}
+.cell:before{display:none}
+.cell:after{inset:0;background:var(--gold) center/100% 100% no-repeat;clip-path:inset(100% 0 0);transform:none;transition:clip-path .75s cubic-bezier(.27,.75,.32,1)}
+.cell.full:after{clip-path:inset(0)}
+.cell.full{color:#522100;text-shadow:0 1px 3px #fff594;font-size:calc(.36 * var(--w))}
+.cell.active{filter:drop-shadow(0 0 6px #ffbc23);z-index:2}
+.cell.active:before{display:block;inset:0;background:var(--gold) center/100% 100% no-repeat;opacity:.38;animation:light 1.8s ease-in-out infinite alternate}
+@keyframes light{to{opacity:.12}}
+.cell.active span{color:white;text-shadow:0 0 6px #612200,0 2px 4px black;transform:scale(1.2)}
+#answers{gap:clamp(5px,1.3vw,30px);margin:0 auto;filter:drop-shadow(0 5px 5px #1f0800ce)}
+#answers button,dialog button,nav button{background:var(--gold) center/100% 100% no-repeat;border:none;box-shadow:none;border-radius:0;color:#391300;text-shadow:0 1px 2px #fff3a1;font-weight:700;clip-path:var(--shape);transition:transform .18s,filter .18s;white-space:pre-line;line-height:1.08;display:grid;place-items:center}
+#answers button{width:min(21vw,21vh);height:min(23vw,21vh);font-size:min(2.42vh,2.52vw);min-width:0;padding:0;flex:none}
+#answers button:hover,dialog button:hover,nav button:hover{filter:brightness(1.13);transform:translateY(-3px)}
+#answers button:focus-visible,nav button:focus-visible,dialog button:focus-visible{background-image:var(--wax);color:white;text-shadow:0 1px 3px black}
+#answers button:active,nav button:active,dialog button:active{transform:scale(.94)}
+dialog button{display:inline-grid;width:8em;height:7em;padding:0 1em;vertical-align:middle}
+header{padding:.35vh 2vw;position:relative;z-index:6}
+nav button{width:9.6em;height:5.6em;font-size:.88em;padding:0 .9em;overflow-wrap:normal}
+nav button[hidden]{display:none}
+nav{align-items:center}
+nav a{margin-right:.5em}
+h1{margin-top:-2vh;pointer-events:none}
+section{padding:.65vh 2vw}
+#words{margin:.65vh auto}
+footer{margin:1vh auto}
+@media(min-aspect-ratio:3/2) and (min-height:580px){h1{margin-top:-4vh;font-size:6.7vh}header{pointer-events:none}header>*{pointer-events:auto}}
+@media(max-aspect-ratio:1/1){h1{margin:1.2vh auto;font-size:9vw}#comb{--w:13vw;margin:2vh auto 4vh}nav button{font-size:clamp(11px,2.6vw,16px);width:8em;height:5em;padding:0}nav{gap:2px}#answers{display:flex;flex-wrap:wrap;max-width:70vw;gap:0 2vw}#answers button{width:min(31vw,16vh);height:min(31vw,16vh);font-size:min(3.84vw,2.15vh)}#words{font-size:7vw}#hint{font-size:.92em}footer{margin:1vh auto}dialog button{width:7em;height:6em}}
+@media(max-height:570px) and (orientation:landscape){header{font-size:12px}nav button{height:4.7em;padding:0}h1{margin:0 auto;font-size:6.4vh}#comb{--w:10vh;margin:0 auto 3vh}#answers button{height:20vh;width:23vh;font-size:clamp(12px,2.9vh,16px)}#hint{min-height:1.5em}section{padding:0}#words{margin:0}}
+@media(prefers-reduced-motion:reduce){.cell.active:before{animation:none}}
+</style>
+<header><select id="level" aria-label="Niveau"><option>1 · Genre</option><option>2 · Nombre</option><option>3 · Genre et nombre</option><option>4 · Avec adjectifs</option></select><nav><a style="color:inherit;align-self:center" href="/">Accueil</a><button id="restart" title="Recommencer la partie">Rejouer</button><button id="sound">Son activé</button><button id="screen">Plein
+écran</button></nav></header>
+<h1>La cité secrète des abeilles</h1>
+<div id="comb" aria-hidden="true"></div><div class="bee" id="worker"></div>
+<main><section><div id="status"></div><div id="words"></div><div id="hint" aria-live="polite"></div></section><div id="answers"></div><div style="margin-top:1vh;font-size:.8em"><button id="listen">▶ Écouter</button> <button id="clue">Un indice</button></div><footer id="score"></footer></main>
+<dialog id="end"><div class="bee" id="queen"></div><h2>La reine est arrivée !</h2><p id="result"></p><button id="again">Rejouer</button> <button class="gold" id="next">Niveau suivant</button></dialog>
+<audio id="amb" loop src="/jeux/hexaflash-ce1/buzz.mp3"></audio>
 <script>
 const $=id=>document.getElementById(id)
 const nouns=['chat lapin loup livre chien vélo robot sac bol train lit mur lion pot rat bateau/bateaux','balle robe lune poule table jupe tulipe pomme fille moto mouche rose dame tortue tasse vache'].map(s=>s.split(' '))
 const labels={m:'Masculin',f:'Féminin',s:'Singulier',p:'Pluriel',ms:'Masculin singulier',mp:'Masculin pluriel',fs:'Féminin singulier',fp:'Féminin pluriel'}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let items,idx,score,done,level,enabled=true,ac,records=[],busy=false
-try{records=JSON.parse(localStorage.hexRecords||'[]')}catch{}
-function start(){
- if(busy)return
- level=$('level').selectedIndex;score=done=idx=0;items=[]
+let level,deck,i,points,tried,busy,timer,sound=true,flight
+function shuffle(a){for(let j=a.length-1;j;j--){let n=Math.floor(Math.random()*(j+1));[a[j],a[n]]=[a[n],a[j]]}return a}
+function deal(l){
+ let a=[]
  nouns.forEach((list,g)=>shuffle([...list]).slice(0,6).forEach((pair,j)=>{
- let [s,p=s+'s']=pair.split('/'),pl=j>2,base=shuffle(['petit','joli','grand'])[0]+(g?'e':''),adj=level===3?base+' ':'',a=(g?'une ':'un ')+adj+s,b=level===3?'les '+base+'s '+p:'des '+p
- let k=(g?'f':'m')+(pl?'p':'s')
- items.push({a,b,k,w:pl?b:a,key:level<2?k[level]:k})
+ let [s,p=s+'s']=pair.split('/'),pl=j>=3,det=g?'une':'un',adj=l===3?(shuffle(['petit','grand','joli'])[0]+(g?'e':''))+(pl?'s':'')+' ':'',k=(g?'f':'m')+(pl?'p':'s')
+ a.push({key:l<2?k[l]:k,k,s,det,d:pl?(l===3?'les':'des'):det,adj,n:pl?p:s})
  }))
- shuffle(items);$('answers').replaceChildren()
+ return shuffle(a)
+}
+$('listen').onclick=()=>{if(busy)return;if(!window.speechSynthesis){$('hint').textContent='La voix est indisponible sur cet appareil.';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('words').textContent);u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}
+$('clue').onclick=()=>{if(busy)return;let x=deck[i];$('hint').textContent=level===1?'Un ou une pour un seul. Des pour plusieurs.':'Au singulier, on dit « '+x.det+' '+x.s+' ».'+(level>1?' Regarde aussi le premier mot pour trouver le nombre.':'')}
+function audio(){if(sound){$('amb').volume=.34;$('amb').play().catch(()=>{})}else $('amb').pause()}
+function start(){
+ clearTimeout(timer);flight?.cancel();$('end').close();level=$('level').selectedIndex;deck=deal(level);i=points=0
+ $('comb').innerHTML=deck.map((_,j)=>'<div class="cell"><span>'+(j+1)+'</span></div>').join('')
+ $('answers').replaceChildren()
  for(let k of [['m','f'],['s','p'],['ms','mp','fs','fp'],['ms','mp','fs','fp']][level]){
- let el=document.createElement('button');el.textContent=labels[k];el.onclick=()=>answer(k);$('answers').append(el)}
- render(); flyover()
+ let b=document.createElement('button');b.textContent=labels[k].replace(' ','\n');b.onclick=()=>answer(k,b);$('answers').append(b)}
+ render()
 }
-const outer=[[0,-2],[1,-1.5],[2,-1],[2,0],[2,1],[1,1.5],[0,2],[-1,1.5],[-2,1],[-2,0],[-2,-1],[-1,-1.5]]
-function place(el,[x,y]){el.style.setProperty('--x',50+x*18.75+'%');el.style.setProperty('--y',50+y*20+'%')}
-
-
-const sounds=['https://bleja972-github-io.pages.dev/medias-jeux/c9fda204a863cf6d880cdee317b5874854af5a35.mp3','https://bleja972-github-io.pages.dev/medias-jeux/1ababc6a3a17df289e177d2d290e6b49545435d7.mp3','https://bleja972-github-io.pages.dev/medias-jeux/047fc236be006d63320e690e73fcc7d73d332223.mp3','https://bleja972-github-io.pages.dev/medias-jeux/bb70c1470e67e7e1447176f0f1db038747e86239.mp3','https://bleja972-github-io.pages.dev/medias-jeux/208e547be098aa7f0a154e3f747425cfceb15810.mp3'].map((src,i)=>{let a=new Audio(src);a.volume=[.12,.52,.28,.44,.47][i];a.loop=!i;return a})
-function play(i){if(!enabled)return;let a=sounds[i];if(i)a.currentTime=0;a.play().catch(()=>{})}
-function mute(){sounds.forEach(a=>a.pause());window.speechSynthesis?.cancel()}
-document.addEventListener('click',()=>{if(!document.hidden)play(0)})
-document.onvisibilitychange=()=>document.hidden?mute():play(0)
-$('son').onclick=()=>{enabled=!enabled;mute();$('son').textContent=enabled?'Son activé':'Son coupé'}
-function speak(s){if(!enabled||!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.88;u.onerror=()=>{if(!busy&&s===items[idx].w)$('hint').textContent='Voix française indisponible sur cet appareil.'};speechSynthesis.speak(u)}
-$('listen').onclick=()=>{if(!enabled){enabled=true;$('son').textContent='Son activé'}speak(items[idx].w)}
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='Utilise le plein écran du navigateur.'}}
-document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Réduire':'Plein écran'
-const islands=[['Guadeloupe',-61.57,16.22],['Dominique',-61.36,15.42],['Martinique',-61.02,14.65],['Sainte-Lucie',-60.97,13.91]]
-for(let [n,x,y] of islands){let b=document.createElement('b');b.style.left=(x+64.2)/6.4*100+'%';b.style.top=(18.5-y)/6*100+'%';b.textContent=n;$('labels').append(b)}
-$('tag').onclick=()=>$('tag').textContent=$('view').classList.toggle('hide')?'Afficher les noms':'Masquer les noms'
-let frameId;
-function alignNames(){
- const a=$('ocean').getBoundingClientRect(),v=$('view').getBoundingClientRect();
- Array.from($('labels').children).forEach((el,i)=>{
- const [n,x,y]=islands[i],px=a.left-v.left+(x+64.2)/6.4*a.width,py=a.top-v.top+(18.5-y)/6*a.height;
- const gap=Math.min(Math.round(a.width*.115),Math.floor(v.width-px-el.offsetWidth-5));el.style.setProperty("--line",Math.max(0,gap-Math.round(a.width*[.061,.026,.034,.023][i]))+"px");el.style.left=Math.round(px+gap)+'px';el.style.top=Math.round(py-el.offsetHeight/2)+'px';
- })
-}
-function flyover(){
- $('ocean').style.transform='translateY('+(3-done*.55)+'%) scale(1.04)';
- cancelAnimationFrame(frameId);let end=performance.now()+3150;
- function step(){alignNames();if(performance.now()<end)frameId=requestAnimationFrame(step)}
- step()
-}
-new ResizeObserver(alignNames).observe($('view'))
-$('tag').addEventListener('click',()=>requestAnimationFrame(alignNames))
-const systems=['Énergie','Radio','Oxygène','Guidage','Propulsion','Décollage']
 function render(){
- $('grid').replaceChildren();items.forEach((x,i)=>{let b=document.createElement('button');b.className='hex '+(x.ok?'ok':i===idx?'pick':'');b.disabled=!!x.ok;b.innerHTML='<span>'+(x.ok?'✓':i+1)+'</span>';b.title=x.w;b.setAttribute('aria-label','Cellule '+(i+1)+' : '+x.w);b.onclick=()=>{idx=i;render();play(2)};$('grid').append(b)})
- $('num').textContent='CELLULE '+(idx+1)+' / 12';$('count').textContent=done+' / 12 réussies'
- $('word').textContent=items[idx].w;$('ask').textContent=['Masculin ou féminin ?','Singulier ou pluriel ?','Choisis le genre et le nombre.','Choisis le genre et le nombre.'][level]
- $('modules').innerHTML=systems.map((s,i)=>'<i title="'+s+'" class="'+(done>=2*i+2?'on':'')+'"></i>').join('')
- $('station').textContent=done===12?'Station prête':systems[Math.floor(done/2)]+' • '+done%2+' / 2'
- $('hint').textContent=done?'':'Lis le groupe de mots puis touche la bonne réponse.'
+ busy=tried=false
+ let x=deck[i];$('comb').children[i].classList.add('active')
+ $('status').textContent='Défi '+(i+1)+' / 12'
+ $('words').textContent=x.d+' '+x.adj+x.n
+ $('hint').textContent=['Le nom est-il masculin ou féminin ?','Le groupe nominal est-il au singulier ou au pluriel ?','Choisis le genre et le nombre du groupe nominal.','Choisis le genre et le nombre. Aide-toi des trois mots.'][level]
+ update()
 }
-function clue(number){let x=items[idx];$('word').innerHTML=x.w.replace(/^\S+/,'<mark>$&</mark>');$('hint').textContent=number?'Regarde le premier mot. Un seul ou plusieurs ?':'Au singulier, on dit « '+x.a+' ». Regarde le premier mot.';play(2);$('bot').animate([{transform:'rotate(0)'},{transform:'translateX(15%) rotate(13deg)'},{transform:'rotate(0)'}],1200)}
-$('help').onclick=()=>clue(level===1||(level>1&&!$('word').querySelector('mark')))
-function answer(k){
- if(busy||done===12)return;let x=items[idx];window.speechSynthesis?.cancel()
- if(k!==x.key){x.tried=true;clue(level===1||level>1&&k[1]!==x.k[1]);return}
- x.ok=true;done++;if(!x.tried)score++;play(1);flyover()
- if(done<12){do{idx=(idx+1)%12}while(items[idx].ok)}
- render();$('hint').textContent='Bravo ! « '+x.w+' » → '+labels[x.key].toLowerCase()+'.'
- if(!(done%2)){play(3);$('station').textContent=systems[done/2-1]+' • Module activé';$('modules').children[done/2-1].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],850);$('bot').children[1].animate([{transform:'rotate(0deg)'},{transform:'rotate(-104deg)'},{transform:'rotate(-76deg)'},{transform:'rotate(-104deg)'},{transform:'rotate(0deg)'}],1600)}
- if(done===12){busy=true;records.push({level,score});records.sort((a,b)=>b.score-a.score);try{localStorage.hexRecords=JSON.stringify(records)}catch{};launch()}
+function update(){$('score').textContent='Alvéoles remplies : '+i+' / 12   ·   Du premier coup : '+points}
+function answer(k,b){
+ if(busy)return
+ audio()
+ let x=deck[i],cell=$('comb').children[i]
+ if(k!==x.key){
+ tried=true
+ let genre=level===0||level>1&&k[0]!==x.k[0]
+ let suffix=x.n.startsWith(x.s)?x.n.slice(x.s.length):''
+ let noun=suffix?x.s+'<mark>'+suffix+'</mark>':x.n===x.s?x.n:'<mark>'+x.n+'</mark>'
+ $('words').innerHTML='<mark>'+x.d+'</mark> '+x.adj.replace(/s $/,'<mark>s</mark> ')+noun
+ $('hint').textContent=genre?'Au singulier, on dit « '+x.det+' '+x.s+' ». Quel est le genre du nom ?':'Regarde « '+x.d+' ». S’agit-il d’un seul élément ou de plusieurs ?'
+ return}
+ busy=true;if(!tried)points++
+ cell.className='cell full';cell.firstChild.textContent='✓'
+ $('hint').textContent='Bravo ! '+labels[x.k].toLowerCase()+'.'
+ i++;update()
+ let w=$('worker'),r=w.getBoundingClientRect()
+ function to(el){let a=el.getBoundingClientRect();return 'translate('+(a.left+a.width/2-r.left-r.width/2)+'px,'+(a.top+a.height/2-r.top-r.height/2)+'px) scale(.65)'}
+ if(w.animate)flight=w.animate([{transform:'none'},{transform:to(b),offset:.35},{transform:to(cell),offset:.74},{transform:'none'}],{duration:1250,easing:'ease-in-out'})
+ timer=setTimeout(()=>{if(i<12)return render()
+ let best=points
+ try{let key='abeillesCP-'+level;best=Math.max(points,Number(localStorage.getItem(key))||0);localStorage.setItem(key,best)}catch{}
+ $('result').textContent='Les 12 alvéoles sont pleines de miel ! Du premier coup : '+points+'/12. Record : '+best+'/12.'
+ $('next').textContent=level===3?'Retour au niveau 1':'Niveau suivant'
+ $('end').showModal()
+ },1350)
 }
-function popup(t,m,replay=false){$('title').textContent=t;$('msg').innerHTML=m;$('restart').hidden=!replay;$('close').hidden=done===12;$('modal').showModal()}
-$('modal').oncancel=e=>{if(done===12)e.preventDefault()}
-$('close').onclick=()=>$('modal').close()
-$('restart').onclick=()=>{$('modal').close();start()}
-$('again').onclick=()=>done?popup('Recommencer ?','<p>Tu vas commencer une nouvelle série.</p>',true):start()
-$('level').onchange=start
-$('scores').onclick=()=>popup('Mes cinq meilleurs scores',records.filter(x=>x.level===level).slice(0,5).map((x,i)=>'<p>'+ (i+1)+' · '+Number(x.score)+' / 12</p>').join('')||'<p>Termine une mission pour enregistrer ton score.</p>')
-const ship=new Image(),earth=new Image();ship.src='https://bleja972-github-io.pages.dev/medias-jeux/b9799d74721113dcef43324db2fb46610664eae3.webp';earth.src='https://bleja972-github-io.pages.dev/medias-jeux/a53c5cb4ea7e066fbdad1be344e07a195457ddd6.jpg'
-let raf
-function end(){if(!busy)return;cancelAnimationFrame(raf);busy=false;window.speechSynthesis?.cancel();sounds.slice(1).forEach(a=>a.pause());$('film').hidden=true;popup('Mission accomplie !','<p>12 cellules chargées · 6 modules activés</p><h2>'+score+' / 12</h2><p>Réponses justes du premier coup</p>',true)}
-$('skip').onclick=end
-function launch(){
- $('film').hidden=false;let cv=$('cv'),c=cv.getContext('2d'),h=cv.height=1080,w=cv.width=Math.min(3000,Math.round(h*innerWidth/innerHeight)),X=w/2,T=performance.now(),phase=-1
- let cloud=document.createElement("canvas");cloud.width=cloud.height=128;let cc=cloud.getContext("2d"),cg=cc.createRadialGradient(64,64,0,64,64,64);cg.addColorStop(0,"#e3d9cb");cg.addColorStop(1,"#8997a500");cc.fillStyle=cg;cc.fillRect(0,0,128,128);let stars=Array.from({length:360},()=>[Math.random()*w,Math.random()*h,Math.random()*2.2]),smoke=[]
- function draw(now){
- let t=(now-T)/1000,u=Math.max(0,t-3),v=Math.min(1,Math.max(0,(t-8)/4)),q=v*v*(3-2*v)
- if(t>14){end();return}
- let p=t<3?Math.floor(t):t<7?3:t<9?4:t<12?5:6
- if(p!==phase){phase=p;$('call').textContent=['3','2','1','Décollage !','En orbite','Approche de la station','Arrimage réussi !'][p];if(p<3){play(1);speak(String(3-p))}if(p===3){play(4);speak('Décollage !')}if(p===4)speak('Ici le centre de contrôle. Approche autorisée.');if(p===5)play(2);if(p===6){play(3);speak('Arrimage réussi. Bravo !')}}
- c.fillStyle='#02060e';c.fillRect(0,0,w,h)
- for(let [x,y,r] of stars){c.fillStyle='rgba(220,241,255,'+r/2.5+')';c.fillRect(x,(y+Math.min(u,5)**2*50)%h,r,r+Math.max(0,1-Math.abs(u-3)/2)*27)}
- let horizon=795+Math.min(1,u/4)*135
- c.save();c.beginPath();c.arc(X,horizon+2*w,2*w,0,7);c.shadowColor='#69dfff';c.shadowBlur=42;c.strokeStyle='#a1efff';c.lineWidth=7;c.stroke();c.clip();c.shadowBlur=0;c.drawImage(earth,0,horizon-550,w,1100);c.restore()
- if(t>7){let sw=Math.min(w*.92,1180)*(.23+.77*q),sh=sw*.77;c.globalAlpha=Math.min(1,t-7);c.drawImage(ship,626,0,1148,887,X-sw/2,360-sh/2,sw,sh);c.globalAlpha=1}
- let H=640-320*Math.min(1,u*u/25)-155*q,Y=850-245*Math.min(1,u*u/25)-80*q,rx=X+(u>0&&u<4?Math.random()*6-3:0)
- if(u>0&&u<5.6){let power=Math.min(1,(5.6-u)*2),len=H*(.49+Math.random()*.19)*power
- let g=c.createLinearGradient(0,Y,0,Y+len);g.addColorStop(0,'white');g.addColorStop(.28,'#ffec88');g.addColorStop(.7,'#ff7514');g.addColorStop(1,'#ff3e0000');c.fillStyle=g;c.shadowColor='orange';c.shadowBlur=48;c.beginPath();c.moveTo(rx-H*.054,Y-8);c.quadraticCurveTo(rx-H*.12,Y+len*.35,rx,Y+len);c.quadraticCurveTo(rx+H*.12,Y+len*.35,rx+H*.054,Y-8);c.fill();c.shadowBlur=0
- for(let j=0;j<3;j++)smoke.push([rx,Y+len*.54,Math.random()*2-1,t,Math.random()*70])}
- for(let [a,b,d,f,r] of smoke){let age=t-f,R=r+age*165,x=a+d*age*580,y=b+age*290;c.globalAlpha=Math.max(0,.39-age*.30);c.drawImage(cloud,x-R,y-R,2*R,2*R)}c.globalAlpha=1;smoke=smoke.filter(s=>t-s[3]<1.3)
- c.drawImage(ship,175,0,375,887,rx-H*.211,Y-H,H*.423,H)
- raf=requestAnimationFrame(draw)}
- raf=requestAnimationFrame(draw)
-}
+$('level').onchange=$('restart').onclick=$('again').onclick=()=>{audio();start()}
+$('next').onclick=()=>{$('level').selectedIndex=(level+1)%4;start()}
+$('end').oncancel=e=>e.preventDefault()
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Son activé':'Son coupé';audio()}
+$('screen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('screen').textContent=document.fullscreenElement?'Quitter':'Plein écran'
+if(!document.documentElement.requestFullscreen)$('screen').hidden=true
 start()
-</script><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script></html>
+</script></html>
+
