@@ -19,8 +19,18 @@ on:
       - 'en/skills/**'
       - 'es/skills/**'
       - 'zh/skills/**'
+      - 'generateurs/**'
+      - 'en/generators/**'
+      - 'es/generators/**'
+      - 'zh/generators/**'
+      - 'ressources-a-imprimer/**'
+      - 'en/printables/**'
+      - 'es/printables/**'
+      - 'zh/printables/**'
       - 'scripts/maillage_interne.py'
       - 'scripts/test_maillage_interne.py'
+      - 'scripts/maillage_ressources.py'
+      - 'scripts/test_maillage_ressources.py'
       - '.github/workflows/maillage-interne.yml'
 permissions:
   contents: write
@@ -31,12 +41,12 @@ concurrency:
 jobs:
   links:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
       - name: Tester, recalculer et publier le maillage
         id: publish
         shell: bash
@@ -45,21 +55,33 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
-            git fetch --depth=1 origin main
+            git fetch origin main
             git reset --hard origin/main
+            before=$(git rev-parse HEAD)
             python3 scripts/test_maillage_interne.py
+            python3 scripts/test_maillage_ressources.py
             python3 scripts/maillage_interne.py
+            python3 scripts/maillage_ressources.py
             python3 scripts/maillage_interne.py --check
-            git add -u -- fiches en/fiches es/fiches zh/fiches
+            python3 scripts/maillage_ressources.py --check
+            git add -u -- fiches en/fiches es/fiches zh/fiches generateurs en/generators es/generators zh/generators ressources-a-imprimer en/printables es/printables zh/printables
             if git diff --cached --quiet; then
               echo "Maillage déjà synchronisé."
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             git diff --cached --shortstat
-            git commit -m "SEO: actualiser les liens internes des fiches (4 langues)"
+            git commit -m "SEO: actualiser les liens internes entre jeux, générateurs et PDF (4 langues)"
+            # Use real Git modification dates for all regenerated pages.
+            python3 scripts/update_sitemaps.py
+            git add sitemap.xml sitemap-pages.xml sitemap-pdf.xml sitemap-images.xml sitemap-zh.xml
+            if ! git diff --cached --quiet; then
+              git commit -m "SEO: synchroniser les sitemaps après le maillage"
+            fi
             if git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "before=$before" >> "$GITHUB_OUTPUT"
+              echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Publication concurrente : nouvel essai $attempt"
@@ -72,3 +94,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Notifier Bing des URL modifiées après mise en ligne
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          BEFORE: ${{ steps.publish.outputs.before }}
+          GITHUB_SHA: ${{ steps.publish.outputs.revision }}
+        run: python3 -u scripts/indexnow.py

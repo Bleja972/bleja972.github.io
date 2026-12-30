@@ -47,6 +47,7 @@ LISTING = re.compile(
     r"(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+)"
     r"|(?:parcours|competences)/[^/]+"
     r"|(?:en|es|zh)/skills/[^/]+"
+    r"|(?:ressources-a-imprimer|(?:en|es|zh)/printables)(?:/(?:cp|ce1|ce2|cm1|cm2)(?:/[^/]+)?)?"
     r"|(?:niveau|en/level|es/nivel|zh/grade)/(?:cp|ce1|ce2|cm1|cm2)(?:/[^/]+)?"
     r")/$"
 )
