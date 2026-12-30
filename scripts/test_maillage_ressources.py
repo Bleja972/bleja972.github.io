@@ -82,6 +82,18 @@ class ResourceLinksTests(unittest.TestCase):
         self.assertNotIn(r.START,p.read_text())
         self.assertNotIn(r.START,q.read_text())
 
+    def test_translated_generator_catalogue_without_level_metadata(self):
+        self.generator("complements", levels=("CE1",))
+        for lang in ("en", "es", "zh"):
+            address, q = self.generator("complements", lang=lang, levels=())
+            route, p = self.game("translated-"+lang, lang=lang)
+            _, older = self.game("older-"+lang, lang=lang, levels=("CM2",))
+            self.run_links()
+            self.assertIn(address, p.read_text())
+            self.assertIn(route, q.read_text())
+            self.assertNotIn(address, older.read_text())
+            self.assertEqual(self.run_links(), 0)
+
     def test_unique_pdf_card_and_library_backlink(self):
         pdf=self.root/"pdf/exo.pdf";pdf.parent.mkdir()
         pdf.write_bytes(b"%PDF-1.4")

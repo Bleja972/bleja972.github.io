@@ -150,13 +150,20 @@ def generators(root, lang):
     if not f:
         return {}
     found = defaultdict(set)
+    # Translated catalogues currently omit data-levels. Reuse the explicit
+    # level metadata of the canonical French catalogue only for the identical
+    # generator slug, and only if the translated page is actually listed.
+    fr_levels = {}
+    if lang != "fr":
+        fr_levels = {a.removeprefix(GEN_ROOT["fr"]): g.levels
+                     for a, g in generators(root, "fr").items()}
     for card in Scan(f.read_bytes().decode("utf-8")).cards:
-        if not card["levels"]:
-            continue
         for href in card["links"]:
             address = m.route(href, prefix)
             if address and re.fullmatch(re.escape(prefix) + r"[^/]+/", address):
-                found[address].update(card["levels"])
+                levels = card["levels"] or fr_levels.get(address.removeprefix(prefix), ())
+                if levels:
+                    found[address].update(levels)
     result = {}
     for address, levels in sorted(found.items()):
         g = load_resource(root, address, lang, tuple(l for l in m.LEVELS if l in levels))
