@@ -77,7 +77,7 @@ async function enhanceHome() {
   const file = localise('catalogue.json', 'catalogue-en.json', 'catalogue-zh.json', 'catalogue-es.json');
   const version = document.getElementById('catalogue')?.dataset.catalogueVersion || document.querySelector('script[src*="/accueil-arcade/home.js"]')?.src.split('?v=')[1];
   const query = version ? '?' + new URLSearchParams({ v: version }) : '';
-  const response = await fetch('/assets/catalogue-v2/' + file + query, { cache: 'default' });
+  const response = await fetch('/assets/catalogue-v2/' + file + query, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Catalogue indisponible');
   const source = await response.json();
   if (!Array.isArray(source) || !source.length) throw new Error('Catalogue vide');
@@ -97,7 +97,8 @@ function activateCatalogue(source) {
     return '<a class="quiet-link related-card" target="_blank" rel="noopener" href="'+escape(g.ficheUrl+anchor)+'" aria-label="'+escape(label+' · '+g.title)+'">'+label+'</a>';
   }
   const extraLinks = '.card-extra, .card-actions a:not(.play)';
-  const catalogue = source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','mesures','codage'].includes(game.group)).map(game => {
+  const catalogueSelection = window.blejaCatalogue ? window.blejaCatalogue.select(source) : source.filter(game => language === 'fr' || game.slug === 'gauss-cinq-secrets-ce1' || game.slug === 'gauss-defis-6-10-ce1' || game.slug === 'galilee-six-eclipses' || game.slug === 'mission-demineur' || game.skill === 'memoire-visuelle' || ['numeration','mental','pose','problemes','geometrie','mesures','codage'].includes(game.group));
+  const catalogue = catalogueSelection.map(game => {
     const card = staticCards.get(game.id);
     const extras = card ? all(extraLinks, card).filter(link=>!link.classList.contains("related-card")).map(link => {
       const copy = link.cloneNode(true);
