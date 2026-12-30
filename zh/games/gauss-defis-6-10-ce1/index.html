@@ -15,7 +15,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 .tile:after{inset:13%;background:linear-gradient(140deg,#fff6,transparent 45%,#0003),var(--c);border:1px solid #fffc}
 #sound{font-size:14px;padding:8px}header b{flex:1;text-align:center}:is(#board,#answer){--u:min(9.8vh,9vw,162px)}@media(max-width:850px){:is(#board,#answer){--u:min(14vw,75px)}header{gap:4px}header b{letter-spacing:1px}}
 </style>
-<link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>:is(#board,#answer).puzzle{position:relative;min-height:0;align-items:center;text-align:center;--u:min(10vw,11vh,125px);grid-auto-rows:var(--u)}
+<link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css?cf=2912"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><style>:is(#board,#answer).puzzle{position:relative;min-height:0;align-items:center;text-align:center;--u:min(10vw,11vh,125px);grid-auto-rows:var(--u)}
 :is(#board,#answer).q1{--u:min(10vw,11vh,130px)}
 :is(#board,#answer).puzzle.q1{width:calc(4 * var(--u));height:calc(4 * var(--u));padding:0;gap:0}.chains{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 :is(#board,#answer).q1 button{width:68%;height:68%;justify-self:center;border-radius:50%;background:#28150d;border:2px solid #dcb277;padding:3%}
@@ -34,7 +34,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 .q3 .model span:after{content:'';position:absolute;inset:10% 23%;border-radius:25%;background:linear-gradient(90deg,#182830,#88a3be 22%,var(--paint) 23% 69%,#89a4bf 70%,#142430)}
 .tag{font-size:clamp(10px,1vw,17px);line-height:1.1;overflow-wrap:anywhere}
 @media(max-width:850px){:is(#board,#answer).puzzle{--u:min(16vw,85px)}:is(#board,#answer).q2{--u:min(35vw,158px)}#tray:is(.q0,.q3) button{width:15vw;height:18vw}.tag{font-size:10px}}
-</style><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ 首页</button><b>高斯与数学的五个秘密 · 6–10</b><button id="melody" onclick="toggleMusic()">♫ 音乐</button><button id="sound" onclick="toggleSound()" aria-pressed="true">声音 ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="全屏">⛶</button></header>
+</style><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ 首页</button><b>高斯与数学的五个秘密 · 6–10</b><button id="melody" onclick="toggleMusic()">♫ 音乐</button><button id="sound" onclick="toggleSound()" aria-pressed="true">声音 ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="全屏">⛶</button></header>
 <div id="intro"><div><small>哥廷根  ✦  1830 · 6–10年</small><strong>高斯</strong><h2>与数学的五个秘密</h2><p>高斯在保险箱里藏了第二页手稿。解开五道新谜题，打开五把锁，找回手稿吧！</p><button class="gold" id="start" onclick="begin()">开始冒险 →</button></div></div>
 <dialog id="sol"><h2>一种解法</h2><div id="answer" inert></div><p id="explain"></p><button class="gold" onclick="$('#sol').close()">返回我的游戏</button></dialog>
 <dialog id="end"><small>五把锁都已打开</small><h2>高斯的手稿</h2><div id="vault"><div id="letter" style="visibility:hidden">把1到20相加，先把1和20配对，再把2和19配对……每对和是21，十对共210！<br><br>小小数学家，你真棒！</div><div id="door"><span><b>G</b></span></div></div><button id="open" class="gold" onclick="unlock()">转动钥匙</button> <button onclick="$('#end').close()">返回</button></dialog>
@@ -43,7 +43,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 <footer>第6至10题改编自里昂数学教育研究所《50 défis mathématiques》</footer><div id="win"></div>
 <script>
 let enabled=true, ctx, sounds=[], playing=[]
-const waves=Array.from({length:5},(_,i)=>fetch('/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
+const waves=Array.from({length:5},(_,i)=>fetch('https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
 function activate(){
  if(!window.AudioContext)return
  if(!ctx){ctx=new AudioContext();sounds=waves.map(async p=>{let b=await p;return b?ctx.decodeAudioData(b):null})}
@@ -115,7 +115,7 @@ function verify(){
  $('#win').innerHTML=Array.from({length:34},()=>'<span style="left:'+Math.random()*98+'%;animation-delay:'+Math.random()*.4+'s">✦</span>').join('');setTimeout(()=>$('#win').innerHTML='',2300)
 }
 let musicOn=true,started=false
-function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
+function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
 function sync(){let audio=$('#music');audio.volume=.14;if(enabled&&musicOn&&started&&!document.hidden)audio.play().catch(()=>{});else audio.pause();$('#melody').textContent=musicOn?'♫ 音乐 ✓':'♫ 音乐关'}
 document.addEventListener('visibilitychange',sync)
 function toggleMusic(){musicOn=!musicOn;sync()}

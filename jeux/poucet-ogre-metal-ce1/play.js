@@ -18,7 +18,7 @@ function fmt(){let s=state?.seconds||0;return String(Math.floor(s/60)).padStart(
 function tick(){if(mode==='intro'||mode==='end'||pop.open||document.hidden||document.body.classList.contains('hiddenview'))return;state.seconds++;$('time').textContent='Ⅱ  '+fmt();if(state.seconds%5===0)save()}
 setInterval(tick,1000);onpagehide=()=>{if(state)save()}
 const buttons=(s,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+s+'</button>'
-function bg(i){document.body.dataset.scene=i;$('world').style.backgroundImage='url(scene'+i+'.webp?v=conte1750)';if(i<6){let pic=new Image;pic.src='scene'+(i+1)+'.webp?v=conte1750'}}
+function bg(i){document.body.dataset.scene=i;$('world').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/poucet-ogre-metal-ce1/scene'+i+'.webp?v=conte1750)';if(i<6){let pic=new Image;pic.src='https://bleja972-github-io.pages.dev/jeux/poucet-ogre-metal-ce1/scene'+(i+1)+'.webp?v=conte1750'}}
 function gems(){return '<div class="row">'+Array.from({length:5},(_,i)=>'<span class="pebble '+(state.pebbles[i]?'':'empty')+'">'+(state.pebbles[i]||'·')+'</span>').join('')+'</div>'}
 function start(newGame){if(newGame)state=fresh();qs=puzzles();save();render()}
 function home(){mode='intro';bg(0);$('time').hidden=$('book').hidden=true
@@ -155,8 +155,8 @@ function trail(){
  drawTrail()
 }
 function drawTrail(){
- $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
- $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
+ $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
+ $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
  $('feedback').textContent=''
 }
 function take(j){let k=pieces.indexOf(j);if(k>=0)pieces[k]=-1;active=j;drawTrail()}

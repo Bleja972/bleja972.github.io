@@ -34,7 +34,7 @@ function sound(long=false){
 function stop(){window.speechSynthesis?.cancel()}
 function read(){stop();voice=true;if(!window.speechSynthesis)return popup('Lecture','La voix française est indisponible sur cet appareil.')
  let u=new SpeechSynthesisUtterance($('story').innerText);u.lang='fr-FR';u.rate=.88;speechSynthesis.speak(u)}
-function scene(file){$('bg').style.backgroundImage='url('+file+'.webp)';$('bg').style.animation=file==='manor'?'flash 9s infinite':'';$('rain').innerHTML=file==='manor'?Array.from({length:94},()=>'<i style="left:'+Math.random()*100+'%;animation-delay:-'+Math.random()+'s"></i>').join(''):''}
+function scene(file){$('bg').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/les-cinq-eclats-du-temps-ce1/'+file+'.webp)';$('bg').style.animation=file==='manor'?'flash 9s infinite':'';$('rain').innerHTML=file==='manor'?Array.from({length:94},()=>'<i style="left:'+Math.random()*100+'%;animation-delay:-'+Math.random()+'s"></i>').join(''):''}
 function btn(label,action,gold=false){return '<button '+(gold?'class=gold ':'')+'onclick="'+action+'">'+label+'</button>'}
 function popup(t,body,buttons=btn('Retour','closeBox()')){modal.innerHTML='<h2>'+t+'</h2>'+body+'<p class=row>'+buttons+'</p>';if(!modal.open)modal.showModal()}
 function closeBox(){modal.close()}

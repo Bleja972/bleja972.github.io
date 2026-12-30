@@ -1,7 +1,7 @@
 *{box-sizing:border-box}.hidden,[hidden]{display:none!important}
 :root{font-family:system-ui,sans-serif;font-weight:650;color:#fff8df;background:#172818}
 body,h1,h2,p{margin:0}body{min-height:100vh;min-height:100dvh;isolation:isolate}body:fullscreen{overflow:auto}
-#valley,#valley:after,#life{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}#valley{z-index:-1;background:linear-gradient(180deg,transparent 39%,#100e06b3 85%),url(vallee.webp) center top/100% 100%}
+#valley,#valley:after,#life{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}#valley{z-index:-1;background:linear-gradient(180deg,transparent 39%,#100e06b3 85%),url(https://bleja972-github-io.pages.dev/jeux/droite-numerique-t-rex-ce1/vallee.webp) center top/100% 100%}
 #valley:after{content:'';background:linear-gradient(180deg,#100c0633,transparent 30%,transparent 54%,#15140365)}
 header,nav,.bar,.actions,.response-row,.response-form{display:flex;align-items:center;justify-content:center;gap:12px}
 header{padding:1.55vh 2vw;justify-content:space-between;font-size:clamp(13px,1vw,18px)}
@@ -14,7 +14,7 @@ h1{font-size:min(6vw,9vh);margin:1vh auto 0}
 .select h2{font-size:clamp(20px,3.8vh,44px);color:white;margin-bottom:.6vh}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.6vh 1vw}
 .level{padding:0 9%;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12em;height:min(12vw,16vh);background:none;border:none;box-shadow:none;font-size:min(1.28vw,2.1vh);font-weight:900;color:#231408;text-shadow:0 1px 2px #ffda92;line-height:1.05}
-.level:before{content:'';position:absolute;inset:0;background:url(bois.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 6px 3px #100800a8)}
+.level:before{content:'';position:absolute;inset:0;background:url(https://bleja972-github-io.pages.dev/jeux/droite-numerique-t-rex-ce1/bois.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 6px 3px #100800a8)}
 .level:nth-child(even):before{transform:scaleX(-1)}.level:nth-child(3n):before{transform:scaleY(-1)}
 .level b{font-size:1.48em;font-weight:1000}.level span{font-size:.92em;letter-spacing:.08em;text-transform:uppercase}.level small{font-size:.92em;font-weight:800}
 #game{position:absolute;top:48vh;top:48dvh;left:50%;transform:translateX(-50%);width:min(93vw,1120px,135vh);padding:1.5vh 2vw 1.8vh;border:3px solid #987037;border-radius:20px;background:linear-gradient(135deg,#fff7dcf7,#ffedc5f7);box-shadow:0 4px 0 #462612,0 10px 24px #12090080;color:#193e32}
@@ -38,7 +38,7 @@ header,nav{gap:5px;font-size:clamp(10px,2.5vw,16px)}header button,header a{paddi
 @media(max-width:500px){#game{top:44dvh}.axis{margin:2.6vh 0}#game .bar{font-size:11px}.level b{font-size:1.34em}}
 
 #game,#result{
- background:radial-gradient(ellipse at center,#001009ed 2%,#001008ad 55%,#00140840),linear-gradient(#00160950,#00160944),url('fougeres.webp') center/cover;
+ background:radial-gradient(ellipse at center,#001009ed 2%,#001008ad 55%,#00140840),linear-gradient(#00160950,#00160944),url('https://bleja972-github-io.pages.dev/jeux/droite-numerique-t-rex-ce1/fougeres.webp') center/cover;
  color:#f6fff1;border:2px solid #67986a;box-shadow:0 6px 22px #000b,inset 0 0 20px #0008;text-shadow:0 2px 4px #000,0 0 6px #000
 }
 .axis svg{overflow:visible}
@@ -57,7 +57,7 @@ header,nav{gap:5px;font-size:clamp(10px,2.5vw,16px)}header button,header a{paddi
 #game{padding-block:1vh}
 #game .axis svg{max-height:17dvh}
 #pad{position:absolute;top:calc(100% + 1.4dvh);left:0;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,.6vw,10px);padding-bottom:6px}
-#pad button{background:linear-gradient(#00160415,#0217094f),url('fougeres.webp') var(--pos)/440% auto;border:1px solid #98cd70;box-shadow:inset 0 1px 4px #b4ff9970,0 3px 0 #27411e,0 5px 8px #000b;padding:0;min-width:0;height:clamp(42px,7dvh,78px);font-size:clamp(22px,3.8dvh,40px);font-weight:850;text-shadow:0 2px 3px black,0 0 6px black;color:#fffddc}
+#pad button{background:linear-gradient(#00160415,#0217094f),url('https://bleja972-github-io.pages.dev/jeux/droite-numerique-t-rex-ce1/fougeres.webp') var(--pos)/440% auto;border:1px solid #98cd70;box-shadow:inset 0 1px 4px #b4ff9970,0 3px 0 #27411e,0 5px 8px #000b;padding:0;min-width:0;height:clamp(42px,7dvh,78px);font-size:clamp(22px,3.8dvh,40px);font-weight:850;text-shadow:0 2px 3px black,0 0 6px black;color:#fffddc}
 #pad button:nth-last-child(-n+2){border-color:#ffbe69;color:#ffda8b}
 #pad button:active{translate:0 2px;filter:brightness(1.7)}
 #game:has(.correct) #pad{display:none}

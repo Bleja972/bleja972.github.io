@@ -38,7 +38,7 @@ main{flex-direction:column;padding:1.5vh 0;min-height:auto;gap:2vh}aside{flex-di
 </style>
 <div id="vista"></div><div id="motes"></div>
 <header><h1>Le château des verbes enchantés</h1><nav><select id="level" aria-label="Niveau"><option>1 · Dans l’ordre</option><option>2 · Pronoms mélangés</option><option>3 · Trois verbes</option><option>4 · Phrases à compléter</option><option>5 · Écriture libre</option><option>6 · Défi chrono</option></select><button id="restart" title="Recommencer">↻</button><button id="help" title="Règles">?</button><button id="sound" title="Son">🔊</button><button id="full" title="Plein écran">⛶</button></nav></header>
-<main><aside><button id="dragon" aria-label="Réveiller le dragon"><img alt="" src="dragon.webp"></button><div id="room"></div></aside>
+<main><aside><button id="dragon" aria-label="Réveiller le dragon"><img alt="" src="https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/dragon.webp"></button><div id="room"></div></aside>
 <section><div class="row stats"><span id="counter"></span><span id="timer"></span><span id="score"></span></div>
 <div><small>Présent de l’indicatif</small><h2 id="verb"></h2></div>
 <div id="sentence"><span id="prefix"></span><span id="blank">…</span><input id="entry" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" maxlength="12" placeholder="…" aria-label="Verbe conjugué"><span id="suffix"></span></div>
@@ -52,7 +52,7 @@ const stories=[
 ['Je|dans la tour.','Tu|près du miroir.','Elle|sur le trône.','Nous|dans le château.','Vous|en sécurité.','Ils|devant la porte.'],
 ['J’|une clé en or.','Tu|un bouclier.','On|un coffre secret.','Nous|une carte.','Vous|trois rubis.','Elles|des couronnes.'],
 ['Je|au château.','Tu|vers la forêt.','Il|dans la tour.','Nous|au marché.','Vous|sur le pont.','Elles|à la rivière.']]
-const pics=['0.webp','1.webp','2.webp'].map(x=>{let img=new Image;img.src=x;return img}),fx=['0.mp3','1.mp3','2.mp3','3.mp3'].map(x=>new Audio(x))
+const pics=['https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/0.webp','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/1.webp','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/2.webp'].map(x=>{let img=new Image;img.src=x;return img}),fx=['https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/0.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/1.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/2.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-etre-avoir-aller/3.mp3'].map(x=>new Audio(x))
 let enabled=true,active=false,lev=1,selected=0,deck,index,q,first,errors,miss,locked,delay,clock,end,counts,finished
 fx[3].loop=true
 function sound(n){if(!enabled||!active||document.hidden)return;let a=fx[n];a.volume=[.42,.27,.39,.45][n];if(n!==3)a.currentTime=0;a.play().catch(()=>{})}

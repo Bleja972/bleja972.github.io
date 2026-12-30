@@ -10,8 +10,8 @@ footer{padding:1.5vh 1.5vw 2vh;border-top:4px ridge #e9b468;gap:.85vw}#panel{wid
 <footer><div id="panel"><div role="status" id="msg"></div><div id="steps"></div><div id="buttons"><button id="help">Indice</button><button id="go">Faire monter</button></div></div><div id="keys"></div></footer></main>
 <dialog id="end"><h2>Terminus des Alpes !</h2><p id="total"></p><button id="replay">Nouveau voyage</button></dialog>
 <script>
-const $=id=>document.getElementById(id),c=$('view').getContext('2d'),img=['b066','93d66','e6ee','f808','87d2'].map(n=>{let i=new Image;i.src=({'b066': '/jeux/train-des-dizaines-ce1/lac.webp', '93d66': '/jeux/train-des-dizaines-ce1/locomotive.webp', 'e6ee': '/jeux/train-des-dizaines-ce1/wagon.webp', 'f808': '/jeux/train-des-dizaines-ce1/voyageurs.webp', '87d2': '/jeux/train-des-dizaines-ce1/viaduc.webp'})[n];return i}),sounds=[10,2,7].map(n=>new Audio(({'10': '/jeux/train-des-dizaines-ce1/gare.mp3', '2': '/jeux/train-des-dizaines-ce1/pas.mp3', '7': '/jeux/train-des-dizaines-ce1/depart.mp3'})[n]))
-sounds.push(new Audio('/jeux/train-des-dizaines-ce1/approche.mp3'))
+const $=id=>document.getElementById(id),c=$('view').getContext('2d'),img=['b066','93d66','e6ee','f808','87d2'].map(n=>{let i=new Image;i.src=({'b066': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/lac.webp', '93d66': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/locomotive.webp', 'e6ee': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/wagon.webp', 'f808': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/voyageurs.webp', '87d2': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/viaduc.webp'})[n];return i}),sounds=[10,2,7].map(n=>new Audio(({'10': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/gare.mp3', '2': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/pas.mp3', '7': 'https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/depart.mp3'})[n]))
+sounds.push(new Audio('https://bleja972-github-io.pages.dev/jeux/train-des-dizaines-ce1/approche.mp3'))
 sounds[3].volume=.54
 let advance=0,closeup=0
 function resumeTrain(){

@@ -12,7 +12,7 @@ q('.cstart').href=url;q('.cstart').dataset.goatcounterClick='jouer-cinema-'+id;
 paper.hidden=!pdf;paper.href=pdf||'#';
 q('.ccontrols').hidden=frames.length<2;
 q('.ccontrols span').textContent='0'+(index+1)+'  ───  0'+frames.length;
-q('.cscene').className='cscene on '+art;const sc=q('.cscene');if(id==='atelier-du-menuisier-cp')sc.style.background='linear-gradient(90deg,#09070ad9,transparent),url(/jeux/atelier-du-menuisier-cp/atelier06.webp) center/cover';else if(art==='blackout')sc.style.background='linear-gradient(90deg,#09070ad9,transparent),url(/assets/catalogue-v2/captures/'+id+'-'+lang+'.webp) center/cover';else sc.style.removeProperty('background');
+q('.cscene').className='cscene on '+art;const sc=q('.cscene');if(id==='atelier-du-menuisier-cp')sc.style.background='linear-gradient(90deg,#09070ad9,transparent),url(https://bleja972-github-io.pages.dev/jeux/atelier-du-menuisier-cp/atelier06.webp) center/cover';else if(art==='blackout')sc.style.background='linear-gradient(90deg,#09070ad9,transparent),url(/assets/catalogue-v2/captures/'+id+'-'+lang+'.webp) center/cover';else sc.style.removeProperty('background');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)q('.cscene').animate([{opacity:.25},{opacity:1}],{duration:420});
 }
 function update(value){

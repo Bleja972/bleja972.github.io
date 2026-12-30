@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>伽利略与六次日食 · 一至五年级</title><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#321908 url(/jeux/galilee-six-eclipses/florence.webp) 22% center/cover fixed;color:#fff4d7;font:17px/1.35 system-ui;min-height:100svh}
+*{box-sizing:border-box}body{margin:0;background:#321908 url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/florence.webp) 22% center/cover fixed;color:#fff4d7;font:17px/1.35 system-ui;min-height:100svh}
 header,nav,.bar,footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between;padding:12px 3%;background:linear-gradient(#130b05e6,transparent)}
 button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit;background:linear-gradient(#442615,#20140d);border:1px solid #b78a54;border-radius:12px;padding:10px 14px;box-shadow:0 3px 7px #160a0455}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid white}
 .active,#check,.gold{background:linear-gradient(#fff0b0,#e4a344);color:#28180b;font-weight:700}
@@ -27,13 +27,13 @@ dialog{color:inherit;text-align:center;width:min(95vw,680px)}dialog::backdrop{ba
 @media print{body{background:white;color:black;font:13pt Arial}body>*:not(#paper){display:none!important}#paper{display:block}.page{break-after:page}.page:last-child{break-after:auto}.board{display:grid;width:156mm;gap:0;border:0;padding:0;box-shadow:none;background:white;margin:14mm auto}.quad,.cut{width:78mm;height:78mm;outline:1px dashed black;background:white;box-shadow:none}.dot{background:var(--c);print-color-adjust:exact;color:#fff;font-size:17pt}.J{color:#111}.cut{display:grid;grid-template-columns:repeat(3,26mm);grid-template-rows:repeat(3,26mm)}.keep{background:#9cdba6;print-color-adjust:exact;border:1px solid #446646;display:grid;place-items:center}.cutgrid{display:grid;grid-template-columns:78mm 78mm;gap:8mm;margin:12mm auto;width:164mm}}
 
 @media screen{
-.board{background:linear-gradient(125deg,#2c1007a8,#66311599,#220c04b8),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;padding:clamp(10px,1vw,20px);gap:7px;border:3px solid #c79147;border-radius:20px;box-shadow:0 2px 0 #f7d486,0 6px 0 #522708,0 9px 0 #251005,0 17px 20px #000b,inset 0 2px 3px #fff7,inset 0 -3px 4px #160702;isolation:isolate}
-.quad{background:#c38950 url(/jeux/galilee-six-eclipses/noyer.webp) center/100% 100%;box-shadow:0 0 0 2px #351609,inset 0 0 13px #532605a6;border-radius:5px}
+.board{background:linear-gradient(125deg,#2c1007a8,#66311599,#220c04b8),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) center/cover;padding:clamp(10px,1vw,20px);gap:7px;border:3px solid #c79147;border-radius:20px;box-shadow:0 2px 0 #f7d486,0 6px 0 #522708,0 9px 0 #251005,0 17px 20px #000b,inset 0 2px 3px #fff7,inset 0 -3px 4px #160702;isolation:isolate}
+.quad{background:#c38950 url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) center/100% 100%;box-shadow:0 0 0 2px #351609,inset 0 0 13px #532605a6;border-radius:5px}
 .quad:nth-child(even){background-position:30% 70%;background-size:120%}
 .dot{width:77%;position:relative;background:none;box-shadow:none;isolation:isolate}
 .dot:before,.dot:after{position:absolute;content:"";inset:0;border-radius:50%}
 .dot:before{inset:-6%;background:linear-gradient(140deg,#1d0d04 18%,#75401e 68%,#ffda8b);box-shadow:0 1px 2px #ffe4a8,inset 1px 2px 3px #220c05}
-.B{--ball:url(/jeux/galilee-six-eclipses/boisB.webp)}.J{--ball:url(/jeux/galilee-six-eclipses/boisJ.webp)}.R{--ball:url(/jeux/galilee-six-eclipses/boisR.webp)}.N{--ball:url(/jeux/galilee-six-eclipses/boisN.webp)}
+.B{--ball:url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/boisB.webp)}.J{--ball:url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/boisJ.webp)}.R{--ball:url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/boisR.webp)}.N{--ball:url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/boisN.webp)}
 .dot:after{background:var(--ball) center/contain no-repeat;filter:drop-shadow(2px 4px 2px #180500bc);transform:translate(-1%,-3%)}
 #target .dot:before{background:#c49647}
 .cover{background-size:100% 100%;background-repeat:no-repeat;transform:rotate(var(--angle));filter:drop-shadow(0 2px 0 #143521) drop-shadow(1px 4px 3px #180903ad);animation:none}
@@ -71,15 +71,15 @@ article{justify-self:start;margin-left:2vw;max-width:95%}
 @media(min-width:901px) and (max-height:820px){#story{font-size:15px;padding:6px 0}#story strong{display:inline}article{padding:16px}article button{font-size:15px}}
 @media(max-width:900px){header .bar{display:contents}.picker{width:100%;order:2;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px}#mission{max-width:100%;width:100%}#story{font-size:15px}main{margin-top:13vh}}
 }@media screen{
-article,section,dialog{background:linear-gradient(115deg,#1008029e,#100805bb),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#ad844d;box-shadow:inset 0 0 0 4px #261308,inset 0 0 0 5px #ad8149,inset 0 0 28px 5px #130a03c9,0 13px 32px #0009}
-article,dialog{background-position:20% 65%;background-image:linear-gradient(#130904b5,#130904ce),url(/jeux/galilee-six-eclipses/noyer.webp)}
-.board{background:linear-gradient(#6f311333,#1e0e0633),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#be9152;box-shadow:0 2px #e0b978,0 5px #532c15,0 8px #2c1309,0 14px 18px #090300b5,inset 0 0 0 3px #44200d,inset 0 0 0 4px #cfaa68,inset 0 0 13px #160903}
-.board .quad{background:linear-gradient(#a2531c24,#e9914226),url(/jeux/galilee-six-eclipses/noyer.webp) 0 0/201% 201%;box-shadow:0 0 0 2px #1e0c04,0 2px 1px 2px #c99864,inset 0 0 10px 1px #150601aa}
+article,section,dialog{background:linear-gradient(115deg,#1008029e,#100805bb),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#ad844d;box-shadow:inset 0 0 0 4px #261308,inset 0 0 0 5px #ad8149,inset 0 0 28px 5px #130a03c9,0 13px 32px #0009}
+article,dialog{background-position:20% 65%;background-image:linear-gradient(#130904b5,#130904ce),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp)}
+.board{background:linear-gradient(#6f311333,#1e0e0633),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) center/cover;border-color:#be9152;box-shadow:0 2px #e0b978,0 5px #532c15,0 8px #2c1309,0 14px 18px #090300b5,inset 0 0 0 3px #44200d,inset 0 0 0 4px #cfaa68,inset 0 0 13px #160903}
+.board .quad{background:linear-gradient(#a2531c24,#e9914226),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) 0 0/201% 201%;box-shadow:0 0 0 2px #1e0c04,0 2px 1px 2px #c99864,inset 0 0 10px 1px #150601aa}
 .board .quad:nth-child(2){background-position:100% 0}
 .board .quad:nth-child(3){background-position:0 100%}
 .board .quad:nth-child(4){background-position:100% 100%}
 .cover{filter:drop-shadow(0 1px 0 #97511f) drop-shadow(0 2px 0 #613212) drop-shadow(1px 4px 3px #100500bd)}
-.piece{background:linear-gradient(#1107029c,#0c0501ab),url(/jeux/galilee-six-eclipses/noyer.webp) center/cover;box-shadow:inset 0 3px 8px #100600,0 1px 0 #ad7a47}
+.piece{background:linear-gradient(#1107029c,#0c0501ab),url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/noyer.webp) center/cover;box-shadow:inset 0 3px 8px #100600,0 1px 0 #ad7a47}
 .piece:after{background:#dcb677;color:#321807}
 .board .selected{outline-color:#ffdc91}
 .dot:before{background:linear-gradient(145deg,#170803 24%,#542b16 58%,#b07a44);box-shadow:0 1px 1px #c48b51,inset 1px 2px 4px #0e0502}
@@ -120,10 +120,10 @@ function switchSet(j,idx){
 function again(){states=packs[pack].states=targets.map(fresh);go(0)}
 function fresh(){return {slots:[null,null,null,null],rot:[0,0,0,0],sel:0,won:false}}
 document.addEventListener('dragend',()=>drag=null);let k=0,s=states[0],muted=false,drag=null,valid=false
-function fx(i){if(!muted){let a=new Audio('/jeux/galilee-six-eclipses/f'+i+'.wav');a.volume=.55;a.play().catch(()=>{})}}
+function fx(i){if(!muted){let a=new Audio('https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/f'+i+'.wav');a.volume=.55;a.play().catch(()=>{})}}
 function sound(){muted=!muted;$('#sound').textContent=muted?'静音':'声音 ✓';fx(2)}
 function openings(id,r){let h=holes[id];for(let j=0;j<r;j++)h=h.map(x=>3*(x%3)+2-Math.floor(x/3));return h}
-function cover(id,r){return '<div class="cover" data-cache="'+id+'" style="--angle:'+r*90+'deg;background-image:url(/jeux/galilee-six-eclipses/olivier'+id+'.webp)"></div>'}
+function cover(id,r){return '<div class="cover" data-cache="'+id+'" style="--angle:'+r*90+'deg;background-image:url(https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+id+'.webp)"></div>'}
 function dot(c){return c==='.'?'<span></span>':'<span class="dot '+c+'" role="img" aria-label="'+col[c]+'"></span>'}
 function board(b,state,play=false){return boards[b].map((str,i)=>{let id=state?.slots[i],tag=play?'button':'div';return '<'+tag+' class="quad '+(play&&id===state.sel?'selected':'')+'" '+(play?'aria-label="区域 '+(i+1)+(id==null?'':' · 遮板 '+names[id])+'" onclick="place('+i+')" ondragover="event.preventDefault()" ondrop="dropPiece(event,'+i+')" '+(id==null?'':'draggable="true" ondragstart="startDrag(event,'+id+')"'):'')+'>'+Array.from(str,dot).join('')+(id==null?'':cover(id,state.rot[id]))+'</'+tag+'>'}).join('')}
 const col={"B": "蓝", "R": "红", "J": "黄", "N": "黑"};function goal(t){return [...new Set(t)].map(c=>{let n=t.split(c).length-1;return n+'颗'+col[c]+'球'}).join('和')}

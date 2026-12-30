@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
-const clap=new Audio('applause.mp3'),curtain=new Audio('curtain.mp3')
+const clap=new Audio('https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/applause.mp3'),curtain=new Audio('https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/curtain.mp3')
 clap.volume=.48;curtain.volume=.4
 let idx=0,p,kind,typed='',mute=false,timer,entryTimer,shown=true
 function play(a){if(mute)return;a.currentTime=0;a.play().catch(()=>{})}
@@ -21,7 +21,7 @@ function prop(id,cls='',delay=0){
  return '<div class="prop '+cls+'" style="--x:'+(-100*(id%3))+'%;--y:'+(-100*Math.floor(id/3))+'%;animation-delay:'+delay+'s"></div>'
 }
 const sets=['prairie','village','jardin','cirque','classe','aquarium'].map(name=>{
- const img=new Image();img.src=name+'.webp';return img
+ const img=new Image();img.src='https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/'+name+'.webp';return img
 })
 function dress(reward=false){
  const [a,b]=p.parts.map(x=>x.n),n=p.total
@@ -135,7 +135,7 @@ $('listen').onclick=()=>{
  const queue=sequences[idx].slice()
  function read(){
   if(!reading||!queue.length)return stopVoice()
-  narrator.src='voix/'+queue.shift()+'.mp3'
+  narrator.src='https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/voix/'+queue.shift()+'.mp3'
   narrator.onended=read
   narrator.play().catch(e=>{if(e.name!=='AbortError'){stopVoice();$('status').textContent='Lecture interrompue. Réessaie.'}})
  }

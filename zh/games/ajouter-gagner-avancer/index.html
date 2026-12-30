@@ -86,7 +86,7 @@ h1{font-family:"Kaiti SC",KaiTi,"Noto Serif CJK SC",serif;font-size:clamp(22px,2
 <dialog id=result><h2>太棒了，掌声送给你！</h2><p id=score></p><button id=backTo>返回</button> <button id=continue class=gold>下一组</button></dialog></main>
 <script>const data=[{"title":"赢弹珠、上公交、走棋子","problems":[{"story":"迈赫迪原来有<b>23</b>颗弹珠。课间，他又赢了<b>7</b>颗。","question":"他现在有多少颗弹珠？","total":30,"answer":30,"unknownTotal":true,"whole":"现在的弹珠数","parts":[{"label":"原有数量","n":23,"color":"mint"},{"label":"赢得的弹珠","n":7,"color":"orange"}]},{"story":"莉娜原来有<b>68</b>颗弹珠。课间，她又赢了<b>6</b>颗。","question":"莉娜现在有多少颗弹珠？","total":74,"answer":74,"unknownTotal":true,"whole":"现在的弹珠数","parts":[{"label":"原有数量","n":68,"color":"mint"},{"label":"赢得的弹珠","n":6,"color":"orange"}]},{"story":"蒂梅奥在玩棋盘游戏。他的棋子在第<b>35</b>格，又往前走了<b>7</b>格。","question":"现在棋子停在第几格？","total":42,"answer":42,"unknownTotal":true,"whole":"到达的格子","parts":[{"label":"起始格","n":35,"color":"mint"},{"label":"前进的格数","n":7,"color":"orange"}]},{"story":"公交车上原来有<b>27</b>人。到了下一站，又有<b>15</b>人上车。","question":"现在车上一共有多少人？","total":42,"answer":42,"unknownTotal":true,"whole":"现在车上的人数","parts":[{"label":"原有数量","n":27,"color":"mint"},{"label":"上车人数","n":15,"color":"orange"}]},{"story":"伊里丝原来有<b>15</b>颗弹珠。课间，她又赢了<b>6</b>颗。","question":"她现在有多少颗弹珠？","total":21,"answer":21,"unknownTotal":true,"whole":"现在的弹珠数","parts":[{"label":"原有数量","n":15,"color":"mint"},{"label":"赢得的弹珠","n":6,"color":"orange"}]}]}]
 const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
-const clap=new Audio('/jeux/problemes-cp-periode-2/applause.mp3'),curtain=new Audio('/jeux/problemes-cp-periode-2/curtain.mp3')
+const clap=new Audio('https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-2/applause.mp3'),curtain=new Audio('https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-2/curtain.mp3')
 clap.volume=.48;curtain.volume=.4
 let idx=0,p,kind,typed='',mute=false,timer,entryTimer,shown=true
 function play(a){if(mute)return;a.currentTime=0;a.play().catch(()=>{})}
@@ -105,7 +105,7 @@ function bars(){
  $('parts').innerHTML=p.parts.map(x=>x.n?bar(x,x.color,100*x.n/p.total):'').join('')
  $('legend').innerHTML=p.parts.map(x=>'<span><i style="background:'+colors[x.color]+'"></i>'+x.label+(x.n?'':' · '+(x.unknown&&!solved.has(idx)?'?':'0'))+'</span>').join('')
 }
-const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image();img.src='/jeux/problemes-cp-periode-2/'+name+'.webp';return img})
+const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image();img.src='https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-2/'+name+'.webp';return img})
 function unitArt(label,color){
  let body=''
  if(label==='euro')body='<circle cx="16" cy="16" r="15" fill="#ca8b21"/><circle cx="16" cy="16" r="11.5" fill="#fff3c1" stroke="#925c0b"/><text x="16" y="21" font-size="14" font-weight="bold" text-anchor="middle" fill="#613905">1€</text>'

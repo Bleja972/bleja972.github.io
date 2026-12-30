@@ -8,7 +8,7 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;text-shadow:0 2px 3px #241002}h
 .tools,.brand,.controls{display:flex;align-items:center;gap:12px}.brand svg{width:53px;height:53px;filter:drop-shadow(0 2px 2px #000)}
 .pill,select,.controls button,.hud button,#result button{border:1px solid #d6a559;border-radius:12px;background:#2c1913;color:#ffedc5;padding:10px 14px;font-weight:700}
 #atlas{position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#c49b56 #4a2a19}
-#land{height:100%;width:100%;min-width:650px;min-height:388px;position:relative;background:url(royaume-0.webp) center/100% 100%}
+#land{height:100%;width:100%;min-width:650px;min-height:388px;position:relative;background:url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-0.webp) center/100% 100%}
 #land:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #23140294}
 #route,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,4vw,62px);aspect-ratio:1;border-radius:50%;border:3px solid #ffe19a;background:radial-gradient(circle at 35% 20%,#855034,#36191a 68%);font:bold clamp(20px,2.1vw,30px) Georgia;box-shadow:0 0 0 2px #6b3f19,0 5px 8px #1f0c08aa,inset 0 0 0 2px #ae733d;z-index:2;text-shadow:0 1px 3px black;transition:scale .18s;transform-origin:0 0}
@@ -53,7 +53,7 @@ footer h2{font-size:clamp(20px,2.1vw,30px);margin:2px 0}#topic{font-size:15px;co
 @keyframes fade{to{opacity:0}}
 @keyframes flip{0%{opacity:0}20%{opacity:1;transform:rotateY(-7deg)}55%{filter:brightness(.79);box-shadow:16px 7px 24px #43200055}92%{opacity:1}100%{opacity:0;transform:rotateY(-180deg)}}
 @media(max-height:460px){#book{width:min(95vw,148cqh);margin-top:11cqh}}
-#book{--art:url(royaume-1.webp)}#ink{left:13.6%;width:35%;height:31%;top:32%}
+#book{--art:url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-1.webp)}#ink{left:13.6%;width:35%;height:31%;top:32%}
 #reply{font-size:10cqw;letter-spacing:.65cqw}
 #reply:has(+ #rule){white-space:nowrap}
 #answer{font-size:32px;letter-spacing:2px}
@@ -71,13 +71,13 @@ footer h2{font-size:clamp(20px,2.1vw,30px);margin:2px 0}#topic{font-size:15px;co
  #glass{top:calc(32cqh - 13vw + 10px);left:50%;transform:translate(-50%,-50%);height:min(29cqh,56vw,calc(63cqh - 27vw - 56px))}
 }
 @container (aspect-ratio > 2/1){#book{margin-left:8vw}#glass{left:2%}}
-#glass{background-image:url(royaume-2.webp)}#result .controls{flex-wrap:wrap}</style>
+#glass{background-image:url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-2.webp)}#result .controls{flex-wrap:wrap}</style>
 <body>
 <section id="home"><header><div class="brand"><svg viewBox="0 0 60 60"><path fill="#f3c470" d="M5 15 18 26 30 7 42 26 55 15 48 43H12ZM12 47H48V52H12Z"/><circle cx="30" cy="31" r="5" fill="#6e3428"/></svg><div><small>Calcul mental · CE1</small><h1>Le royaume des Chronomaths</h1></div></div><div class="tools"><strong id="count"></strong><button class="pill" id="full" aria-label="Plein écran">⛶ <span>Plein écran</span></button></div></header>
 <div id="atlas"><div id="land"><svg id="route" viewBox="0 0 1000 650" preserveAspectRatio="none"></svg><canvas id="dust"></canvas></div></div>
 <footer><div aria-live="polite"><small id="level"></small><h2 id="name"></h2><p id="topic"></p></div><div class="controls"><select id="choose" aria-label="Choisir un lieu"></select><button id="launch">Jouer ▶</button></div></footer></section>
 <section id="game" hidden><div class="hud"><div><small id="series-label"></small><strong id="place"></strong></div><span id="clock" role="timer" aria-label="Temps restant"></span><div><small>Réussis</small><strong id="progress"></strong></div><button id="home-button">Carte</button></div>
-<div id="game-scene"><div id="glass"><canvas id="grains" width="512" height="768" aria-hidden="true"></canvas></div><div id="book"><b style="left:14%">Calcul</b><b style="left:51%">Réponse</b><svg id="ink" role="img" fill="none" stroke="#291608" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></svg><div id="reply"></div><div id="rule"></div><div id="sand"></div><img id="pen" alt="" src="royaume-3.webp"><div id="leaf"></div></div><div id="waiting">Le chrono démarre au premier chiffre.</div><div role="status" id="feedback"></div></div>
+<div id="game-scene"><div id="glass"><canvas id="grains" width="512" height="768" aria-hidden="true"></canvas></div><div id="book"><b style="left:14%">Calcul</b><b style="left:51%">Réponse</b><svg id="ink" role="img" fill="none" stroke="#291608" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></svg><div id="reply"></div><div id="rule"></div><div id="sand"></div><img id="pen" alt="" src="https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-3.webp"><div id="leaf"></div></div><div id="waiting">Le chrono démarre au premier chiffre.</div><div role="status" id="feedback"></div></div>
 <div class="keys"><div id="pad"></div><input id="answer" aria-label="Ma réponse" inputmode="none" autocomplete="off" maxlength="5"><button id="clear" type="button" class="pill" aria-label="Effacer">⌫</button><button type="button" id="validate">Vérifier</button></div></section>
 <section id="result" hidden><div class="paper"><h2 id="result-title"></h2><div id="score"></div><p id="result-detail"></p><details><summary>Voir mes 15 calculs</summary><ol id="review"></ol></details><div class="controls"><button id="menu">Carte</button><button id="replay">Rejouer</button></div></div></section>
 <script>
@@ -199,7 +199,7 @@ function choose(i,scroll){
  $('count').innerText='★ '+Object.values(records).filter(v=>v.count===15).length+' / 20'
  pins.forEach((p,j)=>{p.setAttribute('aria-pressed',j===i);p.classList.toggle('done',records[j]?.count===15)})
  if(scroll)pins[i].scrollIntoView({block:'center',inline:'center',behavior:scroll===1?'instant':'smooth'})
- document.body.style.setProperty('--decor',['url(royaume-4.webp)','url(royaume-5.webp)','url(royaume-6.webp)','url(royaume-7.webp)'][Math.floor(i/5)])
+ document.body.style.setProperty('--decor',['url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-4.webp)','url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-5.webp)','url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-6.webp)','url(https://bleja972-github-io.pages.dev/jeux/chronomaths-enchantes-ce1/royaume-7.webp)'][Math.floor(i/5)])
 }
 function remember(count,firstCount){
  let r=records[series];if(!r||r.count<count||r.count===count&&r.firstCount<firstCount)records[series]={count,firstCount}

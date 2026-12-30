@@ -15,7 +15,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 .tile:after{inset:13%;background:linear-gradient(140deg,#fff6,transparent 45%,#0003),var(--c);border:1px solid #fffc}
 #sound{font-size:14px;padding:8px}header b{flex:1;text-align:center}:is(#board,#answer){--u:min(9.8vh,9vw,162px)}@media(max-width:850px){:is(#board,#answer){--u:min(14vw,75px)}header{gap:4px}header b{letter-spacing:1px}}
 </style>
-<link rel="stylesheet" href="style.css"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ Accueil</button><b>Gauss et les cinq secrets des mathématiques</b><button id="melody" onclick="toggleMusic()">♫ Musique</button><button id="sound" onclick="toggleSound()" aria-pressed="true">Son ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="Plein écran">⛶</button></header>
+<link rel="stylesheet" href="style.css?cf=2912"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ Accueil</button><b>Gauss et les cinq secrets des mathématiques</b><button id="melody" onclick="toggleMusic()">♫ Musique</button><button id="sound" onclick="toggleSound()" aria-pressed="true">Son ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="Plein écran">⛶</button></header>
 <div id="intro"><div><small>GÖTTINGEN  ✦  1830</small><strong>Gauss</strong><h2>et les cinq secrets des mathématiques</h2><p>Dans le bureau du mathématicien Carl Friedrich Gauss, un coffre protège un mystérieux manuscrit. Cinq verrous en gardent le secret. Pour les ouvrir, explore les cinq salles et résous leurs énigmes.</p><button class="gold" id="start" onclick="begin()">Entrer dans l’aventure →</button></div></div>
 <dialog id="sol"><h2>Une solution possible</h2><div id="answer" inert></div><p id="explain"></p><button class="gold" onclick="$('#sol').close()">Retour à mon essai</button></dialog>
 <dialog id="end"><small>LES CINQ VERROUS SONT LIBÉRÉS</small><h2>Le manuscrit de Gauss</h2><div id="vault"><div id="letter" style="visibility:hidden">« Pour additionner les nombres de 1 à 10, réunis les deux extrêmes. 1 + 10, 2 + 9, 3 + 8… Chaque paire vaut 11. Cinq paires font 55 ! »<br><br>Bravo, jeune mathématicien !</div><div id="door"><span><b>G</b></span></div></div><button id="open" class="gold" onclick="unlock()">Tourner la clé</button> <button onclick="$('#end').close()">Retour</button></dialog>
@@ -24,7 +24,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 <footer>Défis 1 à 5 · D’après « 50 défis mathématiques » de l’IREM de Lyon</footer><div id="win"></div>
 <script>
 let enabled=true, ctx, sounds=[], playing=[]
-const waves=Array.from({length:5},(_,i)=>fetch('f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
+const waves=Array.from({length:5},(_,i)=>fetch('https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
 function activate(){
  if(!window.AudioContext)return
  if(!ctx){ctx=new AudioContext();sounds=waves.map(async p=>{let b=await p;return b?ctx.decodeAudioData(b):null})}
@@ -90,7 +90,7 @@ fx(3);s.done=passed=true;draw(states.every(x=>x.done)?'Bravo ! Les cinq défis s
 $('#win').innerHTML=Array.from({length:38},()=>'<span style="left:'+Math.random()*98+'%;animation-delay:'+Math.random()*.45+'s">✦</span>').join('');setTimeout(()=>$('#win').innerHTML='',2400)}
 const rooms=['L’escalier de Gauss','Le cabinet des couleurs','L’observatoire de Göttingen','La bibliothèque des nombres','Le bureau secret de Gauss']
 let musicOn=true,started=false
-function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url('+j+'.webp)'}
+function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
 function sync(){let audio=$('#music');audio.volume=.14;if(enabled&&musicOn&&started&&!document.hidden)audio.play().catch(()=>{});else audio.pause();$('#melody').textContent=musicOn?'♫ Musique ✓':'♫ Musique coupée'}
 document.addEventListener('visibilitychange',sync)
 function toggleMusic(){musicOn=!musicOn;sync()}

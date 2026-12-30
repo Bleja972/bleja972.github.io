@@ -15,7 +15,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 .tile:after{inset:13%;background:linear-gradient(140deg,#fff6,transparent 45%,#0003),var(--c);border:1px solid #fffc}
 #sound{font-size:14px;padding:8px}header b{flex:1;text-align:center}:is(#board,#answer){--u:min(9.8vh,9vw,162px)}@media(max-width:850px){:is(#board,#answer){--u:min(14vw,75px)}header{gap:4px}header b{letter-spacing:1px}}
 </style>
-<link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ 首页</button><b>高斯与数学的五个秘密</b><button id="melody" onclick="toggleMusic()">♫ 音乐</button><button id="sound" onclick="toggleSound()" aria-pressed="true">声音 ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="全屏">⛶</button></header>
+<link rel="stylesheet" href="/jeux/gauss-cinq-secrets-ce1/style.css?cf=2912"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><body class="start"><div id="scene"></div><div id="shade"></div><div id="dust"></div><audio id="music" loop preload="none" src="https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/gauss.mp3"></audio><header><button id="home" onclick="home()" style="color:white">⌂ 首页</button><b>高斯与数学的五个秘密</b><button id="melody" onclick="toggleMusic()">♫ 音乐</button><button id="sound" onclick="toggleSound()" aria-pressed="true">声音 ✓</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="全屏">⛶</button></header>
 <div id="intro"><div><small>哥廷根  ✦  1830年</small><strong>高斯</strong><h2>与数学的五个秘密</h2><p>数学家卡尔·弗里德里希·高斯的书房里有一个保险箱，里面藏着一份神秘的手稿。探索五个房间，解开谜题，打开五把锁。</p><button class="gold" id="start" onclick="begin()">开始冒险 →</button></div></div>
 <dialog id="sol"><h2>一种解法</h2><div id="answer" inert></div><p id="explain"></p><button class="gold" onclick="$('#sol').close()">返回我的游戏</button></dialog>
 <dialog id="end"><small>五把锁都已打开</small><h2>高斯的手稿</h2><div id="vault"><div id="letter" style="visibility:hidden">把1到10加起来，可以首尾配对。1＋10，2＋9，3＋8……每对相加得11，五对一共是55！<br><br>小小数学家，你真棒！</div><div id="door"><span><b>G</b></span></div></div><button id="open" class="gold" onclick="unlock()">转动钥匙</button> <button onclick="$('#end').close()">返回</button></dialog>
@@ -24,7 +24,7 @@ i.tile,em:not([style*="transparent"]){background:linear-gradient(145deg,#fff7,tr
 <footer>第1至5题改编自里昂数学教育研究所《50 défis mathématiques》</footer><div id="win"></div>
 <script>
 let enabled=true, ctx, sounds=[], playing=[]
-const waves=Array.from({length:5},(_,i)=>fetch('/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
+const waves=Array.from({length:5},(_,i)=>fetch('https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/f'+i+'.wav').then(r=>r.arrayBuffer()).catch(()=>null))
 function activate(){
  if(!window.AudioContext)return
  if(!ctx){ctx=new AudioContext();sounds=waves.map(async p=>{let b=await p;return b?ctx.decodeAudioData(b):null})}
@@ -90,7 +90,7 @@ fx(3);s.done=passed=true;draw(states.every(x=>x.done)?'真棒！五关全部通�
 $('#win').innerHTML=Array.from({length:38},()=>'<span style="left:'+Math.random()*98+'%;animation-delay:'+Math.random()*.45+'s">✦</span>').join('');setTimeout(()=>$('#win').innerHTML='',2400)}
 const rooms=['高斯的阶梯','色彩实验室','哥廷根天文台','数字图书馆','高斯的秘密书房']
 let musicOn=true,started=false
-function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
+function scene(j){document.body.dataset.room=j;$('#scene').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/'+j+'.webp)'}
 function sync(){let audio=$('#music');audio.volume=.14;if(enabled&&musicOn&&started&&!document.hidden)audio.play().catch(()=>{});else audio.pause();$('#melody').textContent=musicOn?'♫ 音乐 ✓':'♫ 音乐关'}
 document.addEventListener('visibilitychange',sync)
 function toggleMusic(){musicOn=!musicOn;sync()}

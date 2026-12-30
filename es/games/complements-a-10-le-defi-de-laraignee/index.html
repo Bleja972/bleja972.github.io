@@ -9,7 +9,7 @@ header{height:12%;display:flex;align-items:center;padding:0 3vw;gap:1vw}h1{font:
 #bird{position:absolute;width:min(27vw,38vh);pointer-events:none;transform-origin:center;filter:drop-shadow(0 6px 7px #00191177);z-index:3}dialog{padding:5vmin;font-size:max(17px,3vmin)}dialog::backdrop{background:#00181288}#again{background:#ffdf60;color:#183522}h2{color:#ffea92;margin:0}
 @media(max-aspect-ratio:1/1){header{height:9%;font-size:3vw;padding:0 2vw}h1{font-size:5.3vw;max-width:40vw}header button,#count{padding:.55em}#panel{top:26%;width:92%;right:4%;height:23%}#msg{font-size:4vw}#eq{font-size:10vw}#drops i{width:5vw}#garden{inset:50% 1% 2%;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}.flower{grid-column:span 2}.flower:nth-child(10){grid-column:3/5}.flower span{font-size:min(6vw,3.8vh)}#bird{width:44vw}}
 #panel{background:none;border:none;box-shadow:none;isolation:isolate;text-shadow:0 2px 4px #001605,0 0 9px #001601;padding:2vh 0}
-#panel::before{content:"";position:absolute;inset:-10% -9% -9% -15%;background:url(/jeux/complements-10-toile-realiste/bananier.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 6px 6px #00140699);transform-origin:10% 51%;animation:brise 6s ease-in-out infinite}
+#panel::before{content:"";position:absolute;inset:-10% -9% -9% -15%;background:url(https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/bananier.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 6px 6px #00140699);transform-origin:10% 51%;animation:brise 6s ease-in-out infinite}
 @keyframes brise{0%,100%{transform:rotate(-.8deg)}34%{transform:rotate(.8deg) skewY(.35deg)}55%{transform:rotate(.05deg)}75%{transform:rotate(.55deg) skewY(-.3deg)}}
 #msg{max-width:79%;font-size:min(2.55vmin,1.65vw);line-height:1.16}
 #drops i{border-color:white;background:#001a12cc}
@@ -20,10 +20,10 @@ header{height:12%;display:flex;align-items:center;padding:0 3vw;gap:1vw}h1{font:
 <main><canvas></canvas><div id="shade"></div>
 <header><h1>El festín del colibrí</h1><div id="count"></div><button id="sound" aria-label="Cantos de aves">♫ Sonido ✓</button><button id="fs" aria-label="Pantalla completa">⛶</button></header>
 <section id="panel"><div id="eq"><b id="given"></b> + <b id="missing">?</b> = 10</div><div id="drops"></div><div id="msg" role="status"></div></section>
-<div id="garden"></div><img id="bird" src="/jeux/complements-10-toile-realiste/bird.webp" alt="Colibrí en vuelo">
+<div id="garden"></div><img id="bird" src="https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/bird.webp" alt="Colibrí en vuelo">
 <dialog><h2>¡Qué festín!</h2><p id="final"></p><button id="again">Volver a jugar</button></dialog></main>
 <script>
-const $=s=>document.querySelector(s),bird=$('#bird'),garden=$('#garden'),drops=$('#drops'),msg=$('#msg'),cv=$('canvas'),c=cv.getContext('2d'),bg=new Image;bg.src="/jeux/complements-10-toile-realiste/bg.webp";
+const $=s=>document.querySelector(s),bird=$('#bird'),garden=$('#garden'),drops=$('#drops'),msg=$('#msg'),cv=$('canvas'),c=cv.getContext('2d'),bg=new Image;bg.src="https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/bg.webp";
 let seq,step,errors,score,locked,flight=0,target,ac,on=true,loop,noise;
 function note(t,a,b,d,v=.06){
  if(!ac||!on)return;let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d*.72);o.frequency.linearRampToValueAtTime(b*.93,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.01)
@@ -37,7 +37,7 @@ function audio(){if(!on||!window.AudioContext)return;if(!ac){ac=new AudioContext
 $('#sound').onclick=()=>{if(on){on=false;ac?.suspend()}else{on=true;audio()}$('#sound').textContent=on?'♫ Sonido ✓':'Sin sonido'};
 document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(!document.fullscreenEnabled)$('#fs').hidden=true;
-const pics=['/jeux/complements-10-toile-realiste/hib0.webp','/jeux/complements-10-toile-realiste/hib1.webp','/jeux/complements-10-toile-realiste/hib2.webp','/jeux/complements-10-toile-realiste/hib3.webp'];
+const pics=['https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/hib0.webp','https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/hib1.webp','https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/hib2.webp','https://bleja972-github-io.pages.dev/jeux/complements-10-toile-realiste/hib3.webp'];
 for(let i=1;i<=10;i++){let b=document.createElement('button');b.className='flower';b.innerHTML='<img alt="" src="'+pics[[0,1,2,3,0,2,3,0,1,2][i-1]]+'"><span>'+i+'</span>';b.onclick=()=>choose(i,b);garden.append(b);drops.append(document.createElement('i'))}
 function start(){seq=Array.from({length:10},(_,i)=>i);for(let i=9;i>0;i--){let j=Math.floor(Math.random()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]]}if(!seq[0])[seq[0],seq[1]]=[seq[1],seq[0]];step=score=0;question()}
 function question(){locked=false;errors=flight=0;$('#given').textContent=seq[step];$('#missing').textContent='?';$('#count').textContent=(step+1)+' / 10';msg.textContent='Elige la flor para completar 10.';[...garden.children].forEach(b=>b.className='flower');[...drops.children].forEach((d,i)=>d.className=i<seq[step]?'full':'');drops.ariaLabel=seq[step]===1?'1 gota de 10':seq[step]+' gotas de 10'}

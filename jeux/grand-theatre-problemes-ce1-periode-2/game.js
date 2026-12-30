@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),all=data.flatMap(g=>g.problems),solved=new Set(),tried=new Set()
-const clap=new Audio('applause.mp3'),curtain=new Audio('curtain.mp3')
+const clap=new Audio('https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/applause.mp3'),curtain=new Audio('https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/curtain.mp3')
 clap.volume=.48;curtain.volume=.4
 let idx=0,p,kind,typed='',mute=false,timer,entryTimer,shown=true
 function play(a){if(mute)return;a.currentTime=0;a.play().catch(()=>{})}
@@ -18,19 +18,19 @@ function bars(){
  $('legend').innerHTML=p.parts.map(x=>'<span><i style="background:'+colors[x.color]+'"></i>'+x.label+(x.n?'':' · '+(x.unknown&&!solved.has(idx)?'?':'0'))+'</span>').join('')
 }
 
-const sets=all.map(q=>{let im=new Image;im.src=(q.bg==='classe'?'/jeux/problemes-cp-periode-1/':'')+q.bg+'.webp';return im})
+const sets=all.map(q=>{let im=new Image;im.src=(q.bg==='classe'?'https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/':'https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/')+q.bg+'.webp';return im})
 function dress(reward=false){
  clearTimeout(entryTimer);const c=$('cast'),done=solved.has(idx),a=p.parts[0],b=p.parts[1]
  $('back').style.backgroundImage='url("'+sets[idx].src+'")'
  c.replaceChildren()
  if(still)return
- const photo=(v)=>'<img class="star" src="'+v+'.webp" alt="">'
+ const photo=(v)=>'<img class="star" src="https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/'+v+'.webp" alt="">'
  const quantity=(n,label,src)=>{
  let count=Math.ceil(n/10),cols=Math.min(count,5)
  let html='<div class="lot"><strong>'+label+' · '+n+'</strong><div class="bundles" style="--space:65;--cols:'+cols+';--rows:'+Math.ceil(count/cols)+'">'
  for(let i=0;i<n;i+=10){
  html+='<div class="bundle '+(i+10<=n?'ten':'')+'">'
- for(let j=i;j<Math.min(n,i+10);j++)html+='<span class="unit" style="--d:'+Math.min(1,j*.012)+'s">'+(src==='person'?'<svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="7" fill="#ffdaac"/><path d="M3 31V25Q3 16 16 16T29 25V31Z" fill="#74d6ff"/></svg>':'<img src="'+src+'.webp" alt="">')+'</span>'
+ for(let j=i;j<Math.min(n,i+10);j++)html+='<span class="unit" style="--d:'+Math.min(1,j*.012)+'s">'+(src==='person'?'<svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="7" fill="#ffdaac"/><path d="M3 31V25Q3 16 16 16T29 25V31Z" fill="#74d6ff"/></svg>':'<img src="https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/'+src+'.webp" alt="">')+'</span>'
  html+='</div>'
  }
  return html+'</div></div>'
@@ -157,7 +157,7 @@ $('listen').onclick=()=>{
  const queue=sequences[idx].slice()
  function read(){
   if(!reading||!queue.length)return stopVoice()
-  narrator.src='voix/'+queue.shift()+'.mp3?v=24p'
+  narrator.src='https://bleja972-github-io.pages.dev/jeux/grand-theatre-problemes-ce1-periode-2/voix/'+queue.shift()+'.mp3?v=24p'
   narrator.onended=read
   narrator.play().catch(e=>{if(e.name!=='AbortError'){stopVoice();$('status').textContent='Lecture interrompue. Réessaie.'}})
  }

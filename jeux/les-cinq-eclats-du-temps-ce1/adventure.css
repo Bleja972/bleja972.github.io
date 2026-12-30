@@ -7,7 +7,7 @@ body.field{background:black;overflow:hidden}
 .world button{touch-action:manipulation}
 .object,.renard{position:absolute;background:none;box-shadow:none;border:0;padding:0;transform:translate(-50%,-50%);width:clamp(72px,10vw,190px);color:white}
 .object:active,.renard:active{transform:translate(-50%,-49%)}
-.sprite{display:block;width:100%;aspect-ratio:1;background:url(props.webp) var(--x) var(--y)/400% 400%;filter:drop-shadow(0 6px 4px #160904b0) drop-shadow(0 0 7px #ffd86199)}
+.sprite{display:block;width:100%;aspect-ratio:1;background:url(https://bleja972-github-io.pages.dev/jeux/les-cinq-eclats-du-temps-ce1/props.webp) var(--x) var(--y)/400% 400%;filter:drop-shadow(0 6px 4px #160904b0) drop-shadow(0 0 7px #ffd86199)}
 .object:before{content:'';position:absolute;inset:6%;border-radius:100%;box-shadow:0 0 35px #ffcb5580,inset 0 0 40px #ffdd6640;animation:glow 2.4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.15;scale:.85}to{opacity:1;scale:1.04}}
 .object span,.renard span{display:inline-block;background:linear-gradient(#301e10,#120908);border:1px solid #e8bd6b;box-shadow:0 4px 9px #0009;border-radius:20px;white-space:nowrap;padding:.36em .74em;font-size:clamp(13px,1.14vw,23px)}
@@ -30,7 +30,7 @@ body.field{background:black;overflow:hidden}
 .pad output{grid-column:span 3;padding:.28em;color:#3c1a08;background:#fff3ce;border:2px inset #aa8d50;border-radius:6px;letter-spacing:.2em;text-align:center;font-size:1.25em}
 .pad .gold{grid-column:span 3}
 .pieces{display:grid;grid-template-columns:1fr 1fr;width:min(64vw,46vh);margin:auto;gap:3px}
-.pieces button{background-image:url(7.webp);background-size:200% 200%;aspect-ratio:16/9;padding:0;border-radius:1px}
+.pieces button{background-image:url(https://bleja972-github-io.pages.dev/jeux/les-cinq-eclats-du-temps-ce1/7.webp);background-size:200% 200%;aspect-ratio:16/9;padding:0;border-radius:1px}
 .pieces .picked{outline:4px solid #fff;z-index:1}
 .art{width:7em;float:right;margin-left:1em}
 .prize{display:flex;gap:15px;align-items:center}.prize .sprite{width:110px;flex-shrink:0}

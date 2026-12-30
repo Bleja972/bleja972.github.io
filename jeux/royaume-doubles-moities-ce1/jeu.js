@@ -41,7 +41,7 @@ function resetDeal(){clearInterval(deal);deal=null}
 function quiet(){window.speechSynthesis?.cancel();resetDeal()}
 function loadQ(){
  quiet();answer='';locked=false;help=false;tries=0;mirror=false;left=right=0;
- let q=current();$('play').style.setProperty('--view','url('+q.place+'.webp)');$('play').style.setProperty('--light',colors[q.place]);
+ let q=current();$('play').style.setProperty('--view','url(https://bleja972-github-io.pages.dev/jeux/royaume-doubles-moities-ce1/'+q.place+'.webp)');$('play').style.setProperty('--light',colors[q.place]);
  $('where').textContent=(practice?'Révision':exam?'Évaluation':'Entraînement')+' · '+levels[level];
  $('quest').textContent=titles[q.place];$('level').textContent=locationName(q.place);
  $('round').textContent='Défi '+(index+1)+' / '+queue.length;

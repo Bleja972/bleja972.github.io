@@ -39,7 +39,7 @@ dialog::backdrop{background:#100705c4;backdrop-filter:blur(5px)}
 @keyframes drift{from{transform:translate(-3vw,6vh);opacity:.1}to{transform:translate(5vw,-13vh);opacity:.9}}
 @media(max-width:850px){main{display:block}article{margin:12vh 0 12px;padding:17px}#board{--u:min(14vw,76px);min-height:0}#tray button{height:42px;width:42px}header b{order:-1;flex-basis:100%}header{justify-content:center}#intro{padding-top:23vh}#intro div{padding:20px}#scene{background-position:30% center}nav button{font-size:12px;padding:8px}#act button{padding:7px;font-size:14px}#act{gap:5px}}
 @media(max-height:790px) and (min-width:851px){article{margin-top:5vh;padding:19px}section{gap:10px;padding:18px 8px}p{font-size:16px;margin:9px 0}#tray button{height:45px;width:45px}#tray .tool{width:auto}nav{margin:10px auto}}
-body i.emerald{background:transparent url(emeraude.png) center/contain no-repeat;box-shadow:none;filter:drop-shadow(2px 5px 3px #000b);color:#fffce2;text-shadow:0 1px 3px #071407;font-size:clamp(14px,1.35vw,25px)}
+body i.emerald{background:transparent url(https://bleja972-github-io.pages.dev/jeux/gauss-cinq-secrets-ce1/emeraude.png) center/contain no-repeat;box-shadow:none;filter:drop-shadow(2px 5px 3px #000b);color:#fffce2;text-shadow:0 1px 3px #071407;font-size:clamp(14px,1.35vw,25px)}
 body[data-room] i.emerald:after{background:none;box-shadow:none}
 body i.emerald:before{opacity:.55}
 #tray .emerald{font-size:15px}

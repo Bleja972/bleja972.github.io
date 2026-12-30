@@ -2,7 +2,7 @@ let callDino;
 (()=>{
 const cv=$('life'),g=cv.getContext('2d'),imgs={},pi=Math.PI;
 let W,H,t=0,last=0,roar=-10,celebrate=-10,view='',frozen=false;
-for(const f of ['rex','tri','vol','vallee']){let im=imgs[f]=new Image();im.onload=()=>{frozen=false};im.src=f+'.webp'}
+for(const f of ['rex','tri','vol','vallee']){let im=imgs[f]=new Image();im.onload=()=>{frozen=false};im.src='https://bleja972-github-io.pages.dev/jeux/droite-numerique-t-rex-ce1/'+f+'.webp'}
 function resize(){let k=Math.min(devicePixelRatio,1900/innerWidth,1500/innerHeight);W=cv.width=Math.round(k*innerWidth);H=cv.height=Math.round(k*innerHeight);frozen=false}
 addEventListener('resize',resize);resize();
 const drops=Array.from({length:165},()=>[Math.random(),Math.random(),Math.random()]);

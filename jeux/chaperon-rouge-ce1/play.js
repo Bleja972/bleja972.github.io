@@ -27,11 +27,11 @@ function bg(i){
  if(i===currentArt && $('world').style.backgroundImage)return
  currentArt=i
  const token=++bgToken,pic=new Image()
- pic.src='scene'+i+'.webp'
+ pic.src='https://bleja972-github-io.pages.dev/jeux/chaperon-rouge-ce1/scene'+i+'.webp'
  function show(){
   if(token!==bgToken)return
   document.body.dataset.scene=i
-  $('world').style.backgroundImage='url(scene'+i+'.webp)'
+  $('world').style.backgroundImage='url(https://bleja972-github-io.pages.dev/jeux/chaperon-rouge-ce1/scene'+i+'.webp)'
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('world').animate([{opacity:.55},{opacity:1}],{duration:420})
  }
  pic.decode().then(show).catch(()=>{if(token===bgToken)show()})
@@ -39,9 +39,9 @@ function bg(i){
 function moveSlide(delta){
  slide=(slide+delta+art.length)%art.length
  const id=art[slide]
- $('download').href='scene'+id+'.webp';$('download').download='Chaperon-'+(slide+1)+'-'+captions[id]+'.webp'
+ $('download').href='https://bleja972-github-io.pages.dev/jeux/chaperon-rouge-ce1/scene'+id+'.webp';$('download').download='Chaperon-'+(slide+1)+'-'+captions[id]+'.webp'
  $('still').alt=captions[id]
- $('still').src='scene'+id+'.webp'
+ $('still').src='https://bleja972-github-io.pages.dev/jeux/chaperon-rouge-ce1/scene'+id+'.webp'
  $('legend').textContent=(slide+1)+' / '+art.length+'　'+captions[id]
 }
 function gems(){return '<div class="row">'+Array.from({length:5},(_,i)=>'<span class="pebble '+(state.pebbles[i]?'':'empty')+'">'+(state.pebbles[i]||'·')+'</span>').join('')+'</div>'}
@@ -190,8 +190,8 @@ function trail(){
  drawTrail()
 }
 function drawTrail(){
- $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
- $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
+ $('grove').innerHTML=forest.map((r,j)=>'<button aria-label="Carré '+(j+1)+'" onclick="place('+j+')">'+[...r].map(v=>'<i class="stone'+v+'"></i>').join('')+(pieces[j]<0?'':'<img style="transform:rotate('+angles[j]*90+'deg)" src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+pieces[j]+'.webp">')+'</button>').join('')
+ $('rack').innerHTML=holes.map((_,j)=>'<button aria-label="Pièce '+(j+1)+'" onclick="take('+j+')" class="'+(active===j?'chosen':pieces.includes(j)?'used':'')+'"><img src="https://bleja972-github-io.pages.dev/jeux/galilee-six-eclipses/olivier'+j+'.webp"></button>').join('')
  $('feedback').textContent=''
 }
 function take(j){let k=pieces.indexOf(j);if(k>=0)pieces[k]=-1;active=j;drawTrail()}
@@ -210,3 +210,5 @@ if(showCollection){
  $('view').click()
  if(showCollection==='nouveaux'){art=fullArt.filter(id=>id>=7);slide=0;moveSlide(0)}
 }
+
+$('download').addEventListener('click',async function(e){e.preventDefault();const url=this.href,name=this.download;try{const r=await fetch(url);if(!r.ok)throw Error();const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch{location.href=url}});

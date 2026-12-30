@@ -18,7 +18,7 @@ function explore(){
  const j=chapter,finished=s.answers.length===(j+1)*3,locked=j===3&&!s.assembled&&!finished
  let pic=[1,2,5,7,6][j]
  scene(pic)
- let board='<div class=world><div class=place><div class=tag>Mission '+(j+1)+' / 5　 •　 '+(s.answers.length-3*j)+' / 3</div><h2>'+eras[j]+'</h2></div><button class=renard onclick="guide()"><img src=renard.webp alt=""><span>Renard · Parler</span></button>'
+ let board='<div class=world><div class=place><div class=tag>Mission '+(j+1)+' / 5　 •　 '+(s.answers.length-3*j)+' / 3</div><h2>'+eras[j]+'</h2></div><button class=renard onclick="guide()"><img src=https://bleja972-github-io.pages.dev/jeux/les-cinq-eclats-du-temps-ce1/renard.webp alt=""><span>Renard · Parler</span></button>'
  if(!locked)coords[j].forEach(([x,y],n)=>{
  let i=j*3+n
  board+='<button class="object '+(visitDone(i)?'done':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="inspect('+i+')">'+sprite(i)+'<span>'+(visitDone(i)?'✓ ':'')+things[i]+'</span></button>'
@@ -42,7 +42,7 @@ function guide(){
 }
 function puzzle(){
  s.pieces??=[2,0,3,1]
- let html='<img class=art src="7.webp" alt="Modèle"><p>Choisis deux morceaux à échanger. Retrouve le paysage du modèle.</p><div class=pieces>'+s.pieces.map((v,i)=>'<button aria-label="Morceau '+(i+1)+'" class="'+(selected===i?'picked':'')+'" style="background-position:'+v%2*100+'% '+Math.floor(v/2)*100+'%" onclick="swap('+i+')"></button>').join('')+'</div>'
+ let html='<img class=art src="https://bleja972-github-io.pages.dev/jeux/les-cinq-eclats-du-temps-ce1/7.webp" alt="Modèle"><p>Choisis deux morceaux à échanger. Retrouve le paysage du modèle.</p><div class=pieces>'+s.pieces.map((v,i)=>'<button aria-label="Morceau '+(i+1)+'" class="'+(selected===i?'picked':'')+'" style="background-position:'+v%2*100+'% '+Math.floor(v/2)*100+'%" onclick="swap('+i+')"></button>').join('')+'</div>'
  popup('Le dessin de Lila',html)
 }
 function swap(i){
