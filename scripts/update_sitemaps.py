@@ -42,7 +42,24 @@ GAME = re.compile(r"^(?:jeux|(?:en|es|zh)/games)/[^/]+/index\.html$")
 GENERATOR = re.compile(r"^/(?:generateurs|(?:en|es|zh)/generators)/(?:[^/]+/)?$")
 LISTING = re.compile(r"^/(?:en/|es/|zh/)?(?:catalogue|fiches/[^/]+|niveau/[^/]+/tous-les-jeux)/$")
 
+def catalogue_pdfs():
+    # Keep only published, same-site PDF links from the four catalogues.
+    for prefix in ("", "en/", "es/", "zh/"):
+        page = Page()
+        path = ROOT / prefix / "catalogue/index.html"
+        if not path.is_file():
+            continue
+        page.feed(path.read_text(encoding="utf-8"))
+        for href in page.links:
+            target = urlsplit(urljoin(BASE + prefix + "catalogue/", href))
+            if not re.fullmatch(r"/pdf/[A-Za-z0-9._-]+[.]pdf", target.path, re.I):
+                continue
+            url = target._replace(query="", fragment="").geturl()
+            if local(url):
+                yield url
+
 def discover():
+    yield from sorted(set(catalogue_pdfs()))
     legacy = set(subprocess.check_output(
         ["git","ls-tree","-r","--name-only",BASELINE],
         cwd=ROOT,text=True).splitlines())
