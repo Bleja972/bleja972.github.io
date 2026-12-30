@@ -13,8 +13,41 @@ main{width:min(94%,52em);margin:auto;text-shadow:0 2px 6px #230900}section{paddi
 dialog{background:radial-gradient(#693907,#210d01);color:#fff3d4;border:2px solid #fbd479;border-radius:2em;width:min(92vw,32em);padding:1.5em}dialog::backdrop{background:#170800ad}h2{font:2.1em Plume;margin:.2em;color:#ffe091}
 @media(max-aspect-ratio:1/1){header{flex-wrap:wrap;justify-content:center}h1{font-size:10vw;margin:3vh auto}#comb{--w:13vw;margin:4vh auto}#answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}#answers button{font-size:1em;padding:.8em .4em}section{background:#210e03ce}.bee{left:84%;top:19%}}
 @media(max-height:570px) and (orientation:landscape){body{font-size:14px}h1{font-size:7vh}header{padding:1vh 2vw}button,select{padding:.35em .8em}#comb{--w:10vh;margin:1vh auto 3vh}#words{font-size:6vh}#hint{min-height:1.4em}footer{margin:2vh auto}}
+:root{--wax:url(cire-hd.webp);--gold:url(miel-hd.webp);--shape:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#comb{--w:min(11vw,11.8vh);margin:1vh auto 4.5vh}
+.cell,.cell:before,.cell:after{clip-path:none;inset:auto}
+.cell{background:var(--wax) center/100% 100% no-repeat;color:#fff4c9;text-shadow:0 2px 4px #391500;font-family:Arial,sans-serif}
+.cell:before{display:none}
+.cell:after{inset:0;background:var(--gold) center/100% 100% no-repeat;clip-path:inset(100% 0 0);transform:none;transition:clip-path .75s cubic-bezier(.27,.75,.32,1)}
+.cell.full:after{clip-path:inset(0)}
+.cell.full{color:#522100;text-shadow:0 1px 3px #fff594;font-size:calc(.36 * var(--w))}
+.cell.active{filter:drop-shadow(0 0 6px #ffbc23);z-index:2}
+.cell.active:before{display:block;inset:0;background:var(--gold) center/100% 100% no-repeat;opacity:.38;animation:light 1.8s ease-in-out infinite alternate}
+@keyframes light{to{opacity:.12}}
+.cell.active span{color:white;text-shadow:0 0 6px #612200,0 2px 4px black;transform:scale(1.2)}
+#answers{gap:clamp(5px,1.3vw,30px);margin:0 auto;filter:drop-shadow(0 5px 5px #1f0800ce)}
+#answers button,dialog button,nav button{background:var(--gold) center/100% 100% no-repeat;border:none;box-shadow:none;border-radius:0;color:#391300;text-shadow:0 1px 2px #fff3a1;font-weight:700;clip-path:var(--shape);transition:transform .18s,filter .18s;white-space:pre-line;line-height:1.08;display:grid;place-items:center}
+#answers button{width:min(21vw,21vh);height:min(23vw,21vh);font-size:min(2.42vh,2.52vw);min-width:0;padding:0;flex:none}
+#answers button:hover,dialog button:hover,nav button:hover{filter:brightness(1.13);transform:translateY(-3px)}
+#answers button:focus-visible,nav button:focus-visible,dialog button:focus-visible{background-image:var(--wax);color:white;text-shadow:0 1px 3px black}
+#answers button:active,nav button:active,dialog button:active{transform:scale(.94)}
+dialog button{display:inline-grid;width:8em;height:7em;padding:0 1em;vertical-align:middle}
+header{padding:.35vh 2vw;position:relative;z-index:6}
+nav button{width:9.6em;height:5.6em;font-size:.88em;padding:0 .9em;overflow-wrap:normal}
+nav button[hidden]{display:none}
+nav{align-items:center}
+nav a{margin-right:.5em}
+h1{margin-top:-2vh;pointer-events:none}
+section{padding:.65vh 2vw}
+#words{margin:.65vh auto}
+footer{margin:1vh auto}
+@media(min-aspect-ratio:3/2) and (min-height:580px){h1{margin-top:-4vh;font-size:6.7vh}header{pointer-events:none}header>*{pointer-events:auto}}
+@media(max-aspect-ratio:1/1){h1{margin:1.2vh auto;font-size:9vw}#comb{--w:13vw;margin:2vh auto 4vh}nav button{font-size:clamp(11px,2.6vw,16px);width:8em;height:5em;padding:0}nav{gap:2px}#answers{display:flex;flex-wrap:wrap;max-width:70vw;gap:0 2vw}#answers button{width:min(31vw,16vh);height:min(31vw,16vh);font-size:min(3.84vw,2.15vh)}#words{font-size:7vw}#hint{font-size:.92em}footer{margin:1vh auto}dialog button{width:7em;height:6em}}
+@media(max-height:570px) and (orientation:landscape){header{font-size:12px}nav button{height:4.7em;padding:0}h1{margin:0 auto;font-size:6.4vh}#comb{--w:10vh;margin:0 auto 3vh}#answers button{height:20vh;width:23vh;font-size:clamp(12px,2.9vh,16px)}#hint{min-height:1.5em}section{padding:0}#words{margin:0}}
+@media(prefers-reduced-motion:reduce){.cell.active:before{animation:none}}
 </style>
-<header><select id="level" aria-label="Niveau"><option>1 · Genre</option><option>2 · Nombre</option><option>3 · Genre et nombre</option><option>4 · Avec adjectifs</option></select><nav><a style="color:inherit;align-self:center" href="/">Accueil</a><button id="restart">Recommencer</button><button id="sound">Son activé</button><button id="screen">Plein écran</button></nav></header>
+<header><select id="level" aria-label="Niveau"><option>1 · Genre</option><option>2 · Nombre</option><option>3 · Genre et nombre</option><option>4 · Avec adjectifs</option></select><nav><a style="color:inherit;align-self:center" href="/">Accueil</a><button id="restart" title="Recommencer la partie">Rejouer</button><button id="sound">Son activé</button><button id="screen">Plein
+écran</button></nav></header>
 <h1>La cité secrète des abeilles</h1>
 <div id="comb" aria-hidden="true"></div><div class="bee" id="worker"></div>
 <main><section><div id="status"></div><div id="words"></div><div id="hint" aria-live="polite"></div></section><div id="answers"></div><footer id="score"></footer></main>
@@ -40,7 +73,7 @@ function start(){
  $('comb').innerHTML=deck.map((_,j)=>'<div class="cell"><span>'+(j+1)+'</span></div>').join('')
  $('answers').replaceChildren()
  for(let k of [['m','f'],['s','p'],['ms','mp','fs','fp'],['ms','mp','fs','fp']][level]){
- let b=document.createElement('button');b.textContent=labels[k];b.onclick=()=>answer(k,b);$('answers').append(b)}
+ let b=document.createElement('button');b.textContent=labels[k].replace(' ','\n');b.onclick=()=>answer(k,b);$('answers').append(b)}
  render()
 }
 function render(){
@@ -84,7 +117,8 @@ $('next').onclick=()=>{$('level').selectedIndex=(level+1)%4;start()}
 $('end').oncancel=e=>e.preventDefault()
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Son activé':'Son coupé';audio()}
 $('screen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.onfullscreenchange=()=>$('screen').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'
+document.onfullscreenchange=()=>$('screen').textContent=document.fullscreenElement?'Quitter':'Plein écran'
 if(!document.documentElement.requestFullscreen)$('screen').hidden=true
 start()
 </script></html>
+
