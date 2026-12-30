@@ -34,6 +34,10 @@ HUB_FR = {"mental": "calcul-mental", "numeration": "numeration", "geometrie": "g
 HUB_OTHER = {"mental": "mental-arithmetic", "numeration": "number-sense", "geometrie": "geometry",
              "mesures": "measurement", "problemes": "word-problems", "pose": "written-calculation",
              "logique": "logic", "codage": "coding"}
+PATH_ROOT = {"fr": "/parcours/", "en": "/en/skills/", "es": "/es/skills/", "zh": "/zh/skills/"}
+PATH_LABEL = {"fr": "Parcours par compétence", "en": "Learning pathway",
+              "es": "Itinerario de aprendizaje", "zh": "学习路径"}
+LEVEL_LABEL = {"fr": "Tous les jeux", "en": "All games", "es": "Todos los juegos", "zh": "全部游戏"}
 
 def route(href, base="/"):
     if not isinstance(href, str) or not href.strip():
@@ -65,6 +69,11 @@ class Page(HTMLParser):
         self.offsets = [0]
         self.offsets.extend(m.end() for m in re.finditer("\n", source))
         self.anchors = set()
+        self.follow_anchors = set()
+        self.pathway_anchors = set()
+        self.article_stack = []
+        self.in_h1 = False
+        self.h1_parts = []
         self.canonicals = set()
         self.noindex = self.nofollow = self.redirect = False
         self.language = ""
@@ -74,6 +83,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "h1":
+            self.in_h1 = True
+        if tag == "article":
+            self.article_stack.append(bool(a.get("data-game")))
         if tag == "html":
             self.language = (a.get("lang") or "").lower().split("-")[0]
         if tag == "meta":
@@ -88,8 +101,20 @@ class Page(HTMLParser):
             target = route(a.get("href"), self.address)
             if target:
                 self.anchors.add(target)
+                if "nofollow" not in (a.get("rel") or "").lower().split():
+                    self.follow_anchors.add(target)
+                    if any(self.article_stack):
+                        self.pathway_anchors.add(target)
+
+    def handle_data(self, data):
+        if self.in_h1:
+            self.h1_parts.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
+        if tag == "article" and self.article_stack:
+            self.article_stack.pop()
         if tag in {"main", "body", "html"}:
             line, col = self.getpos()
             self.ends[tag] = self.offsets[line - 1] + col
@@ -101,6 +126,9 @@ class Page(HTMLParser):
 
     def insertion(self):
         return next((self.ends[k] for k in ("main", "body", "html") if k in self.ends), None)
+
+    def heading(self):
+        return " ".join("".join(self.h1_parts).split())
 
 def clean(source):
     for start, end in ((START, END), (OLD_START, OLD_END)):
@@ -218,9 +246,67 @@ def hub(root, g, lang):
             return address
     return None
 
-def render(g, targets, category_url, lang):
+def level_hub(root, g, lang):
+    """Fall back to a real level page only when no category hub exists."""
+    category = (HUB_FR if lang == "fr" else HUB_OTHER).get(g.group)
+    if category:
+        for level in g.levels:
+            address = HUB_ROOT[lang] + level.lower() + "/" + category + "/"
+            f = file_at(root, address)
+            if f and Page(f.read_bytes().decode("utf-8"), address).indexable(lang):
+                return None
+    for level in g.levels:
+        address = HUB_ROOT[lang] + level.lower() + "/"
+        f = file_at(root, address)
+        if address not in g.page.anchors and f and Page(f.read_bytes().decode("utf-8"), address).indexable(lang):
+            return address, level
+    return None
+
+def pathways(root, lang, games):
+    """Reverse only explicit catalogue-card links in real learning pathways.
+
+    A general header/footer link is not evidence that a game belongs to a
+    pathway. The smallest actual pathway is preferred to a broad collection.
+    """
+    result = {}
+    directory = root / PATH_ROOT[lang].strip("/")
+    count = 0
+    for path in sorted(directory.glob("*/index.html")):
+        address = "/" + path.parent.relative_to(root).as_posix() + "/"
+        page = Page(path.read_bytes().decode("utf-8"), address)
+        members = page.pathway_anchors & games.keys()
+        heading = page.heading()
+        if not members or not heading or not page.indexable(lang) or page.nofollow:
+            continue
+        count += 1
+        for member in members:
+            result.setdefault(member, []).append((len(members), address, heading))
+    for matches in result.values():
+        matches.sort()
+    return result, count
+
+def best_pathway(game, matches):
+    if not matches:
+        return None
+    # Do not add a different, less specific pathway when the most useful
+    # one already has an editorial link on the fiche.
+    _, address, heading = matches[0]
+    return (address, heading) if address not in game.page.anchors else None
+
+FICHE_ROUTE = re.compile(r"^/(?:en/|es/|zh/)?fiches/[^/]+/$")
+
+def audit_editorial(root, games):
+    """Report unresolved manual fiche URLs; never rewrite them by guessing."""
+    missing = {}
+    for p, game in sorted(games.items()):
+        for target in sorted(game.page.anchors):
+            if FICHE_ROUTE.fullmatch(target) and not file_at(root, target):
+                missing.setdefault(target, []).append(p)
+    return missing
+
+def render(g, targets, category_url, lang, pathway=None, level=None):
     title, more, grades = LABELS[lang]
-    if not targets and not category_url:
+    if not targets and not category_url and not pathway and not level:
         return ""
     def link(url, label, badge=""):
         b = ('<small style="display:block;color:#ffdc91;font-weight:bold">' + escape(badge) + '</small>') if badge else ""
@@ -234,6 +320,10 @@ def render(g, targets, category_url, lang):
     if category_url:
         label = ("Tous les jeux — " if lang == "fr" else more) + g.group_name
         items.append(link(category_url, label))
+    if pathway:
+        items.append(link(pathway[0], pathway[1], PATH_LABEL[lang]))
+    if level:
+        items.append(link(level[0], LEVEL_LABEL[lang] + " — " + grades[LEVELS.index(level[1])]))
     return (START + '<section id="maillage-auto" aria-labelledby="maillage-auto-titre" '
             'style="box-sizing:border-box;clear:both;width:100%;max-width:960px;margin:24px auto;'
             'padding:clamp(14px,3vw,24px);background:#1b1611;color:#fff4da;'
@@ -245,12 +335,14 @@ def render(g, targets, category_url, lang):
 
 def process(root, lang, fr_by_id, write=False):
     games, total, skipped = read_games(root, lang, fr_by_id)
+    pathway_index, pathway_count = pathways(root, lang, games)
+    missing = audit_editorial(root, games)
     incoming = Counter()
     manual = {}
     choices = {}
     for p, g in games.items():
         manual[p] = (g.page.anchors & games.keys()) - {p}
-        incoming.update(manual[p])
+        incoming.update(manual[p] & g.page.follow_anchors)
     # Deterministic relevance first; balance equally relevant candidates by
     # their existing inbound links to prevent directing traffic to only a few games.
     for p, g in sorted(games.items()):
@@ -285,13 +377,15 @@ def process(root, lang, fr_by_id, write=False):
                 incoming[old.path] -= 1
                 incoming[p] += 1
                 break
-    changed = links = hubs = blocks = 0
+    changed = links = hubs = blocks = pathway_links = level_links = 0
     for p, g in sorted(games.items()):
         targets = choices[p]
         cat = hub(root, g, lang)
+        pathway = best_pathway(g, pathway_index.get(p))
+        level = level_hub(root, g, lang)
         assert all(t.path not in g.page.anchors and t.path in games and score(g, t) is not None for t in targets)
         assert len({t.path for t in targets}) == len(targets) <= 4
-        block = render(g, targets, cat, lang)
+        block = render(g, targets, cat, lang, pathway, level)
         i = g.page.insertion()
         result = g.clean[:i] + block + g.clean[i:]
         if result != g.raw:
@@ -300,11 +394,17 @@ def process(root, lang, fr_by_id, write=False):
                 g.file.write_bytes(result.encode("utf-8"))
         links += len(targets)
         hubs += bool(cat)
+        pathway_links += bool(pathway)
+        level_links += bool(level)
         blocks += bool(block)
     zero_incoming = sum(not incoming[p] for p in games)
     print(f"{lang}: catalogue={total}, eligible={len(games)}, modified={changed}, "
           f"managed_sections={blocks}, related_links={links}, category_links={hubs}, "
+          f"pathways_analyzed={pathway_count}, pathway_links={pathway_links}, level_links={level_links}, "
+          f"editorial_missing_targets={len(missing)}, editorial_missing_edges={sum(map(len, missing.values()))}, "
           f"without_incoming_from_other_eligible_sheets={zero_incoming}, skipped={dict(skipped)}")
+    for target, sources in sorted(missing.items()):
+        print(f"  Editorial link missing: {target} ({len(sources)} sources; e.g. {sources[0]})")
     return changed
 
 def main():

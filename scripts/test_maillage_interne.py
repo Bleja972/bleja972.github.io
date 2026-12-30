@@ -101,5 +101,58 @@ class InternalLinksTest(unittest.TestCase):
         self.assertIn('</script>' + m.START, main.read_text())
         self.assertIn(m.END + '</main>', main.read_text())
 
+    def pathway(self, lang, name, heading, members, extra="", robots=""):
+        address = m.PATH_ROOT[lang] + name + "/"
+        f = self.root / address.strip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        cards = "".join(f'<article data-game="test"><a href="{p}">Fiche</a></article>' for p in members)
+        f.write_text(f'<html lang="{lang}"><head>{robots}<link rel="canonical" href="{m.BASE}{address}"></head>'
+                     f'<body><h1>{heading}</h1>{extra}{cards}</body></html>', encoding="utf-8")
+        return address, f
+
+    def test_select_specific_reciprocal_pathway(self):
+        a, main = self.add("fr", "a")
+        b, _ = self.add("fr", "b")
+        c, _ = self.add("fr", "c")
+        broad, _ = self.pathway("fr", "broad", "Calcul mental", [a, b, c])
+        selected, path = self.pathway("fr", "narrow", "Compléments <em>à 10</em>", [a, b])
+        false_match, _ = self.pathway("fr", "header-only", "Other", [c],
+                                    extra=f'<nav><a href="{a}">Accueil</a></nav>')
+        hidden, _ = self.pathway("fr", "hidden", "Hidden", [a], robots='<meta name="robots" content="noindex">')
+        foreign, _ = self.pathway("en", "foreign", "English", [a])
+        self.execute()
+        block = main.read_text().split(m.START)[1].split(m.END)[0]
+        self.assertIn(selected, block)
+        self.assertIn("Compléments à 10", block)
+        for excluded in (broad, false_match, hidden, foreign):
+            self.assertNotIn(excluded, block)
+        self.assertEqual(self.execute(), 0)
+        # A pathway that no longer contains this game must not retain its backlink.
+        path.write_text(path.read_text().replace(a, b), encoding="utf-8")
+        self.execute()
+        self.assertNotIn(selected, main.read_text())
+        self.assertIn(broad, main.read_text())
+        self.assertEqual(self.execute(), 0)
+
+    def test_no_duplicate_pathway_and_level_fallback(self):
+        address = m.PATH_ROOT["es"] + "specific/"
+        p, main = self.add("es", "principal", group="mesures", extra=f'<a href="{address}">Editorial</a>')
+        self.pathway("es", "specific", "Medidas", [p])
+        level = self.root / "es/nivel/ce1/index.html"
+        level.parent.mkdir(parents=True)
+        level.write_text('<html lang="es"><main><h1>Segundo</h1></main></html>', encoding="utf-8")
+        self.execute()
+        html = main.read_text()
+        self.assertEqual(html.count(address), 1)
+        self.assertIn("/es/nivel/ce1/", html)
+        self.assertEqual(self.execute(), 0)
+
+    def test_editorial_missing_link_is_reported_and_preserved(self):
+        _, main = self.add("fr", "a", extra='<a href="/fiches/obsolete/">Old</a>')
+        self.execute()
+        games, _, _ = m.read_games(self.root, "fr", {})
+        self.assertEqual(m.audit_editorial(self.root, games), {"/fiches/obsolete/":["/fiches/a/"]})
+        self.assertIn('href="/fiches/obsolete/"', main.read_text())
+
 if __name__ == "__main__":
     unittest.main()
