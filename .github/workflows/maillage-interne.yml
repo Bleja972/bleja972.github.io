@@ -1,0 +1,70 @@
+name: SEO - maillage interne automatique
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/catalogue-v2/catalogue*.json'
+      - 'fiches/**'
+      - 'en/fiches/**'
+      - 'es/fiches/**'
+      - 'zh/fiches/**'
+      - 'niveau/**'
+      - 'en/level/**'
+      - 'es/nivel/**'
+      - 'zh/grade/**'
+      - 'scripts/maillage_interne.py'
+      - 'scripts/test_maillage_interne.py'
+      - '.github/workflows/maillage-interne.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: maillage-interne
+  cancel-in-progress: false
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Tester, recalculer et publier le maillage
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            python3 scripts/test_maillage_interne.py
+            python3 scripts/maillage_interne.py
+            python3 scripts/maillage_interne.py --check
+            git add -u -- fiches en/fiches es/fiches zh/fiches
+            if git diff --cached --quiet; then
+              echo "Maillage déjà synchronisé."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git diff --cached --shortstat
+            git commit -m "SEO: actualiser les liens internes des fiches (4 langues)"
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Publication concurrente : nouvel essai $attempt"
+            sleep 3
+          done
+          exit 1
+      # GITHUB_TOKEN pushes alone do not trigger a branch-based Pages build.
+      - name: Demander la mise en ligne GitHub Pages
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
