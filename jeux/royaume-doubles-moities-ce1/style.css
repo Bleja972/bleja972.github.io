@@ -28,7 +28,7 @@ header{width:100%;display:flex;justify-content:space-between;align-items:center;
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
 .pile{min-height:95px;display:flex;align-content:center;justify-content:center;flex-wrap:wrap;gap:1px;padding:8px;border:1px solid #dcc18177;background:#04080a86;border-radius:16px;position:relative}
 .pile b{width:100%;font:bold 1.15em Georgia;margin:3px 0;color:#ffda88}
-.pile i{width:min(var(--sz),19%)!important}
+.pile i{width:min(var(--sz,36px),18%)!important}
 .pile .ten{background-color:#163848;border:1px solid #88ddff;border-radius:8px}
 .pile i em{font:bold 14px system-ui;color:#fff;text-shadow:0 1px 3px #000,0 1px 3px #000;display:block;padding-top:20%}
 .pile:first-child{border-color:#5bacff}.pile:last-child{border-color:#ff8755}
