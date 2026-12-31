@@ -27,6 +27,8 @@ on:
       - 'en/printables/**'
       - 'es/printables/**'
       - 'zh/printables/**'
+      - 'assets/parcours-auto.js'
+      - 'scripts/parcours.cjs'
       - 'scripts/maillage_interne.py'
       - 'scripts/test_maillage_interne.py'
       - 'scripts/maillage_ressources.py'
@@ -60,10 +62,13 @@ jobs:
             before=$(git rev-parse HEAD)
             python3 scripts/test_maillage_interne.py
             python3 scripts/test_maillage_ressources.py
+            node scripts/parcours.cjs
+            node scripts/parcours.cjs --check
             python3 scripts/maillage_interne.py
             python3 scripts/maillage_ressources.py
             python3 scripts/maillage_interne.py --check
             python3 scripts/maillage_ressources.py --check
+            git add -- index.html en/index.html es/index.html zh/index.html parcours en/skills es/skills zh/skills
             git add -u -- fiches en/fiches es/fiches zh/fiches generateurs en/generators es/generators zh/generators ressources-a-imprimer en/printables es/printables zh/printables
             if git diff --cached --quiet; then
               echo "Maillage déjà synchronisé."

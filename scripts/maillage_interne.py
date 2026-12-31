@@ -15,14 +15,14 @@ from urllib.parse import urljoin, urlsplit, unquote
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://bleja972.github.io"
 LANGS = ("fr", "en", "es", "zh")
-LEVELS = ("CP", "CE1", "CE2", "CM1", "CM2")
+LEVELS = ("CP", "CE1", "CE2", "CM1", "CM2", "6e")
 START, END = "<!-- maillage-auto:start -->", "<!-- maillage-auto:end -->"
 OLD_START, OLD_END = "<!-- geometry-links-start -->", "<!-- geometry-links-end -->"
 LABELS = {
     "fr": ("Pour poursuivre les apprentissages", "Tous les jeux de", LEVELS),
-    "en": ("Keep practising", "More games: ", ("Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5")),
-    "es": ("Sigue practicando", "Más juegos: ", ("1.º", "2.º", "3.º", "4.º", "5.º")),
-    "zh": ("继续练习", "更多游戏：", ("一年级", "二年级", "三年级", "四年级", "五年级")),
+    "en": ("Keep practising", "More games: ", ("Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6")),
+    "es": ("Sigue practicando", "Más juegos: ", ("1.º", "2.º", "3.º", "4.º", "5.º", "6.º")),
+    "zh": ("继续练习", "更多游戏：", ("一年级", "二年级", "三年级", "四年级", "五年级", "六年级")),
 }
 HUB_ROOT = {"fr": "/niveau/", "en": "/en/level/", "es": "/es/nivel/", "zh": "/zh/grade/"}
 HUB_FR = {"mental": "calcul-mental", "numeration": "numeration", "geometrie": "geometrie",
@@ -140,7 +140,7 @@ def clean(source):
     return source
 
 def skill_key(value):
-    return re.sub(r"-(?:cp|ce1|ce2|cm1|cm2)$", "", str(value or "").lower().strip())
+    return re.sub(r"-(?:cp|ce1|ce2|cm1|cm2|6e)$", "", str(value or "").lower().strip())
 
 def group_key(g):
     return str(g.get("group") or g.get("category") or "").strip().lower()
