@@ -1,0 +1,418 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script defer data-visite-jeu src="/assets/visite-jeu.js?v=1"></script><script defer src="/assets/accueil-blanc.js?v=2612"></script><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui, Arial, sans-serif;
+  color: #f4f7ff;
+  background: #040914;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(rgba(3,8,18,.45), rgba(2,7,16,.62)), url('https://bleja972-github-io.pages.dev/medias-jeux/6da6216a990bd72e2540c31d8610909dfcba9320.webp') center / cover fixed;
+}
+main { width: min(100%, 1150px); margin: auto; padding: 18px 16px; }
+h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 4vw, 2.35rem);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  text-shadow: 0 0 24px #8acaff88;
+}
+.subtitle { color: #d7e6fa; font-size: .9rem; }
+.top, .info, .controls, .answer, .step { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.top { justify-content: space-between; margin-bottom: 14px; }
+.info span {
+  padding: 8px 12px; border-radius: 13px;
+  background: #081322e8; border: 1px solid #8cc9ff;
+  box-shadow: 0 0 14px #3b9dff37; font-weight: 750;
+}
+.panel {
+  padding: clamp(8px, 2vw, 22px);
+  background: linear-gradient(145deg,#101e31eb,#070d18f2);
+  border: 1px solid #769abd; border-radius: 19px;
+  box-shadow: inset 0 0 0 1px #85baff25, 0 14px 42px #0008;
+}
+.operation { padding: 4px 0 16px; text-align: center; font-weight: 800; }
+.op-grid {
+  display: inline-grid; grid-template-columns: repeat(4, 1em);
+  gap: 1px 9px; font-size: clamp(24px, 4vw, 34px);
+  font-variant-numeric: tabular-nums; line-height: 1.1; color: #ffdf63;
+  text-shadow: 0 0 11px #f7c24265;
+}
+.op-grid .carry { min-height: 1.1em; font-size: .56em; align-self: end; }
+.op-grid .carry.visible { color: #ffe89c; animation: born .6s ease-out; }
+.op-grid .result { min-height: 1.3em; border-top: 2px solid #d7ebff; padding-top: 4px; }
+.op-grid .result.revealed { color: #abffd4; animation: born .45s ease-out; }
+.mat {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 1px solid #6489ae; border-radius: 12px; overflow: hidden;
+  background: #091521ad;
+}
+.place { min-width: 0; border-inline-end: 1px solid #526d8d; display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.place:last-child { border-inline-end: 0; }
+.heading {
+  padding: 8px 2px; text-align: center; font-weight: 800;
+  font-size: clamp(.72rem, 2.6vw, 1rem);
+  background: linear-gradient(#172e4b,#0a1729);
+  border-bottom: 1px solid #56799a;
+}
+.tokens { display: contents; }
+.group {
+  display: flex; align-content: center; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 7px; padding: 8px 5px 10px; min-height: 51px;
+}
+.separator { align-self: center; width: 80%; margin: auto; border-top: 1px dashed #809dbd90; }
+.token {
+  --shine: #ffc5c9; --body: #e33c53; --deep: #6e102a; --edge: #49091a;
+  display: inline-grid; place-items: center; position: relative;
+  flex: 0 0 auto; width: clamp(25px, 4.6vw, 46px); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid var(--shine);
+  background:
+    radial-gradient(ellipse at 31% 17%, #ffffff93, transparent 36%),
+    repeating-conic-gradient(from 35deg, #fff0 0deg, #ffffff10 3deg, #0002 5deg, #fff0 7deg),
+    linear-gradient(145deg, var(--shine), var(--body) 38%, var(--deep) 74%, var(--body));
+  color: #fff; font-size: clamp(.65rem, 1.7vw, .98rem); font-weight: 900;
+  letter-spacing: -.04em; text-shadow: 0 -1px #000, 0 1px 2px #000;
+  transform: perspective(200px) rotateX(17deg);
+  box-shadow: inset 0 0 0 2px var(--edge), inset 0 0 0 3px #ffffff61,
+    inset 0 -5px 8px #0007, 0 3px 0 var(--edge), 0 6px 7px #000b;
+}
+.token.t { --shine: #fff3a9; --body: #d6a027; --deep: #79500d; --edge: #513203; }
+.token.h { --shine: #c8efff; --body: #2c9ffa; --deep: #174486; --edge: #09284c; }
+.token.second { outline: 1px dashed #ffffffad; outline-offset: -5px; }
+.tenpack {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: 100%;
+  padding: 7px; border: 2px solid transparent; border-radius: 24px;
+}
+.tenpack.active { background: #ff925629; border-color: #ff8f59; box-shadow: 0 0 19px #ff825da1; animation: pulse .55s infinite alternate; }
+.tenpack.vanish { animation: collapse .45s ease-in forwards; }
+.newten { animation: born .75s ease-out; }
+.circled-ten::after { content: ''; position: absolute; inset: -5px; border: 2px solid #ffdd76; border-radius: 50%; box-shadow: 0 0 11px #ffcf69; pointer-events: none; }
+.notice { min-height: 2.7em; margin: 9px 0; display: grid; place-items: center; text-align: center; font-weight: 750; color: #a1f7cc; }
+.notice[data-kind="error"] { color: #ffb0ba; }
+.panel2 { padding: 8px; margin-bottom: 12px; background: #0c1b2c; border: 1px solid #4b6785; border-radius: 12px; }
+.steps { display: grid; gap: 8px; }
+.step, .controls, .answer { justify-content: center; }
+.stepLabel, .digit label { font-weight: 700; }
+.expr { color: #ffdf63; font-size: 1.25rem; font-weight: 850; white-space: nowrap; }
+.expr .second { color: #d7c7ff; }
+.expr .carry { color: #9bdcff; }
+button, input { font: inherit; }
+button {
+  border: 1px solid #98d4ff; border-radius: 11px; padding: 9px 15px;
+  color: #fff; font-weight: 800; cursor: pointer; touch-action: manipulation;
+  background: linear-gradient(#57a6e5,#1b4474 58%,#112d50);
+  box-shadow: inset 0 1px 3px #fff6, 0 2px 0 #14283e, 0 0 13px #409aff4d;
+  text-shadow: 0 1px 2px #000b;
+}
+button:hover:not(:disabled) { filter: brightness(1.16); }
+button:disabled { opacity: .48; cursor: default; }
+button.alt { background: linear-gradient(#f1b260,#94601b 58%,#704615); border-color: #ffe1ad; box-shadow: inset 0 1px 3px #fff6, 0 0 13px #ffac4e55; }
+button:focus-visible, input:focus-visible { outline: 3px solid #ffe195; outline-offset: 3px; }
+input {
+  width: 51px; height: 42px; text-align: center; font-size: 1.35rem; font-weight: 800;
+  color: #0d233a; background: #edf7ff; border: 1px solid #8cc5f7; border-radius: 9px;
+  box-shadow: inset 0 0 5px #36699f55;
+}
+input:disabled { opacity: .66; }
+.answer { margin-top: 12px; align-items: end; }
+.digit { text-align: center; }
+.digit label { display: block; margin-bottom: 3px; font-size: .78rem; }
+.summary { font-size: 1.25rem; font-weight: 800; text-align: center; padding: 14px; }
+.hidden { display: none !important; }
+.flash {
+  position: fixed; pointer-events: none; z-index: 5; width: 32px; height: 32px;
+  border-radius: 50%; background: radial-gradient(circle,#fff,#ffd66b 28%,#ff984444 61%,transparent 72%);
+  animation: flash .68s ease-out both; box-shadow: 0 0 24px #ffdc70;
+}
+@keyframes flash { from { transform: scale(.25); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+@keyframes pulse { to { box-shadow: 0 0 28px #ff825d; } }
+@keyframes collapse { to { transform: scale(.08); opacity: 0; } }
+@keyframes born { 0% { transform: scale(.15); opacity: 0; } 55% { transform: scale(1.2); } 100% { opacity: 1; } }
+@media(max-width: 480px) {
+  main { padding: 10px 6px; }
+  .group { gap: 4px; padding-inline: 3px; }
+  .tenpack { gap: 4px; padding: 4px 0; }
+  .stepLabel { flex-basis: 100%; text-align: center; font-size: .88rem; }
+  .info span { padding: 5px 8px; font-size: .8rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .flash { display: none; }
+  .tenpack.vanish { opacity: 0; }
+}
+
+[hidden] { display: none !important; }
+.toolbar { margin-bottom: 14px; justify-content: flex-start; }
+select { font: inherit; color: #f4f7ff; background: #102741; border: 1px solid #98d4ff; border-radius: 9px; padding: 7px; }
+.material-column { min-width: 0; border-inline-end: 1px solid #526d8d; }
+.material-column:last-child { border-inline-end: 0; }
+.material-column .heading { margin: 0; }
+.material-column .group { min-height: 106px; align-content: flex-start; color: #bdd0e6; }
+.material-column button.token { padding: 0; }
+.token:disabled { opacity: .8; }
+.token.crossed::after { content: ''; position: absolute; width: 112%; height: 3px; background: #ff9bac; transform: rotate(-45deg); box-shadow: 0 0 5px #39020b; pointer-events: none; }
+.token.crossed { opacity: .42; }
+</style><title>Spaceship Subtraction — No Regrouping · Year 3</title><meta name="description" content="Subtract using place-value blocks on the spaceship."><link rel="canonical" href="https://bleja972.github.io/en/games/soustractions-sans-echange-vaisseau-spatial/"><link rel="related" href="https://bleja972.github.io/en/fiches/soustractions-sans-echange-vaisseau-spatial/" title="Teaching notes"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/soustractions-sans-echange-vaisseau-spatial/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/soustractions-sans-echange-vaisseau-spatial/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/soustractions-sans-echange-vaisseau-spatial/"><link rel="alternate" hreflang="zh-Hans" href="https://bleja972.github.io/zh/games/soustractions-sans-echange-vaisseau-spatial/"><style>main{padding-top:52px}select#level{line-height:1.4;min-height:40px;color-scheme:dark;font:16px Arial,sans-serif}</style></head><body><main>
+  <header class="top">
+    <div><h1>Spaceship Subtraction</h1><div class="subtitle">Subtract without regrouping · Year 3</div></div>
+    <div class="info"><span id="progress"></span><span id="score"></span></div>
+  </header>
+  <div class="controls toolbar">
+    <label for="level">Level</label>
+    <select id="level">
+      <option value="2">1 · Two-digit numbers</option>
+      <option value="3">2 · Three-digit numbers</option>
+      <option value="mix">3 · Mixed challenge</option>
+    </select>
+    <button id="restart" class="alt">↻ New game</button>
+  </div>
+  <section class="panel">
+    <div class="operation" id="operation" role="img"></div>
+    <div class="mat" id="material" aria-label="Place value counters"></div>
+    <div class="notice" id="notice" role="status"></div>
+    <div id="steps" class="panel2 steps"></div>
+    <div class="controls">
+      <button id="undo">Undo last move</button>
+      <button id="reset">Clear marks</button>
+      <button id="next" class="alt" hidden>Next subtraction →</button>
+    </div>
+  </section>
+<p><a style="color:white" href="https://bleja972-github-io.pages.dev/pdf/column-subtraction-without-exchanging-ce1-en.pdf" target="_blank" rel="noopener">Printable worksheet (PDF)</a></p></main>
+<script>function sound(ok=true){try{const audio=new (window.AudioContext||window.webkitAudioContext)(),osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(ok?660:220,audio.currentTime);if(ok)osc.frequency.exponentialRampToValueAtTime(990,audio.currentTime+.12);gain.gain.setValueAtTime(.055,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.2);osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.22);osc.onended=()=>audio.close()}catch(e){}}
+function burst(rect){const e=document.createElement('span');e.className='flash';e.style.left=(rect.left+rect.width/2-16)+'px';e.style.top=(rect.top+rect.height/2-16)+'px';e.style.width='32px';e.style.height='32px';document.body.append(e);setTimeout(()=>e.remove(),700)}
+'use strict';
+
+const $ = id => document.getElementById(id);
+const places = [
+  { value: 1, label: 'Ones', style: 'u' },
+  { value: 10, label: 'Tens', style: 't' },
+  { value: 100, label: 'Hundreds', style: 'h' }
+];
+const total = 8;
+const digit = (number, place) => Math.floor(number / place) % 10;
+const random = max => Math.floor(Math.random() * (max + 1));
+let series = [];
+let previous = new Set();
+let index, score, phase, incorrect, current;
+let history = [];
+let columns = [];
+let results = [];
+
+function makeProblem() {
+  const level = $('level').value;
+  const length = level === 'mix' ? 2 + random(1) : Number(level);
+  let a = 0, b = 0;
+  for (let position = 0; position < length; position++) {
+    const first = position === length - 1 ? 1 + random(8) : random(9);
+    a += first * 10 ** position;
+    b += random(first) * 10 ** position;
+  }
+  return { a, b, length };
+}
+
+function start() {
+  const lastSeries = [...series];
+  previous = new Set(lastSeries.map(({a,b}) => a + '-' + b));
+  const used = new Set(previous);
+  series = [];
+  while (series.length < total) {
+    const problem = makeProblem();
+    const key = problem.a + '-' + problem.b;
+    if (!problem.b || problem.a === problem.b || used.has(key)) continue;
+    used.add(key);
+    series.push(problem);
+  }
+  index = 0;
+  score = 0;
+  render();
+}
+
+function notice(message, error = false) {
+  $('notice').textContent = message;
+  $('notice').dataset.kind = error ? 'error' : 'normal';
+}
+
+function updateOperationLabel() {
+  const displayed = [...results].reverse().map(cell => cell.textContent || 'blank').join(', ');
+  $('operation').setAttribute('aria-label', `Column subtraction: ${current.a} minus ${current.b}. Answer below the line: ${displayed}.`);
+}
+
+function drawOperation() {
+  const board = document.createElement('div');
+  board.className = 'op-grid';
+  board.style.gridTemplateColumns = `repeat(${current.length + 1}, 1em)`;
+  board.setAttribute('aria-hidden', 'true');
+  const rows = [
+    ['', ...String(current.a)],
+    ['−', ...String(current.b).padStart(current.length, ' ')],
+    Array(current.length + 1).fill('')
+  ];
+  results = [];
+  for (const [rowIndex, row] of rows.entries()) {
+    for (const [column, value] of row.entries()) {
+      const cell = document.createElement('span');
+      cell.textContent = value;
+      if (rowIndex === 2 && column > 0) {
+        cell.className = 'result';
+        results.unshift(cell);
+      }
+      board.append(cell);
+    }
+  }
+  $('operation').replaceChildren(board);
+  updateOperationLabel();
+}
+
+function mark(button, pressed) {
+  button.classList.toggle('crossed', pressed);
+  button.setAttribute('aria-pressed', String(pressed));
+}
+
+function createColumn(place, position) {
+  const first = digit(current.a, place.value);
+  const second = digit(current.b, place.value);
+  const column = document.createElement('section');
+  column.className = 'material-column';
+  const heading = document.createElement('h2');
+  heading.className = 'heading';
+  heading.textContent = place.label;
+  const group = document.createElement('div');
+  group.className = 'group';
+  column.append(heading, group);
+  const tokens = Array.from({ length: first }, () => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `token ${place.style}`;
+    button.textContent = place.value;
+    button.setAttribute('aria-label', `Counter worth ${place.value}`);
+    mark(button, false);
+    button.addEventListener('click', () => {
+      const pressed = button.getAttribute('aria-pressed') === 'true';
+      history.push({ button, pressed, position });
+      mark(button, !pressed);
+      updateControls();
+    });
+    group.append(button);
+    return button;
+  });
+  if (!first) group.textContent = 'No counters';
+
+  const step = document.createElement('form');
+  step.className = 'step';
+  const label = document.createElement('label');
+  label.className = 'stepLabel';
+  label.htmlFor = 'answer-' + position;
+  label.textContent = `Subtract · ${place.label.toLowerCase()}`;
+  const expression = document.createElement('span');
+  expression.className = 'expr';
+  expression.textContent = `${first} − ${second} =`;
+  const field = document.createElement('input');
+  field.id = label.htmlFor;
+  field.inputMode = 'numeric';
+  field.maxLength = 1;
+  field.autocomplete = 'off';
+  field.setAttribute('aria-label', `Answer for the ${place.label.toLowerCase()} column`);
+  field.addEventListener('input', () => { field.value = field.value.replace(/\D/g, ''); });
+  const submit = document.createElement('button');
+  submit.textContent = 'Check';
+  step.append(label, expression, field, submit);
+  step.addEventListener('submit', event => {
+    event.preventDefault();
+    validate(position);
+  });
+  $('material').prepend(column);
+  $('steps').append(step);
+  return { tokens, step, field, submit, first, second };
+}
+
+function updateControls() {
+  for (const [position, column] of columns.entries()) {
+    column.step.hidden = position > phase;
+    const editable = position === phase;
+    column.field.disabled = !editable;
+    column.submit.disabled = !editable;
+    for (const token of column.tokens) token.disabled = position < phase;
+  }
+  const finished = phase === columns.length;
+  $('undo').disabled = finished || !history.length;
+  $('reset').disabled = finished;
+  $('next').hidden = !finished || index === total - 1;
+}
+
+function render() {
+  current = series[index];
+  phase = 0;
+  incorrect = false;
+  history = [];
+  $('material').replaceChildren();
+  $('steps').replaceChildren();
+  $('material').style.gridTemplateColumns = `repeat(${current.length}, minmax(0, 1fr))`;
+  drawOperation();
+  columns = places.slice(0, current.length).map(createColumn);
+  $('progress').textContent = `Subtraction ${index + 1} / ${total}`;
+  $('score').textContent = `Correct on the first try: ${score}`;
+  updateControls();
+  notice('Start with the ones. Cross out the counters you need to take away, then enter how many are left.');
+}
+
+function validate(position) {
+  if (position !== phase) return;
+  const { tokens, field, first, second } = columns[position];
+  const crossed = tokens.filter(token => token.getAttribute('aria-pressed') === 'true').length;
+  if (crossed !== second || field.value === '' || Number(field.value) !== first - second) {
+    incorrect = true;
+    notice(crossed !== second ? 'Check how many counters you crossed out in this column.' : 'Count the counters left and check your answer.', true);
+    sound(false);
+    return;
+  }
+  const remaining = current.a - current.b;
+  const leadingZero = position > 0 && remaining < places[position].value;
+  const cell = results[position];
+  cell.textContent = leadingZero ? '' : first - second;
+  cell.classList.add('revealed');
+  updateOperationLabel();
+  burst(cell.getBoundingClientRect());
+  sound();
+  history = history.filter(item => item.position !== position);
+  phase++;
+  updateControls();
+  if (phase < columns.length) {
+    notice(`Now try the ${places[phase].label.toLowerCase()} column.`);
+    return;
+  }
+  if (!incorrect) score++;
+  $('score').textContent = `Correct on the first try: ${score}`;
+  const equation = `${current.a} − ${current.b} = ${remaining}.`;
+  if (index === total - 1) {
+    $('progress').textContent = 'Game over';
+    notice(`${equation} You got ${score} out of ${total} right on the first try (${Math.round(score / total * 100)}%).`);
+  } else {
+    notice(`Well done! ${equation}`);
+  }
+}
+
+$('undo').addEventListener('click', () => {
+  const last = history.pop();
+  if (last) mark(last.button, last.pressed);
+  updateControls();
+});
+$('reset').addEventListener('click', () => {
+  for (const column of columns.slice(phase)) {
+    column.tokens.forEach(token => mark(token, false));
+    column.field.value = '';
+  }
+  history = [];
+  updateControls();
+});
+$('next').addEventListener('click', () => {
+  if (phase === columns.length && index < total - 1) {
+    index++;
+    render();
+  }
+});
+$('level').addEventListener('change', start);
+$('restart').addEventListener('click', start);
+start();
+</script></body></html>
