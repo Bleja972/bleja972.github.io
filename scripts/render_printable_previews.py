@@ -92,7 +92,7 @@ def preview(pdf, lang):
                     continue
                 lines = [line.strip() for line in p.get_text().splitlines() if line.strip()]
                 for line in lines[:20]:
-                    if pattern.fullmatch(line):
+                    if pattern.fullmatch(re.sub(r"\s*·\s*\d+$", "", line)):
                         evidence.append(n+1)
                         break
         # The five CM1 evaluation booklets were verified as 7 exercises + 7 answer pages.
@@ -103,6 +103,35 @@ def preview(pdf, lang):
     cache[key] = info
     done[key] = info
     return info
+
+# The game library reads its covers from one PDF-to-WebP map per language.
+# These PDFs are linked from the game catalogues, not from static print cards.
+def shipyard_covers():
+    for lang in labels:
+        suffix = "" if lang == "fr" else "-" + lang
+        catalogue = ROOT / "assets/catalogue-v2" / f"catalogue{suffix}.json"
+        games = json.loads(catalogue.read_text(encoding="utf-8"))
+        index = ROOT / "assets/print-library" / f"{lang}.json"
+        raw = index.read_text(encoding="utf-8")
+        covers = json.loads(raw)
+        before = covers.copy()
+        for grade in ("cm1", "cm2"):
+            slug = f"chantier-leonard-{grade}"
+            game = next((g for g in games if g.get("slug") == slug), None)
+            if game is None:
+                continue
+            url = game["pdfUrl"]
+            pdf = resolve(url)
+            if pdf is None:
+                raise FileNotFoundError(f"{lang} / {slug}: {url}")
+            info = preview(pdf, lang)
+            covers[unquote(urlsplit(url).path)] = info["src"] + "?v=" + info["sha256"][:12]
+        if covers != before:
+            compact = (",", ":") if '": "' not in raw else (", ", ": ")
+            index.write_text(json.dumps(covers, ensure_ascii=False, separators=compact)
+                             + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
+
+shipyard_covers()
 
 pages = sorted((ROOT/"ressources-a-imprimer").rglob("index.html"))
 pages += sorted(p for lang in ("en","es","zh") for p in (ROOT/lang/"printables").rglob("index.html"))
