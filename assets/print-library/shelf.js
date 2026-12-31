@@ -90,7 +90,7 @@ function image(x){
  else covers().then(m=>{let src=m[path(x.url)]||x.pic;if(src&&((src.startsWith('/')&&!src.startsWith('//'))||src.startsWith(mediaOrigin+'/')))img.src=src;else img.remove()})
  return img
 }
-const grade=g=>{let i=['CP','CE1','CE2','CM1','CM2'].indexOf(g);return i<0||fr?g:l==='zh'?'一二三四五'[i]+'年级':l==='es'?(i+1)+'.º':'Grade '+(i+1)}
+const grade=g=>{let i=['CP','CE1','CE2','CM1','CM2','6e'].indexOf(g);return i<0||fr?g:l==='zh'?'一二三四五'[i]+'年级':l==='es'?(i+1)+'.º':'Grade '+(i+1)}
 const localUrls=[]
 function localUrl(blob){const url=URL.createObjectURL(blob);localUrls.push(url);return url}
 async function connectLocal(x,a,visual,p,d){
@@ -161,7 +161,7 @@ async function library(){
  for(const x of docs.values())if(/cahier|livret|workbook|cuaderno|练习册/i.test(x.title))x.book=true
  const q=node('input');q.type='search';q.placeholder=search;q.setAttribute('aria-label',search)
  function select(t,values){const e=node('select');e.setAttribute('aria-label',t);e.add(new Option(t,''));for(const v of new Set(values.filter(Boolean)))e.add(new Option(t===levels?grade(v):v,v));return e}
- const lv=select(levels,['CP','CE1','CE2','CM1','CM2']),sub=select(subjects,entries.map(x=>x.subject)),sk=select(skills,entries.map(x=>x.skill).sort())
+ const lv=select(levels,['CP','CE1','CE2','CM1','CM2',...(['fr','es'].includes(l)?['6e']:[])]),sub=select(subjects,entries.map(x=>x.subject)),sk=select(skills,entries.map(x=>x.skill).sort())
  const params=new URLSearchParams(location.search)
  lv.value=(params.get('niveau')||params.get('level')||'').toUpperCase()
  sub.value=params.get('domaine')||'';sk.value=params.get('competence')||params.get('skill')||params.get('domain')||''
