@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Ressources pédagogiques</title>
+<style>body{background:#161310;color:#ffe7b5;font:1.2rem system-ui;text-align:center;padding:15vh 1rem}a{color:inherit}</style>
+<p id="info">Ressource introuvable</p><a id="home" href="/">Accueil</a>
+<script>
+const path=location.pathname
+const lang=path.split('/')[1]
+const [missing,home]=({en:['Resource not found','Home'],es:['Recurso no encontrado','Inicio'],zh:['未找到资源','首页']})[lang]||[]
+if(home){document.documentElement.lang=lang;document.querySelector('#home').href='/'+lang+'/';document.querySelector('#home').textContent=home;document.querySelector('#info').textContent=missing}
+if(/\.(pdf|webp|svg|jpe?g|png)$/i.test(path)&&!path.startsWith('//')){
+ document.querySelector('#info').hidden=true
+ fetch('/assets/cloud-files.json').then(r=>r.json()).then(files=>{
+ if(files.includes(decodeURIComponent(path.slice(1))))location.replace('https://bleja972-github-io.pages.dev'+path+location.search+location.hash)
+ else document.querySelector('#info').hidden=false
+ }).catch(()=>document.querySelector('#info').hidden=false)
+}
+</script></html>

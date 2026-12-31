@@ -2,6 +2,7 @@ name: Vérification des fichiers Cloudflare
 on:
   push:
     branches: [controle-ressources-20261231]
+    paths: ['transfer-check.py', 'transfer-check.json']
 permissions:
   contents: read
 jobs:
