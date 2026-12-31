@@ -106,7 +106,7 @@ def preview(pdf, lang):
 
 # The game library reads its covers from one PDF-to-WebP map per language.
 # These PDFs are linked from the game catalogues, not from static print cards.
-def shipyard_covers():
+def game_covers():
     for lang in labels:
         suffix = "" if lang == "fr" else "-" + lang
         catalogue = ROOT / "assets/catalogue-v2" / f"catalogue{suffix}.json"
@@ -115,8 +115,7 @@ def shipyard_covers():
         raw = index.read_text(encoding="utf-8")
         covers = json.loads(raw)
         before = covers.copy()
-        for grade in ("cm1", "cm2"):
-            slug = f"chantier-leonard-{grade}"
+        for slug in ("chantier-leonard-cm1", "chantier-leonard-cm2", "laboratoire-leonard-cm2"):
             game = next((g for g in games if g.get("slug") == slug), None)
             if game is None:
                 continue
@@ -131,7 +130,7 @@ def shipyard_covers():
             index.write_text(json.dumps(covers, ensure_ascii=False, separators=compact)
                              + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
 
-shipyard_covers()
+game_covers()
 
 pages = sorted((ROOT/"ressources-a-imprimer").rglob("index.html"))
 pages += sorted(p for lang in ("en","es","zh") for p in (ROOT/lang/"printables").rglob("index.html"))
