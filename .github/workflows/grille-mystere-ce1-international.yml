@@ -48,16 +48,23 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             git fetch --no-tags --depth=1 origin "$BEFORE"
+            if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- assets/cloud-files.json; then exit 0; fi
             if git diff --quiet "$BEFORE" "$GITHUB_SHA" -- en/games/grille-mystere-ce1/index.html es/games/grille-mystere-ce1/index.html zh/games/grille-mystere-ce1/index.html; then exit 0; fi
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/catalogue-v2/captures/mine-diamants-en.webp assets/catalogue-v2/captures/mine-diamants-es.webp assets/catalogue-v2/captures/mine-diamants-zh.webp pdf/mine-diamants-en.pdf pdf/mine-diamants-es.pdf
+          git fetch --no-tags --depth=1 origin cloudflare-medias
+          git worktree add --detach "$RUNNER_TEMP/medias" FETCH_HEAD
+          for file in assets/catalogue-v2/captures/mine-diamants-en.webp assets/catalogue-v2/captures/mine-diamants-es.webp assets/catalogue-v2/captures/mine-diamants-zh.webp pdf/mine-diamants-en.pdf pdf/mine-diamants-es.pdf; do
+            install -D -m 644 "$file" "$RUNNER_TEMP/medias/public/$file"
+          done
+          cd "$RUNNER_TEMP/medias"
+          git add -- public/assets/catalogue-v2/captures public/pdf
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Actualiser La mine aux diamants CE1 (en es zh)"
           for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin cloudflare-medias
+            if git push origin HEAD:cloudflare-medias; then exit 0; fi
             sleep 5
           done
           exit 1

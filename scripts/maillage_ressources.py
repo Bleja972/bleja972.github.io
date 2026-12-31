@@ -118,10 +118,10 @@ def pdf(root, href, address):
         u = urlsplit(urljoin(m.BASE + address, href))
     except ValueError:
         return None
-    if u.scheme != "https" or u.netloc.lower() != "bleja972.github.io":
+    if u.scheme != "https" or u.netloc.lower() not in ("bleja972.github.io","bleja972-github-io.pages.dev"):
         return None
     p = (root / unquote(u.path).lstrip("/")).resolve()
-    return p if p.is_relative_to(root.resolve()) and p.suffix.lower() == ".pdf" and p.is_file() else None
+    return p if p.is_relative_to(root.resolve()) and p.suffix.lower() == ".pdf" and (p.is_file() or u.netloc.lower()=="bleja972-github-io.pages.dev") else None
 
 @dataclass
 class Resource:

@@ -46,6 +46,9 @@ def same_grids(path, grids):
 
 def worksheet(lang, grids):
     path = ROOT / f'pdf/mine-diamants-{lang}.pdf'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if not path.exists():
+        path.write_bytes(artwork("https://bleja972-github-io.pages.dev/pdf/"+path.name))
     if same_grids(path, grids):
         return
     title, name, date, instructions, task = LABELS[lang]
@@ -139,13 +142,14 @@ def capture(browser, lang):
         raise RuntimeError(errors)
     frame = Image.open(io.BytesIO(page.screenshot(animations='disabled')))
     target = ROOT / f'assets/catalogue-v2/captures/mine-diamants-{lang}.webp'
+    target.parent.mkdir(parents=True, exist_ok=True)
     frame.save(target, quality=94, method=6)
     with Image.open(target) as saved:
         if saved.size != (1920, 1080) or saved.format != 'WEBP':
             raise ValueError(target)
     # The Chinese catalogue has no worksheet link.
     if lang in LABELS:
-        expect(page.locator('a.pdf')).to_have_attribute('href', f'/pdf/mine-diamants-{lang}.pdf')
+        expect(page.locator('a.pdf')).to_have_attribute('href', f'https://bleja972-github-io.pages.dev/pdf/mine-diamants-{lang}.pdf')
         worksheet(lang, grids)
     page.close()
     print(f'{lang}: 7/20, 1920x1080, {target.name}', flush=True)
