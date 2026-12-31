@@ -1,0 +1,344 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>达·芬奇的造船厂 · 四年级</title>
+<meta name="description" content="帮助达·芬奇建造帆船。把十进分数化成小数，在数轴上标出相应的点，比较精确到百分位的长度。"><meta property="og:image" content="https://bleja972.github.io/assets/chantier-leonard-cm1/zh.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/chantier-leonard-cm1/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/chantier-leonard-cm1/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/chantier-leonard-cm1/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/chantier-leonard-cm1/"><style>body.busy .printlink{display:none}
+@font-face{font-family:Plume;src:url("/assets/chantier-leonard-cm2/plume.woff")}*{box-sizing:border-box}body{--view:url("/assets/chantier-leonard-cm2/atelier.webp");--detail:url("/assets/chantier-leonard-cm2/scenes.webp");background:#180e06;color:#ffefcf;margin:0;text-align:center;font:clamp(16px,min(1.43vw,2.38vh),34px)/1.32 Georgia,serif;min-height:100dvh}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#130901ad,#21100530 40%,#140701a8),var(--view) center/cover;z-index:-1;transition:transform 2s}body.busy:before{filter:brightness(.7)}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}button,header a{border:1px solid #e8ba72;border-radius:.6em;box-shadow:inset 0 0 .25em #e5954355,0 .16em .18em #17090099;background:linear-gradient(#673b1aeb,#2e1409ee),var(--view) left bottom/cover;padding:.53em .95em}button:hover:not(:disabled),a:hover{filter:brightness(1.23);transform:translateY(-1px)}button:active{translate:0 2px}button:focus-visible,a:focus-visible{outline:3px solid ivory;outline-offset:3px}header,nav{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;font:500 .84em system-ui;padding:1.55vh 2vw}main{padding:0 2vw 2vh}small,.tag{font:600 .73em system-ui;text-transform:uppercase;letter-spacing:.15em;color:#ffda90}h1,h2,p{margin:.25em auto}h1,h2,.signature{font:400 min(6.1vw,9.3vh)/1.14 Plume,Georgia;color:#ffe5a7;text-shadow:0 3px 6px black,0 0 18px #3a1305}h2{font-size:min(4.5vw,7.5vh);margin:.12em auto}.sub{font-size:1.13em;text-shadow:0 2px 6px black}.grid{width:min(92vw,164vh);margin:3vh auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1em}.tile{isolation:isolate;position:relative;overflow:hidden;padding:0;min-height:21vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:.3s;background:#271005}.tile .pic{position:absolute;inset:0;background:var(--detail) var(--x) var(--y)/202% auto;z-index:-2;transition:transform .65s}.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,#170800ca 67%,#170800 100%);z-index:-1}.tile:hover .pic{transform:scale(1.1)}.tile b{font-weight:400;padding:.26em .15em .65em;font-size:1.06em}.tile small{font-size:.64em}.gold,.pad button,.sign{color:#2c1605;background:linear-gradient(110deg,#bf833d,#ffe1a0 33%,#e6b15d 75%,#ffe4a8);border:1px solid #ffe4a6;box-shadow:inset 0 -3px 4px #6737136b,inset 0 2px 3px #fff3,0 3px 0 #744016,0 4px 8px #0008;font-weight:600}.panel{margin:1vh auto;max-width:67em;padding:1.25em 1.4em;background:linear-gradient(130deg,#391c0cf5,#1a0c05f5);border:1px solid #dfb073;border-radius:1em;box-shadow:inset 0 0 0 5px #271207,inset 0 0 0 6px #9f6b36,0 12px 35px #0e0502a6}.stage{display:grid;grid-template-columns:1.45fr 1fr;gap:1.3em;align-items:center}.portrait{height:clamp(90px,22vh,390px);background:var(--detail) var(--x) var(--y)/202% auto;border-radius:.5em .5em 0 0;box-shadow:inset 0 0 25px #10060099;position:relative}.portrait span{position:absolute;bottom:.6em;left:.7em;background:#1a0d05df;color:#ffe0a2;padding:.34em .8em;border:1px solid #b1824b;border-radius:5px;font:small-caps .85em Georgia}.model{min-width:0}.paper{position:relative;background:radial-gradient(ellipse,#ffedc5,#ebc789 85%,#d1a96a);color:#3a1c0c;box-shadow:inset 0 0 1.2em #873c0838;border-radius:0 0 .5em .5em;padding:.95em .7em;font-variant-numeric:tabular-nums}.paper small{color:#71350b;letter-spacing:.07em}.paper .scale{margin:.36em 0;font:600 .83em system-ui}.rule{margin:0 7%;position:relative;height:5.25em}.axis{position:absolute;left:0;right:0;top:2.6em;height:3px;background:#4b2511}.tick{position:absolute;height:.75em;width:1px;bottom:0;background:#47210c}.big{height:1.28em;width:2px}.axis label{position:absolute;top:.42em;transform:translateX(-50%);white-space:nowrap;font:bold .94em Georgia}.cord{position:absolute;left:0;top:.4em;height:.67em;border-radius:6px;box-shadow:0 3px 4px #44210677;background:repeating-linear-gradient(120deg,#53240a,#e7a652 3px,#ffd483 5px,#9c4a16 7px);transform-origin:left;animation:draw .75s both}.cord.blue{background:repeating-linear-gradient(120deg,#152736,#34637c 3px,#94c4d2 5px,#284757 7px)}.pin{height:2.7em;position:absolute;top:0;width:3px;background:#a22312;transform:translateX(-50%);box-shadow:0 0 1px #fff;transition:left .2s}.pin:before{content:'';position:absolute;width:.78em;height:.78em;top:.25em;left:50%;transform:translateX(-50%);border-radius:100%;background:radial-gradient(circle at 30% 20%,#fff5b9,#df991f 40%,#633105 80%);box-shadow:0 2px 4px #48220088}.pin.blue{background:#154355}.linebox{position:absolute;inset:0;display:flex;justify-content:space-between}.linebox button{width:9%;height:100%;padding:0;position:relative;transform:none;border:0;background:none;box-shadow:none}.linebox button:hover:not(:disabled),.linebox .target{background:#cf750f30;outline:1px solid #a85811}.linebox{left:-5%;right:-5%}.slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.001;cursor:ew-resize}.rule:focus-within{outline:1px dashed #653800}.work p{font-size:1.11em}.fr{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;min-width:1em;margin:0 .2em}.fr>*+*{border-top:.08em solid}.eq{font-size:1.75em;margin:.48em auto;line-height:1.5}.eq input{width:4em;max-width:100%;font:bold .91em Georgia;text-align:center;color:#371500;background:#fff0c9;border:1px solid #d59b53;border-radius:.22em;padding:.15em}.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:.46em;margin:.95em auto;width:min(100%,19em)}.pad button,.sign{font:bold 1.24em Georgia;padding:.4em .1em;min-width:0}.sign{width:2.5em;margin:.2em}.work>button:not(.gold){margin:.18em;padding:.53em .76em}#feedback{margin-top:.7em;color:#ffda8b;font-size:1.04em}#feedback:empty{margin:0}#next:not(:empty){margin-top:.68em}.ranks{display:flex;justify-content:center;gap:.5em;font-size:.86em;margin-top:.4em}.ranks>*{display:grid;min-width:4em;border:1px solid #996234;border-radius:.4em;padding:.2em}.ranks b{font-size:1.25em}.extraZero{color:#e8c89f}.reward{width:min(58vw,75vh);height:34vh;margin:2vh auto;background:var(--detail) right 83%/202% auto;border:1px solid #e1b466;border-radius:.7em;animation:sail 4s ease both}.board{display:flex;gap:5px;margin:1vh auto 2vh;width:80%}.board i{height:.45em;flex:1;background:#78522e;border-radius:3px}.board .lit{background:#ffcb6e;box-shadow:0 0 9px #f7b03799}@keyframes draw{from{transform:scaleX(0)}}@keyframes sail{from{background-position:99% 78%}to{background-position:100% 83%}}.ok #feedback{color:#ffe3a2}.busy .panel{max-width:71em}
+@media(max-height:700px) and (orientation:landscape){header{padding:.5vh 2vw}.portrait{height:14vh}.panel{padding:.75em 1em}.pad{margin:.5em auto}.eq{margin:.18em auto}.paper{padding:.35em}.grid{margin:1.7vh auto}.rule{height:4.7em}.work p{font-size:1em}}
+@media(max-width:850px) and (orientation:portrait){body{font-size:16px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:14vh}h1{font-size:10vw}h2{font-size:8vw}.panel{padding:1em}.stage{grid-template-columns:1fr;gap:.8em}.portrait{height:13vh}.paper{padding:.5em .3em}.work p{font-size:1em}.eq{margin:.2em auto;font-size:1.5em}.pad{margin:.6em auto}.tag,small{font-size:.68em}header{font-size:12px;gap:6px;justify-content:center}header button,header a{padding:.42em .6em}.axis label{font-size:.85em}.ranks{gap:.15em}.sub{font-size:1em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tile .pic{background-size:202% max(204%, min(35vw,62vh))}
+.tile{aspect-ratio:1.55;min-height:0;width:100%}
+.tile .pic{background-size:202% auto;--yfix:24%}
+.tile .pic[style*="--y:28%"]{background-position:var(--x) 15%}
+.tile .pic[style*="--y:82%"]{background-position:var(--x) 87%}
+.portrait[style*="--y:82%"]{background-position:var(--x) 84%}
+.panel:has(.sign) .portrait{height:10vh}
+.panel:has(.sign) .rule{height:4.36em}
+.panel:has(.sign) .paper{padding:.44em}
+.panel:has(.sign) .scale{margin:.1em}
+.panel:has(.sign) .cord{animation-delay:.05s}
+.panel:has(.sign) .blue.cord{animation-delay:.36s}
+.ok .pin{animation:glow .7s ease}
+@keyframes glow{50%{box-shadow:0 0 12px 4px #f7b342}}
+@media(max-width:850px) and (orientation:portrait){.tile{aspect-ratio:1.23}.tile b{font-size:.97em}.tile .pic{background-size:202% 249%}.tile .pic[style*="--y:28%"]{background-position:var(--x) 6%}.tile .pic[style*="--y:82%"]{background-position:var(--x) 94%}.panel:has(.sign) .portrait{display:none}.paper{border-radius:6px}.portrait[style*="--y:82%"]{background-position:var(--x) 88%}.reward{width:100%;height:auto;aspect-ratio:1.35;background-position:100% 94%;animation:none}}
+@media(max-height:650px) and (orientation:landscape){.panel:has(.sign) .portrait{display:none}.page .portrait{height:10vh}body{font-size:clamp(13px,2.4vh,16px)}.work p{margin:0}.panel{margin:0 auto}.pad button{padding:.25em}.grid{width:min(89vw,157vh)}}
+.overview{margin:1em 7% 1.65em;position:relative;height:3px;background:#64330f}.overview span{position:absolute;font:bold .75em Georgia;transform:translateX(-50%);top:.35em}.overview span:before{content:'';position:absolute;top:-.8em;left:50%;height:.8em;width:1px;background:#361a0b}.overview i{position:absolute;bottom:4px;left:0;height:.36em;background:#a34a15;transform-origin:left;animation:draw .7s both}.overview b{position:absolute;top:-.85em;height:1.35em;min-width:3px;background:#cf38112e;outline:2px solid #aa3715}.paper small .fr{font-size:1.08em}.panel:has(.overview) .portrait{height:15vh}.panel:has(.overview) .paper{padding:.5em}.panel:has(.overview) .scale{margin:.12em}
+@media(max-height:700px){.panel:has(.overview) .portrait{height:9vh}}
+@media(max-width:850px) and (orientation:portrait){.panel:has(.overview) .portrait{height:10vh}}
+.busy .ok .portrait{height:12vh}.busy .ok .panel:has(.sign) .portrait{height:8vh}.busy .ok main{padding-bottom:0}.busy main.ok{padding-bottom:0}@media(max-height:700px){.busy .ok .portrait{height:8vh}}
+.axis .hundredths{position:absolute;left:0;bottom:1px;height:1.55em;overflow:visible;pointer-events:none}
+.panel:has(.sign) .portrait.rope-photo{display:block;height:auto;aspect-ratio:1.75;border-radius:.55em;background-position:0 12%}
+@media(max-width:850px) and (orientation:portrait){.panel:has(.sign) .portrait.rope-photo{max-height:27vh}}
+@media(max-height:600px) and (orientation:landscape){.panel:has(.sign) .portrait.rope-photo{max-height:42vh}}
+.panel .model .portrait.study{display:block;height:auto;aspect-ratio:1.75;border-radius:.55em;background-position:var(--x) 10%}
+.panel .model .portrait.study[style*="--y:82%"]{background-position:var(--x) 90%}
+@media(max-height:600px) and (orientation:landscape){.panel .model .portrait.study{max-height:42vh}}
+@media(prefers-reduced-motion:no-preference){
+.ok .paper .tick,.ok .paper .hundredths line{animation:etched .25s backwards}
+@keyframes etched{from{opacity:.15}to{opacity:1}}
+.ok #feedback .ranks>div{animation:etched .5s backwards}
+.ok .paper .scale{animation:etched .4s .55s backwards}
+.busy main:not(.ok) .cord{animation:none}
+}
+.visual{min-width:0}.line-help{display:inline-flex;align-items:center;justify-content:center;gap:.62em;margin-top:.75em;padding:.6em 1em;color:#ffe5af;font:600 .85em system-ui;background:linear-gradient(#603917,#351906);border-color:#d6a461}.line-help[aria-expanded=true]{background:linear-gradient(#fae3aa,#dca053);color:#381906}.ok .line-help{display:none}.busy main:not(.ok) .overview i,.busy main:not(.ok) .pin{animation:none}
+@media(max-height:700px){.line-help{margin-top:.4em;padding:.44em .8em}}
+.panel:has(.yard) .portrait:not(.study){height:10vh}.yard .rule{margin:0 auto;height:4.7em}.yard .axis{top:2.55em;background:#321909;height:2px}.yard .hash3{position:absolute;width:var(--ink3);height:1.13em;bottom:0;background:#281307;margin-left:calc(-.5 * var(--ink3))}.yard .hash3.center3{height:1.49em}.yard .axis label{font:700 .95em system-ui;top:.25em}.yard .lens{border-block:1px solid #94662e80;padding:.45em 0;margin:.12em 0 .45em}.yard .lens .rule{cursor:pointer}.ok .yard .lens .rule{cursor:default}.yard .scale{font-size:.87em;margin:.1em 0}.yard #reading{font-size:1.08em;font-weight:600}.yard .pin{transition:none}.yard .slider{appearance:none;-webkit-appearance:none;background:transparent}.yard .slider::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:2em}.yard .slider::-moz-range-thumb{width:1px;border:0}.work>button.hint3{font-size:.91em;padding:.5em 1em}#tip3{margin:.5em auto 0;max-width:31em;font:500 .9em/1.45 system-ui;color:#ffe1a0}.panel:has(.yard) .paper{padding:.75em .4em}
+@media(max-height:760px),(max-width:850px){.panel:has(.yard) .portrait:not(.study){display:none}.yard .rule{height:4.3em}.panel:has(.yard) .paper{border-radius:.5em;padding:.45em .2em}.yard .axis label{font-size:.84em}.yard .lens{padding:.22em 0}.yard .scale{font-size:.78em}}
+html:lang(zh) h1,html:lang(zh) h2{font-family:serif;font-size:clamp(28px,4vw,70px)}html:lang(zh) .tile b{font-family:serif}</style>
+<header><nav><a href="https://bleja972.github.io/zh/">⌂ 首页</a><button onclick="menu()">← 任务</button><a class="printlink" target="_blank" rel="noopener" href="/assets/chantier-leonard-cm1/zh.pdf">PDF</a></nav><nav><button id=sound onclick="mute()">声音已开启</button><button onclick="screenMode()">全屏</button></nav></header><main id=app></main>
+<script>
+const titlesCM=['十分之一','百分之一','裁切木料','两根缆绳','等值分数','船身图纸','大师的刻度尺','长度换算','拼接木料','港口挑战']
+const D=(n,d=100)=>String(n/d),R=(n,d)=>n+'/'+d,seq=f=>Array.from({length:10},(_,i)=>f(i))
+const units={10:'十分之一',100:'百分之一'}
+const Q=(ask,eq,expect,sol,hint,extra={})=>({ask,eq,expect:String(expect),sol,hint,...extra})
+const toD=(n,d)=>Q('用小数表示这段长度。',R(n,d)+' = ?',D(n,d),R(n,d)+' = '+D(n,d),'小数点后应有 '+Math.log10(d)+' 位。小数部分的前面如有空位，就补零。',{n,d})
+const lesson=[
+[3,7,1,9,5,12,16,24,31,45].map(n=>toD(n,10)),
+[4,38,70,9,52,105,143,207,350,409].map(n=>toD(n,100)),
+[2,6,9,35,7,42,90,54,13,81].map((n,i)=>{let d=i<3?10:100;return Q('把指针移到指定长度。可以点按刻度尺，也可以使用按钮。',D(n,d)+' = ?/'+d,n,D(n,d)+' = '+R(n,d),d===10?'每格表示十分之一。':'十分之一等于十个百分之一。',{n,d})}),
+[['7/10','0.07','>'],['0.35','4/10','<'],['50/100','0.5','='],['0.9','89/100','>'],['108/100','1.8','<'],['1.05','105/100','='],['7/100','0.08','<'],['2.4','204/100','>'],['305/100','3.05','='],['0.09','1/10','<']].map(([a,b,v])=>Q('比较这两个长度。',a+'　?　'+b,v,a+' '+v+' '+b,'把两个数都化成分母为 100 的分数再比较。')),
+[2,5,7,9,12,30,60,80,110,150].map((x,j)=>{const d=j<5?10:100,h=j<5?100:10,y=x*h/d;return Q('填入缺少的分子，使两个分数相等。',R(x,d)+' = ?/'+h,y,R(x,d)+' = '+R(y,h)+' = '+D(x,d),j<5?'十分之一等于十个百分之一。把分子乘以 10。':'十个百分之一等于十分之一。把分子除以 10。',{n:j<5?y:x,d:100})}),
+[[1,4,0],[2,0,6],[0,3,7],[3,5,2],[0,8,4],[4,0,7],[6,5,0],[5,4,8],[7,7,5],[8,0,9]].map(a=>{let s=a.map((v,j)=>!v?'':j?R(v,10**j):v).filter(Boolean).join(' + '),n=a.reduce((t,v,j)=>t+v*10**(2-j),0);return Q('拼接各段，写出总长度。',s+' = ?',D(n),s+' = '+D(n),'没有数的数位用 0 占位。',{a})}),
+[[0,10,4],[10,10,6],[20,100,7],[70,100,3],[100,100,9],[140,100,2],[80,100,6],[300,100,5],[50,100,9],[210,100,7]].map(([b,d,k],i)=>Q(i%2?'用小数写出金色标记所表示的数。':'点按与分数对应的刻度。',i%2?'◆ = ?':R(b+k,d),i%2?D(b+k,d):k,R(b+k,d)+' = '+D(b+k,d),'起点为 '+D(b,d)+'，每格向前走 '+D(1,d)+'。',{b,d,k})),
+[[6,10],[13,10],[5,100],[120,100],[308,100],[9,100],[72,100],[75,10],[412,100],[503,100]].map(([n,d])=>Q('填入缺少的分子。',D(n,d)+' = ?/'+d,n,D(n,d)+' = '+R(n,d),'数一数有多少个'+units[d]+'。',{n,d})),
+[[2,10,15],[3,10,25],[45,100,5],[7,10,8],[6,100,31],[38,100,22],[9,100,6],[12,100,37],[6,10,35],[75,100,25]].map(([n,d,t],i)=>{let h=100,k=n/d,e=(n*h/d+t)/h,s=R(n,d)+' + '+D(t,h);return Q('接上延长段，用单位长度表示总长。',s+' = ? u',D(e,1),s+' = '+D(e,1)+' u','把两个长度都换算成'+units[h]+'.',{k,e})}),
+[
+['一根木条长 1 个单位，截去 7/10 个单位后，还剩多长？','0.3','1 − 0.7 = 0.3','1 个单位等于 10 个十分之一。'],
+['一根细绳长 4/10 个单位，相当于多少个百分之一单位？',40,'4/10 = 0.4 = 40/100','十分之一等于十个百分之一。'],
+['把长 3/10 个单位和 0.08 个单位的两段木料接在一起，总长是多少？', '0.38','0.30 + 0.08 = 0.38','十分之三等于百分之三十。'],
+['两根木销各长 12/100 个单位，首尾相接后有多长？','0.24','2 × 0.12 = 0.24','求 12 个百分之一的两倍。'],
+['一根绳子长 1.2 个单位，剪去 35/100 个单位，还剩多长？', '0.85','1.20 − 0.35 = 0.85','把两个数都化成分母为 100 的分数。'],
+['做帆桁需要长 0.75 个单位的木料。已有 62/100 个单位，还差多少？', '0.13','0.75 − 0.62 = 0.13','还差多少个百分之一才到 75 个百分之一？'],
+['一根长 9/10 个单位的杆子接长了 0.08 个单位，现在长多少？', '0.98','0.08 + 0.90 = 0.98','注意区分百分之八和十分之八。'],
+['从长 2 个单位的木条上截下 3 段，每段长 4/10 个单位，还剩多长？', '0.8','2 − 3 × 0.4 = 0.8','先算出三段的总长，再做减法。'],
+['船身长 1 个单位再加 7/100 个单位。用小数表示船身的长度。', '1.07','1 + 7/100 = 1.07','十分位上是 0。'],
+['把一根长 16/10 个单位的缆绳平均分成 4 段，每段长多少？', '0.4','1.6 ÷ 4 = 0.4','把 16 个十分之一平均分成 4 份。']
+].map(([a,b,c,d])=>Q(a,'?',b,c,d))
+].map(q=>({q}))
+let count=0
+
+const $=id=>document.getElementById(id),app=$('app'),titles=titlesCM,pics=[0,1,3,5,4,0,1,2,6,7],sounds=[]
+let m,i,q,tries,correct,chosen,field,locked,quiet=false,scores={},timer
+try{scores=JSON.parse(localStorage.chantierVinciLongueursJuniorV1zh||'{}')}catch{}
+function start(j){document.body.classList.add('busy');ambiance();if(!document.fullscreenElement&&navigator.userActivation?.isActive&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});m=j;i=correct=0;render()}
+function frac(s){return String(s).replace(/([0-9?]+)\/([0-9?]+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>')}
+function ranks(v){
+let [a,b='']=v.split('.');return '<div class="ranks">'+[a,...b.padEnd(2,'0')].map((x,j)=>'<div style="animation-delay:'+j*.13+'s"><small>'+['整数部分','1/10','1/100'][j]+'</small><b class="'+(j>b.length?'extraZero':'')+'">'+x+(j?'':'.')+'</b></div>').join('')+'</div>'}
+function render(){
+clearTimeout(timer);locked=false;tries=0;count=0;q=lesson[m].q[i];app.classList.remove('ok');window.scrollTo(0,0)
+let ctrl='',entry='<input id="entry" inputmode="decimal" autocomplete="off" maxlength="9" aria-label="答案" placeholder="?">'
+if(m===3)ctrl=['&lt;','=','&gt;'].map(v=>'<button class="sign" onclick="check(this.textContent)">'+v+'</button>').join('')
+else if(m===2)ctrl=(q.d===100?[-10,-1,1,10]:[-1,1]).map(n=>'<button onclick="dose('+n+')">'+(n>0?'+':'')+n+'</button>').join('')+'<p><button class="gold" onclick="check(count)">检查</button></p><button class="hint3" aria-expanded="false" aria-controls="tip3" onclick="tip3(this)">提示</button><div hidden id="tip3"></div>'
+else if(m!==6||i%2)ctrl='<div class="pad">'+[1,2,3,4,5,6,7,8,9,0,'.','⌫'].map(v=>'<button onclick="digit(this.textContent)">'+v+'</button>').join('')+'</div><button class="gold" onclick="submitCM()">检查</button>'
+app.innerHTML='<small>任务 '+(m+1)+' / 10　·　挑战 '+(i+1)+' / 10</small><h2>'+titles[m]+'</h2><section class="panel"><div class="stage"><div class="visual"><div class="model" id="ruler-view">'+deco()+'</div>'+lineButton()+'</div><div class="work"><p>'+frac(q.ask)+'</p><div class="eq">'+frac(q.eq).replace('?',m===3||m===2?'?':entry)+'</div>'+ctrl+'</div></div><div id="feedback" role="status"></div><div id="next"></div></section>'
+field=$('entry');if(field&&!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true});if(field)field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitCM()}}
+if(m===2)refresh();fx("creak")
+}
+function digit(v){if(locked)return;fx("tap");field.value=v==='⌫'?field.value.slice(0,-1):(field.value+v).slice(0,9)}
+function submitCM(){let v=field.value.trim().replace(',','.');if(!(/^\d+(\.\d{1,2})?$/).test(v)||[4,7].includes(m)&&v.includes('.')){$('feedback').textContent=[4,7].includes(m)?'请输入整数。':'小数点后最多写两位，例如 0.25。';return}check(v)}
+function check(value){
+ 
+if(locked)return
+let v=String(value),ok=v===q.expect||field&&Number(v.replace(',','.'))===Number(q.expect.replace(',','.'))
+if(!ok){tries++;fx("creak",.19);$('feedback').innerHTML=m===2?guide3():tries>1?'参考这个等式再试一次 · '+frac(q.sol):q.hint;if(field){field.value='';if(!matchMedia('(pointer:coarse)').matches)field.focus()}return}
+locked=true;if(!tries)correct++
+app.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+$('feedback').innerHTML=(tries?'改对了！　':'答对了！　')+frac(q.sol)
+if([0,1,4,5,7].includes(m))$('feedback').insertAdjacentHTML('beforeend',ranks([4,7].includes(m)?D(q.n,q.d):q.expect))
+
+if(m===2||m===3)app.querySelector('.eq').innerHTML=frac(q.sol)
+app.classList.add('ok');reveal();fx('ding')
+$('next').innerHTML='<button class="gold" onclick="advance()">'+(i===9?'查看成绩':'下一题 →')+'</button>';$('next').firstChild.focus()
+}
+
+function advance(){if(++i<lesson[m].q.length)return render()
+scores[m]=Math.max(scores[m]||0,correct);try{localStorage.chantierVinciLongueursJuniorV1zh=JSON.stringify(scores)}catch{}
+let next=titles.findIndex((t,j)=>j>m&&scores[j]==null);if(next<0)next=titles.findIndex((t,j)=>scores[j]==null)
+app.innerHTML='<section class="panel"><small>任务 '+(m+1)+' 已完成</small><h2>'+titles[m]+'</h2>'+reward(Object.keys(scores).length)+'<p>'+correct+' / '+i+' 首次答对</p><nav><button onclick="start(m)">再玩一次</button><button class="gold" onclick="'+(next<0?'finale()':'start('+next+')')+'">'+(next<0?'新船下水':'下一项任务 →')+'</button></nav></section>';fx('bell')}
+
+const audio={"ding": "/assets/chantier-leonard-cm2/ding.mp3", "bell": "/assets/chantier-leonard-cm2/bell.mp3", "surf": "/assets/chantier-leonard-cm2/surf.mp3", "tap": "/assets/chantier-leonard-cm2/tap.mp3", "rope": "/assets/chantier-leonard-cm2/rope.mp3", "creak": "/assets/chantier-leonard-cm2/creak.mp3"}
+const clips=Object.fromEntries(Object.entries(audio).map(([k,v])=>[k,new Audio(v)]))
+const surf=clips.surf;surf.loop=true;surf.volume=.19
+function fx(k,v=.48){if(quiet)return;let a=clips[k];a.currentTime=0;a.volume=v;a.playbackRate=(k==='ding'||k==='bell')?1:.97+Math.random()*.06;a.play().catch(()=>{})}
+function ambiance(){if(!quiet)surf.play().catch(()=>{})}
+function mute(){quiet=!quiet;Object.values(clips).forEach(a=>a.pause());if(!quiet)ambiance();$('sound').textContent=quiet?'声音已关闭':'声音已开启'}
+async function screenMode(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}
+function coords(k){return '--x:'+((k%2)*100)+'%;--y:'+(k<2?28:82)+'%'}
+function menu(){
+ locked=true;document.body.classList.remove('busy');window.scrollTo(0,0)
+ let n=Object.keys(scores).length,next=titles.findIndex((_,j)=>scores[j]==null)
+ app.innerHTML='<div class="tag">威尼斯　✦　约 1500 年　✦　四年级</div><h1>达·芬奇的造船厂</h1><p class="sub">从十进分数到小数　·　测量长度</p><div class="grid">'+titles.map((s,j)=>'<button class="tile" onclick="start('+j+')"><span class="pic" style="'+coords([0,1,2,0,3,1,2,0,2,3][j])+';'+([3,5,8].includes(j)?'background-image:var(--view);background-size:cover;background-position:'+['left','right','center'][[3,5,8].indexOf(j)]+';':'')+'"></span><small>'+String(j+1).padStart(2,'0')+(scores[j]!=null?'　✓ '+scores[j]+'/10':'')+'</small><b>'+s+'</b></button>').join('')+'</div><p>'+n+' / 10 项任务已完成</p><button class="gold" onclick="'+(n===10?'finale()':'start('+next+')')+'">'+(n===10?'观看新船下水':n?'继续 →':'开始 →')+'</button>'
+}
+function val(v){let [a,b]=v.split('/');return Number(a.replace(',','.'))/(b||1)}
+const dec=v=>D(Math.round(v*100))
+function rule(origin,step,n,marks=[],type='',part=0){
+ const end=origin+step*n
+ const pct=x=>Math.max(0,Math.min(100,(x-origin)/(end-origin)*100))
+ const hundredths=Math.abs(step-.01)<1e-10
+ let h='<div class="rule"><div class="axis">'
+ let gap=n>10?10:1
+ if(hundredths){
+  let ticks=''
+  for(let j=0;j<=n;j++){
+   const x=j*100/n+'%', y=j===n/2?'0%':'20%'
+   ticks+='<line x1="'+x+'" x2="'+x+'" y1="'+y+'" y2="100%"/>'
+  }
+  h+='<svg aria-hidden="true" class="hundredths" width="100%" height="100%" stroke="#351909" stroke-width="'+(n>10?1:2)+'" shape-rendering="crispEdges">'+ticks+'</svg>'
+ }
+ for(let x=0;x<=n;x++){
+  let at=x/n*100
+  if(!hundredths)h+='<span class="tick '+(x%gap===0?'big':'')+'" style="left:'+at+'%"></span>'
+  if(x===0||x===n||x===n/2&&type!=='find'&&n===10&&![0,1,4,7].includes(m))h+='<label style="left:'+at+'%">'+dec(origin+x*step)+'</label>'
+ }
+ h+='</div>'
+ marks.forEach((v,j)=>{
+  let w=pct(v),blue=j||type==='B'?' blue':''
+  h+='<div class="cord'+blue+'" style="width:'+w+'%"></div><div class="pin'+blue+'" style="left:'+w+'%"></div>'
+ })
+ if(type==='slide')h+='<input class="slider" aria-label="所选长度，单位为'+units[q.d]+'" type="range" min="0" max="'+q.d+'" value="'+count+'" oninput="count=+this.value;refresh()" onchange="fx(\'rope\')">'
+ if(type==='find')h+='<div class="linebox">'+Array.from({length:11},(_,k)=>'<button aria-label="刻度 '+(k+1)+'" '+(i%2?'disabled':'onclick="check('+k+')"')+'></button>').join('')+'</div>'
+ if(type==='add')h+='<div class="cord blue" style="left:'+pct(part)+'%;width:'+(pct(marks[0])-pct(part))+'%;animation-delay:.7s"></div>'
+ return h+'</div>'
+}
+function zoom(v,d){
+ const start=Math.floor((v+1e-8)*d/10)*10/d
+ const base=v>0&&Math.abs(start-v)<.00001?Math.max(0,start-10/d):start
+ return '<small>'+(d===10?'刻度尺':'放大图')+' · 每格 = ' + frac('1/'+d) + ' 个单位</small>'+rule(base,1/d,10,[v])
+}
+function lineButton(){
+ const open=m===2||m===6
+ return '<button type="button" class="line-help" aria-controls="ruler-view" aria-expanded="'+open+'" onclick="toggleLine(this)"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 2h24v12H1zM5 2v5m4-5v7m4-7v5m4-5v7m4-7v5"/></svg><span>'+(open?'隐藏':'显示')+'数轴</span></button>'
+}
+function toggleLine(button){
+ if(locked)return
+ const open=button.getAttribute('aria-expanded')!=='true'
+ const model=$('ruler-view')
+ if(m===2||m===6){
+  model.querySelector('.paper').hidden=!open
+  model.querySelector('.portrait').classList.toggle('study',!open)
+ }else model.innerHTML=deco(open)
+ if(m===2&&open)size3();button.setAttribute('aria-expanded',String(open))
+ button.querySelector('span').textContent=(open?'隐藏':'显示')+'数轴'
+ fx('tap',.25)
+ if(field&&!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true})
+}
+function deco(help=false){
+ let a='',k=[0,1,2,0,3,1,2,0,2,3][m]
+ if(!locked&&!help&&m!==2&&m!==6){
+  const scene=['缆绳','达·芬奇的笔记','工作台','帆船'][k]
+  return '<div class="portrait study" style="'+coords(k)+'"><span>'+scene+'</span></div>'
+ }
+ if([0,1,4,7].includes(m)){
+  let v=q.n/q.d
+  a=(q.d>10?overview(v,q.d):'')+zoom(v,q.d)+'<div class="scale">'+(q.d>10?'刻度尺局部 · 从 '+dec(v>0&&q.n%10===0?v-10/q.d:Math.floor(q.n/10)*10/q.d)+' 到 '+dec(Math.ceil(q.n/10)*10/q.d):'一个单位平均分成十格。')+'</div>'
+ }else if(m===2){
+  a=workshop3(count)
+ }else if(m===3){
+  
+  let [u,v]=q.eq.split('?').map(x=>val(x.trim())),end=Math.ceil(Math.max(u,v))
+  a='<small>起点相同，刻度相同</small><div class="scale">A</div>'+rule(0,end/10,10,[u])+'<div class="scale">B</div>'+rule(0,end/10,10,[v],'B')
+ }else if(m===5){
+  const n=val(q.expect);a='<small>拼接图 · 每格表示 0.1 个单位</small>'+rule(0,.1,10*Math.ceil(n),[n])+'<div class="scale">'+q.a.map((v,j)=>v?v+' '+[v>1?'个单位':'个单位','个十分之一','个百分之一'][j]:'').filter(Boolean).join(' + ')+'</div>'
+ }else if(m===6){
+  a='<small>每格 · '+dec(1/q.d)+' u</small>'+rule(q.b/q.d,1/q.d,10,i%2?[(q.b+q.k)/q.d]:[],'find')+'<div class="scale">'+(i%2?'读出指针指向的数。':'选择一个刻度。')+'</div>'
+ }else if(m===8&&help){
+  a='<small>起始段 · 全尺长 1 个单位</small>'+rule(0,.1,10,[q.k])+'<div class="scale">从指针处接上延长段。</div>'
+ }else if(m===8){
+  a='<small>起始段和延长段 · 1 u 表示 1 个单位</small>'+rule(0,.1,10,[q.e],'add',q.k)+'<div class="scale">从 0 开始，指针表示延长段的终点。</div>'
+ }else{
+  const args=[[1,.7],[1,.4],[1,.3],[1,.12],[2,1.2],[1,.62],[1,.08],[2,2],[2,1],[2,1.6]][i]
+  a='<small>'+['切割','1 个单位等于 100 个百分之一','第一段','一根木销','切割前','现有长度','第一根细杆','切割前','整数部分','分割前'][i]+'</small>'+rule(0,.1,10*args[0],[args[1]])+'<div class="scale">每小格表示十分之一个单位。</div>'
+ }
+ return '<div class="portrait" style="'+coords(k)+'"><span>'+['缆绳','达·芬奇的笔记','工作台','帆船'][k]+'</span></div><div class="paper">'+a+'</div>'
+}
+
+function guide3(){
+ const way=count<q.n?'向前移动':'向后移动'
+ if(q.d===10)return way+'指针。每格表示 0.1。'
+ if(Math.abs(q.n-count)>=10)return way+'，每次移动 10 个百分之一，按 '+(count<q.n?'+10':'−10')+'.'
+ return way+'，每次移动一个百分之一，按 '+(count<q.n?'+1':'−1')+'.'
+}
+function tip3(b){
+ let box=$('tip3')
+ box.hidden=!box.hidden
+ b.setAttribute('aria-expanded',String(!box.hidden))
+ b.textContent=box.hidden?'提示':'收起提示'
+ box.innerHTML=q.d===10?'从 0 开始数格子，中间的刻度是 0.5。<b>例</b> · 每步走 0.1，走 4 步就到 0.4。':'小数点后第一位是十分位，第二位是百分位。<b>例</b> · 从 0 到 0.23，先按两次 +10，再按三次 +1。'
+}
+function workshop3(v){
+ const fine=q.d===100
+ return '<div class="yard">'+
+ (fine?'<div class="lens" id="lens">'+zoom3(v)+'</div>':'')+
+ '<small>从 0 到 1 个单位</small>'+rule(0,1/q.d,q.d,[v/q.d],locked?'':'slide')+
+ (fine?'':'<div class="scale">每格表示 0.1。</div>')+
+ '<div id="reading" aria-live="polite">'+reading3(v)+'</div></div>'
+}
+function reading3(v){
+ return (locked?'所得长度':'当前位置')+'　'+frac(v+'/'+q.d)+' = '+(v/q.d).toFixed(q.d===100?2:1)
+}
+function zoom3(v){
+ let base=Math.min(90,Math.floor(v/10)*10)
+ let segment=rule(base/100,.01,10,[v/100])
+ 
+ return '<small>放大镜 · 每格表示 0.01</small>'+segment+'<div class="scale">'+Math.floor(v/10)+' 个十分之一'+' + '+(v%10)+' 个百分之一'+'</div>'
+}
+function size3(){
+ const yard=app.querySelector('.yard')
+ if(!yard||yard.clientWidth===0)return
+ const ratio=window.devicePixelRatio||1
+ yard.querySelectorAll('.rule').forEach(el=>{
+  const isLens=!!el.closest('.lens')
+  const area=el.parentElement.clientWidth
+  const w=Math.floor(area*.87*ratio)
+  const fine=q.d===100&&!isLens
+  const n=fine&&w>=400?100:10
+  if(!isLens)yard.querySelector(':scope > small').textContent='从 0 到 1 个单位 · '+(n===10?'十分之一':'百分之一')
+  el.style.width=Math.floor(w/n)*n/ratio+'px'
+  const axis=el.querySelector('.axis')
+  if(!axis.querySelector('.hash3')||axis.dataset.steps!==String(n)){
+   axis.querySelectorAll('.tick,.hundredths,.hash3,label').forEach(t=>t.remove())
+   axis.dataset.steps=n
+   for(let x=0;x<=n;x++){
+    let node=document.createElement('i')
+    node.className='hash3'+(x===n/2?' center3':'')
+    node.style.left=x*100/n+'%'
+    axis.append(node)
+   }
+   for(let x of [0,5,10]){
+    let label=document.createElement('label')
+    label.style.left=x*10+'%'
+    label.textContent=isLens?((Math.min(90,Math.floor(count/10)*10)+x)/100).toFixed(2):dec(x/10)
+    axis.append(label)
+   }
+  }
+  el.style.setProperty('--ink3',Math.max(1,Math.round((n===100?1.5:2.4)*ratio))/ratio+'px')
+ })
+ if(!locked&&q.d===100){
+  const area=$('lens').querySelector('.rule')
+  area.onclick=e=>{
+   if(locked)return
+   const r=area.getBoundingClientRect()
+   count=Math.min(90,Math.floor(count/10)*10)+Math.max(0,Math.min(10,Math.round((e.clientX-r.left)*10/r.width)))
+   refresh();fx('tap')
+  }
+ }
+}
+window.addEventListener('resize',size3)
+function refresh(){
+ let v=100*count/q.d,box=app.querySelector('.yard > .rule')
+ box.querySelector('.pin').style.left=v+'%'
+ box.querySelector('.cord').style.width=v+'%'
+ box.querySelector('.slider').value=count
+ $('reading').innerHTML=reading3(count)
+ if($('lens'))$('lens').innerHTML=zoom3(count)
+ if($('feedback'))$('feedback').textContent=''
+ size3()
+}
+function dose(n){if(locked)return;count=Math.max(0,Math.min(q.d,count+n));refresh();fx('tap')}
+function reveal(){
+ const model=app.querySelector('.model')
+ model.innerHTML=deco()
+ const paper=model.querySelector('.paper')
+ if(m===2){
+  paper.innerHTML=workshop3(q.n); size3()
+ }
+ if(m===6){
+  paper.innerHTML='<small>每格 · '+dec(1/q.d)+' u</small>'+rule(q.b/q.d,1/q.d,10,[(q.b+q.k)/q.d])+'<div class="scale">'+dec(q.b/q.d)+' + '+q.k+' × '+dec(1/q.d)+' = '+dec((q.b+q.k)/q.d)+'</div>'
+ }
+ if(m===3){
+ let [a,b]=q.eq.split('?').map(x=>val(x.trim()));
+ if(Math.abs(a-b)>0&&Math.abs(a-b)<.025){
+  let start=Math.round(Math.min(a,b)*100)/100,step=.01
+  start=Math.max(0,Math.round((start-2*step)*100)/100)
+  app.querySelector('.paper').innerHTML='<small>放大图 · 每格 '+dec(step)+'</small><div class="scale">A</div>'+rule(start,step,10,[a])+'<div class="scale">B</div>'+rule(start,step,10,[b],'B')
+ }
+ $('feedback').innerHTML+='<div>'+Math.round(a*100)+' 百分之一 '+q.expect.replace('<','&lt;')+' '+Math.round(b*100)+' 百分之一</div>'}
+ if(m===5||m===9){
+  let v=val(q.expect)/(m===9&&i===1?100:1)
+  let d=Math.round(v*100)%10?100:10
+  paper.innerHTML=(d>10?overview(v,d):'')+zoom(v,d)+'<div class="scale">所得长度 · '+dec(v)+' u</div>'
+ }
+ if(m===8){
+  const parts=paper.querySelectorAll('.cord')
+  parts[0].style.width=q.k*100+'%'
+  paper.querySelector('.scale').innerHTML=dec(q.k)+' + '+dec(q.e-q.k)+' = '+dec(q.e)+' u'
+ }
+ model.querySelectorAll('.rule').forEach(row=>{
+  const pin=row.querySelector('.pin')
+  if(!pin)return
+  const delay=row.querySelector('.cord.blue')?(m===8?700:360):0
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   pin.animate([{left:m===8?q.k*100+'%':'0%'},{left:pin.style.left}],{duration:750,delay,easing:'ease',fill:'backwards'})
+ })
+ paper.querySelectorAll('.tick, .hundredths line').forEach((tick,k)=>tick.style.animationDelay=Math.min(k*24,440)+'ms')
+}
+function reward(n){return '<div class="reward" role="img" aria-label="达·芬奇的帆船"></div><div class="board">'+Array.from({length:10},(_,j)=>'<i class="'+(j<n?'lit':'')+'"></i>').join('')+'</div>'}
+function finale(){app.innerHTML='<section class="panel"><small>十项任务全部完成</small><h2>新船下水</h2>'+reward(10)+'<p>帆船从威尼斯启航了！</p><p>'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 100 首次答对</p><button class="gold" onclick="menu()">返回造船厂</button></section>';fx('bell')}
+
+function overview(v,d){
+ const total=Math.max(1,Math.ceil(v)),from=Math.max(0,Math.ceil(v*d/10-1e-8)-1)*10/d
+ let ticks=Array.from({length:total+1},(_,j)=>'<span style="left:'+100*j/total+'%">'+j+'</span>').join('')
+ return '<div class="overview"><i style="width:'+100*v/total+'%"></i><b style="left:'+100*from/total+'%;width:'+1000/(d*total)+'%"></b>'+ticks+'</div>'
+}
+
+menu()
+</script></html>
