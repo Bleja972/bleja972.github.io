@@ -9,7 +9,7 @@ const here=route(location.href);
 const english=/^\/en(?:\/|$)/.test(here);
 const tr=(fr,en)=>english?en:fr;
 if(here==='/'||/^\/(?:fiches|imprimer|parents|parcours|matieres|competences|assets|pdf)(?:\/|$)/.test(here)||/^\/(?:en|es|zh)$/.test(here))return;
-function pdfURL(value){try{const u=new URL(value,origin);return u.origin===origin&&u.pathname.startsWith('/pdf/')&&/\.pdf$/i.test(u.pathname)?u.href:null}catch(_){return null}}
+function pdfURL(value){try{const u=new URL(value,origin);return [origin,'https://bleja972-github-io.pages.dev'].includes(u.origin)&&u.pathname.startsWith('/pdf/')&&/\.pdf$/i.test(u.pathname)?u.href:null}catch(_){return null}}
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el}
 // Titres des ressources partagées entre plusieurs jeux : l’intitulé décrit le PDF, pas le premier jeu rencontré.
 const french=document.documentElement.lang.toLowerCase().startsWith('fr');

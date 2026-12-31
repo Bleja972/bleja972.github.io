@@ -11,8 +11,8 @@ beach:'https://bleja972-github-io.pages.dev/jeux/crabes-des-salines/plage.webp',
 jungle:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/chemin-du-kangourou.webp',
 temple:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/temple-des-doubles.webp',
 valley:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/vallee-des-moities.webp',
-castle:'/jeux/chateau-nombres-exterieur-cp/assets/apercu.webp',
-fritz:'/assets/fritz-encadrements/apercu.webp'
+castle:'https://bleja972-github-io.pages.dev/jeux/chateau-nombres-exterieur-cp/assets/apercu.webp',
+fritz:'https://bleja972-github-io.pages.dev/assets/fritz-encadrements/apercu.webp'
 };
 const themes=[
 ['forest','enchanted|tables-enchantees|sorciere|witch|halloween|wizard|sorcellerie|chronomaths-enchantes|complements1|complements_a_'],

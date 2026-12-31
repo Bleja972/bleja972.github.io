@@ -32,7 +32,7 @@ def render(g, route, pdf):
     objective = g.get("objective") or g.get("skillName") or g.get("description", "")
     description = g.get("description") or objective
     image = g.get("thumb") or g.get("image")
-    if image and (not local_path(image) or not local_path(image).is_file()):
+    if image and not image.startswith("https://bleja972-github-io.pages.dev/") and (not local_path(image) or not local_path(image).is_file()):
         image = None
     canonical = urljoin(BASE, route)
     play = urljoin(BASE, g["url"])
@@ -112,7 +112,7 @@ def main():
             if not play or not play.is_file():
                 raise FileNotFoundError(f"Game target absent: {g['url']}")
             pdf = g.get("pdfUrl")
-            if pdf and (not local_path(pdf) or not local_path(pdf).is_file()):
+            if pdf and not pdf.startswith("https://bleja972-github-io.pages.dev/") and (not local_path(pdf) or not local_path(pdf).is_file()):
                 pdf = None
             if not args.check:
                 target.parent.mkdir(parents=True,exist_ok=True)

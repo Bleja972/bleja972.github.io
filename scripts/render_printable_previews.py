@@ -178,5 +178,5 @@ MANIFEST.write_text(json.dumps(cache,ensure_ascii=False,indent=2,sort_keys=True)
 print(f"{len(done)} previews; {cards} cards; {changed} pages changed")
 if failures:
     print("Rendering failures:\n" + "\n".join(sorted(failures)))
-if not done:
+if not done and not any("https://bleja972-github-io.pages.dev/" in page.read_text(encoding="utf-8") for page in pages):
     raise SystemExit("No PDF previews generated")

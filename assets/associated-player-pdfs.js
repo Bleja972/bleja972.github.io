@@ -10,7 +10,7 @@
       const entry = items.find(item => item.id === id);
       const resources = entry?.pdfResources?.length ? entry.pdfResources : entry?.pdfUrl ? [{url:entry.pdfUrl,label:entry.pdfLabel}] : [];
       for (const resource of resources) {
-        if (!resource.url || !/^\/(?:pdf|fiches|jeux|imprimer)\//.test(resource.url)) continue;
+        if (!resource.url || !resource.url.startsWith('https://bleja972-github-io.pages.dev/')&&!/^\/(?:pdf|fiches|jeux|imprimer)\//.test(resource.url)) continue;
         if ([...nav.querySelectorAll('a[href]')].some(a => !a.hidden && normalize(a.href) === normalize(resource.url))) continue;
         fetch(resource.url,{method:'HEAD'}).then(response => {
           if (!response.ok) return;

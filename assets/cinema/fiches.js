@@ -52,13 +52,13 @@
  function add(url,label){
   if(!url)return;
   const u=new URL(url,location.href);
-  if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.pdf'))return;
+  if(![location.origin,'https://bleja972-github-io.pages.dev'].includes(u.origin)||!u.pathname.toLowerCase().endsWith('.pdf'))return;
   const key=decodeURI(u.pathname);
   const old=files.get(key);
   files.set(key,{url:u.href,label:label||old?.label||key.split('/').pop().replace(/\.pdf$/i,'').replace(/[_-]/g,' ')});
  }
  for(const a of wrap.querySelectorAll('a[href]')){
-  if(a.origin!==location.origin||!a.pathname.toLowerCase().endsWith('.pdf')||a.closest('.real-pdf-preview,.related,.game-card')||a.querySelector('img'))continue;
+  if(![location.origin,'https://bleja972-github-io.pages.dev'].includes(a.origin)||!a.pathname.toLowerCase().endsWith('.pdf')||a.closest('.real-pdf-preview,.related,.game-card')||a.querySelector('img'))continue;
   const label=a.textContent.trim().replace(/^PDF\s*[·:–-]?\s*/i,'');
   add(a.href,label);
   a.classList.add('guide-original');

@@ -14,10 +14,11 @@ ET.register_namespace("",NS)
 ET.register_namespace("image",IM)
 def clean(u):
     p=urlsplit(urljoin(BASE,html.unescape(u)))
-    if p.scheme!="https" or p.netloc!=urlsplit(BASE).netloc:return None
+    if p.scheme!="https" or p.netloc not in (urlsplit(BASE).netloc,"bleja972-github-io.pages.dev"):return None
     return p._replace(query="",fragment="").geturl()
 def exists(u):
     if not u:return False
+    if u.startswith("https://bleja972-github-io.pages.dev/"):return True
     p=(ROOT/unquote(urlsplit(u).path).lstrip("/")).resolve()
     return p.is_relative_to(ROOT) and p.is_file()
 def attr(tag,key,value):
@@ -61,7 +62,7 @@ for lang in ("fr","en","es","zh"):
             if not play or not play.is_file():
                 skipped.append((lang,g["id"],"jeu absent"));continue
             pdf=g.get("pdfUrl")
-            if pdf and (not local_path(pdf) or not local_path(pdf).is_file()):pdf=None
+            if pdf and not pdf.startswith("https://bleja972-github-io.pages.dev/") and (not local_path(pdf) or not local_path(pdf).is_file()):pdf=None
             file.parent.mkdir(parents=True,exist_ok=True)
             file.write_text(render(g,route,pdf),encoding="utf-8")
             created+=1

@@ -130,6 +130,9 @@ def main(preview=False):
             sr.remove(entry)
             continue
         path=local(url)
+        if not path and urlsplit(url).path.lower().endswith(".pdf"):
+            sr.remove(entry)
+            continue
         if not path:
             print("Missing sitemap target, retained for review:",url)
             continue
@@ -158,7 +161,7 @@ def main(preview=False):
                     if not v.path.lower().endswith((".webp",".jpg",".png",".jpeg",".gif",".avif",".svg")):
                         continue
                     v=v._replace(query="",fragment="",path=quote(unquote(v.path),safe="/-._~")).geturl()
-                    if local(v) and not v.endswith("/logo.svg"):
+                    if (local(v) or v.startswith("https://bleja972-github-io.pages.dev/")) and not v.endswith("/logo.svg"):
                         imgmap.setdefault(url,set()).add(v)
         seen.add(url)
         # A shallow checkout can report the clone boundary as a modification date.
@@ -179,6 +182,7 @@ def main(preview=False):
     write(st,sitemap);write(it,images)
     from copy import deepcopy
     for filename, pdf_only in (("sitemap-pdf.xml", True), ("sitemap-pages.xml", False)):
+        if pdf_only: continue  # PDF links are maintained on the CDN.
         subset = ET.Element(f"{{{NS}}}urlset")
         for entry in sr.findall(f"{{{NS}}}url"):
             url = entry.findtext(f"{{{NS}}}loc") or ""
