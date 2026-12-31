@@ -1,0 +1,292 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le laboratoire extraordinaire de Léonard de Vinci · CM1</title><meta name="description" content="Explore quatre salles et relève 60 défis sur les contenances. Estime, mesure, transvase et convertis du millilitre à l’hectolitre."><meta property="og:image" content="https://bleja972.github.io/assets/laboratoire-leonard-cm1/fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/laboratoire-leonard-cm1/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/laboratoire-leonard-cm1/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/laboratoire-leonard-cm1/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/laboratoire-leonard-cm1/"><link rel="canonical" href="https://bleja972.github.io/jeux/laboratoire-leonard-cm1/">
+<style>
+@font-face{font-family:book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}@font-face{font-family:script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd2;background:#100803;font:17px/1.35 Arial,sans-serif;--gold:#ffda8b;--edge:#bf8b45;--panel:linear-gradient(125deg,#2c180eeb,#110905f7 65%,#281307f5)}button,input{color:inherit;font:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;border:1px solid #bb894d;border-radius:10px;padding:.62em .95em;background:linear-gradient(#603922,#30170e 54%,#462716);box-shadow:inset 0 0 0 2px #241408, inset 0 3px 4px #ffdc9969,0 3px 9px #0007;font-weight:bold}button:hover,button:focus-visible,button.sel{filter:brightness(1.22);border-color:#ffe69d;outline:1px solid #ffdc8c}button:active{transform:translateY(2px)}button:disabled{opacity:.5;pointer-events:none}.gold{background:linear-gradient(#fff0b0,#edb862 48%,#da9445 52%,#facb7f);color:#2b1306;box-shadow:inset 0 0 0 2px #70350a,0 4px 14px #0009;border-color:#ffe7ae}
+#back,#dust{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}#back{background:center/cover;z-index:-2}#back:after{content:'';position:absolute;inset:0;background:linear-gradient(#0b0500bb,transparent 23%,transparent 63%,#0b0500b0),radial-gradient(ellipse,#0001,#10060055)}
+header,.line,.row,.keys,.steps{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3vw;position:relative;z-index:2}header button,.round{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;background:#170d07dd;color:var(--gold)}svg{vertical-align:middle}.caps,.brand{letter-spacing:.18em;text-transform:uppercase;font:bold 12px Arial;color:var(--gold)}.brand{display:flex;align-items:center;gap:13px;text-shadow:0 2px 6px black}.brand svg{width:46px;height:46px}.brand b{font:23px book;display:block;text-transform:none;color:#fff4d5;letter-spacing:1px}
+.intro{text-align:center;min-height:calc(100svh - 85px);display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4% 3vh}.hero{position:relative;isolation:isolate;padding:4vh 0}.hero:before{content:'';position:absolute;inset:-10% 1%;z-index:-1;background:radial-gradient(ellipse,#170900ed 5%,#180900ad 40%,transparent 72%)}h1,h2,h3,p{margin:0}h1{font:clamp(42px,min(6.7vw,10vh),124px)/.98 book;color:#ffe4a0;filter:drop-shadow(0 3px 4px #130501)}h1 small{display:block;font:0.56em book;letter-spacing:.1em;color:#fff2ce}h1 em{display:block;font:normal .78em/1.44 script;color:#ffde8a}h1 strong{font-weight:normal;background:linear-gradient(#fff6c4 28%,#edbb62 75%,#ffe4a7);background-clip:text;color:transparent}.hero button{margin-top:1.6vh;font:24px book;min-width:242px;padding:.46em 1.5em;border-radius:32px}.orn{display:flex;gap:15px;align-items:center;justify-content:center;text-shadow:0 2px 5px #000}.orn:before,.orn:after{content:'';width:90px;height:1px;background:linear-gradient(90deg,transparent,#fdd886)}.orn:after{transform:rotate(180deg)}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin:18px auto 0;max-width:1450px}.room{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px 6px;min-height:clamp(125px,22vh,258px);background-size:cover;background-position:center;border:1px solid #f3cf86;border-radius:14px;box-shadow:0 8px 18px #000b,inset 0 0 0 4px #211006ad;transition:filter .25s}.room:before{content:'';position:absolute;inset:5px;border:1px solid #ffc96c87;border-radius:10px}.room b{font:clamp(18px,1.9vw,31px)/1.06 book;text-shadow:0 2px 4px black}.room small{font-size:12px;color:#ffda94;margin:6px}.seal{position:absolute;top:-11px;background:#32190b;border:1px solid #ffde93;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #241206,inset 0 0 0 4px #956832,0 4px 7px #0007;color:#ffd483;font:21px book}
+.sheet,dialog{background:var(--panel);border:1px solid var(--edge);box-shadow:0 15px 40px #0009,inset 0 0 0 4px #1e0e06,inset 0 0 0 5px #ad814874;border-radius:18px;padding:clamp(20px,2.1vw,39px);color:inherit}dialog{color:#fff1cf;width:min(760px,95vw);max-height:92dvh;background:#211107}dialog::backdrop{background:#080401a3;backdrop-filter:blur(5px)}.map section{margin-top:15px}.map .row{margin-top:6px;display:grid;grid-template-columns:repeat(3,1fr)}.map button{font-size:15px;height:100%}.map h3{color:#ffdc94}.row{flex-wrap:wrap;justify-content:center}.game{display:grid;grid-template-columns:1fr minmax(380px,38%);align-items:center;min-height:calc(100svh - 90px);padding:0 4vw 2vh;gap:3vw;max-width:1920px;margin:auto}.stage{text-align:center;position:relative;min-width:0;display:grid;justify-items:center;align-content:center;gap:16px}.stand{display:flex;justify-content:center;align-items:end;gap:3%;width:100%;filter:drop-shadow(0 6px 6px #000b)}.vessel{flex:1;min-width:0;max-width:300px;position:relative}.vessel svg{width:100%;height:min(53vh,490px);overflow:visible}.plate,.tag{display:inline-block;background:#1a0d06ed;padding:8px 15px;border:1px solid #b68348;border-radius:8px;box-shadow:0 4px 11px #0008;font:clamp(18px,1.8vw,30px) book;color:#ffe2a0}.plate{font:clamp(25px,3vw,54px) book;padding:6px 24px}.note{font-size:15px;color:#f0d7b8}.sheet{display:grid;gap:clamp(10px,1.7vh,22px);animation:enter .35s ease-out}h2{font:clamp(29px,3vw,52px)/1.04 book;color:#ffdd98}h3{font:24px book}p{font-size:clamp(18px,1.45vw,27px);line-height:1.38}.answers{display:grid;gap:10px}.answers button{font-size:clamp(18px,1.45vw,26px)}.steps{gap:5px}.steps i{flex:1;background:#624730;height:5px;border-radius:5px}.steps .now{background:#ffe5a0}.steps .ok{background:#5ad1c2}.steps .bad{background:#e28662}.entry{display:flex;align-items:center;gap:10px;font-size:23px}input{width:100%;min-width:0;background:#100905;border:1px solid #c69b5a;padding:.4em;border-radius:9px;text-align:right;font-size:25px}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.keys button{padding:7px;font-size:20px}.actions{display:flex;gap:8px}.actions button:last-child{flex:1}.solution{padding:12px;background:#11090488;border-left:3px solid #efd082;display:grid;gap:8px}.solution b{color:#ffda88;font-size:21px}.small{font-size:14px;padding:9px}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1}.frac span:first-child{border-bottom:2px solid}.grid{width:100%;border-collapse:collapse;font-size:clamp(17px,2vw,34px);text-align:center;background:#190e06ee;font-variant-numeric:tabular-nums}th,td{border:1px solid #c09452;padding:14px 0;width:16.66%}th{color:#fbd88c}.grid .focus{background:#75441f}.digit{animation:enter .5s both}.zoom{position:absolute;inset:6% 0 auto;margin:auto;max-width:285px;border-radius:50%;border:7px double #f1c279;overflow:hidden;background:#1a1008;box-shadow:0 12px 35px black;z-index:1}.zoom svg{display:block;width:100%;height:auto}.wheel{animation:spin 30s linear infinite}.prize{animation:enter .55s;text-align:center}.prize h2{margin-bottom:14px}#hold{touch-action:none}.pouring{animation:glow 1s infinite alternate}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{to{filter:brightness(1.4)}}
+@media(max-height:760px){.sheet{gap:9px;padding:19px}.keys button{padding:5px}.hero{padding:1vh 0}.game{min-height:calc(100svh - 70px)}header{padding-block:8px}.vessel svg{height:46vh}.sheet p{font-size:18px}}
+@media(max-width:850px){.game{padding:0 2vw 3vh;gap:2vw;grid-template-columns:1fr minmax(330px,45%)}.rooms{grid-template-columns:1fr 1fr;gap:20px 12px}.room{min-height:16vh}.brand{font-size:10px;letter-spacing:1px}.brand b{font-size:18px}.tag{padding:5px}.hero{padding:1vh}.stage{gap:9px}}
+@media(max-width:680px){header{padding:9px 10px}.brand svg{display:none}.brand b{font-size:16px}.brand{font-size:9px}.game{display:flex;flex-direction:column;padding:0 12px 22px;gap:15px;justify-content:center}.stage,.sheet{width:100%}.stage{margin-top:5px}.vessel svg{height:29svh;min-height:185px}.sheet{gap:10px;padding:19px}.sheet p{font-size:17px}.answers button{padding:10px}.map button{font-size:13px;padding:9px 5px}.keys{grid-template-columns:repeat(4,1fr)}.keys button{padding:6px}.hero button{font-size:21px}.room small{font-size:11px}.row{gap:6px}.plate{font-size:25px}.caps{font-size:10px}.room b{font-size:18px}.zoom{max-width:210px}.hero:before{inset:-10% -7%}.intro{min-height:calc(100svh - 65px)}.orn:before,.orn:after{width:32px}.sheet h2{font-size:28px}.seal{width:32px;height:32px}}
+.pair{padding-top:min(14vh,130px)}.pair>.vessel:first-child svg{height:min(40vh,360px)}.pair>.vessel:last-child{position:absolute;top:calc(min(14vh,130px) - 25px);width:100%;height:0}.pair>.vessel:last-child svg{height:min(22vh,185px);transform-origin:50% 14%}
+@media(max-width:680px){.pair>.vessel:first-child svg{height:23svh}.pair>.vessel:last-child svg{height:16svh;min-height:0}.pair{padding-top:10vh}.pair>.vessel:last-child{top:calc(10vh - 18px)}.game:has(#hold) .vessel svg{height:22svh;min-height:150px}.game:has(#hold) .sheet{gap:7px;padding:14px}.game:has(#hold) .keys button{padding:4px}.game:has(#hold) #hold{padding:9px}.game:has(#hold) .small{padding:7px}.game:has(#hold) .stage{gap:5px}}
+
+#hold,#drain{touch-action:none;-webkit-touch-callout:none;user-select:none;padding:.6em .8em}
+#lens{width:min(51%,38vh,388px);align-self:center;flex:none}
+#lens svg{width:100%;display:block;border-radius:50%;border:7px double #e6b458;box-shadow:0 6px 25px #000b,0 0 0 3px #502711;background:#21150f;overflow:hidden}
+#lens .tag{font:bold clamp(13px,1.3vw,20px) Arial;margin-top:12px;padding:7px}
+.stand:has(#lens){align-items:center}
+.sheet:has(#hold){gap:clamp(7px,1.25vh,14px)}
+@media(max-width:680px){#lens{width:min(51%,20svh)}#lens .tag{margin-top:5px;font-size:12px;padding:4px}#lens svg{border-width:4px}#hold,#drain{font-size:15px}.sheet:has(#hold) .note{font-size:13px}.sheet:has(#hold){gap:5px}.game:has(#hold){gap:8px}.game:has(#hold) .vessel svg{min-height:130px;height:20svh}}
+:root{--noyer:url(/assets/laboratoire-leonard-cm2/noyer.webp);--cuivre:url(/assets/laboratoire-leonard-cm2/cuivre.webp)}
+.sheet,dialog,.plate,.tag,#lens .tag,.grid{
+ background:linear-gradient(115deg,#10050160,#1505009c 60%,#17080058),var(--noyer) center/cover;
+ color:#fff6e2;text-shadow:0 2px 3px #100502,0 0 6px #150603;
+ border-color:#efb877;box-shadow:0 12px 30px #080301bb,inset 0 0 0 2px #3d1909,inset 0 0 0 3px #d3914a,inset 0 0 12px 5px #1c0804
+}
+.sheet,dialog{outline:2px solid #411e0e;outline-offset:1px;box-shadow:0 16px 42px #080301cc,inset 0 0 0 3px #431e0c,inset 0 0 0 5px #b4753c,inset 0 0 0 6px #ffd490,inset 0 0 0 8px #311103,inset 0 0 28px 7px #160700}
+.sheet h2,dialog h2{color:#ffe0a2}.sheet .note{color:#fff3dc}.solution{background:#160800c4}.steps i{box-shadow:0 1px 2px #160500}
+button:not(.room),.seal{
+ --tone:linear-gradient(#ffdaa25e,#ffb77852 48%,#ed914345 85%,#823a126b);
+ color:#210b03;text-shadow:0 1px 1px #fff0c990; border-color:#f8bc85;
+ background:var(--tone),var(--cuivre) center/136% 100%;
+ box-shadow:0 3px 0 #50200e,0 5px 8px #100300ad,inset 0 0 0 1px #693011,inset 0 2px 1px #fff2ca,inset 0 -3px 3px #642008b3,inset 0 0 0 3px #ffcf9852;
+ transition:filter .14s,transform .12s}
+button.gold:not(.room){--tone:linear-gradient(#fff0bdad,#ffcb8073,#ffbe6e73,#af4e1b5c);border-color:#ffe9ac}
+.keys button:nth-child(3n+1){background-position:10% 50%}.keys button:nth-child(3n){background-position:90% 50%}
+button:not(.room):hover{filter:brightness(1.13)}button.sel:not(.room),button:not(.room):active{color:#fff6d8;text-shadow:0 1px 2px #210800;--tone:linear-gradient(#321004bf,#672400be);box-shadow:inset 0 3px 8px #210700,inset 0 0 0 2px #d28145,0 0 4px #ffc758;filter:none}
+button:not(.room):disabled{opacity:.68;filter:grayscale(.45)}.room{border-color:#ffbf81}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora400Regular.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora700Bold.woff);font-weight:700;font-style:italic}
+body,button,.caps,.brand,.note,#lens .tag,.room small,.tag,.plate,.hero button{font-family:Plume,Georgia,serif;font-style:italic}
+h2,.sheet h2,.map h3,.room b,.brand b,h1 small{font-family:script,serif;font-weight:400;font-style:normal;letter-spacing:normal;line-height:1.18}
+.sheet h2,dialog h2{font-size:clamp(39px,3.8vw,68px);text-shadow:0 2px 4px #160600}
+.map h3{font-size:32px}.room b{font-size:clamp(24px,2.4vw,40px);line-height:1.14}.room small{font-size:13px}
+.brand b{font-size:30px;margin-top:3px}.caps,.brand{letter-spacing:.11em;font-size:12px}
+h1 small{font-size:.72em}.hero button{font-size:21px}.map button{font-size:16px}
+.sheet p{line-height:1.37}.solution p{font-size:1.06em}.sheet .note{font-size:16px}
+button{line-height:1.26}.keys button,.entry,.entry input,.grid,.frac,.seal{font-family:book,Georgia,serif;font-style:normal;font-variant-numeric:lining-nums tabular-nums}
+.keys button{font-size:24px;line-height:1.04}.entry input{font-size:28px;padding:.29em}.entry b{font-size:25px}.frac{font-size:1.12em}
+@media(max-height:820px){.sheet h2{font-size:40px}.sheet:has(#hold){padding-block:16px;gap:8px}.sheet:has(#hold) .keys button{padding-block:5px}.sheet p{font-size:18px}}
+@media(max-width:850px){.room b{font-size:24px}.brand b{font-size:22px}.brand,.caps{font-size:10px}.map button{font-size:14px}.sheet h2,dialog h2{font-size:36px}}
+@media(max-width:680px){.brand b{font-size:20px}.brand{font-size:9px;letter-spacing:.06em}.sheet p{font-size:17px}.sheet:has(#hold){gap:5px;padding-block:14px}.sheet:has(#hold) .keys button{padding-block:4px}.keys button{font-size:22px}.hero button{font-size:18px}.room small{font-size:11px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:27px}.sheet .note{font-size:14px}.sheet:has(#hold) .small{font-size:13px}.sheet:has(#hold) #hold,.sheet:has(#hold) #drain{padding:7px}.room b{font-size:23px}.room{padding-top:21px}.tag{font-size:16px}.sheet .plate{font-size:21px}}
+@font-face{font-family:Chiffres;src:url(/assets/laboratoire-leonard-cm2/chiffres.woff);font-weight:700}
+.keys button,.entry,.entry input,.grid,.frac{font-family:Chiffres,Georgia,serif;font-weight:700}
+.keys button{font-size:21px}.entry input{font-size:24px}.frac{font-size:.98em}
+@media(max-width:680px){.keys button{font-size:19px}.game:has(#opt0) .vessel svg,.game:has(#entry):not(:has(#hold)) .vessel svg{height:21svh;min-height:145px}.game:has(#opt0) .sheet{gap:7px}.game:has(#opt0) .answers button{padding:8px}.game:has(#opt0){gap:7px}.sheet:has(#opt0) p{font-size:16px}}
+.pdf{color:#ffdc94;font:bold 14px Georgia;padding:7px;border:1px solid #f6b87b;border-radius:8px;background:#1a0b05dd;text-decoration:none}
+ @media(max-width:680px){header button{width:36px;height:36px}header .row{flex-wrap:nowrap}.brand{min-width:0;max-width:49%}.brand b{font-size:17px}.pdf{font-size:12px;padding:4px}.map button{hyphens:auto}.sheet .row button{font-size:14px}}
+ html:lang(zh) body,html:lang(zh) button{font-style:normal}html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h1 *,html:lang(zh) .room b,html:lang(zh) .brand b{font-family:STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-style:normal}html:lang(zh) h1{line-height:1.42}html:lang(zh) h1 small{font-size:.55em}html:lang(zh) .room b{font-size:clamp(18px,1.8vw,30px)}html:lang(zh) .sheet h2{font-size:clamp(26px,2.6vw,42px)}
+ </style>
+<body><div id="back"></div><canvas id="dust"></canvas><header><a class="brand" href="/" style="text-decoration:none" id="brand"></a><div class="row"><a class="pdf" href="/assets/laboratoire-leonard-cm1/fr.pdf" title="Exercices et corrigé" target="_blank" rel="noopener">PDF</a><button id="menu" title="Les douze missions" aria-label="Les douze missions" onclick="map()"></button><button id="vol" title="Son" aria-label="Son" onclick="mute()"></button><button id="full" title="Plein écran" aria-label="Plein écran" onclick="screenMode()"></button></div></header><main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),pics=['/assets/laboratoire-leonard-cm2/0.webp','/assets/laboratoire-leonard-cm2/1.webp','/assets/laboratoire-leonard-cm2/2.webp','/assets/laboratoire-leonard-cm2/3.webp'],sounds=['/assets/laboratoire-leonard-cm2/0.mp3','/assets/laboratoire-leonard-cm2/1.mp3','/assets/laboratoire-leonard-cm2/2.mp3','/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s))
+const rooms=['Cabinet des instruments','Laboratoire des liquides','Galerie des alambics','Salle hydraulique'],roman=['I','II','III','IV'],titles=['Le coup d’œil','Le bon instrument','Les graduations','À la goutte près','Les transvasements','Les préfixes','Les conversions','Les fractions du litre','Les décimaux','Les réservoirs','Les mélanges','Le grand défi']
+const icon=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+$('menu').innerHTML=icon('M4 5H20M4 12H20M4 19H20');$('full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+const compass='<svg viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="31"/><path d="M40 1V79M1 40H79M14 14L66 66M14 66L66 14"/><path fill="#f3c778" d="M40 6L46 34L74 40L46 46L40 74L34 46L6 40L34 34Z"/><circle cx="40" cy="40" r="6" fill="#331b0a"/></svg>'
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,zoomed=false,serial=0,order=[],flow,amt=0,rate=10,burst=0
+try{done=JSON.parse(localStorage.leoCM1v1||'{}')}catch{}
+function fx(i,loop=false){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.42,.5,.38,.55][i];a.loop=loop;a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('vol').innerHTML=icon('M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15'));$('vol').title=sound?'Couper le son':'Activer le son';if(change&&sound)fx(1)}
+mute(false)
+function screenMode(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function bg(i){$('back').style.backgroundImage='url('+pics[i]+')'}
+function brand(i){$('brand').innerHTML=compass+'<div>'+(i<0?'Mathématiques · CM1<b>Les contenances</b>':'Salle '+roman[i]+' · CM1<b>'+rooms[i]+'</b>')+'</div>'}
+function home(){stop();m=-1;serial++;dlg.close();brand(-1);bg(1);root.innerHTML='<div class="intro"><div class="hero"><h1><small>Le laboratoire</small><strong>extraordinaire</strong><em>de Léonard de Vinci</em></h1><button class="gold" onclick="start(0,true)">Entrer au laboratoire &nbsp; →</button></div><div><div class="caps orn">Les quatre salles</div><div class="rooms">'+rooms.map((r,i)=>'<button class="room" id="room'+i+'" onclick="map('+i+')"><span class="seal">'+roman[i]+'</span><b>'+r+'</b><small>Missions '+(3*i+1)+' à '+(3*i+3)+'</small></button>').join('')+'</div></div></div>';pics.forEach((s,i)=>$('room'+i).style.backgroundImage='linear-gradient(transparent 25%,#110702f7 98%),url('+s+')');scrollTo(0,0)}
+function modal(title,html){stop();dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" aria-label="Fermer" onclick="dlg.close()">×</button></div>'+html;if(!dlg.open)dlg.showModal()}
+function map(j){fx(2);modal('Carnet des missions','<div class="map">'+rooms.map((r,i)=>j!=null&&j!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+titles.slice(3*i,3*i+3).map((t,k)=>{let a=3*i+k;return '<button onclick="start('+a+',true)" class="'+(a===m?'sel':'')+'">'+(a+1)+'. '+t+(done[a]!=null?'<br>✦ '+done[a]+'/5':'')+'</button>'}).join('')+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Accueil</button>'+(j!=null?'<button onclick="map()">Toutes les missions</button>':'')+(m>=0?'<button class="gold" onclick="dlg.close()">Reprendre</button>':'')+'</div>')}
+const fmt=x=>Number(x.toFixed(5)).toLocaleString('fr-FR',{maximumFractionDigits:5}),pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),units=['hL','daL','L','dL','cL','mL'],unit=i=>10**(5-i),plate=s=>'<div class="plate">'+s+'</div>',tag=s=>'<div class="tag">'+s+'</div>',frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',stand=s=>'<div class="stand">'+s+'</div>'
+function gradient(id,colors){return '<linearGradient id="'+id+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+const hues=[['#052136','#087b97','#22ddea','#037188','#0a344f'],['#410418','#a80b26','#ff564a','#c40a29','#57001c'],['#371241','#8032a3','#e683ff','#9f25ac','#310738'],['#692901','#ec7400','#ffdd59','#ffa400','#682400']]
+function glass(id,label,amount=0,max=1000,count=20,color=0,shape='tube',u='mL',width=112){
+let w=width/2,x=100-w,r=100+w,neck=shape==='bottle'?20:shape==='flask'?16:shape==='drop'?9:w,body='M'+(100-neck)+' 50 '+(neck<w?'V122 Q'+(100-neck)+' 143 '+x+' 183':'')+' V320 Q'+x+' 335 100 335 Q'+r+' 335 '+r+' 320 '+(neck<w?'V183 Q'+(100+neck)+' 143 '+(100+neck)+' 122':'')+' V50Z',ref=s=>'url(#'+id+s+')',brass=ref('brass'),marks=''
+if(count)for(let k=0;k<=count;k++){
+ let y=318-250*k/count,major=k%(count===100?10:count<=12?2:5)===0||k===count
+ marks+='<path d="M'+(x+2)+' '+y+'h'+(major?31:16)+'" stroke="#fff9db" stroke-width="'+(major?2.3:1.15)+'"/>'+(major?'<text x="'+(x+37)+'" y="'+(y+5)+'" style="font:bold 15px Arial;paint-order:stroke;stroke:#150b07;stroke-width:3;fill:#fff">'+fmt(k*max/count)+'</text>':'')
+}
+let content='<defs>'+gradient(id+'brass',['#422110','#cc8346','#fff4ba','#b86a24','#653510','#ffdc7f','#502306'])+gradient(id+'water',hues[color])+gradient(id+'glass',['#ffffff55','#bbcfdd11','#ffffff70','#ffffff0a','#00000018','#ffffff00','#fffdde42','#fffbea99','#65452155'])+'<clipPath id="'+id+'clip"><path d="'+body+'"/></clipPath></defs>'
+content+='<ellipse cx="100" cy="346" rx="'+(w+19)+'" ry="10" fill="#06030299"/><rect x="'+(x-12)+'" y="333" width="'+(width+24)+'" height="13" rx="5" fill="'+brass+'"/><ellipse cx="100" cy="334" rx="'+(w+11)+'" ry="6" fill="'+brass+'" stroke="#fddc93"/>'
+if(shape==='jug')content+='<path d="M'+r+' 109Q216 86 180 201L'+r+' 247" stroke="'+brass+'" stroke-width="12" fill="none"/>'
+content+='<path d="'+body+'" fill="#170e0bc2" stroke="#ffe8be" stroke-width="2"/><g clip-path="'+ref('clip')+'"><g id="'+id+'level" transform="translate(0 '+(amount?318-250*amount/max:340)+')"><path d="M0 0H200V350H0Z" fill="'+ref('water')+'"/><path d="M0 0Q100 8 200 0" fill="none" stroke="#fff5c7" stroke-width="3"/><ellipse cx="100" rx="'+w+'" ry="4" fill="'+hues[color][2]+'" opacity=".65"/>'+seq(13,k=>'<circle cx="'+(100+Math.sin(k*17)*w*.82)+'" cy="270" r="'+(k%3+1)*.52+'" stroke="#fff9" fill="#fff3" stroke-width=".5"><animate attributeName="cy" values="270;4" dur="'+(4+k*.45)+'s" begin="-'+k+'s" repeatCount="indefinite"/></circle>')+'</g><path d="'+body+'" fill="'+ref('glass')+'"/><path d="M'+(r-8)+' 54V314" stroke="#fff9" stroke-width="2"/>'+marks+'</g><ellipse cx="100" cy="50" rx="'+(neck+2)+'" ry="6" stroke="'+brass+'" stroke-width="5" fill="#110905bb"/><ellipse cx="100" cy="49" rx="'+(neck+3)+'" ry="6" fill="none" stroke="#fff8d8"/><rect x="'+x+'" y="324" width="'+width+'" height="8" fill="'+brass+'" rx="3"/>'
+if(count)content+='<text x="100" y="36" text-anchor="middle" fill="#fff2c9" stroke="#1b0904" style="paint-order:stroke;stroke-width:4;font:bold 20px Arial">'+u+'</text>'
+content+='<path id="'+id+'jet" visibility="hidden" d="M128 0V320" stroke="'+hues[color][2]+'" stroke-width="5" opacity=".8"><animate attributeName="stroke-width" values="4;6;4" dur=".17s" repeatCount="indefinite"/></path>'
+return '<div class="vessel"><svg id="'+id+'" viewBox="0 0 200 360" role="img" aria-label="'+label+'">'+content+'</svg>'+(label?tag(label):'')+'</div>'
+}
+function level(id,v,max,jet=false){let el=$(id+'level');if(!el)return;if(id==='v')track(v);let y=318-250*Math.min(1,Math.max(0,v/max));el.setAttribute('transform','translate(0 '+(v?y:340)+')');let j=$(id+'jet');j.setAttribute('visibility',jet?'visible':'hidden');j.setAttribute('d','M128 -8V'+y)}
+function tween(id,from,to,max,time=1050,cb){let stamp=serial,t=performance.now();function frame(now){if(stamp!==serial)return;let a=Math.min(1,(now-t)/time);level(id,from+(to-from)*a,max,a<1&&to>from);if(a<1)requestAnimationFrame(frame);else cb?.()}requestAnimationFrame(frame)}
+let direction=0,activeButton=null
+function zoom(){
+ stop()
+ zoomed=!$('lens')
+ $('loupe').textContent=zoomed?'⊖  Fermer la loupe':'⊕  Loupe des graduations'
+ $('loupe').setAttribute('aria-pressed',zoomed)
+ if(!zoomed){$('lens').remove();return}
+ let interval=q.max/q.count, step=q.count<=12?2:5
+ let scale=seq(q.count+1,i=>{
+  let y=(q.count-i)*26, big=i%step===0||i===q.count
+  return '<g transform="translate(0 '+y+')"><path d="M0 0H'+(big?120:75)+'" stroke="#fff4d4" stroke-width="'+(big?3:1.6)+'"/><text x="128" y="6" fill="#fff5df" stroke="#17100b" stroke-width="3" style="paint-order:stroke;font:'+(big?'bold 20':'16')+'px Arial">'+(big?fmt(i*interval):'')+'</text></g>'
+ })
+ $('stage').querySelector('.stand').insertAdjacentHTML('beforeend','<div id="lens"><svg viewBox="0 0 240 240" role="img" aria-label="Graduations agrandies"><defs>'+gradient('magnified',hues[q.z])+'</defs><rect width="240" height="240" fill="#21150f"/><g id="lensScale"><rect id="lensWater" width="240" height="0" fill="url(#magnified)"/>'+scale+'</g><path id="cursor" stroke="#ffdb78" fill="none" stroke-width="2.4" stroke-dasharray="6 3"/><path id="arrow" fill="#ffda75"/></svg><div class="tag">1 intervalle = '+fmt(interval)+' '+q.u+'</div></div>')
+ track(locked||m===2?q.a:amt)
+}
+function track(v){
+ if(!$('lens'))return
+ let h=q.count*26, pos=h*(1-v/q.max),offset=Math.max(179-h,Math.min(61,120-pos)),y=pos+offset
+ $('lensScale').setAttribute('transform','translate(0 '+offset+')')
+ $('lensWater').setAttribute('y',pos);$('lensWater').setAttribute('height',h-pos)
+ $('cursor').setAttribute('d','M13 '+y+'H123 M186 '+y+'H211')
+ $('arrow').setAttribute('d','M205 '+y+'l16 -9v18Z')
+}
+let deck
+function start(i,full=false){if(full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});stop();dlg.close();fx(2);m=i;n=0;answers=[];deck=shuffle([0,1,2,3,4]);bg(Math.floor(i/3));brand(Math.floor(i/3));ask()}
+function build(){
+let k=[0,1,5].includes(m)?deck[n]:n,z=pick([0,1,2,3]),a,b,c,t,x,y,u,v,s,h,choices,why,scene,unitName='',count=20,max=1000,kind='num',help='Pour comparer ou calculer, exprime toutes les quantités dans la même unité.'
+switch(m){
+case 0:
+ [s,a,choices,t,h]=[['un verre à eau','25 cL',['25 mL','25 L'],'tube','Un litre remplit environ quatre de ces verres.'],['une bouteille d’eau de table','1 L',['1 mL','1 cL'],'bottle','Un verre de 25 cL peut être rempli quatre fois avec cette bouteille.'],['une grande carafe','2 L',['2 cL','2 hL'],'jug','Deux bouteilles de 1 L suffisent à la remplir.'],['un flacon de parfum de poche','30 mL',['30 L','30 hL'],'flask','Il tient au creux de la main.'],['une gourde d’écolier','50 cL',['50 hL','50 mL'],'bottle','Elle contient environ deux verres de 25 cL.']][k]
+ scene=stand(glass('v',s,0,1,0,z,t,'',t==='jug'?128:110));s='À ton avis, quelle quantité peut contenir '+s+' ?';help=h;why=h+' Ici, on retient '+a+'.';choices=shuffle([a,...choices]);break
+case 1:
+ [x,a,h]=[[4,0,'La pipette peut contenir 5 mL. Quatre petites graduations donnent 4 mL.'],[40,1,'40 mL dépassent la capacité de la pipette. L’éprouvette de 100 mL convient.'],[500,2,'500 mL, c’est un demi-litre. Le verre doseur peut contenir 1 L.'],[75,1,'75 mL se lisent sur l’éprouvette, entre 70 et 80 mL.'],[750,2,'Seul le verre doseur peut contenir 750 mL en une fois.']][k]
+ choices=['Pipette de 5 mL · pas de 1 mL','Éprouvette de 100 mL · pas de 1 mL','Verre doseur de 1 L · pas de 50 mL'];a=choices[a];s='Choisis le plus petit instrument permettant de mesurer exactement '+x+' mL en une seule fois.';scene=stand(glass('p','Pipette',0,5,5,0,'tube','mL',68)+glass('e','Éprouvette',0,100,100,1,'tube','mL',105)+glass('j','Verre doseur',0,1000,20,3,'jug','mL',132));help='Vérifie la capacité maximale et la valeur d’un intervalle.';why=h;break
+case 2:
+ [max,count,unitName]=[[10,10,'dL'],[100,10,'cL'],[1000,10,'mL'],[100,20,'mL'],[1000,20,'mL']][k]
+ b=pick(count===10?[3,5,7,9]:[3,7,9,13,17]);a=max*b/count
+ s='Lis le niveau du liquide. Combien de '+unitName+' y a-t-il dans l’éprouvette ?'
+ scene=stand(glass('v','',a,max,count,z,'tube',unitName,136))
+ help='Pars de 0 et compte les intervalles jusqu’au liquide. Un intervalle vaut '+fmt(max/count)+' '+unitName+'. La loupe peut t’aider.'
+ why=b+' × '+fmt(max/count)+' '+unitName+' = '+fmt(a)+' '+unitName+'.';break
+case 3:case 7:
+ kind='pour';unitName='mL';max=1000
+ if(m===3){
+ a=pick([[200,300],[600,700],[400,800],[250,350],[650,750]][k]);count=k<3?10:20
+ s='Remplis le verre jusqu’à '+a+' mL.'+(k<2?' Chaque intervalle vaut 100 mL.':'')
+ why='Depuis 0, compte '+(a/(max/count))+' intervalles de '+(max/count)+' mL. '+a+' mL = '+a/10+' cL.'
+ help='Un intervalle vaut '+(max/count)+' mL. Utilise le débit lent à l’approche du bon trait. Tu peux aussi saisir la quantité au clavier.'
+ }else{
+ [x,y]=[[1,2],[1,4],[3,4],[1,10],[3,10]][k];a=x*1000/y
+ s='Prépare '+frac(x,y)+' L dans le verre gradué. '+(k<2?'Un litre contient 1 000 mL.':'')
+ help='Partage 1 000 mL en '+y+' parts égales. '+(x===1?'Prends une seule part.':'Prends '+x+' de ces parts.')
+ why='Une part vaut 1 000 ÷ '+y+' = '+1000/y+' mL. '+(x===1?'':x+' × '+1000/y+' = '+a+' mL. ')+frac(x,y)+' L = '+a+' mL.'
+ }
+ scene=stand(glass('v','',0,max,count,z,'jug','mL',130));break
+case 4:
+ [x,y]=[[600,300],[400,700],[500,500],[550,500],[650,750]][k]
+ if(deck[0]%2)[x,y]=[y,x]
+ choices=['Le flacon A','Le flacon B','La même contenance'];a=choices[x===y?2:x>y?0:1]
+ s='Les deux flacons sont pleins. Transvase leur contenu dans les éprouvettes.<br><br><strong>Quel récipient a la plus grande contenance ?</strong> Si les niveaux sont identiques, choisis « La même contenance ».'
+ scene=stand(glass('a','A',0,1000,20,0)+glass('b','B',0,1000,20,1))
+ why='A contient '+x+' mL et B contient '+y+' mL. '+(x===y?'Les deux flacons ont la même contenance.':a+' contient '+Math.abs(x-y)+' mL de plus.')
+ help='Les éprouvettes sont identiques. Le niveau le plus haut indique la plus grande contenance.';break
+case 5:
+ x=[0,1,3,4,5][k];b=['hecto','déca','','déci','centi','milli'][x]
+ y=x===5?4:2
+ let val=unit(x)/unit(y)
+ a='1 '+units[x]+' = '+fmt(val)+' '+units[y]
+ s='Quel est le sens du préfixe « '+b+' » ? Choisis la bonne égalité.'
+ scene=plate('1 '+units[x]+' = ? '+units[y])
+ choices=shuffle([a,...shuffle([0.01,0.1,1,10,100].filter(i=>i!==val)).slice(0,2).map(i=>'1 '+units[x]+' = '+fmt(i)+' '+units[y])])
+ why=['Un hectolitre contient 100 litres.','Un décalitre contient 10 litres.','','Un décilitre est un dixième de litre.','Un centilitre est un centième de litre.','Un litre contient 1 000 millilitres. Un centilitre contient 10 millilitres.'][x]+' '+a+'.'
+ help=['Hecto signifie cent.','Déca signifie dix.','','Partage un litre en 10 parts égales.','Partage un litre en 100 parts égales.','1 L = 1 000 mL. Un millilitre vaut un dixième de centilitre.'][x];break
+case 6:case 8:
+ [x,y,b]=(m===6?[[2,3,3],[4,5,25],[1,2,4],[0,2,2],[2,5,1]]:[[3,2,23],[2,4,6.4],[4,2,75],[4,2,125],[5,2,350]])[k];if(m===6)b+=pick([0,1,2]);a=+(b*unit(x)/unit(y)).toFixed(4);unitName=units[y];s='Exprime '+fmt(b)+' '+units[x]+' en '+unitName+'.';scene=plate(fmt(b)+' '+units[x]+' = ? '+unitName)+table(b,x,x);why=fmt(b)+' '+units[x]+' = '+fmt(a)+' '+unitName+'. '+(y>x?'Multiplie':'Divise')+' par '+fmt(10**Math.abs(y-x))+'.';help='Pars de la colonne '+units[x]+'. Avance de '+Math.abs(y-x)+(Math.abs(y-x)>1?' colonnes':' colonne')+' vers la '+(y>x?'droite en multipliant par 10':'gauche en divisant par 10')+' à chaque pas. Les chiffres restent dans leurs colonnes.';break
+case 9:
+ kind='sort';x=shuffle([['2 L','5 L'],['40 cL','1 L','75 cL'],['500 mL','25 cL','8 dL'],['1 hL','7 daL','90 L','12 daL'],['1 L','65 cL','8 dL','500 mL']][k]);y=x.map(str=>{let [val,un]=str.replace('1 850','1850').split(' ');return Math.round(Number(val.replace(',','.'))*unit(units.indexOf(un)))});a=x.map((_,i)=>i).sort((i,j)=>y[i]-y[j]);scene=stand(x.map((v,i)=>glass('tank'+i,v,0,1,0,i,'tube','',150)).join(''));s='Sélectionne les '+x.length+' contenances de la plus petite à la plus grande.';help='Exprime tout en '+(k===0||k===3?'litres. 1 hL = 100 L et 1 daL = 10 L.':'centilitres. 1 L = 100 cL, 1 dL = 10 cL et 1 cL = 10 mL.');why=a.map(i=>x[i]).join(' < ');break
+case 10:
+ [b,c,t]=[[1,25,-1],[1,50,1],[2,40,-1],[0.5,25,1],[1.5,75,-1]][k];a=Math.round(b*100+t*c);s='Le réservoir contient '+fmt(b)+' L. '+(t===1?'On ajoute ':'On retire ')+c+' cL. Quelle quantité contient-il maintenant ?';unitName='cL';max=400;scene=stand(glass('v','Réservoir',b*100,max,20,z,'tube','cL',144));help='1 L = 100 cL. Convertis d’abord les litres en centilitres, puis '+(t===1?'ajoute ':'retire ')+c+' cL.';why=fmt(b)+' L = '+fmt(b*100)+' cL. '+fmt(b*100)+' cL '+(t===1?'+':'−')+' '+c+' cL = '+a+' cL.';break
+case 11:
+ [b,c,t,x]=[[1,1,20,0],[1,2,10,0],[1,3,20,0],[2,4,25,0],[1,4,20,10]][k]
+ max=b*100;a=max-c*t+x;unitName='L'
+ s='La cuve contient '+b+' hL d’eau. Avec l’eau de cette cuve, Léonard remplit '+(c===1?'un bidon de '+t+' litres.':c+' bidons de '+t+' litres chacun.')+(x?' Il remet ensuite '+x+' L dans la cuve.':'')+' Combien de litres reste-t-il dans la cuve ?'
+ scene=stand(glass('v','Cuve de départ',max,max,10,0,'tube','L',145))
+ why=fmt(b)+' hL = '+max+' L. '+(c>1?'Léonard prélève '+c+' × '+t+' = '+c*t+' L. ':'')+max+' − '+c*t+' = '+(max-c*t)+' L.'+(x?' Il remet de l’eau. '+(max-c*t)+' + '+x+' = '+a+' L.':'')
+ help='1 hL = 100 L. '+(c>1?'Calcule d’abord '+c+' × '+t+' L. ':'')+'Retire la quantité prélevée du contenu de la cuve.'+(x?' Ajoute ensuite les '+x+' L remis dans la cuve.':'');break
+
+}
+return {a,b,c,t,x,y,z,s,choices,why,scene,kind:choices?'choice':kind,u:unitName,max,count,help}
+}
+function table(b,x,y){
+let digits=String(Math.round(b*unit(x))).padStart(6,'0'),first=Math.min(y,digits.search(/[1-9]/)),last=Math.max(y,digits.replace(/0+$/,'').length-1)
+return '<table class="grid"><tr>'+seq(6,i=>'<th class="'+(y===i?'focus':'')+'">'+units[i]+'</th>')+'</tr><tr>'+seq(6,i=>'<td class="'+(y===i?'focus':'')+'"><span class="digit">'+(i<first||i>last?'&nbsp;':digits[i])+(y===i&&i<last?',':'')+'</span></td>')+'</tr></table>'
+}
+function pad(){return '<div class="entry"><input id="entry" inputmode="decimal" autocomplete="off" placeholder="?" aria-label="Ta réponse en '+q.u+'" oninput="sync()" maxlength="10"><b>'+q.u+'</b></div><div class="keys">'+[1,2,3,4,5,6,7,8,9,',',0,'⌫'].map(k=>'<button onclick="key(this.textContent)">'+k+'</button>').join('')+'</div>'}
+function key(k){let el=$('entry');if(!el)return;el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,10);sync()}
+function sync(){let el=$('entry');if(!el)return;el.value=el.value.replace('.',',').replace(/[^0-9,]/g,'').replace(/(,.*),/,'$1');if(q.kind==='pour'){amt=Math.min(q.max,Number(el.value.replace(',','.'))||0);level('v',amt,q.max)}}
+function sortControls(){return '<div class="row">'+q.x.map((v,i)=>'<button '+(order.includes(i)?'disabled':'')+' onclick="order.push('+i+');sortUpdate()">'+v+'</button>').join('')+'</div>'+tag(order.length?order.map(i=>q.x[i]).join(' &lt; '):q.x.map((_,i)=>i+1).join(' → '))+'<button onclick="order.pop();sortUpdate()">Annuler le dernier choix</button>'}
+function sortUpdate(){$('sorting').innerHTML=sortControls();fx(3)}
+function controls(){
+ let v='<button class="gold" onclick="check()">Valider</button>',help='<button class="small" onclick="hint()">Indice</button>'
+ if(q.kind==='choice')return '<div class="answers">'+q.choices.map((s,i)=>'<button id="opt'+i+'" onclick="check('+i+')" '+(m===4?'disabled':'')+'>'+s+'</button>').join('')+'</div>'+help
+ let html=q.kind==='sort'?'<div class="answers" id="sorting">'+sortControls()+'</div>':pad()
+ if(q.kind==='pour')html='<div class="note" style="text-align:center">Maintiens le bouton pour régler le niveau.</div><div class="row"><button id="hold" class="gold">＋ Remplir</button><button id="drain">− Vider</button><button class="small" onclick="stop();dose(0)">Tout vider</button></div><div class="row"><button id="fast" class="small sel" onclick="speed(10)">Rapide</button><button id="slow" class="small" onclick="speed(1)">Lent</button><button class="small" onclick="drop(-1)">− 1 mL</button><button class="small" onclick="drop(1)">+ 1 mL</button></div>'+html
+ return html+'<div class="actions">'+help+v+'</div>'
+}
+function hint(){modal('Indice de Léonard','<br><p>'+q.help+'</p><br><button class="gold" onclick="dlg.close()">À moi de jouer</button>')}
+function speed(r){rate=r;$('fast').classList.toggle('sel',r===10);$('slow').classList.toggle('sel',r===1)}
+function dose(v){amt=Math.min(1000,Math.max(0,Math.round(v)));level('v',amt,1000,direction>0);$('entry').value=amt;if((amt===1000&&direction>0)||(amt===0&&direction<0))stop()}
+function drop(k){fx(3);dose(amt+k);if(k>0){let e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',125);e.setAttribute('cy',10);e.setAttribute('rx',3.5);e.setAttribute('ry',6);e.setAttribute('fill',hues[q.z][2]);$('v').append(e);e.animate([{transform:'translateY(0)'},{transform:'translateY('+(308-amt*.25)+'px)'}],{duration:280,easing:'ease-in'}).onfinish=()=>e.remove()}}
+function stop(){clearInterval(flow);flow=null;sounds[0].pause();activeButton?.classList.remove('pouring');activeButton=null;direction=0;$('vjet')?.setAttribute('visibility','hidden')}
+function pour(dir,h){
+ if(flow||locked||(dir>0?amt>=1000:amt<=0))return
+ direction=dir;activeButton=h;fx(0,true);h.classList.add('pouring')
+ flow=setInterval(()=>dose(amt+dir*rate),rate===1?90:50)
+ dose(amt+dir*rate)
+}
+function bindFlow(h,dir){
+ h.onpointerdown=e=>{if(e.button!==0||flow)return;h.setPointerCapture(e.pointerId);pour(dir,h)}
+ h.onpointerup=h.onpointercancel=h.onlostpointercapture=h.onblur=()=>{if(activeButton===h)stop()}
+ h.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)pour(dir,h)}}
+ h.onkeyup=e=>{if([' ','Enter'].includes(e.key))stop()}
+ h.oncontextmenu=e=>e.preventDefault()
+}
+function ask(){
+ stop();serial++;locked=false;amt=0;rate=10;order=[];q=build()
+ root.innerHTML='<div class="game"><section class="stage" id="stage">'+q.scene+'</section><section class="sheet" id="sheet"><div class="line caps"><span>Mission '+(m+1)+' / 12</span><span>Défi '+(n+1)+' / 5</span></div><div class="steps">'+seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')+'</div><h2>'+titles[m]+'</h2><p>'+q.s+'</p><div id="ctrl" style="display:contents">'+controls()+'</div></section></div>'
+ if(m===2||q.kind==='pour')$('stage').insertAdjacentHTML('beforeend','<button id="loupe" aria-pressed="false" class="small" onclick="zoom()">⊕ &nbsp; Loupe des graduations</button>')
+ if(m===4){$('stage').innerHTML=stand(glass('a','Flacon A',1,1,0,0,'flask','',Math.round(88*Math.sqrt(q.x/300)))+glass('b','Flacon B',1,1,0,1,'bottle','',Math.round(88*Math.sqrt(q.y/300))))+'<button class="gold" onclick="transfer()">Transvaser les deux flacons</button>'}
+ if($('hold')){bindFlow($('hold'),1);bindFlow($('drain'),-1)}
+ scrollTo(0,0)
+}
+function transfer(){
+let stamp=serial;fx(0);let st=$('stage')
+st.innerHTML=stand(['a','b'].map((id,i)=>'<div class="vessel pair">'+glass(id,i?'B':'A',0,1000,20,i)+glass('source'+id,'',1,1,0,i,i?'bottle':'flask','',Math.round(88*Math.sqrt((i?q.y:q.x)/300)))+'</div>').join(''))
+let begin=performance.now()
+function pourBoth(time){
+ if(stamp!==serial)return
+ let t=Math.min(1,(time-begin)/2650),progress=Math.min(1,Math.max(0,(t-.18)/.68))
+ ;['a','b'].forEach((id,i)=>{
+  let source=$('source'+id),w=(i?q.y:q.x)
+  let angle=Math.min(1,t/.18)*58+progress*53
+  let fill=$('source'+id+'level'),y=54+290*progress
+  source.style.transform='rotate('+angle+'deg)'
+  fill.setAttribute('transform','translate(100 '+y+') rotate('+(-angle)+') translate(-100 0)')
+  fill.querySelector('path').setAttribute('d','M-300 0H500V540H-300Z')
+  source.style.opacity=String(Math.min(1,(1-t)*7))
+  level(id,w*progress,1000,t>=.18&&t<.86)
+  $(id+'jet').setAttribute('d','M100 -14 Q117 -5 112 '+(318-250*w*progress/1000))
+ })
+ if(t<1)requestAnimationFrame(pourBoth);else{stop();document.querySelectorAll('.answers button').forEach(b=>b.disabled=false)}
+}
+requestAnimationFrame(pourBoth)
+}
+function explain(){
+ const st=$('stage'),stamp=++serial
+ if(m===0)tween('v',0,1,1)
+ if(m===1){let id=q.x<=5?'p':q.x<100?'e':'j';tween(id,0,q.x,id==='p'?5:id==='e'?100:1000);$(id).parentNode.style.filter='drop-shadow(0 0 16px gold)'}
+ if(m===2||q.kind==='pour'){$('v').querySelectorAll('.target').forEach(e=>e.remove());tween('v',m===2?0:amt,q.a,q.max,950,()=>{if(serial!==stamp)return;let y=318-250*q.a/q.max;$('v').insertAdjacentHTML('beforeend','<path class="target" d="M15 '+y+'H185" stroke="#ffe479" stroke-width="2" stroke-dasharray="6 3"/><text class="target" x="100" y="13" text-anchor="middle" fill="#fff" font-weight="bold">'+fmt(q.a)+' '+q.u+'</text>')})}
+ if(m===4){$('stage').innerHTML=stand(glass('a','A',0,1000,20,0)+glass('b','B',0,1000,20,1));tween('a',0,q.x,1000);tween('b',0,q.y,1000)}
+ if(m===5){st.innerHTML=plate(q.a)+table(1,q.x,q.x);setTimeout(()=>{if(stamp===serial)st.innerHTML=plate(q.a)+table(1,q.x,q.y)},640)}
+ if(m===6||m===8){let i=q.x;let step=()=>{if(stamp!==serial)return;st.innerHTML=plate(fmt(q.b)+' '+units[q.x]+' = '+(i===q.y?fmt(q.a):'?')+' '+q.u)+table(q.b,q.x,i);if(i!==q.y){i+=Math.sign(q.y-i);setTimeout(step,430)}};step()}
+ if(m===9){let max=Math.max(...q.y);st.innerHTML=stand(q.a.map(i=>glass('tank'+i,q.x[i],0,1,0,i,'tube','',150)).join(''))+tag(q.a.map(i=>fmt(q.y[i]/(Math.max(...q.y)>=2000?1000:10))+(Math.max(...q.y)>=2000?' L':' cL')).join(' &lt; '));q.y.forEach((v,i)=>tween('tank'+i,0,v,max))}
+ if(m===10){
+let mix=q.t===1,st=$('stage')
+st.innerHTML=stand(glass('v','Réservoir',q.b*100,q.max,20,q.z,'tube','cL',136)+glass('cup',mix?'Ajout':'Retrait',mix?q.c:0,100,10,(q.z+1)%4,'tube','cL',110))
+tween('v',q.b*100,q.a,q.max,1550);tween('cup',mix?q.c:0,mix?0:q.c,100,1550)
+if(mix)$('vwater').querySelectorAll('stop').forEach((el,i)=>{el.style.transition='stop-color 1.6s';requestAnimationFrame(()=>el.style.stopColor=hues[(q.z+2)%4][i])})
+}
+ if(m===11)tween('v',q.max,q.max-q.c*q.t,q.max,1500,()=>{if(q.x)tween('v',q.max-q.c*q.t,q.a,q.max)})
+}
+function check(i){
+ if(locked)return
+ stop();let ok=false,given=''
+ if(q.kind==='choice'){given=q.choices[i];ok=given===q.a}
+ else if(q.kind==='sort'){if(order.length<q.x.length)return modal('Encore un effort','Sélectionne toutes les contenances avant de valider.');ok=order.join()===q.a.join();given=order.map(i=>q.x[i]).join(' · ')}
+ else{let v=$('entry').value.replace(',','.');if(!v||!Number.isFinite(+v)||+v>1000&&q.kind==='pour')return modal('Ta mesure',q.kind==='pour'?'Saisis une quantité entre 0 et 1 000 mL.':'Entre un nombre avant de valider.');ok=Math.abs(+v-q.a)<.000001;given=fmt(+v)+' '+q.u}
+ locked=true;answers.push(ok);fx(ok?1:3);if(ok)burst=performance.now()+1450
+ $('ctrl').innerHTML='<div class="solution" role="status"><b>'+(ok?'✦ Bravo, c’est exact !':'Observe la correction')+'</b><div class="note">Ta réponse · '+given+'</div><p>'+q.why+'</p></div><button class="small" onclick="explain()">↻ Revoir la solution</button><button id="next" class="gold" onclick="next()">'+(n===4?'Voir le bilan':'Défi suivant')+' →</button>'
+ explain()
+}
+function next(){if(!locked)return;if(++n<5)return ask();serial++;let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0);try{localStorage.leoCM1v1=JSON.stringify(done)}catch{}fx(2);burst=performance.now()+2200
+ root.innerHTML='<div class="intro"><div class="sheet prize" style="margin:auto;max-width:680px"><span class="caps">Mission '+(m+1)+' terminée</span><h2>'+titles[m]+'</h2><div class="plate">'+score+' / 5</div><p>'+(score===5?'Maîtrise parfaite !':score>=3?'Bien joué ! Tu peux encore améliorer ton score.':'Reprends la mission en utilisant les indices.')+'</p><div class="note">'+Object.keys(done).length+' missions terminées sur 12 · Meilleurs résultats cumulés '+Object.values(done).reduce((a,b)=>a+b,0)+' / 60</div><div class="row"><button onclick="map()">Missions</button><button onclick="start(m)">Rejouer</button><button class="gold" onclick="'+(m<11?'start(m+1)':'home()')+'">'+(m<11?m%3===2?'Salle suivante':'Mission suivante':'Accueil')+' →</button></div></div></div>';scrollTo(0,0)
+}
+window.onblur=stop
+document.addEventListener('keydown',e=>{if(dlg.open||m<0||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='BUTTON')return;if(e.key==='Enter'&&!e.repeat){if($('next'))next();else if($('entry'))check()}else if($('entry')&&e.target!==$('entry')&&/^[0-9.,]$/.test(e.key))key(e.key)})
+const canvas=$('dust'),ctx=canvas.getContext('2d')
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize)
+function animate(t){let w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);for(let i=0;i<80;i++){let b=burst>t,x=(i*721.7+Math.sin(t/2400+i)*45)%w,y=h-(i*329+t*(b?.19:.014))%h;ctx.fillStyle='rgba(255,208,112,'+(.35+.32*Math.sin(i+t/510))+')';ctx.beginPath();ctx.arc(x,y,b?3:1.35,0,7);ctx.fill()}requestAnimationFrame(animate)}
+home();requestAnimationFrame(animate)
+</script></body></html>
