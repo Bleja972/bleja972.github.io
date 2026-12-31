@@ -1,6 +1,6 @@
 let seaStart=0,lastCue=-1;
 const fauna={};
-for(const name of ['nail','oak','hammer','whale','manta','wrasse']){const img=new Image();img.src=name+'.webp';fauna[name]=img}
+for(const name of ['nail','oak','hammer','whale','manta','wrasse']){const img=new Image();img.src='https://bleja972-github-io.pages.dev/jeux/abyss/'+name+'.webp';fauna[name]=img}
 function knock(i){
  if(!playing||paused||!sound||!audio||document.hidden)return;
  let t=audio.currentTime;

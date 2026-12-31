@@ -25,7 +25,7 @@ function backup(x,y,t){
  rect(-10,14,20,4,'#53fbff');c.restore()
 }
 let lastFrame=0;
-const ion=new Image();ion.src='../pulse/ion.webp';
+const ion=new Image();ion.src='https://bleja972-github-io.pages.dev/jeux/pulse/ion.webp';
 function craft(x,y,t){
  if(!ion.naturalWidth)return backup(x,y,t);
  const bank=still.matches?0:(aim-pos)*.098,boost=still.matches?0:pulse;
@@ -57,7 +57,7 @@ function craft(x,y,t){
  }
  c.restore()
 }
-const bg=new Image();bg.src='reef.webp';
+const bg=new Image();bg.src='https://bleja972-github-io.pages.dev/jeux/abyss/reef.webp';
 let bw,bh,bx,by,clock=0;
 function landscape(){
  W=innerWidth;H=innerHeight;let d=Math.min(2,devicePixelRatio);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);

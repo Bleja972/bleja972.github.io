@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script defer src="/assets/onglet-pdf-jeux.js?v=atelierce"></script><script defer src="/assets/statistiques.js"></script><script data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#21160f;color:#ffedc5;font:16px system-ui;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140a0040,#190c0060),url(assets/atelier-cm1/atelier.webp) center/cover;z-index:-1}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140a0040,#190c0060),url(https://bleja972-github-io.pages.dev/assets/atelier-cm1/atelier.webp) center/cover;z-index:-1}
 header,nav,.row,.bar{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:10px 2vw;border-bottom:2px solid #bd8846;background:linear-gradient(#2c180eeb,#140b06ed);box-shadow:0 6px 26px #150802aa}
 h1,h2,p{margin:0}h1,h2{font: bold clamp(20px,2.2vw,36px) Georgia}small{font-size:11px;font-weight:800;letter-spacing:2px;color:#edc27a;text-transform:uppercase}
 button,select,input{font:inherit;touch-action:manipulation}button,select{cursor:pointer;border:1px solid #b78a50;border-radius:8px;color:#ffebbe;background:linear-gradient(#49301d,#281509);padding:11px 14px;font-weight:650;box-shadow:inset 0 1px #fff2,0 2px 4px #23100655}button:hover{filter:brightness(1.16)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}
@@ -103,7 +103,7 @@ function roundBody(){
  v.forEach((a,i)=>lines.push([a,v[(i+1)%N]]))
  }
 }
-const wood=new Image;wood.onload=()=>{let a=document.createElement('canvas');a.width=a.height=1024;let c=a.getContext('2d');c.drawImage(wood,0,0,1024,1024);tex=c.getImageData(0,0,1024,1024).data;dirty=true};wood.src='assets/atelier-cm1/noyer.webp'
+const wood=new Image;wood.onload=()=>{let a=document.createElement('canvas');a.width=a.height=1024;let c=a.getContext('2d');c.drawImage(wood,0,0,1024,1024);tex=c.getImageData(0,0,1024,1024).data;dirty=true};wood.crossOrigin='anonymous';wood.src='https://bleja972-github-io.pages.dev/assets/atelier-cm1/noyer.webp'
 function tri(a,b,c,id,tint){
  let x=a[0],y=a[1],u=b[0]-x,v=b[1]-y,m=c[0]-x,n=c[1]-y,D=u*n-v*m;if(Math.abs(D)<.001)return
  let l=Math.max(0,Math.floor(Math.min(x,b[0],c[0]))),r=Math.min(W-1,Math.ceil(Math.max(x,b[0],c[0]))),lo=Math.max(0,Math.floor(Math.min(y,b[1],c[1]))),hi=Math.min(H-1,Math.ceil(Math.max(y,b[1],c[1]))),buf=pic.data

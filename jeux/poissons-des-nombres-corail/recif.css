@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif;color:#fff}
-body{min-height:100vh;min-height:100dvh;background:#07576a url("/assets/bulles-corail/recif.webp") center center/cover fixed no-repeat;overflow-x:hidden}
+body{min-height:100vh;min-height:100dvh;background:#07576a url("https://bleja972-github-io.pages.dev/assets/bulles-corail/recif.webp") center center/cover fixed no-repeat;overflow-x:hidden}
 button,input{font:inherit}
 button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}

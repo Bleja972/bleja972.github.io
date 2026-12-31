@@ -127,7 +127,7 @@ function finish(){
  if(finished)return;finished=locked=true;clearInterval(clock);clearTimeout(delay);clock=null;end=0
  let complete=index===deck.length
  if(complete)sound(0)
- let text=(complete?'<img src="/assets/pirate52/coffre-ouvert.webp" style="width:16vh;animation:breathe 1s infinite alternate" alt="Trésor">':'')+'<p>'+index+' réponses réussies sur '+deck.length+'<br>'+first+' du premier coup</p>'
+ let text=(complete?'<img src="https://bleja972-github-io.pages.dev/assets/pirate52/coffre-ouvert.webp" style="width:16vh;animation:breathe 1s infinite alternate" alt="Trésor">':'')+'<p>'+index+' réponses réussies sur '+deck.length+'<br>'+first+' du premier coup</p>'
  if(errors.length)text+='<h3>À revoir</h3>'+errors.map(x=>'<div>'+verbs[x.v]+' · '+stories[x.v][x.n].replace('|',(x.v===1&&x.n===0?'':' ')+'<strong style="color:#ffdc76">'+x.word+'</strong> ')+' <small style="letter-spacing:0;text-transform:none">Premier essai · '+safe(x.typed)+'</small></div>').join('')
  if(!complete)text+='<p>'+ (deck.length-index)+' réponses restent à trouver.</p>'
  dialog(complete?'Trésor retrouvé !':'Temps écoulé',text,'Rejouer',start)

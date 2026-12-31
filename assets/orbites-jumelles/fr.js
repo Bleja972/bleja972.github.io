@@ -35,7 +35,7 @@ function start(){
 function fleet(){
  const {a,b,n}=items[at]
  $('fleet').style.setProperty('--n',n+1)
- $('fleet').innerHTML=[a,b].map((total,row)=>Array.from({length:total},(_,k)=>'<div class="sat '+(k===n?'extra':'')+'" style="--r:'+row+';--j:'+k+';grid-column:'+(k+1)+';grid-row:'+(row+1)+'"><span class="jewel"><img alt="" draggable="false" src="/assets/orbites-jumelles/'+(k===n?'soleil':'glace')+'.webp"></span></div>').join('')).join('')
+ $('fleet').innerHTML=[a,b].map((total,row)=>Array.from({length:total},(_,k)=>'<div class="sat '+(k===n?'extra':'')+'" style="--r:'+row+';--j:'+k+';grid-column:'+(k+1)+';grid-row:'+(row+1)+'"><span class="jewel"><img alt="" draggable="false" src="https://bleja972-github-io.pages.dev/assets/orbites-jumelles/'+(k===n?'soleil':'glace')+'.webp"></span></div>').join('')).join('')
  $('fleet').setAttribute('aria-label',a+' diamants puis '+b+' diamants')
 }
 function rows(){

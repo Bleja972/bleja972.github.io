@@ -93,7 +93,7 @@ main{width:44%;left:53%}
 .eq{font-size:min(4.1vw,6.6vh);letter-spacing:-.04em;gap:.22em;margin:2.2vh auto 1vh;white-space:nowrap}
 #missing{min-width:2.05em;letter-spacing:-.04em}
 #answers{grid-template-columns:repeat(12,1fr);gap:1vh 0}
-#answers .number:nth-child(n){grid-column:span 4;width:min(12.4vw,17.4vh);height:min(8.27vw,11.6vh);font-size:min(2.36vw,3.54vh);padding:1.04em .8em .32em .25em;letter-spacing:-.035em;background:transparent url(/jeux/complements-1000-toile-realiste/lambi.webp) center/100% 100% no-repeat;color:#301024;text-shadow:0 1px 3px #fff6cf,0 0 7px #fffdf6aa;font-weight:950;white-space:nowrap;border-radius:20%}
+#answers .number:nth-child(n){grid-column:span 4;width:min(12.4vw,17.4vh);height:min(8.27vw,11.6vh);font-size:min(2.36vw,3.54vh);padding:1.04em .8em .32em .25em;letter-spacing:-.035em;background:transparent url(https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/lambi.webp) center/100% 100% no-repeat;color:#301024;text-shadow:0 1px 3px #fff6cf,0 0 7px #fffdf6aa;font-weight:950;white-space:nowrap;border-radius:20%}
 #answers .number:nth-child(-n+4){grid-column:span 3;width:min(10vw,16vh);height:min(6.7vw,10.7vh)}
 #answers .number:last-child{font-size:min(2.1vw,3.1vh)}
 #answers .number.right{color:#005430}
@@ -112,7 +112,7 @@ main{left:1%;width:98%;top:48%;bottom:1%}#progress{left:50%;bottom:52.9%}section
 #answers .number:nth-child(n){filter:drop-shadow(1px 5px 3px #552407a8)}
 #answers .number:hover{transform:translateY(-3px)}
 #answers .number.right{filter:drop-shadow(0 0 9px #00ff83)}
-#board{width:min(96vw,810px);background:linear-gradient(#032c3ecc,#05374deb),url(/jeux/complements-1000-toile-realiste/beach.webp) center/cover;border:2px solid #ffe4a1;box-shadow:0 16px 70px #10090088;max-height:94dvh;overflow:auto}
+#board{width:min(96vw,810px);background:linear-gradient(#032c3ecc,#05374deb),url(https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/beach.webp) center/cover;border:2px solid #ffe4a1;box-shadow:0 16px 70px #10090088;max-height:94dvh;overflow:auto}
 #board h2{color:#ffdf92;font-style:normal}
 #board table{width:100%;border-spacing:0 6px}
 #board td,#board tr.mine td{background:#ffdfaf;color:#422209;font-weight:800;padding:.6em .2em}
@@ -121,7 +121,7 @@ main{left:1%;width:98%;top:48%;bottom:1%}#progress{left:50%;bottom:52.9%}section
 #board th{color:#fff;letter-spacing:0}
 .lane{position:relative;height:2.5em}
 .lane:before{content:'';position:absolute;top:44%;left:0;width:var(--dist);border-block:3px dotted #97552399;height:5px}
-.lane:after{content:'';position:absolute;top:50%;left:var(--dist);width:3.1em;height:3.1em;background:url(/jeux/complements-1000-toile-realiste/baby.webp) center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(2px 1px 1px #35180288);animation:run 1.3s ease-out}
+.lane:after{content:'';position:absolute;top:50%;left:var(--dist);width:3.1em;height:3.1em;background:url(https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/baby.webp) center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(2px 1px 1px #35180288);animation:run 1.3s ease-out}
 @keyframes run{from{left:0}}
 @media(max-aspect-ratio:1/1){#board{padding:.75em .4em;font-size:12px}#board td:nth-child(3){width:32%}#board th{font-size:.77em}#play .eq,#play .stats,#play .stats b,#feedback{color:#391e12;text-shadow:0 1px 3px #fff3c9}#play .eq{-webkit-text-stroke:0}#feedback.bad{color:#901d03!important}}
 </style><script>/* Export des séries de calcul mental 一年级, sans réponses. */
@@ -203,7 +203,7 @@ function saveRun(){
 }
 $('pilot').onchange=saveRun;
 $('saveScore').onclick=$('highscores').onclick=show排行榜;$('close').onclick=()=>$('board').close();
-const forest=new Audio('/jeux/complements-1000-toile-realiste/surf.mp3');forest.loop=true;forest.volume=.44;
+const forest=new Audio('https://bleja972-github-io.pages.dev/medias-jeux/7fef72f70336b3ed173b8c9f231ce74f94d8a6be.mp3');forest.loop=true;forest.volume=.44;
 let ac=null;
 function ambient(){
  if(!soundOn||document.hidden){forest.pause();return}
@@ -230,7 +230,7 @@ function tone(ok){
 const motion=matchMedia('(prefers-reduced-motion: reduce)'),pi=Math.PI,sea=$('flies'),c=sea.getContext('2d');
 const dots=Array.from({length:20},()=>$('dots').appendChild(document.createElement('i')));
 function picture(url){let a=new Image();a.src=url;return a}
-const beach=picture('/jeux/complements-1000-toile-realiste/beach.webp'),baby=picture('/jeux/complements-1000-toile-realiste/baby.webp'),crab=picture('/jeux/complements-1000-toile-realiste/crabe.webp'),lagoon=picture('/jeux/complements-1000-toile-realiste/lagoon.webp');
+const beach=picture('https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/beach.webp'),baby=picture('https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/baby.webp'),crab=picture('https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/crabe.webp'),lagoon=picture('https://bleja972-github-io.pages.dev/jeux/complements-1000-toile-realiste/lagoon.webp');
 let w,h,mob,r,sw,sh,left,last=-100,stepStart=-2000,flash=0;
 function resize(){
  let W=sea.clientWidth,H=sea.clientHeight;mob=W<=H;

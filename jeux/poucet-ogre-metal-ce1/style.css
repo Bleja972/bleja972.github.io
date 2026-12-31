@@ -44,7 +44,7 @@ button,nav button,.sheet button:not(.gold):not(.light):not(.on),dialog button:no
 header a{color:#19140d;padding:.43em 1em}nav button{font-size:clamp(13px,.79em,20px);background:#09080680;border-color:#ffc67154;border-radius:22px}
 button.gold{background:var(--foil);color:#261706;border:1px solid #ffdc93;box-shadow:inset 0 0 0 3px #8e5c1940,0 4px 20px #0007;font-weight:700}
 .intro{text-align:center;width:51%;text-shadow:0 3px 15px #000}
-.crest{height:clamp(56px,10vh,135px);background:url(crest.svg) center/contain no-repeat;margin-bottom:.85em}
+.crest{height:clamp(56px,10vh,135px);background:url(https://bleja972-github-io.pages.dev/jeux/chaperon-rouge-ce1/crest.svg) center/contain no-repeat;margin-bottom:.85em}
 .intro small,.chapter small,.sheet small,dialog small{font-weight:550;letter-spacing:.18em;color:#edca89;font-size:.69em}
 h1{font-size:min(7.7vw,15vh);line-height:1.25;margin:.22em 0 0}
 h1 em,.chapter h2{display:block;font-family:Ink;font-style:normal;font-weight:400;background:linear-gradient(165deg,#b4742a,#ffe4a0 33%,#fff5cf 49%,#e0a344 72%,#ffe39c);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px #000);padding:0 .06em}

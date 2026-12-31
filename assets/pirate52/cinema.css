@@ -1,13 +1,13 @@
-body{background:#170b04 url(bois-pont.webp) center bottom/cover fixed;isolation:isolate}
+body{background:#170b04 url(https://bleja972-github-io.pages.dev/assets/pirate52/bois-pont.webp) center bottom/cover fixed;isolation:isolate}
 body:before{z-index:-2}
 body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 37%,transparent 42%,#15060055 80%,#080200cf),linear-gradient(112deg,transparent 33%,#ffeeba19 41%,transparent 47%);box-shadow:inset 0 0 8vw #19070288}
 header{background:linear-gradient(180deg,#100700fa,#1a0b04dc);box-shadow:0 .4vh 2vh #15060070;border-image:linear-gradient(90deg,#643607,#f7d58c,#925522,#ffe3a7,#714518) 1}
 h1{color:#ffe7ab;display:flex;align-items:center;justify-content:center;gap:.35em;letter-spacing:-.03em}
-h1:before{content:'';width:1.04em;height:1.04em;background:url(rose.webp) center/contain no-repeat;filter:drop-shadow(0 1px 3px #000)}
-#paper:before{content:'';position:absolute;inset:9% 6%;background:url(rose.webp) center/88% auto no-repeat;opacity:.085;mix-blend-mode:multiply;pointer-events:none}
+h1:before{content:'';width:1.04em;height:1.04em;background:url(https://bleja972-github-io.pages.dev/assets/pirate52/rose.webp) center/contain no-repeat;filter:drop-shadow(0 1px 3px #000)}
+#paper:before{content:'';position:absolute;inset:9% 6%;background:url(https://bleja972-github-io.pages.dev/assets/pirate52/rose.webp) center/88% auto no-repeat;opacity:.085;mix-blend-mode:multiply;pointer-events:none}
 #paper{position:relative;text-shadow:0 1px 0 #fff8cc}
-#deck,.wood{background:linear-gradient(105deg,#1d0b039c,#250f0580,#140701b0),url(bois-pont.webp) center/cover;box-shadow:inset 0 0 0 .25vh #200e05,inset 0 0 0 .34vh #edba67aa,inset 0 0 3vh #120602,0 .8vh 2vh #100300bb}
-#deck{background:radial-gradient(ellipse,#180901e8,#170800b8),url(bois-pont.webp) center/cover}
+#deck,.wood{background:linear-gradient(105deg,#1d0b039c,#250f0580,#140701b0),url(https://bleja972-github-io.pages.dev/assets/pirate52/bois-pont.webp) center/cover;box-shadow:inset 0 0 0 .25vh #200e05,inset 0 0 0 .34vh #edba67aa,inset 0 0 3vh #120602,0 .8vh 2vh #100300bb}
+#deck{background:radial-gradient(ellipse,#180901e8,#170800b8),url(https://bleja972-github-io.pages.dev/assets/pirate52/bois-pont.webp) center/cover}
 .bin{background:linear-gradient(110deg,#100802b0,#2f1507b3,#100703cc);border-color:#98632b}
 .bin strong{background:linear-gradient(90deg,transparent,#251206bd,transparent);text-shadow:0 2px 3px #000}
 .bin strong:before,.bin strong:after{content:"";width:13%;height:1px;background:linear-gradient(90deg,transparent,#e1ac58)}
@@ -20,7 +20,7 @@ h1:before{content:'';width:1.04em;height:1.04em;background:url(rose.webp) center
 #full{background:linear-gradient(120deg,#ca842d,#ffe4a0,#daa24e);color:#281306}
 @media(min-aspect-ratio:13/10) and (min-height:640px){
  body{font-size:clamp(14px,1.81vh,44px)}
- body:before{background:linear-gradient(180deg,#10050045,transparent 26%,transparent 52%,#13050096 78%,#180900 99%),url(cabin.webp) center 65%/cover;bottom:15vh;mask-image:linear-gradient(black 88%,transparent)}
+ body:before{background:linear-gradient(180deg,#10050045,transparent 26%,transparent 52%,#13050096 78%,#180900 99%),url(https://bleja972-github-io.pages.dev/assets/pirate52/cabin.webp) center 65%/cover;bottom:15vh;mask-image:linear-gradient(black 88%,transparent)}
  h1{font-size:3.85vh}header{padding:.75vh 2vw}
  main{width:min(94vw,151vh);padding-top:22vh}
  section{height:38vh;min-height:0}

@@ -20,7 +20,7 @@ window.addEventListener('resize',fitSum)
 const sky=document.createElement('canvas'),ctx=sky.getContext('2d')
 sky.style.cssText='position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none;opacity:0'
 frame.prepend(sky)
-const clips=['crack','roll'].map(n=>new Audio('/assets/halloween-son/'+n+'.mp3'))
+const clips=['crack','roll'].map(n=>new Audio('https://bleja972-github-io.pages.dev/assets/halloween-son/'+n+'.mp3'))
 clips.forEach(a=>a.volume=.49)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let last=-1,delay,fade

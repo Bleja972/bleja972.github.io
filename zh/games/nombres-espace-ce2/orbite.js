@@ -79,7 +79,7 @@ const worlds=buttons.slice(0,9).map((b,j)=>{
  for(let h=0;h<positions.length;h+=5){let k=positions[h],f=(base+positions[h+2]+((positions[h+1]-offset)%500+500)%500)*4,L=positions[h+3],edge=positions[h+4];a[k]=texture[f]*L+edge*.65;a[k+1]=texture[f+1]*L+edge*.85;a[k+2]=texture[f+2]*L+edge;a[k+3]=255}
  ctx.putImageData(out,0,0)}}
 });
-atlas.onload=()=>{let img=document.createElement('canvas');img.width=1536;img.height=1024;let c=img.getContext('2d');c.drawImage(atlas,0,0);texture=c.getImageData(0,0,1536,1024).data;worlds.forEach(w=>w.paint(0))};atlas.src='/assets/espace-ce2/mondes.webp';
+atlas.onload=()=>{let img=document.createElement('canvas');img.width=1536;img.height=1024;let c=img.getContext('2d');c.drawImage(atlas,0,0);texture=c.getImageData(0,0,1536,1024).data;worlds.forEach(w=>w.paint(0))};atlas.crossOrigin='anonymous';atlas.src='https://bleja972-github-io.pages.dev/assets/espace-ce2/mondes.webp';
 const fleet=[1,2,3,4,5,3].map((id,j)=>{
  let el=document.createElement('i');traffic.append(el);el.style.backgroundPosition=(id%2*100)+'% '+(Math.floor(id/2)*50)+'%';
  return {el,j,period:[31000,41000,15000,23000,19000,28000][j],phase:[.12,.06,.65,.3,.85,.18][j]}});

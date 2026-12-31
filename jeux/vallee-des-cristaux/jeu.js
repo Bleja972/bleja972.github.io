@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),grades=['CE2','CM1','CM2'],reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let mode=2,treasure=0,attempts=0,grade=0,mixed=true,selected=new Set(),sound=true,started=false,deck=[],i=0,misses=[],mistake=false,locked=false,digits='',timer,session=0;
-const fx=Array.from({length:5},(_,n)=>{let a=new Audio(n+'.mp3');a.volume=[.18,.44,.55,.3,.58][n];a.loop=n===0;return a});
+const fx=Array.from({length:5},(_,n)=>{let a=new Audio('https://bleja972-github-io.pages.dev/jeux/vallee-des-cristaux/'+n+'.mp3');a.volume=[.18,.44,.55,.3,.58][n];a.loop=n===0;return a});
 function play(n){if(sound&&!document.hidden){let a=fx[n];if(n)a.currentTime=0;a.play().catch(()=>{})}}
 function hush(){fx.forEach(a=>a.pause())}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(started)play(0)});
@@ -59,10 +59,10 @@ function key(k){
 }
 for(let k of [...'123456789','C','0','Backspace']){const el=document.createElement('button');el.textContent=k==='Backspace'?'⌫':k;el.setAttribute('aria-label',k==='Backspace'?'Effacer le dernier chiffre':k==='C'?'Tout effacer':k);el.onclick=()=>key(k);$('pads').append(el)}
 addEventListener('keydown',e=>{if($('loot').open||$('play').hidden||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(/^\d$/.test(e.key)||['Enter','Backspace','Delete'].includes(e.key)){e.preventDefault();key(e.key==='Delete'?'C':e.key)}});
-function gem(x,y,w){const el=new Image();el.src='item1.webp';el.className='fly';Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px'});document.body.append(el);return el}
+function gem(x,y,w){const el=new Image();el.src='https://bleja972-github-io.pages.dev/jeux/vallee-des-cristaux/item1.webp';el.className='fly';Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px'});document.body.append(el);return el}
 function collect(){
  let cart=$('cart'),a=$('answer').getBoundingClientRect(),r=cart.getBoundingClientRect(),s=session;
- const settle=()=>{if(s!==session)return;let stone=new Image();stone.src='item1.webp';stone.className='stone';stone.style.cssText='left:'+(5+(i*17)%61)+'%;top:'+(5-Math.floor(i/5)*3)+'%;transform:rotate('+((i*39)%60-30)+'deg)';cart.prepend(stone);
+ const settle=()=>{if(s!==session)return;let stone=new Image();stone.src='https://bleja972-github-io.pages.dev/jeux/vallee-des-cristaux/item1.webp';stone.className='stone';stone.style.cssText='left:'+(5+(i*17)%61)+'%;top:'+(5-Math.floor(i/5)*3)+'%;transform:rotate('+((i*39)%60-30)+'deg)';cart.prepend(stone);
  play(1);cart.style.left=(1+($('chest').offsetLeft-cart.offsetWidth-12)*100/innerWidth*(i+1)/deck.length)+'%';cart.classList.add('move');
  timer=setTimeout(()=>{cart.classList.remove('move');if(++i===deck.length)finish();else render()},reduce.matches?550:1220)};
  if(reduce.matches)return settle();
@@ -100,9 +100,9 @@ function refreshLoot(){
  $('detail').textContent=treasure?'Ton trésor sur cet appareil. Chaque calcul réussi ajoute un cristal.':'Résous un calcul pour gagner ton premier cristal !'
 }
 $('chest').onclick=()=>{
- refreshLoot();$('chest').firstElementChild.src='ouvert.webp';$('loot').showModal();play(4)
+ refreshLoot();$('chest').firstElementChild.src='https://bleja972-github-io.pages.dev/jeux/vallee-des-cristaux/ouvert.webp';$('loot').showModal();play(4)
 };
-$('loot').onclose=()=>{$('chest').firstElementChild.src='item2.webp';fx[4].pause()};
+$('loot').onclose=()=>{$('chest').firstElementChild.src='https://bleja972-github-io.pages.dev/jeux/vallee-des-cristaux/item2.webp';fx[4].pause()};
 $('loot').onclick=e=>{if(e.target===$('loot')&&!e.target.matches(':hover'))$('loot').close()};
 const motifs=['0e11131519110e','040c140404041f','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e'];
 for(const el of document.querySelectorAll('#tables button,#pads button')){

@@ -4,7 +4,7 @@ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function poly(col,...p){c.fillStyle=col;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()}
 function gradient(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
 function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');rect(x-r,y-r,2*r,2*r,g)}
-const city=new Image();city.src='tokyo.webp';
+const city=new Image();city.src='https://bleja972-github-io.pages.dev/jeux/pulse/tokyo.webp';
 let mist=[],clock=0,wet;
 function landscape(){
  W=innerWidth;H=innerHeight;let d=Math.min(devicePixelRatio,Math.max(1,3840/W));cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
@@ -45,7 +45,7 @@ function backup(x,y,t){
  rect(-10,14,20,4,'#53fbff');c.restore()
 }
 let lastFrame=0;
-const ion=new Image();ion.src='ion.webp';
+const ion=new Image();ion.src='https://bleja972-github-io.pages.dev/jeux/pulse/ion.webp';
 function craft(x,y,t){
  if(!ion.naturalWidth)return backup(x,y,t);
  const bank=still.matches?0:(aim-pos)*.098,boost=still.matches?0:pulse;

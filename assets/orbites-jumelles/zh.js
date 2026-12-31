@@ -35,7 +35,7 @@ function start(){
 function fleet(){
  const {a,b,n}=items[at]
  $('fleet').style.setProperty('--n',n+1)
- $('fleet').innerHTML=[a,b].map((total,row)=>Array.from({length:total},(_,k)=>'<div class="sat '+(k===n?'extra':'')+'" style="--r:'+row+';--j:'+k+';grid-column:'+(k+1)+';grid-row:'+(row+1)+'"><span class="jewel"><img alt="" draggable="false" src="/assets/orbites-jumelles/'+(k===n?'soleil':'glace')+'.webp"></span></div>').join('')).join('')
+ $('fleet').innerHTML=[a,b].map((total,row)=>Array.from({length:total},(_,k)=>'<div class="sat '+(k===n?'extra':'')+'" style="--r:'+row+';--j:'+k+';grid-column:'+(k+1)+';grid-row:'+(row+1)+'"><span class="jewel"><img alt="" draggable="false" src="https://bleja972-github-io.pages.dev/assets/orbites-jumelles/'+(k===n?'soleil':'glace')+'.webp"></span></div>').join('')).join('')
  $('fleet').setAttribute('aria-label',a+' 颗钻石和 '+b+' 颗钻石')
 }
 function rows(){
@@ -102,7 +102,7 @@ $('skip').onclick=()=>{if(locked||ended)return;if(at>=10)finish(false);else{at=5
 $('hint').onclick=hint;$('repeat').onclick=()=>{if(!locked){fleet();if(help){help=false;hint()}}}
 $('again').onclick=$('restart').onclick=start
 $('ok').onclick=check
-$('pdf').onclick=()=>$('docs').showModal();$('closePDF').onclick=()=>$('docs').close();$('printSet').onclick=()=>window.exportCalculCE1('相邻两数相加',items)
+if($('pdf'))$('pdf').onclick=()=>$('docs').showModal();$('closePDF').onclick=()=>$('docs').close();$('printSet').onclick=()=>window.exportCalculCE1('相邻两数相加',items)
 $('audio').onclick=()=>{sound=!sound;$('audio').textContent=sound?'声音开':'声音关';tone()}
 $('full').hidden=!document.fullscreenEnabled
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}

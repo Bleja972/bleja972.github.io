@@ -74,7 +74,7 @@ const stories=[
 ['J’|le gardien du miroir.','Tu|à l’abri dans la tour.','Elle|la reine des neiges.','Nous|dans le grand salon.','Vous|près des bougies.','Ils|cachés derrière le rideau.'],
 ['J’|une clé en argent.','Tu|un collier de rubis.','On|un coffre secret.','Nous|une carte du château.','Vous|trois pièces d’or.','Elles|des couronnes de fleurs.'],
 ['J’|au château chaque soir.','Tu|chercher du bois.','Il|vers les remparts.','Nous|au marché le jeudi.','Vous|sur le pont à l’aube.','Elles|souvent à la rivière.']]
-const pics=['0.webp','1.webp','2.webp'].map(x=>{let img=new Image;img.src=x;return img}),fx=['0.mp3','1.mp3','2.mp3','3.mp3'].map(x=>new Audio(x))
+const pics=['https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-imparfait/0.webp','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-imparfait/1.webp','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-imparfait/2.webp'].map(x=>{let img=new Image;img.src=x;return img}),fx=['https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-huit-verbes-present/0.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-huit-verbes-present/1.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-huit-verbes-present/2.mp3','https://bleja972-github-io.pages.dev/jeux/mission-conjugaison-huit-verbes-present/3.mp3'].map(x=>new Audio(x))
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),wc=$('weather').getContext('2d'),fc=$('breath').getContext('2d')
 let lastTime=0,fireUntil=0,embers=[],intensity=0
 function gems(){$('seal').innerHTML=Array.from({length:6},(_,j)=>'<span class="'+(j<counts[q.v]?'lit':'')+'"></span>').join('')}
@@ -197,7 +197,7 @@ function finish(){
  if(finished)return;finished=locked=true;clearInterval(clock);clearTimeout(delay);clock=null;end=0
  let complete=index===deck.length
  if(complete)sound(0)
- let text=(complete?'<img src="/assets/pirate52/coffre-ouvert.webp" style="width:16vh;animation:breathe 1s infinite alternate" alt="Trésor">':'')+'<p>'+index+' réponses réussies sur '+deck.length+'<br>'+first+' du premier coup</p>'
+ let text=(complete?'<img src="https://bleja972-github-io.pages.dev/assets/pirate52/coffre-ouvert.webp" style="width:16vh;animation:breathe 1s infinite alternate" alt="Trésor">':'')+'<p>'+index+' réponses réussies sur '+deck.length+'<br>'+first+' du premier coup</p>'
  if(errors.length)text+='<h3>À revoir</h3>'+errors.map(x=>'<div>'+verbs[x.v]+' · '+stories[x.v][x.n].replace('|',(x.n===0?'':' ')+'<strong style="color:#ffdc76">'+x.word+'</strong> ')+' <small style="letter-spacing:0;text-transform:none">Premier essai · '+safe(x.typed)+'</small></div>').join('')
  if(!complete)text+='<p>'+ (deck.length-index)+' réponses restent à trouver.</p>'
  dialog(complete?'Trésor retrouvé !':'Temps écoulé',text,'Rejouer',start)

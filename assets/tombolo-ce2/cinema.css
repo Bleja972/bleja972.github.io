@@ -51,7 +51,7 @@ body dialog{background:radial-gradient(ellipse at top,#442916,#100d0b 80%);borde
 body dialog h2{color:#fff1cf;font:500 clamp(25px,3vw,60px) Georgia,serif}
 body dialog::backdrop{background:#100808aa;backdrop-filter:blur(7px)}
 @media(orientation:landscape) and (max-height:670px){#view #instruction{margin-top:2.6vh;line-height:1.2}}
-#scenery{background:#265e7d url(tombolo-hd.webp) center/100% 100%}
+#scenery{background:#265e7d url(https://bleja972-github-io.pages.dev/assets/tombolo-ce2/tombolo-hd.webp) center/100% 100%}
 #dusk{background:linear-gradient(#060819b8,#08112475 19%,transparent 36%)}
 #scenery:after{background:radial-gradient(ellipse 75% 85% at 50% 49%,transparent 57%,#08142b60),linear-gradient(transparent 69%,#421b064d)}
 #view #instruction{text-shadow:0 2px 3px #162134,0 4px 14px #000b}

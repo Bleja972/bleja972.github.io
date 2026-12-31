@@ -6,7 +6,7 @@ function wake(){
  if(!sound||!window.AudioContext)return;
  if(!audio){
  audio=new AudioContext();master=audio.createDynamicsCompressor();master.threshold.value=-12;master.ratio.value=5;master.connect(audio.destination);
- for(let n of ['launch','motor','air','boost','pass','brake'])clips[n]=fetch(n+'.mp3').then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).catch(()=>null)
+ for(let n of ['launch','motor','air','boost','pass','brake'])clips[n]=fetch('https://bleja972-github-io.pages.dev/jeux/pulse/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).catch(()=>null)
  }
  if(audio.state==='suspended')audio.resume().catch(()=>{})
 }

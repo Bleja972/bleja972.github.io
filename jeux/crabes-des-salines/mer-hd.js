@@ -12,13 +12,13 @@ full.onclick=changeFull;full.hidden=!document.fullscreenEnabled;
 document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?exitText:fullText);
 document.addEventListener('click',e=>{if(e.target.closest('[data-level],[data-mode]')&&!document.fullscreenElement&&!tried){tried=true;changeFull()}},true);
 let tried=false;
-for(const id of ['sheets','ranking'])el(id).onclick=()=>{el('board').hidden=id==='sheets';el('pdf').hidden=id!=='sheets';el('bonus').showModal()};
+for(const id of ['sheets','ranking'])if(el(id))el(id).onclick=()=>{el('board').hidden=id==='sheets';el('pdf').hidden=id!=='sheets';el('bonus').showModal()};
 el('close').onclick=()=>el('bonus').close();
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?resumeText:pauseText}
 motion.onclick=()=>{reduced=!reduced;sync()};sync();
 const beach=new Image(),birds=new Image(),surf=el('surf'),sky=el('sky'),c=surf.getContext('2d'),g=sky.getContext('2d');
-beach.src='/jeux/crabes-des-salines/salines-hd.webp';birds.src='/assets/tombolo-ce2/oiseaux.webp';
+beach.src='https://bleja972-github-io.pages.dev/jeux/crabes-des-salines/salines-hd.webp';birds.src='https://bleja972-github-io.pages.dev/assets/tombolo-ce2/oiseaux.webp';
 let W=0,H=0,h=0,X=0,w=0,base=document.createElement('canvas'),time=0,last=0;
 const coast=[[0,.925],[.13,.862],[.25,.796],[.36,.754],[.45,.714],[.52,.68],[.57,.651],[.61,.64],[.636,.621],[.596,.607]];
 function resize(){

@@ -33,7 +33,7 @@ body::before {
   inset: 0;
   z-index: -1;
   content: "";
-  background: linear-gradient(180deg, #01071335, #020b1590), url("./laboratoire-orbital.webp") center / cover no-repeat;
+  background: linear-gradient(180deg, #01071335, #020b1590), url("https://bleja972-github-io.pages.dev/jeux/calcul-mental-periode-2/jouer/laboratoire-orbital.webp") center / cover no-repeat;
 }
 button, input { font: inherit; }
 button { cursor: pointer; }

@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-*{box-sizing:border-box}body{margin:0;color:white;background:#010b16;font:600 clamp(14px,1.3vw,26px) system-ui;--ice:#8af9ff;--sun:#ffdf91}body:before,#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}body:before{content:'';background:linear-gradient(#0210227a,transparent 45%,#01111d88),url(/assets/abysses-hd/reef.webp) center/cover;z-index:-2}
+*{box-sizing:border-box}body{margin:0;color:white;background:#010b16;font:600 clamp(14px,1.3vw,26px) system-ui;--ice:#8af9ff;--sun:#ffdf91}body:before,#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}body:before{content:'';background:linear-gradient(#0210227a,transparent 45%,#01111d88),url(https://bleja972-github-io.pages.dev/assets/abysses-hd/reef.webp) center/cover;z-index:-2}
 button,input{padding:.62em 1em;color:white;background:linear-gradient(#0e3548e8,#041a2cf2);border:1px solid #87eafa82;border-radius:2em;font:inherit;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 12px #01081145}
 button:hover:not(:disabled){filter:brightness(1.25);border-color:white}button:active{scale:.95}button:focus-visible{outline:3px solid orange}button:disabled{cursor:default}
 header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
@@ -57,7 +57,7 @@ function makeBag(){const a=shuffle(PAIRS.map(q=>({...q})));if(a.at(-1).a+'+'+a.a
 function generate(){if(!bag.length)bag=makeBag();const q=bag.pop();lastKey=q.a+'+'+q.b;return Math.random()<.5?q:{a:q.b,b:q.a,sum:q.sum}}
 function descentFor(n){return Math.max(2400,Math.round(10000*Math.pow(.95,n)))}
 function pointsFor(seconds){return 100+Math.round(400*Math.exp(-Math.max(0,seconds)/2.5))}
-const tracks=['/assets/abysses-hd/0.mp3','/assets/abysses-hd/1.mp3','/assets/abysses-hd/2.mp3','/assets/abysses-hd/3.mp3','/assets/abysses-hd/4.mp3','/assets/abysses-hd/5.mp3','/assets/abysses-hd/6.mp3','/assets/abysses-hd/7.mp3','/assets/abysses-hd/8.mp3'].map((src,i)=>{const a=new Audio(src);a.loop=i===5;a.volume=i===5?.21:i===6?.35:.48;return a})
+const tracks=['https://bleja972-github-io.pages.dev/assets/abysses-hd/0.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/1.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/2.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/3.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/4.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/5.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/6.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/7.mp3','https://bleja972-github-io.pages.dev/assets/abysses-hd/8.mp3'].map((src,i)=>{const a=new Audio(src);a.loop=i===5;a.volume=i===5?.21:i===6?.35:.48;return a})
 const voices={0:'座头鲸',1:'抹香鲸',2:'海豚',3:'枪虾',4:'蟾鱼',7:'虎鲸',8:'长须鲸'}
 function hush(){tracks.forEach(a=>a.pause())}
 function playFX(i){if(muted||document.hidden)return;let a=tracks[i];if(i!==5)a.currentTime=0;a.play().catch(()=>{})}
@@ -72,7 +72,7 @@ $('fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFull
 document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'退出全屏':'全屏'
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(phase==='playing')playFX(5)})
 $('pdf').onclick=()=>{$('paper').innerHTML='<h2>深海任务</h2><p>姓名： __________________</p><div>'+log.map(r=>'<p>'+r.a+' + '+r.b+' = ____</p>').join('')+'</div>';window.print()}
-const cv=$('sea'),c=cv.getContext('2d'),imgs=['/assets/abysses-hd/a0.webp','/assets/abysses-hd/a1.webp','/assets/abysses-hd/a2.webp','/assets/abysses-hd/a3.webp','/assets/abysses-hd/a4.webp','/assets/abysses-hd/a5.webp','/assets/abysses-hd/a6.webp','/assets/abysses-hd/a7.webp'].map(src=>{let im=new Image;im.src=src;return im})
+const cv=$('sea'),c=cv.getContext('2d'),imgs=['https://bleja972-github-io.pages.dev/assets/abysses-hd/a0.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a1.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a2.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a3.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a4.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a5.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a6.webp','https://bleja972-github-io.pages.dev/assets/abysses-hd/a7.webp'].map(src=>{let im=new Image;im.src=src;return im})
 let W,H,dpr,t=0,last=0,dots=[],dive=0,stage=-1,stageTime=0
 function size(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,3840/W,2160/H);cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
 size();addEventListener('resize',size)

@@ -7,7 +7,7 @@ const falls=[
 ];
 function resize(){width=stage.clientWidth;height=stage.clientHeight;const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);scale=Math.max(width/1672,height/941);ox=(width-1672*scale)/2;oy=(height-941*scale)/2;}
 function path(points){ctx.beginPath();points.forEach((p,i)=>{if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1])});ctx.closePath()}
-const lakeImage=new Image();lakeImage.src='assets/vallee.webp';
+const lakeImage=new Image();lakeImage.src='https://bleja972-github-io.pages.dev/jeux/dino-calculs/assets/vallee.webp';
 const shoreline=[[440,548],[677,518],[910,515],[1075,527],[1231,534],[1330,532],[1323,545],[1190,560],[1134,572],[1114,585],[1216,608],[1318,613],[1311,640],[1195,667],[1143,685],[1210,711],[1282,738],[1242,772],[1155,799],[1134,826],[1217,848],[1191,875],[1120,899],[1066,902],[1040,846],[979,817],[876,799],[823,773],[728,754],[709,717],[715,682],[663,657],[582,640],[617,612],[556,594],[483,582],[382,576],[348,558]];
 function drawLake(){
 ctx.save();path(shoreline);ctx.clip();

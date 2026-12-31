@@ -12,13 +12,13 @@ full.onclick=changeFull;full.hidden=!document.fullscreenEnabled;
 document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?exitText:fullText);
 document.addEventListener('click',e=>{if(e.target.closest('[data-level],[data-mode]')&&!document.fullscreenElement&&!tried){tried=true;changeFull()}},true);
 let tried=false;
-for(const id of ['sheets','ranking'])el(id).onclick=()=>{el('board').hidden=id==='sheets';el('pdf').hidden=id!=='sheets';el('bonus').showModal()};
+for(const id of ['sheets','ranking'])if(el(id))el(id).onclick=()=>{el('board').hidden=id==='sheets';el('pdf').hidden=id!=='sheets';el('bonus').showModal()};
 el('close').onclick=()=>el('bonus').close();
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sync(){document.body.classList.toggle('calm',reduced);motion.setAttribute('aria-pressed',String(!reduced));motion.textContent=reduced?resumeText:pauseText}
 motion.onclick=()=>{reduced=!reduced;sync()};sync();
 const beach=new Image(),birds=new Image(),surf=el('surf'),sky=el('sky'),c=surf.getContext('2d'),g=sky.getContext('2d');
-const hd=el('scenery').dataset.hd;beach.src=hd||'/assets/tombolo-ce2/tombolo.webp';birds.src=new URL('/assets/tombolo-ce2/oiseaux.webp',document.currentScript.src).href;
+const hd=el('scenery').dataset.hd;beach.src=hd||'https://bleja972-github-io.pages.dev/assets/tombolo-ce2/tombolo.webp';birds.src=new URL('https://bleja972-github-io.pages.dev/assets/tombolo-ce2/oiseaux.webp',document.currentScript.src).href;
 let W=0,H=0,h=0,X=0,w=0,base=document.createElement('canvas'),time=0,last=0;
 const shores=hd?[[[0,.805],[.15,.713],[.3,.632],[.41,.577],[.465,.535],[.39,.487]],[[1,.81],[.84,.723],[.7,.638],[.57,.571],[.55,.528],[.43,.489]]]:[[[0,.79],[.14,.704],[.24,.64],[.36,.595],[.465,.54],[.385,.49]],[[1,.78],[.85,.698],[.74,.64],[.58,.578],[.565,.535],[.44,.50]]];
 function resize(){

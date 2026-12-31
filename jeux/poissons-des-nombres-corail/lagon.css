@@ -11,7 +11,7 @@
 #reef-comparison-sharks-v3 .stats span{display:block;font-size:12px;color:#b5e1e5}
 #reef-comparison-sharks-v3 .stats strong{font-size:19px}
 #reef-comparison-sharks-v3 .smallbtn{border:1px solid #7ab9c8;background:#0c4c61;color:#fff;border-radius:10px;padding:9px 14px}
-#reef-comparison-sharks-v3 .ocean{height:580px;position:relative;overflow:hidden;background:#08758d url('/assets/bulles-duo/recif-hd.webp') center/cover}
+#reef-comparison-sharks-v3 .ocean{height:580px;position:relative;overflow:hidden;background:#08758d url('https://bleja972-github-io.pages.dev/assets/bulles-duo/recif-hd.webp') center/cover}
 #reef-comparison-sharks-v3 .water-shade{position:absolute;inset:0;background:linear-gradient(#003c4b00,#00273516 50%,#00253655);pointer-events:none}
 #reef-comparison-sharks-v3 .surface{position:absolute;top:36px;left:0;right:0;height:12px;background:linear-gradient(transparent,#d3ffffb0,transparent);box-shadow:0 0 20px #c5ffff88;pointer-events:none}
 #reef-comparison-sharks-v3 .surface-label{position:absolute;top:9px;left:16px;font-size:12px;color:#fff;text-shadow:0 2px 4px #00313d;letter-spacing:2px}

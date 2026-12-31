@@ -1,5 +1,5 @@
 
-body.orbit:has(#flight:not([hidden])){background:#02060a url(/assets/espace-ce2/lune.webp) center bottom/cover fixed!important}
+body.orbit:has(#flight:not([hidden])){background:#02060a url(https://bleja972-github-io.pages.dev/assets/espace-ce2/lune.webp) center bottom/cover fixed!important}
 #flight{--ice:#a7d7ec;--mint:#95edbd;--gold:#ffda8b;width:min(940px,96%);margin:auto;color:#eef6ff;font:500 clamp(16px,1.7vw,21px)/1.4 system-ui,sans-serif;text-align:center;padding:clamp(10px,4vh,48px) 0 90px;position:relative}
 #flight header,#brief,#controls,#flight .pick,#flight .columns,#flight .material,#pairs,#docks{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
 #flight header,#brief{justify-content:space-between}
@@ -68,7 +68,7 @@ body.orbit:has(#flight:not([hidden])){background:#02060a url(/assets/espace-ce2/
 }
 
 #world{display:flex;align-items:center;gap:8px}
-#world:not(.returning)::before{content:'';display:block;width:clamp(30px,5vw,58px);aspect-ratio:1;border-radius:50%;background:url(/assets/espace-ce2/menu.webp) var(--pos) / 960% auto;box-shadow:0 0 16px #91dbff26}
+#world:not(.returning)::before{content:'';display:block;width:clamp(30px,5vw,58px);aspect-ratio:1;border-radius:50%;background:url(https://bleja972-github-io.pages.dev/assets/espace-ce2/menu.webp) var(--pos) / 960% auto;box-shadow:0 0 16px #91dbff26}
 #flight .block{position:relative}
 #flight .block::after{content:'';position:absolute;inset:-6px}
 #flight #exercise .material button.block[aria-pressed=true]{background-color:#405464}

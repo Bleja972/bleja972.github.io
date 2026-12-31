@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le trésor des pirates · Additions avec échanges</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#160e08;color:#fff4d6;font:600 clamp(14px,1.8vh,25px) system-ui}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#13070142,transparent 42%,#13050087),url(/assets/pirate52/cabin.webp) center/cover;z-index:-1}
+*{box-sizing:border-box}body{margin:0;background:#160e08;color:#fff4d6;font:600 clamp(14px,1.8vh,25px) system-ui}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#13070142,transparent 42%,#13050087),url(https://bleja972-github-io.pages.dev/assets/pirate52/cabin.webp) center/cover;z-index:-1}
 button,a,select{font:inherit;border:1px solid #bd874a;border-radius:10px;background:linear-gradient(#57341d,#231105);color:#fff1c8;padding:.55em .85em;cursor:pointer;box-shadow:0 3px 4px #16080088;text-decoration:none;touch-action:manipulation}
 button:hover,a:hover,select:hover,:focus-visible{outline:2px solid #ffe6a0;outline-offset:1px;filter:brightness(1.13)}button:active{transform:translateY(2px)}option{background:#251308}
 header,.row,#keys,.prompt,.foot{display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap}
@@ -9,16 +9,16 @@ h1{font:normal clamp(23px,3vw,54px) Georgia;color:#ffdf9a;margin:0 auto 0 0;text
 main{width:min(95vw,157vh);margin:auto;padding-top:clamp(10px,8vh,140px)}
 .row{justify-content:space-between;margin-bottom:1vh;text-shadow:0 2px 4px black}
 .row>*{background:#190f07e8;padding:.5em 1em;border-radius:30px;border:1px solid #bb884c}
-#bar{display:flex;gap:.35em;align-items:center}#bar i{width:1em;height:1em;border:1px solid #936635;border-radius:50%;background:#0007}#bar .won{background:url(/assets/pirate52/doublon.webp) center/cover}
+#bar{display:flex;gap:.35em;align-items:center}#bar i{width:1em;height:1em;border:1px solid #936635;border-radius:50%;background:#0007}#bar .won{background:url(https://bleja972-github-io.pages.dev/assets/pirate52/doublon.webp) center/cover}
 section{display:grid;grid-template-columns:30% 1fr;gap:1.2vw;height:44vh;min-height:290px}
-#paper{background:url(/assets/pirate52/parchemin.webp) center/100% 100%;color:#351806;display:grid;align-content:center;justify-content:center;grid-template-columns:repeat(4,21%);grid-template-rows:repeat(4,21%);font:bold min(6.6vh,4.6vw) Georgia;font-variant-numeric:tabular-nums;filter:drop-shadow(0 8px 9px #0009)}
+#paper{background:url(https://bleja972-github-io.pages.dev/assets/pirate52/parchemin.webp) center/100% 100%;color:#351806;display:grid;align-content:center;justify-content:center;grid-template-columns:repeat(4,21%);grid-template-rows:repeat(4,21%);font:bold min(6.6vh,4.6vw) Georgia;font-variant-numeric:tabular-nums;filter:drop-shadow(0 8px 9px #0009)}
 #paper>*{display:grid;place-items:center;position:relative}
 #paper .answer{border-top:3px solid #431a06;color:#125436}
 #paper button,.carry{background:none;color:#a42e12;font-size:.67em;padding:0;box-shadow:none;border:0}
 #paper .empty{background:#fff5;border:2px dashed #7e451c;margin:5%}
 #paper .chosen{outline:3px solid #005e65;background:#abfff2}
 .target{background:#ffe37c88;border-radius:8px}
-.wood{background:linear-gradient(#2c120655,#170a0399),url(/assets/pirate52/bois-pont.webp) center/cover;border:2px solid #bc8543;border-radius:18px;box-shadow:inset 0 0 0 4px #311505,0 6px 15px #0008}
+.wood{background:linear-gradient(#2c120655,#170a0399),url(https://bleja972-github-io.pages.dev/assets/pirate52/bois-pont.webp) center/cover;border:2px solid #bc8543;border-radius:18px;box-shadow:inset 0 0 0 4px #311505,0 6px 15px #0008}
 #tray{display:grid;grid-template-columns:repeat(3,1fr);padding:.7em;gap:.55em}
 .bin{min-width:0;background:#160902b5;box-shadow:inset 0 5px 13px #000b;border:1px solid #a17241;border-radius:12px;display:grid;grid-template-rows:15% 1fr 1fr}
 .bin.active{border-color:#ffe393;box-shadow:inset 0 0 16px #f4a32b55,0 0 6px #ffa927}
@@ -26,7 +26,7 @@ section{display:grid;grid-template-columns:30% 1fr;gap:1.2vw;height:44vh;min-hei
 .pile{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);align-content:center;justify-items:center;align-items:center;padding:2%;gap:2px;min-height:0}
 .pile+.pile{border-top:1px dashed #ffd28470}
 .coin{display:grid;place-items:center;aspect-ratio:1;width:min(100%,6vh);position:relative;background:radial-gradient(circle,#fff6bb,#e6a430 60%,#894812 62%,#ffe898 71%);border-radius:50%;box-shadow:0 3px 0 #361700,0 5px 7px #000a;color:#431a02;font:900 min(2vh,1.7vw) Arial}
-.coin:before{content:'';position:absolute;inset:0;background:url(/assets/pirate52/doublon.webp) center/cover;opacity:.29;mix-blend-mode:multiply}
+.coin:before{content:'';position:absolute;inset:0;background:url(https://bleja972-github-io.pages.dev/assets/pirate52/doublon.webp) center/cover;opacity:.29;mix-blend-mode:multiply}
 .c0{background:radial-gradient(circle at 38% 30%,#ffb19b,#c72b18 53%,#671305 65%,#ffba80 69%);color:white;text-shadow:0 1px 3px black}
 .c2{background:radial-gradient(circle at 38% 30%,#a7eeff,#1263af 53%,#0a2856 65%,#b1e6ff 69%);color:white;text-shadow:0 1px 3px black}
 .glow{outline:2px solid #ffe988;filter:drop-shadow(0 0 5px #ffe078)}
@@ -58,7 +58,7 @@ main{width:96%;padding-top:3px}.row{margin-bottom:3px;font-size:10px}.row>*{padd
 section{min-height:0;height:44vh}#paper{font-size:7vh}.coin{font-size:2.1vh}
 #deck{margin-top:4px;padding:3px}#msg{font-size:12px;min-height:1.3em}.prompt{font-size:19px;gap:6px}.prompt button{padding:4px 8px}#keys{margin-top:3px}#keys button{width:8vh;height:8vh;font-size:4vh}.foot{font-size:10px;margin:3px 0}.foot button{padding:3px 6px}
 }
-:root{--mint:url(/assets/pirate52/mint.webp)}
+:root{--mint:url(https://bleja972-github-io.pages.dev/assets/pirate52/mint.webp)}
 .coin,#keys button{isolation:isolate;border-radius:50%;background:#492008;box-shadow:0 2px 0 #91551c,0 4px 0 #4e2007,0 6px 6px #000b;position:relative;font-weight:900;color:#321600;text-shadow:0 1px 1px #fff3b4}
 .coin:before,#keys button:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--mint) center/var(--zoom,106%) no-repeat;border-radius:50%;opacity:1;mix-blend-mode:normal}
 .c0:before{filter:hue-rotate(-43deg) saturate(1.7) brightness(.77)}
@@ -95,7 +95,7 @@ section{min-height:0;height:44vh}#paper{font-size:7vh}.coin{font-size:2.1vh}
 <script defer src="/assets/visite-jeu.js?v=1"></script><header><h1>Le trésor des pirates</h1><select id="level" aria-label="Niveau"></select><button id="sound">Son activé</button><a href="/additions-CE1-seyes.pdf" download="Pirates-fr.pdf">PDF</a><button id="full">Plein écran</button></header>
 <main><div class="row"><div id="count" role="status"></div><div id="bar"></div></div>
 <section><div id="paper" aria-label="Addition posée"></div><div class="wood" id="tray"></div></section>
-<div id="deck"><img id="bird" src="/assets/pirate52/perroquet-ara.webp" alt="Coco"><img id="chest" src="/assets/pirate52/coffre-ferme.webp" alt="Coffre"><div id="center"><div id="msg" role="status"></div><div class="prompt"><span id="question"></span><output id="out"></output><button class="gold" id="ok">Valider</button></div><div id="keys"></div></div></div>
+<div id="deck"><img id="bird" src="https://bleja972-github-io.pages.dev/assets/pirate52/perroquet-ara.webp" alt="Coco"><img id="chest" src="https://bleja972-github-io.pages.dev/assets/pirate52/coffre-ferme.webp" alt="Coffre"><div id="center"><div id="msg" role="status"></div><div class="prompt"><span id="question"></span><output id="out"></output><button class="gold" id="ok">Valider</button></div><div id="keys"></div></div></div>
 <div class="foot"><button id="reset">Nouvelle partie</button><button id="mode">Mode accompagné</button><button id="slow">Échanges au ralenti</button><button id="replay" hidden>Revoir le voyage</button></div></main>
 <script>
 const $=id=>document.getElementById(id), names=['unités','dizaines','centaines'],levels=['Des unités aux dizaines','Deux nombres à deux chiffres','Des dizaines aux centaines','Deux échanges','J’écris mes retenues'],rand=n=>Math.floor(Math.random()*n),digits=n=>[n%10,Math.floor(n/10)%10,Math.floor(n/100)],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -208,7 +208,7 @@ function paint(){
  $('keys').hidden=$('out').hidden=!num;$('replay').hidden=!last;$('ok').disabled=false
  $('count').textContent='Niveau '+level+'   ·   Addition '+(index+1)+' / 8'
  $('bar').innerHTML='Trésor '+(index+Number(finished))+' / 8 '+Array.from({length:8},(_,i)=>'<i class="'+(i<index+Number(finished)?'won':'')+'"></i>').join('')
- $('chest').src=finished?'/assets/pirate52/coffre-ouvert.webp':'/assets/pirate52/coffre-ferme.webp'
+ $('chest').src=finished?'https://bleja972-github-io.pages.dev/assets/pirate52/coffre-ouvert.webp':'https://bleja972-github-io.pages.dev/assets/pirate52/coffre-ferme.webp'
  $('msg').textContent=phase==='sum'?'Calcule les '+names[col]+(carry[col]?' avec la retenue.':'.'):phase==='exchange'?'Échange les dix pièces lumineuses.':phase==='carry'?'Touche la bonne case sur le parchemin et écris la retenue.':end?'Trésor gagné ! '+points+' sur 8 sans erreur.':'Bravo, moussaillon ! Une pièce pour ton coffre.'
  $('question').textContent=phase==='sum'?(guide?A[col]+' + '+B[col]+(carry[col]?' + 1':'')+' =':'Total ?'):phase==='carry'?'Retenue':phase==='exchange'?'10 × '+10**col+' → 1 × '+10**(col+1):rounds[index].join(' + ')+' = '+(rounds[index][0]+rounds[index][1])
  $('out').textContent=typed||'?';$('ok').textContent=finished?(end?'Rejouer':'Suivante →'):phase==='exchange'?'Échanger':phase==='carry'?'Envoyer':'Valider'

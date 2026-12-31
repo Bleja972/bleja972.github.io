@@ -2,15 +2,15 @@
 'use strict';
 const slug=location.pathname.split('/').filter(Boolean).pop()||'';
 const assets={
-space:'/assets/mars/systeme-solaire.webp',
-forest:'/assets/tables-sorcellerie/foret.webp',
-ocean:'/assets/images/bannieres/openai/mission-nautilus.webp',
-coral:'/assets/images/bannieres/openai/bulles-de-corail-pairs-impairs.webp',
-australia:'/jeux/chemin-du-kangourou/australie.webp',
-beach:'/jeux/crabes-des-salines/plage.webp',
-jungle:'/assets/images/bannieres/openai/chemin-du-kangourou.webp',
-temple:'/assets/images/bannieres/openai/temple-des-doubles.webp',
-valley:'/assets/images/bannieres/openai/vallee-des-moities.webp',
+space:'https://bleja972-github-io.pages.dev/assets/mars/systeme-solaire.webp',
+forest:'https://bleja972-github-io.pages.dev/assets/tables-sorcellerie/foret.webp',
+ocean:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/mission-nautilus.webp',
+coral:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/bulles-de-corail-pairs-impairs.webp',
+australia:'https://bleja972-github-io.pages.dev/jeux/chemin-du-kangourou/australie.webp',
+beach:'https://bleja972-github-io.pages.dev/jeux/crabes-des-salines/plage.webp',
+jungle:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/chemin-du-kangourou.webp',
+temple:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/temple-des-doubles.webp',
+valley:'https://bleja972-github-io.pages.dev/assets/images/bannieres/openai/vallee-des-moities.webp',
 castle:'/jeux/chateau-nombres-exterieur-cp/assets/apercu.webp',
 fritz:'/assets/fritz-encadrements/apercu.webp'
 };

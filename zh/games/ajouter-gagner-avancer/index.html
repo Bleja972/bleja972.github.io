@@ -10,13 +10,13 @@ header{height:8vh;min-height:54px;padding:0 2vw;border-bottom:1px solid #efba61;
 h1{font:normal clamp(27px,2.7vw,65px)/1.3 Plume;margin:0 auto 0 .4em;color:#ffde93;white-space:nowrap}
 a,button,select{font:inherit;text-decoration:none;color:#fff0ca;background:linear-gradient(#602425,#300c13);border:1px solid #cd9554;border-radius:.58em;box-shadow:inset 0 0 0 2px #27100680,0 3px 4px #08030588;padding:.55em .83em;cursor:pointer;touch-action:manipulation}
 a{font-size:.87em}button:hover,a:hover,select:hover{filter:brightness(1.25)}button:active{translate:0 2px}button:disabled{opacity:.55;cursor:default}select{max-width:29vw;text-overflow:ellipsis}optgroup,option{color:#361217;background:#fff3dc}label{color:#f5c97b;font-size:.94em}
-#stage{height:42vh;min-height:240px;background:url(/jeux/problemes-cp-periode-2/stage.webp) center/100% 100%;position:relative;overflow:hidden}
+#stage{height:42vh;min-height:240px;background:url(https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/stage.webp) center/100% 100%;position:relative;overflow:hidden}
 #opening{position:absolute;inset:21.9% 12.5% 20.25%;clip-path:polygon(5.8% 0,94% 0,99.5% 55%,97% 100%,2.5% 100%,.4% 55%);overflow:hidden;background:#291111}
 #back{position:absolute;inset:0;background:center/cover no-repeat;box-shadow:inset 0 0 4vh #200900aa}
 #cast{position:absolute;inset:3% 6%;display:flex;align-items:center;justify-content:center;container-type:size}
 .actor{height:100%;flex:1;max-width:89cqh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
 .prop{width:min(99%,69cqh);aspect-ratio:1;position:relative;overflow:hidden;filter:drop-shadow(0 3px 2px #15060466);flex:none}
-.prop:before{content:'';position:absolute;width:300%;height:300%;background:url(/jeux/problemes-cp-periode-2/cast.webp) center/100% 100%;left:var(--x);top:var(--y)}
+.prop:before{content:'';position:absolute;width:300%;height:300%;background:url(https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/cast.webp) center/100% 100%;left:var(--x);top:var(--y)}
 .small{width:min(74%,29cqh)}.ghost{visibility:hidden}.ball{background:radial-gradient(circle at 32% 21%,white,#dedbe1 34%,#9b909a 71%,white);border-radius:50%;box-shadow:0 3px 6px #0007,inset 0 0 2px #632}
 .ball:before{display:none}.black{background:radial-gradient(circle at 30% 20%,#c2bbb6,#262533 20%,#080510 65%,#544957);border:1px solid #ffe4bb}.red{background:radial-gradient(circle at 30% 20%,#fff5b4,#fd5324 23%,#a11600 65%,#ec571a)}
 #cast.other{gap:1.2%}.other .prop{width:min(89cqh,calc(85cqw / var(--n)));max-width:21cqw}.other .ball{width:min(40cqh,calc(67cqw / var(--n)))}.other .clown{width:min(91cqh,17cqw);margin-right:1%}.fish{animation:swim 3.8s ease-in-out infinite alternate}.other .fish{width:min(53cqh,calc(88cqw / var(--n)))}@keyframes swim{from{translate:0 -16%}to{translate:0 19%}}
@@ -107,7 +107,7 @@ function bars(){
  $('parts').innerHTML=p.parts.map(x=>x.n?bar(x,x.color,100*x.n/p.total):'').join('')
  $('legend').innerHTML=p.parts.map(x=>'<span><i style="background:'+colors[x.color]+'"></i>'+x.label+(x.n?'':' · '+(x.unknown&&!solved.has(idx)?'?':'0'))+'</span>').join('')
 }
-const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image();img.src='https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-2/'+name+'.webp';return img})
+const sets=['classe','classe','village','jardin'].map(name=>{let img=new Image();img.src='https://bleja972-github-io.pages.dev/jeux/problemes-cp-periode-1/'+name+'.webp';return img})
 function unitArt(label,color){
  let body=''
  if(label==='euro')body='<circle cx="16" cy="16" r="15" fill="#ca8b21"/><circle cx="16" cy="16" r="11.5" fill="#fff3c1" stroke="#925c0b"/><text x="16" y="21" font-size="14" font-weight="bold" text-anchor="middle" fill="#613905">1€</text>'

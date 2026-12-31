@@ -23,7 +23,7 @@ body.orbit #game{max-width:1120px;margin:0 auto;width:100%;min-height:100dvh;bor
 #sky .map{display:none}
 #sky h1{display:block;grid-column:1/-1;text-align:center;color:#fff;font:600 clamp(21px,5vw,32px) Arial;text-transform:none;letter-spacing:0;margin:6px 0 15px}
 #sky button.planet,#sky button.planet[data-s=eval]{position:static;transform:none;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:3px}
-#sky i{display:block;width:min(24vw,136px);aspect-ratio:1;border-radius:50%;background:url(/assets/espace-ce2/menu.webp) var(--px) var(--py)/950% auto}
+#sky i{display:block;width:min(24vw,136px);aspect-ratio:1;border-radius:50%;background:url(https://bleja972-github-io.pages.dev/assets/espace-ce2/menu.webp) var(--px) var(--py)/950% auto}
 #sky span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.6em;width:100%;font:600 clamp(13px,3vw,18px)/1.13 Arial;color:#fff;border:1px solid #717984;border-radius:14px;background:#171c21;padding:4px 1px;overflow-wrap:anywhere}
 #sky button[data-s=eval]{grid-column:1/-1}
 #sky button[data-s=eval] i{display:none}
