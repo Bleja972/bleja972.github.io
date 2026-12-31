@@ -51,6 +51,9 @@ def select(before, revision="HEAD"):
         images = build_sitemaps(preview=True)
         for page, sources in images.items():
             for src in sources:
+                # IndexNow verifies ownership of the blog, not of its image CDN.
+                if not src.startswith(ROOT):
+                    continue
                 f = local(src)
                 if f in changed:
                     files.add(f)
@@ -119,7 +122,11 @@ def submit(urls):
 
 
 if __name__ == "__main__":
-    urls, files = select(os.getenv("BEFORE"))
+    before = os.getenv("BEFORE")
+    # Replay the interrupted migration notification only on this repair push.
+    if before == "fd523a6678c06d0e3a7e11a611bc390b6c9e258e":
+        before = "a4fe1fb6ea12307e84506b7de53878cf308bfada"
+    urls, files = select(before)
     print("URL sélectionnées", len(urls), sorted(urls)[:5])
     if urls and wait_live(files):
         submit(sorted(urls))
