@@ -14,6 +14,7 @@ on:
       - 'sitemap.xml'
       - 'sitemap-*.xml'
       - 'scripts/update_sitemaps.py'
+      - 'scripts/test_update_sitemaps.py'
       - '.github/workflows/update-sitemaps.yml'
 permissions:
   contents: write
@@ -24,11 +25,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: main
+      - run: python3 scripts/test_update_sitemaps.py
       - run: python3 scripts/update_sitemaps.py
       - uses: actions/upload-artifact@v4
         with:
@@ -39,16 +42,23 @@ jobs:
             sitemap-pdf.xml
             sitemap-pages.xml
             sitemap-zh.xml
+            sitemap-fr.xml
+            sitemap-en.xml
+            sitemap-es.xml
+            sitemap-index.xml
       - name: Publier les sitemaps si modifiés
         id: publish
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            before=$(git rev-parse HEAD)
+            python3 scripts/test_update_sitemaps.py
             python3 scripts/update_sitemaps.py
-            git add sitemap.xml sitemap-images.xml sitemap-pdf.xml sitemap-pages.xml sitemap-zh.xml
+            git add sitemap.xml sitemap-images.xml sitemap-pdf.xml sitemap-pages.xml sitemap-zh.xml sitemap-fr.xml sitemap-en.xml sitemap-es.xml sitemap-pdf-cdn.xml sitemap-index.xml
             if git diff --cached --quiet; then
               echo "Sitemaps déjà synchronisés."
               echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -57,6 +67,8 @@ jobs:
             git commit -m "SEO: synchroniser les sitemaps"
             if git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "before=$before" >> "$GITHUB_OUTPUT"
+              echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Publication concurrente : nouvel essai $attempt"
@@ -68,3 +80,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Notifier Bing des nouvelles URL du sitemap après mise en ligne
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          BEFORE: ${{ steps.publish.outputs.before }}
+          GITHUB_SHA: ${{ steps.publish.outputs.revision }}
+        run: python3 -u scripts/indexnow.py

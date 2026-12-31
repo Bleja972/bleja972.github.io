@@ -79,7 +79,7 @@ jobs:
             git commit -m "SEO: actualiser les liens internes entre jeux, générateurs et PDF (4 langues)"
             # Use real Git modification dates for all regenerated pages.
             python3 scripts/update_sitemaps.py
-            git add sitemap.xml sitemap-pages.xml sitemap-pdf.xml sitemap-images.xml sitemap-zh.xml
+            git add sitemap.xml sitemap-pages.xml sitemap-pdf.xml sitemap-images.xml sitemap-zh.xml sitemap-fr.xml sitemap-en.xml sitemap-es.xml sitemap-pdf-cdn.xml sitemap-index.xml
             if ! git diff --cached --quiet; then
               git commit -m "SEO: synchroniser les sitemaps après le maillage"
             fi
