@@ -1,0 +1,627 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fuegos en la bahía · 2.º de primaria</title>
+<style>
+@font-face{font-family:Plume;src:url(/assets/boucans-ce1/script.woff)}
+*{box-sizing:border-box}
+:root{--gold:#ffda8b;--cream:#fff5da;--ink:#150e0b;--rock:url(/assets/boucans-ce1/pierre.webp)}
+body{margin:0;background:#100b0b;color:var(--cream);font:500 clamp(15px,1.25vw,23px)/1.3 system-ui,Arial,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+main{width:100%;height:100dvh;min-height:480px;position:relative;isolation:isolate;overflow:hidden}
+#view,.veil,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#view{background:center 33%/cover no-repeat url(/assets/boucans-ce1/night.png);filter:saturate(.88) contrast(1.05);z-index:-5}
+.veil{background:linear-gradient(180deg,#100918ec 0%,#281429af 22%,#7537376e 36%,#fc9e413d 48%,#38150926 60%,#170b131a 74%,#0b0709cf),linear-gradient(90deg,transparent 45%,#15080375),radial-gradient(ellipse at 42% 52%,transparent 35%,#0f060661);z-index:-4}
+#night{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#070510ed,#1c101eaf 43%,#11091388 62%,#07050ce0);opacity:0;transition:opacity .6s;z-index:-3}
+canvas{z-index:-1}
+header{position:absolute;top:3.4%;left:3.3%;right:3.3%;display:flex;align-items:center;gap:.6em;z-index:5}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button{border:none;background:none;padding:0}
+header>* ,#actions button,dialog button{display:inline-flex;align-items:center;justify-content:center;gap:.52em;border:1px solid #e5bc7b91;background:linear-gradient(#281a17dd,#100b0be6);border-radius:1.75em;height:2.55em;padding:0 1.05em;box-shadow:0 5px 16px #0e050420;font-size:.92em;font-weight:600}
+header a{margin-right:auto}header .round{width:2.55em;padding:0}
+svg{width:1.26em;height:1.26em;stroke:var(--gold);stroke-width:1.72;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+button:hover,a:hover{filter:brightness(1.2)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#brand{position:absolute;top:16%;width:61%;text-align:center;transition:.42s;pointer-events:none;filter:drop-shadow(0 3px 4px #1c0906a6)}
+.kicker{font-size:clamp(11px,1vw,20px);color:var(--gold);font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;justify-content:center;align-items:center;gap:1em}
+.kicker:before,.kicker:after{content:'';height:1px;width:3.8em;background:linear-gradient(90deg,transparent,#ffda8b)}
+.kicker:after{transform:rotate(180deg)}
+h1{font:400 min(6.6vw,11vh)/1.5 Plume,Georgia,serif;margin:0;color:#ffdf91;background:linear-gradient(#fff9da 22%,#ffe8a6 44%,#ebb461 68%,#fff5b4 80%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#place{position:absolute;left:3.5%;bottom:4%;display:flex;align-items:center;gap:.8em;font-size:.86em;text-shadow:0 2px 6px black;transition:.3s}
+#place svg{width:2em;height:2em}
+#place strong{display:block;color:var(--gold);letter-spacing:.16em;font-size:.88em;text-transform:uppercase;margin-bottom:.2em}
+#panel{position:absolute;width:min(36vw,57vh);top:54%;right:4.2%;transform:translateY(-50%);padding:clamp(14px,2.7vh,34px) min(2vw,3.4vh);background:linear-gradient(140deg,#2c1b15f7,#0f0b0afa 74%);border:1px solid #e7af60;border-radius:22px;box-shadow:inset 0 0 0 5px #1e130f,inset 0 0 0 6px #b5844150,0 16px 54px #120803aa;transition:opacity .4s,transform .4s;container-type:inline-size}
+.row{display:flex;align-items:center;justify-content:space-between;font-size:4.1cqw;font-weight:650;color:var(--gold)}
+.row b{font-size:1.15em;color:var(--cream)}
+#stars{display:flex;justify-content:space-between;align-items:center;margin:2.5cqw 0 3cqw}
+#stars svg{width:8cqw;height:8cqw;stroke:#9b7850;stroke-width:1.2;fill:#33251e}
+#stars .won{fill:#ffd96f;stroke:#fff1b3;filter:drop-shadow(0 0 5px #fb9d32a8)}
+h2{font-size:5.25cqw;text-align:center;margin:0 0 1.6cqw;font-weight:550}
+#equation{display:flex;align-items:center;justify-content:space-between;font-size:13.6cqw;font-weight:700;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+#equation i{font-style:normal;color:var(--gold);font-size:.77em;font-weight:400}
+output{border:2px solid #f8c46b;background:#130b07;box-shadow:inset 0 0 15px #fdbe3525;border-radius:2.8cqw;color:#ffdc89;min-width:25cqw;text-align:center}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:3.5cqw}
+#pad button{position:relative;isolation:isolate;border-radius:3cqw;height:min(17cqw,8.5vh);color:#fff7d9;text-shadow:0 2px 3px #000,0 0 8px #000;font:700 9.3cqw/1 Arial;box-shadow:0 3px 4px #000;display:grid;place-items:center}
+#pad button:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#1f0f0022,#120b0466),var(--rock) center/100% 100%;z-index:-1}
+#pad button:nth-child(3n):before{transform:scaleX(-1)}
+#pad button:active{transform:translateY(3px);box-shadow:none}
+#pad svg{stroke:currentColor;width:9cqw;height:9cqw;filter:drop-shadow(0 2px 2px black)}
+#pad #ok{font-size:7.6cqw;color:#fff4c2;outline:1px solid #ffdb86;outline-offset:-1px}
+#ok:before{filter:sepia(.7) saturate(2) brightness(1.35)}
+#help{display:flex;align-items:center;justify-content:center;gap:.4em;margin:3.8cqw auto 0;color:#ffe1a3;font-size:4.2cqw}
+#hint{position:absolute;bottom:15%;left:5%;width:51%;border-radius:16px;background:#170e0af2;border:1px solid #d6a461;padding:1.1em 1.35em;text-align:center;font-size:1.18em;box-shadow:0 10px 24px #0006}
+#hint b{color:var(--gold)}#hint div{margin-top:.4em;font-size:1.28em}
+#celebrate{position:absolute;bottom:5%;width:100%;text-align:center;opacity:0;visibility:hidden;transform:translateY(20px);transition:.44s;pointer-events:none;text-shadow:0 2px 8px #000}
+#message{font:normal clamp(40px,6.6vh,94px)/1.38 Plume;color:var(--gold)}
+#sum{font-size:clamp(22px,3.5vh,48px);font-weight:bold;letter-spacing:.03em}
+#actions{margin-top:.9em;display:flex;gap:.8em;justify-content:center;pointer-events:auto}
+#actions button{font-size:clamp(15px,1.3vw,24px)}
+#actions button:first-child,dialog button{background:linear-gradient(#ffe5a0,#dda04c);color:#301708;box-shadow:0 3px 0 #7f491d;text-shadow:none}
+.show #night{opacity:1}.show #brand,.show #panel,.show #place{opacity:0;pointer-events:none}
+.show #panel{transform:translate(15%,-50%)}.show #celebrate{visibility:visible;opacity:1;transform:none}
+[hidden]{display:none!important}
+dialog{background:#21150f;color:var(--cream);padding:1.6em;border-radius:20px;border:1px solid var(--gold);width:min(92vw,540px);max-height:85dvh;font-size:17px}
+dialog::backdrop{background:#100906ad}dialog h3{margin:0;color:var(--gold);font-size:1.45em}dialog a{color:var(--gold);text-decoration:underline}details{margin:1em 0;font-size:.86em}summary{cursor:pointer}
+@media(min-aspect-ratio:19/10){#panel{right:9%;width:min(34vw,53vh)}#brand{top:12%}}
+@media(max-aspect-ratio:11/10){
+ main{min-height:620px}#panel{top:auto;bottom:2.4%;right:50%;width:min(90vw,48vh);transform:translateX(50%);padding:1.8vh 2.8vh}
+ .show #panel{transform:translate(50%,20%)}
+ #brand{width:100%;top:10%}h1{font-size:min(10.4vw,7.3vh)}
+ #place{display:none}header{top:2%}header>*{font-size:13px}#view{background-position:30% 45%}
+ #hint{bottom:auto;top:10%;left:4%;width:92%;font-size:1em;padding:.6em}
+ #hint div{margin-top:.18em}#pad button{height:min(15cqw,6.9vh)}
+ #panel #stars{margin:1cqw 0 2cqw}#help{margin-top:2.6cqw}
+ #view{background-size:auto 62%;background-position:28% top;background-color:#21130f}
+ .veil{background:linear-gradient(#100718dc,#55223855 29%,#1d0f0a15 39%,#170b08 62%,#150a06)}
+ .show #view{background-size:cover;background-position:38% center}
+ #actions{flex-wrap:wrap}
+}
+@media(max-height:500px) and (orientation:landscape){main{min-height:320px}header{top:1.4%}header>*{font-size:11px}#panel{top:54%;width:53vh;padding:1.9vh 3vh}#brand{top:17%}#pad button{height:7vh}#help{margin-top:2cqw}#hint{font-size:14px;bottom:16%}}
+@font-face{font-family:Cap;src:url(/assets/boucans-ce1/fine.woff);font-weight:300 700}
+body{font-family:Cap,Georgia,serif;font-weight:500}
+#view{filter:none;background-position:center 55%}
+.veil{background:linear-gradient(0deg,#08040352,transparent 15%),radial-gradient(ellipse at 30% 26%,#6a371522,transparent 42%)}
+#night{background:linear-gradient(transparent 65%,#0b070349)}
+header>* ,#actions button,dialog button{font:500 1.12em/1 Cap,Georgia,serif;height:2.22em}
+header .round{width:2.22em}
+#brand{top:12%;width:60%}
+.kicker{font:500 min(1.25vw,2.4vh)/1.2 Cap;letter-spacing:.31em}
+h1{font-size:min(8vw,13.2vh);line-height:1.04;padding:.21em 0 .11em;background-image:linear-gradient(#fff6c9 11%,#f0b765 45%,#fff5cf 54%,#edbb6a 85%);filter:drop-shadow(0 1px 12px #ec941a30)}
+h1 span{display:block;font-size:.81em;margin-top:-.04em}
+.orn{display:flex;align-items:center;justify-content:center;gap:.45em;font:normal min(2vw,3.8vh)/1 Georgia;color:#fcdc92}
+.orn i{width:4em;height:1px;background:linear-gradient(to right,transparent,#eca843)}
+.orn i:last-child{transform:rotate(180deg)}
+#place{font-size:1.07em}
+#place strong{font-weight:500}
+.row{font-size:5.2cqw;font-weight:500;line-height:1.12}
+.row b{font-weight:550}
+h2{font-weight:500;font-size:6.25cqw}
+#equation{font-family:Cap,serif;font-variant-numeric:lining-nums tabular-nums;font-weight:600;font-size:15.5cqw;line-height:1.1}
+#pad button{font-family:Cap,serif;font-size:11.5cqw;font-weight:600;font-variant-numeric:lining-nums;padding-bottom:.06em}
+#help{font-size:5cqw;font-weight:500}
+#hint{font-size:1.36em}dialog{font-size:20px}
+.correct h2,.correct output{color:#ffdc86;text-shadow:0 0 15px #fdba4b80}
+.correct #pad{opacity:.68}
+.show header{opacity:.18;transition:opacity .4s}
+.show header:hover,.show header:focus-within,.ended header{opacity:1}
+.show #celebrate{visibility:hidden;opacity:0}
+.show.ended #celebrate{visibility:visible;opacity:1}
+#celebrate{bottom:4%;background:radial-gradient(ellipse at center,#070402c9,transparent 70%)}
+#sum{font-weight:550;font-variant-numeric:lining-nums}
+#message{font-size:clamp(38px,7.8vh,84px)}
+#actions button{font-size:clamp(17px,1.56vw,27px)}
+@media(max-aspect-ratio:11/10){
+ #brand{width:100%;top:9%}h1{font-size:min(10.5vw,7.4vh);line-height:1.55;padding:0}
+ h1 span{display:inline;font-size:1em}h1 span:before{content:' '}
+ .kicker{font-size:clamp(11px,2.6vw,19px)}.orn{display:none}
+ header>*{font-size:16px}#hint{font-size:1.12em}
+ #view{background-size:auto 50%;background-position:30% top;background-color:#080503}
+ .veil{background:linear-gradient(transparent 40%,#080503 50%)}
+ .show .veil{background:none}.show #view{background-position:49% center}
+ #panel{width:min(87vw,46.6vh)}
+ #actions button{font-size:16px}
+}
+@media(min-aspect-ratio:11/10) and (max-height:520px){header>*{font-size:13px}#brand{top:15%}#panel{width:52vh}#hint{font-size:15px}}
+</style><link rel="canonical" href="https://bleja972.github.io/es/games/boucans-de-la-baie-ce1/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/boucans-de-la-baie-ce1/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/boucans-de-la-baie-ce1/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/boucans-de-la-baie-ce1/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/boucans-de-la-baie-ce1/"><meta name="description" content="Completa diez sumas para llegar a 100 y consigue diez estrellas. ¡Verás 50 fuegos artificiales en 10 segundos sobre el fuerte de San Luis!"><meta property="og:image" content="https://bleja972.github.io/assets/catalogue-v2/captures/boucans-ce1-es.webp"></head>
+<body><main id="stage">
+<div id="view"></div><div class="veil"></div><div id="night"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><a href="https://bleja972.github.io/es/"><svg viewBox="0 0 24 24"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Inicio</a>
+<button id="info" class="round" aria-label="Reglas y créditos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-4v.5"/></svg></button>
+<button id="audio" class="round" aria-label="Silenciar" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+<button id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Pantalla completa</span></button></header>
+<div id="brand"><div class="kicker">Fort-de-France</div><h1>Fuegos<span>en la bahía</span></h1><div class="orn"><i></i>✧<i></i></div></div>
+<div id="place"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Fort Saint-Louis</strong>Martinique</div></div>
+<section id="panel">
+<div class="row"><span>2.º · Completar hasta 100</span><b id="score">0 / 10</b></div>
+<div id="stars" aria-hidden="true"></div>
+<h2 aria-live="polite">¿Qué número falta?</h2>
+<div id="equation"><span id="num"></span><i>+</i><output id="input">?</output><i>=</i><span>100</span></div>
+<div id="pad"></div>
+<button id="help"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 20h6M10 23h4"/></svg>Una pista</button>
+</section>
+<aside id="hint" hidden role="status"></aside>
+<section id="celebrate" aria-live="polite"><div id="message"></div><div id="sum"></div><div id="actions"><button id="next">Siguiente suma</button><button id="replay" hidden>Ver de nuevo</button></div></section>
+<dialog id="rules"><h3>Fuegos en la bahía</h3><p>Encuentra el número que falta para llegar a 100. Pulsa las piedras o usa el teclado y confirma con <b>OK</b> o <b>Intro</b>.</p><p>Cada acierto te da una estrella. ¡Consigue las diez para iluminar el cielo de Fort-de-France!</p><p>Si te equivocas, no pierdes estrellas. Puedes pedir una pista.</p><details><summary>Foto y créditos</summary><p><a href="https://commons.wikimedia.org/wiki/File:Fort_Saint_Louis_Martinique_17.jpg" target="_blank" rel="noopener">Fort Saint Louis Martinique 17</a> · G. Mannaerts, Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. La imagen se adaptó con IA para recrear una escena nocturna. El fondo conserva la misma licencia.</p><p>Textura de piedra inspirada en las murallas y efectos de sonido creados para el juego. Fuentes Great Vibes y Cormorant Garamond, SIL OFL 1.1.</p></details><button id="close">Jugar</button></dialog>
+</main>
+<!-- Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<script src="/assets/boucans-ce1/sounds.js"></script><script>
+const $=id=>document.getElementById(id),stage=$('stage'),sky=$('sky'),pad=$('pad'),hint=$('hint')
+let deck=[],n=0,answer='',points=0,won=false,attempts=0,muted=false,reset=false,ctx,boom,buffer,session=0,timer,ready=false
+const rand=Math.random,cl=x=>Math.max(0,Math.min(1,x))
+function shuffle(a){for(let j=a.length-1;j>0;j--){let k=Math.floor(rand()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function deal(){
+ let u=shuffle([1,2,3,4,5,6,7,8,9]),d=shuffle([0,1,2,3,4,5,6,7,8,9])
+ u.push(u[Math.floor(rand()*8)])
+ let a=u.map((v,i)=>10*d[i]+v)
+ if(a[0]<10||a[0]>90)return deal()
+ if(a[8]%10===a[9]%10)return deal()
+ return a
+}
+function stars(){
+ $('score').textContent=points+' / 10'
+ $('stars').innerHTML=Array.from({length:10},(_,i)=>'<svg class="'+(i<points?'won':'')+'" viewBox="0 0 24 24"><path d="m12 2 3.02 6.32 6.98 1-5.06 4.9 1.2 6.94L12 17.9l-6.14 3.26 1.2-6.94L2 9.32l6.98-1Z"/></svg>').join('')
+}
+function ask(){
+ session++;clearTimeout(timer);stage.classList.remove("correct");$("panel").querySelector("h2").textContent="¿Qué número falta?";won=ready=reset=false;attempts=0;answer='';n=deck[points]
+ $('num').textContent=n;$('input').textContent='?';hint.hidden=true;stars()
+ stage.classList.remove('show','ended');stopMix();$('panel').inert=false;$('brand').style.visibility='';$('next').hidden=true;$('replay').hidden=true
+ clearSky()
+}
+function again(){do{deck=deal()}while(deck[0]%10===n%10);points=0;ask()}
+function guide(wrong){
+ let first=10-n%10,second=100-n-first
+ hint.hidden=false;$('brand').style.visibility=matchMedia('(max-aspect-ratio:11/10)').matches?'hidden':''
+ let s=second?'Llega primero a <b>'+(n+first)+'</b> y después a <b>100</b>.':'Cuenta de uno en uno hasta llegar a 100.'
+ if(wrong&&attempts>=2)s='<b>Solución</b><div>'+n+' + '+(100-n)+' = 100</div>Ahora escribe '+(100-n)+'.'
+ else s=(wrong?'Inténtalo de nuevo. ':'')+s+'<div>'+n+' + '+(second?first+' + '+second:'?')+' = 100</div>'
+ hint.innerHTML=s
+}
+function hit(k){
+ if(won||$('rules').open)return
+ if(k==='OK'&&answer&&reset){guide(true);return}
+ if(k==='OK'){
+  if(!answer){$('brand').style.visibility=matchMedia('(max-aspect-ratio:11/10)').matches?'hidden':'';hint.hidden=false;hint.textContent='Escribe el número que falta.';return}
+  if(+answer+n!==100){attempts++;reset=true;guide(true);$('input').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:140,iterations:2});return}
+  points++;stars();won=true;$('panel').inert=true;hint.hidden=true;$('brand').style.visibility='';unlock()
+  if(points===10){show();return}
+  stage.classList.add('correct')
+  $('panel').querySelector('h2').textContent='¡Muy bien!'
+  $('stars').children[points-1].animate([{transform:'scale(.6)'},{transform:'scale(1.42)'},{transform:'scale(1)'}],{duration:540})
+  timer=setTimeout(ask,1050);return
+ }
+ if(k==='del'){answer=answer.slice(0,-1);reset=false}
+ else if(/^\d$/.test(k)){
+  if(reset){answer='';reset=false}
+  if(answer.length<2)answer=(answer+k).replace(/^0(?=\d)/,'')
+ }
+ $('input').textContent=answer||'?'
+}
+for(let k of ['1','2','3','4','5','6','7','8','9','del','0','OK']){
+ let b=document.createElement('button')
+ b.innerHTML=k==='del'?'<svg viewBox="0 0 24 24"><path d="M9 5H22V19H9L2 12Z M12 9L18 15M18 9L12 15"/></svg>':k
+ if(k==='del')b.ariaLabel='Borrar'
+ 
+ if(k==='OK'){b.id='ok';b.ariaLabel='Comprobar'}
+ b.onclick=()=>hit(k);pad.append(b)
+}
+$('help').onclick=()=>{if(hint.hidden)guide(false);else{hint.hidden=true;$('brand').style.visibility=''}}
+$('next').onclick=()=>{if(ready)points===10?again():ask()}
+$('replay').onclick=()=>{if(ready)show()}
+$('info').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').close()
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').querySelector('span').textContent='Pulsa F11'}}
+document.onfullscreenchange=()=>$('full').querySelector('span').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||$('rules').open||e.repeat)return
+ if(e.key==='Enter'&&document.activeElement.matches('header button,header a,#help,#replay'))return
+ if(e.key==='Enter'||/^\d$/.test(e.key)||['Delete','Backspace'].includes(e.key)){
+ e.preventDefault();if(won){if(ready&&e.key==='Enter')$('next').click();return}
+ if(e.key!=='Enter'&&document.activeElement!==document.body)document.activeElement.blur();hit(e.key==='Enter'?'OK':e.key.length>1?'del':e.key)
+ }
+})
+
+let clips={},loading,playing=[]
+function unlock(){
+ try{
+ if(!ctx){
+ ctx=new AudioContext()
+ const limit=ctx.createDynamicsCompressor()
+ limit.threshold.value=-16;limit.knee.value=8;limit.ratio.value=5;limit.attack.value=.004;limit.release.value=.28
+ boom=ctx.createGain();boom.connect(limit);limit.connect(ctx.destination);boom.gain.value=muted?0:.62
+ loading=Promise.all(Object.entries(samples).map(async([k,v])=>{try{clips[k]=await ctx.decodeAudioData(Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer)}catch{}}))
+ }
+ ctx.resume()
+ }catch{}
+}
+$('audio').onclick=()=>{muted=!muted;unlock();if(boom)boom.gain.setTargetAtTime(muted?0:.62,ctx.currentTime,.015);$('audio').setAttribute('aria-pressed',String(!muted));$('audio').ariaLabel=muted?'Activar el sonido':'Silenciar';$('waves').setAttribute('d',muted?'M16 9l6 6M22 9l-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14')}
+function stopMix(){for(let s of playing)try{s.stop()}catch{}playing=[]}
+async function scoreSound(id){
+ stopMix()
+ if(!ctx)return
+ await loading
+ if(session!==id)return
+ const zero=ctx.currentTime-(performance.now()-epoch)/1000
+ function cue(name,t,vol,rate,x,start=0,echo=false){
+  if(!clips[name])return
+  const s=ctx.createBufferSource(),g=ctx.createGain(),pan=ctx.createStereoPanner()
+  s.buffer=clips[name];s.playbackRate.value=rate;pan.pan.value=(x-.5)*1.5
+  g.gain.value=vol;s.connect(g);g.connect(pan)
+  if(echo){
+   const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1050;pan.connect(f);f.connect(boom)
+  }else pan.connect(boom)
+  s.start(Math.max(ctx.currentTime,zero+t),start);playing.push(s)
+ }
+ for(const [i,a] of launches.entries()){
+  const big=a.style==='willow'||a.style==='palm',burst=a.style==='crackle',fan=a.style==='fan'
+  let t=a.at+.095+.15*Math.abs(.5-a.x),r=big?.82+rand()*.16:1+rand()*.22
+  if(i%2===0||i===49)cue('launch',a.at-a.delay,.26,.88+rand()*.32,a.base,.065)
+  let vol=a.at>=7.9?.48:fan?.26:.53
+  let voice=big||burst||i%3===0?'deep':'boom',offset=voice==='deep'?.69:0
+  cue(voice,t,vol,r,a.x,offset)
+  cue(voice,t+.29+rand()*.15,vol*.23,r*.91,1-a.x,offset,true)
+  if(burst||(big&&i%2===0)||(a.style==='peony'&&i%3===0))cue('crackle',t+(burst?.48:.12),burst?.29:big?.22:.14,.85+rand()*.36,a.x,.12)
+ }
+}
+
+const g=sky.getContext('2d'),tau=2*Math.PI
+let W,H,U,launches=[],epoch=0,endAt=0
+const palette=['#ffc352','#fc4061','#44ceff','#b573ff','#ff8636','#4fffc6','#ff72bd','#ffe0a2']
+const sprites={}
+function halo(col){
+ if(sprites[col])return sprites[col]
+ let a=document.createElement('canvas');a.width=a.height=96
+ let b=a.getContext('2d'),m=b.createRadialGradient(48,48,0,48,48,48)
+ for(let [r,alpha] of [[0,'ff'],[.065,'de'],[.18,'75'],[.43,'2a'],[1,'00']])m.addColorStop(r,col+alpha)
+ b.fillStyle=m;b.fillRect(0,0,96,96);return sprites[col]=a
+}
+function light(x,y,r,col,a){
+ if(a<=0||r<.1)return
+ g.globalAlpha=cl(a);g.drawImage(halo(col),x-r,y-r,2*r,2*r)
+}
+function resize(){
+ let d=Math.min(Math.max(1,devicePixelRatio),3840/sky.clientWidth,3840/sky.clientHeight)
+ W=sky.width=Math.round(sky.clientWidth*d);H=sky.height=Math.round(sky.clientHeight*d);U=Math.min(H,W*1.12)
+ clearSky()
+}
+const starsInSky=Array.from({length:135},()=>[rand(),rand()*.41,rand(),rand()])
+function clearSky(){
+ g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter'
+ for(let [x,y,a,z] of starsInSky){
+  g.globalAlpha=(.16+a*.7)*(1-y*2);g.fillStyle='#ffedcd';let r=.6+z*U/850;g.fillRect(x*W,y*H,r,r)
+  if(z>.9)light(x*W,y*H,6*r,'#ffb366',.32)
+ }
+ g.globalAlpha=1
+}
+window.addEventListener('resize',resize)
+resize()
+const gold='#ffb344',silver='#c2eaff',ruby='#ff2448',jade='#16e6a3',iris='#bb62ff',blue='#389aff',amber='#ff772e'
+function shell(at,x,y,radius,style,color,second,base=x){
+ const pts=[],N=({willow:138,palm:72,ring:86,peony:104,fan:35,crackle:72})[style],theta=rand()*tau
+ for(let i=0;i<N;i++){
+  const phi=i*2.39996323+theta,z=1-2*(i+.5)/N
+  let v=Math.sqrt(1-z*z)*(.84+rand()*.21),dx=Math.cos(phi)*v,dy=Math.sin(phi)*v,col=color,life=1.38+rand()*.8
+  if(style==='palm'){
+   let a=tau*(i%9)/9+theta+rand()*.075
+   v=.7+rand()*.34;dx=Math.cos(a)*v;dy=Math.sin(a)*v*.72-.29;life+=.42
+  }else if(style==='ring'){
+   let a=i<52?i*tau/52:(i-52)*tau/34,v=(i<52?1:.56)+rand()*.03
+   dx=Math.cos(a)*v;dy=Math.sin(a)*v*(i<52?.76:.96)+dx*.28;col=i<52?color:second
+  }else if(style==='fan'){
+   let a=(i%7-3)*.33+rand()*.07
+   v=rand()*.4+.65;dx=Math.sin(a)*v;dy=-Math.cos(a)*v
+   life*=.78;col=i%2?color:second
+  }else if(style==='willow'){dy=dy*.9-.16;life+=.75}
+  else if(i%4===0){dx*=.48;dy*=.48;col=second}
+  pts.push({dx,dy,z,col,life,size:.65+rand()*1.08,seed:rand()*999})
+ }
+ return {at,x,y,radius,style,color,second,base,pts,delay:style==='fan'?.48:.93+rand()*.32}
+}
+function show(){
+ if(points!==10)return
+ const id=++session
+ ready=false;stage.classList.remove('ended');stage.classList.add('show');$('next').hidden=true;$('replay').hidden=true
+ $('sum').textContent='10 de 10 estrellas'
+ $('message').textContent='¡Lo lograste! ¡Que empiece el espectáculo!'
+ $('next').textContent='Volver a jugar'
+ launches=[]
+ const fire=(time,x,y,r,kind,c,c2,base=x,flight=.68)=>{
+  let a=shell(time,x,y,r,kind,c,c2,base)
+  a.delay=flight
+  launches.push(a)
+ }
+ // Ouverture : trois pivoines et deux paires d’anneaux.
+ fire(.78,.5,.28,.218,'peony',ruby,gold,.52,.76)
+ for(let i=0;i<2;i++){
+  fire(1.09+i*.19,i?.73:.27,.33,.17,'peony',i?blue:jade,silver,.45+i*.1)
+  fire(1.54+i*.12,i?.84:.16,.29,.135,'ring',iris,gold)
+  fire(1.84+i*.12,i?.63:.37,.21,.146,'ring',blue,silver)
+ }
+ // Éventail ascendant de sept gerbes.
+ for(let i=0;i<7;i++)fire(2.16+i*.106,.11+i*.13,.5-.055*Math.sin(i*Math.PI/6),.155,'fan',gold,i%2?ruby:silver,.5+(i-3)*.07,.42)
+ // Deux salves de palmiers puis d’étoiles crépitantes.
+ for(let i=0;i<5;i++){
+  let x=[.15,.85,.32,.68,.5][i]
+  fire(3.08+i*.18,x,.32-(i===4?.09:0),i===4?.22:.15,'palm',i%2?amber:gold,gold)
+  fire(4.05+i*.156,1-x,.26+.1*(i%2),.15,'crackle',[ruby,jade,blue,iris,silver][i],gold)
+ }
+ // Dix tirs croisés.
+ for(let i=0;i<10;i++){
+  let x=.14+(i%5)*.177
+  fire(4.93+i*.174,i<5?x:1-x,i<5?.19+.08*(i%2):.38,.128+.026*(i%3),i<5?'peony':'ring',[blue,ruby,iris,jade,amber][i%5],silver,i<5?.34:.66,.64)
+ }
+ // Deux ailes de lumière et une couronne finale.
+ for(let i=0;i<7;i++)fire(6.78+i*.145,[.11,.89,.24,.76,.37,.63,.5][i],.46,.17,'fan',i%2?blue:ruby,gold,undefined,.47)
+ for(let i=0;i<7;i++){
+  let x=[.105,.895,.25,.75,.39,.61,.5][i]
+  fire(7.92+i*.235,x,.39-i*.026,i===6?.235:.146+i*.009,'willow',i%2?'#ffcd72':gold,gold,x,.73)
+ }
+ fire(9.59,.5,.28,.165,'crackle',silver,gold,.47,.52)
+ fire(9.92,.5,.29,.22,'peony',gold,silver,.52,.65)
+ epoch=performance.now();endAt=13
+ scoreSound(id)
+ function run(now){
+  if(session!==id)return
+  let t=(now-epoch)/1000
+  paint(t)
+  if(!ready&&t>12.2){ready=true;stage.classList.add('ended');$('next').hidden=false;$('replay').hidden=false}
+  if(t<endAt)requestAnimationFrame(run)
+ }
+ requestAnimationFrame(run)
+}
+function paint(t){
+ clearSky()
+ const scale=U/850,portrait=W<H,gravity=U*(portrait?.047:.064)
+ for(const a of launches){
+  let age=t-a.at
+  if(age< -a.delay||age>3.64)continue
+  let X=a.x*W,Y=a.y*H,R=a.radius*U*(portrait?1.05:1),sea=H*(.943-.085*a.x)
+  if(age<.21){
+   const u=cl(1+age/a.delay)
+   for(let j=48;j>=0;j--){
+    let f=u-j*.005
+    if(f<0)continue
+    let x=a.base*W+(X-a.base*W)*f+Math.sin(f*12)*scale+(rand()-.5)*j*scale*.195
+    let y=Y+(sea-Y)*(1-f)*(1-.55*f)
+    light(x,y,(j===0?18:4)*scale,gold,(1-j/49)*cl(-age*10+1-j*.012))
+    g.globalAlpha=(1-j/49)*cl(1-age*5);g.fillStyle='#ffeca5';g.fillRect(x,y,scale*1.65,scale*3)
+   }
+  }
+  if(age<0)continue
+  const bloom=Math.exp(-age*6.8),strength=cl(age*10)*Math.exp(-age*1.4)
+  light(X,Y,R*1.9,a.color,.31*Math.exp(-age*1.28))
+  light(X,Y,R*.75,'#ffd9a1',bloom*.8)
+  light(X,Y,R*.29,'#fff6dc',bloom)
+  light(X,H*.72,W*.29,a.color,bloom*.24)
+  for(let j=0;j<68;j++){
+   let f=j/68,x=X+(rand()-.5)*R*(.36+f*.79),y=sea+f*(H-sea)
+   g.globalAlpha=strength*(.1+rand()*.5)*(1-f);g.fillStyle=j%4?a.color:'#fff4ae'
+   let len=R*(.02+rand()*.22);g.fillRect(x-len*.5,y,len,scale*(.45+rand()*1.6))
+  }
+  let long=a.style==='willow'||a.style==='palm',crack=a.style==='crackle'
+  let tail=long?.68:a.style==='fan'?.38:a.style==='peony'?.17:.09,drag=long?1.95:2.7
+  let fall=gravity*(long?1.03:.78),wind=U*.013
+  const seg=long?7:3,steps=[]
+  for(let k=0;k<=seg;k++){
+   let h=Math.max(0,age-tail*k/seg)
+   steps.push([R*(1-Math.exp(-h*drag)),X+wind*h*h,Y+fall*h*h])
+  }
+  for(const p of a.pts){
+   if(age>p.life)continue
+   let fade=cl((p.life-age)*1.6),flicker=.8+.2*Math.cos(age*35+p.seed)
+   let dx=p.dx*(1+p.z*.08),dy=p.dy*(1+p.z*.08)
+   let x=steps[0][1]+dx*steps[0][0],y=steps[0][2]+dy*steps[0][0]
+   if(y>sea||x<0||x>W)continue
+   let size=scale*p.size*(1+p.z*.15),alpha=fade*flicker
+   let col=p.col
+   g.beginPath();g.moveTo(x,y)
+   for(let k=1;k<=seg;k++){
+    let [r,bx,by]=steps[k],tx=bx+dx*r,ty=by+dy*r
+    g.lineTo(tx,ty)
+    if(long||p.seed%3<1){
+     g.globalAlpha=rand()*fade*(1-k/(seg+1))
+     g.fillStyle=k>3?'#ffbb5a':'#fff8cd'
+     g.fillRect(tx+scale*(rand()-.5)*6,ty+scale*rand()*7,size,size*1.4)
+    }
+   }
+   g.globalAlpha=fade*(long?.62:.5)*cl(2.1-age);g.lineWidth=size*.95;g.strokeStyle=col;g.stroke()
+   light(x,y,size*7,col,alpha)
+   g.globalAlpha=alpha;g.fillStyle='#fffbe6';g.fillRect(x-size*.68,y-size*.68,size*1.36,size*1.36)
+   if(crack&&age>.64&&p.seed%3<1){
+    let h=age-.64-p.seed%.55
+    if(h>0&&h<.67){
+     light(x,y,scale*16,'#ffe7b4',Math.exp(-h*10))
+     for(let j=0;j<10;j++){
+      let m=j*tau/10+p.seed,r=U*.041*(1-Math.exp(-4*h))
+      g.globalAlpha=cl(1-h*1.5)*rand();g.fillStyle='#ffe0a2';g.fillRect(x+r*Math.sin(m),y+r*Math.cos(m),size*1.5,size*1.5)
+     }
+    }
+   }
+  }
+ }
+ g.globalAlpha=1
+}
+
+again()
+</script><script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></body></html>
