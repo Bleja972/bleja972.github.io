@@ -1,0 +1,770 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Les pesées du marché · 6e</title><meta name="description" content="Pèse des fruits, utilise la tare et convertis des masses du milligramme à la tonne. 9 défis et 78 exercices, dont 10 problèmes à étapes."><link rel="canonical" href="https://bleja972.github.io/jeux/pesees-du-marche-6e/"><meta property="og:image" content="https://bleja972-github-io.pages.dev/assets/catalogue-v2/captures/pesees-cm2-fr.webp"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/pesees-du-marche-6e/"><style>
+*{box-sizing:border-box}body{margin:0;background:#201206 url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/0.webp) center/cover fixed;color:#fff4d2;font:clamp(17px,1.55vw,23px)/1.35 system-ui}main{min-height:100dvh;background:linear-gradient(90deg,transparent 35%,#170b03ac 62%,#120702ea);display:grid;align-items:center;padding:3vw}section{margin-left:auto;width:min(50%,740px);text-align:center}h1,h2{font:italic 3em/1 Georgia;color:#ffdf92;margin:.25em 0;text-shadow:0 3px 6px #160900}h2{font-size:1.75em}p{margin:.65em 0}small{letter-spacing:.14em;font-size:.68em;font-weight:700;color:#ffdc91}button{cursor:pointer;border:1px solid #c8893d;border-radius:8px;padding:.65em .8em;margin:5px;color:#391b05;font:bold .94em system-ui;background:linear-gradient(#ffebae88,#ac611924),url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/1.webp) center/cover,#eeb363;box-shadow:inset 0 2px #ffe2a1,0 4px #854514,0 5px 10px #1006}button:hover,button:focus{filter:brightness(1.15);outline:2px solid #fff4bb}header{display:flex;justify-content:space-between;align-items:center}#page{width:min(100%,1080px);margin:auto;background:#251005ed;border:2px solid #c68843;border-radius:20px;padding:1em;text-align:center;box-shadow:0 18px 48px #160900aa}article{display:flex;align-items:center;gap:1em;justify-content:center}aside{width:53%}.photo{width:40%;aspect-ratio:1;background:url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/2.webp) 0 0/200% 200%;border-radius:16px;border:2px solid #e1b870}svg{display:block;width:100%;max-height:37vh;margin:auto}output{display:block;font: bold 1.7em monospace;background:#d4dfb6;color:#232e1a;border:8px ridge #a09f92;border-radius:8px;padding:.35em;margin:.4em}#msg{min-height:2.8em;color:#ffdf92;font-weight:600}.w{background:linear-gradient(90deg,#946020,#ffdf79,#d59633,#fff3a7,#b17422);border-radius:18px 18px 6px 6px}#arm{transition:transform .65s ease}.needle{transform-box:fill-box;transform-origin:50% 100%;animation:swing 1.1s ease-out}@keyframes swing{from{transform:rotate(-125deg)}}@media(max-width:730px){main{background:#16090075}section{width:100%;margin-top:30vh;background:#190a03cc;padding:1em;border-radius:14px}article{flex-direction:column}aside{width:100%}.photo{width:min(55vw,25vh)}h1{font-size:2.1em}button{font-size:16px}#page{padding:.5em}}
+.photo{position:relative}.photo svg{position:absolute;width:52%;height:52%;max-height:none;left:19.8%;top:31.5%}.photo span{position:absolute;top:72.4%;left:50%;transform:translate(-50%,-50%);font:bold clamp(14px,2vw,28px) monospace;color:#161714}main:has(#page){padding:1vw}
+#page{width:min(100%,1400px);background:linear-gradient(125deg,#201307f7,#0f0905f5);padding:.7em}
+.photo.instrument{width:63%;flex:none;overflow:hidden;container-type:inline-size;background-size:100% 100%;background-position:center!important}
+.photo.red{width:min(53%,62vh);cursor:zoom-in}
+.photo.red.zoom{cursor:zoom-out}
+.red svg.face{position:absolute;max-height:none;transition:scale .35s}
+.red.zoom svg.face{scale:1.55}
+.item{display:inline-grid;place-items:center;vertical-align:bottom;aspect-ratio:1;background:url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/3.webp) 0 0/200% 200%;filter:drop-shadow(0 3px 2px #2008);font-style:normal;position:relative}
+.item b{position:absolute;top:56%;font:bold 1em Georgia;color:#351700;text-shadow:0 1px 1px #ffedac}
+.f1{background-position:100% 0}.f2{background-position:0 100%}
+button.mass{background:none;border:none;box-shadow:none;padding:0;width:42%;max-width:145px;margin:2px}
+.mass i{width:min(100%,13vh)}
+.mass:hover{transform:translateY(-3px)}
+.pan{position:absolute;display:flex;justify-content:center;align-items:end;transition:transform .55s;transform:translateX(-50%);width:39%}
+.pan i{flex:none}
+.pan .item b{font-size:1.75cqw}
+.pan .item{cursor:pointer}
+.pan.left i{cursor:default}
+#msg{min-height:1.45em;margin-top:.4em}
+@media(max-width:730px){.photo.instrument{width:100%}.photo.red{width:min(100%,48vh)}button.mass{width:23%;margin:0}.mass b{font-size:3vw}article{gap:.4em}h2{font-size:1.3em}}
+.red{background-image:url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/4.webp)}
+.red.zoom{background-size:158% 158%!important;background-position:48% 63%!important}
+.red svg.face{left:21.5%;top:27%;width:55%;height:55%}
+.red.zoom svg.face{scale:1.58;translate:1% -9%}
+.needle{filter:drop-shadow(2px 3px 2px #4117)}
+.photo.rob{aspect-ratio:1672/941;background:#23160c}
+.rob canvas{position:absolute;inset:0;width:100%;height:100%}
+.pan{bottom:56%;transition:none}
+.left{left:23%}.right{left:77%}
+.mass i{font-size:min(1.7vh,1.4vw)}
+
+.item.silver,.f5,.f6,.f7{background-image:url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/5.webp)}
+.f5{background-position:100% 0;clip-path:inset(0 0 8% 0)}.f6{background-position:0 100%}.f7{background-position:100% 100%}
+button.mass{width:24%;margin:0;vertical-align:bottom}
+.mass i{width:min(100%,11vh);font-size:min(1.7vh,1.15vw)}
+.mass i.silver{width:min(91%,9vh)}
+.pan .item b{font-size:1.55cqw}
+.pan .item.silver b{font-size:1.45cqw;color:#111;text-shadow:0 1px white}
+#work p{margin:.45em 0}
+#work .pair{display:flex;justify-content:space-around}
+.pair div{width:45%}
+@media(max-width:730px){.mass i{font-size:2.6vw}button.mass{width:19%}.photo.rob{width:100%}}
+ 
+.f9,.f10,.f11,.f12{background-image:url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/6.webp)}
+.f10{background-position:100% 0}.f11,.f3{background-position:0 100%}.f12,.f3{background-position:100% 100%}
+.pan .silver{transform:translateY(7%)}
+.pan .item b{font-size:1.75cqw}
+.pan .item.silver b{font-size:1.65cqw}
+.mass i{font-size:min(1.95vh,1.35vw)}
+@media(max-width:730px){.mass i{font-size:2.7vw}.red+aside .item{max-width:12vh}}
+#page:has(.rob) #next{min-height:3.5em}button,section>a,button.mass{
+ display:inline-block;text-decoration:none;color:#280e03!important;font-weight:750;text-shadow:0 1px 1px #ffedc5;
+ border:1px solid #ffc688;border-radius:1.6em;
+ background:linear-gradient(180deg,#fff3ca85,#d67e3540 12%,#ffc58666 50%,#e9975366 78%,#923b12aa),linear-gradient(105deg,#7f2408aa,#ffd69b44 25%,#ab471355 55%,#fff5b877 75%,#a54411aa),url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/7.webp) 5% 44%/285% 1640%;
+ box-shadow:inset 0 2px 2px #fff3cc,inset 0 -4px 5px #722901,inset 0 0 0 3px #8a4218,0 3px 0 #692a0d,0 6px 9px #080200ad;
+ transition:filter .15s,transform .15s
+}
+button:active{transform:translateY(3px)}
+section>a{padding:.5em 1em;margin:.5em}
+button.mass{border-radius:1em;width:22%;margin:1%;padding:.17em;background-position:center,center,5% 44%}
+button.mass .item{filter:drop-shadow(1px 3px 3px #351402)}
+.mass .item b{font-size:1.08em}
+.case{width:53%;padding:1em;text-align:left;font-size:1.15em}
+.case .item{width:min(35%,19vh);display:block;margin:auto}
+#entry{display:inline-block;color:#ffdb97;border-bottom:2px solid #d88546;min-width:5ch;text-align:center;font-size:1.5em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;margin:auto;width:min(100%,47vh)}
+button.key{background:none;box-shadow:none;border:0;margin:0;padding:0;width:100%;border-radius:10%}
+.key .item{width:min(100%,12vh);filter:sepia(.25) hue-rotate(-14deg) saturate(1.45) drop-shadow(0 3px 2px black)}
+.key b{font:bold min(3.8vh,5vw) Arial;top:44%;color:#200900}
+.keys button:not(.key){font-size:.8em;padding:.6em}
+@media(max-width:730px){button.mass{width:18%}.case{width:100%;padding:0;font-size:1em}.case .item{float:left;width:20%;margin-right:1em}.keys{width:min(90%,40vh)}.key .item{width:min(100%,10vh)}.mass .item b{font-size:2.4vw}}
+ 
+.trip{position:relative;overflow:hidden;border:2px solid #d5ab64;border-radius:16px;aspect-ratio:2;background:linear-gradient(transparent 78%,#58463a 79%,#39291e 100%),url(https://bleja972-github-io.pages.dev/assets/pesees-ce1/8.webp) center top/100% 120%}
+.trip:before{content:'';position:absolute;inset:94% 0 4%;background:repeating-linear-gradient(90deg,#ffefbd88 0 12%,transparent 12% 20%)}
+.van{position:absolute;width:69%;left:15%;bottom:12%;animation:arrive 1.4s ease-out both}
+.van img{width:100%;display:block;filter:drop-shadow(0 5px 3px #160903aa);animation:idle 1s ease-in-out infinite alternate}
+.go .van{animation:leave 1.45s ease-in forwards}
+@keyframes arrive{from{transform:translateX(-128%)}to{transform:none}}
+@keyframes idle{to{transform:translateY(-1.5px)}}
+@keyframes leave{to{transform:translateX(135%)}}
+.ticket,.memo{text-align:center}.ticket{margin:.5em 0;color:#ffdc91}.ticket div{font-weight:bold;font-size:1.16em}.memo{font-size:.77em}
+@media(prefers-reduced-motion:reduce){.van,.van img,.go .van{animation:none}}
+
+.photo.etals{width:50%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.etals figure{margin:0;overflow:hidden;border:1px solid #deb471;border-radius:12px;background:linear-gradient(#61361b,#321a0b);box-shadow:0 4px 12px #1006}
+.etals figure:last-child:nth-child(odd){grid-column:span 2;width:49%;justify-self:center}
+.stand{aspect-ratio:1.55;background:url(https://bleja972-github-io.pages.dev/assets/pesees-ce2/etals.webp) 1.6% 1.6%/204% 204% no-repeat}
+.stand1{background-position:98.4% 1.6%}.stand2{background-position:1.6% 98.4%}.stand3{background-position:98.4% 98.4%}
+.etals figcaption{font-size:clamp(13px,1.35vw,21px);font-weight:600;padding:.33em 0;color:#ffebbe}
+@media(max-width:730px){.photo.etals{width:min(100%,480px)}.etals figcaption{font-size:clamp(11px,3.55vw,16px)}}
+.workshop{width:min(100%,1080px);margin:auto}.challenge,.read{font-weight:bold;font-size:1.35em;color:#ffdf91}.tip{font-size:.87em;margin:5px auto 12px}
+.brass{background:url(https://bleja972-github-io.pages.dev/assets/pesees-cm1/brass.webp) center/100% 100%;padding:1% 2%;border:3px ridge #e0a84c;border-radius:16px;box-shadow:0 6px 12px #0009,inset 0 0 12px #583005;color:#2e1803;font-weight:bold}
+.engrave{font:700 .73em Georgia;letter-spacing:1px;text-shadow:0 1px #fff9;margin:6px auto 10px}
+.rail{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid #502900}
+.rail label{min-width:0;border:1px solid #522e09}.rail span{display:block;font-size:clamp(10px,2vw,24px);padding:7px 0}
+.rail input,.read input{box-sizing:border-box;font:bold clamp(20px,3vw,39px) Arial;text-align:center;color:#241000;background:#fff2;border:0;border-top:2px solid #502900;width:100%;height:clamp(42px,8vh,78px);border-radius:0;outline:none;caret-color:transparent}
+.rail .source span,.legend span:first-child{background:#622807;color:white}.rail .dest span,.legend span:last-child{background:#fff0bf;color:#361900}
+.legend{display:flex;justify-content:center;gap:12px;margin:9px auto 3px}.legend span{font-size:.75em;padding:3px 8px;border-radius:4px}
+.read{margin:12px auto}.read input{background:#fff4d3;width:6em;font-size:1em;height:1.55em;border-radius:6px}
+.workshop .picked{box-shadow:inset 0 0 0 3px #8c3000;background:#fff9dd}
+.workshop .pad button{background:url(https://bleja972-github-io.pages.dev/assets/pesees-cm1/brass.webp) center/cover;min-width:2.4em;font-size:1.08em;padding:.35em}
+@media(max-width:730px){.brass{padding:1%}.rail span{font-size:clamp(9px,2.4vw,16px);min-height:2.8em;display:grid;place-items:center;padding:0}.workshop .pad{display:grid;grid-template-columns:repeat(6,1fr)}.workshop button{margin:3px;padding:.5em;font-size:14px}.workshop .pad button{min-width:0}.engrave{font-size:10px}}
+.reference{width:88%;aspect-ratio:1;margin:auto;background:url(https://bleja972-github-io.pages.dev/assets/pesees-cm1/refs.webp) 2% 2%/205% 205%;border-radius:16px;border:2px solid #d59d50}.r1{background-position:98% 2%}.r2{background-position:2% 98%}.r3{background-position:98% 98%}dialog{width:min(96vw,1030px);background:#241408;color:#ffefc7;border:2px solid #d6a759;border-radius:16px;text-align:center;padding:clamp(6px,2vw,22px);font-size:clamp(16px,1.6vw,23px)}
+dialog::backdrop{background:#140800ab}dialog h3{margin:0 0 .4em}dialog p{margin:.5em 0}
+dialog select{font:inherit;background:#ffe4a3;border-radius:6px;padding:.2em;color:#331b08}
+.sheetBtn{font-size:.8em;margin-top:12px}
+.rail .point{position:relative}.point:after{content:',';position:absolute;bottom:0;right:-.14em;font:bold clamp(25px,4vw,48px) Arial;color:#8f2503;text-shadow:0 1px 2px white;pointer-events:none;z-index:2}
+#reading{font-size:1.28em;color:#ffdf91;overflow-wrap:anywhere}
+
+.case.notebook{padding:.35em;font-size:1em}.notebook p{margin:.5em 0}.notebook .item{width:min(20%,12vh)}
+.paper{clear:both;text-align:center}.paper small{color:#ffdfab}
+.paper .calcRow{display:flex;align-items:center;gap:.45em;width:100%;margin:9px 0;background:#fff3d6;padding:.55em;font-size:.95em;min-height:3em}
+.calcRow span{font-size:.77em;white-space:nowrap}.calcRow strong{flex:1;overflow-wrap:anywhere}.calcRow em{font-style:normal;overflow-wrap:anywhere;max-width:42%}
+.paper button.chosen{box-shadow:inset 0 0 0 3px #a24c12,0 0 0 2px #ffd17a;background:#ffe19b}
+.combine button{font-size:.75em;padding:.6em;margin:4px}
+.paper #entry{font-weight:bold;font-size:1em;color:#ffdd91;margin-top:.7em;overflow-wrap:anywhere}.mathOps button{padding:.35em;width:2.3em;font-size:1.15em;margin:4px}
+@media(max-width:730px){.case.notebook{padding:0}.combine button{font-size:13px;margin:3px}.notebook+aside .key .item{width:min(100%,8vh)}.mathOps button{margin:3px}}
+.photo.duo{background-image:url(https://bleja972-github-io.pages.dev/assets/pesees-cm1/duo.webp);background-size:202% 202%;container-type:inline-size;width:min(51%,61vh)}
+.photo.duo span{top:75%;font:bold 6.6cqw monospace;white-space:nowrap;letter-spacing:.03em}
+@media(max-width:730px){.photo.duo{width:min(90%,40vh)}.duo+aside p{margin:.5em 0}}
+.matrix{margin:5px 0 5px 1.4em}.matrix .rail{position:relative;border:0}.matrix .rail:before{content:'1';position:absolute;bottom:.4em;left:-1.35em;font-weight:bold}.matrix .rail:nth-child(2):before{content:'+ 2'}.matrix .rail:nth-child(3):before{content:'+ 3'}.matrix .total:before{content:'='}
+.matrix input,.matrix b{display:block;height:clamp(29px,5vh,48px);font-size:clamp(18px,3.3vh,30px);line-height:clamp(29px,5vh,48px);text-align:center;padding:0;border:0}
+.matrix .rail:first-child span{padding:3px 0;border-bottom:1px solid #502e12}
+.matrix .total{border-top:3px double #462500;background:#fff3c788}
+.matrix .dest input,.matrix .dest b{background:#ffefb677}
+.matrix .rail input.picked{background:#fffcef}
+.matrix .point:after{font-size:1.55em}
+.workshop .addRows{font-size:.83em;padding:.45em .7em}
+.workshop #reading{font-size:.98em;white-space:pre-wrap}
+.workshop .read{margin:3px auto}.workshop .pad button{padding:.24em}
+@media(max-width:730px){.matrix{margin-left:22px}.matrix .rail:before{font-size:12px;bottom:7px;left:-20px}.matrix .point:after{font-size:23px}.workshop .tip{margin:3px 0}.workshop .challenge{font-size:1.1em}}
+.matrix{--pic:clamp(30px,5vh,48px);margin-left:calc(var(--pic) + 1.8em)}
+.matrix .rail:nth-child(4):before{content:'+ 4'}
+.matrix .rail:before{left:calc(-1.6em - var(--pic));font-size:.9em}
+.matrix .picFruit{position:absolute;right:100%;bottom:0;padding:0;margin:0;width:var(--pic);height:var(--pic);background:none;box-shadow:none;border:0}
+.matrix .picFruit[hidden]{display:none!important}.picFruit .item,.fruitPicker .item{width:100%;height:100%;pointer-events:none}
+.iDummy,.item.f13{background:url(https://bleja972-github-io.pages.dev/assets/pesees-cm1/melon.webp) center/contain no-repeat}
+.fruitPicker{width:min(560px,96vw)}.fruitPicker div{display:grid;grid-template-columns:repeat(3,1fr)}
+.fruitPicker button{font-size:clamp(12px,1.6vw,16px);padding:5px;margin:4px}
+.fruitPicker .item{width:min(12vh,16vw);height:auto}
+@media(max-width:730px){.matrix{--pic:30px;margin-left:47px}.matrix .rail:before{left:-48px;font-size:12px}.matrix .rail span{font-size:clamp(8px,2.4vw,14px)}.matrix input,.matrix b{height:31px;line-height:31px}.matrix .picFruit{margin:0;padding:0}}
+.matrix.subtract .values:nth-child(2):before{content:'2'}.matrix.subtract .values:nth-child(3):before{content:'3'}.matrix.subtract .values:nth-child(4):before{content:'4'}
+.matrix .compared input{background:#ffefb5aa}.matrix .compared input.picked{background:#fffcef}
+#pairPick select{font:inherit;font-size:.85em;border-radius:6px;padding:.2em;color:#311b0c;background:#ffe5a0}
+#pairPick{margin:.4em auto}
+@media(max-width:600px){.workshop .addRows{font-size:13px;padding:7px 5px}}
+.stackFrac{display:inline-grid;vertical-align:middle;line-height:1.04;font-size:.95em;text-align:center;margin:0 .12em;font-weight:700;color:inherit}.stackFrac>span{padding:.06em .22em}.stackFrac>span:first-child{border-bottom:2px solid currentColor}
+@media(min-width:731px){
+main:has(#page){padding:1vh 2vw}
+#page:has(.case){padding:.55em}
+.case:has(.trip){padding:0;width:min(51%,61vh)}
+.case+aside .key .item{width:min(100%,10vh)}
+.case+aside .key b{font-size:3.1vh}
+#page:has(.case) button:not(.key){padding:.43em .62em;margin:4px}
+#page:has(.case) #next button{font-size:.84em}
+#page:has(.case) h2{margin:.12em}
+#page:has(.case) #msg{font-size:.9em}
+}
+ .photo.pour{background:url(https://bleja972-github-io.pages.dev/assets/pesees-cm2/vaso.png) center/cover;width:min(51%,61vh);overflow:hidden;container-type:inline-size}
+.pour canvas{width:100%;height:100%;display:block}
+.pour .lcd{top:85.8%;left:50%;font:700 6.7cqw monospace;letter-spacing:-.03em;color:#20251d;white-space:nowrap;background:none;padding:0;box-shadow:none;border:none}
+#work .gramPad{display:grid;grid-template-columns:repeat(3,1fr);margin:auto;max-width:330px}
+.gramPad button{padding:.32em;font-size:.95em}
+#grams{color:#ffdc91;font-weight:bold}
+@media(max-width:730px){.photo.pour{width:min(90%,40vh)}.gramPad button{margin:3px}}
+</style><main id="root"></main><script>
+const $=i=>document.getElementById(i),names=['Estimer et ranger','La balance de Roberval','Le cadran en g','Le cadran en kg','La balance électronique','Le défi des kilos'],btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>'
+let n,sum,weights,tare
+function menu(){n=-1;$('root').innerHTML='<section><a style="color:white" href="https://bleja972.github.io/">‹ Accueil</a>　<small>MARTINIQUE　 •　 6e</small><h1>Les pesées<br>du marché</h1><p>9 défis · ' + counts.reduce((a,b)=>a+b) + ' exercices</p>'+names.map((x,i)=>btn((i+1)+' · '+x,'start('+i+')')).join('')+'<p>'+btn('⛶ Plein écran','full()')+'</p></section>'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+let q,target,base;function start(i,j=0){q=j;base=[0,1380,1745,2775][q];target=[[0,1,2,3],[427,87,18,362],[370,185,540,925],[3700,1800,4750,1850],[98,195,345,465],[1000,2000,2000,3000],[],[],[]][i][q];n=i;sum=0;weights=i===5?[[],[1000,380],[1000,745],[2000,775]][q]:[];tare=false;$('root').innerHTML='<div id="page"><header>'+btn('‹ Marché','menu()')+'<small>DÉFI '+(i+1)+' / 9 · EXERCICE '+(q+1)+' / '+counts[i]+'</small>'+btn('⛶','full()')+'</header><h2>'+names[i]+'</h2><article><div class="photo" style="background-position:'+['100% 100%','0 100%','0 0','0 0','100% 0','0 100%','center'][i]+'"></div><aside id="work"></aside></article><div id="msg" role="status"></div><div id="next"></div></div>';draw();window.scrollTo(0,0);$('page').insertAdjacentHTML('beforeend',btn('Tableau de conversion','openSheet()','sheetBtn')+btn('Unités et repères','memo()','sheetBtn'))}
+function typeset(box){
+ const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT)
+ const nodes=[]
+ while(walker.nextNode())if(/7\/10|[¼½]/.test(walker.currentNode.data))nodes.push(walker.currentNode)
+ for(const node of nodes){
+ const fragment=document.createDocumentFragment()
+ for(const part of node.data.split(/(7\/10|[¼½])/)){
+ if(part==='7/10'){const f=document.createElement('span');f.className='stackFrac';f.innerHTML='<span>7</span><span>10</span>';fragment.append(f);continue}if(part!=='¼'&&part!=='½'){fragment.append(part);continue}
+ const f=document.createElement('span')
+ f.className='stackFrac';f.setAttribute('role','img');f.setAttribute('aria-label',part==='¼'?'un quart':'un demi')
+ f.innerHTML='<span>1</span><span>'+(part==='¼'?4:2)+'</span>'
+ fragment.append(f)
+ }
+ node.replaceWith(fragment)
+ }
+}
+function result(ok,text){$('msg').textContent=(ok?'Bravo ! ':'')+text;typeset($('msg'));$('next').innerHTML=ok?q<counts[n]-1?btn('Exercice suivant →','start('+n+','+(q+1)+')'):btn(n===8?'Retour au marché':'Défi suivant →',n===8?'menu()':'start('+(n+1)+')'):''}
+
+const pairs=[
+ ['La mangue pèse 0,35 kg.','du citron vert',350,[448,98,108]],
+ ['Le citron vert pèse 7,5 dag.','de l’orange',75,[185,195,270]],
+ ['L’orange pèse 18 dag.','de l’avocat',180,[525,345,325]],
+ ['L’avocat pèse 0,35 kg.','de la mangue',350,[465,815,455]]
+]
+function answer(x){
+ let ok=x===target
+ if(n===0)return result(ok,ok?units[q][2]:'Imagine la taille de cet objet et ce que tu pourrais porter.')
+ if(n===4){
+  const known=pairs[q][2]
+  return result(ok,ok?(target+known)+' g − '+known+' g = '+target+' g.':(q>=2?'Convertis la masse connue en grammes, puis soustrais-la du total.':'Retire la masse du fruit connu du total affiché sur la balance.'))
+ }
+ result(ok,ok?target+' g = '+nice(target/factor())+' '+dialUnit()+'.':('Chaque intervalle vaut '+dialStep()+' g'+(n===3?' ('+(dialStep()/1000).toLocaleString('fr-FR')+' kg)':'')+'.'))
+}
+function choices(a,unit){return a.map(x=>btn(nice(x/(n===2||n===3?factor():1))+' '+unit,'answer('+x+')')).join('')}
+function dialStep(){return n===2?[10,5,20,25][q]:[100,200,250,50][q]}
+function dial(){let g=n===2,max=g?40:[4000,5000,5000,2000][q]/dialStep(),angle=i=>-125+250*i/max,s='<svg class="face" viewBox="45 28 310 310"><defs><radialGradient id="pin"><stop stop-color="#fffacd"/><stop offset=".55" stop-color="#cb943e"/><stop offset="1" stop-color="#492a12"/></radialGradient></defs>';for(let i=0;i<=max;i++){let a=angle(i),b=a*Math.PI/180,large=i%(g?(q===3?4:5):1000/dialStep())===0,mid=!g&&!large&&i*dialStep()%500===0;s+='<path stroke="#301c0e" stroke-width="'+(large?3:mid?2.6:1.6)+'" transform="rotate('+a+' 200 183)" d="M200 70v'+(large?13:mid?10:6)+'"/>';if(large)s+='<text x="'+(200+126*Math.sin(b))+'" y="'+(190-126*Math.cos(b))+'" font-size="'+(g?16:23)+'" font-weight="bold" text-anchor="middle">'+(g?dialStep()*i:dialStep()*i/1000)+'</text>'}return s+'<text x="200" y="235" text-anchor="middle" font-size="26">'+(g?'g':'kg')+'</text><path class="needle" style="transform:rotate('+angle(target/dialStep())+'deg)" d="M195 183L198 92L200 76L202 92L205 183Z" fill="#c51c0b"/><circle cx="200" cy="183" r="10" fill="url(#pin)"/></svg>'}
+function item(k,label='',style=''){return '<i class="item f'+k+(k===0&&parseInt(label)<=20&&label.endsWith(' g')?' silver':'')+'" style="'+style+'">'+(label?'<b>'+label+'</b>':'')+'</i>'}
+function loadMass(v){
+ if(v<0){if(n===5&&base&&weights.length<=2)return;weights.pop()}
+ else if(weights.length>=5){result(false,'Le plateau est plein. Retire une masse pour en choisir une autre.');return}
+ else weights.push(v)
+ draw()
+}
+function dropAt(i){if(n===5&&base&&i<2)return;weights.splice(i,1);draw()}
+const scene=new Image()
+scene.src='https://bleja972-github-io.pages.dev/assets/pesees-ce1/7.webp'
+const market=new Image()
+market.src='https://bleja972-github-io.pages.dev/assets/pesees-ce1/8.webp'
+function movePans(p,d){
+ const c=p.querySelector('canvas'),ctx=c.getContext('2d')
+ cancelAnimationFrame(p.frame)
+ const initial=p.level||0
+ const live=n===1
+ const reduced=live && matchMedia('(prefers-reduced-motion: reduce)').matches
+ const change=live?(sum-(p.previousMass??sum)):0
+ p.previousMass=sum
+ const impulse=change?Math.sign(change)*(.045+.085*Math.min(1,Math.abs(change)/target)):0
+ let start
+ function piece(path,x=0,y=0,angle=0,pivot=558){
+  ctx.save()
+  ctx.translate(x+838,y+pivot)
+  ctx.rotate(angle)
+  ctx.translate(-838,-pivot)
+  ctx.clip(new Path2D(path))
+  ctx.drawImage(scene,0,0)
+  ctx.restore()
+ }
+ function paint(now){
+  if(!p.isConnected)return
+  if(!scene.naturalWidth||!market.naturalWidth){p.frame=requestAnimationFrame(paint);return}
+  start??=now
+  const t=reduced?1:Math.min(1,(now-start)/(live?1050:550))
+  const progress=live?1-Math.exp(-6*t)*(Math.cos(10*t)+.6*Math.sin(10*t)):(1-Math.cos(t*Math.PI))/2
+  const level=initial+(d-initial)*progress-impulse*Math.sin(16*t)*Math.exp(-5*t)
+  const v=p.level=t===1?d:level
+  const dy=live?36*Math.max(-1.32,Math.min(1.32,v)):35*v,a=-Math.asin(dy/460),dx=460*(1-Math.cos(a))
+  ctx.drawImage(market,0,0,1672,941)
+  piece('M0 682H310L327 663L340 657V641H429V650L477 634H1190L1247 650V640H1334L1356 682H1672V941H0Z')
+  piece('M364 603H1306V627H364Z',0,0,a,615)
+  piece('M365 513L766 510L780 497H896L911 510L1305 513V568H365Z',0,0,a)
+  piece('M22 400C31 355 734 346 748 392L746 399L735 405Q722 449 696 458Q640 481 446 483L440 505L428 513V597L414 607H329V525L348 517V492L322 488V483Q96 481 63 454Q45 441 36 411L23 406Z',dx,dy)
+  piece('M924 393C940 350 1627 350 1642 396L1641 403L1630 410Q1618 450 1588 460Q1537 478 1357 482L1356 488L1325 492V518L1346 525V605H1250L1245 517L1235 505V483Q1020 482 971 458Q951 450 936 405L925 401Z',-dx,-dy)
+  piece('M711 676L720 655L747 643L769 608L792 558L801 514L779 505L790 481L789 430Q771 411 791 403L807 414L829 393V381L816 380L815 372Q787 380 797 354Q813 333 828 358L825 330L839 306L853 331L847 356Q862 335 881 353Q889 379 861 373L860 381H846V392L870 413L887 405Q904 413 889 435L888 482L897 505L876 517L881 574L919 636L952 653L962 680L923 685L838 665L758 685Z')
+  for(const [side,sign] of [['left',1],['right',-1]]){
+   const el=p.querySelector('.'+side)
+   el.style.bottom=(56-sign*dy*100/941)+'%'
+   el.style.left=((sign===1?23:77)+sign*dx*100/1672)+'%'
+  }
+  if(t<1)p.frame=requestAnimationFrame(paint)
+ }
+ p.frame=requestAnimationFrame(paint)
+}
+function weigh(){let t=target;result(sum===t,sum===t?weights.join(' + ')+' = '+sum+' g'+(n===5?' = '+t/1000+' kg.':' pour '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.'):sum<t?'Ajoute une masse à droite.':'Le plateau droit est trop bas. Retire une masse.')}
+function draw(){if(n===8)return board();if(n>=6)return problem();let w=$('work');$('msg').textContent='';$('next').innerHTML='';if(!n){
+ let p=document.querySelector('.photo')
+ p.style.cssText='background:none;border:none;aspect-ratio:auto;text-align:center'
+ if(q>=8)return extra(p,w);if(q<4){
+ let [img,story]=units[q]
+ p.innerHTML='<div class="reference r'+q+'"></div>' 
+ w.innerHTML='<p>'+story+' Quelle unité convient ?</p>'+['mg','g','kg','t'].map((u,i)=>btn(u,'answer('+i+')')).join('')
+ }else{
+ let a=sets[q-4]; order=[]
+ if(q>=6){
+ p.classList.add('etals')
+ p.innerHTML=a.map(([img,label])=>`<figure><div class="stand stand${img}"></div><figcaption>${label.replaceAll(' ',' ')}</figcaption></figure>`).join('')
+ }else p.innerHTML=a.map(([img,label])=>'<div style="display:inline-block;width:48%">'+item(img,'','width:65%')+'<br>'+label+'</div>').join('')
+ w.innerHTML='<p>Du plus léger au plus lourd, choisis les '+(q>5?'lots':'fruits')+' dans l’ordre.</p>'+a.map(([img,label],i)=>btn(label,'rankFruit('+i+',this)')).join('')+'<p id="line"></p>'+btn('Recommencer','draw()')
+ }return}
+if(n===2||n===3){let p=document.querySelector('.photo');p.classList.add('instrument','red');p.innerHTML=dial();p.onclick=()=>p.classList.toggle('zoom');w.innerHTML='<p>'+item(n===2?[1,9,7,10][q]:[2,12,11,3][q],'','width:43%')+'<br>Combien '+(n===2?['pèse la mangue','pèse l’orange','pèse l’avocat','pèse la papaye'][q]:['pèsent les bananes','pèse la noix de coco','pèse la pastèque','pèse l’ananas'][q])+' en '+dialUnit()+' ?</p>'+btn('Agrandir / réduire',"document.querySelector('.red').click()")+'<br>'+choices([target- dialStep(),target,target+dialStep()].sort((a,b)=>((a/ dialStep()+q)%3)-((b/dialStep()+q)%3)),dialUnit());return}
+if(n===4&&q>=4)return science();if(n===4){
+ const [given,fruit,known,options]=pairs[q],p=document.querySelector('.photo')
+ p.classList.add('duo','duo'+q)
+ p.style.backgroundPosition=['1% 1%','99% 1%','1% 99%','99% 99%'][q]
+ p.innerHTML='<span aria-label="Masse totale des deux fruits">'+(known+target)+' g</span>'
+ meter(known+target)
+ return
+}
+let t=target
+sum=weights.reduce((a,b)=>a+b,0)
+let photo=document.querySelector('.photo')
+if(!photo.classList.contains('instrument')){
+ photo.classList.add('instrument','rob')
+ photo.innerHTML='<canvas width="1672" height="941"></canvas><div class="pan left">'+(n===1?item([1,5,6,7][q],'','width:'+ [48,34,25,48][q]+'%'):item(0,t/1000+' kg','width:48%'))+'</div><div class="pan right"></div>'
+}
+let right=photo.querySelector('.right')
+right.innerHTML=weights.map((v,i)=>'<div onclick="dropAt('+i+')" style="flex:none;width:'+Math.min(22+Math.sqrt(v),100/weights.length)+'%">'+item(0,v+' g','width:100%')+'</div>').join('')
+const gap=t-sum
+let d=Math.sign(gap)
+if(n===1 && gap){
+ const ratio=Math.abs(gap)/t
+ d*=0.12+0.88*Math.sqrt(2*ratio/(1+ratio))
+}
+movePans(photo,d)
+w.innerHTML='<p>'+(n===1?'Pèse '+['la mangue','le citron vert','le piment','l’avocat'][q]+'.':(base?'Complète les '+(base/1000).toLocaleString("fr-FR")+' kg pour obtenir '+t/1000+' kg.':'Forme 1 kg avec les masses en grammes.'))+'</p><div>'+[500,200,100,50,20,10,5,2,1].map(x=>btn(item(0,x+' g'),'loadMass('+x+')','mass')).join('')+'</div><p>'+(weights.length?(weights.length===1?sum+' g':weights.join(' + ')+' = '+sum+' g'):'Choisis tes masses.')+'</p>'+btn('Retirer','loadMass(-1)')+btn('Vérifier','weigh()')}
+let digits='',done=false
+const esp=document.documentElement.lang==='es',tr=(f,e)=>esp?e:f
+names.push(tr('Les problèmes du marché','Problemas del mercado'))
+const units=[
+ [0,'Un grain de riz cru pèse environ 25 …','25 mg par grain, soit 1 g pour 40 grains.'],
+ [5,'Un citron vert pèse environ 90 …','90 g pour un citron vert.'],
+ [11,'Une pastèque pèse environ 5 …','5 kg pour une pastèque.'],
+ [2,'Un camion chargé de bananes pèse environ 12 …','12 t = 12 000 kg.']]
+const sets=[
+ [[3,'Ananas · 9,8 hg'],[1,'Mangue · 945 g'],[10,'Papaye · 0,95 kg']],
+ [[11,'Pastèque · 1,3 kg'],[3,'Ananas · 125 dag'],[2,'Bananes · 1,205 kg'],[12,'Coco · 9,75 hg']],
+ [[9,'Oranges · 0,905 t'],[1,'Mangues · 895 kg'],[2,'Bananes · 1 050 kg']],
+ [[2,'Bananes · 2,1 t'],[9,'Oranges · 990 kg'],[1,'Mangues · 1,009 t'],[3,'Ananas · 1 t']]]
+let order=[]
+function rankFruit(i,b){
+ let a=sets[q-4],value=x=>{let [v,u]=x[1].split(' · ')[1].replace(/ (?![a-z])/g,'').split(' ');return Math.round(Number(v.replace(',','.'))*({kg:1000,t:1000000,hg:100,dag:10,g:1})[u])}
+ if(value(a[i])!==Math.min(...a.filter((_,k)=>!order.includes(k)).map(value)))return result(false,q<6?'1 kg = 1 000 g, 1 hg = 100 g et 1 dag = 10 g. Compare en grammes.':'1 t = 1 000 kg. Compare les lots restants.')
+ b.disabled=true;b.style.opacity=.45;order.push(i);$('line').textContent=order.map(k=>a[k][1].split(' · ')[1]).join(' < ')
+ result(order.length===a.length,order.length===a.length?'Les masses sont dans l’ordre croissant.':'Continue avec la masse suivante.')
+}
+const tasks=[
+ [1,8.4,'€','3 × 0,7 = 2,1 kg puis 2,1 × 4 = 8,40 €','Trois sachets de mangues pèsent chacun 700 g. Le kilo coûte 4 €. Quel est le prix total ?'],
+ [2,425,'kg','2 500 − (83 × 25) = 425 kg','Un camion transporte 83 caisses de bananes de 25 kg chacune. Sa charge maximale est de 2,5 t. Combien de kilogrammes peut-on encore charger ?'],
+ [7,15,'€','8 × ¼ = 2 kg puis 2 × 7,50 = 15 €','Noé achète huit avocats de ¼ kg chacun à 7,50 € le kilo. Combien paie-t-il ?'],
+ [9,7.25,'kg','(62 − 4) ÷ 8 = 7,25 kg','Une palette de huit caisses identiques pèse 62 kg. La palette vide pèse 4 000 g. Combien pèse une caisse pleine en kg ?'],
+ [11,375,'kg','1 500 ÷ (3 + 1) = 375 kg','Deux stands se partagent 1,5 t de pastèques. Le premier reçoit trois fois la masse reçue par le second. Combien de kg reçoit le second ?'],
+ [3,18,'€','12 ÷ 3 = 4 € par kg puis 4 × 4,5 = 18 €','Trois kilos d’ananas coûtent 12 €. Au même tarif, combien coûtent 4 kg et 500 g ?'],
+ [5,14,'sachets','(5 000 − 100) ÷ 350 = 14 sachets','Un panier de citrons pèse 5 kg. Vide, il pèse 1 hg. Combien de sachets de 350 g peut-on remplir avec ces citrons ?'],
+ [10,4.8,'kg','12 × 0,65 − 3 = 4,8 kg','Le marchand reçoit 12 papayes de 650 g chacune. Il en vend 3 kg. Quelle masse lui reste-t-il en kg ?'],
+ [13,12,'kg','(45 − 21) ÷ 2 = 12 kg','Un lot de melons pèse 45 kg. La marchande vend 21 kg puis partage le reste à parts égales entre deux clients. Quelle masse reçoit chaque client ?'],
+ [2,24,'caisses','(1 200 − 600) ÷ 25 = 24 caisses','Un camion peut charger 1,2 t. Il transporte déjà 6 quintaux. Combien de caisses de 25 kg peut-on encore charger ?']]
+function problem(){
+ const [img,val,u,calc,story]=(n===7?loads:tasks)[q]
+ digits='';done=false
+ const box=document.querySelector('.photo')
+ box.className='case'
+ box.innerHTML=n===7?delivery(story,u):item(img)+'<p>'+story+'</p>'+tr('Ma réponse','Mi respuesta')+'　<strong id="entry" aria-live="polite">…</strong> '+u
+ $('work').innerHTML='<div class="keys">'+[1,2,3,4,5,6,7,8,9,-1,0,-2].map(x=>btn(x===-1?tr('Effacer','Borrar'):x===-2?tr('Vérifier','Comprobar'):item(0,String(x)),'keyIn('+x+')',x>=0?'key':'')).join('')+'</div>'
+ if(n===7)$('work').insertAdjacentHTML('beforeend',btn('Virgule  ,',"keyIn(',')"));if(n===6)lineView();typeset(box)
+}
+function keyIn(x){
+ if(n===6&&$('row0')&&!done){
+  if(x!==-2)return editLine(x===-1?'⌫':String(x))
+  if(digits==='')return result(false,'Vérifie les nombres et les opérations de chaque ligne.')
+ }
+ if(done||n<6||!$('entry'))return
+ if(x===-2){
+  done=digits!==''&&!digits.endsWith(',')&&Math.abs(Number(digits.replace(',','.'))-(n===7?loads:tasks)[q][1])<1e-9
+  if(n===7){
+   if(done)document.querySelector('.trip').classList.add('go')
+   result(done,done?loads[q][3]+' · Livraison validée !':'Repère les unités de départ et d’arrivée. Utilise les équivalences sous le camion.')
+   return
+  }
+  result(done,done?(n===7?loads:tasks)[q][3]:tr('Vérifie ton calcul et l’unité.','Revisa la operación y la unidad.'))
+  return
+ }
+ if(x===','&&digits.includes(','))return
+ if(x===','&&!digits)digits='0'
+ digits=x<0?digits.slice(0,-1):(digits+x).replace(/^0+(?=\d)/,'').slice(0,10)
+ $('entry').textContent=digits||'…';$('msg').textContent=''
+}
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('.fruitPicker[open]'))return
+ if(document.querySelector('dialog[open]')||n<6||!$('entry')||done||e.ctrlKey||e.altKey||e.metaKey)return
+ if(n===7&&[',','.'].includes(e.key)){e.preventDefault();return keyIn(',')}if(/^\d$/.test(e.key)||['Enter','Backspace'].includes(e.key)){e.preventDefault();keyIn(e.key==='Enter'?-2:e.key==='Backspace'?-1:Number(e.key))}
+})
+
+names.push('Le camion des conversions')
+const loads=[
+ ['Cagette de mangues','¼ kg',250,'g'],
+ ['Sac de citrons','30,5 hg',3.05,'kg'],
+ ['Livraison de bananes','½ t',500,'kg'],
+ ['Chargement de papayes','2 075 kg',2.075,'t'],
+ ['Panier d’oranges','2,35 kg',2350,'g'],
+ ['Caisse d’avocats','625 dag',6.25,'kg'],
+ ['Récolte d’ananas','4,2 t',4200,'kg'],
+ ['Livraison de pastèques','5 050 kg',5.05,'t'],
+ ['Cagette de fruits','4,075 kg',4075,'g'],
+ ['Récolte de mangues','1,25 t',1250,'kg'],
+ ['Livraison de melons','3 t 80 kg',3080,'kg'],
+ ['Chargement du jour','7 t 5 kg',7005,'kg']
+,['Épices','35 cg',350,'mg'],['Safran','1,5 g',15,'dg'],['Lot de riz','2,5 quintaux',250,'kg'],['Sachet de graines','7/10 kg',700,'g']
+].map(([label,from,v,u])=>[null,v,u,from+' = '+v.toLocaleString('fr-FR')+' '+u,[label,from]])
+function delivery([label,from],unit){
+ return `<div class="trip"><div class="van"><img src="https://bleja972-github-io.pages.dev/assets/pesees-ce2/truck.webp" alt="Camion de livraison chargé de fruits"></div></div><div class="ticket"><small>${label}</small><div>${from} = <strong id="entry" aria-live="polite">…</strong> ${unit}</div></div><div class="memo">1 g = 10 dg = 100 cg = 1 000 mg<br>1 kg = 10 hg = 100 dag = 1 000 g<br>1 t = 10 quintaux = 1 000 kg</div>`
+}
+const columns=['t','100 kg','10 kg','kg','hg','dag','g','dg','cg','mg']
+const rounds=[
+ ['2,045','kg','g'],['4,08','hg','g'],['12,3','dag','g'],['41','dg','g'],['305','cg','g'],['2100','mg','g'],['6,2','t','kg'],['500','kg','t'],['250','g','kg'],['7,5','g','mg'],['38','g','dag'],['84','g','hg'],['2,6','kg','hg'],['3,05','g','cg'],['7,03','g','cg'],['1250','kg','t']]
+names.push('Les relations entre unités')
+let cells,expected,field,from,to,answerText,locked
+const fruitNames={1:'Mangue',2:'Bananes',3:'Ananas',5:'Citron vert',6:'Piment',7:'Avocat',9:'Orange',10:'Papaye',11:'Pastèque',12:'Noix de coco',13:'Melon'}
+function fruitFor(r){
+ let group=[1,5,9,7]
+ if(n===0&&q<8)group=q>=4?sets[q-4].map(t=>t[0]):[[1],[5],[11],[2]][q]
+ if(n===1)group=[[1,5,6,7][q]]
+ if(n===2)group=[[1,9,7,10][q]]
+ if(n===3)group=[[2,12,11,3][q]]
+ if(n===4&&q<4)group=[[1,5],[5,9],[9,7],[7,1]][q]
+ if(n===6&&q<5)group=[[1,5],[2],[7],[9],[11]][q]
+ if(n===7&&q<12)group=[[1],[5],[2],[10],[9],[7],[3],[11],[1,5,9,2],[1],[13],[1,5,9,7]][q]
+ return group[r%group.length]
+}
+function fruitPicker(row){
+ const d=document.createElement('dialog')
+ d.className='fruitPicker'
+ d.innerHTML='<h3>Fruit de la ligne '+(row+1)+'</h3><div>'+Object.entries(fruitNames).map(([id,name])=>'<button data-id="'+id+'">'+item(Number(id))+'<br>'+name+'</button>').join('')+'</div><button>Fermer</button>'
+ document.body.append(d)
+ d.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.dataset.id)changeFruit(row,b.dataset.id)
+  d.close()
+ }
+ d.onclose=()=>d.remove()
+ d.showModal()
+}
+function changeFruit(r,id){
+ const b=$('fruit'+r)
+ b.title=fruitNames[id]+' · Changer le fruit'
+ b.setAttribute('aria-label',b.title+' de la ligne '+(r+1))
+ b.innerHTML=item(Number(id))
+}
+function rows(practice){
+ const dest=practice?to:6
+ return '<div class="matrix">'+[0,1,2,3].map(r=>'<div class="rail values">'+columns.map((u,i)=>`<label class="${practice&&i===from?'source':i===dest?'dest':''}">${r?'':'<span>'+u+'</span>'}<input aria-label="Ligne ${r+1}, ${u}" inputmode="none" readonly maxlength="1"></label>`).join('')+'<button type="button" class="picFruit" hidden id="fruit'+r+'" onclick="fruitPicker('+r+')"></button></div>').join('')+'<div class="rail total">'+columns.map(()=>'<label><b></b></label>').join('')+'</div></div>'
+}
+function values(){
+ const a=[...document.querySelectorAll('.values input')]
+ return [0,1,2,3].map(r=>{const row=a.slice(10*r,10*r+10);return row.some(c=>c.value)?Number(row.map(c=>c.value||'0').join('')):null})
+}
+function showMass(v,j){
+ const power=10**(9-j),whole=Math.floor(v/power),rem=v%power
+ return whole.toLocaleString('fr-FR')+(rem?','+String(rem).padStart(9-j,'0').replace(/0+$/,''):'')+' '+columns[j]
+}
+function refreshMass(){
+ const mode=document.querySelector('.total').dataset.mode
+ displayMass(mode==='diff'?2:mode==='sum')
+}
+function displayMass(add=false){
+ const a=values(),j=Number($('readUnit').value),count=a.filter(x=>x!==null).length
+ a.forEach((v,r)=>{const b=$('fruit'+r);if(!b.innerHTML)changeFruit(r,fruitFor(r));b.hidden=v===null})
+ const diff=add===2
+ const indices=a.map((v,i)=>v===null?-1:i).filter(i=>i>=0)
+ const pick=$('pairPick')
+ pick.hidden=!(diff&&count>2)
+ if(!diff)pick.innerHTML=''
+ if(!pick.hidden&&!pick.innerHTML){
+ const opts=indices.map(i=>'<option value="'+i+'">Ligne '+(i+1)+'</option>').join('')
+ pick.innerHTML='<select aria-label="Première ligne" onchange="displayMass(2)">'+opts+'</select> et <select aria-label="Deuxième ligne" onchange="displayMass(2)">'+opts+'</select>'
+ pick.lastElementChild.selectedIndex=1
+ }
+ const [x,y]=pick.hidden?indices:[...pick.children].map(c=>+c.value)
+ const sum=diff&&count>=2?Math.abs(a[x]-a[y]):a.reduce((t,v)=>t+(v||0),0)
+ document.querySelectorAll('.values').forEach((el,i)=>el.classList.toggle('compared',diff&&count>=2&&(x===i||y===i)))
+ document.querySelector('.matrix').classList.toggle('subtract',diff)
+
+ const total=document.querySelector('.total')
+ const ok=add&&count>=2&&(!diff||x!==y)
+ total.dataset.mode=diff?'diff':add?'sum':'';total.dataset.mass=ok?String(sum):''
+ total.dataset.ready=ok?'yes':'no'
+ const digits=String(sum).padStart(10,'0')
+ const first=Math.min(j,10-String(sum).length)
+ const last=Math.max(j,9-(digits.match(/0+$/)?.[0].length||0))
+ total.querySelectorAll('b').forEach((el,i)=>{
+ el.textContent=ok&&i>=first&&i<=last?(i?digits[digits.length-10+i]:digits.slice(0,-9)):''
+ })
+ document.querySelectorAll('.matrix .rail').forEach((row,r)=>[...row.querySelectorAll('label')].forEach((el,i)=>{
+  el.classList.toggle('dest',i===j)
+  const v=r===4?(ok?sum:0):a[r]
+  el.classList.toggle('point',i===j&&!!(v%10**(9-j)))
+ }))
+ $('reading').textContent=ok?(diff?showMass(Math.max(a[x],a[y]),j)+' − '+showMass(Math.min(a[x],a[y]),j)+' = ':'Total · ')+showMass(sum,j):diff&&count>=2?'Choisis deux lignes différentes.':add?'Remplis au moins deux lignes.':a.map((v,r)=>v===null?'':'L'+(r+1)+' · '+showMass(v,j)).filter(Boolean).join('     ')
+}
+function board(){
+ const [v,u,z]=rounds[q]
+ from=columns.indexOf(u);to=columns.indexOf(z)
+ answerText=nice(Number(v.replace(',','.'))*10**(to-from)).replace(/\s/g,'')
+ locked=false
+ document.querySelector('article').innerHTML=`<div class="workshop">
+ <div class="challenge">${v} ${u} en ${z}</div>
+ <div class="brass" style="padding:1em">${item([1,5,7,9][q%4],'','width:min(16vh,30%)')}<div>Quelle relation entre les deux unités peux-tu utiliser ?</div></div>
+ <div class="read">${v} ${u} = <input inputmode="none" id="converted" autocomplete="off" aria-label="Résultat"> ${z}</div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9,0,',','⌫'].map(x=>btn(x,"put('"+x+"')")).join('')}</div>
+ ${btn('Aide','guide()')}${btn('Recommencer','start(8,q)')}${btn('Vérifier','verifyBoard()')}</div>`
+ cells=Array(11);cells[10]=$('converted')
+ cells.forEach((c,i)=>{c.onfocus=()=>select(i);c.onclick=()=>select(i);c.oninput=()=>{c.value=c.value.replace(/\./g,',').replace(i===10?/[^0-9,]/g:/\D/g,'')}})
+ select(10)
+ if(!answerText.includes(','))document.querySelector('.pad button:nth-child(11)').hidden=true
+ 
+}
+function select(i){field=i;cells.forEach((c,j)=>c.classList.toggle('picked',i===j))}
+function put(k){
+ if(locked)return
+ let c=cells[field]
+ if(k==='⌫'){c.value=c.value.slice(0,-1);if(field!==10)displayMass();return}
+ if(field===10){if(c.value.length<9&&(k!==','||!c.value.includes(',')))c.value+=k}
+ else if(k!==','){c.value=k;displayMass();if(field<10&&expected.every((v,i)=>cells[i].value===v))select(10);else if(field<9||field>10&&field%10!==0)select(field+1)}
+ $('msg').textContent=''
+}
+function readHint(){
+ const a=Math.min(from,to),b=Math.max(from,to)
+ return '1 '+columns[a]+' = '+nice(10**(b-a))+' '+columns[b]+'. '+(from<to?'Multiplie':'Divise')+' par '+nice(10**(b-a))+'.'
+}
+function guide(){if(!locked)result(false,readHint())}
+function verifyBoard(){
+ if(locked)return
+ let s=cells[10].value.replace(/\s/g,'')
+ if(!/^\d+(,\d+)?$/.test(s)||Number(s.replace(',','.'))!==Number(answerText.replace(',','.'))){select(10);return result(false,(s?'Essaie encore. ':'Écris ta réponse sous le tableau. ')+readHint())}
+ locked=true;cells.forEach(c=>c.disabled=true)
+ result(true,readHint()+' '+rounds[q][0]+' '+columns[from]+' = '+answerText+' '+columns[to]+'.')
+}
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('.fruitPicker[open]'))return
+ if(document.querySelector('dialog[open]')||e.target.tagName==='SELECT'||n!==8||!$('converted')||locked||e.ctrlKey||e.altKey||e.metaKey)return
+ let k=e.key
+ if(!/^\d$/.test(k)&&!['Backspace','Delete','Enter','ArrowLeft','ArrowRight','.',','].includes(k))return
+ e.preventDefault()
+ if(k==='Enter')return verifyBoard()
+ if(k.startsWith('Arrow'))return
+ put(k==='Backspace'||k==='Delete'?'⌫':k==='.'?',':k)
+})
+let sheetIndex=3
+function openSheet(){
+ let d=$('sheet')
+ if(!d){
+ d=document.createElement('dialog');d.id='sheet';d.className='workshop'
+ $('page').append(d)
+ d.innerHTML=`<h3>Tableau de conversion</h3>
+ <p>Une ligne par masse. Touche la photo pour changer de fruit.</p>
+ <div class="brass">${rows(false)}</div>
+ ${btn('Additionner les lignes','displayMass(true)','addRows')}${btn('Calculer la différence','displayMass(2)','addRows diffBtn')}<div id="pairPick" hidden></div>
+ <p><label>Lire en <select id="readUnit" onchange="refreshMass()">${columns.map((u,i)=>i===1||i===2?'':`<option value="${i}" ${i===6?'selected':''}>${u}</option>`).join('')}</select></label>　<strong id="reading" aria-live="polite"></strong></p>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9,0,'⌫'].map(k=>btn(k,"sheetDigit('"+k+"')")).join('')}</div>
+ ${btn('Tout effacer','clearSheet()')}${btn('Retour au jeu',"document.getElementById('sheet').close()")}`
+ sheetCells().forEach((el,i)=>{el.onclick=el.onfocus=()=>pickSheet(i)})
+ d.onkeydown=e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return
+ if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();sheetDigit(e.key==='Backspace'?'⌫':e.key)}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pickSheet(Math.max(0,Math.min(39,sheetIndex+(e.key==='ArrowLeft'?-1:1))))}
+ }
+ sheetIndex=3
+ }
+ const old=sheetIndex
+ d.showModal();if(n===8&&locked&&!sheetCells().some(el=>el.value)){$('readUnit').value=to;let v=String(Math.round(Number(answerText.replace(',','.'))*10**(9-to))).padStart(10,'0');[...v].forEach((x,i)=>sheetCells()[i].value=x)}pickSheet(old);refreshMass()
+}
+function sheetCells(){return [...$('sheet').querySelectorAll('input')]}
+function pickSheet(i){sheetIndex=i;sheetCells().forEach((el,j)=>el.classList.toggle('picked',i===j))}
+function clearSheet(){sheetCells().forEach(el=>el.value='');pickSheet(3);readSheet()}
+function sheetDigit(k){
+ const a=sheetCells()
+ if(k==='⌫'){if(!a[sheetIndex].value&&sheetIndex%10>0)pickSheet(sheetIndex-1);a[sheetIndex].value=''}
+ else{a[sheetIndex].value=k;if(sheetIndex%10<9)pickSheet(sheetIndex+1)}
+ readSheet()
+}
+function readSheet(){displayMass()}
+let lines,activeLine,joinOp
+const signs=['+','−','×','÷']
+function operate(a,b,op){
+ if(a==null||b==null||op==='÷'&&b===0)return null
+ let v=op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b
+ return Number.isFinite(v)?v:null
+}
+function lineValue(s){
+ const m=s.match(/^(\d+(?:,\d+)?)(?:([+−×÷])(\d+(?:,\d+)?))?$/)
+ if(!m)return null
+ const v=Number(m[1].replace(',','.'))
+ return m[2]?operate(v,Number(m[3].replace(',','.')),m[2]):v
+}
+function nice(v){return v.toLocaleString('fr-FR',{maximumFractionDigits:8})}
+function lineView(){
+ lines=['',''];activeLine=0;joinOp=''
+ const box=document.querySelector('.case')
+ box.classList.add('notebook')
+ box.innerHTML=item(tasks[q][0])+'<p>'+tasks[q][4]+'</p><div class="paper"><small>Choisis la ligne à vérifier ou combine les deux lignes.</small>'+
+ [0,1].map(i=>'<button class="calcRow" id="row'+i+'" onclick="chooseLine('+i+')"><span>Ligne '+(i+1)+'</span><strong></strong><em></em></button>').join('')+
+ '<div class="combine">'+btn('Additionner les lignes','combine(0)')+signs.slice(1).map((v,i)=>btn('L1 '+v+' L2','combine('+(i+1)+')')).join('')+'</div><div id="entry" aria-live="polite"></div></div>'
+ $('work').insertAdjacentHTML('beforeend','<div class="mathOps">'+[...signs,','].map((v,i)=>btn(v,'writeSign('+i+')')).join('')+'</div>')
+ renderLines()
+}
+function chooseLine(i){if(!done){activeLine=i;joinOp='';result(false,'');renderLines()}}
+function renderLines(){
+ const a=lines.map(lineValue)
+ lines.forEach((s,i)=>{
+  const el=$('row'+i)
+  el.classList.toggle('chosen',i===activeLine)
+  el.setAttribute('aria-pressed',String(i===activeLine))
+  el.querySelector('strong').textContent=s||'…'
+  el.querySelector('em').textContent=a[i]!==null&&/[+−×÷]/.test(s)?'= '+nice(a[i]):''
+ })
+ const both=lines.every(Boolean)
+ const val=both&&joinOp?operate(a[0],a[1],joinOp):a[both?activeLine:lines[0]?0:1]
+ digits=val===null?'':String(val)
+ $('entry').textContent=both&&joinOp&&a.every(x=>x!==null)?nice(a[0])+' '+joinOp+' '+nice(a[1])+' = '+(val===null?'…':nice(val))+' '+tasks[q][2]:(both?'Réponse de la ligne '+(activeLine+1)+' · ':'Ma réponse · ')+(val===null?'…':nice(val))+' '+tasks[q][2]
+ document.querySelectorAll('.combine button').forEach((el,i)=>el.classList.toggle('chosen',signs[i]===joinOp))
+}
+function combine(i){
+ if(done)return
+ if(lines.some(s=>lineValue(s)===null))return result(false,'Complète les deux lignes avec des nombres ou des calculs valides.')
+ if(i===3&&lineValue(lines[1])===0)return result(false,'On ne peut pas diviser par zéro.')
+ joinOp=signs[i];result(false,'');renderLines()
+}
+function writeSign(i){editLine(i===4?',':signs[i])}
+function editLine(k){
+ if(done)return
+ let s=lines[activeLine]
+ if(k==='⌫')s=s.slice(0,-1)
+ else{
+  if(s.length>=16)return result(false,'Utilise la deuxième ligne pour poursuivre le calcul.')
+  if(signs.includes(k)){
+   if(lineValue(s)===null)return result(false,'Écris d’abord un nombre.')
+   if(/[+−×÷]/.test(s))return result(false,'Utilise une seule opération par ligne.')
+  }
+  if(k===','){
+   const part=s.split(/[+−×÷]/).pop()
+   if(part.includes(','))return
+   if(!part)s+='0'
+  }
+  s+=k
+ }
+ lines[activeLine]=s;joinOp='';result(false,'');renderLines()
+}
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('.fruitPicker[open]'))return
+ if(n!==6||!$('row0')||done||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return
+ let k=e.key
+ if(['ArrowDown','ArrowUp'].includes(k)){e.preventDefault();chooseLine(k==='ArrowDown'?1:0);return}
+ k=({'-':'−','*':'×','/':'÷','.':',','x':'×'})[k]||k
+ if(signs.includes(k)||k===','){e.preventDefault();editLine(k)}
+})
+
+const counts=[12,4,4,4,8,4,tasks.length,loads.length,rounds.length]
+function dialUnit(){return (n===2?['hg','dag','kg','hg']:['g','hg','dag','g'])[q]}
+function factor(){return {g:1,dag:10,hg:100,kg:1000}[dialUnit()]}
+function memo(){
+ let d=document.createElement('dialog');d.className='workshop';d.style.maxWidth='min(94vw,630px)'
+ d.innerHTML='<div class="brass" style="padding:1em"><p>1 t = 10 quintaux = 1 000 kg</p><p>1 kg = 10 hg = 100 dag = 1 000 g</p><p>1 g = 10 dg = 100 cg = 1 000 mg</p><p>tonne · kilogramme · hectogramme · décagramme · gramme · décigramme · centigramme · milligramme</p>'+btn('Retour au jeu','this.closest("dialog").close()'.replaceAll('"',"'"))+'</div>'
+ $('page').append(d);d.onclose=()=>d.remove();d.showModal()
+}
+const check=[
+ [0,'Quel instrument permet de peser un grain de riz à 1 mg près ?',['Balance de cuisine au gramme','Balance de précision au milligramme','Pèse-personne'],1,'Un gramme contient 1 000 mg. Il faut détecter des écarts de 1 mg.'],
+ [1,'La balance affiche 0,095 kg pour ce citron. Quelle étiquette est plausible ?',['95 g','950 g','9,5 kg'],0,'Un citron vert pèse autour de 100 g. 0,095 × 1 000 = 95.'],
+ [2,'Pour peser une pastèque d’environ 5 kg à 10 g près, quelle balance convient ?',['Maximum 2 kg, pas de 1 g','Maximum 20 kg, pas de 100 g','Maximum 10 kg, pas de 10 g'],2,'Vérifie à la fois la charge maximale et la valeur d’une graduation.'],
+ [3,'Le camion vide pèse 4 t. Il transporte 8 000 kg de bananes. Quel résultat est vraisemblable ?',['12 kg','12 t','120 t'],1,'8 000 kg = 8 t. Ajoute la masse du camion vide.']]
+function extra(p,w){
+ const [img,t,a]=check[q-8]
+ p.innerHTML='<div class="reference r'+img+'"></div>'
+ w.innerHTML='<p>'+t+'</p>'+a.map((v,i)=>btn(v,'judge('+i+')')).join('')
+}
+function judge(i){let a=check[q-8];result(i===a[3],a[4])}
+const lab=[['jus de mangue',185,625],['riz',245,830],['jus de goyave',325,875],['riz',415,1260]]
+let gross,measurePower,typed
+function meter(v){
+ gross=v;measurePower=[3,1,2,3,2,3,1,2][q]
+ const u=['','dag','hg','kg'][measurePower],str=String(v)
+ let opts=[1,2,3].map(d=>[d,str.slice(0,-d)||'0',str.slice(-d)])
+ for(let k=2;k>0;k--){let j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+ $('work').innerHTML='<p>'+ (q<4?'Les deux fruits sont sur la balance.':tare?'La tare a retiré la masse du récipient.':'La balance indique la masse du récipient et de son contenu.')+'</p><p>Quelle masse l’écran indique-t-il en <strong>'+u+'</strong> ?</p>'+opts.map(([d,a,b])=>btn(a+','+b+' '+u,'readScale('+d+')')).join('')+(q>=4?'<p>'+btn('Refaire la pesée','start(4,q)')+'</p>':'')
+}
+function readScale(d){
+ const u=['','dag','hg','kg'][measurePower]
+ if(d!==measurePower)return result(false,'1 '+u+' = '+nice(10**measurePower)+' g. Vérifie la position de la virgule.')
+ const line=nice(gross)+' g = '+nice(gross/10**d)+' '+u
+ if(tare){result(true,line+'.');document.querySelectorAll('#work button[onclick^="readScale"]').forEach(el=>el.disabled=true);return}
+ typed='';result(false,'')
+ $('work').innerHTML='<strong style="color:#ffdb97">Bravo ! '+line+'</strong><p>'+(q<4?pairs[q][0]+' Quelle est la masse '+pairs[q][1]+' ?':'Le récipient vide pèse '+lab[q-4][1]+' g. Quelle est la masse du '+lab[q-4][0]+' seul ?')+'</p><div id="grams">… g</div><div class="gramPad">'+[1,2,3,4,5,6,7,8,9,-1,0,-2].map(x=>btn(x===-1?'⌫':x===-2?'Vérifier':x,'gramKey('+x+')')).join('')+'</div>'+(q>=4?btn('Refaire la pesée','start(4,q)'):'')
+}
+function gramKey(x){
+ if(!$('grams')||$('grams').dataset.done)return
+ if(x===-2){
+ const v=q<4?target:lab[q-4][2],ok=Number(typed)===v
+ result(ok,ok?nice(gross)+' g − '+nice(gross-v)+' g = '+nice(v)+' g.':'Exprime les deux masses en grammes, puis soustrais la masse connue.')
+ if(ok)$('grams').dataset.done='1'
+ return
+ }
+ typed=x<0?typed.slice(0,-1):(typed+x).slice(0,5)
+ $('grams').textContent=(typed||'…')+' g';result(false,'')
+}
+document.addEventListener('keydown',e=>{
+ if(!$('grams')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(/^\d$/.test(e.key)||['Enter','Backspace'].includes(e.key)){e.preventDefault();gramKey(e.key==='Enter'?-2:e.key==='Backspace'?-1:+e.key)}
+})
+function science(step=0){
+ const [food,b,m]=lab[q-4],auto=q<6,p=document.querySelector('.photo'),w=$('work')
+ p.classList.add('pour');p.style.backgroundPosition='center'
+ p.innerHTML='<canvas width="1254" height="1254"></canvas><span class="lcd" id="lcd">'+(tare?0:b)+' g</span>'
+ w.innerHTML='<p>Mesure la masse de '+food+' '+(auto?'avec la tare.':'sans utiliser la tare.')+'</p>'
+ if(!step&&auto)w.innerHTML+='<p>Le récipient vide est en place. Remets la balance à zéro.</p>'+btn('TARE','tare=true;science(1)')
+ else w.innerHTML+='<p>'+(auto?'La balance indique zéro.':'Retiens la masse du récipient vide.')+'</p>'+btn('Verser le '+food,'pour()')
+}
+function pour(){
+ const [food,b,m]=lab[q-4],rice=food==='riz',pink=q===6,base=tare?0:b
+ const canvas=document.querySelector('.pour canvas'),c=canvas.getContext('2d'),lcd=$('lcd'),startAt=performance.now()
+ $('work').innerHTML='<p>'+food.charAt(0).toUpperCase()+food.slice(1)+'</p><p>Observe la balance pendant le versement.</p>'
+ const {sin,cos,sqrt,PI,exp}=Math,cl=x=>Math.max(0,Math.min(1,x)),rand=i=>(sin(47.123*i+3)*42355.673%1+1)%1
+ function oval(x,y,a,h,col,r=0){c.beginPath();c.ellipse(x,y,a,h,r,0,PI*2);c.fillStyle=col;c.fill()}
+ function grad(x,y,X,Y,stops){let g=c.createLinearGradient(x,y,X,Y);for(let [z,v] of stops)g.addColorStop(z,v);return g}
+ const body=grad(403,0,833,0,[[0,'#692e0b'],[.04,pink?'#a22927':'#c06a04'],[.15,pink?'#ec6751':'#ffa512'],[.34,pink?'#ff8b73':'#ffce38'],[.68,pink?'#e45343':'#f59606'],[.93,pink?'#af2e27':'#c95c00'],[1,'#ffb242']])
+ const glint=grad(400,0,837,0,[[0,'#fff9'],[.02,'#39100066'],[.06,'#fff3'],[.09,'#fff0'],[.105,'#fff9'],[.12,'#fff1'],[.17,'#ffe9b455'],[.21,'#fff0'],[.25,'#fff4'],[.26,'#fff0'],[.7,'#fff0'],[.86,'#42070033'],[.89,'#fff3'],[.92,'#fff0'],[.96,'#fff8'],[.98,'#21000077'],[1,'#fff7']])
+ const dur=3.45,drop=.29
+ function frame(now){
+ if(!canvas.isConnected)return
+ let t=(now-startAt)/1000,u=cl((t-drop)/dur),f=u-sin(2*PI*u)*.068,y=846-f*([382,440,523,548][q-4]),flow=cl((t-drop)*6)*cl((dur+drop-t)*5),amp=Math.min(f*45,1)*exp(-5*Math.max(0,t-dur-drop)),cx=620+10*sin(t*4)
+ c.clearRect(0,0,1254,1254)
+ const wave=x=>amp*(6*sin(x*.032+10*t)+3*sin(x*.062-15*t)+4*cos(7*t+x*.014))
+ c.save();c.beginPath();c.moveTo(401,214);c.lineTo(406,819);c.bezierCurveTo(406,882,828,882,831,819);c.lineTo(836,214);c.closePath();c.clip()
+ if(f>0){
+ c.beginPath()
+ for(let x=401;x<=837;x+=2)c.lineTo(x,y+wave(x))
+ c.lineTo(838,884);c.lineTo(400,884);c.closePath()
+ c.fillStyle=rice?'#ddbd86':body;c.fill()
+ if(rice){
+ for(let i=0;i<4700;i++){
+ let x=403+rand(i)*434,h=860-rand(i+4800)*585
+ if(h>y-23+Math.abs(x-618)*.16)oval(x,h,10,4,['#ffefcc','#e8cda4','#b89766','#fff9de'][i%4],rand(i*2)*3)
+ }
+ }else{
+ c.save();c.clip()
+ for(let i=0;i<2100;i++)oval(403+430*rand(i),862-580*rand(i+2300),rand(i+5)*2+.4,1.4,i%2?'#fff5b72b':'#9b180020')
+ c.fillStyle=grad(0,y,0,868,[[0,'#ffec9944'],[.22,'#fff0'],[.88,'#84100011'],[1,'#6a100088']]);c.fillRect(400,y,440,880-y)
+ c.restore()
+ const surface=grad(0,y-24,0,y+23,[[0,'#fff2b0'],[.45,pink?'#ff9b83':'#ffd447'],[1,pink?'#f97660':'#ffb714']])
+ c.beginPath()
+ for(let i=0;i<=180;i++){let a=2*PI*i/180,x=618+216*cos(a);c.lineTo(x,y+wave(x)+20*sin(a))}
+ c.closePath();c.fillStyle=surface;c.fill();c.strokeStyle='#fff9dfab';c.lineWidth=3;c.stroke()
+ for(let i=0;i<200;i++){
+ let a=rand(i)*6.28,r=sqrt(rand(i+536)),x=618+210*cos(a)*r,h=y+wave(x)+18*sin(a)*r,z=1+rand(900+i)*3.2
+ oval(x,h,z,z*.8,'#94340040');oval(x-1,h-1,z*.67,z*.44,'#fffad9a8')
+ }
+ }
+ c.fillStyle=glint;c.fillRect(400,y,440,880-y)
+ }
+ c.restore()
+ if(t<dur+drop){
+ const end=Math.min(y+3,860*(t/drop)**2),top=y*(Math.max(0,t-dur)/drop)**2
+ if(rice){
+ for(let i=0;i<135;i++){let h=860*((rand(i)+t*3.2)%1)**2;if(h>top&&h<end)oval(620+(rand(i+87)-.5)*(70+h*.16),h,10,4,i%2?'#ffefcf':'#f3d9aa',t*12+i)}
+ }else{
+ for(let h=top;h<=end;h+=3){
+ let k=sqrt(h/860),v=t-sqrt(h/Math.max(1,y))*drop,x=548+82*k+9*sin(v*4)+3*sin(24*v),r=(38-17*k+2*sin(52*v)+sin(102*v))*sqrt(cl(v*7)*cl((dur-v)*7))
+ if(r<.1)continue
+ c.fillStyle=grad(x-r,0,x+r,0,[[0,pink?'#b54125':'#db6300'],[.1,'#ffe6a9'],[.24,pink?'#ff9c77':'#ffd14c'],[.6,pink?'#f65a41':'#ff9912'],[.91,pink?'#cb331e':'#d86100'],[1,'#ffd658']])
+ c.fillRect(x-r,h,2*r,4)
+ }
+ if(flow){
+ let hit=548+82*sqrt(y/860)+9*sin((t-drop)*4)
+ for(let i=0;i<100;i++){
+ let age=(t*2.7+rand(i))%1,x=hit+(rand(i+3)-.5)*280*age,h=y-4*age*(1-age)*rand(i+83)*104*flow,z=(1-age)*rand(i+31)*9+1
+ oval(x,h,z,z*1.25,pink?'#ff8864':'#ffbb16');oval(x-z*.3,h-z*.5,z*.48,z*.36,'#fffad3c9')
+ }
+ }
+ }
+ }
+ lcd.textContent=nice(base+Math.round(m*f))+' g'
+ if(t<dur+drop+.8)requestAnimationFrame(frame);else meter(base+m)
+ }
+ requestAnimationFrame(frame)
+}
+menu()</script><script defer data-goatcounter="https://lesjeuxdemathsetdefrancais.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script></html>
+
+
+
