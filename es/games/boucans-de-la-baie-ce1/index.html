@@ -2,11 +2,11 @@
 <style>
 @font-face{font-family:Plume;src:url(/assets/boucans-ce1/script.woff)}
 *{box-sizing:border-box}
-:root{--gold:#ffda8b;--cream:#fff5da;--ink:#150e0b;--rock:url(/assets/boucans-ce1/pierre.webp)}
+:root{--gold:#ffda8b;--cream:#fff5da;--ink:#150e0b;--rock:url(https://bleja972-github-io.pages.dev/assets/boucans-ce1/pierre.webp)}
 body{margin:0;background:#100b0b;color:var(--cream);font:500 clamp(15px,1.25vw,23px)/1.3 system-ui,Arial,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
 main{width:100%;height:100dvh;min-height:480px;position:relative;isolation:isolate;overflow:hidden}
 #view,.veil,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#view{background:center 33%/cover no-repeat url(/assets/boucans-ce1/night.png);filter:saturate(.88) contrast(1.05);z-index:-5}
+#view{background:center 33%/cover no-repeat url(https://bleja972-github-io.pages.dev/assets/boucans-ce1/night.png);filter:saturate(.88) contrast(1.05);z-index:-5}
 .veil{background:linear-gradient(180deg,#100918ec 0%,#281429af 22%,#7537376e 36%,#fc9e413d 48%,#38150926 60%,#170b131a 74%,#0b0709cf),linear-gradient(90deg,transparent 45%,#15080375),radial-gradient(ellipse at 42% 52%,transparent 35%,#0f060661);z-index:-4}
 #night{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#070510ed,#1c101eaf 43%,#11091388 62%,#07050ce0);opacity:0;transition:opacity .6s;z-index:-3}
 canvas{z-index:-1}
@@ -327,7 +327,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="/assets/boucans-ce1/sounds.js"></script><script>
+<script src="https://bleja972-github-io.pages.dev/assets/boucans-ce1/sounds.js"></script><script>
 const $=id=>document.getElementById(id),stage=$('stage'),sky=$('sky'),pad=$('pad'),hint=$('hint')
 let deck=[],n=0,answer='',points=0,won=false,attempts=0,muted=false,reset=false,ctx,boom,buffer,session=0,timer,ready=false
 const rand=Math.random,cl=x=>Math.max(0,Math.min(1,x))
