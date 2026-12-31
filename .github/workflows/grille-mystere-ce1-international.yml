@@ -1,68 +1,60 @@
-name: Grille mystère CE1 - versions internationales
+name: La mine aux diamants CE1 - EN ES ZH
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/grille-mystere-ce1-international.yml'
-      - 'scripts/generate-grille-mystere-ce1-international.py'
-      - 'jeux/grille-mystere-ce1/index.html'
+      - 'scripts/mine_ce1.py'
+      - 'en/games/grille-mystere-ce1/index.html'
+      - 'es/games/grille-mystere-ce1/index.html'
+      - 'zh/games/grille-mystere-ce1/index.html'
 permissions:
   contents: write
 concurrency:
-  group: grille-mystere-ce1-international
+  group: mine-ce1-international
   cancel-in-progress: false
 jobs:
   assets:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: pip install reportlab pypdf
-      - run: python scripts/generate-grille-mystere-ce1-international.py
-      - run: |
-          python - <<'PY'
-          from pypdf import PdfReader
-          for lang in ('en','es','zh'):
-              assert len(PdfReader('pdf/grille-mystere-ce1-'+lang+'.pdf').pages)==8, lang
-          PY
-      - uses: actions/setup-node@v4
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
         with:
-          node-version: '22'
+          python-version: '3.12'
       - run: |
-          npm install --prefix /tmp/capture playwright sharp
-          /tmp/capture/node_modules/.bin/playwright install --with-deps chromium
-      - run: |
-          node <<'JS'
-          const {chromium}=require('/tmp/capture/node_modules/playwright');
-          const sharp=require('/tmp/capture/node_modules/sharp');
-          (async()=>{
-            const browser=await chromium.launch();
-            const page=await browser.newPage({viewport:{width:1472,height:1100}});
-            for(const lang of ['en','es','zh']){
-            await page.goto('file://'+process.cwd()+'/'+lang+'/games/grille-mystere-ce1/index.html');
-            const cells=page.locator('.gridnum');
-            await cells.first().waitFor();
-            const n=(await cells.allTextContents()).map(Number);
-            let triple;
-            for(let i=0;i<81&&!triple;i++)for(const d of [1,-1,9,-9,10,-10,8,-8]){
-              const j=i+d,k=i+2*d;
-              if(j<0||j>=81||k<0||k>=81||Math.abs(i%9-j%9)>1||Math.abs(j%9-k%9)>1)continue;
-              if(n[i]<=10&&n[j]<=10&&([2,3,4,5,10].includes(n[i])||[2,3,4,5,10].includes(n[j]))&&n[i]*n[j]===n[k]){triple=[i,j,k];break}
-            }
-            for(const i of triple)await cells.nth(i).click();
-            if((await page.locator('#score').textContent())!=='1 / 20')throw Error('Score incorrect');
-            await sharp(await page.locator('.board').screenshot()).webp({quality:88}).toFile('assets/catalogue-v2/captures/grille-mystere-ce1-'+lang+'.webp');
-            }
-            await browser.close();
-          })().catch(e=>{console.error(e);process.exit(1)});
-          JS
-      - run: |
+          python -m pip install playwright pillow pypdf reportlab
+          python -m playwright install --with-deps chromium
+      - name: Jouer sept calculs et contrôler les ressources publiées
+        run: python scripts/mine_ce1.py en es zh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mine-ce1-international
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            assets/catalogue-v2/captures/mine-diamants-en.webp
+            assets/catalogue-v2/captures/mine-diamants-es.webp
+            assets/catalogue-v2/captures/mine-diamants-zh.webp
+            pdf/mine-diamants-en.pdf
+            pdf/mine-diamants-es.pdf
+      - name: Publier après modification du jeu ou lancement manuel
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            if git diff --quiet "$BEFORE" "$GITHUB_SHA" -- en/games/grille-mystere-ce1/index.html es/games/grille-mystere-ce1/index.html zh/games/grille-mystere-ce1/index.html; then exit 0; fi
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pdf/grille-mystere-ce1*.pdf assets/catalogue-v2/captures/grille-mystere-ce1*.webp
+          git add -- assets/catalogue-v2/captures/mine-diamants-en.webp assets/catalogue-v2/captures/mine-diamants-es.webp assets/catalogue-v2/captures/mine-diamants-zh.webp pdf/mine-diamants-en.pdf pdf/mine-diamants-es.pdf
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publier PDF et WebP grille mystère CE1"
+          git commit -m "Actualiser La mine aux diamants CE1 (en es zh)"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push origin HEAD:main; then exit 0; fi
