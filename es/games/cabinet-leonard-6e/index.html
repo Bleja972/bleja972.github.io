@@ -1,0 +1,400 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>El taller extraordinario de Leonardo da Vinci · 6.º</title><meta name="description" content="Explora los cuerpos geométricos en 33 retos de 6.º. Cuenta los cubos ocultos y reconstruye los modelos de Leonardo a partir de planos y siluetas."><meta property="og:image" content="https://bleja972.github.io/assets/cabinet-leonard-6e/es.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/es/games/cabinet-leonard-6e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/cabinet-leonard-6e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/cabinet-leonard-6e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/cabinet-leonard-6e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/cabinet-leonard-6e/">
+<style>
+@font-face{font-family:plume;src:url(/assets/cinema/GreatVibes.woff)}*{box-sizing:border-box}body{margin:0;color:#ffefcf;background:#160c07;font:17px Georgia;text-align:center}body:before{content:"";position:fixed;inset:0;background:linear-gradient(#10070491,transparent 36%,#13060240),url(/assets/cabinet-leonard-6e/studio.webp) center/cover;z-index:-3}main{max-width:1120px;margin:auto;padding:12px 20px 34px}header,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}header{justify-content:space-between;font:14px system-ui;text-shadow:0 2px 4px black}button,select,input{font:600 16px Georgia;border-radius:9px;color:#ffedc8;border:1px solid #b98a4f;background:linear-gradient(#55301b,#231009 68%,#371b0c);box-shadow:inset 0 0 0 2px #1c09068c,0 3px 6px #0006;padding:11px 16px;cursor:pointer;margin:3px}button:hover,button:focus-visible{filter:brightness(1.35);outline:1px solid #ffe6ac}button:active{transform:translateY(2px)}button.sel,#check,#next,.gold{color:#241206!important;background:linear-gradient(#fff4c8,#e6b461 55%,#bf853e);border-color:#fff1b1!important}button.sel:before{content:'✓ '}header button,.tools button{padding:9px 12px;font-size:14px;border-radius:22px}h1,h2,h3,p{margin:12px auto;text-shadow:0 3px 6px #100500,0 0 22px #120500}h1{font:400 clamp(50px,6.6vw,96px)/1.15 plume;margin:8px 0 15px;color:#ffe4a8}h2{font-size:clamp(25px,3vw,40px);font-weight:400}h3{font-size:23px;line-height:1.28;font-weight:400}small,.cap{font:600 12px system-ui;letter-spacing:2px;color:#ffd98e;text-transform:uppercase;text-shadow:0 1px 5px black}.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px auto;max-width:920px}.menu button,.panel{background:radial-gradient(ellipse at top,#57351beb,#200e07f7 73%),url(/assets/cabinet-leonard-6e/studio.webp) center/cover;border:1px solid #daae65;border-radius:16px;box-shadow:0 12px 24px #10040090,inset 0 0 0 4px #1d0c07,inset 0 0 0 5px #ad743955}.menu button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(17px,1.55vw,23px);font-weight:400;padding:14px 5px;gap:6px;transition:.3s}.menu button:hover{transform:translateY(-4px)}.menu svg{width:100%;height:clamp(78px,12vh,130px);filter:drop-shadow(0 7px 8px #0009)}.layout{display:grid;grid-template-columns:1.14fr 1fr;gap:14px;align-items:center}.panel{padding:19px;animation:open .46s ease-out}.layout .panel:first-child{padding:12px;background:radial-gradient(#391e10c9,#150802ed)}#solid{width:100%;height:clamp(252px,43vh,490px);touch-action:none;cursor:grab;display:block}#solid:active{cursor:grabbing}#feedback{margin:12px;color:#ffcd86;line-height:1.4}.good{color:#abfabc!important}label{display:flex;align-items:center;justify-content:space-between;text-align:left}select,input{width:54%!important;color:#291405;background:#fffcf3;padding:8px;min-width:0}#choices{margin:18px auto}.panel small{font-size:11px;letter-spacing:1px}.tools{margin:5px auto}#hint{font:15px system-ui;margin:6px}.mode{background:#1b0c06d9;border:1px solid #8e6034;border-radius:32px;display:inline-block;padding:2px}.mode button{border-radius:26px;font-size:15px}.dust{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.dust i{position:absolute;background:#ffd281;box-shadow:0 0 7px #ffae31;border-radius:50%;width:3px;height:3px;animation:drift 9s infinite ease-in-out}.flame{position:fixed;right:9%;top:51%;width:120px;height:120px;background:radial-gradient(#ffa23055,transparent 68%);animation:flicker .45s alternate infinite;z-index:-2}
+@keyframes flicker{to{opacity:.42;transform:scale(.82)}}@keyframes drift{0%,100%{opacity:0;transform:translate(0,40px)}45%{opacity:.72}95%{transform:translate(50px,-130px)}}@keyframes open{from{opacity:0;transform:perspective(900px) rotateY(-12deg) translateY(14px)}}@keyframes gleam{from{opacity:0}to{opacity:1}}.appear{animation:gleam .42s both}.end{max-width:710px;margin:40px auto}.end h1{font-size:62px}#app>p{font-size:19px}#app>h2{margin:6px auto 16px}.wing{transform-origin:300px 135px;animation:beat 1.4s ease-in-out infinite alternate}.plane{animation:fly 7s ease-in-out both}@keyframes beat{to{transform:scaleY(.5)}}@keyframes fly{0%{transform:translateY(120px) scale(.1)}35%{transform:translateY(0)}70%{transform:scale(1.05)}100%{transform:translate(-80px,-26px) scale(.45)}}@media(max-width:760px){main{padding:7px}.layout{grid-template-columns:1fr;gap:8px}.menu{grid-template-columns:repeat(2,1fr);gap:4px;margin:10px auto}.menu button{padding:8px 4px}.menu svg{height:74px}header{justify-content:center;gap:2px}header button,.tools button{font-size:13px;padding:8px;margin:2px}#solid{height:235px}.panel{padding:12px}h3{font-size:19px}h1{font-size:48px}.cap{font-size:10px}#choices{margin:8px auto}button{padding:10px}.panel small{font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.gear{position:absolute;filter:drop-shadow(3px 4px 3px #100500);animation:spin 25s linear infinite;opacity:.88}@keyframes spin{to{transform:rotate(360deg)}}.sky{background:linear-gradient(#1b09036b,transparent 37%,#1b0803ce 78%),url(/assets/cabinet-leonard-6e/sky.webp) center/cover;max-width:1000px;overflow:hidden}.sky svg{max-height:42vh!important;filter:drop-shadow(0 6px 6px #0007)}.sky small{background:#251308d9;padding:5px 10px;border-radius:20px;display:inline-block}#choices button.sel{box-shadow:0 0 15px #fbb8508c}.panel #hint{color:#ffdc95} @media(max-width:900px){.gear{display:none}} header a{color:#ffe8b3;text-shadow:0 2px 3px black;font:bold 15px Georgia} html:lang(zh) h1{font:500 50px serif}html:lang(zh) small{letter-spacing:1px}#choices button{max-width:100%}#choices:has(.keys){margin:6px auto}
+#choices label:has(.count){cursor:pointer}
+#choices .count{appearance:textfield;height:37px;text-align:center;font:bold 21px Georgia;cursor:text}
+#choices .count.active{background:#fff1b8;border-color:#ffc04a;outline:2px solid #ffc04a;box-shadow:0 0 12px #fb970978}
+.keys{margin:12px auto 8px;padding:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;border-radius:14px;border:1px solid #e1b466;background:linear-gradient(#21090065,#170700be),url(/assets/cabinet-leonard-6e/noyer.webp) center/cover;box-shadow:inset 0 0 0 3px #1f0a03,inset 0 0 16px #0e0400,0 5px 8px #0006}
+.keys button{margin:0;padding:0;min-width:0;height:clamp(43px,5.5vh,57px);font:600 26px Georgia;color:#fff4cd;text-shadow:0 2px 2px #190500,0 0 4px #230500;border:1px solid #d5a750;border-radius:8px;background:linear-gradient(#ffc77044,transparent 36%,#2d090065 90%),url(/assets/cabinet-leonard-6e/noyer.webp) var(--pos) / 370px auto;box-shadow:0 3px 0 #411d0a,0 5px 4px #100400,inset 0 2px 2px #ffdf97a6,inset 0 -3px 4px #1a0300;touch-action:manipulation}
+.keys button:active{box-shadow:inset 0 2px 10px #160500;transform:translateY(3px)}
+.keys button:nth-child(11){grid-column:span 2}
+.keys button:last-child{grid-column:span 3}
+.keys button:nth-child(n+11){font:600 15px system-ui;height:42px}
+.layout:has(.keys) h3{margin:3px auto 8px}
+.layout:has(.keys) #feedback:empty{margin:0}
+@media(max-width:760px){.layout:has(.keys) .panel:nth-child(2){padding:11px}.keys{gap:6px;padding:8px}.keys button:nth-child(n+11){font-size:13px}#choices:has(.keys) label{font-size:15px}#choices:has(.keys) select{font-size:16px;padding:6px}}
+.lab{display:grid;grid-template-columns:1.04fr 1fr;gap:14px;align-items:center}
+.lab .panel{min-width:0;padding:16px}
+.lab h3{margin:.25em 0 .45em;font:600 clamp(18px,1.52vw,28px)/1.28 Georgia}
+.lab p{font-size:clamp(15px,1.18vw,22px);margin:.6em 0;line-height:1.35}
+.wood{background:radial-gradient(ellipse,#753e2077,#140904ea),var(--grain) center/cover}
+.lab button{margin:3px;padding:.54em .82em}
+.lab button:focus-visible, .menu button:focus-visible{outline:3px solid #fff3af;outline-offset:2px}
+#scene{width:100%;height:clamp(240px,45vh,590px);touch-action:none;cursor:grab;display:block;user-select:none}
+#scene:active{cursor:grabbing}
+.lab .info{color:#ffdc91;letter-spacing:.06em;font-size:.95em}
+.lab .pad6{max-width:330px;margin:9px auto;grid-template-columns:repeat(5,1fr)}
+.lab .pad6 button{padding:5px;margin:0;font:700 22px Georgia;min-height:44px}
+#amount{width:4em;text-align:center;padding:6px;border:2px solid #d5a155;background:#fff2cf;color:#381e0a;font:bold 26px Georgia;border-radius:10px}
+.map6{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(78%,28vh,245px);margin:8px auto}
+.lab .map6>*{display:grid;place-items:center;aspect-ratio:1;margin:0;border-radius:7px;border:1px solid #ac7234;font:600 clamp(19px,3vh,33px) Georgia;background:#ffe4ae;color:#512509;padding:0}
+.lab .map6 .blank{background:#1b1009a6;color:#e5bc7b}
+.lab .map6 .changed{background:linear-gradient(145deg,#fff3cb,#d39542);box-shadow:inset 0 0 0 3px #ffd284}
+.lab .map6 .wrong{border:3px solid #ff826b}
+.lab .map6 .col{aspect-ratio:auto;background:none;color:#ffdca4;border:none;font-size:14px}
+.lab .profiles{display:flex;justify-content:center;gap:14px;margin:9px auto}
+.profiles div{width:41%;max-width:186px}
+.profiles svg{width:100%;display:block}
+.lab .profiles button{padding:5px 10px}
+#note{min-height:1.6em;margin:8px auto;color:#ffdfa8;line-height:1.35}
+#note.err{color:#ffbc9b}
+.lab .sel{background:#ffdf9a!important;color:#361502!important}
+.lab button[disabled]{cursor:default}
+.lab .tool6{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#studio6{margin:12px auto;font-size:16px;max-width:830px}
+#studio6 summary{cursor:pointer;color:#ffe4ac;padding:8px}
+@media(max-width:780px){.lab{grid-template-columns:1fr;gap:8px}.lab .panel{padding:10px}.lab button{font-size:15px}.lab .map6{width:min(52vw,21vh)}#scene{height:clamp(188px,27vh,300px)}.lab .profiles div{max-width:108px}.lab p{margin:5px 0}.lab .map6>*{min-height:36px}.lab .map6 .col{min-height:16px}.lab .pad6{gap:4px}.lab .pad6 button{min-height:38px}}
+#studio6,.cap:last-child,#app>p{background:#1d0e08de;border-radius:12px;padding:7px 12px;width:fit-content;margin:10px auto}
+#app>h2,#progress{text-shadow:0 2px 6px black,0 1px 3px black}
+#progress{background:#1a0b04c9;border-radius:8px;padding:5px 10px}
+@media(min-width:781px){
+.lab:has(#edit6) #scene{height:31vh}
+.lab:has(#edit6) .map6{width:min(21vh,172px)}
+.lab:has(#edit6) .profiles div{max-width:min(13vh,124px)}
+.lab:has(#edit6) .panel{padding:10px}
+.lab:has(#edit6) button{padding:.37em .55em}
+.lab:has(#edit6) .map6 button{padding:0}
+.lab:has(#edit6) p{margin:5px 0}
+.lab:has(#edit6) .info{font-size:14px}
+.lab .map6{width:min(26vh,220px)}
+}
+@media(max-width:780px){
+.lab:has(#edit6){display:flex;flex-direction:column}
+.lab:has(#edit6) .panel{width:100%}
+.lab:has(#edit6) .panel:nth-child(2){order:-1}
+.lab:has(#edit6) .panel:nth-child(2) .map6{width:118px}
+.lab:has(#edit6) .profiles{margin:3px auto}
+.lab:has(#edit6) .profiles div{max-width:76px;font-size:14px}
+.lab:has(#edit6) #scene{height:184px}
+.lab:has(#edit6) .profiles small{font-size:10px}
+}
+[hidden]{display:none!important}:root{--grain:url(/assets/cabinet-leonard-6e/noyer.webp)}.menu button,.panel{background-image:radial-gradient(ellipse at top,#57351beb,#200e07f7 73%),var(--grain)}.lab .wood{background-image:radial-gradient(ellipse,#753e2077,#140904ea),var(--grain)}#options6>div{width:30%}#options6 button{width:100%;margin:0}.lab .profiles{gap:7px}.lab .panel{min-width:0}.lab .map6{min-width:128px}</style><div class=dust></div><div class=flame></div><main><header><button onclick="home()">⌂ Taller</button><a href="/assets/cabinet-leonard-6e/es.pdf" target="_blank" rel="noopener">PDF</a><span id=progress></span><div><button id=sound onclick="mute()">Sonido activado</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Pantalla completa</button></div></header><section id=app></section></main><script>
+const $=s=>document.querySelector(s), names=['Cubo','Ortoedro','Prisma recto','Pirámide','Cono','Esfera','Cilindro'],colors=['#f34455','#378aff','#42df78','#ffe345','#ff75bd','#ad75ff','#ff9c36'];
+function prism(n,box=false){let v=[];for(let y of [-1,1])for(let i=0;i<n;i++){let a=2*Math.PI*i/n+Math.PI/4;v.push([Math.cos(a)*(n===4?Math.SQRT2:1)*(box?1.5:1),y,Math.sin(a)*(n===4?Math.SQRT2:1)*(box?.75:1)])}return {v,f:[Array.from({length:n},(_,i)=>i).reverse(),Array.from({length:n},(_,i)=>i+n),...Array.from({length:n},(_,i)=>[i,(i+1)%n,(i+1)%n+n,i+n])],n}}
+function pyramid(){let p=prism(4);return {v:[...p.v.slice(0,4),[0,1.4,0]],f:[[3,2,1,0],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]}}
+const solids=[{...prism(4),name:'Cubo',type:0,forms:'Cuadrada'},{...prism(4,true),name:'Ortoedro',type:1,forms:'Rectangular'},{...prism(3),name:'Prisma triangular',type:2,forms:'Triángulos y rectángulos'},{...pyramid(),name:'Pirámide de base cuadrada',type:3,forms:'Un cuadrado y triángulos'},{...prism(48),name:'Cono',type:4,curved:true},{name:'Esfera',type:5,curved:true,v:[],f:[]},{...prism(48),name:'Cilindro',type:6,curved:true},{...prism(5),name:'Prisma pentagonal',type:2,forms:'Pentágonos y rectángulos'}];solids[4].v=solids[4].v.slice(0,48).concat([[0,1.4,0]]);solids[4].f=[Array.from({length:48},(_,i)=>i).reverse(),...Array.from({length:48},(_,i)=>[i,(i+1)%48,48])];
+function edges(s){return [...new Set(s.f.flatMap(f=>f.map((a,i)=>[a,f[(i+1)%f.length]].sort((a,b)=>a-b).join(','))))].map(e=>e.split(',').map(Number))}const letter=i=>String.fromCharCode(65+i), faceName=f=>{let b=[...f];if(b[0]>b[1])b.reverse();return b.map(letter).join('')}, edgeName=e=>e.map(letter).join('');let mission=0,idx=0,score=0,qs=[],selected=new Set(),ax=.48,ay=.65,locked=false,drag=null;const titles=['Pistas geométricas','Desarrollos del cubo','Ficha de identificación','El desarrollo del ortoedro','Investigamos aristas y caras','El reto de los prismas rectos'];const shuffle=a=>a.slice().sort(()=>Math.random()-.5);const q=(s,p,opts,answer)=>({s,p,opts,answer});const pick=(s,p,kind,answer,highlight=[])=>({s,p,kind,answer,highlight});
+function plans(m){
+ const cub=m===1,s=solids[cub?0:1],ask=cub?'¿Es un desarrollo del cubo?':'¿Es un desarrollo de un ortoedro?',yes='Las seis caras se pliegan sin superponerse.',no='Se superponen dos caras.',lack='Falta una cara.',band=[[0,0],[1,0],[2,0],[3,0]]
+ let make=(xy,why)=>({...q(s,ask,['Sí','No'],why===yes?'Sí':'No'),xy,why,cub})
+ let one=(x,y)=>make([...band,[x,-1],[y,1]],yes),bad=(x,y)=>make([...band,[x,-1],[y,-1]],no)
+ if(!cub)return [bad(0,2),one(0,2),...['¿Qué cara es opuesta a A?','¿Qué cara es opuesta a B?','¿Qué cara es opuesta a E?'].map((p,i)=>({...one(0,2),p,opts:[...('ABCDEF')].filter(k=>k!=='ABE'[i]),answer:'CDF'[i],why:'Las caras opuestas no comparten ninguna arista.',mark:'ABE'[i]}))]
+ return [one(1,1),bad(0,2),one(0,3),make([...band,[1,-1]],lack),bad(1,3),one(2,0),...[0,1,2,3].map((x,i)=>{let candidates=[[3-x,1],[(x+1)%4,-1],[-1,0]];let shift=[2,0,1,2][i];return {...make([...band,[x,-1]],yes),p:'¿Qué cuadrado completa el desarrollo del cubo?',opts:['A','B','C'],answer:'ACB'[shift],candidates:candidates.slice(shift).concat(candidates.slice(0,shift))}})]
+}
+function diagram(a,print=false){
+ let points=[...a.xy,...(a.candidates||[])],w=a.cub?65:92,h=a.cub?65:71,d=a.cub?65:50,xx=a.cub?75:58;
+ return points.map(([x,y],i)=>{let opt=i>=a.xy.length,k=opt?i-a.xy.length:i,lab=opt||a.mark?letter(k):'',sel=!print&&selected.has(k)&&opt,col=sel?'#86ef98':opt?print?'white':'#432814':a.mark===lab?'#ffcd57':print?'#ead6b2':['#427797','#256982','#4988a2','#376884','#986030','#87532b'][i],X=xx+(a.cub?x*w:[0,w,w+d,2*w+d][x]),Y=132+(y===-1?-d:y*h);
+ return '<g '+(opt&&!print?'data-opt="'+k+'" style="cursor:pointer"':'')+'><rect x="'+X+'" y="'+Y+'" width="'+(a.cub||x%2===0?w:d)+'" height="'+(y?d:h)+'" fill="'+col+'" stroke="'+(print?'#261406':'#ffe1a3')+'" stroke-width="2" '+(opt&&!sel?'stroke-dasharray="6 4"':'')+'/><text pointer-events="none" text-anchor="middle" x="'+(X+(a.cub||x%2===0?w:d)/2)+'" y="'+(Y+(y?d:h)/2+9)+'" fill="'+(print||sel||a.mark===lab?'#241304':'white')+'" font-size="26" font-weight="bold">'+lab+'</text></g>'}).join('')
+}
+function build(m){
+ if(m===1||m===3)return plans(m)
+ if(m===0&&!practice)return shuffle(solids.map((s,i)=>q(s,'¿Cuál es el nombre preciso de este cuerpo geométrico?',shuffle([s.name,solids[(i+2)%8].name,solids[(i+5)%8].name]),s.name)));
+ let all=baseBuild(m);if(m===5)for(let a of all)if(a.kind&&a.s.n!==4)a.p=a.p.split('.')[0]+'.';return all
+}
+function baseBuild(m){let p=solids[3],b=solids[1],e=edges(b);if(m===0)return shuffle(solids).map(s=>q(s,'¿Es este cuerpo un poliedro?',['Sí','No'],s.curved?'No':'Sí'));if(m===1)return shuffle([['Dado',0],['Caja de zapatos',1],['Envase triangular',2],['Tienda piramidal',3],['Cucurucho',4],['Balón',5],['Lata de conserva',6],['Bloque de construcción',0],['Envase de zumo',1],['Vela',6],['Gorro de fiesta',4],['Bola de Navidad',5],['Tejado a dos aguas',2],['Pirámide decorativa',3]]).map(([obj,t])=>({...q(solids.find(s=>s.type===t),'¿A qué cuerpo geométrico se parece este objeto?',names,names[t]),palette:true,object:obj}));if(m===2)return shuffle(solids.filter(s=>!s.curved)).map(s=>({s,p:'Completa la ficha del cuerpo geométrico.',identity:true,answer:[s.name,s.v.length,edges(s).length,s.f.length,s.forms]}));if(m===3)return [pick(p,'Selecciona la base de la pirámide.','face',[0]),q(p,'¿Qué forma tiene la base?',['Triangular','Cuadrada','Pentagonal'],'Cuadrada'),pick(p,'Selecciona las cinco caras de la pirámide.','face',[0,1,2,3,4]),pick(p,'Selecciona las cuatro aristas que se unen en el vértice E.','edge',edges(p).map((x,i)=>x.includes(4)?i:-1).filter(i=>i>=0))];if(m===4){let parallel=e.map((x,i)=>x[1]-x[0]===4?i:-1).filter(i=>i>=0);return [pick(b,'Selecciona la cara opuesta a la cara amarilla ABCD.','face',[1],[0]),pick(b,'Selecciona las tres caras que comparten el vértice A.','face',b.f.map((f,i)=>f.includes(0)?i:-1).filter(i=>i>=0)),{...pick(b,'Selecciona las otras tres aristas paralelas a AE.','edge',parallel.filter(i=>!edges(b)[i].includes(0))),anyThree:false},q(b,'Las aristas AB y EF son…',['Paralelas','Perpendiculares','Ni paralelas ni perpendiculares'],'Paralelas'),q(b,'Las aristas AB y AE son…',['Paralelas','Perpendiculares','Ni paralelas ni perpendiculares'],'Perpendiculares'),q(b,'Las aristas AB y CG son…',['Paralelas','Perpendiculares','Ni paralelas ni perpendiculares'],'Ni paralelas ni perpendiculares')]}return [solids[2],solids[7],{...prism(6),type:2,name:"Prisma hexagonal"},{...prism(4),v:prism(4).v.map(([x,y,z])=>[.75*x,1.22*y,.75*z]),name:'Prisma cuadrangular'}].flatMap(s=>[pick(s,'Selecciona las dos bases iguales y paralelas. Si son cuadradas, busca los cuadrados.','face',[0,1]),q(s,'¿Cuántas caras laterales tiene este prisma?',['3','4','5','6'],String(s.n)),q(s,'¿Qué forma tienen las caras laterales?',['Triangular','Rectangular','Pentagonal'],'Rectangular')])}
+function start(m){mission=m;qs=practice||m===0?build(m):sets[m-1];idx=score=0;show()}
+function attachKeys(labels){
+ const fields=[1,2,3].map(i=>$('#i'+i)),pad=document.createElement('div')
+ let current=0,fresh=true
+ const select=(index,replace=true)=>{
+  current=index;fresh=replace
+  fields.forEach((f,i)=>f.classList.toggle('active',i===index))
+ }
+ function key(value){
+  if(locked)return
+  let f=fields[current]
+  if(value==='next'){
+   if(current<2)select(current+1)
+   else {$('#i4').focus();select(0)}
+   return
+  }
+  if(value==='erase')f.value=f.value.slice(0,-1)
+  else if(fresh||f.value.length<2)f.value=fresh||f.value==='0'?value:f.value+value
+  fresh=false
+ }
+ pad.className='keys';pad.role='group';pad.setAttribute('aria-label',labels[0])
+ for(let [i,k] of [...'1234567890','erase','next'].entries()){
+  const b=document.createElement('button');b.type='button';b.dataset.key=k;b.textContent=i<10?k:i===10?'⌫ '+labels[1]:labels[2]+' →'
+  b.style.setProperty('--pos',(i*43%100)+'% '+(i*31%100)+'%')
+  b.onclick=()=>key(k);pad.append(b)
+ }
+ $('#choices').append(pad)
+ fields.forEach((f,i)=>{
+  f.onfocus=()=>{select(i);f.select()}
+  f.onclick=()=>{select(i);f.select()}
+  f.oninput=()=>{f.value=f.value.replace(/[^0-9]/g,'').slice(0,2);fresh=false}
+  f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||$('#i4')).focus()}}
+ })
+ select(0)
+}
+
+function show(){attempt=0;if(mission&&!practice)return show6();stopAnim();help="";zoom=1;retry=false;locked=false;selected=new Set();ax=.4;ay=.51;let a=qs[idx];if(a.s.n===6){ax=.5;ay=.08}$('#progress').textContent=`${idx+1} / ${qs.length} • Aciertos al primer intento: ${score}`;$('#app').innerHTML=`<h2>${titles[mission]}</h2><div class="layout"><div class="panel ${a.object?'object-panel':''}"><svg id="solid" viewBox="0 0 400 340" aria-label="Cuerpo interactivo"></svg><div ${a.object?'hidden':''}><small>Arrastra o usa los botones para girar el cuerpo.</small><div><button onclick="rotate(-.4)">↶</button> <button onclick="rotate(.4)">↷</button> <button onclick="ax+=.4;draw()">Inclinar</button></div></div></div><div class="panel"><h3>${a.p}</h3><div id="choices"></div><div id="feedback" aria-live="polite"></div><button id="check" onclick="verify()">Comprobar</button> <button id="next" hidden onclick="next()">Siguiente</button></div></div>`;let c=$('#choices');if(a.identity){c.innerHTML=['Nombre del cuerpo','Vértices','Aristas','Caras','Formas de las caras'].map((t,i)=>`<label>${t}${i===0||i===4?`<select id="i${i}" style="display:block;width:100%;font:inherit;padding:9px"><option value="">Elegir</option>${[...new Set(solids.filter(s=>!s.curved).map(s=>i===0?s.name:s.forms))].map(x=>`<option>${x}</option>`).join('')}</select>`:`<input id="i${i}" class="count" type="text" inputmode="none" maxlength="2" autocomplete="off">`}</label>`).join('')}else if(a.kind){let list=a.kind==='face'?a.s.f.map(faceName):edges(a.s).map(edgeName);c.innerHTML=list.map((t,i)=>`<button data-i="${i}" onclick="toggle(${i})">${t}</button>`).join('')}else{c.innerHTML=a.opts.map((t,i)=>`<button data-i="${i}" ${a.palette?`style="border-color:${colors[i]};color:${colors[i]}"`:''} onclick="choose(${i})">${t}</button>`).join('')}if(a.identity)attachKeys(["Teclado numérico","Borrar","Siguiente casilla"]);controls();draw();let svg=$('#solid');if(a.xy)return;svg.onpointerdown=ev=>{drag={x:ev.clientX,y:ev.clientY,moved:false};svg.setPointerCapture(ev.pointerId)};svg.onpointermove=ev=>{if(!drag||help==="net"||a.object&&!a.reveal)return;let dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3){if(!drag.moved)play(2);drag.moved=true;ay+=dx*.012;ax+=dy*.012;drag.x=ev.clientX;drag.y=ev.clientY;draw()}};svg.onpointerup=ev=>{if(drag&&!drag.moved&&a.kind&&help!=='net'){let el=document.elementFromPoint(ev.clientX,ev.clientY);if(el?.dataset.pick!==undefined)toggle(+el.dataset.pick)}drag=null};svg.onpointercancel=()=>drag=null}
+function rotate(d){play(2);ay+=d;draw()}function choose(i){if(locked)return;selected=new Set([i]);sync();if(qs[idx].xy)draw()}function toggle(i){if(locked)return;play(4);selected.has(i)?selected.delete(i):selected.add(i);sync();draw()}function sync(){document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('sel',selected.has(+b.dataset.i)))}
+function verify(){if(locked)return;let a=qs[idx],ok=false,solution='';if(a.identity){let values=a.answer.map((_,i)=>$('#i'+i).value.trim());if(values.some(x=>!x))return message('Completa todas las casillas.',false);ok=values.every((x,i)=>x===String(a.answer[i]));solution=a.answer.join(' • ')}else if(a.kind){if(!selected.size)return message('Selecciona al menos un elemento.',false);ok=a.anyThree?selected.size===3&&[...selected].every(i=>a.answer.includes(i)):selected.size===a.answer.length&&a.answer.every(i=>selected.has(i));solution=a.answer.map(i=>a.kind==='face'?faceName(a.s.f[i]):edgeName(edges(a.s)[i])).join(', ');if(ok)draw()}else{if(!selected.size)return message('Elige una respuesta.',false);ok=a.opts[[...selected][0]]===a.answer;solution=a.answer}if(!ok){retry=true;controls();play(3);message(++attempt>=2?'Solución: '+solution:'Vuelve a intentarlo. '+tip(a),false);return}locked=true;if(a.identity){$(".keys").remove();document.querySelectorAll("#choices input,#choices select").forEach(f=>f.disabled=true)}play(4);if(ok&&!retry)score++;message(ok?'¡Muy bien! '+(a.why||''):'Solución: '+solution,ok);if(a.object){a.reveal=true;draw()}$('#check').hidden=true;$('#next').hidden=false;$('#progress').textContent=`${idx+1} / ${qs.length} • Aciertos al primer intento: ${score}`}
+function message(t,ok){$('#feedback').textContent=t;$('#feedback').className=ok?'good':'bad'}let done={},discover=true,help='',zoom=1,retry=false,anim=0,ctx,buf,amb,on=true;
+const sheet='/assets/cabinet-leonard-6e/items.webp',soundfile='',objects=['Dado','Caja de zapatos','Envase triangular','Tienda piramidal','Cucurucho','Balón','Lata de conserva','Bloque de construcción','Envase de zumo','Vela','Gorro de fiesta','Bola de Navidad','Tejado a dos aguas','Pirámide decorativa'];
+try{done=JSON.parse(localStorage.leoCabinet6es||'{}')}catch{}
+let banks={},active={},loading
+async function audio5(){
+ if(!ctx)ctx=new AudioContext()
+ if(on&&ctx.state==='suspended')await ctx.resume()
+ if(!loading)loading=Promise.all(['room','button','gear','paper','glass','wing'].map(async(name,n)=>{let res=await fetch({"gear": "/assets/cabinet-leonard-6e/gear.mp3", "wing": "/assets/cabinet-leonard-6e/wing.mp3", "button": "/assets/cabinet-leonard-6e/button.mp3", "glass": "/assets/cabinet-leonard-6e/glass.mp3", "paper": "/assets/cabinet-leonard-6e/paper.mp3", "room": "/assets/cabinet-leonard-6e/room.mp3"}[name]);banks[n]=await ctx.decodeAudioData(await res.arrayBuffer());if(!n&&on)play(0)})).catch(()=>{})
+}
+function play(n){
+ if(!on||!banks[n])return
+ let a=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;a.buffer=banks[n];a.connect(g);g.connect(ctx.destination)
+ if(active[n]){let old=active[n];old.g.gain.setTargetAtTime(0,t,.015);old.a.stop(t+.08)}
+ active[n]={a,g};let volume=[.23,.37,.57,.45,.36,.66][n];a.playbackRate.value=n===0||n===5?1:.96+Math.random()*.08;g.gain.value=volume
+ if(!n){a.loop=true;amb=a;g.gain.value=0;g.gain.linearRampToValueAtTime(volume,t+1)}
+ a.start();a.onended=()=>{if(active[n]?.a===a)delete active[n]}
+}
+document.addEventListener('pointerdown',e=>{audio5();if(e.target.closest('button'))play(1)},true)
+function mute(){on=!on;$('#sound').textContent=on?'Sonido activado':'Sonido desactivado';if(!on){ctx?.suspend()}else{audio5();if(!active[0])play(0)}}
+$('.dust').innerHTML=Array.from({length:44},()=>'<i style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*10+'s"></i>').join('')
+const hues=[350,217,162,40,18,191,30],count=()=>Object.keys(done).length
+function stopAnim(){cancelAnimationFrame(anim);drag=null}
+let cells=new Set()
+function free5(){
+ stopAnim();cells.clear();$('#progress').textContent='';$('#app').innerHTML='<div class="panel end"><h2>Crea tu desarrollo</h2><p>Elige seis cuadrados unidos por sus lados. Pulsa de nuevo para borrar.</p><div style="display:grid;grid-template-columns:repeat(7,1fr);max-width:385px;margin:auto">'+Array.from({length:49},(_,i)=>'<button aria-label="'+letter(i%7)+(1+Math.floor(i/7))+'" aria-pressed="false" style="aspect-ratio:1;padding:0;margin:1px;border-radius:3px" onclick="cell(this,'+i+')"></button>').join('')+'</div><p id="feedback" aria-live="polite">0 / 6</p><button onclick="free5()">Borrar</button><button onclick="fold5()" class="gold">Comprobar</button><button onclick="home()">Volver al taller</button></div>'
+}
+function cell(b,i){if(cells.has(i))cells.delete(i);else if(cells.size<6)cells.add(i);else return;b.style.background=cells.has(i)?'#efbd59':'';b.setAttribute('aria-pressed',String(cells.has(i)));message(cells.size+' / 6',false);play(3)}
+function netVerdict(list){
+ if(list.size!==6)return 1
+ let queue=[[...list][0]],seen=new Map([[queue[0],[1,2,3]]]),norm=new Set
+ for(let k of queue){let [x,y,z]=seen.get(k);norm.add(z)
+ for(let [i,f] of [[k+1,[-z,y,x]],[k-1,[z,y,-x]],[k+7,[x,-z,y]],[k-7,[x,z,-y]]]){
+ if(!list.has(i)||Math.abs(i%7-k%7)>1)continue
+ if(seen.has(i)){if(String(f)!==String(seen.get(i)))return 3;continue}
+ seen.set(i,f);queue.push(i)
+ }}
+ return seen.size!==6?2:norm.size!==6?3:0
+}
+function fold5(){let n=netVerdict(cells);message(['Las seis caras se pliegan sin superponerse.','Elige exactamente seis cuadrados.','Une todos los cuadrados por los lados.','Se superponen dos caras.'][n],!n);play(n?3:4)}
+const oldNames=titles.slice(),lessons=['Galería de cuerpos geométricos','Los cubos ocultos','El plano de alturas','Las sombras de Florencia','El maestro constructor','Las tres vistas']
+const sets=[
+['010121111','120232011','221132111','023134212','342231123'],
+['011120001','201031110','310122023','031214102','203142321'],
+['120031110','310021112','013142011','201321142','312104231'],
+['011121010','210032101','320123012','024213110','301142023'],
+['010121000','020112011','103021012','230012104','042103221']]
+let mat=[],target=[],dir=0,tilt=0,attempt=0,layer=4,practice=false,mode6=1,highlight=false,trial=0
+const seq=n=>Array.from({length:n},(_,i)=>i),total=a=>a.reduce((s,n)=>s+n,0),profile=(a,right)=>seq(3).map(i=>Math.max(...seq(3).map(j=>a[right?6-3*i+j:i+3*j]))),same=(a,b)=>a.join()==b.join(),unit=a=>a.map(x=>+!!x)
+function init6(m,extra=false){
+ practice=extra;titles.splice(0,6,...(extra?oldNames:lessons))
+ if(document.documentElement.requestFullscreen&&!document.fullscreenElement&&navigator.userActivation?.isActive)document.documentElement.requestFullscreen().catch(()=>{})
+ start(m)
+}
+const palette6=[['#ffdda0','#d58d37','#71380f'],['#bdeefd','#459ec2','#15466d'],['#ffbcac','#da6952','#78201d'],['#f1d8ff','#b78ae5','#55387d']]
+function box6(a,theta=.53,pitch=.56,max=4,focus=false){
+ const C=Math.cos(theta),S=Math.sin(theta),T=Math.sin(pitch),U=Math.cos(pitch)
+ function pt([x,y,z]){x-=1.5;y-=1.5;return [x*C-y*S,(x*S+y*C)*T-z*U]}
+ const points=[],parts=[],list=[]
+ const txt=(p,t)=>{let [x,y]=pt(p);points.push([x,y]);parts.push('<text x="'+x+'" y="'+y+'" font-size=".216" fill="#ffe2a6" stroke="#1b0c02" stroke-width=".054" paint-order="stroke" text-anchor="middle" font-family="Georgia" font-weight="bold">'+t+'</text>')}
+ function quad(v,fill,edge='#41210c',line=.024,glint=false){
+ let z=v.map(pt);points.push(...z)
+ let pts=z.map(p=>p.join(',')).join(' ')
+ parts.push('<polygon points="'+pts+'" fill="'+fill+'" stroke="'+edge+'" stroke-linejoin="round" stroke-width="'+line+'"/>')
+ if(glint){let x=z.reduce((r,p)=>r+p[0],0)/4,y=z.reduce((r,p)=>r+p[1],0)/4;parts.push('<polygon points="'+z.map(([u,v])=>[.89*u+.11*x,.89*v+.11*y].join(',')).join(' ')+'" fill="none" stroke="#fff4cc" stroke-opacity=".46" stroke-width=".018"/>')}
+ }
+ for(let i=0;i<9;i++){
+ let x=i%3,y=Math.floor(i/3)
+ quad([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],(x+y)%2?'#694325':'#503019','#cda564',.022)
+ for(let z=0;z<Math.min(max,a[i]);z++)list.push([x,y,z,(x*S+y*C)*U+z*T])
+ }
+ list.sort((a,b)=>a[3]-b[3])
+ let defs=''
+ for(let z=0;z<4;z++)for(let f=0;f<3;f++){let col=palette6[z];defs+='<linearGradient id="l'+z+f+'" x1="0%" y1="0%" x2="'+(68+28*Math.sin(theta+f*2))+'%" y2="100%" ><stop stop-color="'+col[0]+'"/><stop offset=".18" stop-color="'+col[f==0?0:1]+'"/><stop offset="'+(.38+.12*Math.sin(theta*2+f))+'" stop-color="'+col[2]+'"/><stop offset="'+(.406+.12*Math.sin(theta*2+f))+'" stop-color="'+col[0]+'" stop-opacity=".85"/><stop offset=".68"  stop-color="'+col[f==2?2:1]+'"/><stop offset="1" stop-color="'+col[f?2:0]+'"/></linearGradient>'}
+ for(let [x,y,z] of list){
+ if(focus===false&&locked&&hSafe(z,max))z+=fall
+ let h=z+1,X=x+(S>0?1:0),Y=y+(C>0?1:0),face=(v,k)=>quad(v,'url(#l'+Math.floor(z)+k+')',focus&&h===max?'#fff9cb':'#351a0b',focus&&h===max?.045:.023,true)
+ face([[X,y,z],[X,y+1,z],[X,y+1,h],[X,y,h]],S>0?2:1)
+ face([[x,Y,z],[x+1,Y,z],[x+1,Y,h],[x,Y,h]],C>0?1:2)
+ face([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]],0)
+ }
+ if(C>-.04)txt([1.5,3.54,0],'FRENTE')
+ if(S>-.04)txt([3.62,1.5,0],'DERECHA')
+ if(C<0)txt([1.5,-.5,0],'DETRÁS')
+ if(S<0)txt([-.55,1.5,0],'IZQUIERDA')
+if(fall&&locked){points.push(pt([1.5,1.5,Math.max(...a)+.55]))}
+ let lo=k=>Math.min(...points.map(p=>p[k])),hi=k=>Math.max(...points.map(p=>p[k]))
+ return {body:'<defs>'+defs+'</defs>'+parts.join(''),view:[lo(0)-.69,lo(1)-.25,hi(0)-lo(0)+1.38,hi(1)-lo(1)+.6].join(' ')}
+}
+function draw6(){
+ let e=$('#scene');if(!e)return
+ let b=box6(mission<4?target:mat,dir,tilt,layer,highlight)
+ e.setAttribute('viewBox',b.view);e.innerHTML=b.body
+}
+function grid6(a,edit=false,top=false){
+ return '<div class="info">Detrás</div><div class="map6">'+a.map((x,i)=>{let v=top?(x?'◆':'·'):x;return edit?'<button data-cell="'+i+'" aria-label="Fila '+(1+Math.floor(i/3))+', columna '+(1+i%3)+'" onclick="change6('+i+')"></button>':'<span class="'+(x?'':'blank')+'">'+v+'</span>'}).join('')+'</div><div class="info">Frente</div>'
+}
+function side6(a){return '<svg viewBox="0 0 96 128">'+seq(12).map(i=>'<rect x="'+(i%3*32+1)+'" y="'+(Math.floor(i/3)*32+1)+'" width="30" height="30" rx="3" stroke="#ca9658" fill="'+(a[i%3]>=4-Math.floor(i/3)?'#f2bc63':'#29160c')+'"/>').join('')+'</svg>'}
+function views6(a){return '<div class="profiles"><div>Frente'+side6(profile(a,false))+'<small>izquierda → derecha</small></div><div>Derecha'+side6(profile(a,true))+'<small>delante → detrás</small></div></div>'}
+function change6(i){
+ if(locked)return
+ mat[i]=Math.max(0,Math.min(4,mat[i]+mode6));play(2);refresh6();$('#note').textContent=''
+}
+function refresh6(){
+ document.querySelectorAll('[data-cell]').forEach((el,i)=>{el.textContent=mat[i];el.className=mat[i]?'changed':'blank';el.setAttribute('aria-label','Fila '+(1+Math.floor(i/3))+', columna '+(i%3+1)+' : '+mat[i]+' cubos')})
+ if(mission>=4)draw6()
+}
+function rotate6(x,t){let a=dir,b=tilt,T=performance.now(),el=$('#scene');let id=++spin6
+ function turn(now){if(!el.isConnected||id!==spin6)return;let u=Math.min(1,(now-T)/340);u=u*u*(3-2*u);dir=a+(x-a)*u;tilt=b+(t-b)*u;draw6();if(u<1)requestAnimationFrame(turn)}
+ requestAnimationFrame(turn)}
+let spin6=0
+function feedback6(t,err=false){$('#note').textContent=t;$('#note').className=err?'err':''}
+function slice6(v){layer=+v;highlight=true;$('#sliceLabel').textContent='Capas de la 1 a la '+v;draw6()}
+function tip6(){
+ if(mission==1||mission==2){
+ let n=Math.max(...target)
+ $('#aids').innerHTML='<p>Cada cubo se apoya en la base o en otro cubo. Mueve el control para retirar las capas superiores.</p><label id="sliceLabel">Capas de la 1 a la '+n+'</label> <input aria-label="Número de capas visibles" type="range" min="1" max="'+n+'" value="'+n+'" oninput="slice6(this.value)">'
+ slice6(n)
+ }else $('#aids').innerHTML='<p>'+['','','','En cada columna, busca la pila más alta en la dirección de la mirada.','Los números indican las alturas finales. Alinea los dos lados marcados «Frente».','Empieza por las casillas ocupadas. Las alturas máximas deben coincidir con las dos siluetas.'][mission]+'</p>'
+}
+function animateBuild(){
+ const el=$('#scene')
+ let n=Math.max(...(mission>=4?mat:target)),t0=performance.now()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){layer=4;draw6();return}
+ function frame(t){
+ if(!el.isConnected||!locked)return
+ let time=(t-t0)/420
+ layer=Math.min(n,Math.floor(time)+1)
+ fall=.95*(1-Math.pow(Math.min(1,time%1),2))
+ if(time>=n){fall=0;layer=4;draw6();return}
+ draw6();anim=requestAnimationFrame(frame)
+ }
+ anim=requestAnimationFrame(frame)
+}
+let fall=0
+function hSafe(z,max){return z+1===max&&fall>0}
+function progress6(){$('#progress').textContent='Reto '+(idx+1)+' / 5　·　'+score+' al primer intento'}
+function type6(k){if(locked)return;let e=$('#amount');e.value=k==='C'?'':k==='⌫'?e.value.slice(0,-1):(e.value+k).slice(0,2);e.focus()}
+function show6(){
+ stopAnim();fall=0;locked=false;attempt=0;mode6=1;highlight=false;layer=4;dir=.56;tilt=.57
+ window.scrollTo(0,0);target=qs[idx].split('').map(Number);mat=Array(9).fill(0)
+ let M=mission,right=idx%2===1,front=M===3&&!right
+ progress6()
+ let ask=['','¿Cuántos cubos hay en esta construcción?','Completa el plano de alturas.','Elige la vista '+(right?'desde la derecha.':'frontal.'),'Construye el modelo a partir del plano.','Construye un modelo posible.'][M]
+ let how=['','Cuenta también los cubos ocultos. No hay huecos bajo los cubos.','Indica el número de cubos de cada pila. Deja un 0 en las casillas vacías.',right?'Mira desde la derecha. Lee las alturas de delante hacia atrás.':'Mira de frente. Lee las alturas de izquierda a derecha.','Cada número indica la altura de una pila. El cero indica una casilla vacía.','◆ indica una pila vista desde arriba. Respeta también las dos siluetas. Puede haber varias soluciones.'][M]
+ let controls='<div class="tool6"><button onclick="rotate6(dir-.47,tilt)">↶</button><button onclick="rotate6(.56,.57)">Centrar</button><button onclick="rotate6(dir+.47,tilt)">↷</button></div>'
+ let sheet=M>=4?grid6(target,false,M===5)+(M===5?views6(target):''):''
+ let input=M===1?'<input id="amount" aria-label="Número de cubos" maxlength="2" inputmode="none" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,2)" onkeydown="if(event.key===\'Enter\')check6()"> <span>cubos</span><div class="keys pad6">'+[1,2,3,4,5,6,7,8,9,0].map(v=>'<button onclick="type6('+v+')">'+v+'</button>').join('')+'</div><button onclick="type6(\'C\')">Borrar</button><button onclick="type6(\'⌫\')">⌫</button>':M===3?'<div class="profiles" id="options6"></div>':'<div class="tool6"><button id="plus6" class="sel" onclick="set6(1)">+ 1 cubo</button><button id="minus6" onclick="set6(-1)">− 1 cubo</button><button onclick="clear6()">Borrar</button></div>'+grid6(mat,true)+'<p>Toca una casilla para cambiar su altura de 0 a 4.</p>'
+ $('#app').innerHTML='<h2>'+lessons[M]+'</h2><div class="lab"><section class="panel wood"><svg id="scene" role="img" aria-label="Modelo de cubos giratorio"></svg>'+controls+'<small>Arrastra para girar o inclinar.</small><div id="aids"></div>'+ (M>=4?'<div><b>Tu construcción</b></div>':'')+'</section><section class="panel"><h3>'+ask+'</h3><p>'+how+'</p>'+sheet+'<div id="entry">'+input+'</div><div id="note" role="status"></div><div class="tool6"><button id="aide" onclick="tip6()" '+(discover?'':'hidden')+'>Pista</button><button class="gold" id="valid6" onclick="check6()">Comprobar</button><button id="reveal6" hidden onclick="reveal6()">Ver una solución</button><button id="suite6" hidden class="gold" onclick="next()">Siguiente →</button></div></section></div>'
+ if(M===5){let e=$('#scene').parentElement;e.insertAdjacentHTML('beforeend','<div id="edit6"></div>');$('#edit6').append($('#entry'));if(innerWidth<=780){$('#edit6').append($('#note'),$('#valid6').parentElement)}}
+ if(M===3){
+ let good=profile(target,right),opts=[good],add=a=>{if(!opts.some(x=>same(x,a))&&opts.length<3)opts.push(a)}
+ add(profile(target,!right));add(good.slice().reverse())
+ for(let j=0;j<3;j++){let v=good.slice();v[j]=v[j]===4?3:v[j]+1;add(v)}
+ trial=-1;qs.options=shuffle(opts);$('#options6').innerHTML=qs.options.map((a,i)=>'<div><button data-view="'+i+'" onclick="select6('+i+')">'+side6(a)+'Vista '+letter(i)+'</button></div>').join('')
+ }
+ let el=$('#scene')
+ el.onpointerdown=e=>{spin6++;drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{if(!drag)return;dir+=(e.clientX-drag[0])*.012;tilt=Math.min(1.55,Math.max(.045,tilt+(e.clientY-drag[1])*.011));drag=[e.clientX,e.clientY];draw6()}
+ el.onpointerup=el.onpointercancel=()=>drag=null
+ refresh6();draw6()
+}
+function clear6(){if(locked)return;mat.fill(0);refresh6();feedback6('')}
+function set6(n){mode6=n;$('#plus6').classList.toggle('sel',n>0);$('#minus6').classList.toggle('sel',n<0)}
+function select6(i){if(locked)return;trial=i;document.querySelectorAll('[data-view]').forEach((el,j)=>el.classList.toggle('sel',i===j))}
+function check6(){
+ if(locked)return
+ let M=mission,reason='',sol='',right=idx%2===1
+ if(M===1){
+ if(!$('#amount').value)return feedback6('Escribe un número de cubos.',true)
+ if(+$('#amount').value!==total(target))reason='Cuenta los cubos por capas, de abajo arriba.'
+ sol='De abajo arriba, contamos '+seq(Math.max(...target)).map(h=>target.filter(v=>v>h).length).join(' + ')+' = '+total(target)+' cubos.'
+ }else if(M===3){
+ if(trial<0)return feedback6('Selecciona una silueta.',true)
+ let p=profile(target,right)
+ if(!same(qs.options[trial],p))reason='Fíjate en la dirección de la mirada y en las pilas que ocultan a otras.'
+ sol='Las alturas máximas son '+p.join(' • ')+'.'
+ }else if(M===5){
+ if(!same(unit(mat),unit(target)))reason='Revisa las casillas ocupadas en la vista superior.'
+ else if(!same(profile(mat,false),profile(target,false)))reason='Compara tu vista frontal con el modelo.'
+ else if(!same(profile(mat,true),profile(target,true)))reason='Comprueba ahora las alturas vistas desde la derecha.'
+ sol='Las tres vistas coinciden. Tu construcción tiene '+total(mat)+' cubos.'
+ }else{
+ let k=mat.findIndex((v,i)=>v!==target[i])
+ if(k>=0){reason='Comprueba la fila '+(1+Math.floor(k/3))+', columna '+(k%3+1)+', contando desde la esquina superior izquierda.';document.querySelectorAll('[data-cell]')[k].classList.add('wrong')}
+ sol='Las alturas coinciden. Hay '+total(target)+' cubos en total.'
+ }
+ if(reason){attempt++;play(3);feedback6(reason,true);$('#aide').hidden=false;$('#reveal6').hidden=attempt<2;return}
+ finish6(sol,false)
+}
+function reveal6(){
+ if(locked)return
+ if(mission===1)$('#amount').value=total(target)
+ else if(mission===3)select6(qs.options.findIndex(a=>same(a,profile(target,idx%2===1))))
+ else{mat=target.slice();refresh6()}
+ event6=true;check6();event6=false
+}
+function finish6(sol){
+ let solved=!$('#reveal6').hidden&&event6
+ locked=true;if(!attempt)score++
+ progress6();play(4);$('#entry').querySelectorAll('button,input').forEach(e=>e.disabled=true)
+ for(let id of ['valid6','reveal6','aide'])$('#'+id).hidden=true
+ $('#suite6').hidden=false;$('#aids').innerHTML=''
+ feedback6((solved?'Solución. ':attempt?'¡Bien corregido! ':'¡Muy bien! ')+sol)
+ if(mission===3)rotate6(idx%2?Math.PI/2:0,.018)
+ else{
+ highlight=false;animateBuild()
+ }
+ $('#suite6').focus({preventScroll:true});$('#suite6').scrollIntoView({block:'nearest'})
+}
+let event6=false
+
+function thumb6(i){
+ if(!i)return '<svg viewBox="0 0 400 340">'+model(solids[2],{},'portrait',.42,.51,1.04,'')+'</svg>'
+ let o=box6(sets[i-1][i%5].split('').map(Number),.52,.62)
+ return '<svg viewBox="'+o.view+'">'+o.body.replaceAll('l0','l0').replace(/([#"]l)([0-3][0-2])/g,'$1x'+i+'$2').replace(/<text.*?<\/text>/g,'')+'</svg>'
+}
+function home(){fall=0;practice=false;titles.splice(0,6,...lessons);stopAnim();$('#progress').textContent='Geometría 3D　·　6.º';$('#app').innerHTML='<div class="cap" style="margin-top:16px">✦　 El taller extraordinario de　 ✦</div><h1>Leonardo da Vinci</h1><div class="mode">'+['Explorar','Experto'].map((t,i)=>'<button class="'+(discover===!i?'sel':'')+'" onclick="discover='+(!i)+';home()">'+t+'</button>').join('')+'</div><p>'+(discover?'Explora los cuerpos geométricos, cuenta cubos y reconstruye los modelos de Leonardo.':'¡Inténtalo! Las ayudas aparecen tras un error.')+'</p><div class="menu">'+titles.map((t,i)=>'<button onclick="play(2);init6('+i+')"><small>'+(done[i]?'✓ ':'')+'MISIÓN 0'+(i+1)+'</small>' +thumb6(i)+t+'</button>').join('')+'</div><details id="studio6"><summary>Talleres libres · Cuerpos y desarrollos planos</summary>'+oldNames.map((x,j)=>j?'<button onclick="init6('+j+',true)">'+x+'</button>':'').join('')+'<button onclick="free5()">✎ Crea tu desarrollo</button></details><div class=cap>Máquina voladora　·　'+count()+' / 6 piezas</div>'+(count()===6?'<button onclick="finale()">Ver el vuelo de nuevo</button>':'')}
+function controls(){let a=qs[idx],host=$('#solid').parentElement;if(a.xy){host.children[1].hidden=true;return}if(a.object)return;let d=$('#tools')||document.createElement('div');d.id='tools';d.className='tools';host.append(d);d.innerHTML='<button onclick="zoom=Math.max(.65,zoom-.15);draw()">−</button><button onclick="zoom=1;ax=.4;ay=.51;help=\'\';controls();draw()">Centrar</button><button onclick="zoom=Math.min(1.5,zoom+.15);draw()">+</button><br>'+((discover||retry)&&!a.s.curved?['Vértices','Aristas','Caras','Transparencia','Desarrollo'].map((t,i)=>{let k=['v','e','f','glass','net'][i];return '<button class="'+(help===k?'sel':'')+'" onclick="aid(\''+k+'\')">'+t+'</button>'}).join(''):'')+'<div id=hint></div>'}
+function aid(k){let closing=help===k;help=closing?'':k;controls();play(k==='net'?3:2);if(k!=='net'){draw();return}let t=performance.now(),a=qs[idx];stopAnim();function tick(now){let u=Math.min(1,(now-t)/950);if(!$('#solid'))return;$('#solid').innerHTML=unfold(a.s,closing?1-u:u);if(u<1)anim=requestAnimationFrame(tick);else if(closing)draw();else $('#hint').textContent='Pulsa Desarrollo para volver a plegar el cuerpo.'}anim=requestAnimationFrame(tick)}
+function tip(a){if(!mission)return ['Sus seis caras son cuadrados.','Tiene seis caras rectangulares y no todas son cuadradas.','Sus dos bases son triángulos.','Cuatro triángulos se unen sobre un cuadrado.','Una base circular y un vértice.','Toda su superficie es curva y no tiene base.','Dos bases circulares paralelas.','Sus bases tienen cinco lados.'][solids.indexOf(a.s)];if(a.xy)return a.mark?'Las caras opuestas no comparten ninguna arista.':'Imagina el plegado. Las caras no deben superponerse.';if(a.identity)return 'Cuenta también los elementos ocultos. Usa las herramientas.';if(a.kind)return 'Gira el cuerpo y revisa tu selección. Pulsa de nuevo para desmarcar.';if(a.object)return 'Observa las bases y las superficies curvas.';return 'Observa las caras y gira el cuerpo.'}
+function model(s,a,id,rx,ry,z,h){
+let hue=hues[s.type??2],angle=ry*180/Math.PI,lit=(n,l)=>'hsl('+n+' 78% '+l+'%)',out='<defs><radialGradient id="'+id+'ball" cx=".28" cy=".2" r=".83"><stop stop-color="white"/><stop offset=".18" stop-color="#b2ecff"/><stop offset=".57" stop-color="#447498"/><stop offset=".9" stop-color="#152a44"/><stop offset="1" stop-color="#93d4f1"/></radialGradient></defs>';
+if(s.type===5)return out+'<g transform="translate(200 170) scale('+z+')"><circle r="113" fill="url(#'+id+'ball)" stroke="#d3faff"/><ellipse rx="112" ry="'+(12+38*Math.abs(Math.sin(rx)))+'" fill="none" stroke="#fff9" stroke-dasharray="5 6" transform="rotate('+angle+')"/></g>'
+let v=s.v.map(([x,y,w])=>{let X=x*Math.cos(ry)+w*Math.sin(ry),Z=-x*Math.sin(ry)+w*Math.cos(ry),Y=y*Math.cos(rx)-Z*Math.sin(rx),k=(s.type===1?73:84)*z;return [200+X*k,170-Y*k,y*Math.sin(rx)+Z*Math.cos(rx)]})
+let fs=s.f.map((f,i)=>({f,i,d:f.reduce((t,j)=>t+v[j][2],0)/f.length})).sort((a,b)=>a.d-b.d),visible=new Set,show=h==='glass'||a.kind==='edge';
+for(let {f,i,d} of fs){
+let points=f.map(j=>v[j].slice(0,2).join(',')).join(' '),sel=a.kind==='face'&&selected.has(i),hot=a.highlight?.includes(i),color=sel?116:hot?50:h==='f'?hue+47*i:hue,b=42+11*d,ref=id+'g'+i
+let area=f.reduce((t,j,k)=>{let l=f[(k+1)%f.length];return t+v[j][0]*v[l][1]-v[l][0]*v[j][1]},0)
+if(area>0)f.forEach(j=>visible.add(j))
+out+='<linearGradient id="'+ref+'" x1="0" x2="1" y1="0" y2="1">'+[0,.12,.48,.74,1].map((p,j)=>'<stop offset="'+p+'" stop-color="'+lit(color,Math.min(96,Math.max(9,b+[28,5,-12,6,-17][j])))+'"/>').join('')+'</linearGradient><polygon '+(a.kind==='face'?'data-pick="'+i+'"':'')+' points="'+points+'" fill="url(#'+ref+')" fill-opacity="'+(show?.36:1)+'" stroke="'+(sel?'#dcff9e':s.curved?lit(color,b):'#ffe8b6')+'" stroke-width="'+(sel?4:s.curved?.8:1.55)+'" '+(h==='f'?'class="appear" style="animation-delay:'+i*.14+'s"':'')+'/>'
+}
+if(s.curved)return out;
+if(show||h==='e')out+=edges(s).map(([i,j],k)=>{let attr='x1="'+v[i][0]+'" y1="'+v[i][1]+'" x2="'+v[j][0]+'" y2="'+v[j][1]+'"',sel=a.kind==='edge'&&selected.has(k),back=!visible.has(i)||!visible.has(j);return '<line '+attr+' stroke="'+(sel?'#aaff62':'#ffe6a1')+'" stroke-width="'+(sel?6:3)+'" '+(back?'stroke-dasharray="6 5"':'')+' pointer-events="none" '+(h==='e'?'class="appear" style="animation-delay:'+k*.095+'s"':'')+'/>'+(a.kind==='edge'?'<line '+attr+' data-pick="'+k+'" stroke="transparent" stroke-width="15"/>':'')}).join('')
+if(id==='live'&&(h||mission>=3))out+=v.map(([x,y],i)=>'<g pointer-events="none" '+(h==='v'?'class="appear" style="animation-delay:'+i*.14+'s"':'')+'><circle cx="'+x+'" cy="'+y+'" r="'+(h==='v'?7:3)+'" fill="#ffe88a" stroke="#501900"/><text x="'+(x+(x<200?-9:9))+'" y="'+(y+(y<170?-8:15))+'" text-anchor="middle" fill="white" stroke="#170701" stroke-width="3" paint-order="stroke" font-weight="bold" font-size="16">'+letter(i)+'</text></g>').join('')
+return out}
+function draw(){stopMotion();let a=qs[idx],svg=$('#solid');if(a.xy){svg.style.touchAction='manipulation';svg.innerHTML=diagram(a);svg.onpointerdown=null;svg.onpointerup=null;svg.onclick=e=>{let b=e.target.closest('[data-opt]');if(b)choose(+b.dataset.opt)};return}if(a.object&&!a.reveal){let i=objects.indexOf(a.object);svg.innerHTML='<svg x="50" y="0" width="300" height="300" viewBox="'+(i%4*100+2)+' '+(Math.floor(i/4)*100+2)+' 96 96"><image width="400" height="400" href="'+sheet+'"/></svg><text x="200" y="329" fill="#ffe7b0" text-anchor="middle" font-size="21">'+a.object+'</text>';return}
+svg.innerHTML=help==='net'?unfold(a.s,1):model(a.s,a,'live',ax,ay,zoom,help);if(a.reveal)svg.animate([{opacity:0,transform:'rotateY(-80deg)'},{opacity:1,transform:'rotateY(0deg)'}],{duration:750})
+if($('#hint'))$('#hint').textContent=help==='net'?'Pulsa Desarrollo para volver a plegar el cuerpo.':help==='glass'?'Las aristas ocultas se muestran con líneas discontinuas.':help==='v'?a.s.v.length+' vértices':help==='f'?a.s.f.length+' caras':help==='e'?edges(a.s).length+' aristas':''
+}
+function stopMotion(){cancelAnimationFrame(anim)}
+function unfold(s,t){
+let u=(1-Math.cos(t*Math.PI))/2,polys=[],pi=Math.PI,cos=Math.cos,sin=Math.sin
+if(s.type===3){
+let base=[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],a=Math.acos(-1/2.6)*(1-u);polys.push(base)
+for(let i=0;i<4;i++){let p=base[i],q=base[(i+1)%4],r=1+2.6*cos(a);polys.push([p,q,[(p[0]+q[0])*r/2,(p[1]+q[1])*r/2,2.6*sin(a)]])}
+}else{
+let n=s.n,chain=[[0,0]],flat=[[0,0]],x=0,y=0
+for(let i=0;i<n;i++){let p=s.v[i],q=s.v[(i+1)%n],w=Math.hypot(p[0]-q[0],p[2]-q[2]),a=i*2*pi/n,b=a*(1-u),[X,Y]=chain[i];chain.push([X+w*cos(b),Y+w*sin(b)]);x+=w*cos(a);y+=w*sin(a);flat.push([x,y]);let [j,k]=chain[i+1];polys.push([[X,0,Y],[j,0,k],[j,2,k],[X,2,Y]])}
+for(let sign of [-1,1])polys.push(flat.slice(0,n).map(([X,Y])=>[X,(sign===1?2:0)+sign*Y*sin(u*pi/2),Y*cos(u*pi/2)]))
+}
+let r=(1-u)*.6,b=(1-u)*.5;polys=polys.map(P=>P.map(([x,y,z])=>[x*cos(r)-z*sin(r),y*cos(b)-(z*cos(r)+x*sin(r))*sin(b),y*sin(b)+(z*cos(r)+x*sin(r))*cos(b)]))
+let all=polys.flat(),range=i=>[Math.min(...all.map(p=>p[i])),Math.max(...all.map(p=>p[i]))],[l,h]=range(0),[j,k]=range(1),scale=Math.min(366/(h-l),304/(k-j))
+return polys.map((P,i)=>({i,P,d:P.reduce((a,p)=>a+p[2],0)/P.length})).sort((a,b)=>a.d-b.d).map(({P,i})=>'<polygon points="'+P.map(([x,y])=>[200+scale*(x-(l+h)/2),170+scale*(y-(j+k)/2)].join(',')).join(' ')+'" fill="hsl('+((hues[s.type??2]+i*27)%360)+' 65% 45%)" stroke="#ffe8ae" stroke-width="2"/>').join('')
+}
+let pieces=['el larguero','el ala izquierda','el ala derecha','el timón','las poleas','los pedales']
+function next(){stopAnim();if(++idx<qs.length){play(3);show();return}if(practice){$('#app').innerHTML='<div class="panel end"><h2>Taller completado</h2><p>'+score+' / '+qs.length+' al primer intento</p><button onclick="init6('+mission+',true)">Volver a jugar</button> <button onclick="home()">Taller</button></div>';return}done[mission]=true;try{localStorage.leoCabinet6es=JSON.stringify(done)}catch{}play(2);let n=Array.from({length:6},(_,i)=>(i+mission+1)%6).find(i=>!done[i]);$('#progress').textContent='Máquina voladora · '+count()+' / 6';$('#app').innerHTML='<div class="panel end"><small>Misión '+(mission+1)+' superada</small><h2>Has conseguido '+pieces[mission]+' !</h2>'+plane(false)+'<p>'+score+' / '+qs.length+' al primer intento</p><button onclick="home()">Taller</button><button onclick="start('+mission+')">Repetir</button><button class="gold" onclick="'+(n===undefined?'finale()':'start('+n+')')+'">'+(n===undefined?'Iniciar el vuelo':'Misión '+(n+1)+' →')+'</button></div>'}
+function plane(f){let wing='<path d="M302 131 Q155 4 14 68 Q63 72 87 129 Q119 102 166 151 Q202 130 238 165 L300 154Z" fill="#ecc88e"/><path d="M302 132 Q136 23 14 68 M302 135 Q144 47 87 129 M302 140 Q202 85 166 151 M302 142 Q263 110 238 165" fill="none"/>'
+return '<svg viewBox="0 0 600 245" width="92%" style="max-height:34vh"><g class="'+(f?'plane':'')+'" stroke="#8c511e" stroke-width="3" fill="#efb659">'+['<path d="M74 81 L300 140 526 81" fill="none" stroke-width="8"/>','<g class="wing">'+wing+'</g>','<g transform="translate(600 0) scale(-1 1)"><g class="wing">'+wing+'</g></g>','<path d="M300 177L245 227L300 211L355 227Z"/>','<circle cx="300" cy="142" r="26"/><circle cx="300" cy="142" r="12" fill="#461e0d"/>','<path d="M286 115L300 64L314 115L306 198H294Z"/>'].map((p,i)=>'<g opacity="'+(done[i]?1:.14)+'" class="'+(f?'appear':'')+'" style="animation-delay:'+i*.32+'s">'+p+'</g>').join('')+'</g></svg>'}
+function finale(){play(5);$('#app').innerHTML='<div class="end panel sky"><small>Florencia　 ·　 Has superado las seis misiones</small>'+plane(true)+'<div class="appear" style="animation-delay:3s"><small>Diploma de geometría　•　6.º</small><h1>Maestro de los cuerpos geométricos</h1><p>¡Has construido la máquina voladora de Leonardo!</p><button onclick="home()">Volver al taller</button><button onclick="finale()">Ver el vuelo de nuevo</button></div></div>'}
+home()
+function gear(x,y,r,reverse){
+let points=Array.from({length:64},(_,i)=>{let a=i*Math.PI/32,w=i%4<2?48:40;return [w*Math.cos(a),w*Math.sin(a)].join(',')}).join(' ')
+return '<svg class="gear" style="left:'+x+'%;top:'+y+'%;width:'+r+'px;animation-direction:'+(reverse?'reverse':'normal')+'" viewBox="-51 -51 102 102"><defs><linearGradient id="br'+r+'" x2="1" y2="1"><stop stop-color="#805024"/><stop offset=".38" stop-color="#f6c578"/><stop offset=".55" stop-color="#6b340b"/><stop offset="1" stop-color="#eab969"/></linearGradient></defs><polygon points="'+points+'" fill="url(#br'+r+')" stroke="#e0a044"/><circle r="33" fill="#201107"/><path d="M-34 0H34 M-17 -29L17 29 M-17 29L17 -29" stroke="url(#br'+r+')" stroke-width="7"/><circle r="11" fill="url(#br'+r+')" stroke="#ffdb8d"/><circle r="5" fill="#291508"/></svg>'}
+document.querySelector('.dust').insertAdjacentHTML('beforeend',gear(91,25,78,false)+gear(93,20,50,true))
+</script></html>
