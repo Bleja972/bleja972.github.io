@@ -1,0 +1,281 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La pâtisserie extraordinaire – Proportionnalité · 6ᵉ</title><meta name="description" content="Résous 50 problèmes de 6ᵉ en 10 missions. Adapte les recettes, compare les prix au kilo et utilise des tableaux, des pourcentages et des échelles."><meta property="og:image" content="https://bleja972.github.io/assets/patisserie-proportionnalite-6e/fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/jeux/patisserie-proportionnalite-6e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/patisserie-proportionnalite-6e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/patisserie-proportionnalite-6e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/patisserie-proportionnalite-6e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/patisserie-proportionnalite-6e/"><style>:root{--hd:url(/assets/patisserie-proportionnalite-6e/food.webp)}header a{color:inherit;text-decoration:none;padding:.35em}:root{--MORE:url(https://bleja972-github-io.pages.dev/medias-jeux/f900f40add138b574cd5d1bf169d6319273eb465.webp)}:root{--FOOD:url(https://bleja972-github-io.pages.dev/medias-jeux/b60c56725cf3471f678ec8f550e87be0220c45b4.webp)}:root{--BG:url(https://bleja972-github-io.pages.dev/assets/patisserie-ce1/2.webp)}*{box-sizing:border-box}body{margin:0;color:#ffefd6;font:clamp(16px,1.3vw,34px) system-ui;background:#291309}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b080477,#24100a30 60%,#170800a3),var(--BG) center/cover;z-index:-1}
+button{color:inherit;font:inherit;font-weight:650;border:1px solid #deb06d99;background:#28130cec;border-radius:2em;padding:.6em 1.1em;cursor:pointer;transition:transform .18s,filter .2s}button:hover:not(:disabled),button:focus-visible{filter:brightness(1.2);transform:translateY(-3px);outline:2px solid #ffd585}button:disabled{opacity:.55;cursor:default}
+header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}header{justify-content:space-between;padding:1.6vh 3vw;font-size:.86em}main{text-align:center;width:94%;margin:auto;padding-bottom:2vh}
+h1,h2,p{margin:.28em auto}h1,h2{font:italic bold min(5.2vw,9vh) Georgia;color:#ffebbf;text-shadow:0 3px 8px #170804}h2{font-size:clamp(27px,3vw,70px)}small,.tag{font:bold .74em system-ui;text-transform:uppercase;letter-spacing:.16em;color:#ffda99;text-shadow:0 1px 5px #150601}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1em;width:min(84vw,158vh);margin:3vh auto}.tile{border-radius:1em;padding:0;overflow:hidden;background:linear-gradient(#612919,#210e08);box-shadow:0 6px 21px #18060077;position:relative}.tile b{display:grid;place-items:center;min-height:3.1em;font:600 1.04em Georgia;padding:.3em}.tile small{position:absolute;left:.6em;top:.6em;background:#270f08ed;border:1px solid #ecc389;padding:.42em .6em;border-radius:2em}.pic{display:block;background-image:var(--FOOD);background-size:200% 200%;background-position:var(--x) var(--y);height:clamp(95px,19vh,23vw)}.extra{background-image:var(--MORE)}
+.gold,.answer{background:linear-gradient(#fff4d5,#eec083);color:#441a0a;box-shadow:0 .2em #783f20}.answer{font:bold 1.45em Georgia;min-width:4em}.panel{margin:1vh auto;width:min(96%,58em);padding:1.2em;background:linear-gradient(120deg,#36170df7,#1f0e08ed);border:1px solid #ffcc85;border-radius:1.5em;box-shadow:0 12px 45px #20080580}.stage{display:flex;align-items:center;justify-content:space-evenly;gap:2em;margin:1.2em auto}.work{width:48%}.work p{font-weight:550;line-height:1.45}
+.plate{position:relative;width:min(32vw,44vh);aspect-ratio:1;border-radius:100%;background:radial-gradient(#d5c8ae 59%,#fff5de 64%,#ba8743 65%,#fff7dd 66%,#e0cba6 69%,#ac7540 70%);box-shadow:0 12px 20px #0007;margin:auto}.square{border-radius:8%;background:linear-gradient(135deg,#fff3d6,#c0a885);border:4px double #c4914c}.piece{position:absolute;inset:7%;background-size:224% 224%;background-position:var(--px) var(--py);background-image:var(--FOOD);clip-path:var(--cut);transition:filter .65s,opacity .65s,translate .65s;animation:serve .65s both;animation-delay:var(--delay)}.dim{filter:grayscale(1);opacity:.19}.mac{background-image:var(--MORE);background-size:200%;background-position:left top;border-radius:50%;inset:auto;clip-path:circle(48%)}
+@keyframes serve{from{transform:translate(var(--dx),var(--dy)) scale(.92)}to{transform:none}}
+.knife{width:75%;position:absolute;top:45%;left:46%;transform-origin:5% 50%;animation:slice 1s both;pointer-events:none}@keyframes slice{0%{opacity:0;transform:translate(20%,-60%) rotate(-85deg)}25%{opacity:1}75%{transform:rotate(25deg);opacity:1}100%{opacity:0;transform:translate(55%,20%) rotate(35deg)}}
+.fr{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;min-width:1em;margin:0 .2em}.fr>*+*{border-top:.08em solid}.eq{font:bold 1.75em Georgia;margin:.4em}.fr input{font:inherit;width:1.65em;text-align:center;color:#431908;background:#fff2cf;border-radius:.2em;border:0;margin:.08em}.fr input:focus{outline:3px solid #f49941}.fr input:disabled{background:transparent;color:inherit}.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:.32em;margin:.8em auto;max-width:23em}.pad button{padding:.37em .1em;background:#64301e;border-radius:.55em}.pad button:last-child{grid-column:span 2}.mini{width:min(18vw,22vh);margin:.6em auto}.mini .knife{display:none}#feedback{min-height:1.7em;font-weight:650;color:#ffda91}.cake{height:auto;position:relative;width:min(39vh,70vw);aspect-ratio:1;margin:1em auto;border-radius:1em}.fire{position:absolute;width:3%;height:7%;background:radial-gradient(ellipse at bottom,#fff,#ffca39 56%,#ff6100);border-radius:90% 15% 60% 50%;box-shadow:0 0 15px orange;animation:burn .23s infinite alternate}@keyframes burn{to{transform:skew(11deg) scaleY(.8)}}
+.crumb{position:fixed;top:-4vh;pointer-events:none;animation:fall 1.7s ease-in forwards;width:.55em;height:.85em;border-radius:40% 5%;background:#ffcf74}@keyframes fall{to{transform:translate(7vw,112vh) rotate(680deg)}}
+@media(max-width:850px){.grid{width:98%;grid-template-columns:repeat(2,1fr);gap:.6em}.pic{height:13vh}.tile b{font-size:.94em}h1{font-size:9vw}.stage{flex-direction:column;gap:.8em}.work{width:100%}.plate{width:min(48vw,25vh)}.mini{width:19vw}.panel{padding:.65em;width:100%}header{font-size:12px}nav{gap:.3em}.row{gap:.4em}.eq{font-size:1.4em}.answer{min-width:2.5em;padding:.48em}.tag{letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.knife,.crumb{display:none}}
+.topping{position:absolute;top:0;width:10%;aspect-ratio:1;animation:drop 1s both;pointer-events:none}.berry{background:var(--FOOD) 12% 9%/970%;border-radius:65% 60% 75% 35%;box-shadow:1px 3px 4px #32080377}.chip{background:linear-gradient(120deg,#ad6040,#341106 54%,#914c31);height:4%;border-radius:50% 10%;box-shadow:2px 3px #371308}
+@keyframes drop{0%{transform:translateY(-13vh) rotate(-60deg);opacity:0}25%{opacity:1}72%{transform:translateY(17vh) rotate(130deg)}84%{transform:translateY(15vh) rotate(149deg)}100%{transform:translateY(17vh) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.topping{display:none}}
+@media(min-width:851px){.work p{font-size:1.26em}.panel{margin-top:3vh}}
+ 
+.tablet2{position:relative;width:min(35vw,55vh);display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1.5px,.105vw,3px);background:#000;padding:1.6%;border-radius:.7em;box-shadow:0 0 0 3px #ffd9a1,0 12px 19px #10050099;margin:auto}
+.tablet2 i{aspect-ratio:1;border-radius:2%;background:var(--FOOD) 58.9% 57.8%/900% 900%;box-shadow:inset 0 0 0 1px #431d0e,inset 2px 2px 4px #fff5;animation:place2 .35s backwards}
+.tablet2 .grey{background:linear-gradient(135deg,#f1f3f5,#b1b8c0);box-shadow:inset 2px 2px 3px white,inset -3px -3px 4px #67717c}
+.tablet2 .grey:before{content:'';display:block;margin:11%;aspect-ratio:1;border-radius:6%;background:linear-gradient(145deg,#c7cdd3,#e6e9ed);border:1px solid #9fa5aa}
+@keyframes place2{from{transform:translateY(-8%);opacity:0}}
+@media(max-width:850px){.tablet2{width:min(78vw,38vh)}}
+@media(prefers-reduced-motion:reduce){.tablet2 i{animation:none}}
+
+.dish{width:37%}.showpiece{width:100%;height:auto;aspect-ratio:1;border:3px double #ddbd77;border-radius:1em;box-shadow:0 10px 24px #100703;animation:serve .6s both;--dx:0;--dy:20px}
+.stage{margin:.5em 0;gap:1em}.work{width:55%}.work p{font-size:clamp(17px,1.3vw,34px);line-height:1.42}.work nav{margin:.9em auto}.work nav button{padding:.52em 1em}#val{width:5.2em;background:#fff3dc;color:#482007;border-radius:.4em;font:bold 1.4em Georgia;text-align:center;padding:.18em;border:1px solid #e8ba68}
+.pad{max-width:19em;grid-template-columns:repeat(6,1fr);margin:.55em auto}.pad button:last-child{grid-column:auto}.pad button{padding:.3em 0}
+#feedback{line-height:1.45;margin:.8em auto;color:#ffe5b6}#hint{font-size:.84em;border:0;text-decoration:underline;background:none}#lots span{display:inline-block;font-size:.81em;margin:.8em .15em 0;padding:.28em .55em;border-radius:.4em;background:#f4cd94;color:#421f0c;font-weight:bold;animation:place2 .42s backwards}.result{font:bold 1.8em Georgia;color:#ffda8b;margin-top:.7em}
+@media(max-width:850px){.work{width:100%}.dish{width:min(35vw,22vh)}.stage{gap:.15em}.panel{margin-top:.25em}.work p{font-size:16px}.pad{margin:.4em auto}#feedback{margin:.35em auto}#lots{display:flex;justify-content:center;flex-wrap:wrap;width:82vw;position:relative;left:50%;transform:translateX(-50%)}#lots span{font-size:.84em}}
+body.island{--BG:url(/assets/patisserie-proportionnalite-6e/isle.webp)}header a{background:#28130ce8;border-radius:20px;padding:.55em .9em}header button,header a{font-size:.96em}.tag,main>small{display:inline-block;background:#251009e0;border-radius:1em;padding:.35em 1em}main>p{width:fit-content;background:#29130ccc;padding:.25em 1em;border-radius:1em}
+ @media(max-width:850px){header{justify-content:center;gap:.45em}header button,header a{font-size:11px;padding:.5em .7em}#lots span{margin:.35em .1em}} 
+.stage.math .dish{width:min(42%,24em)}
+.math .showpiece{width:min(10vh,6em);vertical-align:middle}
+.math details{margin:.5em auto;font-size:clamp(15px,1vw,22px)}
+.math summary{cursor:pointer;color:#ffdc94;font-weight:bold}
+.math table{border-collapse:collapse;width:100%;margin:.45em auto;background:#fff2d6;color:#421f0c;font-variant-numeric:tabular-nums}
+.math td,.math th{padding:.35em;border:1px solid #aa7342}
+.math th{text-align:left;width:48%}.math td{width:26%;font-weight:bold}.math .unknown{background:#ffcf77}
+#scratch{width:100%;box-sizing:border-box;font:600 19px Georgia;text-align:right;padding:.35em;color:#422211;background:#fff7e6;border-radius:.45em;margin:.4em auto}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#keys button{padding:.38em 0;font:bold 18px Georgia;min-height:36px;border-radius:.5em}
+#steps{display:block;max-height:4.2em;line-height:1.4;overflow:auto;overflow-wrap:anywhere;white-space:pre-line}
+#copyCalc{font-size:.92em;margin-top:.4em}
+@media(max-width:850px){.stage.math .dish{width:min(100%,24em)}.math .work{display:contents}.math .work p{order:-1;margin:.3em auto}.math .showpiece{display:none}.math details{margin:.3em auto}}
+.math .showpiece{width:min(15vh,8em);display:inline-block}
+.math .work p{margin:.65em auto}
+.math details{margin:.35em auto}
+.math summary{font-family:Georgia,serif;font-size:1.13em}
+.fraisier{background:url(https://bleja972-github-io.pages.dev/assets/patisserie-proportionnalite/fraisier.webp) center/100% 100% no-repeat;padding:6% 8% 12%;margin:.3em auto;filter:drop-shadow(0 6px 6px #160600a8)}
+.math .fraisier table{background:transparent;margin:0;table-layout:fixed;color:#481b0c}
+.math .fraisier :is(td,th){border:0;padding:.3em .18em;font:bold 1.14em Georgia,serif;line-height:1.15;height:2.1em}
+.math .fraisier th{font-size:1em;text-align:center;overflow-wrap:anywhere}
+.math .fraisier td{border-left:2px solid #884422c9}
+.math .fraisier tr+tr>*{border-top:2px solid #884422c9}
+.math .fraisier .unknown{background:#ffbf4944;color:#a50e34;font-size:1.32em}
+#steps{font:bold 1.1em/1.35 Georgia;color:#ffdf9a}
+#scratch{margin:.22em 0}
+#keys,.pad{gap:3px;max-width:23em;margin:.4em auto;align-items:center}
+#keys button,.pad button{position:relative;isolation:isolate;border:0;background:none;box-shadow:none;padding:0 0 .4em;min-height:42px;height:clamp(42px,6.1vh,4vw);color:#341110;font:bold clamp(19px,1.6vw,33px) Georgia,serif;text-shadow:0 1px 2px #fff9;border-radius:50%;touch-action:manipulation}
+#keys button:before,.pad button:before{content:'';position:absolute;inset:0;z-index:-1;background:url(https://bleja972-github-io.pages.dev/assets/patisserie-proportionnalite/macaron.webp) center/100% 100% no-repeat;filter:hue-rotate(var(--h,0deg)) drop-shadow(0 3px 2px #10040099)}
+:is(#keys,.pad) button:nth-child(3n+2){--h:55deg}
+:is(#keys,.pad) button:nth-child(3n){--h:130deg}
+#keys button:nth-child(5n+4),.pad button:nth-child(4n){--h:285deg}
+#keys button.gold{--h:45deg;grid-column:span 2}
+#keys button:active,.pad button:active{transform:translateY(3px) scale(.93)}
+@media(max-width:850px){.math .showpiece{display:none}.math .work p{margin:.15em auto}.math .fraisier th{font-size:.92em}.math .fraisier td{font-size:1em}}
+@media(min-width:851px) and (max-height:800px){.math #keys button{height:42px}.math .showpiece{width:5em}.panel:has(.math){margin:.2em auto;padding:.45em 1em}.math .stage{margin:0}}
+#keys button:before,.pad button:before{max-width:1.55em;margin:auto;font-size:clamp(35px,5vh,3.8vw)}
+#keys button.gold:before,#keys button:nth-last-child(3):before{max-width:2em}
+#keys button,.pad button{padding-bottom:.25em}
+@media(max-width:850px){.pad{width:100%;max-width:22em;grid-template-columns:repeat(4,1fr)}.math #controls{width:100%}.pad button:before{max-width:1.55em}}
+.pic.hd{background-image:var(--hd)}
+.pic.showpiece{position:relative;overflow:hidden}
+.showpiece canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#keys button.gold{grid-column:auto}
+.math .fraisier th{width:39%}.math .fraisier td{width:auto;font-size:1em}
+.math .fraisier tr:has(td:nth-of-type(3)) td{font-size:.92em}
+.math .showpiece{width:min(17vh,9em)}
+.solved.math .showpiece{width:min(27vh,14em);display:inline-block}
+.solved.math .work p{font-size:1em}
+#steps{font-size:1em}
+.math table .unknown.done{color:#05472f;background:#fbe092;animation:place2 .6s}
+.math .work{min-width:0}
+.math .work nav button{font-size:.95em}
+.math #lots{display:none}
+.math #keys button{min-width:0}
+#feedback:empty{margin:0}
+.math .result{font-size:1.35em;margin-top:.25em}
+@media(max-width:850px){.math .work p{order:-2}.math .showpiece{display:none}.math.solved .showpiece{order:0;width:160px}.math #controls{order:1}.math #feedback{order:2}.math #actions{order:3}.math .dish{max-width:100%}.math .fraisier{width:100%}.math .fraisier td{font-size:.9em}.math .work{display:contents}#lots:empty{display:none}}
+@media(min-width:851px) and (max-height:850px){.stage.math{margin:0}.math .work p{margin:.2em auto}.math .showpiece{width:12vh}.panel:has(.math){margin-top:.1em;padding:.6em}.math .fraisier{margin:0}.math .pad button,.math #keys button{height:39px;min-height:39px}}
+.replay{display:block;margin:.6em auto 0;font-size:.81em;padding:.35em .8em}
+.ratio6{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.04;text-align:center;margin:0 .2em}.ratio6 b{border-top:1.5px solid;margin-top:1px}
+.math.solved .showpiece{width:min(28vh,14em)}
+@media(max-width:850px){.math.solved .showpiece{width:min(42vw,21vh)}.math summary{padding:4px}.math #lots:empty{display:none}}
+header{flex-wrap:wrap}.tile b{overflow-wrap:anywhere}html:lang(zh) .tile b{font-style:normal}@media(max-width:850px){header nav{flex-wrap:wrap}.work,.dish,.stage{min-width:0}.math .fraisier th{font-size:.83em}} </style><header><nav><a href="/">⌂ Accueil</a><a href="/assets/patisserie-proportionnalite-6e/fr.pdf" target="_blank" rel="noopener" title="Exercices et corrigé">PDF</a><button onclick="menu()">← Vitrine</button></nav><nav><button id="decor" onclick="switchScene()">Décor · Paris</button><button id=sound onclick="mute()">Son activé</button><button onclick="screenMode()">Plein écran</button></nav></header><main id=app></main><script>const {lesson,titles,pics}={"lesson": [{"q": [{"text": "Chaque tarte coûte 12,50 €, quel que soit le nombre acheté. Le prix total est-il proportionnel au nombre de tartes ?", "answer": "Oui", "unit": "", "hint": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Essaie de doubler la quantité.", "why": "Le prix par tarte reste constant. Pour deux fois plus de tartes, on paie deux fois plus.", "tab": null, "options": ["Oui", "Non"], "pic": 0, "groups": []}, {"text": "La livraison coûte 4 € par commande, en plus de 3 € par brownie. Le prix livré est-il proportionnel au nombre de brownies ?", "answer": "Non", "unit": "", "hint": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Essaie de doubler la quantité.", "why": "Un brownie livré coûte 7 € et deux coûtent 10 €. Le prix ne double pas à cause des 4 € fixes.", "tab": null, "options": ["Oui", "Non"], "pic": 2, "groups": []}, {"text": "Pour les commandes de 4, 6 et 10 parts, le chef utilise respectivement 90 g, 135 g et 225 g de fraises. Ces masses sont-elles proportionnelles aux nombres de parts ?", "answer": "Oui", "unit": "", "hint": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Essaie de doubler la quantité.", "why": "90 ÷ 4 = 135 ÷ 6 = 225 ÷ 10 = 22,5. Il faut toujours 22,5 g par part.", "tab": null, "options": ["Oui", "Non"], "pic": 5, "groups": []}, {"text": "Un macaron coûte 2 €. Pour cinq macarons achetés, le sixième est offert. Le prix payé est-il proportionnel au nombre de macarons emportés ?", "answer": "Non", "unit": "", "hint": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Essaie de doubler la quantité.", "why": "Un macaron coûte 2 €, mais six coûtent 10 € au lieu de 12 €. Le prix par macaron change.", "tab": null, "options": ["Oui", "Non"], "pic": 4, "groups": []}, {"text": "Un four cuit 6 ou 12 tartelettes en une seule fournée de 18 min. La durée est-elle proportionnelle au nombre de tartelettes ?", "answer": "Non", "unit": "", "hint": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Essaie de doubler la quantité.", "why": "Le nombre de tartelettes double, mais la cuisson dure encore 18 min. Elle ne dure pas 36 min.", "tab": null, "options": ["Oui", "Non"], "pic": 1, "groups": []}]}, {"q": [{"text": "Pour 4 brownies, il faut 75 g de chocolat. À recette identique, quelle masse faut-il pour 12 brownies ?", "answer": 225.0, "unit": "g", "hint": "Cherche comment passer de 4 à 12. Applique la même opération à la masse.", "why": "12 ÷ 4 = 3. Donc 75 g × 3 = 225 g.", "tab": ["Brownies", "Chocolat (g)", [4, 12], [75, null], 225.0], "options": null, "pic": 2, "groups": []}, {"text": "Pour 12 brownies, il faut 270 g de chocolat. À recette identique, quelle masse faut-il pour 6 brownies ?", "answer": 135.0, "unit": "g", "hint": "Cherche comment passer de 12 à 6. Applique la même opération à la masse.", "why": "6 ÷ 12 = 0,5. Donc 270 g × 0,5 = 135 g.", "tab": ["Brownies", "Chocolat (g)", [12, 6], [270, null], 135.0], "options": null, "pic": 2, "groups": []}, {"text": "Pour 15 brownies, il faut 225 g de chocolat. À recette identique, quelle masse faut-il pour 5 brownies ?", "answer": 75.0, "unit": "g", "hint": "Cherche comment passer de 15 à 5. Applique la même opération à la masse.", "why": "5 brownies, c’est le tiers de 15. Il faut donc 225 g ÷ 3 = 75 g.", "tab": ["Brownies", "Chocolat (g)", [15, 5], [225, null], 75.0], "options": null, "pic": 2, "groups": []}, {"text": "Pour 8 brownies, il faut 180 g de chocolat. À recette identique, quelle masse faut-il pour 20 brownies ?", "answer": 450.0, "unit": "g", "hint": "Cherche comment passer de 8 à 20. Applique la même opération à la masse.", "why": "20 ÷ 8 = 2,5. Donc 180 g × 2,5 = 450 g.", "tab": ["Brownies", "Chocolat (g)", [8, 20], [180, null], 450.0], "options": null, "pic": 2, "groups": []}, {"text": "Pour 16 brownies, il faut 360 g de chocolat. À recette identique, quelle masse faut-il pour 12 brownies ?", "answer": 270.0, "unit": "g", "hint": "Cherche comment passer de 16 à 12. Applique la même opération à la masse.", "why": "12 ÷ 16 = 0,75. Donc 360 g × 0,75 = 270 g.", "tab": ["Brownies", "Chocolat (g)", [16, 12], [360, null], 270.0], "options": null, "pic": 2, "groups": []}]}, {"q": [{"text": "Le kilo de mangues coûte 8 €. Combien coûtent 750 g de ces fruits au même tarif ?", "answer": 6.0, "unit": "€", "hint": "Un kilogramme vaut 1 000 g. Exprime la masse en kilogrammes avant de calculer le prix.", "why": "750 g = 0,75 kg. À 8 € par kilo, on paie 8 × 0,75 = 6 €.", "tab": ["Masse (g)", "Prix (€)", [1000, 750], [8, null], 6.0], "options": null, "pic": 1, "groups": []}, {"text": "Le kilo de fraises coûte 14 €. Combien coûtent 350 g de ces fruits au même tarif ?", "answer": 4.9, "unit": "€", "hint": "Un kilogramme vaut 1 000 g. Exprime la masse en kilogrammes avant de calculer le prix.", "why": "350 g = 0,35 kg. À 14 € par kilo, on paie 14 × 0,35 = 4,9 €.", "tab": ["Masse (g)", "Prix (€)", [1000, 350], [14, null], 4.9], "options": null, "pic": 1, "groups": []}, {"text": "Le kilo de goyaves coûte 6,5 €. Combien coûtent 1200 g de ces fruits au même tarif ?", "answer": 7.8, "unit": "€", "hint": "Un kilogramme vaut 1 000 g. Exprime la masse en kilogrammes avant de calculer le prix.", "why": "1200 g = 1,2 kg. À 6,5 € par kilo, on paie 6,5 × 1,2 = 7,8 €.", "tab": ["Masse (g)", "Prix (€)", [1000, 1200], [6.5, null], 7.8], "options": null, "pic": 1, "groups": []}, {"text": "Le kilo de framboises coûte 24 €. Combien coûtent 125 g de ces fruits au même tarif ?", "answer": 3.0, "unit": "€", "hint": "Un kilogramme vaut 1 000 g. Exprime la masse en kilogrammes avant de calculer le prix.", "why": "125 g = 0,125 kg. À 24 € par kilo, on paie 24 × 0,125 = 3 €.", "tab": ["Masse (g)", "Prix (€)", [1000, 125], [24, null], 3.0], "options": null, "pic": 1, "groups": []}, {"text": "Le kilo de fruits de la passion coûte 12,8 €. Combien coûtent 625 g de ces fruits au même tarif ?", "answer": 8.0, "unit": "€", "hint": "Un kilogramme vaut 1 000 g. Exprime la masse en kilogrammes avant de calculer le prix.", "why": "625 g = 0,625 kg. À 12,8 € par kilo, on paie 12,8 × 0,625 = 8 €.", "tab": ["Masse (g)", "Prix (€)", [1000, 625], [12.8, null], 8.0], "options": null, "pic": 1, "groups": []}]}, {"q": [{"text": "Au même tarif, 4 tartelettes coûtent 15 € et 3 coûtent 11,25 €. Combien coûtent 7 tartelettes ?", "answer": 26.25, "unit": "€", "hint": "Peux-tu additionner ou soustraire les deux quantités connues ?", "why": "4 + 3 = 7 tartelettes. On fait de même avec les prix. 15 € + 11,25 € = 26,25 €.", "tab": ["Tartelettes", "Prix (€)", [4, 3, 7], [15, 11.25, null], 26.25], "options": null, "pic": 1, "groups": []}, {"text": "Au même tarif, 8 tartelettes coûtent 30 € et 2 coûtent 7,5 €. Combien coûtent 6 tartelettes ?", "answer": 22.5, "unit": "€", "hint": "Peux-tu additionner ou soustraire les deux quantités connues ?", "why": "8 − 2 = 6 tartelettes. On fait de même avec les prix. 30 € − 7,5 € = 22,5 €.", "tab": ["Tartelettes", "Prix (€)", [8, 2, 6], [30, 7.5, null], 22.5], "options": null, "pic": 1, "groups": []}, {"text": "Au même tarif, 6 tartelettes coûtent 21 € et 5 coûtent 17,5 €. Combien coûtent 11 tartelettes ?", "answer": 38.5, "unit": "€", "hint": "Peux-tu additionner ou soustraire les deux quantités connues ?", "why": "6 + 5 = 11 tartelettes. On fait de même avec les prix. 21 € + 17,5 € = 38,5 €.", "tab": ["Tartelettes", "Prix (€)", [6, 5, 11], [21, 17.5, null], 38.5], "options": null, "pic": 1, "groups": []}, {"text": "Au même tarif, 12 tartelettes coûtent 42 € et 5 coûtent 17,5 €. Combien coûtent 7 tartelettes ?", "answer": 24.5, "unit": "€", "hint": "Peux-tu additionner ou soustraire les deux quantités connues ?", "why": "12 − 5 = 7 tartelettes. On fait de même avec les prix. 42 € − 17,5 € = 24,5 €.", "tab": ["Tartelettes", "Prix (€)", [12, 5, 7], [42, 17.5, null], 24.5], "options": null, "pic": 1, "groups": []}, {"text": "Au même tarif, 10 tartelettes coûtent 32 € et 7 coûtent 22,4 €. Combien coûtent 17 tartelettes ?", "answer": 54.4, "unit": "€", "hint": "Peux-tu additionner ou soustraire les deux quantités connues ?", "why": "10 + 7 = 17 tartelettes. On fait de même avec les prix. 32 € + 22,4 € = 54,4 €.", "tab": ["Tartelettes", "Prix (€)", [10, 7, 17], [32, 22.4, null], 54.4], "options": null, "pic": 1, "groups": []}]}, {"q": [{"text": "4 macarons identiques coûtent 9 €. Quel est le prix de 7 macarons sans réduction ?", "answer": 15.75, "unit": "€", "hint": "Divise le prix du lot par le nombre de macarons, puis utilise le prix d’un seul macaron.", "why": "Un macaron coûte 9 € ÷ 4 = 2,25 €. Les 7 macarons coûtent 7 × 2,25 € = 15,75 €.", "tab": ["Macarons", "Prix (€)", [4, 7], [9, null], 15.75], "options": null, "pic": 4, "groups": []}, {"text": "6 macarons identiques coûtent 10,5 €. Quel est le prix de 11 macarons sans réduction ?", "answer": 19.25, "unit": "€", "hint": "Divise le prix du lot par le nombre de macarons, puis utilise le prix d’un seul macaron.", "why": "Un macaron coûte 10,5 € ÷ 6 = 1,75 €. Les 11 macarons coûtent 11 × 1,75 € = 19,25 €.", "tab": ["Macarons", "Prix (€)", [6, 11], [10.5, null], 19.25], "options": null, "pic": 4, "groups": []}, {"text": "8 macarons identiques coûtent 14,4 €. Quel est le prix de 13 macarons sans réduction ?", "answer": 23.4, "unit": "€", "hint": "Divise le prix du lot par le nombre de macarons, puis utilise le prix d’un seul macaron.", "why": "Un macaron coûte 14,4 € ÷ 8 = 1,8 €. Les 13 macarons coûtent 13 × 1,8 € = 23,4 €.", "tab": ["Macarons", "Prix (€)", [8, 13], [14.4, null], 23.400000000000002], "options": null, "pic": 4, "groups": []}, {"text": "12 macarons identiques coûtent 21 €. Quel est le prix de 17 macarons sans réduction ?", "answer": 29.75, "unit": "€", "hint": "Divise le prix du lot par le nombre de macarons, puis utilise le prix d’un seul macaron.", "why": "Un macaron coûte 21 € ÷ 12 = 1,75 €. Les 17 macarons coûtent 17 × 1,75 € = 29,75 €.", "tab": ["Macarons", "Prix (€)", [12, 17], [21, null], 29.75], "options": null, "pic": 4, "groups": []}, {"text": "15 macarons identiques coûtent 28,5 €. Quel est le prix de 23 macarons sans réduction ?", "answer": 43.7, "unit": "€", "hint": "Divise le prix du lot par le nombre de macarons, puis utilise le prix d’un seul macaron.", "why": "Un macaron coûte 28,5 € ÷ 15 = 1,9 €. Les 23 macarons coûtent 23 × 1,9 € = 43,7 €.", "tab": ["Macarons", "Prix (€)", [15, 23], [28.5, null], 43.7], "options": null, "pic": 4, "groups": []}]}, {"q": [{"text": "Le chef utilise 165 g de fraises pour 6 parts de fraisier. Quelle masse de fraises lui faut-il pour 10 parts ?", "answer": 275.0, "unit": "g", "hint": "Repère la ligne à compléter. Calcule la masse de fraises par part.", "why": "Chaque part demande 165 g ÷ 6 = 27,5 g. 10 × 27,5 g = 275 g.", "tab": ["Parts", "Fraises (g)", [6, 10], [165, null], 275.0], "options": null, "pic": 0, "groups": []}, {"text": "Le chef utilise 240 g de fraises pour 8 parts de fraisier. Combien de parts peut-il préparer avec 420 g de fraises ?", "answer": 14, "unit": "parts", "hint": "Repère la ligne à compléter. Calcule la masse de fraises par part.", "why": "Chaque part demande 240 g ÷ 8 = 30 g. 420 ÷ 30 = 14 parts.", "tab": ["Parts", "Fraises (g)", [8, null], [240, 420.0], 14], "options": null, "pic": 0, "groups": []}, {"text": "Le chef utilise 450 g de fraises pour 12 parts de fraisier. Quelle masse de fraises lui faut-il pour 18 parts ?", "answer": 675.0, "unit": "g", "hint": "Repère la ligne à compléter. Calcule la masse de fraises par part.", "why": "Chaque part demande 450 g ÷ 12 = 37,5 g. 18 × 37,5 g = 675 g.", "tab": ["Parts", "Fraises (g)", [12, 18], [450, null], 675.0], "options": null, "pic": 0, "groups": []}, {"text": "Le chef utilise 325 g de fraises pour 10 parts de fraisier. Combien de parts peut-il préparer avec 520 g de fraises ?", "answer": 16, "unit": "parts", "hint": "Repère la ligne à compléter. Calcule la masse de fraises par part.", "why": "Chaque part demande 325 g ÷ 10 = 32,5 g. 520 ÷ 32,5 = 16 parts.", "tab": ["Parts", "Fraises (g)", [10, null], [325, 520.0], 16], "options": null, "pic": 0, "groups": []}, {"text": "Le chef utilise 600 g de fraises pour 16 parts de fraisier. Combien de parts peut-il préparer avec 225 g de fraises ?", "answer": 6, "unit": "parts", "hint": "Repère la ligne à compléter. Calcule la masse de fraises par part.", "why": "Chaque part demande 600 g ÷ 16 = 37,5 g. 225 ÷ 37,5 = 6 parts.", "tab": ["Parts", "Fraises (g)", [16, null], [600, 225.0], 6], "options": null, "pic": 0, "groups": []}]}, {"q": [{"text": "Le lot A contient 3 tablettes pour 6,6 € et le lot B en contient 5 pour 10 €. Les tablettes sont identiques. Quel lot revient le moins cher par tablette ?", "answer": "Lot B", "unit": "", "hint": "Calcule séparément le prix d’une tablette dans chaque lot.", "why": "Lot A · 6,6 € ÷ 3 = 2,2 €. Lot B · 10 € ÷ 5 = 2 €. Lot B.", "tab": ["Tablettes", "Prix (€)", [3, 5], [6.6, 10], null, "Comparaison des lots"], "options": ["Lot A", "Lot B", "Même prix unitaire"], "pic": 6, "groups": []}, {"text": "Le lot A contient 4 tablettes pour 9 € et le lot B en contient 6 pour 13,8 €. Les tablettes sont identiques. Quel lot revient le moins cher par tablette ?", "answer": "Lot A", "unit": "", "hint": "Calcule séparément le prix d’une tablette dans chaque lot.", "why": "Lot A · 9 € ÷ 4 = 2,25 €. Lot B · 13,8 € ÷ 6 = 2,3 €. Lot A.", "tab": ["Tablettes", "Prix (€)", [4, 6], [9, 13.8], null, "Comparaison des lots"], "options": ["Lot A", "Lot B", "Même prix unitaire"], "pic": 6, "groups": []}, {"text": "Le lot A contient 6 tablettes pour 10,5 € et le lot B en contient 8 pour 14 €. Les tablettes sont identiques. Quel lot revient le moins cher par tablette ?", "answer": "Même prix unitaire", "unit": "", "hint": "Calcule séparément le prix d’une tablette dans chaque lot.", "why": "Lot A · 10,5 € ÷ 6 = 1,75 €. Lot B · 14 € ÷ 8 = 1,75 €. Même prix unitaire.", "tab": ["Tablettes", "Prix (€)", [6, 8], [10.5, 14], null, "Comparaison des lots"], "options": ["Lot A", "Lot B", "Même prix unitaire"], "pic": 6, "groups": []}, {"text": "Le lot A contient 8 tablettes pour 14,4 € et le lot B en contient 12 pour 21 €. Les tablettes sont identiques. Quel lot revient le moins cher par tablette ?", "answer": "Lot B", "unit": "", "hint": "Calcule séparément le prix d’une tablette dans chaque lot.", "why": "Lot A · 14,4 € ÷ 8 = 1,8 €. Lot B · 21 € ÷ 12 = 1,75 €. Lot B.", "tab": ["Tablettes", "Prix (€)", [8, 12], [14.4, 21], null, "Comparaison des lots"], "options": ["Lot A", "Lot B", "Même prix unitaire"], "pic": 6, "groups": []}, {"text": "Le lot A contient 5 tablettes pour 8,75 € et le lot B en contient 9 pour 16,2 €. Les tablettes sont identiques. Quel lot revient le moins cher par tablette ?", "answer": "Lot A", "unit": "", "hint": "Calcule séparément le prix d’une tablette dans chaque lot.", "why": "Lot A · 8,75 € ÷ 5 = 1,75 €. Lot B · 16,2 € ÷ 9 = 1,8 €. Lot A.", "tab": ["Tablettes", "Prix (€)", [5, 9], [8.75, 16.2], null, "Comparaison des lots"], "options": ["Lot A", "Lot B", "Même prix unitaire"], "pic": 6, "groups": []}]}, {"q": [{"text": "Le chocolat contient 60 % de cacao. Quelle masse de cacao y a-t-il dans 150 g de chocolat ?", "answer": 90.0, "unit": "g", "hint": "60 % signifie 60 g de cacao pour 100 g de chocolat.", "why": "Pour 150 g, la masse de cacao est 150 g × 60 ÷ 100 = 90 g.", "tab": ["Chocolat (g)", "Cacao (g)", [100, 150], [60, null], 90.0], "options": null, "pic": 3, "groups": []}, {"text": "Le chocolat contient 70 % de cacao. Quelle masse de cacao y a-t-il dans 250 g de chocolat ?", "answer": 175.0, "unit": "g", "hint": "70 % signifie 70 g de cacao pour 100 g de chocolat.", "why": "Pour 250 g, la masse de cacao est 250 g × 70 ÷ 100 = 175 g.", "tab": ["Chocolat (g)", "Cacao (g)", [100, 250], [70, null], 175.0], "options": null, "pic": 3, "groups": []}, {"text": "Le chocolat contient 35 % de cacao. Quelle masse de cacao y a-t-il dans 400 g de chocolat ?", "answer": 140.0, "unit": "g", "hint": "35 % signifie 35 g de cacao pour 100 g de chocolat.", "why": "Pour 400 g, la masse de cacao est 400 g × 35 ÷ 100 = 140 g.", "tab": ["Chocolat (g)", "Cacao (g)", [100, 400], [35, null], 140.0], "options": null, "pic": 3, "groups": []}, {"text": "Le chocolat contient 75 % de cacao. Quelle masse de cacao y a-t-il dans 180 g de chocolat ?", "answer": 135.0, "unit": "g", "hint": "75 % signifie 75 g de cacao pour 100 g de chocolat.", "why": "Pour 180 g, la masse de cacao est 180 g × 75 ÷ 100 = 135 g.", "tab": ["Chocolat (g)", "Cacao (g)", [100, 180], [75, null], 135.0], "options": null, "pic": 3, "groups": []}, {"text": "Le chocolat contient 85 % de cacao. Quelle masse de cacao y a-t-il dans 320 g de chocolat ?", "answer": 272.0, "unit": "g", "hint": "85 % signifie 85 g de cacao pour 100 g de chocolat.", "why": "Pour 320 g, la masse de cacao est 320 g × 85 ÷ 100 = 272 g.", "tab": ["Chocolat (g)", "Cacao (g)", [100, 320], [85, null], 272.0], "options": null, "pic": 3, "groups": []}]}, {"q": [{"text": "Sur le plan de la pâtisserie à l’échelle 1/50, le comptoir mesure 6 cm. Quelle est sa longueur réelle en mètres ?", "answer": 3.0, "unit": "m", "hint": "1 cm sur le plan représente 50 cm en réalité. Un mètre vaut 100 cm.", "why": "6 cm × 50 = 300 cm en réalité, soit 3 m.", "tab": ["Plan (cm)", "Réalité (cm)", [1, 6], [50, null], 300], "options": null, "pic": 7, "groups": []}, {"text": "Sur le plan de la pâtisserie à l’échelle 1/20, la vitrine mesure 8,5 cm. Quelle est sa longueur réelle en mètres ?", "answer": 1.7, "unit": "m", "hint": "1 cm sur le plan représente 20 cm en réalité. Un mètre vaut 100 cm.", "why": "8,5 cm × 20 = 170 cm en réalité, soit 1,7 m.", "tab": ["Plan (cm)", "Réalité (cm)", [1, 8.5], [20, null], 170.0], "options": null, "pic": 7, "groups": []}, {"text": "Sur le plan de la pâtisserie à l’échelle 1/100, quelle longueur en cm représente la réserve si sa longueur réelle est de 4,2 m ?", "answer": 4.2, "unit": "cm", "hint": "1 cm sur le plan représente 100 cm en réalité. Un mètre vaut 100 cm.", "why": "4,2 m = 420 cm. Sur le plan, 420 cm ÷ 100 = 4,2 cm.", "tab": ["Plan (cm)", "Réalité (cm)", [1, null], [100, 420.0], 4.2], "options": null, "pic": 7, "groups": []}, {"text": "Sur le plan de la pâtisserie à l’échelle 1/50, quelle longueur en cm représente le laboratoire si sa longueur réelle est de 4,75 m ?", "answer": 9.5, "unit": "cm", "hint": "1 cm sur le plan représente 50 cm en réalité. Un mètre vaut 100 cm.", "why": "4,75 m = 475 cm. Sur le plan, 475 cm ÷ 50 = 9,5 cm.", "tab": ["Plan (cm)", "Réalité (cm)", [1, null], [50, 475.0], 9.5], "options": null, "pic": 7, "groups": []}, {"text": "Sur le plan de la pâtisserie à l’échelle 1/200, la terrasse mesure 3,6 cm. Quelle est sa longueur réelle en mètres ?", "answer": 7.2, "unit": "m", "hint": "1 cm sur le plan représente 200 cm en réalité. Un mètre vaut 100 cm.", "why": "3,6 cm × 200 = 720 cm en réalité, soit 7,2 m.", "tab": ["Plan (cm)", "Réalité (cm)", [1, 3.6], [200, null], 720.0], "options": null, "pic": 7, "groups": []}]}, {"q": [{"text": "Pour 8 invités, le chef prévoit 12 macarons. Il attend 32 adultes et 14 enfants. Avec la même quantité par personne, combien de macarons doit-il préparer ?", "answer": 69, "unit": "macarons", "hint": "Additionne les invités, puis cherche combien de macarons il faut pour deux personnes.", "why": "32 + 14 = 46 invités. Il faut 3 macarons pour 2 invités, donc 23 × 3 = 69 macarons.", "tab": ["Invités", "Macarons", [8, 46], [12, null], 69], "options": null, "pic": 4, "groups": []}, {"text": "Pour 8 parts, il faut 240 g de fraises. Le chef prépare 22 parts avec une réserve de 1,2 kg. Quelle masse de fraises lui restera-t-il en grammes ?", "answer": 540, "unit": "g", "hint": "Calcule la quantité utilisée, puis enlève-la de la réserve exprimée en grammes.", "why": "240 g ÷ 8 = 30 g par part. Il utilise 22 × 30 g = 660 g. Il reste 1 200 g − 660 g = 540 g.", "tab": ["Parts", "Fraises utilisées (g)", [8, 22], [240, null], 660], "options": null, "pic": 0, "groups": []}, {"text": "Quatre gâteaux coûtent 38 €. Pour 10 gâteaux au même tarif, la livraison coûte 6,50 € en tout. Quelle somme faut-il payer, livraison comprise ?", "answer": 101.5, "unit": "€", "hint": "Le prix des gâteaux est proportionnel à leur nombre. Ajoute la livraison une seule fois.", "why": "38 € ÷ 4 = 9,50 € par gâteau. Les 10 gâteaux coûtent 95 €. Avec la livraison, on paie 101,50 €.", "tab": ["Gâteaux", "Hors livraison (€)", [4, 10], [38, null], 95], "options": null, "pic": 7, "groups": []}, {"text": "Pour 6 entremets, il faut 450 g de chocolat à 70 % de cacao. Quelle masse de cacao faut-il pour 16 entremets ?", "answer": 840, "unit": "g", "hint": "Trouve la masse totale de chocolat, puis calcule 70 % de cette masse.", "why": "450 g ÷ 6 = 75 g par entremets. 16 × 75 g = 1 200 g de chocolat. Le cacao représente 1 200 g × 70 ÷ 100 = 840 g.", "tab": ["Entremets", "Chocolat (g)", [6, 16], [450, null], 1200], "options": null, "pic": 7, "groups": []}, {"text": "Le buffet mesure 7,5 cm sur un plan à l’échelle 1/40. Combien de plateaux de 25 cm de long peut-on aligner bout à bout sur toute sa longueur ?", "answer": 12, "unit": "plateaux", "hint": "Passe du plan à la longueur réelle en centimètres, puis divise par la longueur d’un plateau.", "why": "7,5 cm × 40 = 300 cm. Comme 300 ÷ 25 = 12, on peut aligner 12 plateaux.", "tab": ["Plan (cm)", "Buffet réel (cm)", [1, 7.5], [40, null], 300], "options": null, "pic": 7, "groups": []}]}], "titles": ["La vitrine", "Les fournées", "Les fruits du marché", "Les deux paniers", "Les macarons", "Le fraisier", "Les bons achats", "Les pourcentages", "Le plan de la boutique", "Le grand banquet"], "pics": [0, 2, 1, 5, 4, 0, 6, 3, 7, 7]},fmt=x=>String(x).replace('.',',');
+const $=id=>document.getElementById(id),app=$('app'),sounds=["https://bleja972-github-io.pages.dev/assets/patisserie-ce1/3.mp3", "https://bleja972-github-io.pages.dev/assets/patisserie-ce1/4.mp3", "https://bleja972-github-io.pages.dev/assets/patisserie-ce1/5.mp3", "https://bleja972-github-io.pages.dev/assets/patisserie-ce1/6.mp3", "https://bleja972-github-io.pages.dev/assets/patisserie-ce1/7.mp3", "https://bleja972-github-io.pages.dev/assets/patisserie-ce1/8.mp3"].map(src=>new Audio(src))
+let m,i,q,tries,correct,chosen,field,locked,quiet=false,scores={},timer
+try{scores=JSON.parse(localStorage.patisserieProp6fr||'{}')}catch{}
+function stop(){sounds.forEach(a=>a.pause());clearTimeout(timer)}
+function play(k){stop();if(quiet)return;let a=sounds[k];a.currentTime=0;a.volume=.45;a.play().catch(()=>{})}
+function mute(){quiet=!quiet;stop();$('sound').textContent=quiet?'Son coupé':'Son activé'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+async function screenMode(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('sound').nextElementSibling.textContent='Utilise le plein écran du navigateur'}}
+function photo(j,c=''){return '<span class="pic '+(j>=8?'hd ':j>=4?'extra ':'')+c+'" style="--x:'+j%2*100+'%;--y:'+Math.floor(j%4/2)*100+'%"></span>'}
+let island=true
+function scene(){
+ document.body.classList.toggle('island',island)
+ $('decor').textContent='Décor · '+(island?'Paris':'Martinique')
+ if($('location'))$('location').textContent=island?'Martinique':'Paris'
+}
+function switchScene(){island=!island;scene()}
+function menu(){stop();let count=Object.keys(scores).length;app.innerHTML='<div class="tag"><span id="location">Martinique</span>　✦　Proportionnalité • 6ᵉ</div><h1>La pâtisserie extraordinaire</h1><p>Choisis ta mission　·　'+count+' / 10 réussies</p><div class="grid">'+titles.map((t,j)=>'<button class="tile" onclick="start('+j+')">'+photo([0,10,9,5,4,8,6,3,7,11][j])+'<small>'+String(j+1).padStart(2,'0')+(scores[j]!=null?' ✓ '+scores[j]+'/'+lesson[j].q.length:'')+'</small><b>'+t+'</b></button>').join('')+'</div><button class="gold" onclick="'+(count===10?'finale()':'start('+titles.findIndex((t,j)=>scores[j]==null)+')')+'">'+(count===10?'Voir le gâteau final':'Continuer la tournée →')+'</button>';scene()}
+function start(j){if(!document.fullscreenElement&&navigator.userActivation?.isActive&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});m=j;i=correct=0;render()}
+
+function computeLine(s){
+ s=s.replaceAll('.',',').replace(/[xX*]/g,'×').replaceAll('/','÷').replaceAll('-','−').trim()
+ let p=0
+ function atom(){
+   if(s[p]==='−'||s[p]==='+'){const sign=s[p++];return (sign==='−'?-1:1)*atom()}
+   if(s[p]==='('){p++;const v=sum();if(s[p++]!==')')throw Error('Ferme la parenthèse.');return v}
+   const num=/^(?:[0-9]+(?:,[0-9]*)?|,[0-9]+)/.exec(s.slice(p))
+   if(!num)throw Error('Vérifie ton calcul.')
+   p+=num[0].length;return Number(num[0].replace(',','.'))
+ }
+ function product(){
+   let v=atom()
+   while(s[p]==='×'||s[p]==='÷'){
+     const op=s[p++],b=atom()
+     if(op==='÷'&&b===0)throw Error('Division par zéro impossible.')
+     v=op==='×'?v*b:v/b
+   }
+   return v
+ }
+ function sum(){
+   let v=product()
+   while(s[p]==='+'||s[p]==='−'){const op=s[p++],b=product();v=op==='+'?v+b:v-b}
+   return v
+ }
+ try{
+   const v=sum()
+   if(p!==s.length)throw Error('Vérifie ton calcul.')
+   if(!Number.isFinite(v)||Math.abs(v)>1e12)throw Error('Résultat trop grand.')
+   const value=Number(v.toFixed(12))
+   return value
+ }catch{return null}
+}
+function notebook(){
+ const L=["Tableau de proportionnalité", "Mes calculs", "Parts", "Fraises (g)", "Chocolat (g)", "Tablettes", "Sachets", "Prix A (€)", "Tartelettes", "Invités", "Macarons", "Crème (g)", "Gâteaux", "Hors livraison (€)", "Brownies", "Choux", "Vérifie ton calcul", "Effacer", "Recopier dans ma réponse", "Prix B", "Supprimer un chiffre"],dec=','
+ const dish=app.querySelector('.dish'),[top,bot,A,B,answer,caption]=q.tab
+ const row=(t,V)=>'<tr><th scope="row">'+t+'</th>'+V.map(v=>v==null?'<td class="unknown" id="missing" data-result="'+fmt(answer)+'">?</td>':'<td>'+fmt(v)+'</td>').join('')+'</tr>'
+ dish.parentElement.classList.add('math');app.querySelector('.work').prepend(dish.querySelector('.showpiece'))
+ dish.insertAdjacentHTML('beforeend',`<details open><summary>${caption||L[0]}</summary><div class="fraisier"><table><tbody>${row(top,A)}${row(bot,B)}</tbody></table></div></details>
+ <details open><summary>${L[1]}</summary><output id="steps"></output><input id="scratch" aria-label="${L[1]}" autocomplete="off" maxlength="60" placeholder="… × … ="><div id="keys"></div><button hidden id="copyCalc">${L[18]}</button></details>`)
+ if(matchMedia('(max-width:850px)').matches) dish.querySelector('details:last-child').open=false;
+ const entry=$('scratch'),steps=$('steps'),copy=$('copyCalc')
+ let done=false
+ function resetLine(){done=false;copy.hidden=true}
+ entry.oninput=resetLine
+ function press(k){
+  if(k==='='){
+   if(done)return
+   const n=computeLine(entry.value)
+   if(n===null){steps.textContent+=L[16]+'\n'}
+   else{
+    const v=String(n).replace('.',dec)
+    steps.textContent+=entry.value+' = '+v+'\n'
+    entry.value=v;done=true;copy.hidden=!field||locked||v.length>7||n<0
+   }
+   steps.scrollTop=steps.scrollHeight
+   return
+  }
+  if(k==='C')entry.value=steps.textContent=''
+  else if(k==='⌫')entry.value=entry.value.slice(0,-1)
+  else{
+   if(done&&/[0-9.,(]/.test(k))entry.value=''
+   if(entry.value.length<60)entry.value+=k
+  }
+  resetLine()
+ }
+ entry.onkeydown=e=>{if(['Enter','='].includes(e.key)){e.preventDefault();press('=')}}
+ copy.onclick=()=>{if(field&&!locked){field.value=entry.value;if(matchMedia('(max-width:850px)').matches)dish.querySelector('details:last-child').open=false;field.focus()}}
+ for(const k of ['7','8','9','÷','C','4','5','6','×','⌫','1','2','3','−','+',
+ '(',')','0',dec,'=']){
+  const btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>press(k)
+  if(k==='='){btn.className='gold'}
+  
+  if(k==='C'||k==='⌫')btn.setAttribute('aria-label',L[k==='C'?17:20])
+  $('keys').append(btn)
+ }
+}
+function render(){
+ q=lesson[m].q[i];tries=0;locked=false;field=null;clearTimeout(timer)
+ let controls=q.options?'<nav>'+q.options.map((x,j)=>'<button class="gold" onclick="verify(q.options['+j+'])">'+x+'</button>').join('')+'</nav>':'<div class="row"><input id="val" aria-label="Ta réponse" inputmode="decimal" maxlength="7" placeholder="?"><b>'+q.unit+'</b></div><div class="pad">'+[1,2,3,4,5,6,7,8,9,',',0,'⌫'].map(x=>'<button onclick="keyNum(this.textContent)">'+x+'</button>').join('')+'</div><button class="gold" onclick="verify(field.value)">Vérifier</button>'
+ app.innerHTML='<small>Mission '+(m+1)+' / 10　·　Commande '+(i+1)+' / 5</small><h2>'+titles[m]+'</h2><section class="panel"><div class="stage"><div class="dish">'+photo(({0:m===0?0:8,1:9,2:10,3:11,4:4,5:8,6:6,7:11})[q.pic],'showpiece')+'<div id="lots"></div></div><div class="work"><p>'+q.text.replace(/1\/(\d+)/g,'<span class="ratio6">1<b>$1</b></span>')+'</p><div id="controls">'+controls+'</div><div id="feedback" role="status"></div><div id="actions"><button id="hint" onclick="helpMe()">Un indice</button></div></div></div></section>'
+ field=$('val');if(q.tab)notebook()
+ if(field){field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();verify(field.value)}};if(!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true})}
+ window.scrollTo(0,0);play(0)
+}
+function keyNum(v){
+ if(locked||!field)return
+ let s=field.value
+ if(v==='⌫')field.value=s.slice(0,-1)
+ else if(s.length<7&&!(v===','&&/[.,]/.test(s)))field.value=s+v
+}
+function helpMe(){
+ $('feedback').textContent=q.hint
+ $('hint').hidden=true
+ $('lots').innerHTML=q.groups.map((n,j)=>'<span style="animation-delay:'+j*.14+'s">'+n+' '+({1:'brownies',3:'tartes',5:'parts',6:'tablettes'}[m]||'')+'</span>').join(' ')
+}
+function verify(v){
+ if(locked)return
+ let fb=$('feedback')
+ if(!q.options){v=String(v).trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(v)){fb.textContent='Écris un nombre avant de valider.';return}v=Number(v)}
+ if(v!==q.answer){tries++;play(2);helpMe();fb.textContent=tries>1?'Reprenons ensemble. '+q.why:'Essaie encore. '+q.hint;if(field){field.value='';if(!matchMedia('(pointer:coarse)').matches)field.focus()}return}
+ locked=true;if(!tries)correct++
+ if(q.tab){const cell=$('missing');if(cell){cell.textContent=cell.dataset.result;cell.classList.add('done')}$('copyCalc').hidden=true;document.querySelector('.dish details:last-child').open=false}
+ document.querySelector('.stage').classList.add('solved');finishDessert()
+ $('controls').innerHTML='<div class="result">'+fmt(q.answer)+' '+q.unit+'</div>'
+ fb.innerHTML='<strong>'+(tries?'Bien corrigé !':'Bravo !')+'</strong> '+q.why
+ $('actions').innerHTML='<button class="gold" onclick="advance()">'+(i===4?'Voir mon résultat':'Commande suivante →')+'</button>'
+ $('lots').innerHTML=q.groups.map((n,j)=>'<span style="animation-delay:'+j*.14+'s">'+n+' '+({1:'brownies',3:'tartes',5:'parts',6:'tablettes'}[m]||'')+'</span>').join(' ')
+ $('actions').insertAdjacentHTML('beforeend','<button class="replay" onclick="finishDessert()">↻ Revoir l’animation</button>');play(3);sprinkle(10);$('actions').firstChild.focus({preventScroll:true})
+}
+function finishDessert(){
+ const piece=document.querySelector('.showpiece')
+ if(!piece)return;piece.querySelector("canvas")?.remove()
+ const useChoc=[0,3,5,7].includes(q.pic)&&m!==0
+ const cv=document.createElement('canvas')
+ cv.width=cv.height=840;piece.append(cv)
+ const g=cv.getContext('2d');g.scale(8.4,8.4)
+ const grains=Array.from({length:850},()=>{
+ const a=Math.random()*6.283,r=Math.sqrt(Math.random())
+ return [50+Math.cos(a)*r*(q.pic===4?25:29),(q.pic===4?42:30)+Math.sin(a)*r*10,Math.random()*1.75,Math.random()*.16+.055,Math.random()*6]})
+ const begin=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function frame(t){
+ if(!cv.isConnected)return
+ let time=still?4:(t-begin)/1000
+ g.clearRect(0,0,100,100)
+ if(useChoc){
+ const end=Math.min(1,time/2.5),at=v=>[50+24*Math.sqrt(Math.max(0,1-(2*v-1)**2))*Math.sin(v*10*Math.PI),20+18*v]
+ const [x,y]=at(end)
+ g.lineCap='round'
+ for(let [width,c,off] of [[1.75,'#1b0803a1',.4],[1.5,'#301005',0],[.85,'#642711',-.22],[.18,'#ffcb94',-.41]]){
+ g.beginPath()
+ for(let n=0;n<=end*420;n++){
+  let [u,v]=at(n/420)
+  g.lineTo(u,v+off)
+ }
+ g.strokeStyle=c;g.lineWidth=width;g.stroke()
+ }
+ if(time<2.8){
+ let flow=g.createLinearGradient(x-1,0,x+1,0)
+ ;['#1f0703','#a1552d','#ffe4b2','#67321b','#250904'].forEach((c,j)=>flow.addColorStop(j/4,c))
+ g.strokeStyle=flow;g.lineWidth=1.6;g.beginPath();g.moveTo(x,Math.max(-2,(time-2.5)*133));g.lineTo(x,y);g.stroke()
+ }
+ }else{
+ for(const [x,y,b,r,phase] of grains){
+ let u=(time-b)/.74
+ if(u<0)continue
+ let t=Math.min(1,u),h=-5+(y+5)*(.36*t+.64*t*t)
+ g.fillStyle=u<1?'#fffdf5db':'#fff8e4ba';g.beginPath()
+ g.ellipse(x+(1-t)*Math.sin(phase+t*4)*4,h,r,u<1?r*1.6:r*.73,0,0,7);g.fill()
+ }
+ }
+ if(time<2.95)requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+
+function sprinkle(n){for(let j=0;j<n;j++){let el=document.createElement('i');el.className='crumb';el.style.cssText='left:'+Math.random()*93+'%;animation-delay:'+Math.random()*.65+'s;background:'+['#ffce67','#ff6c78','#fff1db','#b47244'][j%4];document.body.append(el);setTimeout(()=>el.remove(),2500)}}
+function advance(){if(++i<lesson[m].q.length)return render()
+scores[m]=Math.max(scores[m]||0,correct);try{localStorage.patisserieProp6fr=JSON.stringify(scores)}catch{}
+let next=titles.findIndex((t,j)=>j>m&&scores[j]==null);if(next<0)next=titles.findIndex((t,j)=>scores[j]==null)
+app.innerHTML='<section class="panel"><small>Mission '+(m+1)+' réussie</small><h2>'+titles[m]+'</h2>'+photo([0,10,9,5,4,8,6,3,7,11][m],'cake')+'<p>'+correct+' / '+i+' du premier coup</p><nav><button onclick="start(m)">Rejouer</button><button class="gold" onclick="'+(next<0?'finale()':'start('+next+')')+'">'+(next<0?'Le gâteau final':'Mission suivante →')+'</button></nav></section>';play(4)}
+function finale(){app.innerHTML='<section class="panel"><small>10 missions réussies</small><h2>Bravo, chef pâtissier !</h2>'+photo(7,'cake')+'<p>Meilleurs scores cumulés　'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 50</p><button class="gold" onclick="blow(this)">Souffler les bougies</button></section>';document.querySelector('.cake').innerHTML=[43,49,54.5].map(x=>'<i class="fire" style="left:'+x+'%;top:-3%"></i>').join('');play(4);sprinkle(55)}
+function blow(b){play(5);document.querySelectorAll('.fire').forEach((e,j)=>setTimeout(()=>e.remove(),220+j*130));b.textContent='Retour à la vitrine';b.onclick=menu;sprinkle(70)}
+menu()
+</script></html>
+
