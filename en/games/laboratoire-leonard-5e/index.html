@@ -1,0 +1,571 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Leonardo da Vinci’s Extraordinary Laboratory · Year 8</title><meta name="description" content="Explore five rooms and tackle 75 Year 8 challenges on volume, capacity, flow rates, right prisms, cylinders and their nets."><meta property="og:image" content="https://bleja972.github.io/assets/laboratoire-leonard-5e/en.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/en/games/laboratoire-leonard-5e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/laboratoire-leonard-5e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/laboratoire-leonard-5e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/laboratoire-leonard-5e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/laboratoire-leonard-5e/"><style>
+@font-face{font-family:book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}@font-face{font-family:script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd2;background:#100803;font:17px/1.35 Arial,sans-serif;--gold:#ffda8b;--edge:#bf8b45;--panel:linear-gradient(125deg,#2c180eeb,#110905f7 65%,#281307f5)}button,input{color:inherit;font:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;border:1px solid #bb894d;border-radius:10px;padding:.62em .95em;background:linear-gradient(#603922,#30170e 54%,#462716);box-shadow:inset 0 0 0 2px #241408, inset 0 3px 4px #ffdc9969,0 3px 9px #0007;font-weight:bold}button:hover,button:focus-visible,button.sel{filter:brightness(1.22);border-color:#ffe69d;outline:1px solid #ffdc8c}button:active{transform:translateY(2px)}button:disabled{opacity:.5;pointer-events:none}.gold{background:linear-gradient(#fff0b0,#edb862 48%,#da9445 52%,#facb7f);color:#2b1306;box-shadow:inset 0 0 0 2px #70350a,0 4px 14px #0009;border-color:#ffe7ae}
+#back,#dust{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}#back{background:center/cover;z-index:-2}#back:after{content:'';position:absolute;inset:0;background:linear-gradient(#0b0500bb,transparent 23%,transparent 63%,#0b0500b0),radial-gradient(ellipse,#0001,#10060055)}
+header,.line,.row,.keys,.steps{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3vw;position:relative;z-index:2}header button,.round{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;background:#170d07dd;color:var(--gold)}svg{vertical-align:middle}.caps,.brand{letter-spacing:.18em;text-transform:uppercase;font:bold 12px Arial;color:var(--gold)}.brand{display:flex;align-items:center;gap:13px;text-shadow:0 2px 6px black}.brand svg{width:46px;height:46px}.brand b{font:23px book;display:block;text-transform:none;color:#fff4d5;letter-spacing:1px}
+.intro{text-align:center;min-height:calc(100svh - 85px);display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4% 3vh}.hero{position:relative;isolation:isolate;padding:4vh 0}.hero:before{content:'';position:absolute;inset:-10% 1%;z-index:-1;background:radial-gradient(ellipse,#170900ed 5%,#180900ad 40%,transparent 72%)}h1,h2,h3,p{margin:0}h1{font:clamp(42px,min(6.7vw,10vh),124px)/.98 book;color:#ffe4a0;filter:drop-shadow(0 3px 4px #130501)}h1 small{display:block;font:0.56em book;letter-spacing:.1em;color:#fff2ce}h1 em{display:block;font:normal .78em/1.44 script;color:#ffde8a}h1 strong{font-weight:normal;background:linear-gradient(#fff6c4 28%,#edbb62 75%,#ffe4a7);background-clip:text;color:transparent}.hero button{margin-top:1.6vh;font:24px book;min-width:242px;padding:.46em 1.5em;border-radius:32px}.orn{display:flex;gap:15px;align-items:center;justify-content:center;text-shadow:0 2px 5px #000}.orn:before,.orn:after{content:'';width:90px;height:1px;background:linear-gradient(90deg,transparent,#fdd886)}.orn:after{transform:rotate(180deg)}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw;margin:18px auto 0;max-width:1450px}.room{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px 6px;min-height:clamp(125px,22vh,258px);background-size:cover;background-position:center;border:1px solid #f3cf86;border-radius:14px;box-shadow:0 8px 18px #000b,inset 0 0 0 4px #211006ad;transition:filter .25s}.room:before{content:'';position:absolute;inset:5px;border:1px solid #ffc96c87;border-radius:10px}.room b{font:clamp(18px,1.9vw,31px)/1.06 book;text-shadow:0 2px 4px black}.room small{font-size:12px;color:#ffda94;margin:6px}.seal{position:absolute;top:-11px;background:#32190b;border:1px solid #ffde93;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #241206,inset 0 0 0 4px #956832,0 4px 7px #0007;color:#ffd483;font:21px book}
+.sheet,dialog{background:var(--panel);border:1px solid var(--edge);box-shadow:0 15px 40px #0009,inset 0 0 0 4px #1e0e06,inset 0 0 0 5px #ad814874;border-radius:18px;padding:clamp(20px,2.1vw,39px);color:inherit}dialog{color:#fff1cf;width:min(760px,95vw);max-height:92dvh;background:#211107}dialog::backdrop{background:#080401a3;backdrop-filter:blur(5px)}.map section{margin-top:15px}.map .row{margin-top:6px;display:grid;grid-template-columns:repeat(3,1fr)}.map button{font-size:15px;height:100%}.map h3{color:#ffdc94}.row{flex-wrap:wrap;justify-content:center}.game{display:grid;grid-template-columns:1fr minmax(380px,38%);align-items:center;min-height:calc(100svh - 90px);padding:0 4vw 2vh;gap:3vw;max-width:1920px;margin:auto}.stage{text-align:center;position:relative;min-width:0;display:grid;justify-items:center;align-content:center;gap:16px}.stand{display:flex;justify-content:center;align-items:end;gap:3%;width:100%;filter:drop-shadow(0 6px 6px #000b)}.vessel{flex:1;min-width:0;max-width:300px;position:relative}.vessel svg{width:100%;height:min(53vh,490px);overflow:visible}.plate,.tag{display:inline-block;background:#1a0d06ed;padding:8px 15px;border:1px solid #b68348;border-radius:8px;box-shadow:0 4px 11px #0008;font:clamp(18px,1.8vw,30px) book;color:#ffe2a0}.plate{font:clamp(25px,3vw,54px) book;padding:6px 24px}.note{font-size:15px;color:#f0d7b8}.sheet{display:grid;gap:clamp(10px,1.7vh,22px);animation:enter .35s ease-out}h2{font:clamp(29px,3vw,52px)/1.04 book;color:#ffdd98}h3{font:24px book}p{font-size:clamp(18px,1.45vw,27px);line-height:1.38}.answers{display:grid;gap:10px}.answers button{font-size:clamp(18px,1.45vw,26px)}.steps{gap:5px}.steps i{flex:1;background:#624730;height:5px;border-radius:5px}.steps .now{background:#ffe5a0}.steps .ok{background:#5ad1c2}.steps .bad{background:#e28662}.entry{display:flex;align-items:center;gap:10px;font-size:23px}input{width:100%;min-width:0;background:#100905;border:1px solid #c69b5a;padding:.4em;border-radius:9px;text-align:right;font-size:25px}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.keys button{padding:7px;font-size:20px}.actions{display:flex;gap:8px}.actions button:last-child{flex:1}.solution{padding:12px;background:#11090488;border-left:3px solid #efd082;display:grid;gap:8px}.solution b{color:#ffda88;font-size:21px}.small{font-size:14px;padding:9px}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1}.frac span:first-child{border-bottom:2px solid}.grid{width:100%;border-collapse:collapse;font-size:clamp(17px,2vw,34px);text-align:center;background:#190e06ee;font-variant-numeric:tabular-nums}th,td{border:1px solid #c09452;padding:14px 0;width:16.66%}th{color:#fbd88c}.grid .focus{background:#75441f}.digit{animation:enter .5s both}.zoom{position:absolute;inset:6% 0 auto;margin:auto;max-width:285px;border-radius:50%;border:7px double #f1c279;overflow:hidden;background:#1a1008;box-shadow:0 12px 35px black;z-index:1}.zoom svg{display:block;width:100%;height:auto}.wheel{animation:spin 30s linear infinite}.prize{animation:enter .55s;text-align:center}.prize h2{margin-bottom:14px}#hold{touch-action:none}.pouring{animation:glow 1s infinite alternate}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{to{filter:brightness(1.4)}}
+@media(max-height:760px){.sheet{gap:9px;padding:19px}.keys button{padding:5px}.hero{padding:1vh 0}.game{min-height:calc(100svh - 70px)}header{padding-block:8px}.vessel svg{height:46vh}.sheet p{font-size:18px}}
+@media(max-width:850px){.game{padding:0 2vw 3vh;gap:2vw;grid-template-columns:1fr minmax(330px,45%)}.rooms{grid-template-columns:1fr 1fr;gap:20px 12px}.room{min-height:16vh}.brand{font-size:10px;letter-spacing:1px}.brand b{font-size:18px}.tag{padding:5px}.hero{padding:1vh}.stage{gap:9px}}
+@media(max-width:680px){header{padding:9px 10px}.brand svg{display:none}.brand b{font-size:16px}.brand{font-size:9px}.game{display:flex;flex-direction:column;padding:0 12px 22px;gap:15px;justify-content:center}.stage,.sheet{width:100%}.stage{margin-top:5px}.vessel svg{height:29svh;min-height:185px}.sheet{gap:10px;padding:19px}.sheet p{font-size:17px}.answers button{padding:10px}.map button{font-size:13px;padding:9px 5px}.keys{grid-template-columns:repeat(4,1fr)}.keys button{padding:6px}.hero button{font-size:21px}.room small{font-size:11px}.row{gap:6px}.plate{font-size:25px}.caps{font-size:10px}.room b{font-size:18px}.zoom{max-width:210px}.hero:before{inset:-10% -7%}.intro{min-height:calc(100svh - 65px)}.orn:before,.orn:after{width:32px}.sheet h2{font-size:28px}.seal{width:32px;height:32px}}
+.pair{padding-top:min(14vh,130px)}.pair>.vessel:first-child svg{height:min(40vh,360px)}.pair>.vessel:last-child{position:absolute;top:calc(min(14vh,130px) - 25px);width:100%;height:0}.pair>.vessel:last-child svg{height:min(22vh,185px);transform-origin:50% 14%}
+@media(max-width:680px){.pair>.vessel:first-child svg{height:23svh}.pair>.vessel:last-child svg{height:16svh;min-height:0}.pair{padding-top:10vh}.pair>.vessel:last-child{top:calc(10vh - 18px)}.game:has(#hold) .vessel svg{height:22svh;min-height:150px}.game:has(#hold) .sheet{gap:7px;padding:14px}.game:has(#hold) .keys button{padding:4px}.game:has(#hold) #hold{padding:9px}.game:has(#hold) .small{padding:7px}.game:has(#hold) .stage{gap:5px}}
+
+#hold,#drain{touch-action:none;-webkit-touch-callout:none;user-select:none;padding:.6em .8em}
+#lens{width:min(51%,38vh,388px);align-self:center;flex:none}
+#lens svg{width:100%;display:block;border-radius:50%;border:7px double #e6b458;box-shadow:0 6px 25px #000b,0 0 0 3px #502711;background:#21150f;overflow:hidden}
+#lens .tag{font:bold clamp(13px,1.3vw,20px) Arial;margin-top:12px;padding:7px}
+.stand:has(#lens){align-items:center}
+.sheet:has(#hold){gap:clamp(7px,1.25vh,14px)}
+@media(max-width:680px){#lens{width:min(51%,20svh)}#lens .tag{margin-top:5px;font-size:12px;padding:4px}#lens svg{border-width:4px}#hold,#drain{font-size:15px}.sheet:has(#hold) .note{font-size:13px}.sheet:has(#hold){gap:5px}.game:has(#hold){gap:8px}.game:has(#hold) .vessel svg{min-height:130px;height:20svh}}
+:root{--noyer:url(/assets/laboratoire-leonard-cm2/noyer.webp);--cuivre:url(/assets/laboratoire-leonard-cm2/cuivre.webp)}
+.sheet,dialog,.plate,.tag,#lens .tag,.grid{
+ background:linear-gradient(115deg,#10050160,#1505009c 60%,#17080058),var(--noyer) center/cover;
+ color:#fff6e2;text-shadow:0 2px 3px #100502,0 0 6px #150603;
+ border-color:#efb877;box-shadow:0 12px 30px #080301bb,inset 0 0 0 2px #3d1909,inset 0 0 0 3px #d3914a,inset 0 0 12px 5px #1c0804
+}
+.sheet,dialog{outline:2px solid #411e0e;outline-offset:1px;box-shadow:0 16px 42px #080301cc,inset 0 0 0 3px #431e0c,inset 0 0 0 5px #b4753c,inset 0 0 0 6px #ffd490,inset 0 0 0 8px #311103,inset 0 0 28px 7px #160700}
+.sheet h2,dialog h2{color:#ffe0a2}.sheet .note{color:#fff3dc}.solution{background:#160800c4}.steps i{box-shadow:0 1px 2px #160500}
+button:not(.room),.seal{
+ --tone:linear-gradient(#ffdaa25e,#ffb77852 48%,#ed914345 85%,#823a126b);
+ color:#210b03;text-shadow:0 1px 1px #fff0c990; border-color:#f8bc85;
+ background:var(--tone),var(--cuivre) center/136% 100%;
+ box-shadow:0 3px 0 #50200e,0 5px 8px #100300ad,inset 0 0 0 1px #693011,inset 0 2px 1px #fff2ca,inset 0 -3px 3px #642008b3,inset 0 0 0 3px #ffcf9852;
+ transition:filter .14s,transform .12s}
+button.gold:not(.room){--tone:linear-gradient(#fff0bdad,#ffcb8073,#ffbe6e73,#af4e1b5c);border-color:#ffe9ac}
+.keys button:nth-child(3n+1){background-position:10% 50%}.keys button:nth-child(3n){background-position:90% 50%}
+button:not(.room):hover{filter:brightness(1.13)}button.sel:not(.room),button:not(.room):active{color:#fff6d8;text-shadow:0 1px 2px #210800;--tone:linear-gradient(#321004bf,#672400be);box-shadow:inset 0 3px 8px #210700,inset 0 0 0 2px #d28145,0 0 4px #ffc758;filter:none}
+button:not(.room):disabled{opacity:.68;filter:grayscale(.45)}.room{border-color:#ffbf81}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora400Regular.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora700Bold.woff);font-weight:700;font-style:italic}
+body,button,.caps,.brand,.note,#lens .tag,.room small,.tag,.plate,.hero button{font-family:Plume,Georgia,serif;font-style:italic}
+h2,.sheet h2,.map h3,.room b,.brand b,h1 small{font-family:script,serif;font-weight:400;font-style:normal;letter-spacing:normal;line-height:1.18}
+.sheet h2,dialog h2{font-size:clamp(39px,3.8vw,68px);text-shadow:0 2px 4px #160600}
+.map h3{font-size:32px}.room b{font-size:clamp(24px,2.4vw,40px);line-height:1.14}.room small{font-size:13px}
+.brand b{font-size:30px;margin-top:3px}.caps,.brand{letter-spacing:.11em;font-size:12px}
+h1 small{font-size:.72em}.hero button{font-size:21px}.map button{font-size:16px}
+.sheet p{line-height:1.37}.solution p{font-size:1.06em}.sheet .note{font-size:16px}
+button{line-height:1.26}.keys button,.entry,.entry input,.grid,.frac,.seal{font-family:book,Georgia,serif;font-style:normal;font-variant-numeric:lining-nums tabular-nums}
+.keys button{font-size:24px;line-height:1.04}.entry input{font-size:28px;padding:.29em}.entry b{font-size:25px}.frac{font-size:1.12em}
+@media(max-height:820px){.sheet h2{font-size:40px}.sheet:has(#hold){padding-block:16px;gap:8px}.sheet:has(#hold) .keys button{padding-block:5px}.sheet p{font-size:18px}}
+@media(max-width:850px){.room b{font-size:24px}.brand b{font-size:22px}.brand,.caps{font-size:10px}.map button{font-size:14px}.sheet h2,dialog h2{font-size:36px}}
+@media(max-width:680px){.brand b{font-size:20px}.brand{font-size:9px;letter-spacing:.06em}.sheet p{font-size:17px}.sheet:has(#hold){gap:5px;padding-block:14px}.sheet:has(#hold) .keys button{padding-block:4px}.keys button{font-size:22px}.hero button{font-size:18px}.room small{font-size:11px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:27px}.sheet .note{font-size:14px}.sheet:has(#hold) .small{font-size:13px}.sheet:has(#hold) #hold,.sheet:has(#hold) #drain{padding:7px}.room b{font-size:23px}.room{padding-top:21px}.tag{font-size:16px}.sheet .plate{font-size:21px}}
+@font-face{font-family:Chiffres;src:url(/assets/laboratoire-leonard-cm2/chiffres.woff);font-weight:700}
+.keys button,.entry,.entry input,.grid,.frac{font-family:Chiffres,Georgia,serif;font-weight:700}
+.keys button{font-size:21px}.entry input{font-size:24px}.frac{font-size:.98em}
+@media(max-width:680px){.keys button{font-size:19px}.game:has(#opt0) .vessel svg,.game:has(#entry):not(:has(#hold)) .vessel svg{height:21svh;min-height:145px}.game:has(#opt0) .sheet{gap:7px}.game:has(#opt0) .answers button{padding:8px}.game:has(#opt0){gap:7px}.sheet:has(#opt0) p{font-size:16px}}
+.pdf{color:#ffdc94;font:bold 14px Georgia;padding:7px;border:1px solid #f6b87b;border-radius:8px;background:#1a0b05dd;text-decoration:none}
+ @media(max-width:680px){header button{width:36px;height:36px}header .row{flex-wrap:nowrap}.brand{min-width:0;max-width:49%}.brand b{font-size:17px}.pdf{font-size:12px;padding:4px}.map button{hyphens:auto}.sheet .row button{font-size:14px}}
+ html:lang(zh) body,html:lang(zh) button{font-style:normal}html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h1 *,html:lang(zh) .room b,html:lang(zh) .brand b{font-family:STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-style:normal}html:lang(zh) h1{line-height:1.42}html:lang(zh) h1 small{font-size:.55em}html:lang(zh) .room b{font-size:clamp(18px,1.8vw,30px)}html:lang(zh) .sheet h2{font-size:clamp(26px,2.6vw,42px)}
+ #models{display:flex;width:100%;justify-content:center;align-items:end;gap:3%;padding:12px;border-radius:20px;background:radial-gradient(ellipse,#180b04c4,#16090470);backdrop-filter:blur(4px)}
+.model{flex:1;min-width:0;max-width:85%}
+.model svg{display:block;width:100%;height:min(47vh,34vw);filter:drop-shadow(0 10px 6px #100500a1)}
+.spark{opacity:0}
+@media(prefers-reduced-motion:no-preference){.spark{animation:glowGlass 6s ease infinite}}
+@keyframes glowGlass{0%,7%,100%{opacity:0}3%{opacity:.94}}
+.tier{transition:transform .65s ease,opacity .36s}
+.apart .tier{transform:translateY(var(--lift))}
+.slice[aria-pressed=true]{outline:2px solid #ffdc80;outline-offset:2px}
+@media(max-width:760px){.model svg{height:min(61vw,32vh)}.slice.small{font-size:14px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.tier{transition:none}}
+#calc3{min-width:0;display:grid;gap:8px}
+#calc3 .keys{grid-template-columns:repeat(5,minmax(0,1fr))}
+#calc3 .keys button{min-height:40px;padding:5px 1px;font:700 21px Arial,sans-serif}
+#calc3 .entry input{min-width:0;text-align:right;font-family:Arial,sans-serif}
+#calc3 .line{font:16px Georgia,serif;color:#ffdf9a}
+#trace3{min-width:0;overflow-wrap:anywhere;text-align:right;font:16px Arial;color:#fff4d8}
+.sheet:has(#calc3){min-width:0;grid-template-columns:minmax(0,1fr)}
+@media(max-height:820px) and (min-width:681px){
+.sheet:has(#hold) #calc3{gap:4px}
+.sheet:has(#hold) .keys button{min-height:34px}
+}
+html:lang(zh) .sheet h2,html:lang(zh) h1,html:lang(zh) .room b{line-height:1.28}html:lang(zh) h1 strong{font-size:min(11vw,120px)}.sheet{overflow-wrap:anywhere}.entry b{white-space:nowrap;flex-shrink:0}.entry input{flex:1;min-width:0} @media(max-width:480px){header .row{gap:5px}.brand b{font-size:15px}}#drawing{width:min(97%,64vh,640px);background:radial-gradient(#483023ed,#160b05ed);border:1px solid #d5aa64;box-shadow:0 10px 24px #0008,inset 0 0 0 5px #361909,inset 0 0 0 6px #b99256;border-radius:20px}
+#drawing svg{display:block;width:100%}#drawing text{stroke:#331505;stroke-width:3px;paint-order:stroke;fill:#fff6d8;text-anchor:middle;font:italic bold 18px Georgia}
+#drawing[data-net="1"] .solid5,#drawing[data-net="0"] .net5{display:none}
+#drawing svg>g{animation:light5 .75s ease-out}
+@keyframes light5{from{opacity:0;filter:brightness(2)}to{opacity:1;filter:brightness(1)}}
+@media(min-width:851px){.rooms .room b{font-size:clamp(17px,1.55vw,28px)}.rooms .room{min-width:0;padding-inline:5px}}
+@media(max-width:850px){#room4{grid-column:1/-1}.rooms .room{min-height:110px}#drawing{width:min(100%,36vh)}}
+#dust{max-width:100vw}
+@media(max-width:480px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.rooms .room{padding-inline:3px;min-width:0}.rooms .room b{font-size:clamp(17px,5vw,22px)}.hero .gold{max-width:100%}.intro{overflow-x:clip}}
+#trace3:empty{display:none}#calc3 #trace3{color:#ffebaf;font:bold 17px/1.3 Arial,sans-serif;overflow-wrap:anywhere;white-space:normal;text-shadow:none}#calc3 .line{gap:5px;flex-wrap:wrap}#calc3 .line strong{margin-right:auto}#calc3 .line button{padding:4px 9px;min-height:36px}#calc3 .line .power{font:700 20px Arial;min-width:45px}@media(max-width:370px){#calc3 .line strong{display:none}#calc3 .line button{flex:1}}#openConv{justify-self:center;min-height:36px;padding:5px 16px}
+#dlg:has(#conv5) h2{font-size:clamp(26px,5vw,43px)}
+#conv5{font:17px/1.4 Georgia,serif;text-align:center;display:grid;gap:14px;margin-top:12px}
+#conv5 table{width:100%;border-collapse:collapse;table-layout:fixed;font:17px Arial;color:#381703;background:#ffedc9}
+#conv5 th,#conv5 td{padding:0;border:1px solid #9a5d26;position:relative}
+#conv5 th{height:33px;background:#edc182}
+#conv5 th:nth-child(even){background:#f9dca0}
+#conv5 tr:nth-child(2) td{height:30px;font-weight:bold}
+#conv5 td:nth-child(3n){border-right:2px solid #6c3814}
+#conv5 input{width:100%;min-width:0;height:42px;padding:0;border:none;text-align:center;font:bold 22px Arial;background:transparent;color:#281307;border-radius:0}
+#conv5 input:focus{outline:2px solid #99400b;outline-offset:-2px;background:#fff}
+#conv5 td.mark{background:#ffbc53}
+#conv5 td.comma:after{content:',';position:absolute;right:-5px;bottom:-4px;color:#a21c03;font:bold 31px Arial;pointer-events:none;z-index:2}
+#conv5 select{font:700 17px Arial;padding:6px;border-radius:6px;background:#fff2ce;color:#321603}
+#conv5 .ref{color:#ffdc91}
+@media(max-width:550px){#dlg:has(#conv5){padding:15px}#conv5{font-size:15px;gap:10px}#conv5 table{font-size:clamp(11px,3.3vw,16px)}#conv5 input{font-size:17px}#conv5 .row{flex-wrap:wrap}}
+#panel5{min-width:0;width:100%;container-type:inline-size}
+#conv5{gap:8px;margin:0;font:15px/1.35 Arial,sans-serif;min-width:0;grid-template-columns:minmax(0,1fr)}
+#conv5 summary{cursor:pointer;color:#ffe0a2}
+#conv5 table,#conv5 table *{text-shadow:none!important;filter:none!important;letter-spacing:normal;color:#211307;font-family:Arial,Helvetica,sans-serif;font-style:normal;white-space:nowrap;overflow-wrap:normal}
+#conv5 table{font-size:clamp(14px,4.6cqw,20px);background:#fff8e6}
+#conv5 td,#conv5 th{width:auto;font-weight:700}
+#conv5 tr:nth-child(2) td{height:34px}
+#conv5 input{font-size:clamp(16px,5.4cqw,22px);height:36px}
+#conv5 .ref{font-size:clamp(13px,3.8cqw,16px)}
+#conv5 .row{flex-wrap:wrap;gap:6px}
+#conv5 .small{padding:6px 10px}
+.sheet:has(#panel5){grid-template-columns:minmax(0,1fr)}
+@media(min-width:851px){.game:has(#conv5:not([hidden])):has(#panel5:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(420px,43%)}}
+.sheet:has(#panel5:not([hidden])){gap:8px}
+#conv5 td.comma:after{bottom:1px;line-height:1}#conv5 .ref{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:3px 7px}#conv5 .ref span{white-space:nowrap}</style>
+<body><div id="back"></div><canvas id="dust"></canvas><header><a class="brand" href="/en/" style="text-decoration:none" id="brand"></a><div class="row"><a class="pdf" href="/assets/laboratoire-leonard-5e/en.pdf" title="Worksheets and answer key" target="_blank" rel="noopener">PDF</a><button id="menu" title="All 15 missions" aria-label="All 15 missions" onclick="map()"></button><button id="vol" title="Sound" aria-label="Sound" onclick="mute()"></button><button id="full" title="Full screen" aria-label="Full screen" onclick="screenMode()"></button></div></header><main id="main"></main><dialog id="dlg"></dialog>
+<script>const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),pics=['/assets/laboratoire-leonard-6e/atelier.webp','/assets/laboratoire-leonard-cm2/1.webp','/assets/laboratoire-leonard-cm2/2.webp','/assets/laboratoire-leonard-cm2/3.webp','/assets/laboratoire-leonard-6e/fioles.webp'],sounds=['/assets/laboratoire-leonard-cm2/0.mp3','/assets/laboratoire-leonard-cm2/1.mp3','/assets/laboratoire-leonard-cm2/2.mp3','/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s))
+const rooms=['Volume workshop','Liquid laboratory','Still gallery','Hydraulics room'],roman=['I','II','III','IV'],titles=['Glass cube edges','Murano glass solids','Reading fine scales','Every drop counts','Pour and compare','Missing cubes','Converting units','Fractions of a litre','Percentages','The tanks','Leonardo’s pump','Leonardo’s tank']
+rooms.push('Geometry room');roman.push('V');titles.push('Right prisms','Cylinders','Leonardo’s nets')
+const icon=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+$('menu').innerHTML=icon('M4 5H20M4 12H20M4 19H20');$('full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+const compass='<svg viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="31"/><path d="M40 1V79M1 40H79M14 14L66 66M14 66L66 14"/><path fill="#f3c778" d="M40 6L46 34L74 40L46 46L40 74L34 46L6 40L34 34Z"/><circle cx="40" cy="40" r="6" fill="#331b0a"/></svg>'
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,zoomed=false,serial=0,order=[],flow,amt=0,rate=10,burst=0
+try{done=JSON.parse(localStorage.leoCinquieme26en||'{}')}catch{}
+function fx(i,loop=false){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.42,.5,.38,.55][i];a.loop=loop;a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('vol').innerHTML=icon('M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15'));$('vol').title=sound?'Couper le son':'Activer le son';if(change&&sound)fx(1)}
+mute(false)
+function screenMode(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function bg(i){$('back').style.backgroundImage='url('+pics[i]+')'}
+function brand(i){$('brand').innerHTML=compass+'<div>'+(i<0?'Maths · Year 8<b>Volume and capacity</b>':'Room '+roman[i]+' · Year 8<b>'+rooms[i]+'</b>')+'</div>'}
+function home(){stop();m=-1;serial++;dlg.close();brand(-1);bg(4);root.innerHTML='<div class="intro"><div class="hero"><h1><small>Leonardo da Vinci’s</small><strong>Extraordinary</strong><em>Laboratory</em></h1><button class="gold" onclick="start(0,true)">Enter the laboratory &nbsp; →</button></div><div><div class="caps orn">5 rooms · 15 missions · 75 challenges</div><div class="rooms">'+rooms.map((r,i)=>'<button class="room" id="room'+i+'" onclick="map('+i+')"><span class="seal">'+roman[i]+'</span><b>'+r+'</b><small>Missions '+(3*i+1)+' to '+(3*i+3)+'</small></button>').join('')+'</div></div></div>';pics.slice(0,5).forEach((s,i)=>$('room'+i).style.backgroundImage='linear-gradient(transparent 25%,#110702f7 98%),url('+s+')');scrollTo(0,0)}
+function modal(title,html){stop();dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" aria-label="Close" onclick="dlg.close()">×</button></div>'+html;if(!dlg.open)dlg.showModal()}
+function map(j){fx(2);modal('Mission journal','<div class="map">'+rooms.map((r,i)=>j!=null&&j!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+titles.slice(3*i,3*i+3).map((t,k)=>{let a=3*i+k;return '<button onclick="start('+a+',true)" class="'+(a===m?'sel':'')+'">'+(a+1)+'. '+t+(done[a]!=null?'<br>✦ '+done[a]+'/5':'')+'</button>'}).join('')+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Home</button>'+(j!=null?'<button onclick="map()">All missions</button>':'')+(m>=0?'<button class="gold" onclick="dlg.close()">Resume</button>':'')+'</div>')}
+const fmt=x=>Number(x.toFixed(5)).toLocaleString('en-GB',{maximumFractionDigits:5,useGrouping:false}),pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),units=['hL','daL','L','dL','cL','mL'],unit=i=>10**(5-i),plate=s=>'<div class="plate">'+s+'</div>',tag=s=>'<div class="tag">'+s+'</div>',frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',stand=s=>'<div class="stand">'+s+'</div>'
+function gradient(id,colors){return '<linearGradient id="'+id+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+const hues=[['#052136','#087b97','#22ddea','#037188','#0a344f'],['#410418','#a80b26','#ff564a','#c40a29','#57001c'],['#371241','#8032a3','#e683ff','#9f25ac','#310738'],['#692901','#ec7400','#ffdd59','#ffa400','#682400']]
+function glass(id,label,amount=0,max=1000,count=20,color=0,shape='tube',u='mL',width=112){
+let w=width/2,x=100-w,r=100+w,neck=shape==='bottle'?20:shape==='flask'?16:shape==='drop'?9:w,body='M'+(100-neck)+' 50 '+(neck<w?'V122 Q'+(100-neck)+' 143 '+x+' 183':'')+' V320 Q'+x+' 335 100 335 Q'+r+' 335 '+r+' 320 '+(neck<w?'V183 Q'+(100+neck)+' 143 '+(100+neck)+' 122':'')+' V50Z',ref=s=>'url(#'+id+s+')',brass=ref('brass'),marks=''
+if(count)for(let k=0;k<=count;k++){
+ let y=318-250*k/count,major=k%(count===100?10:count<=12?2:5)===0||k===count
+ marks+='<path d="M'+(x+2)+' '+y+'h'+(major?31:16)+'" stroke="#fff9db" stroke-width="'+(major?2.3:1.15)+'"/>'+(major?'<text x="'+(x+37)+'" y="'+(y+5)+'" style="font:bold 15px Arial;paint-order:stroke;stroke:#150b07;stroke-width:3;fill:#fff">'+fmt(k*max/count)+'</text>':'')
+}
+let content='<defs>'+gradient(id+'brass',['#422110','#cc8346','#fff4ba','#b86a24','#653510','#ffdc7f','#502306'])+gradient(id+'water',hues[color])+gradient(id+'glass',['#ffffff55','#bbcfdd11','#ffffff70','#ffffff0a','#00000018','#ffffff00','#fffdde42','#fffbea99','#65452155'])+'<clipPath id="'+id+'clip"><path d="'+body+'"/></clipPath></defs>'
+content+='<ellipse cx="100" cy="346" rx="'+(w+19)+'" ry="10" fill="#06030299"/><rect x="'+(x-12)+'" y="333" width="'+(width+24)+'" height="13" rx="5" fill="'+brass+'"/><ellipse cx="100" cy="334" rx="'+(w+11)+'" ry="6" fill="'+brass+'" stroke="#fddc93"/>'
+if(shape==='jug')content+='<path d="M'+r+' 109Q216 86 180 201L'+r+' 247" stroke="'+brass+'" stroke-width="12" fill="none"/>'
+content+='<path d="'+body+'" fill="#170e0bc2" stroke="#ffe8be" stroke-width="2"/><g clip-path="'+ref('clip')+'"><g id="'+id+'level" transform="translate(0 '+(amount?318-250*amount/max:340)+')"><path d="M0 0H200V350H0Z" fill="'+ref('water')+'"/><path d="M0 0Q100 8 200 0" fill="none" stroke="#fff5c7" stroke-width="3"/><ellipse cx="100" rx="'+w+'" ry="4" fill="'+hues[color][2]+'" opacity=".65"/>'+seq(13,k=>'<circle cx="'+(100+Math.sin(k*17)*w*.82)+'" cy="270" r="'+(k%3+1)*.52+'" stroke="#fff9" fill="#fff3" stroke-width=".5"><animate attributeName="cy" values="270;4" dur="'+(4+k*.45)+'s" begin="-'+k+'s" repeatCount="indefinite"/></circle>')+'</g><path d="'+body+'" fill="'+ref('glass')+'"/><path d="M'+(r-8)+' 54V314" stroke="#fff9" stroke-width="2"/>'+marks+'</g><ellipse cx="100" cy="50" rx="'+(neck+2)+'" ry="6" stroke="'+brass+'" stroke-width="5" fill="#110905bb"/><ellipse cx="100" cy="49" rx="'+(neck+3)+'" ry="6" fill="none" stroke="#fff8d8"/><rect x="'+x+'" y="324" width="'+width+'" height="8" fill="'+brass+'" rx="3"/>'
+if(count)content+='<text x="100" y="36" text-anchor="middle" fill="#fff2c9" stroke="#1b0904" style="paint-order:stroke;stroke-width:4;font:bold 20px Arial">'+u+'</text>'
+content+='<path id="'+id+'jet" visibility="hidden" d="M128 0V320" stroke="'+hues[color][2]+'" stroke-width="5" opacity=".8"><animate attributeName="stroke-width" values="4;6;4" dur=".17s" repeatCount="indefinite"/></path>'
+return '<div class="vessel"><svg id="'+id+'" viewBox="0 0 200 360" role="img" aria-label="'+label+'">'+content+'</svg>'+(label?tag(label):'')+'</div>'
+}
+function level(id,v,max,jet=false){let el=$(id+'level');if(!el)return;if(id==='v')track(v);let y=318-250*Math.min(1,Math.max(0,v/max));el.setAttribute('transform','translate(0 '+(v?y:340)+')');let j=$(id+'jet');j.setAttribute('visibility',jet?'visible':'hidden');j.setAttribute('d','M128 -8V'+y)}
+function tween(id,from,to,max,time=1050,cb){let stamp=serial,t=performance.now();function frame(now){if(stamp!==serial)return;let a=Math.min(1,(now-t)/time);level(id,from+(to-from)*a,max,a<1&&to>from);if(a<1)requestAnimationFrame(frame);else cb?.()}requestAnimationFrame(frame)}
+let direction=0,activeButton=null
+function zoom(){
+ stop()
+ zoomed=!$('lens')
+ $('loupe').textContent=zoomed?'⊖  Fermer la loupe':'⊕  Loupe des graduations'
+ $('loupe').setAttribute('aria-pressed',zoomed)
+ if(!zoomed){$('lens').remove();return}
+ let interval=q.max/q.count, step=q.count<=12?2:5
+ let scale=seq(q.count+1,i=>{
+  let y=(q.count-i)*26, big=i%step===0||i===q.count
+  return '<g transform="translate(0 '+y+')"><path d="M0 0H'+(big?120:75)+'" stroke="#fff4d4" stroke-width="'+(big?3:1.6)+'"/><text x="128" y="6" fill="#fff5df" stroke="#17100b" stroke-width="3" style="paint-order:stroke;font:'+(big?'bold 20':'16')+'px Arial">'+(big?fmt(i*interval):'')+'</text></g>'
+ })
+ $('stage').querySelector('.stand').insertAdjacentHTML('beforeend','<div id="lens"><svg viewBox="0 0 240 240" role="img" aria-label="Graduations agrandies"><defs>'+gradient('magnified',hues[q.z])+'</defs><rect width="240" height="240" fill="#21150f"/><g id="lensScale"><rect id="lensWater" width="240" height="0" fill="url(#magnified)"/>'+scale+'</g><path id="cursor" stroke="#ffdb78" fill="none" stroke-width="2.4" stroke-dasharray="6 3"/><path id="arrow" fill="#ffda75"/></svg><div class="tag">1 intervalle = '+fmt(interval)+' '+q.u+'</div></div>')
+ track(locked||m===2?q.a:amt)
+}
+function track(v){
+ if(!$('lens'))return
+ let h=q.count*26, pos=h*(1-v/q.max),offset=Math.max(179-h,Math.min(61,120-pos)),y=pos+offset
+ $('lensScale').setAttribute('transform','translate(0 '+offset+')')
+ $('lensWater').setAttribute('y',pos);$('lensWater').setAttribute('height',h-pos)
+ $('cursor').setAttribute('d','M13 '+y+'H123 M186 '+y+'H211')
+ $('arrow').setAttribute('d','M205 '+y+'l16 -9v18Z')
+}
+const vol=layers=>layers.reduce((v,[w,d])=>v+w*d,0)
+const details=layers=>layers.map(([w,d])=>w+' × '+d).join(' + ')+' = '+vol(layers)
+const glassAtlas='/assets/laboratoire-leonard-6e/murano.png'
+function jewel(id,k){
+ const u=id+'stone'+k,ox=724*k
+ const pts=[[362,11],[43,165],[362,324],[681,165],[47,525],[362,711],[677,525]]
+ const to=[[0,-16],[-32,0],[0,16],[32,0],[-32,37],[0,53],[32,37]]
+ let faces=''
+ for(const [a,b,c] of [[0,1,2],[0,2,3],[1,2,4],[4,2,5],[2,3,6],[2,6,5]]){
+   const [x,y]=pts[a],[s,t]=to[a],p=pts[b][0]-x,r=pts[b][1]-y,f=pts[c][0]-x,g=pts[c][1]-y,det=p*g-r*f
+   const coeff=i=>{const h=to[b][i]-to[a][i],j=to[c][i]-to[a][i];return [(h*g-j*r)/det,(p*j-f*h)/det]}
+   const [A,C]=coeff(0),[B,D]=coeff(1),key=u+a+b+c
+   const matrix=[A,B,C,D,s-A*(x+ox)-C*y,t-B*(x+ox)-D*y]
+   faces+='<clipPath id="'+key+'"><polygon points="'+[a,b,c].map(i=>to[i].join(',')).join(' ')+'"/></clipPath><g clip-path="url(#'+key+')"><use href="#'+id+'atlas" transform="matrix('+matrix.join(' ')+')"/></g>'
+ }
+ const shape='M0 -16L32 0V37L0 53L-32 37V0Z'
+ return '<g id="'+u+'"><path d="'+shape+'" fill="'+['#126964','#ae5309','#8b1425'][k]+'"/>'+faces+'<path d="'+shape+'" stroke="#2b1206" stroke-width=".79" stroke-linejoin="round" fill="none"/><path d="M-31 0L0 16L31 0M0 16V52M-30 -1L0 -15L30 -1" stroke="#fff6d2" stroke-opacity=".82" stroke-width=".35" fill="none"/></g>'
+}
+function solid(layers,id){
+ const W=layers[0][0],D=layers[0][1],H=layers.length
+ let defs='<image id="'+id+'atlas" href="'+glassAtlas+'" width="2172" height="724"/>',blocks=''
+ layers.forEach(([w,d],k)=>{
+  defs+=jewel(id,k)
+  blocks+='<g class="tier" data-layer="'+k+'" style="--lift:'+(-k*23)+'px">'
+  for(let i=0;i<w;i++)for(let j=0;j<d;j++){
+   let x=(i-j)*32,y=(i+j)*16-37*k
+   const mirror=(i+2*j+k)%3===1?-1:1
+   blocks+='<g transform="translate('+x+' '+y+')"><use href="#'+id+'stone'+k+'" transform="scale('+mirror+' 1)"/>'
+   if((i+j+k)%3===0)blocks+='<path class="spark" style="animation-delay:-'+((i+2*j+3*k)*.83)+'s" fill="#ffffec" d="M-30 -5l.55 4.45L-25 0l-4.45.55L-30 5l-.55-4.45L-35 0l4.45-.55Z"/>'
+   blocks+='</g>'
+  }
+  blocks+='</g>'
+ })
+ let top=-22-(H-1)*60
+ return '<div class="model"><svg role="img" aria-label="Solid '+id+' made of Murano glass cubes" viewBox="'+[-32*D-5,top,32*(W+D)+10,(W+D)*16+32-top].join(' ')+'"><defs>'+defs+'</defs>'+blocks+'</svg>'+tag(id)+'</div>'
+}
+function inspectLayer(k){
+ let models=$('models')
+ models.classList.toggle('apart',k===-1)
+ models.querySelectorAll('.tier').forEach(g=>g.style.opacity=k<0||+g.dataset.layer===k?1:0)
+ document.querySelectorAll('.slice').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k))
+}
+function showBlocks(x,y){
+ let h=Math.max(x.length,y?.length||0)
+ let buttons=h===1?'':'<div class="row">'+['Assemble','Separate',...Array.from({length:h},(_,i)=>'Layer '+(i+1))].map((s,i)=>'<button class="slice small" aria-pressed="'+(i===0)+'" data-k="'+(i-2)+'" onclick="inspectLayer('+(i-2)+')">'+s+'</button>').join('')+'</div>'
+ return '<div id="models">'+solid(x,'A')+(y?solid(y,'B'):'')+'</div>'+buttons
+}
+function revealBlocks(stamp){
+ let h=Math.max(q.x.length,q.y?.length||0)
+ inspectLayer(-2)
+ for(let j=0;j<h;j++)setTimeout(()=>{if(serial===stamp)inspectLayer(j)},400+1050*j)
+ setTimeout(()=>{if(serial===stamp)inspectLayer(h===1?-2:-1)},400+1050*h)
+}
+
+let deck
+function start(i,full=false){if(full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});stop();dlg.close();fx(2);m=i;n=0;answers=[];deck=i===0?[0,1,2,3,4]:shuffle([0,1,2,3,4]);bg(i>=12||i===5?0:Math.floor(i/3));brand(Math.floor(i/3));ask()}
+function flip(net){
+ const e=$('drawing')
+ e.dataset.net=net?'1':'0'
+ $('swap').textContent=net?'Show solid':'Show net'
+}
+function geometry(cyl,r,h,l,w,d,net,diam){
+ const L=cyl?2*Math.PI*r:l+w+d,B=cyl?2*r:l
+ const solid=cyl?`<path fill="url(#ocean)" d="M-83 -79v158a83 25 0 0 0 166 0V-79Z"/><path stroke-dasharray="5 4" fill="none" d="M-83 79a83 25 0 0 1 166 0"/><ellipse cy="-79" rx="83" ry="25" fill="url(#amber)"/><path d="M0 -79H83M98 -79h12m-6 0V79m-6 0h12"/><circle cy="-79" r="3" fill="white"/><text x="42" y="-86">r</text><text x="120" y="6">h</text>`:
+ `<path fill="url(#ocean)" d="M-130 103V-5L-9 -81 135 27 14 103Z"/><path fill="#fff3" d="M-130 -5L-9 -81 135 27 14 103Z"/><path stroke-dasharray="5 4" fill="none" d="M-130 103L-9 27H135M-9 27V-81"/><path fill="url(#amber)" d="M-130 103V-5L14 103Z"/><path fill="none" d="M-130 88h15v15"/><text x="-146" y="51">a</text><text x="-59" y="124">b</text><text x="-84" y="-52">h</text>`
+ const plan=cyl?`<circle cx="${L/2}" cy="${-r}" r="${r}"/><circle cx="${L/2}" cy="${h+r}" r="${r}"/>`:
+ `<path d="M${l} 0v${-l}l${w} ${l}Z M${l} ${h}v${l}l${w} ${-l}Z"/><path stroke-dasharray=".22 .16" d="M${l} 0v${h}M${l+w} 0v${h}"/>`
+ const f=Math.min(300/L,230/(h+2*B))
+ return `<div id="drawing" data-net="${+net}"><svg role="img" aria-label="Solid and net with gold bases and turquoise lateral surfaces" viewBox="-180 -135 360 270" stroke="#ffe8b1" stroke-width="1.6" stroke-linejoin="round"><defs><linearGradient id="ocean"><stop stop-color="#113737"/><stop offset=".14" stop-color="#60e8df"/><stop offset=".22" stop-color="#137780"/><stop offset=".72" stop-color="#084e59"/><stop offset=".94" stop-color="#49bace"/><stop offset="1" stop-color="#173238"/></linearGradient><linearGradient id="amber" x2="1" y2="1"><stop stop-color="#fff5a8"/><stop offset=".4" stop-color="#e59433"/><stop offset=".85" stop-color="#a54111"/><stop offset="1" stop-color="#ffce76"/></linearGradient></defs><g class="solid5">${solid}</g><g class="net5" transform="scale(${f}) translate(${-L/2} ${-h/2})" stroke-width="${1.7/f}" fill="url(#amber)"><rect width="${L}" height="${h}" fill="url(#ocean)"/>${plan}</g></svg></div>`+tag((cyl?(diam?'Diameter = '+fmt(2*r):'r = '+fmt(r)):'a = '+fmt(l)+' cm · b = '+fmt(w))+' cm · h = '+h+' cm')+'<button id="swap" onclick="flip(document.getElementById(&quot;drawing&quot;).dataset.net===&quot;0&quot;)">'+(net?'Show solid':'Show net')+'</button><div class="note">Gold bases · Solid not drawn to scale</div>'
+}
+
+function build(){
+let k=deck[n],z=pick([0,1,2,3]),a,b,c,t,x,y,u,v,s,h,choices,why,scene,unitName='',count=20,max=1000,kind='num',help='Use the same unit for all quantities before comparing or calculating.'
+switch(m){
+case 0:case 1:case 5:
+ if(m===0){
+ x=[[[1,1]],[[3,2]],[[4,3],[4,3]],[[3,3],[2,2]],[[4,2],[3,2],[1,2]]][k]
+ t=[2,3,1.5,2.5,0.5][k];a=vol(x)*t**3
+ s='Each cube has edge length '+fmt(t)+' cm. What is the total volume of glass in cm³?'
+ help='Multiply edge length by itself twice. Count hidden cubes too.'
+ why='One cube occupies '+fmt(t)+'³ = '+fmt(t**3)+' cm³. '+(k?'Number of cubes · '+details(x)+'<br>'+vol(x)+' × '+fmt(t**3)+' = '+fmt(a)+' cm³.':'')
+ }else if(m===1){
+ [x,y]=[
+ [[[3,2],[2,1]],[[2,2],[2,2]]],
+ [[[4,3]],[[3,2],[2,2]]],
+ [[[3,3],[1,1]],[[4,2],[3,1]]],
+ [[[4,2],[4,2]],[[3,3],[2,2],[1,1]]],
+ [[[4,3],[2,2]],[[3,3],[3,2],[1,1]]]][k]
+ b=[1,2,1.5,1.5,2][k];c=[2,1.5,1.5,2,2][k]
+ s='The drawings use different scales. The cubes in A have edge length '+fmt(b)+' cm and those in B '+fmt(c)+' cm. Compare the volumes.'
+ choices=['A has a greater volume','B has a greater volume','The volumes are equal']
+ u=vol(x)*b**3;v=vol(y)*c**3;a=choices[u===v?2:u>v?0:1]
+ why='A · '+vol(x)+' × '+fmt(b)+'³ = '+fmt(u)+' cm³.<br>B · '+vol(y)+' × '+fmt(c)+'³ = '+fmt(v)+' cm³.<br>'+a+'.'
+ help='For each solid, multiply the number of cubes by the volume of one of its cubes.'
+ }else{
+ x=[[[4,3],[3,2]],[[3,3],[2,3],[1,3]],[[5,3],[4,3],[2,2]],[[4,4],[4,3],[3,2]],[[5,4],[3,4],[2,3]]][k]
+ b=x.length*x[0][0]*x[0][1];a=b-vol(x)
+ t=[2,1.5,3,2.5,0.5][k];a*=t**3
+ s='Each cube has edge length '+fmt(t)+' cm. Complete each layer to match the bottom one. What volume of glass must be added, in mL?'
+ why=b+' − '+vol(x)+' = '+(b-vol(x))+' more cubes.<br>'+ (b-vol(x))+' × '+fmt(t)+'³ = '+fmt(a)+' cm³, equivalent to '+fmt(a)+' mL.'
+ help='Multiply the number of empty spaces by the volume of one cube. 1 cm³ equals 1 mL.'
+ }
+ unitName=m===5?'mL':'cm³';scene=showBlocks(x,y);break
+case 2:
+ [max,count,unitName]=[[50,20,'mL'],[125,20,'mL'],[2.5,25,'cL'],[1.5,20,'dL'],[75,25,'mL']][k];b=pick([3,6,8,11,13,17,19]);a=max*b/count;s='How much liquid is in this measuring cylinder?';scene=stand(glass('v','',a,max,count,z,'tube',unitName,136));help='Count the intervals between two numbers. Divide the difference by the number of intervals.';why=b+' intervals of '+fmt(max/count)+' '+unitName+' give '+fmt(a)+' '+unitName+'.';break
+case 3:case 7:
+ kind='pour';unitName='mL';max=1000
+ if(m===3){a=[175,325,575,725,925][k];s='Pour exactly '+fmt(a/1000)+' dm³ into the measuring jug.';why=fmt(a)+' mL = '+fmt(a/1000)+' dm³.';count=40}
+ else{[x,y]=[[7,8],[13,40],[23,50],[11,20],[19,25]][k];a=x*1000/y;s='Measure out '+frac(x,y)+' L in the measuring jug.';why='1 000 ÷ '+y+' × '+x+' = '+a+' mL.'}
+ scene=stand(glass('v','',0,max,count,z,'jug','mL',130));help=m===3?'1 dm³ equals 1 L. Multiply by 1,000 to get mL. Adjust drop by drop or use the keypad.':'Divide 1 000 mL by the denominator, then multiply by the numerator.';break
+case 4:
+ x=[350,450,500,650,700][k];y=x+[50,-100,0,100,-50][k];choices=['There will be space left','It will be exactly full','It will overflow'];a=choices[x+y<1000?0:x+y===1000?1:2];s='Pour the two flasks into the measuring cylinders. What would happen if you combined both amounts in an empty 1 dm³ container?';scene=stand(glass('a','A',0,1000,20,0)+glass('b','B',0,1000,20,1));why='A holds '+x+' mL and B holds '+y+' mL. Total volume is '+fmt(x+y)+' mL and capacity is 1,000 mL. '+a+'.';help='Add the readings and compare the total with 1 L.';break
+case 8:
+ [b,c]=[[800,12.5],[750,24],[600,37.5],[480,65],[350,72]][k];a=b*c/100;unitName='mL'
+ s='The flask holds '+fmt(b/1000)+' L. Leonardo wants to fill it to '+fmt(c)+'%. How much should he pour into the empty flask?'
+ max=b;scene=stand(glass('v','Capacity · '+b+' mL',0,b,20,z,'tube','mL',145))
+ help='Divide the capacity by 100 to find 1%. Multiply by the number of percentage points needed.'
+ why=fmt(b)+' ÷ 100 × '+fmt(c)+' = '+fmt(a)+' mL.';break
+case 6:
+ [b,x,a,unitName,t]=[[0.085,'m³',85,'L','× 1 000'],[2.45,'dm³',2450,'cm³','× 1 000'],[3750,'cm³',3.75,'L','÷ 1 000'],[125,'mL',0.125,'dm³','÷ 1 000'],[2.8,'m³',2800000,'cm³','× 1 000 000']][k]
+ s='Convert '+fmt(b)+' '+x+' in '+unitName+'.';scene=plate(fmt(b)+' '+x+' = ? '+unitName)
+ why=fmt(b)+' '+t+' = '+fmt(a)+'. Therefore '+fmt(b)+' '+x+' = '+fmt(a)+' '+unitName+'.';help='1 m³ = 1,000 dm³. One cubic decimetre equals one litre or 1,000 cm³.';break
+case 9:
+ kind='sort';b=[[35000,38500,33250,36750],[460,437,506,483],[95000,105000,97500,93500],[760,810,720,750],[2000,1950,2250,1850]][k];t=shuffle([[fmt(b[0]/1e6)+' m³',b[0]],[fmt(b[1]/1000)+' dm³',b[1]],[fmt(b[2])+' cm³',b[2]],[fmt(b[3]/10)+' cL',b[3]]]);x=t.map(v=>v[0]);y=t.map(v=>v[1]);a=[0,1,2,3].sort((i,j)=>y[i]-y[j]);scene=stand(x.map((v,i)=>glass('tank'+i,v,0,1,0,i,'tube','',150)).join(''));s='Select the four capacities from smallest to largest.';why=a.map(i=>x[i]).join(' &lt; ');break
+case 10:
+ [b,c,t]=[[3,450,7],[4,650,10],[6,900,15],[8,1200,5],[5,625,12]][k]
+ a=c*t/b;max=3000;unitName='mL'
+ s='At a constant rate, the pump delivers '+fmt(c/1000)+' L in '+fmt(b*60)+' seconds. How many millilitres does it deliver in '+t+' minutes?'
+ scene=stand(glass('v',fmt(b*60)+' s',c,max,10,z,'tube','mL',130)+glass('dest',t+' min',0,max,10,(z+1)%4,'tube','mL',130))
+ help='Convert to mL and divide the seconds by 60. Find the amount per minute, then multiply by the required time in minutes.'
+ why=fmt(b*60)+' s = '+b+' min. '+fmt(c/1000)+' L = '+fmt(c)+' mL. In one minute · '+fmt(c)+' ÷ '+b+' = '+fmt(c/b)+' mL. In '+t+' min · '+fmt(c/b)+' × '+t+' = '+fmt(a)+' mL.';break
+case 11:
+ [b,c,t,x]=[[[5,5,5],6,12.5,12],[[8,5,6],8,22.5,15],[[5,5,6],4,25,30],[[10,5,5],7,30.5,18],[[10,8,5],9,35.5,25]][k]
+ max=b[0]*b[1]*b[2];a=max-c*t+x;unitName='L';s='A full cuboid tank has internal dimensions '+b.join(' dm × ')+' dm. Leonardo fills '+c+' cans with '+fmt(t)+' L each, then pours '+x+' L back. How much water is left?'
+ scene=stand(glass('v','Full tank',1,1,0,0,'tube','',145));why=b.join(' × ')+' = '+max+' dm³, equivalent to '+max+' L.<br>'+max+' − '+c+' × '+fmt(t)+' + '+x+' = '+fmt(a)+' L.';help='Length × width × height gives the volume in dm³. Each dm³ equals 1 L.';break
+case 12:case 13:case 14:{
+ const cyl=m===13||m===14&&k%2===1,scale=[1,2,1.5,3,2.5][k],r=[2,3,2.5,4,5][k],h=[8,10,6,12,9][k],l=3*scale,w=4*scale,d=5*scale
+ const dim=k%2?'diameter '+fmt(2*r)+' cm':'radius '+fmt(r)+' cm'
+ const descr=cyl?'Cylinder with '+dim+' and height '+h+' cm.':'A right prism has height '+h+' cm. Its base is a right-angled triangle with perpendicular sides measuring '+fmt(l)+' cm and '+fmt(w)+' cm.'
+ scene=geometry(cyl,r,h,l,w,d,m===14,k%2)
+ unitName='cm³'
+ if(m===12){
+  s=descr+' What is its volume?';a=l*w*h/2
+  help='Halve the area of the corresponding rectangle to find the area of the triangle. Multiply by the height of the prism.'
+  why='Base area · '+fmt(l)+' × '+fmt(w)+' ÷ 2 = '+fmt(l*w/2)+' cm².<br>Volume · '+fmt(l*w/2)+' × '+h+' = '+fmt(a)+' cm³.'
+ }else if(m===13){
+  s=descr+' What is its volume in mL? Use π ≈ 3.14.';unitName='mL';a=3.14*r*r*h
+  help='The radius is half the diameter. Multiply π by the square of the radius and then by the height. 1 cm³ equals 1 mL.'
+  why=(k%2?'Radius · '+fmt(2*r)+' ÷ 2 = '+fmt(r)+' cm.<br>':'')+'Using π ≈ 3.14 gives an approximate volume of '+ '3.14 × '+fmt(r)+'² × '+h+' = '+fmt(a)+' cm³, equivalent to '+fmt(a)+' mL.'
+ }else if(cyl){
+  s=descr+' The rectangle in the net wraps around the cylinder. '+(k===1?'How long is the edge that fits around the circular base?':'What is the area of this rectangle?')+' Use π ≈ 3.14.'
+  unitName=k===1?'cm':'cm²';a=2*3.14*r*(k===1?1:h)
+  help='One side equals the circumference of the base, π × diameter. The other equals the height of the cylinder.'
+  why='The circumference is approximately 3.14 × '+fmt(2*r)+' = '+fmt(6.28*r)+' cm.'+(k===1?'':'<br>Lateral surface area · '+fmt(6.28*r)+' × '+h+' = '+fmt(a)+' cm².')
+ }else{
+  s=descr+' The third side measures '+fmt(d)+' cm. '+['How many faces are there in the net altogether?','','What is the combined area of the three rectangles?','','What is the total area of the net, including both bases?'][k]
+  unitName=k?'cm²':'faces';a=k?12*scale*h+(k===4?l*w:0):5
+  help='Find the two identical bases. Each side of the triangle forms one edge of a rectangle. Its other dimension is the prism height.'
+  why=k?'The combined area of the three rectangles is ('+[l,w,d].map(fmt).join(' + ')+') × '+h+' = '+fmt(12*scale*h)+' cm².'+(k===4?'<br>The two triangles add '+fmt(l)+' × '+fmt(w)+' = '+fmt(l*w)+' cm². Total · '+fmt(a)+' cm².':''):'Two triangles and three rectangles make 5 faces.'
+ }
+ break}
+
+}
+return {a,b,c,t,x,y,z,s,choices,why,scene,kind:choices?'choice':kind,u:unitName,max,count,help}
+}
+function table(b,x,y){
+let digits=String(Math.round(b*unit(x))).padStart(6,'0'),first=Math.min(y,digits.search(/[1-9]/)),last=Math.max(y,digits.replace(/0+$/,'').length-1)
+return '<table class="grid"><tr>'+seq(6,i=>'<th class="'+(y===i?'focus':'')+'">'+units[i]+'</th>')+'</tr><tr>'+seq(6,i=>'<td class="'+(y===i?'focus':'')+'"><span class="digit">'+(i<first||i>last?'&nbsp;':digits[i])+(y===i&&i<last?',':'')+'</span></td>')+'</tr></table>'
+}
+function calcPad(){
+ const keys=['7','8','9','÷','(', '4','5','6','×',')','1','2','3','−','⌫','0','.','C','+','=']
+ return '<div id="calc3"><div class="line"><strong>Calculator</strong><button class="small" onclick="press3(this.textContent[0])" title="Approximation of pi">π ≈ 3.14</button><button class="small power" title="Square" aria-label="Square" onclick="press3(this.textContent[1])">x²</button><button class="small power" title="Cube" aria-label="Cube" onclick="press3(this.textContent[1])">x³</button></div><output id="trace3" aria-live="polite"></output><div class="entry"><input id="entry" autocomplete="off" inputmode="decimal" aria-label="Calculation or answer in '+q.u+'" maxlength="64" placeholder="?" oninput="clean3()"><b>'+q.u+'</b></div><div class="keys">'+keys.map(k=>'<button '+(k==='C'?'aria-label="Clear all"':k==='⌫'?'aria-label="Delete last character"':k==='='?'class="gold"':'')+' onclick="press3(this.textContent)">'+k+'</button>').join('')+'</div></div>'
+}
+function clean3(){
+ const e=$('entry')
+ e.value=e.value.replace(/[xX*]/g,'×').replaceAll('/','÷').replaceAll('-','−').replaceAll(',','.').replace(/[^0-9π²³.()+×÷−]/g,'')
+ $('trace3').textContent=''
+ delete e.dataset.result
+ syncDose()
+}
+function calculate3(){
+ const el=$('entry'),line=$('trace3')
+ function flashResult(){
+   el.scrollLeft=0
+   if(el.animate)el.animate([{backgroundColor:'#805316',color:'#fff'},{backgroundColor:'#251005',color:'#fff1cd'}],{duration:480})
+ }
+ if(el.dataset.result){flashResult();return true}
+ const expr=el.value.replace(/([0-9π²³)])(?=[π(])/g,'$1×').replace(/([π²³)])(?=[0-9.])/g,'$1×')
+ const s=expr.replaceAll('.',',').replaceAll('π','(3.14)')
+ if(!s){line.textContent='Enter a calculation before pressing =.';return false}
+ let p=0
+ function atom(){
+   if(s[p]==='−'||s[p]==='+'){const sign=s[p++];return (sign==='−'?-1:1)*atom()}
+   let value=primary()
+   while(s[p]==='²'||s[p]==='³')value=value**(s[p++]==='²'?2:3)
+   return value
+ }
+ function primary(){
+   if(s[p]==='('){p++;const v=sum();if(s[p++]!==')')throw Error('Close the bracket.');return v}
+   const num=/^(?:[0-9]+(?:,[0-9]*)?|,[0-9]+)/.exec(s.slice(p))
+   if(!num)throw Error('Check your calculation.')
+   p+=num[0].length;return Number(num[0].replace(',','.'))
+ }
+ function product(){
+   let v=atom()
+   while(s[p]==='×'||s[p]==='÷'){
+     const op=s[p++],b=atom()
+     if(op==='÷'&&b===0)throw Error('You cannot divide by zero.')
+     v=op==='×'?v*b:v/b
+   }
+   return v
+ }
+ function sum(){
+   let v=product()
+   while(s[p]==='+'||s[p]==='−'){const op=s[p++],b=product();v=op==='+'?v+b:v-b}
+   return v
+ }
+ try{
+   const v=sum()
+   if(p!==s.length)throw Error('Check your calculation.')
+   if(!Number.isFinite(v)||Math.abs(v)>1e12)throw Error('Result too large.')
+   const value=Number(v.toFixed(12))
+   el.value=value.toLocaleString('en-GB',{useGrouping:false,maximumFractionDigits:12}).replace('-','−')
+   el.dataset.result='yes'
+   syncDose()
+   line.textContent=expr+' = '+el.value
+   flashResult()
+   return true
+ }catch(err){$('trace3').textContent=err.message;return false}
+}
+function press3(k){
+ const e=$('entry')
+ if(k==='='){calculate3();return}
+ if(k==='²'||k==='³'){
+   if(!/[0-9π)²³]$/.test(e.value)){$('trace3').textContent='Enter a number or close the bracket first.';return}
+   if(e.dataset.result&&e.value.startsWith('−'))e.value='('+e.value+')'
+ }
+ if(k==='C'||(e.dataset.result&&/^[0-9π.(]$/.test(k)))e.value=''
+ e.value=k==='⌫'?e.value.slice(0,-1):k==='C'?'':(e.value+k).slice(0,64)
+ clean3();e.scrollLeft=e.scrollWidth
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('#panel5')||!$('calc3')||dlg.open||e.ctrlKey||e.altKey||e.metaKey)return
+ let k=({Backspace:'⌫',Delete:'C',Escape:'C',Enter:'=',c:'C'})[e.key]||e.key
+ if(e.key==='Enter'&&e.target.tagName==='BUTTON'&&!e.target.closest('#calc3'))return
+ if(!/^[0-9²³.,()xX*+×÷/=C⌫−-]$/.test(k))return
+ if(e.target===$('entry')&&!['=','C'].includes(k)&&!$('entry').dataset.result)return
+ e.preventDefault();e.stopImmediatePropagation();press3(k)
+},true)
+
+function syncDose(){
+ if(q.kind!=='pour')return
+ const raw=$('entry').value.replace(',','.')
+ if(!/^([0-9]*[.]?[0-9]*)$/.test(raw))return
+ amt=Math.min(q.max,Number(raw)||0)
+ level('v',amt,q.max)
+}
+function sortControls(){return '<div class="row">'+q.x.map((v,i)=>'<button '+(order.includes(i)?'disabled':'')+' onclick="order.push('+i+');sortUpdate()">'+v+'</button>').join('')+'</div>'+tag(order.length?order.map(i=>q.x[i]).join(' &lt; '):'1 → 2 → 3 → 4')+'<button onclick="order.pop();sortUpdate()">Annuler le dernier choix</button>'}
+function sortUpdate(){$('sorting').innerHTML=sortControls();fx(3)}
+function controls(){
+ let v='<button class="gold" onclick="check()">Check</button>',help='<button class="small" onclick="hint()">Hint</button>'
+ if(q.kind==='choice')return '<div class="answers">'+q.choices.map((s,i)=>'<button id="opt'+i+'" onclick="check('+i+')" '+(m===4?'disabled':'')+'>'+s+'</button>').join('')+'</div>'+help
+ let html=q.kind==='sort'?'<div class="answers" id="sorting">'+sortControls()+'</div>':calcPad()
+ if(q.kind==='pour')html='<div class="note" style="text-align:center">Hold a button to adjust the level.</div><div class="row"><button id="hold" class="gold">＋ Fill</button><button id="drain">− Drain</button><button class="small" onclick="stop();dose(0)">Empty all</button></div><div class="row"><button id="fast" class="small sel" onclick="speed(10)">Fast</button><button id="slow" class="small" onclick="speed(1)">Slow</button><button class="small" onclick="drop(-1)">− 1 mL</button><button class="small" onclick="drop(1)">+ 1 mL</button></div>'+html
+ return html+'<div class="actions">'+help+v+'</div>'
+}
+function hint(){modal('Leonardo’s hint','<br><p>'+q.help+'</p><br><button class="gold" onclick="dlg.close()">Let me try</button>')}
+function speed(r){rate=r;$('fast').classList.toggle('sel',r===10);$('slow').classList.toggle('sel',r===1)}
+function dose(v){amt=Math.min(1000,Math.max(0,Math.round(v)));level('v',amt,1000,direction>0);$('entry').value=amt;delete $('entry').dataset.result;$('trace3').textContent='';if((amt===1000&&direction>0)||(amt===0&&direction<0))stop()}
+function drop(k){fx(3);dose(amt+k);if(k>0){let e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',125);e.setAttribute('cy',10);e.setAttribute('rx',3.5);e.setAttribute('ry',6);e.setAttribute('fill',hues[q.z][2]);$('v').append(e);e.animate([{transform:'translateY(0)'},{transform:'translateY('+(308-amt*.25)+'px)'}],{duration:280,easing:'ease-in'}).onfinish=()=>e.remove()}}
+function stop(){clearInterval(flow);flow=null;sounds[0].pause();activeButton?.classList.remove('pouring');activeButton=null;direction=0;$('vjet')?.setAttribute('visibility','hidden')}
+function pour(dir,h){
+ if(flow||locked||(dir>0?amt>=1000:amt<=0))return
+ direction=dir;activeButton=h;fx(0,true);h.classList.add('pouring')
+ flow=setInterval(()=>dose(amt+dir*rate),rate===1?90:50)
+ dose(amt+dir*rate)
+}
+function bindFlow(h,dir){
+ h.onpointerdown=e=>{if(e.button!==0||flow)return;h.setPointerCapture(e.pointerId);pour(dir,h)}
+ h.onpointerup=h.onpointercancel=h.onlostpointercapture=h.onblur=()=>{if(activeButton===h)stop()}
+ h.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)pour(dir,h)}}
+ h.onkeyup=e=>{if([' ','Enter'].includes(e.key))stop()}
+ h.oncontextmenu=e=>e.preventDefault()
+}
+const convUnits={'m³':2,'hL':3,'daL':4,'L':5,'dm³':5,'dL':6,'cL':7,'mL':8,'cm³':8,'mm³':11}
+function mark5(){
+ q.ref5=$('unit5').value
+ const pos=convUnits[q.ref5]
+ document.querySelectorAll('#conv5 td').forEach(cell=>{
+ let on=cell.cellIndex===pos
+ cell.classList.toggle('mark',on)
+ cell.classList.toggle('comma',on&&pos<11&&cell.parentNode.rowIndex===2)
+ })
+}
+function conversion5(){
+ q.cells5??=Array(12).fill('')
+ q.ref5??=m===6?q.x:[3,4,11].includes(m)?'dm³':[5,13].includes(m)?'cm³':'L'
+ const panel=$('panel5'),btn=$('openConv')
+ panel.hidden=!panel.hidden
+ btn.setAttribute('aria-expanded',String(!panel.hidden))
+ btn.textContent=panel.hidden?'Conversion table':'Hide table'
+ if(panel.hidden||panel.firstChild)return
+ panel.innerHTML=`<div id="conv5">
+ <div class="ref"><span>1 m³ = 1 000 L</span><span>1 dm³ = 1 L</span><span>1 cm³ = 1 mL</span></div>
+ <details><summary>How do I use the table?</summary>Choose the starting unit. Place the ones digit in the gold column and fill in the other digits. Change the unit to move the decimal point. Add zeros if needed.</details>
+ <div class="row"><label>Unit &nbsp;<select id="unit5" onchange="mark5()">${Object.keys(convUnits).map(u=>'<option>'+u+'</option>').join('')}</select></label><button class="small" onclick="q.cells5.fill(&quot;&quot;);document.querySelectorAll(&quot;#conv5 input&quot;).forEach(f=>f.value=&quot;&quot;)">Clear table</button></div>
+ <table aria-label="Volume and capacity"><colgroup>${[6,6,6,10,14,8,10,10,12,6,6,6].map(w=>'<col style="width:'+w+'%">').join('')}</colgroup><tr>${['m³','dm³','cm³','mm³'].map(u=>'<th colspan="3">'+u+'</th>').join('')}</tr>
+ <tr>${['','','','hL','daL','L','dL','cL','mL','','',''].map(u=>'<td>'+u+'</td>').join('')}</tr>
+ <tr>${seq(12,i=>'<td><input inputmode="numeric" autocomplete="off" aria-label="'+['Hundreds','Tens','Ones'][i%3]+' of '+['m³','dm³','cm³','mm³'][Math.floor(i/3)]+'" value="'+q.cells5[i]+'"></td>')}</tr></table>
+
+ ${m===10?'<div class="ref">1 min = 60 s &nbsp; · &nbsp; 1 h = 60 min</div>':''}
+ </div>`
+ $('unit5').value=q.ref5;mark5()
+ const fields=[...document.querySelectorAll('#conv5 input')]
+ fields.forEach((f,i)=>{
+ f.onfocus=()=>f.select()
+ f.oninput=()=>{f.value=f.value.replace(/[^0-9]/g,'').slice(-1);q.cells5[i]=f.value;if(f.value)fields[i+1]?.focus()}
+ f.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='Backspace'&&!f.value){e.preventDefault();fields[i-1]?.focus()}if(e.key==='ArrowRight'){e.preventDefault();fields[i+1]?.focus()}}
+ })
+}
+function ask(){
+ stop();serial++;locked=false;amt=0;rate=10;order=[];q=build()
+ root.innerHTML='<div class="game"><section class="stage" id="stage">'+q.scene+'</section><section class="sheet" id="sheet"><div class="line caps"><span>Mission '+(m+1)+' / 15</span><span>Challenge '+(n+1)+' / 5</span></div><div class="steps">'+seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')+'</div><h2>'+titles[m]+'</h2><p>'+q.s+'</p><div id="ctrl" style="display:contents">'+controls()+'</div></section></div>'
+ if([3,4,5,6,7,8,9,10,11,13].includes(m))$('ctrl').insertAdjacentHTML('beforebegin','<button id="openConv" class="small" onclick="conversion5()" aria-expanded="false" aria-controls="panel5">Conversion table</button><div id="panel5" hidden></div>')
+ if(m===2||q.kind==='pour')$('stage').insertAdjacentHTML('beforeend','<button id="loupe" aria-pressed="false" class="small" onclick="zoom()">⊕ &nbsp; Magnify the scale</button>')
+ if(m===4){$('stage').innerHTML=stand(glass('a','Flask A',1,1,0,0,'flask','',Math.round(88*Math.sqrt(q.x/300)))+glass('b','Flask B',1,1,0,1,'bottle','',Math.round(88*Math.sqrt(q.y/300))))+'<button class="gold" onclick="transfer()">Pour from both flasks</button>'}
+ if($('hold')){bindFlow($('hold'),1);bindFlow($('drain'),-1)}
+ scrollTo(0,0)
+}
+function transfer(){
+let stamp=serial;fx(0);let st=$('stage')
+st.innerHTML=stand(['a','b'].map((id,i)=>'<div class="vessel pair">'+glass(id,i?'B':'A',0,1000,20,i)+glass('source'+id,'',1,1,0,i,i?'bottle':'flask','',Math.round(88*Math.sqrt((i?q.y:q.x)/300)))+'</div>').join(''))
+let begin=performance.now()
+function pourBoth(time){
+ if(stamp!==serial)return
+ let t=Math.min(1,(time-begin)/2650),progress=Math.min(1,Math.max(0,(t-.18)/.68))
+ ;['a','b'].forEach((id,i)=>{
+  let source=$('source'+id),w=(i?q.y:q.x)
+  let angle=Math.min(1,t/.18)*58+progress*53
+  let fill=$('source'+id+'level'),y=54+290*progress
+  source.style.transform='rotate('+angle+'deg)'
+  fill.setAttribute('transform','translate(100 '+y+') rotate('+(-angle)+') translate(-100 0)')
+  fill.querySelector('path').setAttribute('d','M-300 0H500V540H-300Z')
+  source.style.opacity=String(Math.min(1,(1-t)*7))
+  level(id,w*progress,1000,t>=.18&&t<.86)
+  $(id+'jet').setAttribute('d','M100 -14 Q117 -5 112 '+(318-250*w*progress/1000))
+ })
+ if(t<1)requestAnimationFrame(pourBoth);else{stop();document.querySelectorAll('.answers button').forEach(b=>b.disabled=false)}
+}
+requestAnimationFrame(pourBoth)
+}
+function explain(){
+ const st=$('stage'),stamp=++serial
+ if([0,1,5].includes(m)){revealBlocks(stamp);return}
+ if(m===8)tween('v',0,q.a,q.max,1500)
+ if(m===2||q.kind==='pour'){$('v').querySelectorAll('.target').forEach(e=>e.remove());tween('v',m===2?0:amt,q.a,q.max,950,()=>{if(serial!==stamp)return;let y=318-250*q.a/q.max;$('v').insertAdjacentHTML('beforeend','<path class="target" d="M15 '+y+'H185" stroke="#ffe479" stroke-width="2" stroke-dasharray="6 3"/><text class="target" x="100" y="13" text-anchor="middle" fill="#fff" font-weight="bold">'+fmt(q.a)+' '+q.u+'</text>')})}
+ if(m===4){$('stage').innerHTML=stand(glass('a','A',0,1000,20,0)+glass('b','B',0,1000,20,1));tween('a',0,q.x,1000);tween('b',0,q.y,1000)}
+ if(m===6)st.innerHTML=plate(fmt(q.b)+' '+q.x+' = '+fmt(q.a)+' '+q.u)+tag('1 m³ = 1 000 L · 1 dm³ = 1 L · 1 cm³ = 1 mL')
+ if(m>=12){st.innerHTML=q.scene;flip(m!==14)}
+ if(m===9){let max=Math.max(...q.y);st.innerHTML=stand(q.a.map(i=>glass('tank'+i,q.x[i],0,1,0,i,'tube','',150)).join(''))+tag(q.a.map(i=>fmt(q.y[i]/1000)+' L').join(' &lt; '));q.y.forEach((v,i)=>tween('tank'+i,0,v,max))}
+ if(m===10)tween('dest',0,q.a,q.max,2000)
+ if(m===11)st.innerHTML=stand(glass('v','Tank',q.max,q.max,10,0,'tube','L',145));if(m===11)tween('v',q.max,q.max-q.c*q.t,q.max,1500,()=>tween('v',q.max-q.c*q.t,q.a,q.max))
+}
+function check(i){
+ if(locked)return
+ if($('calc3')){
+  if(!calculate3())return
+  if($('entry').value.startsWith('−')){$('trace3').textContent='A measurement cannot be negative.';return}
+ }
+ stop();let ok=false,given=''
+ if(q.kind==='choice'){given=q.choices[i];ok=given===q.a}
+ else if(q.kind==='sort'){if(order.length<4)return modal('One more step','Select all four capacities before checking.');ok=order.join()===q.a.join();given=order.map(i=>q.x[i]).join(' · ')}
+ else{let v=$('entry').value.replace(',','.');if(+v<0||!v||!Number.isFinite(+v)||+v>1000&&q.kind==='pour')return modal('Your measurement',q.kind==='pour'?'Enter a quantity from 0 to 1 000 mL.':'Enter a number first.');ok=Math.abs(+v-q.a)<.000001;given=fmt(+v)+' '+q.u}
+ locked=true;answers.push(ok);fx(ok?1:3);if(ok)burst=performance.now()+1450
+ $('ctrl').innerHTML='<div class="solution" role="status"><b>'+(ok?'✦ Well done! That’s right!':'See how it works')+'</b><div class="note">Your answer · '+given+'</div><p>'+q.why+'</p></div><button class="small" onclick="explain()">↻ Replay solution</button><button id="next" class="gold" onclick="next()">'+(n===4?'See results':'Next challenge')+' →</button>'
+ explain()
+}
+function next(){if(!locked)return;if(++n<5)return ask();serial++;let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0);try{localStorage.leoCinquieme26en=JSON.stringify(done)}catch{}fx(2);burst=performance.now()+2200
+ root.innerHTML='<div class="intro"><div class="sheet prize" style="margin:auto;max-width:680px"><span class="caps">Mission '+(m+1)+' complete</span><h2>'+titles[m]+'</h2><div class="plate">'+score+' / 5</div><p>'+(score===5?'A perfect score!':score>=3?'Well done! Can you beat your score?':'Try the mission again with the hints.')+'</p><div class="note">'+Object.keys(done).length+' of 15 missions complete · Best scores combined '+Object.values(done).reduce((a,b)=>a+b,0)+' / 75</div><div class="row"><button onclick="map()">Missions</button><button onclick="start(m)">Play again</button><button class="gold" onclick="'+(m<14?'start(m+1)':'home()')+'">'+(m<14?m%3===2?'Next room':'Next mission':'Home')+' →</button></div></div></div>';scrollTo(0,0)
+}
+window.onblur=stop
+document.addEventListener('keydown',e=>{if(e.target.closest('#panel5')||dlg.open||m<0||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='BUTTON')return;if(e.key==='Enter'&&!e.repeat){if($('next'))next();else if($('entry'))check()}})
+const canvas=$('dust'),ctx=canvas.getContext('2d')
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize)
+function animate(t){let w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);for(let i=0;i<80;i++){let b=burst>t,x=(i*721.7+Math.sin(t/2400+i)*45)%w,y=h-(i*329+t*(b?.19:.014))%h;ctx.fillStyle='rgba(255,208,112,'+(.35+.32*Math.sin(i+t/510))+')';ctx.beginPath();ctx.arc(x,y,b?3:1.35,0,7);ctx.fill()}requestAnimationFrame(animate)}
+home();requestAnimationFrame(animate)
+</script></body></html>
