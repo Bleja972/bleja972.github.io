@@ -64,7 +64,7 @@ button{line-height:1.26}.keys button,.entry,.entry input,.grid,.frac,.seal{font-
 #board text,.plans text{font:bold 23px Georgia,serif;fill:#3e1a09;font-style:normal;text-shadow:0 1px #fff7cf;pointer-events:none}
 #board .label{font:700 22px Arial;stroke:#ffecc4;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
 #board .fine{font:italic 20px Georgia}.tool{cursor:grab}.tool:active{cursor:grabbing}.tile{cursor:pointer}
-#board .warm{fill:#fff4cd;text-shadow:none}.caption{font-size:16px;background:#1f0d05df;border:1px solid #c18b53;color:#fff4dd;border-radius:9px;padding:7px 12px;max-width:100%}
+#board .warm{paint-order:stroke;stroke:#381707;stroke-width:3px;stroke-linejoin:round;fill:#fff4cd;text-shadow:none}.caption{font-size:16px;background:#1f0d05df;border:1px solid #c18b53;color:#fff4dd;border-radius:9px;padding:7px 12px;max-width:100%}
 .sheet{gap:12px}.sheet p{font-size:clamp(17px,1.35vw,23px)}.sheet h2{line-height:1.04}.sheet .solution p{font-size:17px}
 input{color:#fff3cb}.game{grid-template-columns:minmax(0,1.56fr) minmax(355px,1fr);gap:2.5vw;padding-inline:3vw}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -89,8 +89,22 @@ input{color:#fff3cb}.game{grid-template-columns:minmax(0,1.56fr) minmax(355px,1f
 .pdf{color:#ffdc94;font:bold 14px Georgia;padding:7px;border:1px solid #f6b87b;border-radius:8px;background:#1a0b05dd;text-decoration:none}
  @media(max-width:680px){header button{width:36px;height:36px}header .row{flex-wrap:nowrap}.brand{min-width:0;max-width:49%}.brand b{font-size:17px}.pdf{font-size:12px;padding:4px}.map button{hyphens:auto}.sheet .row button{font-size:14px}}
  html:lang(zh) body,html:lang(zh) button{font-style:normal}html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h1 *,html:lang(zh) .room b,html:lang(zh) .brand b{font-family:STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-style:normal}html:lang(zh) h1{line-height:1.42}html:lang(zh) h1 small{font-size:.55em}html:lang(zh) .room b{font-size:clamp(18px,1.8vw,30px)}html:lang(zh) .sheet h2{font-size:clamp(26px,2.6vw,42px)}
- html:lang(zh) #board text{font-family:Arial, sans-serif} @media(max-width:680px){header .brand b{font-size:15px}} </style>
+ html:lang(zh) #board text{font-family:Arial, sans-serif} @media(max-width:680px){header .brand b{font-size:15px}} #board{background:radial-gradient(ellipse at 48% 43%,#fffef7,#fff5da 73%,#f3d9a1)}
+#panel{background:linear-gradient(125deg,#ffc47c61,#efad5950),var(--noyer) center/cover}
+.game .sheet{background:linear-gradient(125deg,#fff3cffa,#ffe7bedd 64%,#f5cb91e8),var(--noyer) center/cover;color:#321807;text-shadow:none;box-shadow:0 12px 30px #17080180,inset 0 0 0 3px #64331a,inset 0 0 0 5px #f4bc67,inset 0 0 0 7px #935329,inset 0 0 22px 6px #b2682c61}
+.game .sheet :is(h2,.caps,.worktitle,#sum9,.note,p),.game .sheet .solution b{color:#41200e;text-shadow:none}
+.game .sheet h2{color:#703212}
+.game .sheet .solution{background:#fffae7bc;border-color:#94501c}
+.game .sheet .entry input{background:#fffbef;color:#391b09;border-color:#995b26}
+.game .sheet input::placeholder{color:#765238}
+.game .sheet .steps i{background:#c69660;box-shadow:none}
+.game .sheet .steps .now{background:#6f340e}
+.game .sheet .steps .ok{background:#146653}
+.game .sheet .steps .bad{background:#ac3218}
+
+</style>
 <body><div id="back"></div><canvas id="dust"></canvas><header><a class="brand" href="/" style="text-decoration:none" id="brand"></a><div class="row"><a class="pdf" href="/assets/palais-leonard-cm2/fr.pdf" title="Exercices et corrigé" target="_blank" rel="noopener">PDF</a><button id="menu" title="Les seize missions" aria-label="Les seize missions" onclick="map()"></button><button id="vol" title="Son" aria-label="Son" onclick="mute()"></button><button id="full" title="Plein écran" aria-label="Plein écran" onclick="screenMode()"></button></div></header><main id="main"></main><dialog id="dlg"></dialog>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none"><defs><pattern id="rosso" patternUnits="userSpaceOnUse" width="720" height="480"><rect width="720" height="480" fill="#e7a288"/><image width="720" height="480" preserveAspectRatio="xMidYMid slice" href="/assets/palais-leonard-6e/rosa.webp"/></pattern></defs></svg>
 <script>
 const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),pics=['/assets/palais-leonard-cm2/0.webp','/assets/palais-leonard-cm2/1.webp','/assets/palais-leonard-cm2/2.webp','/assets/palais-leonard-cm2/3.webp','/assets/palais-leonard-cm2/4.webp'],sounds=['/assets/laboratoire-leonard-cm2/0.mp3','/assets/laboratoire-leonard-cm2/1.mp3','/assets/laboratoire-leonard-cm2/2.mp3','/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s))
 const rooms=['Cabinet de l’architecte','Manufacture des mosaïques','Galerie des bâtisseurs','Jardins du palais'],roman=['I','II','III','IV'],titles=['Le fil d’or','La règle de Léonard','Le plan mystérieux','Les remparts','Les surfaces mystérieuses','Les pièces du maître','Les carreaux précieux','La mosaïque inachevée','Les trois dalles','Les cent carreaux','Le grand dallage','Les conversions du maître','Le jardin carré','Le bassin royal','Le jardin en L','L’inauguration du palais']
@@ -109,9 +123,9 @@ function home(){stop();m=-1;serial++;dlg.close();brand(-1);bg(4);root.innerHTML=
 function modal(title,html){stop();dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" aria-label="Fermer" onclick="dlg.close()">×</button></div>'+html;if(!dlg.open)dlg.showModal()}
 function map(j){fx(2);modal('Carnet des missions','<div class="map">'+rooms.map((r,i)=>j!=null&&j!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+titles.slice(4*i,4*i+4).map((t,k)=>{let a=4*i+k;return '<button onclick="start('+a+',true)" class="'+(a===m?'sel':'')+'">'+(a+1)+'. '+t+(done[a]!=null?'<br>✦ '+done[a]+'/5':'')+'</button>'}).join('')+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Accueil</button>'+(j!=null?'<button onclick="map()">Toutes les missions</button>':'')+btn('Visite du palais','tour(0)')+(m>=0?'<button class="gold" onclick="dlg.close()">Reprendre</button>':'')+'</div>')}
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:5}),btn=(s,fn,cl='small')=>'<button class="'+cl+'" onclick="'+fn+'">'+s+'</button>'
-const txt=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="middle">'+s+'</text>',poly=(p,f='url(#ocean)',stroke='#522e17',sw=3,attrs='')=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attrs+'/>',rect=(x,y,w,h,f,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+extra+'/>',line=(x,y,X,Y,c='#703f1e',w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const txt=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="middle">'+s+'</text>',poly=(p,f='url(#rosso)',stroke='#522e17',sw=3,attrs='')=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attrs+'/>',rect=(x,y,w,h,f,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+extra+'/>',line=(x,y,X,Y,c='#703f1e',w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'
 const R=(w,h)=>[[0,0],[w,0],[w,h],[0,h]],L=(w,h,a,b)=>[[0,0],[w-a,0],[w-a,b],[w,b],[w,h],[0,h]],len=(p,i)=>{let [x,y]=p[i],[u,v]=p[(i+1)%p.length];return Math.round(Math.hypot(u-x,v-y)*100)/100}
-const defs='<defs>'+['ocean','sun','brass','grass','water','wood'].map((id,i)=>'<linearGradient id="'+id+'" x2=".32" y2="1">'+[['#92d8d1','#287388','#12415b'],['#ffed98','#de8b31','#a84716'],['#fffbab','#efb749','#975015'],['#aec960','#648931','#39521c'],['#a3ebee','#38a8ac','#14738c'],['#ffeeae','#cf8c42','#71401e']][i].map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<pattern id="marble" patternUnits="userSpaceOnUse" width="72" height="72"><path d="M0 12L25 20 57 9 72 12M20 0L42 34 32 45 20 72" fill="none" stroke="#fff" opacity=".19" stroke-width="2"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".35"/></filter></defs>'
+const defs='<defs>'+['sun','brass','grass','water','wood'].map((id,i)=>'<linearGradient id="'+id+'" x2=".32" y2="1">'+[['#ffed98','#de8b31','#a84716'],['#fffbab','#efb749','#975015'],['#aec960','#648931','#39521c'],['#a3ebee','#38a8ac','#14738c'],['#ffeeae','#cf8c42','#71401e']][i].map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".35"/></filter></defs>'
 let tool,drag,mark,view,compare,split,stageTimer,run=0
 function stop(){drag=null}
 function start(i,full=false){if(full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});dlg.close();m=i;n=0;answers=[];fx(2);bg(i>>2);brand(i>>2);ask()}
@@ -133,7 +147,7 @@ case 0:case 1:case 2:case 3:{
  tag=m===1?(n===2?'« Côté oblique » place le zéro en bas à gauche. Lis la graduation au sommet en haut à droite.':'Déplace la règle par le centre et tourne-la par le pivot doré.'):'Le point doré indique le départ.';break}
 case 4:{
  let [i,j,k,l]=[[4,3,5,3],[5,2,3,3],[4,3,6,2],[5,3,4,4],[6,2,3,4]][n];w=i;h=j;b=k;c=l;opts=['La figure A','La figure B','Les deux ont la même aire'];a=opts[i*j===k*l?2:i*j>k*l?0:1]
- s='Quelle figure a la plus grande aire ? Si elles sont équivalentes, choisis la troisième réponse.';help='Déplace B sur A ou affiche le quadrillage. Compte les carreaux couverts par chaque figure.';why='A couvre '+i*j+' carreaux et B en couvre '+k*l+'. '+a+'.';tag='Fais glisser la figure bleue sur la figure dorée.';break}
+ s='Quelle figure a la plus grande aire ? Si elles sont équivalentes, choisis la troisième réponse.';help='Déplace B sur A ou affiche le quadrillage. Compte les carreaux couverts par chaque figure.';why='A couvre '+i*j+' carreaux et B en couvre '+k*l+'. '+a+'.';tag='Fais glisser la figure rose sur la figure dorée.';break}
 case 5:
  w=[4,5,6,5,7][n];h=[3,3,3,4,4][n];b=[1,2,1,2,3][n];a=w*h;u='cm²';s='Découpe la bande qui dépasse et déplace-la dans le creux. Quelle est l’aire de la figure ?';help='La découpe conserve l’aire. Après déplacement, compte les colonnes et les lignes du rectangle.';why='Aucune pièce n’est perdue. Le rectangle couvre '+w+' × '+h+' = '+a+' cm².';tag='Chaque carreau vaut 1 cm².';break
 case 6:case 7:
@@ -232,10 +246,10 @@ function rowTiles(){let next=tiles.find(t=>!filled.has(t.id));if(!next)return;fo
 function magnify(){zoom=zoom===1?1.7:1;pan=zoom===1?[0,0]:[148,99];render()}
 function box(){return pan.join(' ')+' '+720/zoom+' '+480/zoom}
 function tap(){if(!sound)return;try{let ac=window.ac||(window.ac=new AudioContext());if(ac.state==='suspended')ac.resume();for(let f of [940,2230,3510]){let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*(1+Math.random()*.06);o.connect(g);g.connect(ac.destination);g.gain.value=.042;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.084);o.start();o.stop(ac.currentTime+.1)}}catch{}}
-function mesh(x,y,w,h,z){return '<g opacity=".58" pointer-events="none">'+seq(w+1,i=>line(x+i*z,y,x+i*z,y+h*z,'#552b19',1.45))+seq(h+1,i=>line(x,y+i*z,x+w*z,y+i*z,'#552b19',1.45))+'</g>'}
-function tile(x,y,z,id,half=false,delay=-1,col='ocean'){
+function mesh(x,y,w,h,z,dark=m!==13){let ink=dark?'#68351f':'#452207';return '<g opacity=".85" pointer-events="none">'+seq(w+1,i=>line(x+i*z,y,x+i*z,y+h*z,ink,1.65))+seq(h+1,i=>line(x,y+i*z,x+w*z,y+i*z,ink,1.65))+'</g>'}
+function tile(x,y,z,id,half=false,delay=-1,col='rosso'){
  let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
- return '<g '+(delay>=0?'class="pop" style="animation-delay:'+delay+'ms"':'')+'>'+poly(v,'url(#'+col+')','#462919',1.6)+poly(v,'url(#marble)','none')+line(x+2,y+z-2,x+z-2,y+z-2,'#0006',2)+line(x+z-2,y+2,half?x+2:x+2,half?y+z-2:y+2,'#fff9',2)+'</g>'
+ return '<g '+(delay>=0?'class="pop" style="animation-delay:'+delay+'ms"':'')+'>'+poly(v,'url(#'+col+')',col==='rosso'?'#783c22':'#462919',1.8)+line(x+2,y+z-2,x+z-2,y+z-2,'#0006',2)+line(x+z-2,y+2,half?x+2:x+2,half?y+z-2:y+2,'#fff9',2)+'</g>'
 }
 let turf=''
 function grassTexture(){
@@ -252,7 +266,7 @@ function grassTexture(){
 function buildPlan(){
  let {p,unit,hide}=q,W=Math.max(...p.map(a=>a[0])),H=Math.max(...p.map(a=>a[1])),z=scale=Math.min(560/W,304/H,84),X=360-z*W/2,Y=240-z*H/2
  points=p.map(([x,y])=>[X+z*x,Y+z*y])
- let s='<clipPath id="scope">'+poly(points)+'</clipPath>'+poly(points,'url(#'+(m===13?'water':m>=12?'grass':'ocean')+')','#46210d',5,'filter="url(#shadow)"')+poly(points,'url(#marble)','none')
+ let s='<clipPath id="scope">'+poly(points)+'</clipPath>'+poly(points,'url(#'+(m===13?'water':m>=12?'grass':'rosso')+')','#46210d',5,'filter="url(#shadow)"')
  if(m>=12&&m!==13){
  s+=grassTexture()+poly(points,'url(#turf)','#56360e',4,'opacity=".63"')+poly(points,'none','#efd49d',2)
  }
@@ -315,15 +329,15 @@ function rotate(a){
 function mosaic(){
  let {w,h,b,c}=q,s=''
  if(m===4){
- let z=44,draw=(x,W,H,col)=>rect(x,346-H*z,W*z,H*z,col,'stroke="#482811" stroke-width="3" opacity=".8"')+(grid?mesh(x,346-H*z,W,H,z):'')
- return txt(187,68,'Figure A')+txt(507,68,'Figure B')+draw(66,w,h,'url(#sun)')+'<g id="other" class="tool" transform="translate('+off.join(' ')+')">'+draw(386,b,c,'url(#ocean)')+'</g>'+txt(360,420,'Même quadrillage pour les deux figures','fine')
+ let z=44,draw=(x,W,H,col)=>rect(x,346-H*z,W*z,H*z,col,'stroke="#482811" stroke-width="3" opacity=".8"')+(grid?mesh(x,346-H*z,W,H,z,col==='url(#rosso)'):'')
+ return txt(187,68,'Figure A')+txt(507,68,'Figure B')+draw(66,w,h,'url(#sun)')+'<g id="other" class="tool" transform="translate('+off.join(' ')+')">'+draw(386,b,c,'url(#rosso)')+'</g>'+txt(360,420,'Même quadrillage pour les deux figures','fine')
  }
  let z=scale=Math.min(570/(w+(m===5?b:0)),320/h,84),X=360-z*(w+(m===5?b:0))/2,Y=240-z*h/2
  if(m===5){
  s=rect(X,Y,w*z,h*z,'none','stroke="#79522c" stroke-dasharray="7 6" stroke-width="3"')
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(j!==h-1||i>=b)s+=tile(X+i*z,Y+j*z,z,0)
  let dest=moved?piecePos():'translate('+off[0]+'px,'+off[1]+'px)'
- return s+'<g id="piece" class="tool" style="transform:'+dest+'">'+seq(b,i=>tile(X+(w+i)*z,Y,z,0,false,-1,cut?'sun':'ocean'))+'</g>'+(!cut?line(X+w*z,Y-10,X+w*z,Y+z+10,'#b7391d',4):'')+txt(360,443,moved?'Le rectangle est complet.':cut?'Glisse la pièce dorée dans le creux.':'Découpe le long du trait rouge.','fine')
+ return s+'<g id="piece" class="tool" style="transform:'+dest+'">'+seq(b,i=>tile(X+(w+i)*z,Y,z,0,false,-1,cut?'sun':'rosso'))+'</g>'+(!cut?line(X+w*z,Y-10,X+w*z,Y+z+10,'#b7391d',4):'')+txt(360,443,moved?'Le rectangle est complet.':cut?'Glisse la pièce dorée dans le creux.':'Découpe le long du trait rouge.','fine')
  }
  tiles=[]
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
@@ -331,24 +345,24 @@ function mosaic(){
  let x=X+i*z,y=Y+j*z,id=j*w+i,half=m===7&&i+j===b-1
  tiles.push({id,j,half})
  let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
- s+='<g data-id="'+id+'" class="tile">'+poly(v,'#f8eaca','#76552f',2)+(locked||filled.has(id)?tile(x,y,z,id,half,locked?tiles.length*52:id===mark?0:-1,half?'sun':(i+j)%3?'ocean':'water'):'')+'</g>'
+ s+='<g data-id="'+id+'" class="tile">'+poly(v,'#f8eaca','#76552f',2)+(locked||filled.has(id)?tile(x,y,z,id,half,locked?tiles.length*52:id===mark?0:-1,half?'sun':'rosso'):'')+'</g>'
  }
  mark=-1;return s+txt(360,449,m===7?'Deux demi-carreaux forment un carré.':'Un côté de carreau mesure 1 cm.','fine')
 }
 function measures(){
  let {w,b,c,v}=q,s=''
- if(m===8)return ['cm','dm','m'].map((u,i)=>{let x=54+220*i;return tile(x,155,170,i,false,i*160,['sun','ocean','grass'][i])+txt(x+85,130,'1 '+u)+txt(x+85,250,'1 '+u+'²','warm')+txt(x+85,374,['1 cm','10 cm','100 cm'][i],'label')}).join('')+txt(360,58,'La longueur du côté','fine')
- if(m===11)return txt(360,80,fmt(w)+' '+['m²','dm²','cm²'][b]+' = '+(locked?fmt(q.a):'?')+' '+q.u,'answer')+['m²','dm²','cm²'].map((u,i)=>{let x=45+i*214;return rect(x,173,201,133,(i===b?'url(#ocean)':i===c?'url(#sun)':'#eed49f'),'rx="8" stroke="#67431f" stroke-width="2"')+txt(x+100,215,u,i===b?'warm':'')+txt(x+100,270,i===b||locked&&i>=Math.min(b,c)&&i<=Math.max(b,c)?fmt(w*100**(i-b)):i===c?'?':'—',i===b?'warm':'')}).join('')+(show?txt(360,380,'Vers la droite × 100   ·   Vers la gauche ÷ 100','fine'):'')
+ if(m===8)return ['cm','dm','m'].map((u,i)=>{let x=54+220*i;return tile(x,155,170,i,false,i*160,['sun','rosso','grass'][i])+txt(x+85,130,'1 '+u)+txt(x+85,250,'1 '+u+'²','warm')+txt(x+85,374,['1 cm','10 cm','100 cm'][i],'label')}).join('')+txt(360,58,'La longueur du côté','fine')
+ if(m===11)return txt(360,80,fmt(w)+' '+['m²','dm²','cm²'][b]+' = '+(locked?fmt(q.a):'?')+' '+q.u,'answer')+['m²','dm²','cm²'].map((u,i)=>{let x=45+i*214;return rect(x,173,201,133,(i===b?'url(#rosso)':i===c?'url(#sun)':'#eed49f'),'rx="8" stroke="#67431f" stroke-width="2"')+txt(x+100,215,u,i===b?'warm':'')+txt(x+100,270,i===b||locked&&i>=Math.min(b,c)&&i<=Math.max(b,c)?fmt(w*100**(i-b)):i===c?'?':'—',i===b?'warm':'')}).join('')+(show?txt(360,380,'Vers la droite × 100   ·   Vers la gauche ÷ 100','fine'):'')
  let z=v===1?34:v===2?27:18,side=z*10
  for(let k=0;k<v;k++){
  let x=v===1?190:360-side-9+k%2*(side+18),y=v===4?47+Math.floor(k/2)*195:240-side/2
  s+=rect(x,y,side,side,'#edd3a1','stroke="#583314" stroke-width="3"')+mesh(x,y,10,10,z)
  for(let j=0;j<c;j++)for(let i=0;i<b;i++){
- if(show||n<3)s+=tile(x+i*z,y+j*z,z,0,false,show?Math.min(1900,(k*100+j*b+i)*1600/(v*b*c)):-1,'ocean')
+ if(show||n<3)s+=tile(x+i*z,y+j*z,z,0,false,show?Math.min(1900,(k*100+j*b+i)*1600/(v*b*c)):-1,'rosso')
  }
- if(!show&&n>=3)s+=rect(x,y,side,side,'url(#ocean)','stroke="#482110" stroke-width="4"')+txt(x+side/2,y+side/2,'1 '+(m===9?'dm²':'m²'),'warm')
+ if(!show&&n>=3)s+=rect(x,y,side,side,'url(#rosso)','stroke="#482110" stroke-width="4"')+txt(x+side/2,y+side/2,'1 '+(m===9?'dm²':'m²'),'warm')
  }
- return s+txt(360,462,n<3?'Mesure uniquement la partie bleue.':'Chaque dalle contient dix rangées de dix carrés.','fine')
+ return s+txt(360,462,n<3?'Mesure uniquement la partie rose.':'Chaque dalle contient dix rangées de dix carrés.','fine')
 }
 function render(){
  let svg=$('board');if(!svg)return

@@ -64,7 +64,7 @@ button{line-height:1.26}.keys button,.entry,.entry input,.grid,.frac,.seal{font-
 #board text,.plans text{font:bold 23px Georgia,serif;fill:#3e1a09;font-style:normal;text-shadow:0 1px #fff7cf;pointer-events:none}
 #board .label{font:700 22px Arial;stroke:#ffecc4;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
 #board .fine{font:italic 20px Georgia}.tool{cursor:grab}.tool:active{cursor:grabbing}.tile{cursor:pointer}
-#board .warm{fill:#fff4cd;text-shadow:none}.caption{font-size:16px;background:#1f0d05df;border:1px solid #c18b53;color:#fff4dd;border-radius:9px;padding:7px 12px;max-width:100%}
+#board .warm{paint-order:stroke;stroke:#381707;stroke-width:3px;stroke-linejoin:round;fill:#fff4cd;text-shadow:none}.caption{font-size:16px;background:#1f0d05df;border:1px solid #c18b53;color:#fff4dd;border-radius:9px;padding:7px 12px;max-width:100%}
 .sheet{gap:12px}.sheet p{font-size:clamp(17px,1.35vw,23px)}.sheet h2{line-height:1.04}.sheet .solution p{font-size:17px}
 input{color:#fff3cb}.game{grid-template-columns:minmax(0,1.56fr) minmax(355px,1fr);gap:2.5vw;padding-inline:3vw}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -89,11 +89,25 @@ input{color:#fff3cb}.game{grid-template-columns:minmax(0,1.56fr) minmax(355px,1f
 .pdf{color:#ffdc94;font:bold 14px Georgia;padding:7px;border:1px solid #f6b87b;border-radius:8px;background:#1a0b05dd;text-decoration:none}
  @media(max-width:680px){header button{width:36px;height:36px}header .row{flex-wrap:nowrap}.brand{min-width:0;max-width:49%}.brand b{font-size:17px}.pdf{font-size:12px;padding:4px}.map button{hyphens:auto}.sheet .row button{font-size:14px}}
  html:lang(zh) body,html:lang(zh) button{font-style:normal}html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h1 *,html:lang(zh) .room b,html:lang(zh) .brand b{font-family:STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-style:normal}html:lang(zh) h1{line-height:1.42}html:lang(zh) h1 small{font-size:.55em}html:lang(zh) .room b{font-size:clamp(18px,1.8vw,30px)}html:lang(zh) .sheet h2{font-size:clamp(26px,2.6vw,42px)}
- html:lang(zh) #board text{font-family:Arial, sans-serif} @media(max-width:680px){header .brand b{font-size:15px}} </style>
+ html:lang(zh) #board text{font-family:Arial, sans-serif} @media(max-width:680px){header .brand b{font-size:15px}} #board{background:radial-gradient(ellipse at 48% 43%,#fffef7,#fff5da 73%,#f3d9a1)}
+#panel{background:linear-gradient(125deg,#ffc47c61,#efad5950),var(--noyer) center/cover}
+.game .sheet{background:linear-gradient(125deg,#fff3cffa,#ffe7bedd 64%,#f5cb91e8),var(--noyer) center/cover;color:#321807;text-shadow:none;box-shadow:0 12px 30px #17080180,inset 0 0 0 3px #64331a,inset 0 0 0 5px #f4bc67,inset 0 0 0 7px #935329,inset 0 0 22px 6px #b2682c61}
+.game .sheet :is(h2,.caps,.worktitle,#sum9,.note,p),.game .sheet .solution b{color:#41200e;text-shadow:none}
+.game .sheet h2{color:#703212}
+.game .sheet .solution{background:#fffae7bc;border-color:#94501c}
+.game .sheet .entry input{background:#fffbef;color:#391b09;border-color:#995b26}
+.game .sheet input::placeholder{color:#765238}
+.game .sheet .steps i{background:#c69660;box-shadow:none}
+.game .sheet .steps .now{background:#6f340e}
+.game .sheet .steps .ok{background:#146653}
+.game .sheet .steps .bad{background:#ac3218}
+
+</style>
 <body><div id="back"></div><canvas id="dust"></canvas><header><a class="brand" href="/zh/" style="text-decoration:none" id="brand"></a><div class="row"><a class="pdf" href="/assets/palais-leonard-cm1/zh.pdf" title="练习与参考答案" target="_blank" rel="noopener">PDF</a><button id="menu" title="十六项任务" aria-label="十六项任务" onclick="map()"></button><button id="vol" title="声音" aria-label="声音" onclick="mute()"></button><button id="full" title="全屏" aria-label="全屏" onclick="screenMode()"></button></div></header><main id="main"></main><dialog id="dlg"></dialog>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none"><defs><pattern id="rosso" patternUnits="userSpaceOnUse" width="720" height="480"><rect width="720" height="480" fill="#e7a288"/><image width="720" height="480" preserveAspectRatio="xMidYMid slice" href="/assets/palais-leonard-6e/rosa.webp"/></pattern></defs></svg>
 <script>
 const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),pics=['/assets/palais-leonard-cm2/0.webp','/assets/palais-leonard-cm2/1.webp','/assets/palais-leonard-cm2/2.webp','/assets/palais-leonard-cm2/3.webp','/assets/palais-leonard-cm2/4.webp'],sounds=['/assets/laboratoire-leonard-cm2/0.mp3','/assets/laboratoire-leonard-cm2/1.mp3','/assets/laboratoire-leonard-cm2/2.mp3','/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s))
-const rooms=['建筑师的书房','马赛克工坊','建造者长廊','宫殿花园'],roman=['I','II','III','IV'],titles=['金线量周长','达·芬奇的直尺','神秘图纸','城墙','比较面积','巧手拼图','珍贵的方砖','未完成的马赛克','单位正方形','蓝色釉砖','缺少的瓷砖','一对装饰带','正方形花园','皇家水池','L 形花园','宫殿落成典礼']
+const rooms=['建筑师的书房','马赛克工坊','建造者长廊','宫殿花园'],roman=['I','II','III','IV'],titles=['金线量周长','达·芬奇的直尺','神秘图纸','城墙','比较面积','巧手拼图','珍贵的方砖','未完成的马赛克','单位正方形','粉色大理石砖','缺少的瓷砖','一对装饰带','正方形花园','皇家水池','L 形花园','宫殿落成典礼']
 const icon=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 $('menu').innerHTML=icon('M4 5H20M4 12H20M4 19H20');$('full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
 const compass='<svg viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="31"/><path d="M40 1V79M1 40H79M14 14L66 66M14 66L66 14"/><path fill="#f3c778" d="M40 6L46 34L74 40L46 46L40 74L34 46L6 40L34 34Z"/><circle cx="40" cy="40" r="6" fill="#331b0a"/></svg>'
@@ -109,9 +123,9 @@ function home(){stop();m=-1;serial++;dlg.close();brand(-1);bg(4);root.innerHTML=
 function modal(title,html){stop();dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" aria-label="关闭" onclick="dlg.close()">×</button></div>'+html;if(!dlg.open)dlg.showModal()}
 function map(j){fx(2);modal('任务手册','<div class="map">'+rooms.map((r,i)=>j!=null&&j!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+titles.slice(4*i,4*i+4).map((t,k)=>{let a=4*i+k;return '<button onclick="start('+a+',true)" class="'+(a===m?'sel':'')+'">'+(a+1)+'. '+t+(done[a]!=null?'<br>✦ '+done[a]+'/5':'')+'</button>'}).join('')+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">首页</button>'+(j!=null?'<button onclick="map()">全部任务</button>':'')+btn('参观宫殿','tour(0)')+(m>=0?'<button class="gold" onclick="dlg.close()">继续</button>':'')+'</div>')}
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:5,useGrouping:false}),btn=(s,fn,cl='small')=>'<button class="'+cl+'" onclick="'+fn+'">'+s+'</button>'
-const txt=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="middle">'+s+'</text>',poly=(p,f='url(#ocean)',stroke='#522e17',sw=3,attrs='')=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attrs+'/>',rect=(x,y,w,h,f,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+extra+'/>',line=(x,y,X,Y,c='#703f1e',w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const txt=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="middle">'+s+'</text>',poly=(p,f='url(#rosso)',stroke='#522e17',sw=3,attrs='')=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attrs+'/>',rect=(x,y,w,h,f,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+extra+'/>',line=(x,y,X,Y,c='#703f1e',w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'
 const R=(w,h)=>[[0,0],[w,0],[w,h],[0,h]],L=(w,h,a,b)=>[[0,0],[w-a,0],[w-a,b],[w,b],[w,h],[0,h]],len=(p,i)=>{let [x,y]=p[i],[u,v]=p[(i+1)%p.length];return Math.round(Math.hypot(u-x,v-y)*100)/100}
-const defs='<defs>'+['ocean','sun','brass','grass','water','wood'].map((id,i)=>'<linearGradient id="'+id+'" x2=".32" y2="1">'+[['#92d8d1','#287388','#12415b'],['#ffed98','#de8b31','#a84716'],['#fffbab','#efb749','#975015'],['#aec960','#648931','#39521c'],['#a3ebee','#38a8ac','#14738c'],['#ffeeae','#cf8c42','#71401e']][i].map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<pattern id="marble" patternUnits="userSpaceOnUse" width="72" height="72"><path d="M0 12L25 20 57 9 72 12M20 0L42 34 32 45 20 72" fill="none" stroke="#fff" opacity=".19" stroke-width="2"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".35"/></filter></defs>'
+const defs='<defs>'+['sun','brass','grass','water','wood'].map((id,i)=>'<linearGradient id="'+id+'" x2=".32" y2="1">'+[['#ffed98','#de8b31','#a84716'],['#fffbab','#efb749','#975015'],['#aec960','#648931','#39521c'],['#a3ebee','#38a8ac','#14738c'],['#ffeeae','#cf8c42','#71401e']][i].map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".35"/></filter></defs>'
 let tool,drag,mark,view,compare,split,stageTimer,run=0
 function stop(){drag=null}
 function start(i,full=false){if(full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});dlg.close();m=i;n=0;answers=[];fx(2);bg(i>>2);brand(i>>2);ask()}
@@ -133,7 +147,7 @@ case 0:case 1:case 2:case 3:{
  tag=m===1?(n===2?'点击“斜边”，零刻度会对准左下角。读出右上角顶点对应的刻度。':'拖动直尺中间可移动，拖动金色圆钮可旋转。'):'从金色圆点出发。';break}
 case 4:{
  let [i,j,k,l]=[[3,2,4,3],[5,3,4,2],[4,3,4,3],[5,2,4,3],[6,2,3,4]][n];w=i;h=j;b=k;c=l;opts=['图形 A','图形 B','两个图形的面积相等'];a=opts[i*j===k*l?2:i*j>k*l?0:1]
- s='把两个图形叠在一起。哪个占的地方更大？如果完全重合，它们的面积就相等。';help=n<3?'把 B 放在 A 上，看看哪个图形有多出的部分，或者它们是否完全重合。':'显示方格，分别数一数两个图形各占多少格。';why='A 占 '+i*j+' 格，B 占 '+k*l+' 格。'+a+'.';if(n<3)why=['B 完全盖住 A 后还有多余的部分，所以 B 的面积更大。','A 完全盖住 B 后还有多余的部分，所以 A 的面积更大。','A 和 B 完全重合，面积相等。'][n];tag='把蓝色图形拖到金色图形上。';break}
+ s='把两个图形叠在一起。哪个占的地方更大？如果完全重合，它们的面积就相等。';help=n<3?'把 B 放在 A 上，看看哪个图形有多出的部分，或者它们是否完全重合。':'显示方格，分别数一数两个图形各占多少格。';why='A 占 '+i*j+' 格，B 占 '+k*l+' 格。'+a+'.';if(n<3)why=['B 完全盖住 A 后还有多余的部分，所以 B 的面积更大。','A 完全盖住 B 后还有多余的部分，所以 A 的面积更大。','A 和 B 完全重合，面积相等。'][n];tag='把粉色图形拖到金色图形上。';break}
 case 5:
  w=[3,4,4,5,6][n];h=[2,2,3,3,3][n];b=[1,1,2,2,3][n];a=w*h;u='块';s='把凸出的长条切下来，移到缺口处。拼成的长方形有几块方砖？';help='剪拼前后面积不变。数一数拼成的长方形有几行几列。';why='一块也没少。共有 '+h+' 行，每行 '+w+' 块，共 '+a+' 块。';tag='以一块方砖的面积为单位。';break
 case 6:case 7:
@@ -143,14 +157,14 @@ case 6:case 7:
  u='cm²';tag='每块方砖 1 cm² · 点击铺砖';break
 case 8:{
  [w,h]=[[1,1],[3,1],[2,2],[4,2],[5,3]][n]
- u='cm²';a=w*h;s='边长为 1 cm 的正方形面积是 1 cm²。蓝色部分的面积是多少？'
- help='把每个蓝色方格和金色方格作比较。只数蓝色方格。';why=a===1?'蓝色正方形的面积正好是 1 cm²。':h+' '+(h===1?'行':'行')+'，每行 '+w+' 格，每格 1 cm²，总面积为 '+a+' cm².';tag='以金色正方形为参照。';break}
+ u='cm²';a=w*h;s='边长为 1 cm 的正方形面积是 1 cm²。粉色部分的面积是多少？'
+ help='把每个粉色方格和金色方格作比较。只数粉色方格。';why=a===1?'粉色正方形的面积正好是 1 cm²。':h+' '+(h===1?'行':'行')+'，每行 '+w+' 格，每格 1 cm²，总面积为 '+a+' cm².';tag='以金色正方形为参照。';break}
 case 9:case 10:{
  [w,h,b,c]=(m===9?[[4,3,4,1],[5,3,1,3],[5,4,3,2],[6,4,4,3],[7,5,5,4]]:[[3,3,2,3],[4,3,4,2],[5,3,3,2],[5,4,4,3],[6,5,4,4]])[n]
  u='cm²';a=m===9?b*c:w*h-b*c
- s=m===9?'墙上镶着蓝色釉砖。它们的总面积是多少？':'达·芬奇还要给浅色方格铺上瓷砖。还剩多少面积要铺？'
- help=m===9?'逐行数蓝色方格。每格的面积是 1 cm²。':'数一数浅色方格，也可以用方格总数减去蓝色方格数。'
- why=m===9?Array(c).fill(b).join(' + ')+' = '+a+' cm²（蓝色部分）。':w*h+' 格中已有 '+b*c+' 格铺好了。剩余面积为 '+(w*h)+' − '+b*c+' = '+a+' cm².'
+ s=m===9?'墙上镶着粉色大理石砖。它们的总面积是多少？':'达·芬奇还要给浅色方格铺上瓷砖。还剩多少面积要铺？'
+ help=m===9?'逐行数粉色方格。每格的面积是 1 cm²。':'数一数浅色方格，也可以用方格总数减去粉色方格数。'
+ why=m===9?Array(c).fill(b).join(' + ')+' = '+a+' cm²（粉色部分）。':w*h+' 格中已有 '+b*c+' 格铺好了。剩余面积为 '+(w*h)+' − '+b*c+' = '+a+' cm².'
  tag='每个小方格代表 1 cm²。';break}
 case 11:{
  [w,h,b,c]=[[3,2,4,2],[5,2,3,3],[6,2,4,3],[5,3,4,4],[6,3,5,3]][n]
@@ -243,10 +257,10 @@ function rowTiles(){let next=tiles.find(t=>!filled.has(t.id));if(!next)return;fo
 function magnify(){zoom=zoom===1?1.7:1;pan=zoom===1?[0,0]:[148,99];render()}
 function box(){return pan.join(' ')+' '+720/zoom+' '+480/zoom}
 function tap(){if(!sound)return;try{let ac=window.ac||(window.ac=new AudioContext());if(ac.state==='suspended')ac.resume();for(let f of [940,2230,3510]){let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*(1+Math.random()*.06);o.connect(g);g.connect(ac.destination);g.gain.value=.042;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.084);o.start();o.stop(ac.currentTime+.1)}}catch{}}
-function mesh(x,y,w,h,z){return '<g opacity=".58" pointer-events="none">'+seq(w+1,i=>line(x+i*z,y,x+i*z,y+h*z,'#552b19',1.45))+seq(h+1,i=>line(x,y+i*z,x+w*z,y+i*z,'#552b19',1.45))+'</g>'}
-function tile(x,y,z,id,half=false,delay=-1,col='ocean'){
+function mesh(x,y,w,h,z,dark=m!==13){let ink=dark?'#68351f':'#452207';return '<g opacity=".85" pointer-events="none">'+seq(w+1,i=>line(x+i*z,y,x+i*z,y+h*z,ink,1.65))+seq(h+1,i=>line(x,y+i*z,x+w*z,y+i*z,ink,1.65))+'</g>'}
+function tile(x,y,z,id,half=false,delay=-1,col='rosso'){
  let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
- return '<g '+(delay>=0?'class="pop" style="animation-delay:'+delay+'ms"':'')+'>'+poly(v,'url(#'+col+')','#462919',1.6)+poly(v,'url(#marble)','none')+line(x+2,y+z-2,x+z-2,y+z-2,'#0006',2)+line(x+z-2,y+2,half?x+2:x+2,half?y+z-2:y+2,'#fff9',2)+'</g>'
+ return '<g '+(delay>=0?'class="pop" style="animation-delay:'+delay+'ms"':'')+'>'+poly(v,'url(#'+col+')',col==='rosso'?'#783c22':'#462919',1.8)+line(x+2,y+z-2,x+z-2,y+z-2,'#0006',2)+line(x+z-2,y+2,half?x+2:x+2,half?y+z-2:y+2,'#fff9',2)+'</g>'
 }
 let turf=''
 function grassTexture(){
@@ -263,7 +277,7 @@ function grassTexture(){
 function buildPlan(){
  let {p,unit,hide}=q,W=Math.max(...p.map(a=>a[0])),H=Math.max(...p.map(a=>a[1])),z=scale=Math.min(560/W,304/H,84),X=360-z*W/2,Y=240-z*H/2
  points=p.map(([x,y])=>[X+z*x,Y+z*y])
- let s='<clipPath id="scope">'+poly(points)+'</clipPath>'+poly(points,'url(#'+(m===13?'water':m>=12?'grass':'ocean')+')','#46210d',5,'filter="url(#shadow)"')+poly(points,'url(#marble)','none')
+ let s='<clipPath id="scope">'+poly(points)+'</clipPath>'+poly(points,'url(#'+(m===13?'water':m>=12?'grass':'rosso')+')','#46210d',5,'filter="url(#shadow)"')
  if(m>=12&&m!==13){
  s+=grassTexture()+poly(points,'url(#turf)','#56360e',4,'opacity=".63"')+poly(points,'none','#efd49d',2)
  }
@@ -326,15 +340,15 @@ function rotate(a){
 function mosaic(){
  let {w,h,b,c}=q,s=''
  if(m===4){
- let z=44,draw=(x,W,H,col)=>rect(x,346-H*z,W*z,H*z,col,'stroke="#482811" stroke-width="3" opacity=".8"')+(grid?mesh(x,346-H*z,W,H,z):'')
- return txt(187,68,'图形 A')+txt(507,68,'图形 B')+draw(66,w,h,'url(#sun)')+'<g id="other" class="tool" transform="translate('+off.join(' ')+')">'+draw(386,b,c,'url(#ocean)')+'</g>'+txt(360,420,'重叠两个图形，比较面积。','fine')
+ let z=44,draw=(x,W,H,col)=>rect(x,346-H*z,W*z,H*z,col,'stroke="#482811" stroke-width="3" opacity=".8"')+(grid?mesh(x,346-H*z,W,H,z,col==='url(#rosso)'):'')
+ return txt(187,68,'图形 A')+txt(507,68,'图形 B')+draw(66,w,h,'url(#sun)')+'<g id="other" class="tool" transform="translate('+off.join(' ')+')">'+draw(386,b,c,'url(#rosso)')+'</g>'+txt(360,420,'重叠两个图形，比较面积。','fine')
  }
  let z=scale=Math.min(570/(w+(m===5?b:0)),320/h,84),X=360-z*(w+(m===5?b:0))/2,Y=240-z*h/2
  if(m===5){
  s=rect(X,Y,w*z,h*z,'none','stroke="#79522c" stroke-dasharray="7 6" stroke-width="3"')
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(j!==h-1||i>=b)s+=tile(X+i*z,Y+j*z,z,0)
  let dest=moved?piecePos():'translate('+off[0]+'px,'+off[1]+'px)'
- return s+'<g id="piece" class="tool" style="transform:'+dest+'">'+seq(b,i=>tile(X+(w+i)*z,Y,z,0,false,-1,cut?'sun':'ocean'))+'</g>'+(!cut?line(X+w*z,Y-10,X+w*z,Y+z+10,'#b7391d',4):'')+txt(360,443,moved?'长方形拼好了。':cut?'把金色拼块拖到缺口处。':'沿红线剪开。','fine')
+ return s+'<g id="piece" class="tool" style="transform:'+dest+'">'+seq(b,i=>tile(X+(w+i)*z,Y,z,0,false,-1,cut?'sun':'rosso'))+'</g>'+(!cut?line(X+w*z,Y-10,X+w*z,Y+z+10,'#b7391d',4):'')+txt(360,443,moved?'长方形拼好了。':cut?'把金色拼块拖到缺口处。':'沿红线剪开。','fine')
  }
  tiles=[]
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
@@ -342,7 +356,7 @@ function mosaic(){
  let x=X+i*z,y=Y+j*z,id=j*w+i,half=m===7&&i+j===b-1
  tiles.push({id,j,half})
  let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
- s+='<g data-id="'+id+'" class="tile">'+poly(v,'#f8eaca','#76552f',2)+(locked||filled.has(id)?tile(x,y,z,id,half,locked?tiles.length*52:id===mark?0:-1,half?'sun':(i+j)%3?'ocean':'water'):'')+'</g>'
+ s+='<g data-id="'+id+'" class="tile">'+poly(v,'#f8eaca','#76552f',2)+(locked||filled.has(id)?tile(x,y,z,id,half,locked?tiles.length*52:id===mark?0:-1,half?'sun':'rosso'):'')+'</g>'
  }
  mark=-1;return s+txt(360,449,m===7?'两个半格拼成一个正方形。':'每块方砖的边长是 1 cm。','fine')
 }
@@ -352,10 +366,10 @@ function measures(){
  let x=cx-W*z/2,y=240-H*z/2
  return seq(total,i=>tile(x+i%W*z,y+Math.floor(i/W)*z,z,i,false,show?i*72:-1,col))
  }
- if(m===8)return panel(135,1,1,66,'sun')+txt(135,176,'1 cm','label')+txt(135,313,'1 cm²','label')+panel(460,w,h,66,'ocean')+txt(460,95,'蓝色部分')+txt(460,393,locked?q.a+' cm²':'? cm²','label')
+ if(m===8)return panel(135,1,1,66,'sun')+txt(135,176,'1 cm','label')+txt(135,313,'1 cm²','label')+panel(460,w,h,66,'rosso')+txt(460,95,'粉色部分')+txt(460,393,locked?q.a+' cm²':'? cm²','label')
  if(m===11)return seq(2,k=>{
  let W=k?b:w,H=k?c:h,cx=190+340*k
- return txt(cx,73,'装饰带 '+(k?'B':'A'))+panel(cx,show?5:W,show?Math.ceil(W*H/5):H,46,k?'ocean':'sun',W*H)+txt(cx,412,locked?W*H+' cm²':'? cm²','label')
+ return txt(cx,73,'装饰带 '+(k?'B':'A'))+panel(cx,show?5:W,show?Math.ceil(W*H/5):H,46,k?'rosso':'sun',W*H)+txt(cx,412,locked?W*H+' cm²':'? cm²','label')
  })
  let z=Math.min(480/w,320/h,84),x=360-w*z/2,y=240-h*z/2
  for(let j=0;j<h;j++){
@@ -363,11 +377,11 @@ function measures(){
  for(let i=0;i<w;i++){
  let X=x+i*z,Y=y+j*z,blue=i<b&&j<c,active=blue===(m===9)
  if(active)count++
- s+=blue||locked?tile(X,Y,z,0,false,active&&show?(j*w+i)*52:-1,blue?'ocean':'sun'):rect(X,Y,z,z,'#fff0cc','stroke="#634224" stroke-width="2"')
+ s+=blue||locked?tile(X,Y,z,0,false,active&&show?(j*w+i)*52:-1,blue?'rosso':'sun'):rect(X,Y,z,z,'#fff0cc','stroke="#634224" stroke-width="2"')
  }
  if(show)s+=txt(x+w*z+45,y+(j+.5)*z+8,count,'label')
  }
- return s+txt(360,446,m===9?'数一数蓝色方格。':locked?'金色方砖补齐了墙面。':'数一数浅色方格。','fine')
+ return s+txt(360,446,m===9?'数一数粉色方格。':locked?'金色方砖补齐了墙面。':'数一数浅色方格。','fine')
 }
 function render(){
  let svg=$('board');if(!svg)return
