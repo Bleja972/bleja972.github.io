@@ -9,7 +9,7 @@ const localise = (french, english, chinese, spanish) => isChinese ? chinese : is
 const languageLinks = document.querySelector('.language-links');
 
 function playHref(id, href, selectedLevel) {
-  if(id==='boucans-de-la-baie-ce1'||id==='en-boucans-de-la-baie-ce1'||id==='pesees-du-marche-ce1'||id==='pesees-du-marche-ce2'||id==='pesees-du-marche-cm1'||id==='pesees-du-marche-cm2'||id==='pesees-du-marche-6e'||id==='laboratoire-leonard-cm1'||id==='laboratoire-leonard-ce2'||id==='palais-leonard-cm2'||id==='palais-leonard-cm1'||id==='palais-leonard-ce2'||id==='laboratoire-leonard-cm2'||id==='chantier-leonard-cm2'||id==='chantier-leonard-cm1'||id==='cabinet-leonard-cm2') return href;
+  if(id==='boucans-de-la-baie-ce1'||id==='en-boucans-de-la-baie-ce1'||id==='pesees-du-marche-ce1'||id==='pesees-du-marche-ce2'||id==='pesees-du-marche-cm1'||id==='pesees-du-marche-cm2'||id==='pesees-du-marche-6e'||id==='laboratoire-leonard-cm1'||id==='laboratoire-leonard-ce2'||id==='palais-leonard-6e'||id==='palais-leonard-cm2'||id==='palais-leonard-cm1'||id==='palais-leonard-ce2'||id==='laboratoire-leonard-cm2'||id==='chantier-leonard-cm2'||id==='chantier-leonard-cm1'||id==='cabinet-leonard-cm2') return href;
   if(id==='atelier-du-menuisier-ce1'||id==='atelier-du-menuisier-ce2'||id==='atelier-du-menuisier-cm1'||id==='patisserie-decimaux-cm2')return href;
     if (id === 'mission-ajouter-9-19-29' || id === 'en-mission-ajouter-9-19-29') return href;
   if(language==="fr" && id==="mission-problemes-ce2-periode-2")return "/jeux/mission-problemes-ce2-periode-2/";
@@ -182,9 +182,9 @@ function activateCatalogue(source) {
   };
   const subjectIcons = { tous: 'grid', maths: 'math', francais: 'book' };
   const levels = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'];
-  if (['fr','es'].includes(language)) levels.push('6e');
-  const yearLabels = { CP: 'Year 2', CE1: 'Year 3', CE2: 'Year 4', CM1: 'Year 5', CM2: 'Year 6' };
-  const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级', CM2: '五年级' };
+  levels.push('6e');
+  const yearLabels = { CP: 'Year 2', CE1: 'Year 3', CE2: 'Year 4', CM1: 'Year 5', CM2: 'Year 6', '6e':'Year 7' };
+  const chineseYears = { CP: '一年级', CE1: '二年级', CE2: '三年级', CM1: '四年级', CM2: '五年级', '6e':'六年级' };
   const spanishYears = { CP: '1.º', CE1: '2.º', CE2: '3.º', CM1: '4.º', CM2: '5.º', '6e': '6.º' };
   const levelLabel = level => localise(level, yearLabels[level] || level, chineseYears[level] || level, spanishYears[level] || level);
   const levelLine = game => state.niveau === 'tous' ? game.levels.map(levelLabel).join(' · ') : levelLabel(state.niveau);
