@@ -115,7 +115,7 @@ def game_covers():
         raw = index.read_text(encoding="utf-8")
         covers = json.loads(raw)
         before = covers.copy()
-        for slug in ("chantier-leonard-cm1", "chantier-leonard-cm2", "laboratoire-leonard-cm1", "laboratoire-leonard-cm2"):
+        for slug in ("chantier-leonard-cm1", "chantier-leonard-cm2", "laboratoire-leonard-cm1", "laboratoire-leonard-ce2", "laboratoire-leonard-cm2"):
             game = next((g for g in games if g.get("slug") == slug), None)
             if game is None:
                 continue
