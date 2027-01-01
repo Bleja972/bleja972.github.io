@@ -1,0 +1,423 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>奇妙的巧克力工厂 · 百分数 · 六年级</title><meta name="description" content="探索五个展厅，完成 75 道六年级挑战题。用百分数表示占比，练习心算，调配原料，计算优惠金额。"><meta property="og:image" content="https://bleja972.github.io/assets/chocolaterie-pourcentages-6e/zh.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/zh/games/chocolaterie-pourcentages-6e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/chocolaterie-pourcentages-6e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/chocolaterie-pourcentages-6e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/chocolaterie-pourcentages-6e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/chocolaterie-pourcentages-6e/"><style>
+@font-face{font-family:Script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+@font-face{font-family:Book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}
+*{box-sizing:border-box}body{margin:0;background:#190904;color:#fff4db;font:18px/1.4 Georgia,serif;--gold:#ffda8b;--line:#c9924c;--walnut:linear-gradient(120deg,#34190bbb,#160902e8),url(/assets/laboratoire-leonard-cm2/noyer.webp) center/cover}
+#bg,#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}#bg{background:center/cover;z-index:-2}#bg:after{content:'';position:absolute;inset:0;background:linear-gradient(#130500a6,transparent 30%,transparent 60%,#130500c9)}body.home #bg:after{background:linear-gradient(90deg,#1005009c,transparent 75%),linear-gradient(transparent 48%,#100500da)}
+header,.line,.row{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3.5vw;min-height:75px}header .brand{background:none;color:var(--gold);text-align:left;text-shadow:0 2px 6px black;padding:0;border:0;box-shadow:none;display:flex;align-items:center;gap:14px}
+.brand b{display:block;color:white;font:24px/1.1 Book,serif}.caps,small{font:700 12px/1.5 Arial,sans-serif;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+button,select{cursor:pointer;color:#361605;font:700 17px Georgia;border-radius:12px;padding:10px 15px;border:1px solid #ffc783;box-shadow:inset 0 0 0 2px #66270eaa,inset 0 2px 5px white,0 3px 6px #0f050395;background:linear-gradient(#fac99699,#ffedd2c9 42%,#c6581c77 100%),url(/assets/laboratoire-leonard-cm2/cuivre.webp) center/cover;touch-action:manipulation}
+button:hover{filter:brightness(1.11)}button:active{translate:0 1px}button:focus-visible,input:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.round{padding:0;width:43px;height:43px;display:grid;place-items:center;border-radius:50%}.gold{background:linear-gradient(#fff0b9,#f2b467 62%,#d87b32);font-size:19px;padding:13px 22px}.mini{font-size:15px;padding:8px 13px}.ghost{color:#ffe0a2;background:#250e05d9;border:1px solid #d6a461;box-shadow:inset 0 0 0 3px #3e1d09}
+.intro{min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:space-between;padding:1vh 4vw 4vh;text-align:center}.hero{width:53%;margin-block:auto;text-shadow:0 3px 12px #160600;padding:3vh 0 6vh}h1{font:400 clamp(50px,min(7.7vw,12vh),155px)/1.07 Script;color:#ffe1a3;margin:10px 0 28px}h1 span{display:block;color:#ffefcf;font-size:.81em}.hero .gold{border-radius:40px;padding-inline:32px}.hero .caps{letter-spacing:.24em}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:1.35vw;margin-top:24px}.room{position:relative;min-width:0;min-height:clamp(142px,21vh,320px);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;color:white;text-shadow:0 2px 5px black;box-shadow:inset 0 0 0 4px #210e05,inset 0 0 0 5px #efb76d98,0 6px 26px #0008;padding:22px 4px 14px;transition:transform .35s}.room:hover{transform:translateY(-5px)}.room b{font:clamp(20px,1.8vw,40px)/1.05 Book}.room small{font-size:11px;letter-spacing:.07em;margin-top:6px}.seal{position:absolute;top:-19px;border-radius:50%;font:700 18px Book;color:#4b210c;background:radial-gradient(ellipse at 30% 26%,#fff5b9,#e0a459 57%,#682504 85%);box-shadow:0 4px 9px #0009,inset 0 0 0 3px #92420d;border:2px solid #ffe4a0;text-shadow:0 1px white;width:44px;height:44px;display:grid;place-items:center}
+.sheet,dialog,.panel{background:var(--walnut);padding:clamp(19px,2vw,40px);border:1px solid #c69450;box-shadow:0 12px 40px #0009,inset 0 0 0 4px #230e03,inset 0 0 0 5px #ba8548a3;border-radius:20px}
+dialog{background-color:#2f1308;color:#fff3d4;width:min(760px,96%);max-height:92svh}dialog::backdrop{background:#0d0300bc;backdrop-filter:blur(6px)}.map{display:grid;gap:8px}.map .row{align-items:stretch}.map button{flex:1;font-size:15px;padding:9px 5px}.map button b{display:block;font:700 13px Arial;color:#693110}h2{font:400 clamp(38px,3.8vw,68px)/1.1 Script;margin:0;color:#ffdc95}h3{margin:8px 0;font:24px Book;color:var(--gold)}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,38%);align-items:center;gap:4vw;min-height:calc(100svh - 78px);padding:0 4vw 3vh;max-width:2100px;margin:auto}
+.stage{display:grid;justify-items:center;align-content:center;gap:12px;min-width:0;text-align:center}.sheet,#ctrl,#calc3{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vh,20px);min-width:0}.sheet p{margin:0;font-size:clamp(18px,1.32vw,29px)}.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:8px;background:#d3ad8842}.steps .now{background:#fff1cc}.steps .ok{background:#ffbf48}.steps .bad{background:#e57150}.row{justify-content:center;flex-wrap:wrap}
+.entry{display:flex;align-items:center;border:1px solid #bb864b;background:#130802;padding:5px 12px;border-radius:10px;gap:7px}.entry b{font:700 18px Arial;color:var(--gold)}input{font:700 26px Arial;background:none;color:white;width:100%;min-width:0;border:none;text-align:right}.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.keys button{padding:5px 1px;min-height:40px;font:700 21px Arial}.keys .eq{grid-column:1/-1;background:linear-gradient(#fff1bb,#e29741)}#trace3{font:16px Arial;color:#ffe1aa;text-align:right;overflow-wrap:anywhere}#trace3:empty{display:none}.actions{display:flex;gap:9px}.actions .gold{flex:1}.solution{padding:13px;background:#150800aa;border:1px solid #b3854e;border-radius:12px}.solution b{font:700 19px Book}.note{font:15px/1.45 Arial;color:#ffe2ae;margin:6px auto}.tag{border:1px solid #ce9c57;border-radius:12px;padding:8px 16px;box-shadow:0 4px 10px #0007;background:#200c03eb;font:600 clamp(15px,1.25vw,23px)/1.35 Georgia}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.13}.frac span:first-child{border-bottom:1.6px solid currentColor}
+#ratio{display:grid;gap:7px;font:15px Arial}#ratio[hidden]{display:none}table{width:100%;table-layout:fixed;border-collapse:collapse;color:#361804;background:#fff0d9}td,th{border:1px solid #754420;padding:4px}th{width:34%;background:#ffc785;font-size:14px}td input{color:#361804;text-align:center;font-size:18px;height:30px}
+#scene{width:100%;display:grid;justify-items:center;position:relative;isolation:isolate;align-items:center}.tray{background:linear-gradient(130deg,#582616,#210c04);box-shadow:0 0 0 2px #ffc47d,0 0 0 6px #743819,0 0 0 8px #f4ba65,0 15px 26px #0d0401bb,inset 0 0 22px #100400;border-radius:14px;display:grid;width:min(93%,60vh,840px);aspect-ratio:1;padding:1.3%;gap:2px;margin:12px auto}.piece{position:relative;min-width:0;min-height:0;border-radius:16%;background:#1205018c;box-shadow:inset 1px 2px 4px #0007,0 1px 1px #e5944777;padding:0;border:0}.piece:before{content:'';display:block;position:absolute;inset:1%;background:var(--item) center/contain no-repeat;filter:drop-shadow(0 3px 2px #0006)}.piece.on:before{background-image:var(--bright)}.tray.draw{touch-action:none;user-select:none}.piece:hover{z-index:2}.draw .piece:hover{outline:2px solid #fff2bf}.piece.reveal{animation:pop .5s both}.tray.miniature{width:min(90%,31vh,340px);margin:0 auto}.prize{margin:7vh auto;max-width:650px;text-align:center;width:92%}.prize strong{font:65px Book;color:#ffd98b}.prize .row{margin-top:24px}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px) scale(.8)}70%{transform:translateY(2px) scale(1.04)}100%{opacity:1;transform:none}}
+canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-shadow(0 9px 8px #17080470)}.code{text-align:center;padding:20px;min-width:60%;font:clamp(30px,4vw,85px) Book;color:#ffe0a2}.code span{vertical-align:middle}.code .frac{font-size:.77em}.shade{background:radial-gradient(ellipse,#200b0599,#200b0533 75%,transparent);border-radius:24px;backdrop-filter:blur(5px)}
+@media(max-height:820px){header{padding:7px 3vw;min-height:58px}.game{min-height:calc(100svh - 58px)}.sheet,#ctrl,#calc3{gap:7px}.sheet{padding:18px}.keys button{min-height:34px;padding:3px}.sheet h2{font-size:39px}.gold{padding:10px 14px}.sheet p{font-size:17px}.intro{min-height:calc(100svh - 58px)}}
+@media(max-width:980px){.rooms{grid-template-columns:repeat(3,1fr);gap:26px 13px}.room{min-height:120px}.hero{width:70%}.game{grid-template-columns:minmax(0,1fr) minmax(365px,45%);gap:2vw;padding-inline:2vw}.sheet{padding:18px}.brand b{font-size:20px}}
+@media(max-width:730px){.game{display:flex;flex-direction:column;gap:14px;padding:4px 10px 25px}.sheet,.stage{width:100%}.stage{gap:6px}.tray{width:min(90%,40svh)}.tray.draw{width:min(94%,52svh)}canvas.view{width:min(94%,44svh)}.brand svg{display:none}.brand b{font-size:16px}.caps,small{font-size:10px;letter-spacing:.07em}.round{width:35px;height:35px}header{padding:9px 10px;min-height:55px}header .row{gap:5px;flex-wrap:nowrap}.hero{width:100%;padding-block:5vh}.hero h1{font-size:13vw}.hero .caps{font-size:10px}.rooms{grid-template-columns:repeat(2,1fr)}.room:last-child{grid-column:1/-1}.room small{font-size:10px}.room b{font-size:20px}.tag{font-size:14px}.sheet,#ctrl,#calc3{gap:8px}.sheet p{font-size:17px}.map .row{gap:4px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:20px}.mini{font-size:14px;padding:8px}.gold{font-size:17px;padding:10px}.game{justify-content:center}.sheet h2{font-size:38px}.stage .row{gap:5px}.row .ghost{font-size:14px}.keys button{min-height:37px}.intro{min-height:calc(100svh - 55px)}}
+.keys button.gold{background:linear-gradient(#fff5c3,#f7bd61 58%,#de812b);font-weight:bold}.keys .eq{font-size:23px}
+#ratio td{text-align:center}.tray.draw .piece{cursor:crosshair}.piece:focus-visible{z-index:5}
+@media(min-width:731px) and (max-height:900px){.sheet,#ctrl,#calc3{gap:8px}.keys button{min-height:37px}.sheet{padding:21px}}
+@media(max-height:710px) and (min-width:731px){.keys button{min-height:30px;font-size:18px;padding:3px}.sheet,#ctrl,#calc3{gap:5px}.sheet{padding:16px}.sheet h2{font-size:34px}.sheet p{font-size:16px}.mini{padding:6px 10px}.entry input{font-size:22px}.gold{padding:8px 14px}}
+@media(max-width:420px){.hero .gold{padding-inline:19px}.sheet{padding:16px}.row{gap:6px}.room b{font-size:19px}}
+.product{margin:0;width:min(100%,98svh,1130px);padding:6px;border:1px solid #ffd586;border-radius:20px;box-shadow:0 12px 40px #0e0403aa,inset 0 0 0 3px #50240b,inset 0 0 0 5px #ca9355;background:var(--walnut);overflow:hidden}
+.product img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px 14px 0 0;border-bottom:1px solid #c4925f}
+.product img.photo8{object-position:88% 50%}
+.product figcaption{padding:clamp(10px,1.35vw,25px);text-align:left;font:clamp(16px,1.4vw,27px)/1.2 Georgia}
+.product b{color:#ffdc91;white-space:nowrap;font:bold 1.1em Arial}
+.measure{position:relative;margin:12px 0;height:clamp(14px,1.65vw,29px);border:1px solid #cf9959;border-radius:7px;overflow:hidden;background:#160904;box-shadow:inset 0 1px 5px #000b}
+.measure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#ffe1a88a calc(10% - 1px) 10%)}
+.measure i{width:0;display:block;height:100%;background:linear-gradient(#fff4ba,#f5be5d 42%,#c77e20);box-shadow:inset -2px 0 0 #fff7c0}
+#scene:has(.product)+.tag:empty{display:none}
+@media(max-width:730px){.product{width:min(100%,510px)}.product figcaption{font-size:15px}.measure{margin:7px 0}.product .line{gap:4px}}
+.pdf{color:#ffdc95;background:#220e03ca;border:1px solid #c9924c;border-radius:9px;padding:6px 9px;text-decoration:none;font:bold 14px Arial}.pdf:hover{color:white}.entry b{white-space:nowrap}html:lang(zh) h1{font-size:min(6vw,11vh);line-height:1.28}html:lang(zh) h2{font:600 clamp(28px,2.4vw,47px)/1.32 serif}html:lang(zh) .room b{line-height:1.25}html:lang(en) h1,html:lang(es) h1{font-size:min(7vw,12vh)}@media(max-width:730px){.brand .caps{font-size:9px}.brand b{font-size:14px}.pdf{font-size:12px;padding:5px}.brand{min-width:0}.hero h1,html:lang(en) h1,html:lang(es) h1{font-size:12vw}html:lang(zh) h1{font-size:10vw}}@media(max-width:370px){header .round{height:30px;width:30px}header{padding-inline:6px}.brand b{font-size:13px}}</style>
+<body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="首页"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="练习与答案" href="/assets/chocolaterie-pourcentages-6e/zh.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="任务" title="任务">☷</button><button id="audio" class="round" onclick="mute()" aria-label="声音"></button><button class="round" onclick="full()" aria-label="全屏" title="全屏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
+<main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const media=['/assets/chocolaterie-pourcentages-6e/0.webp', '/assets/chocolaterie-pourcentages-6e/1.webp', '/assets/chocolaterie-pourcentages-6e/2.webp', '/assets/chocolaterie-pourcentages-6e/3.webp', '/assets/chocolaterie-pourcentages-6e/4.webp', '/assets/chocolaterie-pourcentages-6e/5.webp', '/assets/patisserie-fractions-6e/paris.webp', '/assets/cinema/fraisier-6e-3840.webp', '/assets/cinema/patisserie-film-3840.webp', '/assets/chocolaterie-pourcentages-6e/props.webp', '/assets/chocolaterie-pourcentages-6e/scale.webp', '/assets/laboratoire-leonard-cm2/0.mp3', '/assets/laboratoire-leonard-cm2/1.mp3', '/assets/laboratoire-leonard-cm2/2.mp3', '/assets/laboratoire-leonard-cm2/3.mp3','/assets/chocolaterie-pourcentages-6e/9.webp','/assets/chocolaterie-pourcentages-6e/10.webp','/assets/chocolaterie-pourcentages-6e/11.webp','/assets/chocolaterie-pourcentages-6e/12.webp','/assets/chocolaterie-pourcentages-6e/13.webp','/assets/chocolaterie-pourcentages-6e/14.webp']
+const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),photos=media.slice(0,9).concat(media.slice(15)),sounds=media.slice(11,15).map(s=>new Audio(s)),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),roman=['I','II','III','IV','V']
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,stamp=0,burst=0,items=[],selected=new Set(),motion=0,deck=[]
+try{done=JSON.parse(localStorage.choco6V1zh||'{}')}catch{}
+function fx(i){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.26,.42,.3,.28][i];a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('audio').innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15')+'"/></svg>';$('audio').title=sound?'关闭声音':'开启声音'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function enter(i){if(!document.fullscreenElement)full();start(i)}
+function tag(s){return '<div class="tag">'+s+'</div>'}
+function reset(){stamp++;motion++;sounds[0].pause();dlg.close()}
+function setRoom(i){$('bg').style.backgroundImage='url('+photos[i+1]+')';$('brand').textContent=(i<0?'数学':'展厅 '+roman[i])+' · 六年级';$('sub').textContent=i<0?'百分数':rooms[i];document.body.classList.toggle('home',i<0)}
+function home(){reset();m=-1;setRoom(-1);root.innerHTML=`<div class="intro"><div class="hero"><div class="caps">✦　 百分数　 ·　 六年级　 ✦</div><h1><span>奇妙的</span>巧克力工厂</h1><button class="gold" onclick="enter(0)">进入巧克力工厂　→</button></div><div><div class="caps">5 个展厅 · 15 项任务 · 75 道挑战题</div><div class="rooms">${rooms.map((r,i)=>`<button class="room" onclick="journal(${i})" id="r${i}"><span class="seal">${roman[i]}</span><b>${r}</b><small>任务 ${3*i+1} 至 ${3*i+3}</small></button>`).join('')}</div></div></div>`;rooms.forEach((_,i)=>$('r'+i).style.backgroundImage='linear-gradient(transparent 15%,#160600ee 96%),url('+photos[i+1]+')');scrollTo(0,0)}
+function modal(title,content){dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" onclick="dlg.close()" aria-label="关闭">×</button></div>'+content;if(!dlg.open)dlg.showModal()}
+function journal(at){fx(2);modal('巧克力师手册','<div class="map">'+rooms.map((r,i)=>at!=null&&at!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+seq(3,j=>{let k=i*3+j;return '<button onclick="enter('+k+')">'+(k+1)+'. '+titles[k]+(done[k]!=null?'<b>✦ '+done[k]+'/5</b>':'')+'</button>'})+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">首页</button>'+(at!=null?'<button onclick="journal()">查看全部</button>':'')+(m>=0?'<button class="gold" onclick="dlg.close()">继续</button>':'')+'</div>')}
+
+const rooms=['可可仓库','小熊工厂','巧克力板工坊','配方实验室','皇家商店']
+const titles=['一百颗巧克力','金色礼盒','可可的秘密','两个托盘','25 格小熊模具','小批量生产','一半与四分之一','四分之三','从 10% 到 200%','百分数化成小数','配方密码','精准调配','巧克力礼盒','折扣','皇家订单']
+const fmt=x=>Number(x.toFixed(7)).toLocaleString('en-GB',{maximumFractionDigits:7}),F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',num=(x,u='')=>fmt(x)+(u?' '+u:'')
+function build(m,k){
+ let a,u='%',s,why,hint,p,t=100,v,kind='tray',bear=false,interactive=false,d=1,c=1,desc='',target=0,labels=['总量','Part'],choice,base=100,unit='',label='',sub='',total=100
+ const per=(x,y)=>num(y,unit)+' 的 '+fmt(x)+'%'
+ if(m<6){
+  if(m===0){
+   a=p=[24,37,52,68,93][k];s='仓库中有 100 颗巧克力，裹有金色焦糖的占百分之几？'
+   hint='每排有十颗。逐排数出金色巧克力。'
+   why=p+' 颗金色巧克力在 100 颗中占 '+p+'%。'
+  }else if(m===1){
+   interactive=true;a=p=[15,32,49,61,85][k];s='准备一盒巧克力，要求其中 <b>'+p+'%</b> 是金色的。点击方格更换外层颜色，然后提交。'
+   hint='每格占 1%。点击或拖动即可涂色。用 +10 或 −10 一次改变十格。'
+   why=p+'% × 100 对应 '+p+' 颗金色巧克力和 '+(100-p)+' 颗黑巧克力。'
+  }else if(m===2){
+   a=p=[45,58,66,72,90][k];s='一块 100 g 的巧克力含有 '+p+' g 可可。包装上应标注的可可含量是百分之几？'
+   desc='每格代表 1 g 混合物，深色格表示可可。'
+   hint='百分数表示每 100 g 巧克力中的可可含量。'
+   why=F(p,100)+' = '+p+'%。其他成分共重 '+(100-p)+' g.'
+  }else{
+   bear=true;t=m===3?50:m===4?25:[10,20,5,20,10][k];v=[[],[],[],[9,17,28,36,43],[3,8,11,16,22],[3,7,4,13,9]][m][k];d=100/t;a=p=v*d
+   s='机器已经用金箔包装了 '+v+' 只小熊，这一批共有 '+t+'只。已包装的小熊占百分之几？'
+   hint='要把 '+t+' 变成 100，需要乘几？金色小熊的数量也要乘同一个数。'
+   why=t+' × '+d+' = 100. 金色小熊的数量也要乘以 '+d+'.<br>'+F(v,t)+' = '+F(p,100)+' = '+p+'%。'
+   desc=t+' 只小熊 · '+v+' 只金色小熊'
+  }
+  v=v??p;desc=desc||'10 排，每排 10 颗'
+ }else if(m<=8){
+  kind='bar';unit=u='g'
+  if(m===6){p=[50,25,50,25,25][k];t=[80,120,350,240,500][k]}
+  if(m===7){p=75;t=[80,120,240,360,600][k]}
+  if(m===8){p=[10,100,200,10,200][k];t=[150,125,70,375,225][k]}
+  d=({10:10,25:4,50:2,75:4,100:1,200:1})[p];c=p===75?3:p===200?2:1
+  a=v=t*c/d
+  s='一块巧克力重 '+t+' g。请心算以下算式求出质量 <b>'+per(p,t)+'</b>.'
+  if(p===200)s='一块巧克力重 '+t+' g。订单要求的质量是这块巧克力的 200%，需准备多少克？'
+  hint=({10:'10% 是十分之一。把质量除以十。',25:'把质量平均分成四份，取其中一份。',50:'50% 是一半。把巧克力平均分成两份。',75:'要求四分之三，先求四分之一，再乘以三。',100:'100% 是整块巧克力。',200:'200% 是原来质量的两倍。'})[p]
+  why=hint+'<br>'+ (p===200?t+' × 2':p===100?t+' × 1':t+' ÷ '+d+(c===3?' × 3':''))+' = '+num(a,u)+'.'
+ }else if(m===9||m===10){
+  p=(m===9?[8,35,62,95,125]:[5,18,42,80,150])[k];v=p;kind='code'
+  if(m===9){u='';s='配方上写着 '+p+'%。这个百分数写成小数是多少？';a=p/100;hint='百分号表示每一百份中所占的份数。把数字除以 100。'}
+  else {a=p;s='配方密码是 '+(k%2?F(p,100):'<b>'+fmt(p/100)+'</b>')+'。它表示百分之几？';hint='把小数乘以 100，再加上百分号。分母为 100 时直接看分子。'}
+  why=p+'% = '+F(p,100)+' = '+p+' ÷ 100 = '+fmt(p/100)+'.'
+ }else{
+  let price,discount,stock
+  ;[p,t]=({11:[[12,250],[18,500],[35,120],[84,250],[7.5,400]],12:[[30,40],[45,80],[65,60],[84,25],[72,150]],13:[[25,48],[10,35],[20,65],[15,80],[30,45]],14:[[40,750],[25,120],[60,250],[12,500],[80,150]]})[m][k]
+  v=a=+(p*t/100).toFixed(6)
+  hint='用总量乘以 '+fmt(p)+' 再除以 100。'
+  why=fmt(p)+'% × '+fmt(t)+' = '+fmt(p/100)+' × '+fmt(t)+' = '+fmt(v)
+  if(m===11){
+   kind='pour';u='mL';s='要调制 '+t+' mL 饮料，其中 '+fmt(p)+'% 的体积是椰奶。需要多少毫升椰奶？'
+  }else if(m===12){
+   kind='boxes';u='个礼盒';s='在 '+t+' 个礼盒中， '+p+'% 要送到酒店。应送去多少个礼盒？'
+  }else if(m===13){
+   kind='price';u='€';s='' + (k%2?'这个草莓蛋糕':'这个巧克力蛋糕')+' 售价为 '+t+' 欧元。商店给出的降价幅度为 '+p+'%。'+(k<2?'减免多少欧元？':'降价后应付多少欧元？')
+   if(k>=2){a=t-v;hint+=' 从原价中减去优惠金额。';why+=' 欧元的优惠。<br>'+t+' − '+fmt(v)+' = '+fmt(a)}
+  }else{
+   kind=['pour','boxes','mass','mass','boxes'][k];u=['mL','只小熊','g','g','个礼盒'][k]
+   s=['喷泉中有 750 mL 巧克力液，取用了 40%。还剩多少毫升？','每盘有 120 只小熊，每盘的金色小熊占 25%。3 盘共有多少只金色小熊？','每块巧克力重 250 g，可可占 60%。做 4 块需要多少克可可？','一袋 500 g 的混合物中榛子占 12%。其他成分重多少克？','订单共 150 个礼盒，已完成 80%。每 10 个礼盒装一箱。可以发出多少整箱？'][k]
+   a=[t-v,v*3,v*4,t-v,v/10][k]
+   hint+=' '+['减去已取用的部分。','乘以托盘数。','乘以巧克力板的数量。','从总质量中减去榛子的质量。','把已完成的礼盒数量除以十。'][k]
+   why+=' '+u+'.<br>'+[t+' − '+v,v+' × 3',v+' × 4',t+' − '+v,v+' ÷ 10'][k]+' = '+fmt(a)
+   if(k===4)u='箱'
+  }
+  why+=' '+u+'.'
+ }
+ return {m,k,a,u,s,why,hint,p,t,v,kind,bear,interactive,d,c,desc}
+}
+
+async function loadProps(){
+ for(const [i,src] of [media[9],media[10]].entries()){
+  const pic=new Image();pic.src=src;await pic.decode()
+  for(let j=0;j<(i?1:4);j++){
+   let c=document.createElement('canvas'),g=c.getContext('2d'),w=c.width=i?pic.width:pic.width/2,h=c.height=i?pic.height:pic.height/2
+   g.drawImage(pic,-(j%2)*w,-Math.floor(j/2)*h)
+   let img=g.getImageData(0,0,w,h),a=img.data,minx=w,miny=h,maxx=0,maxy=0
+   let todo=[],seen=new Uint8Array(w*h)
+   function push(k){if(seen[k]||k<0||k>=w*h)return;seen[k]=1;let l=k*4;if(Math.min(a[l],a[l+1],a[l+2])>218){a[l+3]=0;todo.push(k)}}
+   for(let z=0;z<w;z++){push(z);push(w*(h-1)+z)}
+   for(let z=0;z<h;z++){push(z*w);push(z*w+w-1)}
+   while(todo.length){let k=todo.pop();push(k-1);push(k+1);push(k-w);push(k+w)}
+   for(let z=0;z<w*h;z++)if(a[4*z+3]){let x=z%w,y=Math.floor(z/w);minx=Math.min(minx,x);miny=Math.min(miny,y);maxx=Math.max(maxx,x);maxy=Math.max(maxy,y)}
+   g.putImageData(img,0,0);let t=document.createElement('canvas');t.width=maxx-minx+1;t.height=maxy-miny+1;t.getContext('2d').drawImage(c,-minx,-miny)
+   items.push(t)
+   if(!i){let blob=await new Promise(r=>t.toBlob(r));document.documentElement.style.setProperty('--p'+j,'url('+URL.createObjectURL(blob)+')')}
+  }
+ }
+}
+const ready=loadProps()
+function tray(total,amt,draw=false){
+ const cols=total===25?5:total===5?5:total===10?5:10,rows=total/cols,ratio=cols/rows
+ const b=q.bear?0:m===2?3:2,g=q.bear?1:m===2?2:3
+ return '<div id="tray" class="tray '+(draw?'draw':'')+'" style="--item:var(--p'+b+');--bright:var(--p'+g+');grid-template-columns:repeat('+cols+',1fr);grid-template-rows:repeat('+rows+',1fr);aspect-ratio:'+ratio+';'+(ratio>1?'width:min(96%,76vh,920px);':'')+'">'+seq(total,i=>{let cls='piece'+(i<amt?' on':'');return draw?'<button class="'+cls+'" data-index="'+i+'" aria-pressed="false" aria-label="巧克力 '+(i+1)+'" onclick="if(!event.detail)paint('+i+',!selected.has('+i+'))"></button>':'<div class="'+cls+'"></div>'})+'</div>'
+}
+function paint(i,on){
+ if(locked||i<0||i>99)return
+ if(on)selected.add(i);else selected.delete(i)
+ let el=$('tray').children[i];el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))
+ $('count').textContent=selected.size+' / 100'
+}
+function add10(dir){let j=0;for(let i=0;i<100&&j<10;i++){let k=dir>0?i:99-i;if(selected.has(k)!==(dir>0)){paint(k,dir>0);j++}}}
+function bindTray(){
+ const el=$('tray');let drag=null
+ function point(e){let item=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-index]');return item?Number(item.dataset.index):-1}
+ el.onpointerdown=e=>{let i=point(e);if(i<0)return;drag=!selected.has(i);el.setPointerCapture(e.pointerId);paint(i,drag)}
+ el.onpointermove=e=>{if(drag!==null)paint(point(e),drag)}
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>drag=null
+}
+function orderDetails(){
+ const {k,t,p,v,a}=q
+ if(m===12)return [9,'送往酒店的巧克力礼盒','订单共 '+t+' 个礼盒','送往酒店','个礼盒',v+' 个礼盒待配送']
+ if(m===13)return [k%2?7:8,k%2?'鲜草莓蛋糕':'巧克力覆盆子蛋糕',(k%2?'草莓蛋糕':'巧克力蛋糕')+' · '+num(t,'€'),'优惠','€',k<2?'优惠 '+num(v,'€'):'应付金额 · '+num(t,'€')+' − '+num(v,'€')+' = '+num(a,'€')]
+ return [
+ [10,'铜制巧克力喷泉','喷泉 · 750 mL','已取用体积','mL','剩余体积 · 750 − 300 = 450 mL'],
+ [11,'托盘中的巧克力小熊和金色小熊','3 盘，每盘 120 只','每盘金色小熊','只小熊','3 盘 · 3 × 30 = 90 只金色小熊'],
+ [12,'巧克力板和可可豆','4 块，每块 250 g','每块的可可含量','g','4 块 · 4 × 150 = 600 g 可可'],
+ [13,'袋装榛子巧克力','每袋 500 g','榛子','g','其他成分 · 500 − 60 = 440 g'],
+ [14,'待发货的巧克力礼盒','150 个礼盒 · 每箱 10 个','已完成的礼盒','个礼盒','发货 · 120 ÷ 10 = 12 箱']
+ ][k]
+}
+function photoCard(){
+ let [id,alt,title,label,unit]=orderDetails()
+ return `<figure class="product"><img src="${photos[id]}" alt="${alt}" class="photo${id}"><figcaption><div class="line"><strong>${title}</strong><b>${fmt(q.p)} %</b></div>${m===14&&q.k===1?'<div class="note">示意图 · 请按每盘 120 只小熊计算。</div>':''}<div class="measure"><i id="fill"></i></div><div class="line"><span>${label}</span><b id="readout">? ${unit}</b></div></figcaption></figure>`
+}
+function showOrder(){
+ const [id,alt,title,label,unit,result]=orderDetails()
+ const bar=$('fill'),value=$('readout'),caption=$('caption'),key=++motion
+ if(m===14&&q.k===1)exactBears()
+ bar.getAnimations().forEach(x=>x.cancel())
+ bar.style.width=q.p+'%'
+ bar.animate([{width:'0%'},{width:q.p+'%'}],{duration:1200,easing:'ease-in-out'})
+ value.textContent=num(q.v,unit)
+ value.animate([{opacity:0},{opacity:1}],{duration:330,delay:920,fill:'backwards'})
+ caption.textContent=result
+ caption.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,delay:1240,fill:'backwards'})
+}
+function exactBears(){
+ const k=motion,frame=document.querySelector('.product')
+ ready.then(()=>{
+ if(k!==motion||!frame.isConnected)return
+ let canvas=frame.querySelector('canvas')
+ if(!canvas){
+  canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;canvas.style='width:100%;display:block;border-radius:14px 14px 0 0'
+  canvas.setAttribute('aria-label','三盘小熊，每盘 120 只，其中 30 只是金色的。')
+  frame.querySelector('img').replaceWith(canvas);frame.querySelector('.note').textContent='每盘 12 排，每排 10 只小熊。'
+ }
+ const g=canvas.getContext('2d')
+ for(let j=0;j<3;j++){
+  g.fillStyle='#280e06';g.fillRect(j*640+8,10,624,1060);g.strokeStyle='#e5a545';g.lineWidth=7;g.strokeRect(j*640+8,10,624,1060)
+  for(let i=0;i<120;i++)g.drawImage(items[0],j*640+26+(i%10)*59,35+Math.floor(i/10)*85,54,76)
+ }
+ for(let r=0;r<9;r++)setTimeout(()=>{
+ if(k!==motion||!canvas.isConnected)return
+ for(let x=0;x<10;x++)g.drawImage(items[1],Math.floor(r/3)*640+26+x*59,35+(r%3)*85,54,76)
+ },r*145)
+ })
+}
+
+function scene(){
+ if(m>=12)return photoCard()
+ if(q.kind==='tray')return tray(q.t,q.interactive?0:q.v,q.interactive)
+ if(q.kind==='code')return '<div class="panel code">'+(m===9?q.p+'%':q.k%2?F(q.p,100):fmt(q.p/100))+'</div>'
+ return '<canvas class="view" id="view" width="1800" height="1440" role="img" aria-label="'+titles[m]+'"></canvas>'
+}
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)}
+function illustration(show=false){
+ const el=$('view'),key=++motion;if(!el)return
+ ready.then(()=>{
+ if(key!==motion)return
+ const g=el.getContext('2d');g.scale(1,1);g.setTransform(2,0,0,2,0,0)
+ const box=(x,y,w,h,r,fill,stroke)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.lineWidth=2;g.strokeStyle=stroke;g.stroke()}}
+ const color=(x,y,w,h,...colors)=>{let l=g.createLinearGradient(x,y,x+w,y+h);colors.forEach((v,i)=>l.addColorStop(i/(colors.length-1),v));return l}
+ const text=(s,x,y,sz=32,c='#ffdf97',family='Georgia')=>{g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='bold '+sz+'px '+family;g.fillText(s,x,y)}
+ const ellipse=(x,y,w,h,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()}
+ function plate(s,y=70,w=460){box(450-w/2,y-36,w,72,16,'#210f05f7','#e3ad5b');text(s,450,y,34)}
+ function bar(time){
+  let split=ease((time-140)/480),copies=q.c===2?2:1,div=q.d,W=630,H=div===10?130:153
+  const arrived=Array.from({length:q.c},(_,i)=>ease((time-940-i*380)/800))
+  let mass=arrived.filter(v=>v>=1).length*q.t/div
+  let bounce=arrived.reduce((acc,v)=>acc+Math.sin(Math.PI*v)*v**10*24,0)
+  g.drawImage(items[4],163,328+bounce,574,380)
+  text(num(mass,'g'),450,591+bounce,51,'#fdf0bb','Arial')
+  function chunk(j,copy){
+   let id=copy*div+j,prog=arrived[id]||0,x=450+(j-(div-1)/2)*(W/div+split*(div===10?9:22)),y=157+copy*156
+   let shrink=div===1?.4:div===2?.76:div===4?.93:1
+   let xx=450+(id-(q.c-1)/2)*(W/div*shrink+4),yy=359
+   x+=(xx-x)*prog;y+=(yy-y)*prog-105*4*prog*(1-prog)
+   let scale=1+(shrink-1)*prog,w=W/div
+   g.save();g.translate(x,y);g.scale(scale,scale);g.rotate(.06*Math.sin(prog*2*Math.PI))
+   box(-w/2,-H/2,w,H+12,6,'#361305','#8b4425')
+   let col=div===10?1:8/div
+   for(let u=0;u<col;u++)for(let v=0;v<2;v++)g.drawImage(items[2],-w/2+u*w/col,-H/2+v*H/2,w/col,H/2)
+   g.restore()
+   if(split>.96&&prog===0&&div<=4){box(x-55,y-22,110,44,10,'#170500df','#fcbb69');text(num(q.t/div,'g'),x,y,26)}
+  }
+  for(let c=copies-1;c>=0;c--)for(let j=div-1;j>=0;j--)if(!c||time>450)chunk(j,c)
+  if(time<300)plate(num(q.t,'g')+'  ·  100 %',38,310)
+  else if(div===10)plate('每份 = '+num(q.t/10,'g'),38,390)
+ }
+ function liquid(time){
+  const level=ease((time-250)/2100),max=q.t,from=m===14?max:0,to=q.a
+  const fill=from+(to-from)*level,top=570-410*fill/max,x=450,r=186
+  let glass=color(250,0,400,0,'#fffa','#fff3','#fff1','#ffeab437','#fffb'),milk=color(266,0,368,0,...(m===14?['#321205','#c9773e','#78330d','#471500','#2c0e02']:['#d49f5b','#fff5d5','#fffcf0','#f8eaca','#c69560']))
+  box(246,131,408,476,44,'#341606bb','#ffdfa0');box(246,131,408,476,44,glass)
+  ellipse(x,575,r,16,'#ffe6b388')
+  if(fill>0){
+   g.fillStyle=milk;g.fillRect(x-r,top,2*r,570-top);ellipse(x,570,r,17,milk)
+   ellipse(x,top,r,18,m===14?'#954616':'#fff8dd')
+   if(time>200&&level<1&&m!==14){
+    let jet=clamp((time-180)/120)*clamp((2370-time)/120)
+    g.fillStyle=milk;g.fillRect(450-jet*12,0,24*jet,top)
+    for(let i=0;i<3;i++){let k=(time/950+i/3)%1;g.strokeStyle='rgba(190,138,68,'+(1-k)+')';g.lineWidth=2;g.beginPath();g.ellipse(450,top,12+k*125,2+k*11,0,0,7);g.stroke()}
+   }
+  }
+  ellipse(x,141,204,22,glass);g.beginPath();g.ellipse(x,141,204,22,0,0,7);g.strokeStyle='#ffeed6';g.lineWidth=5;g.stroke()
+  box(276,170,11,385,6,'#ffffff6b');box(299,170,3,382,2,'#fff7')
+  for(let i=0;i<=20;i++){let y=570-i*20.5;box(582,y,i%5?25:55,3,1,'#29140a');if(i%5===0){box(470,y-16,106,32,5,'#2a1005ec');text(fmt(max*i/20),523,y,23,'white','Arial')}}
+  plate(show?num(fill.toFixed(1)*1,'mL'):'容量 · '+num(max,'mL'),669)
+ }
+ function packaging(time){
+  let t=ease((time-300)/1900),isMass=q.kind==='mass',isPrice=q.kind==='price',u=isMass?'g':isPrice?'€':m===14&&q.k===1?'只小熊':'个礼盒'
+  let total=q.t,amt=q.v,rows=5,cols=10
+  box(85,71,730,565,24,color(0,70,0,566,'#783714','#331506','#1a0903'),'#f7cb75')
+  box(99,85,702,537,18,'#210b04','#d89a4c')
+  text(num(total,u),450,146,46);text('100 %',450,198,26,'#fff0d6')
+  for(let i=0;i<50;i++){
+   let x=135+(i%cols)*63,y=239+Math.floor(i/cols)*53
+   g.drawImage(items[2],x,y,60,51)
+   let f=clamp(q.p*.5*t-i);if(f>0){g.save();g.beginPath();g.rect(x,y,60*f,51);g.clip();g.drawImage(items[3],x,y,60,51);g.restore()}
+  }
+  text('1 case = 2 % du total',450,538,25,'#ffe6bb')
+  text(show?fmt(q.p)+'%  →  '+num(Math.round(amt*t*100)/100,u):fmt(q.p)+'%  →  ?',450,584,33)
+  if(show&&time>2300&&q.a!==q.v)plate('结果 · '+num(q.a,q.u),674)
+ }
+ function frame(now){
+  if(key!==motion||!el.isConnected)return
+  let time=show?now-begin:0
+  g.clearRect(0,0,900,720)
+  if(q.kind==='bar')bar(time);else if(q.kind==='pour')liquid(time);else packaging(time)
+  if(show&&time<3150)requestAnimationFrame(frame)
+ }
+ let begin=performance.now();frame(begin)
+ })
+}
+function explain(){
+ const key=++stamp,el=$('scene');if(m>=12){showOrder();return}el.innerHTML=scene()
+ if(q.kind==='tray'){
+   if(q.bear||q.interactive)el.innerHTML=tray(100,0)
+   let all=[...$('tray').children]
+   all.forEach((e,i)=>{
+    const gold=q.interactive&&selected.size===q.a?selected.has(i):q.bear?i%q.t<q.v:i<q.v
+    e.classList.toggle('on',gold)
+    e.classList.add('reveal');e.style.animationDelay=(q.bear?Math.floor(i/q.t)*Math.min(440,2400/q.d):Math.floor(i/10)*100)+'ms'
+   })
+   if(q.bear){$('caption').textContent='1 组，每组 '+q.t+' · '+q.v+' 只金色小熊';for(let j=2;j<=q.d;j++)setTimeout(()=>{if(key===stamp)$('caption').textContent=j+' 组，每组 '+q.t+' · '+j*q.v+' 只金色小熊，总数为 '+j*q.t},(j-1)*Math.min(440,2400/q.d))}
+   if(q.interactive)$('caption').textContent=q.p+' 颗金色巧克力，共 100 颗'
+ }else if(q.kind==='code'){
+  el.innerHTML='<div class="panel code">'+q.p+'% = '+F(q.p,100)+'</div>'+tray(100,0)
+  $('tray').classList.add('miniature')
+  let cells=[...$('tray').children];cells.slice(0,q.p).forEach((e,i)=>{e.classList.add('on','reveal');e.style.animationDelay=i*11+'ms'})
+  if(q.p>100){let copy=$('tray').cloneNode(true);copy.id='extra';[...copy.children].forEach((e,i)=>{e.classList.toggle('on',i<q.p-100);e.style.animationDelay=(100+i)*10+'ms'});let wrap=document.createElement('div');wrap.className='row';el.append(wrap);wrap.append($('tray'),copy);wrap.style.width='100%';wrap.querySelectorAll('.tray').forEach(e=>e.style.width='43%')}
+ }else{if(q.kind==='pour'&&m===11)fx(0);el.innerHTML=scene();illustration(true)}
+}
+
+function keypad(){
+ return '<div id="calc3"><div class="line"><small>计算器</small><button class="mini ghost" onclick="modal(\'百分号键\',\'<p>百分号键可将数字除以 100。求 80 的 25%，输入 25 % × 80，再按等号。</p><p>答案单位为 % 时，25 和 25% 都表示 25%。</p>\')">百分号帮助</button></div><output id="trace3" aria-live="polite"></output><div class="entry"><input id="entry" inputmode="decimal" placeholder="?" autocomplete="off" maxlength="64" aria-label="算式或答案" oninput="clean3()"><b id="unit">'+q.u+'</b></div><div class="keys">'+['7','8','9','÷','(','4','5','6','×',')','1','2','3','−','⌫','0','.','C','+','%','='].map(k=>'<button class="'+(k==='='?'eq':k==='%'?'gold':'')+'" aria-label="'+({'⌫':'删除最后一个符号','C':'全部清除','%':'百分数','=':'结果'}[k]||k)+'" onclick="press3(this.textContent)">'+k+'</button>').join('')+'</div></div>'
+}
+function clean3(){
+ let e=$('entry')
+ e.value=e.value.replace(/[Xx*]/g,'×').replaceAll('/','÷').replaceAll('-', '−').replaceAll(',','.').replace(/[^0-9.()+×÷−%]/g,'')
+ $('unit').textContent=q.u==='%'&&e.value.endsWith('%')?'':q.u;delete e.dataset.result;$('trace3').textContent=''
+}
+function calculate3(){
+ const e=$('entry'),out=$('trace3')
+ if(e.dataset.result)return true
+ let s=e.value.replaceAll('.',',').replace(/([0-9)%])(?=\()/g,'$1×').replace(/([)%])(?=[0-9])/g,'$1×'),i=0
+ if(!s){out.textContent='请输入数字或算式。';return false}
+ function atom(){
+   if(s[i]==='−'||s[i]==='+'){const sign=s[i++];return (sign==='−'?-1:1)*atom()}
+   let v
+   if(s[i]==='('){i++;v=sum();if(s[i++]!==')')throw Error('请补上右括号。')}
+   else{let z=/^(?:[0-9]+(?:,[0-9]*)?|,[0-9]+)/.exec(s.slice(i));if(!z)throw Error('请检查算式。');i+=z[0].length;v=+z[0].replace(',','.')}
+   if(s[i]==='%'){i++;v/=100}
+   return v
+ }
+ function product(){let x=atom();while('×÷'.includes(s[i])&&i<s.length){let op=s[i++],y=atom();if(op==='÷'&&y===0)throw Error('除数不能为零。');x=op==='×'?x*y:x/y}return x}
+ function sum(){let x=product();while(i<s.length&&'+−'.includes(s[i])){let op=s[i++],y=product();x=op==='+'?x+y:x-y}return x}
+ try{
+ let x=sum()
+ if(i!==s.length)throw Error('请检查算式。')
+ const suffix=q.u==='%'&&/^[0-9]+(?:,[0-9]*)?%$/.test(s)
+ if(suffix)x*=100
+ if(!Number.isFinite(x)||Math.abs(x)>1e12)throw Error('结果过大。')
+ e.value=Number(x.toFixed(10)).toLocaleString('en-GB',{useGrouping:false,maximumFractionDigits:10}).replace('-','−')
+ $('unit').textContent=q.u;e.dataset.result='1';out.textContent=s.replaceAll(',','.')+' = '+e.value+(suffix?' %':'')
+ return true
+ }catch(err){out.textContent=err.message;return false}
+}
+function press3(k){
+ const e=$('entry');if(!e||locked)return
+ if(k==='=')return calculate3()
+ if(k==='%'&&!/[0-9)]$/.test(e.value)){$('trace3').textContent='请先输入数字。';return}
+ if(k==='C'||(e.dataset.result&&/^[0-9.(]$/.test(k)))e.value=''
+ e.value=k==='⌫'?e.value.slice(0,-1):k==='C'?'':(e.value+k).slice(0,64)
+ clean3();e.scrollLeft=e.scrollWidth
+}
+document.addEventListener('keydown',e=>{
+ if(dlg.open||m<0||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('#ratio'))return
+ if(e.key==='Enter'&&e.target.tagName==='BUTTON'&&!e.target.closest('.keys'))return
+ if(e.key==='Enter'&&$('next')){e.preventDefault();next();return}
+ if(!$('entry'))return
+ let k=({Backspace:'⌫',Delete:'C',Escape:'C',Enter:'=',c:'C'})[e.key]||e.key
+ if(!/^[0-9.,()xX*+×÷/=C%⌫−-]$/.test(k))return
+ if(e.target===$('entry')&&!['=','C'].includes(k)&&!$('entry').dataset.result)return
+ e.preventDefault();press3(k)
+})
+function aids(){
+ return '<div class="row"><button class="mini ghost" onclick="modal(\'提示\',\'<p>\'+q.hint+\'</p>\')">提示</button><button class="mini ghost" id="toggle" aria-expanded="false" onclick="toggle()">比例表</button></div><div id="ratio" hidden><table><tr><th>总量</th><td><input inputmode="decimal" placeholder="?" aria-label="总量"></td><td>100</td></tr><tr><th>部分</th><td><input inputmode="decimal" placeholder="?" aria-label="部分"></td><td><input inputmode="decimal" placeholder="?" aria-label="百分数"></td></tr></table><div>中间填数量，右侧填百分数。从一列换算到另一列时，两个数要同时乘或除以同一个数。</div></div>'
+}
+function toggle(){let el=$('ratio');el.hidden=!el.hidden;$('toggle').setAttribute('aria-expanded',!el.hidden);$('toggle').textContent=el.hidden?'比例表':'收起表格'}
+function start(i){
+ reset();fx(2);m=i;answers=[];n=0;deck=[0,1,2,3,4];setRoom(Math.floor(i/3));ask()
+}
+function ask(){
+ reset();locked=false;selected.clear();q=build(m,deck[n])
+ if(m>=12)$('bg').style.backgroundImage='linear-gradient(#15080250,#15080260),url('+photos[m===12?6:m===13?5:[0,2,3,1,6][q.k]]+')'
+ let caption=m>=12?"":q.desc||({bar:'整块巧克力 · '+num(q.t,'g'),pour:'刻度容器 · '+num(q.t,'mL'),code:'100% = 一个整体',boxes:'Une grille représente la totalité du lot',price:'Prix initial · '+num(q.t,'€'),mass:'Une grille représente la masse totale'}[q.kind])
+ root.innerHTML=`<div class="game"><section class="stage"><div id="scene" class="${m<12&&(q.kind==='bar'||q.kind==='pour')?'shade':''}">${scene()}</div><div class="tag" id="caption">${caption}</div></section><section class="sheet"><div class="line caps"><span>任务 ${m+1} / 15</span><span>挑战 ${n+1} / 5</span></div><div class="steps">${seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')}</div><h2>${titles[m]}</h2><p>${q.s}</p><div id="ctrl">${aids()}${q.interactive?'<div class="row"><button onclick="add10(-1)">− 10</button><b id="count">0 / 100</b><button onclick="add10(1)">+ 10</button></div><button class="mini" onclick="for(let i of [...selected])paint(i,false)">全部清除</button>':keypad()}<div class="actions"><button class="gold" onclick="check()">提交</button></div></div></section></div>`
+ if(q.interactive)bindTray();else illustration()
+ scrollTo(0,0)
+}
+function check(){
+ if(locked)return
+ if(!q.interactive&&!calculate3())return
+ let value=q.interactive?selected.size:Number($('entry').value.replace(',','.').replace('−','-'))
+ if(value<0){$('trace3').textContent='数量不能是负数。';return}
+ let ok=Math.abs(value-q.a)<.000001;answers.push(ok);locked=true;fx(ok?1:3)
+ if(ok)burst=performance.now()+1200
+ $('ctrl').innerHTML=`<div class="solution" role="status"><b>${ok?'✦ 答对了，真棒！':'查看解答'}</b><div class="note">你的答案 · ${num(value,q.interactive?'颗金色巧克力':q.u)}</div><p>${q.why}</p></div><button class="ghost mini" onclick="explain()">↻ 重看解答</button><button class="gold" id="next" onclick="next()">${n===4?'查看成绩':'下一题'}　→</button>`
+ explain()
+ if(innerWidth<=730)window.scrollTo({top:0,behavior:'smooth'})
+}
+function next(){
+ if(!locked)return
+ if(++n<5){ask();return}
+ reset();let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0)
+ try{localStorage.choco6V1zh=JSON.stringify(done)}catch{}
+ burst=performance.now()+2400;fx(1)
+ let completed=Object.keys(done).length,best=Object.values(done).reduce((a,b)=>a+b,0)
+ root.innerHTML=`<section class="sheet prize"><div class="caps">任务 ${m+1} 已完成</div><h2>${titles[m]}</h2><strong>${score} / 5</strong><p>${completed===15?'15 项任务全部完成！':score===5?'满分！':score>2?'做得好！':'可以借助提示重新挑战。'}</p><p>${completed} / 15 项任务 · 各项最高分之和　${best} / 75</p><div class="row"><button onclick="journal()">任务</button><button onclick="start(m)">再玩一次</button><button class="gold" onclick="${m<14?'start(m+1)':'home()'}">${m===14?'首页':m%3===2?'下一个展厅':'下一项任务'} →</button></div></section>`
+ scrollTo(0,0)
+}
+let dust=$('dust'),dc=dust.getContext('2d')
+function resize(){dust.width=innerWidth;dust.height=innerHeight}
+resize();window.addEventListener('resize',resize)
+function shine(t){
+ let w=dust.width,h=dust.height;dc.clearRect(0,0,w,h)
+ for(let i=0;i<76;i++){
+  const fire=t<burst, x=(i*721.7+Math.sin(t/1600+i)*45)%w,y=h-(i*329+t*(fire?.16:.016))%h
+  dc.fillStyle='rgba(255,215,132,'+(.46+.25*Math.sin(i+t/510))+')';dc.beginPath();dc.arc(x,y,fire?3:1.55,0,7);dc.fill()
+ }
+ requestAnimationFrame(shine)
+}
+mute(false);home();requestAnimationFrame(shine)
+</script></body></html>
