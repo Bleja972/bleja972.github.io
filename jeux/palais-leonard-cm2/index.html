@@ -1,0 +1,420 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le palais extraordinaire de Léonard de Vinci · CM2</title><meta name="description" content="Mesure les périmètres, assemble des mosaïques et calcule les aires des jardins de Léonard. 16 missions et 80 défis de maths au CM2, avec règle et quadrillage interactifs."><meta property="og:image" content="https://bleja972.github.io/assets/palais-leonard-cm2/fr.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/palais-leonard-cm2/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/palais-leonard-cm2/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/palais-leonard-cm2/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/palais-leonard-cm2/"><link rel="canonical" href="https://bleja972.github.io/jeux/palais-leonard-cm2/">
+<style>
+@font-face{font-family:book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}@font-face{font-family:script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd2;background:#100803;font:17px/1.35 Arial,sans-serif;--gold:#ffda8b;--edge:#bf8b45;--panel:linear-gradient(125deg,#2c180eeb,#110905f7 65%,#281307f5)}button,input{color:inherit;font:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;border:1px solid #bb894d;border-radius:10px;padding:.62em .95em;background:linear-gradient(#603922,#30170e 54%,#462716);box-shadow:inset 0 0 0 2px #241408, inset 0 3px 4px #ffdc9969,0 3px 9px #0007;font-weight:bold}button:hover,button:focus-visible,button.sel{filter:brightness(1.22);border-color:#ffe69d;outline:1px solid #ffdc8c}button:active{transform:translateY(2px)}button:disabled{opacity:.5;pointer-events:none}.gold{background:linear-gradient(#fff0b0,#edb862 48%,#da9445 52%,#facb7f);color:#2b1306;box-shadow:inset 0 0 0 2px #70350a,0 4px 14px #0009;border-color:#ffe7ae}
+#back,#dust{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}#back{background:center/cover;z-index:-2}#back:after{content:'';position:absolute;inset:0;background:linear-gradient(#0b0500bb,transparent 23%,transparent 63%,#0b0500b0),radial-gradient(ellipse,#0001,#10060055)}
+header,.line,.row,.keys,.steps{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3vw;position:relative;z-index:2}header button,.round{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;background:#170d07dd;color:var(--gold)}svg{vertical-align:middle}.caps,.brand{letter-spacing:.18em;text-transform:uppercase;font:bold 12px Arial;color:var(--gold)}.brand{display:flex;align-items:center;gap:13px;text-shadow:0 2px 6px black}.brand svg{width:46px;height:46px}.brand b{font:23px book;display:block;text-transform:none;color:#fff4d5;letter-spacing:1px}
+.intro{text-align:center;min-height:calc(100svh - 85px);display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4% 3vh}.hero{position:relative;isolation:isolate;padding:4vh 0}.hero:before{content:'';position:absolute;inset:-10% 1%;z-index:-1;background:radial-gradient(ellipse,#170900ed 5%,#180900ad 40%,transparent 72%)}h1,h2,h3,p{margin:0}h1{font:clamp(42px,min(6.7vw,10vh),124px)/.98 book;color:#ffe4a0;filter:drop-shadow(0 3px 4px #130501)}h1 small{display:block;font:0.56em book;letter-spacing:.1em;color:#fff2ce}h1 em{display:block;font:normal .78em/1.44 script;color:#ffde8a}h1 strong{font-weight:normal;background:linear-gradient(#fff6c4 28%,#edbb62 75%,#ffe4a7);background-clip:text;color:transparent}.hero button{margin-top:1.6vh;font:24px book;min-width:242px;padding:.46em 1.5em;border-radius:32px}.orn{display:flex;gap:15px;align-items:center;justify-content:center;text-shadow:0 2px 5px #000}.orn:before,.orn:after{content:'';width:90px;height:1px;background:linear-gradient(90deg,transparent,#fdd886)}.orn:after{transform:rotate(180deg)}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin:18px auto 0;max-width:1450px}.room{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px 6px;min-height:clamp(125px,22vh,258px);background-size:cover;background-position:center;border:1px solid #f3cf86;border-radius:14px;box-shadow:0 8px 18px #000b,inset 0 0 0 4px #211006ad;transition:filter .25s}.room:before{content:'';position:absolute;inset:5px;border:1px solid #ffc96c87;border-radius:10px}.room b{font:clamp(18px,1.9vw,31px)/1.06 book;text-shadow:0 2px 4px black}.room small{font-size:12px;color:#ffda94;margin:6px}.seal{position:absolute;top:-11px;background:#32190b;border:1px solid #ffde93;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #241206,inset 0 0 0 4px #956832,0 4px 7px #0007;color:#ffd483;font:21px book}
+.sheet,dialog{background:var(--panel);border:1px solid var(--edge);box-shadow:0 15px 40px #0009,inset 0 0 0 4px #1e0e06,inset 0 0 0 5px #ad814874;border-radius:18px;padding:clamp(20px,2.1vw,39px);color:inherit}dialog{color:#fff1cf;width:min(760px,95vw);max-height:92dvh;background:#211107}dialog::backdrop{background:#080401a3;backdrop-filter:blur(5px)}.map section{margin-top:15px}.map .row{margin-top:6px;display:grid;grid-template-columns:repeat(3,1fr)}.map button{font-size:15px;height:100%}.map h3{color:#ffdc94}.row{flex-wrap:wrap;justify-content:center}.game{display:grid;grid-template-columns:1fr minmax(380px,38%);align-items:center;min-height:calc(100svh - 90px);padding:0 4vw 2vh;gap:3vw;max-width:1920px;margin:auto}.stage{text-align:center;position:relative;min-width:0;display:grid;justify-items:center;align-content:center;gap:16px}.stand{display:flex;justify-content:center;align-items:end;gap:3%;width:100%;filter:drop-shadow(0 6px 6px #000b)}.vessel{flex:1;min-width:0;max-width:300px;position:relative}.vessel svg{width:100%;height:min(53vh,490px);overflow:visible}.plate,.tag{display:inline-block;background:#1a0d06ed;padding:8px 15px;border:1px solid #b68348;border-radius:8px;box-shadow:0 4px 11px #0008;font:clamp(18px,1.8vw,30px) book;color:#ffe2a0}.plate{font:clamp(25px,3vw,54px) book;padding:6px 24px}.note{font-size:15px;color:#f0d7b8}.sheet{display:grid;gap:clamp(10px,1.7vh,22px);animation:enter .35s ease-out}h2{font:clamp(29px,3vw,52px)/1.04 book;color:#ffdd98}h3{font:24px book}p{font-size:clamp(18px,1.45vw,27px);line-height:1.38}.answers{display:grid;gap:10px}.answers button{font-size:clamp(18px,1.45vw,26px)}.steps{gap:5px}.steps i{flex:1;background:#624730;height:5px;border-radius:5px}.steps .now{background:#ffe5a0}.steps .ok{background:#5ad1c2}.steps .bad{background:#e28662}.entry{display:flex;align-items:center;gap:10px;font-size:23px}input{width:100%;min-width:0;background:#100905;border:1px solid #c69b5a;padding:.4em;border-radius:9px;text-align:right;font-size:25px}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.keys button{padding:7px;font-size:20px}.actions{display:flex;gap:8px}.actions button:last-child{flex:1}.solution{padding:12px;background:#11090488;border-left:3px solid #efd082;display:grid;gap:8px}.solution b{color:#ffda88;font-size:21px}.small{font-size:14px;padding:9px}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1}.frac span:first-child{border-bottom:2px solid}.grid{width:100%;border-collapse:collapse;font-size:clamp(17px,2vw,34px);text-align:center;background:#190e06ee;font-variant-numeric:tabular-nums}th,td{border:1px solid #c09452;padding:14px 0;width:16.66%}th{color:#fbd88c}.grid .focus{background:#75441f}.digit{animation:enter .5s both}.zoom{position:absolute;inset:6% 0 auto;margin:auto;max-width:285px;border-radius:50%;border:7px double #f1c279;overflow:hidden;background:#1a1008;box-shadow:0 12px 35px black;z-index:1}.zoom svg{display:block;width:100%;height:auto}.wheel{animation:spin 30s linear infinite}.prize{animation:enter .55s;text-align:center}.prize h2{margin-bottom:14px}#hold{touch-action:none}.pouring{animation:glow 1s infinite alternate}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{to{filter:brightness(1.4)}}
+@media(max-height:760px){.sheet{gap:9px;padding:19px}.keys button{padding:5px}.hero{padding:1vh 0}.game{min-height:calc(100svh - 70px)}header{padding-block:8px}.vessel svg{height:46vh}.sheet p{font-size:18px}}
+@media(max-width:850px){.game{padding:0 2vw 3vh;gap:2vw;grid-template-columns:1fr minmax(330px,45%)}.rooms{grid-template-columns:1fr 1fr;gap:20px 12px}.room{min-height:16vh}.brand{font-size:10px;letter-spacing:1px}.brand b{font-size:18px}.tag{padding:5px}.hero{padding:1vh}.stage{gap:9px}}
+@media(max-width:680px){header{padding:9px 10px}.brand svg{display:none}.brand b{font-size:16px}.brand{font-size:9px}.game{display:flex;flex-direction:column;padding:0 12px 22px;gap:15px;justify-content:center}.stage,.sheet{width:100%}.stage{margin-top:5px}.vessel svg{height:29svh;min-height:185px}.sheet{gap:10px;padding:19px}.sheet p{font-size:17px}.answers button{padding:10px}.map button{font-size:13px;padding:9px 5px}.keys{grid-template-columns:repeat(4,1fr)}.keys button{padding:6px}.hero button{font-size:21px}.room small{font-size:11px}.row{gap:6px}.plate{font-size:25px}.caps{font-size:10px}.room b{font-size:18px}.zoom{max-width:210px}.hero:before{inset:-10% -7%}.intro{min-height:calc(100svh - 65px)}.orn:before,.orn:after{width:32px}.sheet h2{font-size:28px}.seal{width:32px;height:32px}}
+.pair{padding-top:min(14vh,130px)}.pair>.vessel:first-child svg{height:min(40vh,360px)}.pair>.vessel:last-child{position:absolute;top:calc(min(14vh,130px) - 25px);width:100%;height:0}.pair>.vessel:last-child svg{height:min(22vh,185px);transform-origin:50% 14%}
+@media(max-width:680px){.pair>.vessel:first-child svg{height:23svh}.pair>.vessel:last-child svg{height:16svh;min-height:0}.pair{padding-top:10vh}.pair>.vessel:last-child{top:calc(10vh - 18px)}.game:has(#hold) .vessel svg{height:22svh;min-height:150px}.game:has(#hold) .sheet{gap:7px;padding:14px}.game:has(#hold) .keys button{padding:4px}.game:has(#hold) #hold{padding:9px}.game:has(#hold) .small{padding:7px}.game:has(#hold) .stage{gap:5px}}
+
+#hold,#drain{touch-action:none;-webkit-touch-callout:none;user-select:none;padding:.6em .8em}
+#lens{width:min(51%,38vh,388px);align-self:center;flex:none}
+#lens svg{width:100%;display:block;border-radius:50%;border:7px double #e6b458;box-shadow:0 6px 25px #000b,0 0 0 3px #502711;background:#21150f;overflow:hidden}
+#lens .tag{font:bold clamp(13px,1.3vw,20px) Arial;margin-top:12px;padding:7px}
+.stand:has(#lens){align-items:center}
+.sheet:has(#hold){gap:clamp(7px,1.25vh,14px)}
+@media(max-width:680px){#lens{width:min(51%,20svh)}#lens .tag{margin-top:5px;font-size:12px;padding:4px}#lens svg{border-width:4px}#hold,#drain{font-size:15px}.sheet:has(#hold) .note{font-size:13px}.sheet:has(#hold){gap:5px}.game:has(#hold){gap:8px}.game:has(#hold) .vessel svg{min-height:130px;height:20svh}}
+:root{--noyer:url(/assets/laboratoire-leonard-cm2/noyer.webp);--cuivre:url(/assets/laboratoire-leonard-cm2/cuivre.webp)}
+.sheet,dialog,.plate,.tag,#lens .tag,.grid{
+ background:linear-gradient(115deg,#10050160,#1505009c 60%,#17080058),var(--noyer) center/cover;
+ color:#fff6e2;text-shadow:0 2px 3px #100502,0 0 6px #150603;
+ border-color:#efb877;box-shadow:0 12px 30px #080301bb,inset 0 0 0 2px #3d1909,inset 0 0 0 3px #d3914a,inset 0 0 12px 5px #1c0804
+}
+.sheet,dialog{outline:2px solid #411e0e;outline-offset:1px;box-shadow:0 16px 42px #080301cc,inset 0 0 0 3px #431e0c,inset 0 0 0 5px #b4753c,inset 0 0 0 6px #ffd490,inset 0 0 0 8px #311103,inset 0 0 28px 7px #160700}
+.sheet h2,dialog h2{color:#ffe0a2}.sheet .note{color:#fff3dc}.solution{background:#160800c4}.steps i{box-shadow:0 1px 2px #160500}
+button:not(.room),.seal{
+ --tone:linear-gradient(#ffdaa25e,#ffb77852 48%,#ed914345 85%,#823a126b);
+ color:#210b03;text-shadow:0 1px 1px #fff0c990; border-color:#f8bc85;
+ background:var(--tone),var(--cuivre) center/136% 100%;
+ box-shadow:0 3px 0 #50200e,0 5px 8px #100300ad,inset 0 0 0 1px #693011,inset 0 2px 1px #fff2ca,inset 0 -3px 3px #642008b3,inset 0 0 0 3px #ffcf9852;
+ transition:filter .14s,transform .12s}
+button.gold:not(.room){--tone:linear-gradient(#fff0bdad,#ffcb8073,#ffbe6e73,#af4e1b5c);border-color:#ffe9ac}
+.keys button:nth-child(3n+1){background-position:10% 50%}.keys button:nth-child(3n){background-position:90% 50%}
+button:not(.room):hover{filter:brightness(1.13)}button.sel:not(.room),button:not(.room):active{color:#fff6d8;text-shadow:0 1px 2px #210800;--tone:linear-gradient(#321004bf,#672400be);box-shadow:inset 0 3px 8px #210700,inset 0 0 0 2px #d28145,0 0 4px #ffc758;filter:none}
+button:not(.room):disabled{opacity:.68;filter:grayscale(.45)}.room{border-color:#ffbf81}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora400Regular.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Plume;src:url(/assets/laboratoire-leonard-cm2/lora700Bold.woff);font-weight:700;font-style:italic}
+body,button,.caps,.brand,.note,#lens .tag,.room small,.tag,.plate,.hero button{font-family:Plume,Georgia,serif;font-style:italic}
+h2,.sheet h2,.map h3,.room b,.brand b,h1 small{font-family:script,serif;font-weight:400;font-style:normal;letter-spacing:normal;line-height:1.18}
+.sheet h2,dialog h2{font-size:clamp(39px,3.8vw,68px);text-shadow:0 2px 4px #160600}
+.map h3{font-size:32px}.room b{font-size:clamp(24px,2.4vw,40px);line-height:1.14}.room small{font-size:13px}
+.brand b{font-size:30px;margin-top:3px}.caps,.brand{letter-spacing:.11em;font-size:12px}
+h1 small{font-size:.72em}.hero button{font-size:21px}.map button{font-size:16px}
+.sheet p{line-height:1.37}.solution p{font-size:1.06em}.sheet .note{font-size:16px}
+button{line-height:1.26}.keys button,.entry,.entry input,.grid,.frac,.seal{font-family:book,Georgia,serif;font-style:normal;font-variant-numeric:lining-nums tabular-nums}
+.keys button{font-size:24px;line-height:1.04}.entry input{font-size:28px;padding:.29em}.entry b{font-size:25px}.frac{font-size:1.12em}
+@media(max-height:820px){.sheet h2{font-size:40px}.sheet:has(#hold){padding-block:16px;gap:8px}.sheet:has(#hold) .keys button{padding-block:5px}.sheet p{font-size:18px}}
+@media(max-width:850px){.room b{font-size:24px}.brand b{font-size:22px}.brand,.caps{font-size:10px}.map button{font-size:14px}.sheet h2,dialog h2{font-size:36px}}
+@media(max-width:680px){.brand b{font-size:20px}.brand{font-size:9px;letter-spacing:.06em}.sheet p{font-size:17px}.sheet:has(#hold){gap:5px;padding-block:14px}.sheet:has(#hold) .keys button{padding-block:4px}.keys button{font-size:22px}.hero button{font-size:18px}.room small{font-size:11px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:27px}.sheet .note{font-size:14px}.sheet:has(#hold) .small{font-size:13px}.sheet:has(#hold) #hold,.sheet:has(#hold) #drain{padding:7px}.room b{font-size:23px}.room{padding-top:21px}.tag{font-size:16px}.sheet .plate{font-size:21px}}
+@font-face{font-family:Chiffres;src:url(/assets/laboratoire-leonard-cm2/chiffres.woff);font-weight:700}
+.keys button,.entry,.entry input,.grid,.frac{font-family:Chiffres,Georgia,serif;font-weight:700}
+.keys button{font-size:21px}.entry input{font-size:24px}.frac{font-size:.98em}
+@media(max-width:680px){.keys button{font-size:19px}.game:has(#opt0) .vessel svg,.game:has(#entry):not(:has(#hold)) .vessel svg{height:21svh;min-height:145px}.game:has(#opt0) .sheet{gap:7px}.game:has(#opt0) .answers button{padding:8px}.game:has(#opt0){gap:7px}.sheet:has(#opt0) p{font-size:16px}}
+.map .row{grid-template-columns:repeat(2,1fr)}.map button{font-size:15px;padding:8px}dialog{width:min(920px,96vw)}.map{display:grid;grid-template-columns:1fr 1fr;gap:12px}.map section:only-child{grid-column:1/-1}
+.stage{gap:10px;width:100%}.stage .row{gap:6px}.stage button{padding:9px 13px;font-size:15px}
+#panel{position:relative;width:100%;border:6px double #c48549;border-radius:12px;box-shadow:0 12px 25px #100500a6;background:#361507 var(--noyer) center/cover;padding:9px}
+#board{display:block;width:100%;max-height:62vh;border-radius:4px;background:radial-gradient(ellipse at center,#fff2ce,#edd199 76%,#c99757);touch-action:none;user-select:none;overflow:hidden}
+#board text,.plans text{font:bold 23px Georgia,serif;fill:#3e1a09;font-style:normal;text-shadow:0 1px #fff7cf;pointer-events:none}
+#board .label{font:700 22px Arial;stroke:#ffecc4;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+#board .fine{font:italic 20px Georgia}.tool{cursor:grab}.tool:active{cursor:grabbing}.tile{cursor:pointer}
+#board .warm{fill:#fff4cd;text-shadow:none}.caption{font-size:16px;background:#1f0d05df;border:1px solid #c18b53;color:#fff4dd;border-radius:9px;padding:7px 12px;max-width:100%}
+.sheet{gap:12px}.sheet p{font-size:clamp(17px,1.35vw,23px)}.sheet h2{line-height:1.04}.sheet .solution p{font-size:17px}
+input{color:#fff3cb}.game{grid-template-columns:minmax(0,1.56fr) minmax(355px,1fr);gap:2.5vw;padding-inline:3vw}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes place{from{opacity:0;transform:translateY(-13px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.trace{stroke-dasharray:1;animation:draw 2.4s linear both}.pop{animation:place .38s both}
+#board .answer{font:bold 24px Georgia;fill:#7f270d}
+.castle{width:100%;max-width:540px;display:block;margin:auto;filter:drop-shadow(0 3px 4px #150601)}
+.prize{max-width:690px;margin:2vh auto;text-align:center}.prize h2{font-size:42px}
+#tour{position:fixed;inset:0;z-index:5;overflow:hidden;background:#150902;display:grid;align-content:end;text-align:center;padding:5vh 3vw}
+#tour img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;animation:travel 6s ease-out both}
+@keyframes travel{from{opacity:0;transform:scale(1.02)}20%{opacity:1}to{transform:scale(1.14)}}
+#tour article{position:relative;padding:1em;background:radial-gradient(ellipse,#180901eb,transparent 71%);text-shadow:0 3px 5px #000}#tour h2{font-size:clamp(38px,5vw,86px);color:#ffebbe}
+#tour canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-height:760px){.sheet{gap:8px;padding:17px}.sheet h2{font-size:35px}.keys button{font-size:19px;padding:5px}.stage button{font-size:14px;padding:7px 10px}.caption{font-size:14px}#board{max-height:56vh}}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr)}.stage button{font-size:13px;padding:8px}.caption{font-size:14px}}
+@media(max-width:730px){.game{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 10px 20px}.stage{gap:6px;margin:0}.sheet{gap:8px;width:100%;padding:16px}.sheet h2{font-size:32px}.sheet p{font-size:16px}.keys{grid-template-columns:repeat(4,1fr)}.keys button{padding:5px}.caption{font-size:13px;padding:5px}.stage button{padding:6px 9px}.map{display:block}#panel{padding:3px;border-width:4px}#board{max-height:none}.sheet .solution p{font-size:16px}header{padding:9px}.brand b{font-size:17px}.stage .row{gap:5px}}
+.pop{transform-box:fill-box;transform-origin:center;animation:dropTile .5s both}
+@keyframes dropTile{0%{opacity:0;transform:translate(-3px,-28px) rotate(-8deg) scale(1.05);filter:brightness(1.7)}56%{opacity:1;transform:translate(0,0);filter:brightness(1.25)}73%{transform:translate(0,-3px)}100%{transform:none;filter:none}}
+#board .tool{touch-action:none}
+@media(max-width:500px){.game:has(#entry) .sheet{gap:6px;padding:14px}.stage .row{gap:4px}.stage button{padding:7px}.sheet p{line-height:1.3}}
+.pdf{color:#ffdc94;font:bold 14px Georgia;padding:7px;border:1px solid #f6b87b;border-radius:8px;background:#1a0b05dd;text-decoration:none}
+ @media(max-width:680px){header button{width:36px;height:36px}header .row{flex-wrap:nowrap}.brand{min-width:0;max-width:49%}.brand b{font-size:17px}.pdf{font-size:12px;padding:4px}.map button{hyphens:auto}.sheet .row button{font-size:14px}}
+ html:lang(zh) body,html:lang(zh) button{font-style:normal}html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h1 *,html:lang(zh) .room b,html:lang(zh) .brand b{font-family:STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-style:normal}html:lang(zh) h1{line-height:1.42}html:lang(zh) h1 small{font-size:.55em}html:lang(zh) .room b{font-size:clamp(18px,1.8vw,30px)}html:lang(zh) .sheet h2{font-size:clamp(26px,2.6vw,42px)}
+ html:lang(zh) #board text{font-family:Arial, sans-serif} @media(max-width:680px){header .brand b{font-size:15px}} </style>
+<body><div id="back"></div><canvas id="dust"></canvas><header><a class="brand" href="/" style="text-decoration:none" id="brand"></a><div class="row"><a class="pdf" href="/assets/palais-leonard-cm2/fr.pdf" title="Exercices et corrigé" target="_blank" rel="noopener">PDF</a><button id="menu" title="Les seize missions" aria-label="Les seize missions" onclick="map()"></button><button id="vol" title="Son" aria-label="Son" onclick="mute()"></button><button id="full" title="Plein écran" aria-label="Plein écran" onclick="screenMode()"></button></div></header><main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),pics=['/assets/palais-leonard-cm2/0.webp','/assets/palais-leonard-cm2/1.webp','/assets/palais-leonard-cm2/2.webp','/assets/palais-leonard-cm2/3.webp','/assets/palais-leonard-cm2/4.webp'],sounds=['/assets/laboratoire-leonard-cm2/0.mp3','/assets/laboratoire-leonard-cm2/1.mp3','/assets/laboratoire-leonard-cm2/2.mp3','/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s))
+const rooms=['Cabinet de l’architecte','Manufacture des mosaïques','Galerie des bâtisseurs','Jardins du palais'],roman=['I','II','III','IV'],titles=['Le fil d’or','La règle de Léonard','Le plan mystérieux','Les remparts','Les surfaces mystérieuses','Les pièces du maître','Les carreaux précieux','La mosaïque inachevée','Les trois dalles','Les cent carreaux','Le grand dallage','Les conversions du maître','Le jardin carré','Le bassin royal','Le jardin en L','L’inauguration du palais']
+const icon=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+$('menu').innerHTML=icon('M4 5H20M4 12H20M4 19H20');$('full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+const compass='<svg viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="31"/><path d="M40 1V79M1 40H79M14 14L66 66M14 66L66 14"/><path fill="#f3c778" d="M40 6L46 34L74 40L46 46L40 74L34 46L6 40L34 34Z"/><circle cx="40" cy="40" r="6" fill="#331b0a"/></svg>'
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,zoomed=false,serial=0,order=[],flow,amt=0,rate=10,burst=0
+try{done=JSON.parse(localStorage.palaisCM2v1||'{}')}catch{}
+function fx(i,loop=false){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.42,.5,.38,.55][i];a.loop=loop;a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('vol').innerHTML=icon('M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15'));$('vol').title=sound?'Couper le son':'Activer le son';if(change&&sound)fx(1)}
+mute(false)
+function screenMode(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function bg(i){$('back').style.backgroundImage='url('+pics[i]+')'}
+function brand(i){$('brand').innerHTML=compass+'<div>'+(i<0?'Mathématiques · CM2<b>Aires et périmètres</b>':'Salle '+roman[i]+' · CM2<b>'+rooms[i]+'</b>')+'</div>'}
+function home(){stop();m=-1;serial++;dlg.close();brand(-1);bg(4);root.innerHTML='<div class="intro"><div class="hero"><h1><small>Le palais</small><strong>extraordinaire</strong><em>de Léonard de Vinci</em></h1><button class="gold" onclick="start(0,true)">Entrer au palais &nbsp; →</button></div><div><div class="caps orn">Aires et périmètres · 16 missions</div><div class="rooms">'+rooms.map((r,i)=>'<button class="room" id="room'+i+'" onclick="map('+i+')"><span class="seal">'+roman[i]+'</span><b>'+r+'</b><small>Missions '+(4*i+1)+' à '+(4*i+4)+'</small></button>').join('')+'</div></div></div>';pics.slice(0,4).forEach((s,i)=>$('room'+i).style.backgroundImage='linear-gradient(transparent 25%,#110702f7 98%),url('+s+')');scrollTo(0,0)}
+function modal(title,html){stop();dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" aria-label="Fermer" onclick="dlg.close()">×</button></div>'+html;if(!dlg.open)dlg.showModal()}
+function map(j){fx(2);modal('Carnet des missions','<div class="map">'+rooms.map((r,i)=>j!=null&&j!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+titles.slice(4*i,4*i+4).map((t,k)=>{let a=4*i+k;return '<button onclick="start('+a+',true)" class="'+(a===m?'sel':'')+'">'+(a+1)+'. '+t+(done[a]!=null?'<br>✦ '+done[a]+'/5':'')+'</button>'}).join('')+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Accueil</button>'+(j!=null?'<button onclick="map()">Toutes les missions</button>':'')+btn('Visite du palais','tour(0)')+(m>=0?'<button class="gold" onclick="dlg.close()">Reprendre</button>':'')+'</div>')}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:5}),btn=(s,fn,cl='small')=>'<button class="'+cl+'" onclick="'+fn+'">'+s+'</button>'
+const txt=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" text-anchor="middle">'+s+'</text>',poly=(p,f='url(#ocean)',stroke='#522e17',sw=3,attrs='')=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attrs+'/>',rect=(x,y,w,h,f,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+extra+'/>',line=(x,y,X,Y,c='#703f1e',w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const R=(w,h)=>[[0,0],[w,0],[w,h],[0,h]],L=(w,h,a,b)=>[[0,0],[w-a,0],[w-a,b],[w,b],[w,h],[0,h]],len=(p,i)=>{let [x,y]=p[i],[u,v]=p[(i+1)%p.length];return Math.round(Math.hypot(u-x,v-y)*100)/100}
+const defs='<defs>'+['ocean','sun','brass','grass','water','wood'].map((id,i)=>'<linearGradient id="'+id+'" x2=".32" y2="1">'+[['#92d8d1','#287388','#12415b'],['#ffed98','#de8b31','#a84716'],['#fffbab','#efb749','#975015'],['#aec960','#648931','#39521c'],['#a3ebee','#38a8ac','#14738c'],['#ffeeae','#cf8c42','#71401e']][i].map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<pattern id="marble" patternUnits="userSpaceOnUse" width="72" height="72"><path d="M0 12L25 20 57 9 72 12M20 0L42 34 32 45 20 72" fill="none" stroke="#fff" opacity=".19" stroke-width="2"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".35"/></filter></defs>'
+let tool,drag,mark,view,compare,split,stageTimer,run=0
+function stop(){drag=null}
+function start(i,full=false){if(full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});dlg.close();m=i;n=0;answers=[];fx(2);bg(i>>2);brand(i>>2);ask()}
+function build(){
+let s,a,why,help,u='',p,opts,hide=-1,t,w,h,b,c,d,v,tag='',unit='cm'
+switch(m){
+case 0:case 1:case 2:case 3:{
+ p=[
+ [R(5,3),R(4,4),[[0,0],[4,0],[4,3]],R(7,4),L(6,5,3,2)],
+ [R(4,2),R(6,3),[[0,0],[3,0],[0,4]],R(7,5),L(7,5,3,2)],
+ [R(7,3),[[0,0],[4,0],[4,3]],R(8,5),L(6,5,2,2),L(8,6,3,3)],
+ [L(7,5,3,3),[[0,0],[6,0],[6,3],[3,7],[0,3]],L(9,6,4,3),[[0,0],[8,0],[8,5],[6,5],[6,2],[3,2],[3,5],[0,5]],[[0,0],[8,0],[8,3],[4,6],[0,6]]]
+ ][m][n];let sides=p.map((_,i)=>len(p,i)),per=sides.reduce((a,b)=>a+b,0)
+ u=unit=m===3?'m':'cm';a=per
+ s=['Quelle longueur de fil d’or faut-il pour faire exactement le tour de cette figure ?','Mesure les côtés avec la règle graduée. Quel est le périmètre de cette figure ?','','Quelle longueur de mur faut-il construire tout autour de ces remparts ?'][m]
+ why=sides.join(' + ')+' = '+a+' '+u+'.'
+ help=m===1?'Place le zéro sur un sommet. Tourne la règle pour suivre le côté, puis lis la graduation au sommet suivant. « Côté suivant » aligne la règle pour toi. Additionne les longueurs.':'Pars du point doré. Suis tout le contour une seule fois, sans oublier les creux, puis additionne les longueurs.'
+ if(m===2){hide=[0,1,2,3,5][n];a=sides[hide];s='Le périmètre du plan est de '+per+' cm. Combien mesure le côté marqué « ? » ?';why='Les côtés connus mesurent ensemble '+(per-a)+' cm. '+per+' − '+(per-a)+' = '+a+' cm.';help='Additionne les longueurs connues, puis retire cette somme du périmètre.'}
+ tag=m===1?(n===2?'« Côté oblique » place le zéro en bas à gauche. Lis la graduation au sommet en haut à droite.':'Déplace la règle par le centre et tourne-la par le pivot doré.'):'Le point doré indique le départ.';break}
+case 4:{
+ let [i,j,k,l]=[[4,3,5,3],[5,2,3,3],[4,3,6,2],[5,3,4,4],[6,2,3,4]][n];w=i;h=j;b=k;c=l;opts=['La figure A','La figure B','Les deux ont la même aire'];a=opts[i*j===k*l?2:i*j>k*l?0:1]
+ s='Quelle figure a la plus grande aire ? Si elles sont équivalentes, choisis la troisième réponse.';help='Déplace B sur A ou affiche le quadrillage. Compte les carreaux couverts par chaque figure.';why='A couvre '+i*j+' carreaux et B en couvre '+k*l+'. '+a+'.';tag='Fais glisser la figure bleue sur la figure dorée.';break}
+case 5:
+ w=[4,5,6,5,7][n];h=[3,3,3,4,4][n];b=[1,2,1,2,3][n];a=w*h;u='cm²';s='Découpe la bande qui dépasse et déplace-la dans le creux. Quelle est l’aire de la figure ?';help='La découpe conserve l’aire. Après déplacement, compte les colonnes et les lignes du rectangle.';why='Aucune pièce n’est perdue. Le rectangle couvre '+w+' × '+h+' = '+a+' cm².';tag='Chaque carreau vaut 1 cm².';break
+case 6:case 7:
+ [w,h,b,c]=[[4,3,0,0],[5,4,2,2],[6,3,2,1],[6,5,3,3],[7,4,2,3]][n]
+ if(m===6){p=b?L(w,h,b,c):R(w,h);a=w*h-b*c;s='Recouvre la mosaïque de carreaux de 1 cm². Quelle est son aire ?';why=(w*h)+' carreaux dans le rectangle'+(b?' − '+(b*c)+' dans le coin vide':'')+' = '+a+' cm².';help='Touche les cases à remplir ou pose une rangée à la fois. Ne compte que les cases de la figure.'}
+ else{b=[2,2,2,4,4][n];p=[[0,b],[b,0],[w,0],[w,h],[0,h]];a=w*h-b*b/2;s='Quelle est l’aire de cette mosaïque, en comptant aussi les demi-carreaux ?';help='Le long de la diagonale, deux triangles forment ensemble un carré de 1 cm².';why=(a-b/2)+' carreaux entiers et '+b+' demi-carreaux, soit '+(a-b/2)+' + '+b/2+' = '+a+' cm².'}
+ u='cm²';tag='1 carreau = 1 cm² · Touche les pièces pour les poser.';break
+case 8:
+
+ opts=['cm²','dm²','m²'];a=opts[[0,1,2,0,2][n]];s='Complète avec la bonne unité.<br>'+['Un timbre de 2 cm sur 3 cm a une aire de 6 …','Une dalle carrée de 10 cm de côté a une aire de 1 …','Le sol d’une salle de 8 m sur 5 m a une aire de 40 …','Une page de 15 cm sur 20 cm a une aire de 300 …','Une cour de 12 m sur 8 m a une aire de 96 …'][n];help='Imagine un carré de 1 cm, de 1 dm ou de 1 m de côté. Lequel convient le mieux ?';why=['Un timbre de 2 cm sur 3 cm couvre 6 cm².','10 cm = 1 dm. Cette dalle a une aire de 1 dm².','8 × 5 = 40 m².','15 × 20 = 300 cm². On peut aussi écrire 3 dm².','12 × 8 = 96 m².'][n];tag='Trois carrés de référence · dessins à des échelles différentes.';break
+case 9:case 10:{
+ let big=m===9?'dm²':'m²',small=m===9?'cm²':'dm²';b=[10,1,5,10,10][n];c=[1,10,10,10,10][n];v=[1,1,1,2,4][n]
+ u=small;a=b*c*v;s=['Observe une rangée de dix petits carrés. Quelle aire couvre-t-elle ?','Quelle aire couvre une colonne entière ?','Quelle aire couvrent les cinq premières rangées ?','Deux dalles de 1 '+big+' sont placées côte à côte. Quelle est leur aire totale ?','Quelle est l’aire totale de quatre dalles de 1 '+big+' ?'][n]
+ why=(v>1?v+' × 100':b+' × '+c)+' = '+a+' '+u+'. Une dalle de 1 '+big+' contient 100 '+u+'.';help='Chaque dalle a dix rangées de dix petits carrés. Un petit carré vaut 1 '+small+'.';tag='Une dalle = 1 '+big+' · Un petit carré = 1 '+small;break}
+case 11:{
+ let units=['m²','dm²','cm²'];[w,b,c]=[[3,0,1],[700,2,1],[12,1,2],[2,0,2],[350,1,0]][n];u=units[c];a=w*100**(c-b);s='Convertis '+fmt(w)+' '+units[b]+' en '+u+'.';why=fmt(w)+(b<c?' × ':' ÷ ')+fmt(100**Math.abs(b-c))+' = '+fmt(a)+' '+u+'.';help='À chaque changement vers une unité plus petite, multiplie par 100. Vers une unité plus grande, divise par 100.';tag='1 m² = 100 dm² = 10 000 cm²';break}
+case 12:case 13:case 14:case 15:
+ if(m===12){w=h=[3,6,8,12,15][n];s='Ce parterre est carré. Quelle surface faut-il planter ?';help='Le carré a quatre côtés égaux. Multiplie la longueur d’un côté par elle-même.'}
+ if(m===13){[w,h]=[[6,4],[9,5],[12,6],[15,8],[24,12]][n];s='Le bassin est rectangulaire. Quelle est la surface de l’eau ?';help='Multiplie la longueur du bassin par sa largeur.'}
+ if(m===14){[w,h,b,c]=[[6,4,2,2],[8,6,3,2],[9,7,4,3],[12,8,5,4],[15,10,6,5]][n];s='Le jardin a la forme d’un L. Quelle est la surface à engazonner ?';help='Trace le rectangle complet, puis soustrais l’aire du coin manquant.'}
+ if(m===15){[w,h]=[[12,8],[12,8],[10,6],[6,6],[6,6]][n];s=['On clôture tout le jardin de 12 m sur 8 m. Quelle longueur de clôture faut-il ?','On recouvre le même jardin de gazon. Quelle surface faut-il commander ?','La clôture entoure ce jardin, sauf une entrée de 2 m. Quelle longueur faut-il acheter ?','Le piège de Léonard ! Réorganise les 36 dalles de 1 m² en rectangle de 9 m sur 4 m. Quel sera son périmètre ?','Le périmètre doit rester égal à 24 m. Parmi les rectangles proposés, trouve celui de plus grande aire. Quelle est cette aire ?'][n];help=['Additionne les quatre côtés.','Compte les rangées de carrés de 1 m².','Calcule le tour complet puis enlève la largeur du passage.','Change la forme du jardin avec les boutons. Additionne les quatre longueurs du rectangle demandé.','Essaie chaque forme et multiplie ses deux dimensions. Compare les produits.'][n]}
+ p=m===14?L(w,h,b,c):R(w,h);unit='m';u='m²';a=w*h-(m===14?b*c:0);why=m===14?w+' × '+h+' − '+b+' × '+c+' = '+a+' m².':w+' × '+h+' = '+a+' m².'
+ if(m===15){a=[40,96,30,26,36][n];u=n===1||n===4?'m²':'m';why=['2 × (12 + 8) = 40 m de clôture.','12 × 8 = 96 m² de gazon.','2 × (10 + 6) − 2 = 30 m.','9 × 4 = 36 m², mais 2 × (9 + 4) = 26 m au lieu de 24 m.','11 × 1 = 11, 9 × 3 = 27, 8 × 4 = 32 et 6 × 6 = 36. Le carré offre ici la plus grande aire.'][n]}
+ tag=m===15&&n>=3?(n===3?'Aire fixée à 36 m²':'Périmètre fixé à 24 m'):'Un carreau du quadrillage représente 1 m².';break
+}
+return {s,a,u,why,help,p,opts,w,h,b,c,v,unit,hide,tag}
+}
+let grid,thread,off,scale,points,edge,ru,filled,cut,moved,zoom,pan,forms,show,tiles,animId
+function ask(){
+ stop();serial++;locked=false;q=build();grid=[5,6,7,12,14,15].includes(m);thread=false;off=[0,0];edge=-1;ru=null;filled=new Set();cut=false;moved=false;zoom=1;pan=[0,0];show=false
+ forms=m===15&&n>=3?(n===3?[[6,6],[9,4],[12,3],[18,2]]:[[11,1],[9,3],[8,4],[6,6]]):null
+ if(forms)reshape(0,false)
+ let input=q.opts?'<div class="answers">'+q.opts.map((o,i)=>btn(o,'check('+i+')','')).join('')+'</div>':'<div class="entry"><input aria-label="Réponse en '+q.u+'" id="entry" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="?" onkeydown="if(event.key===\'Enter\')check()"><b>'+q.u+'</b></div><div class="keys">'+[1,2,3,4,5,6,7,8,9,',',0,'⌫'].map(k=>btn(k,'key(this.textContent)','')).join('')+'</div>'
+ root.innerHTML='<div class="game"><section class="stage"><div id="panel"><svg id="board" viewBox="0 0 720 480" aria-label="Plan de travail interactif"></svg></div><div class="row" id="tools"></div><div id="cap" class="caption"></div></section><section class="sheet"><div class="line caps"><span>Mission '+(m+1)+' / 16</span><span>Défi '+(n+1)+' / 5</span></div><div class="steps">'+seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')+'</div><h2>'+titles[m]+'</h2><p>'+q.s+'</p><div id="ctrl" style="display:contents">'+input+'<div class="actions">'+btn('Indice','hint()','')+(q.opts?'':btn('Valider','check()','gold'))+'</div></div></section></div>'
+ bind();render();scrollTo(0,0)
+}
+function reshape(i,paint=true){let [w,h]=forms[i];q.w=w;q.h=h;q.p=R(w,h);if(paint){grid=true;render();fx(2)}}
+function key(k){let e=$('entry');if(e)e.value=k==='⌫'?e.value.slice(0,-1):(e.value+k).slice(0,10)}
+function hint(){modal('Indice de Léonard','<br><p>'+q.help+'</p><br>'+btn('À moi de jouer','dlg.close()','gold'))}
+function check(i){
+ if(locked)return
+ let raw=q.opts?q.opts[i]:$('entry').value.trim().replace(/\s/g,'').replace(',','.')
+ if(!q.opts&&!/^\d+([.]\d+)?$/.test(raw))return modal('Ta réponse','<br>Entre un nombre avant de valider.<br><br>'+btn('Compris','dlg.close()'))
+ let ok=q.opts?raw===q.a:Number(raw)===q.a;answers.push(ok);locked=true;fx(ok?1:3);if(ok)burst=performance.now()+1450
+ $('ctrl').innerHTML='<div class="solution" role="status"><b>'+(ok?'✦ Bravo, c’est exact !':'Observe la correction')+'</b><div class="note">Ta réponse · '+(q.opts?raw:fmt(+raw)+' '+q.u)+'</div><p>'+q.why+'</p></div>'+btn('↻ Revoir la solution','explain()')+'<button id="next" class="gold" onclick="next()">'+(n===4?'Voir le bilan':'Défi suivant')+' →</button>'
+ explain()
+}
+function explain(){
+ zoom=1;pan=[0,0];drag=null;thread=m<4||m===15&&[0,2,3].includes(n);ru=null;show=true;grid=m>=4&&(!thread||m===15);cut=moved=true;off=[0,0]
+ if(forms)reshape(n===3?1:3,false)
+ render()
+ if([6,7,9,10,12,13,14,15].includes(m)&&!thread){
+ const id=serial
+ for(let i=0;i<7;i++)setTimeout(()=>{if(id===serial&&locked)tap()},180+i*158)
+ }
+ if(m===5)$('piece').animate([{transform:'translate(0,0)'},{transform:piecePos()}],{duration:1300,easing:'ease-in-out',fill:'forwards'})
+ if(m===4)$('other').animate([{transform:'translate(0,0)'},{transform:'translate(-320px,0)'}],{duration:1400,fill:'forwards'})
+}
+function next(){
+ if(!locked||!$('next'))return
+ if(++n<5)return ask()
+ let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0);try{localStorage.palaisCM2v1=JSON.stringify(done)}catch{}
+ let total=Object.keys(done).length;burst=performance.now()+1600;fx(2)
+ root.innerHTML='<div class="sheet prize"><div class="caps">Mission '+(m+1)+' terminée · '+score+' / 5</div><h2>'+titles[m]+'</h2>'+palace(total)+'<p>'+total+' / 16 parties du palais restaurées</p><div class="note">Meilleurs scores cumulés · '+Object.values(done).reduce((x,y)=>x+y,0)+' / 80</div><div class="row">'+btn('Missions','map()')+btn('Rejouer','start(m)')+(m<15?btn((m%4===3?'Salle suivante':'Mission suivante')+' →','start(m+1)','gold'):'')+(total===16?btn('Visiter le palais','tour(0)','gold'):m===15?btn('Poursuivre les travaux','map()','gold'):'')+'</div></div>';scrollTo(0,0)
+}
+function palace(count){
+ let s=''
+ for(let i=0;i<16;i++){
+ let j=i%5,x=27+j*134,y=220-65*Math.floor(i/5),roof=i===15
+ let el=roof?'<path d="M17 86L360 8 703 86Z" fill="#c2743d" stroke="#ffe0a2" stroke-width="5"/><circle cx="360" cy="52" r="20" fill="#f3c271"/>':rect(x,y,131,64,'url(#wood)')+seq(3,k=>'<path d="M'+(x+10+41*k)+' '+(y+59)+'v-30a14 14 0 0 1 28 0v30Z" fill="#35190f" stroke="#ffe8b7" stroke-width="3"/>'+rect(x+19+41*k,y+30,10,26,'#ffb944'))
+ s+='<g opacity="'+(i<count?1:.13)+'" style="'+(i===count-1?'animation:reveal 1.4s both':'')+'">'+el+'</g>'
+ }
+ return '<svg class="castle" viewBox="0 0 720 300">'+defs+s+'</svg>'
+}
+function tools(){
+ let t='',cap=q.tag
+ if(m===0||m===3)t+=btn('Fil d’or','traceGold()')
+ if(m===1)t+=btn('Côté suivant','alignRule()')+(n===2?btn('Côté oblique','alignRule(1)','gold small'):'')+btn('↶ Tourner','rotate(-15)')+btn('↷ Tourner','rotate(15)')+btn('Replacer','edge=-1;ru=null;render()')
+ if(m===4)t+=btn('Superposer','overlay()')+btn('Séparer','off=[0,0];render()')
+ if(m===5)t+=btn(!cut?'Découper':moved?'Recommencer':'Placer la pièce','movePiece()')
+ if(m===6||m===7)t+=btn('Poser une rangée','rowTiles()')+btn('Tout retirer','filled.clear();render()')
+ if(m===9||m===10)t+=btn(show?'Réunir':'Subdiviser','show=!show;render()')
+ if(m===11)t+=btn('Sens de conversion','show=!show;render()')
+ if(m===14)t+=btn(show?'Masquer le coin':'Compléter le rectangle','show=!show;render()')
+ if(forms)t+=forms.map(([w,h],i)=>btn(w+' × '+h,'reshape('+i+')',q.w===w?'small sel':'small')).join('')
+ if([0,2,3,4,12,13,14,15].includes(m))t+=btn(grid?'Masquer la grille':'Quadrillage','grid=!grid;render()')
+ t+=btn(zoom===1?'⊕ Loupe':'⊖ Vue entière','magnify()')
+ if(zoom!==1)cap='Fais glisser le fond pour explorer le plan agrandi.'
+ $('tools').innerHTML=locked?'':t;$('cap').textContent=locked?'✦ '+(q.opts?q.a:fmt(q.a)+' '+q.u):cap
+}
+function traceGold(){thread=true;render();fx(2)}
+function overlay(){off=[-320,0];render();$('other').animate([{transform:'translate(0,0)'},{transform:'translate(-320px,0)'}],{duration:800})}
+function piecePos(){return 'translate('+(-q.w*scale)+'px,'+((q.h-1)*scale)+'px)'}
+function movePiece(){if(!cut)cut=true;else if(!moved)moved=true;else cut=moved=false;off=[0,0];render();if(moved)$('piece').animate([{transform:'translate(0,0)'},{transform:piecePos()}],{duration:850});fx(2)}
+function rowTiles(){let next=tiles.find(t=>!filled.has(t.id));if(!next)return;for(let t of tiles)if(t.j===next.j)filled.add(t.id);tap();render()}
+function magnify(){zoom=zoom===1?1.7:1;pan=zoom===1?[0,0]:[148,99];render()}
+function box(){return pan.join(' ')+' '+720/zoom+' '+480/zoom}
+function tap(){if(!sound)return;try{let ac=window.ac||(window.ac=new AudioContext());if(ac.state==='suspended')ac.resume();for(let f of [940,2230,3510]){let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*(1+Math.random()*.06);o.connect(g);g.connect(ac.destination);g.gain.value=.042;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.084);o.start();o.stop(ac.currentTime+.1)}}catch{}}
+function mesh(x,y,w,h,z){return '<g opacity=".58" pointer-events="none">'+seq(w+1,i=>line(x+i*z,y,x+i*z,y+h*z,'#552b19',1.45))+seq(h+1,i=>line(x,y+i*z,x+w*z,y+i*z,'#552b19',1.45))+'</g>'}
+function tile(x,y,z,id,half=false,delay=-1,col='ocean'){
+ let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
+ return '<g '+(delay>=0?'class="pop" style="animation-delay:'+delay+'ms"':'')+'>'+poly(v,'url(#'+col+')','#462919',1.6)+poly(v,'url(#marble)','none')+line(x+2,y+z-2,x+z-2,y+z-2,'#0006',2)+line(x+z-2,y+2,half?x+2:x+2,half?y+z-2:y+2,'#fff9',2)+'</g>'
+}
+let turf=''
+function grassTexture(){
+ if(!turf){
+ let cv=document.createElement('canvas');cv.width=cv.height=384;let c=cv.getContext('2d')
+ for(let i=0;i<28000;i++){
+ let x=Math.random()*390,y=Math.random()*394;c.strokeStyle=['#354716','#9ba32d','#2d421d','#abb738','#4a771d','#dcdd61'][i%6];c.lineWidth=.5+Math.random()*1.5
+ c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-2,y-6,x+Math.random()*10-5,y-8);c.stroke()
+ }
+ turf=cv.toDataURL('image/webp',.86)
+ }
+ return '<pattern id="turf" width="172" height="172" patternUnits="userSpaceOnUse"><image width="172" height="172" href="'+turf+'"/></pattern>'
+}
+function buildPlan(){
+ let {p,unit,hide}=q,W=Math.max(...p.map(a=>a[0])),H=Math.max(...p.map(a=>a[1])),z=scale=Math.min(560/W,304/H,84),X=360-z*W/2,Y=240-z*H/2
+ points=p.map(([x,y])=>[X+z*x,Y+z*y])
+ let s='<clipPath id="scope">'+poly(points)+'</clipPath>'+poly(points,'url(#'+(m===13?'water':m>=12?'grass':'ocean')+')','#46210d',5,'filter="url(#shadow)"')+poly(points,'url(#marble)','none')
+ if(m>=12&&m!==13){
+ s+=grassTexture()+poly(points,'url(#turf)','#56360e',4,'opacity=".63"')+poly(points,'none','#efd49d',2)
+ }
+ if(m===13)s+='<g clip-path="url(#scope)">'+seq(12,i=>'<g opacity=".34"><path fill="none" stroke="#bfffff" stroke-width="2" d="M-120 '+(Y+i*H*z/12)+' q40 -9 80 0 t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0"><animateTransform attributeName="transform" type="translate" values="-60 0;48 6;-60 0" dur="'+(3+i%5)+'s" repeatCount="indefinite"/></path></g>')+'</g>'
+ if(m===14&&show)s+=rect(X+(W-q.b)*z,Y,q.b*z,q.c*z,'#ba4a3444','stroke="#a14220" stroke-width="3" stroke-dasharray="9 5"')+txt(X+(W-q.b/2)*z,Y+q.c*z/2,'− '+q.b*q.c,'label')
+ const lawn=m===12||m===14||m===15
+ if(grid&&!lawn)s+='<g clip-path="url(#scope)">'+mesh(X,Y,W,H,z)+'</g>'
+ if(locked&&m>=12&&!thread)s+='<g clip-path="url(#scope)">'+seq(W*H,i=>tile(X+i%W*z,Y+Math.floor(i/W)*z,z,i,false,i*1800/(W*H),m===13?'water':'grass'))+'</g>'
+ if(grid&&lawn){
+  const paths=seq(W+1,i=>'M'+(X+i*z)+' '+Y+'v'+H*z)+seq(H+1,i=>'M'+X+' '+(Y+i*z)+'h'+W*z)
+  s+='<path id="lawnGrid" clip-path="url(#scope)" d="'+paths+'" fill="none" stroke="#fff" stroke-width="2.4" pointer-events="none"/>'
+ }
+ if(thread){
+ let d='M'+points.map(v=>v.join(' ')).join('L')+'Z'
+ if(m===15&&n===2)d='M'+(360-z)+' '+(Y+H*z)+'L'+[points[3],points[0],points[1],points[2]].map(v=>v.join(' ')).join('L')+'L'+(360+z)+' '+(Y+H*z)
+ s+='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+['#814416','#ffca46','#fffbbe'].map((col,i)=>'<path d="'+d+'" pathLength="1" class="trace" stroke="'+col+'" stroke-width="'+[12,8,3][i]+'"/>').join('')+'<circle r="8" fill="#fff3a9"><animateMotion dur="2.4s" path="'+d+'" fill="freeze"/></circle></g>'
+ }
+ if(m===15&&n===2)s+=line(360-z,Y+H*z,360+z,Y+H*z,'#efcd85',15)+txt(360,Y+H*z+56,'Entrée · 2 m','label')
+ if(m<4)s+='<circle cx="'+X+'" cy="'+Y+'" r="9" stroke="#803e13" stroke-width="3" fill="url(#brass)"/>'
+ if(m!==1||locked)points.forEach(([x,y],i)=>{
+ if(m===12&&i!==0||[13,15].includes(m)&&i>1)return
+ let [u,v]=points[(i+1)%p.length],d=Math.hypot(u-x,v-y),dx=(v-y)/d,dy=(x-u)/d
+ s+=txt((x+u)/2+dx*38,(y+v)/2+dy*26+7,i===hide&&!locked?'?':len(p,i)+' '+unit,'label')
+ })
+ if(m===1&&!locked){if(!ru)ru={x:100,y:407,a:0};s+=ruler()}
+ return s
+}
+function ruler(){
+ let count=Math.max(n===2?5.5:6,...q.p.map((p,i)=>len(q.p,i))),w=count*scale
+ return '<g class="tool" id="ruler" transform="translate('+ru.x+' '+ru.y+') rotate('+ru.a+')">'+rect(-12,0,w+30,52,'#fff3b7ce','rx="6" stroke="#734019" stroke-width="2"')+seq(count*10+1,i=>line(i*scale/10,0,i*scale/10,i%10===0?22:i%5===0?16:9,'#31200a',i%10===0?2:1)+(i%10?'':txt(i*scale/10,43,i/10,'fine')))+'<circle id="pivot" cx="'+(n===2?w:w-22)+'" cy="32" r="14" fill="url(#brass)" stroke="#623009" stroke-width="2"/></g>'
+}
+function along(i,reverse=false){
+ let p=points[i],v=points[(i+1)%points.length]
+ if(reverse)[p,v]=[v,p]
+ return {x:p[0],y:p[1],a:Math.atan2(v[1]-p[1],v[0]-p[0])*180/Math.PI}
+}
+function alignRule(i=(edge+1)%points.length){
+ edge=i
+ ru=along(i,n===2&&i===1)
+ if(zoom!==1){zoom=1;pan=[0,0]}
+ render();tap()
+}
+function delta(a,b){return ((a-b+180)%360+360)%360-180}
+function snapRule(){
+ let nearest=26,match=null
+ for(let i=0;i<points.length;i++)for(let rev of [false,true]){
+  let s=along(i,rev),d=Math.hypot(s.x-ru.x,s.y-ru.y)
+  if(d<nearest&&Math.abs(delta(s.a,ru.a))<=8){match=s;nearest=d;edge=i}
+ }
+ if(match)ru=match
+ else for(let [x,y] of points)if(Math.hypot(x-ru.x,y-ru.y)<17){ru.x=x;ru.y=y;break}
+}
+function rotate(a){
+ let stops=Array.from({length:24},(_,i)=>i*15)
+ if(n===2)stops.push(along(1).a,along(1,true).a)
+ let dir=Math.sign(a),step=Math.min(...stops.map(v=>((v-ru.a)*dir%360+360)%360).filter(v=>v>0.001))
+ ru.a+=dir*step
+ render()
+}
+function mosaic(){
+ let {w,h,b,c}=q,s=''
+ if(m===4){
+ let z=44,draw=(x,W,H,col)=>rect(x,346-H*z,W*z,H*z,col,'stroke="#482811" stroke-width="3" opacity=".8"')+(grid?mesh(x,346-H*z,W,H,z):'')
+ return txt(187,68,'Figure A')+txt(507,68,'Figure B')+draw(66,w,h,'url(#sun)')+'<g id="other" class="tool" transform="translate('+off.join(' ')+')">'+draw(386,b,c,'url(#ocean)')+'</g>'+txt(360,420,'Même quadrillage pour les deux figures','fine')
+ }
+ let z=scale=Math.min(570/(w+(m===5?b:0)),320/h,84),X=360-z*(w+(m===5?b:0))/2,Y=240-z*h/2
+ if(m===5){
+ s=rect(X,Y,w*z,h*z,'none','stroke="#79522c" stroke-dasharray="7 6" stroke-width="3"')
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(j!==h-1||i>=b)s+=tile(X+i*z,Y+j*z,z,0)
+ let dest=moved?piecePos():'translate('+off[0]+'px,'+off[1]+'px)'
+ return s+'<g id="piece" class="tool" style="transform:'+dest+'">'+seq(b,i=>tile(X+(w+i)*z,Y,z,0,false,-1,cut?'sun':'ocean'))+'</g>'+(!cut?line(X+w*z,Y-10,X+w*z,Y+z+10,'#b7391d',4):'')+txt(360,443,moved?'Le rectangle est complet.':cut?'Glisse la pièce dorée dans le creux.':'Découpe le long du trait rouge.','fine')
+ }
+ tiles=[]
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+ if(m===6&&i>=w-b&&j<c||m===7&&i+j<b-1)continue
+ let x=X+i*z,y=Y+j*z,id=j*w+i,half=m===7&&i+j===b-1
+ tiles.push({id,j,half})
+ let v=half?[[x+z,y],[x+z,y+z],[x,y+z]]:[[x,y],[x+z,y],[x+z,y+z],[x,y+z]]
+ s+='<g data-id="'+id+'" class="tile">'+poly(v,'#f8eaca','#76552f',2)+(locked||filled.has(id)?tile(x,y,z,id,half,locked?tiles.length*52:id===mark?0:-1,half?'sun':(i+j)%3?'ocean':'water'):'')+'</g>'
+ }
+ mark=-1;return s+txt(360,449,m===7?'Deux demi-carreaux forment un carré.':'Un côté de carreau mesure 1 cm.','fine')
+}
+function measures(){
+ let {w,b,c,v}=q,s=''
+ if(m===8)return ['cm','dm','m'].map((u,i)=>{let x=54+220*i;return tile(x,155,170,i,false,i*160,['sun','ocean','grass'][i])+txt(x+85,130,'1 '+u)+txt(x+85,250,'1 '+u+'²','warm')+txt(x+85,374,['1 cm','10 cm','100 cm'][i],'label')}).join('')+txt(360,58,'La longueur du côté','fine')
+ if(m===11)return txt(360,80,fmt(w)+' '+['m²','dm²','cm²'][b]+' = '+(locked?fmt(q.a):'?')+' '+q.u,'answer')+['m²','dm²','cm²'].map((u,i)=>{let x=45+i*214;return rect(x,173,201,133,(i===b?'url(#ocean)':i===c?'url(#sun)':'#eed49f'),'rx="8" stroke="#67431f" stroke-width="2"')+txt(x+100,215,u,i===b?'warm':'')+txt(x+100,270,i===b||locked&&i>=Math.min(b,c)&&i<=Math.max(b,c)?fmt(w*100**(i-b)):i===c?'?':'—',i===b?'warm':'')}).join('')+(show?txt(360,380,'Vers la droite × 100   ·   Vers la gauche ÷ 100','fine'):'')
+ let z=v===1?34:v===2?27:18,side=z*10
+ for(let k=0;k<v;k++){
+ let x=v===1?190:360-side-9+k%2*(side+18),y=v===4?47+Math.floor(k/2)*195:240-side/2
+ s+=rect(x,y,side,side,'#edd3a1','stroke="#583314" stroke-width="3"')+mesh(x,y,10,10,z)
+ for(let j=0;j<c;j++)for(let i=0;i<b;i++){
+ if(show||n<3)s+=tile(x+i*z,y+j*z,z,0,false,show?Math.min(1900,(k*100+j*b+i)*1600/(v*b*c)):-1,'ocean')
+ }
+ if(!show&&n>=3)s+=rect(x,y,side,side,'url(#ocean)','stroke="#482110" stroke-width="4"')+txt(x+side/2,y+side/2,'1 '+(m===9?'dm²':'m²'),'warm')
+ }
+ return s+txt(360,462,n<3?'Mesure uniquement la partie bleue.':'Chaque dalle contient dix rangées de dix carrés.','fine')
+}
+function render(){
+ let svg=$('board');if(!svg)return
+ svg.setAttribute('viewBox',box())
+ svg.innerHTML=defs+rect(12,12,696,456,'none','stroke="#996633" stroke-width="1.6"')+rect(19,19,682,442,'none','stroke="#a36d38" opacity=".55"')+(m>=4&&m<=7?mosaic():q.p?buildPlan():measures());tools()
+}
+function bind(){
+ const svg=$('board'),point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ svg.onpointerdown=e=>{
+ if(locked)return
+ let t=e.target,d=t.closest('[data-id]'),p=point(e)
+ if(d){let i=+d.dataset.id;mark=i;if(filled.has(i))filled.delete(i);else filled.add(i);tap();render();return}
+ let type=t.id==='pivot'?'turn':t.closest('#ruler')?'rule':t.closest('#other')?'other':t.closest('#piece')&&cut&&!moved?'piece':zoom!==1?'pan':''
+ if(!type)return
+ drag={type,p,prior:[...off],r:{...ru},a:ru?Math.atan2(p.y-ru.y,p.x-ru.x):0}
+ svg.setPointerCapture(e.pointerId)
+ }
+ svg.onpointermove=e=>{
+ if(!drag||locked)return
+ let {type,p,prior,r,a}=drag,d=point(e),dx=d.x-p.x,dy=d.y-p.y,clamp=(x,l,h)=>Math.max(l,Math.min(x,h))
+ if(type==='pan'){pan=[clamp(pan[0]-dx,0,720-720/zoom),clamp(pan[1]-dy,0,480-480/zoom)];svg.setAttribute('viewBox',box());return}
+ if(type==='turn')ru.a=r.a+(Math.atan2(d.y-r.y,d.x-r.x)-a)*180/Math.PI
+ if(type==='rule'){ru.x=clamp(r.x+dx,4,716);ru.y=clamp(r.y+dy,4,476)}
+ if(type==='other'||type==='piece')off=[clamp(prior[0]+dx,-550,65),clamp(prior[1]+dy,-75,350)]
+ render()
+ }
+ svg.onpointerup=svg.onpointercancel=()=>{
+ if(!drag)return
+ if(drag.type==='rule'||drag.type==='turn')snapRule()
+ if(drag.type==='piece'){if(Math.hypot(off[0]+q.w*scale,off[1]-(q.h-1)*scale)<scale*.9){moved=true;tap()}off=[0,0]}
+ if(drag.type==='other')off=[Math.round((off[0]+320)/44)*44-320,Math.round(off[1]/44)*44]
+ drag=null;render()
+ }
+}
+function tour(i){
+ dlg.close();let stamp=++serial;m=-1;brand(-1);let id=[0,1,2,3,4][i];bg(id)
+ root.innerHTML='<section id="tour"><img alt="" src="'+pics[id]+'"><canvas id="spray"></canvas><article><h2>'+(rooms[i]||'Le palais extraordinaire de Léonard')+'</h2><p>'+(i<4?'Visite du palais · '+(i+1)+' / 5':'Bravo, architecte ! Les quatre salles sont restaurées.')+'</p><br><div class="row">'+btn('Accueil','home()')+btn(i<4?'Suite →':'Revoir la visite','tour('+(i<4?i+1:0)+')','gold')+'</div></article></section>'
+ if(i>=3)fx(0)
+ let cv=$('spray'),ctx=cv.getContext('2d'),t0=performance.now()
+ function loop(now){
+ if(stamp!==serial)return
+ let t=(now-t0)/1000;if(t>5.9&&i<4){tour(i+1);return}
+ let w=Math.round(innerWidth*Math.min(devicePixelRatio,2)),h=Math.round(innerHeight*Math.min(devicePixelRatio,2));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}else ctx.clearRect(0,0,w,h)
+ let k=Math.max(w/16,h/9)*(1.02+.12*(1-(1-Math.min(1,t/6))**1.7)),x=w/2,y=h/2
+ ctx.globalCompositeOperation='lighter'
+ if(i===4){
+ for(let f of [-6.1,-3.9,-1.62,-.54,.48,1.53,4.7,6.6]){
+ let u=x+f*k,v=y+(.9+Math.sin(f*7)*.15)*k,g=ctx.createRadialGradient(u,v,1,u,v,k*.53)
+ g.addColorStop(0,'rgba(255,154,38,'+(.32+.1*Math.sin(t*4+f))+')');g.addColorStop(1,'#ffb43900');ctx.fillStyle=g;ctx.fillRect(u-k*.55,v-k*.55,k*1.1,k*1.1)
+ }
+ }
+ for(let j=0;j<390;j++){
+ let a=Math.sin(j*23.75),b=Math.cos(j*16.63),p=(j*.618+t*.7)%1
+ if(i===3){ctx.fillStyle='rgba(236,245,255,'+.46*(1-p)+')';ctx.beginPath();ctx.arc(x+2.54*k+a*p*.64*k,y-.44*k+.66*k*p*p-(.95+b*.24)*p*(1-p)*k,k*.011,0,7);ctx.fill()}
+ else if(i===4){let pos=(j%11-5)*1.12;ctx.fillStyle='rgba(255,199,92,'+Math.max(0,.35*Math.sin(j+t*4))+')';ctx.fillRect(x+(pos+a*.3+.08*Math.sin(j+t*3))*k,y+(2.6+1.9*p)*k,(.02+.12*p)*k,k*.009)}
+ else{ctx.fillStyle='rgba(255,239,164,.36)';ctx.fillRect((a*.48+.5)*w,(b*.48+.5-t*.017)*h,2,2)}
+ }
+ if(t<45)requestAnimationFrame(loop)
+ }
+ requestAnimationFrame(loop)
+}
+document.addEventListener('keydown',e=>{if(dlg.open||m<0||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')return;if(e.key==='Enter'&&!e.repeat){if($('next'))next();else if($('entry'))check()}else if($('entry')&&/^[0-9.,]$/.test(e.key))key(e.key)})
+
+const canvas=$('dust'),ctx=canvas.getContext('2d')
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize)
+function animate(t){let w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);for(let i=0;i<80;i++){let b=burst>t,x=(i*721.7+Math.sin(t/2400+i)*45)%w,y=h-(i*329+t*(b?.19:.014))%h;ctx.fillStyle='rgba(255,208,112,'+(.35+.32*Math.sin(i+t/510))+')';ctx.beginPath();ctx.arc(x,y,b?3:1.35,0,7);ctx.fill()}requestAnimationFrame(animate)}
+home();requestAnimationFrame(animate)
+</script></body></html>
