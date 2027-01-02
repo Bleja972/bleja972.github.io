@@ -44,7 +44,7 @@ canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-sh
 .written .pick.selected,.written #carrySlot,.written .pick:hover{background:#ffde85;color:#301502;box-shadow:0 0 10px #ffae33;border-color:#fff4cb}
 .written .pick:focus-visible{outline:2px solid white;outline-offset:1px}
 #scene small{letter-spacing:normal;text-transform:none}
-</style>
+.written .gapLine .pick.carry,.written .gapLine #carrySlot{font-size:.52em;width:2.08em;height:2.08em;letter-spacing:-.04em}.written .gapLine.bottom .pick.carry:not(.selected){background:#502013;border-color:#ffc399}.written .gapLine .pick.carry.selected{background:#ffde85;color:#301502}.written:has(.gapLine) .colrow{font-size:min(var(--cw),5.4vh)}@media(max-width:730px){.written:has(.gapLine) .colrow{font-size:min(var(--cw),4.6vh)}}</style>
 <body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="首页"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="练习与答案" href="/assets/boulangerie-operations-6e/zh.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="任务" title="任务">☷</button><button id="audio" class="round" onclick="mute()" aria-label="声音"></button><button class="round" onclick="full()" aria-label="全屏" title="全屏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
 <main id="main"></main><dialog id="dlg"></dialog>
 <script>
@@ -226,6 +226,7 @@ function selectAnswer(i){
 const guideText=[["千分位", "百分位", "十分位", "个位", "十位", "百位"], "小数部分相加", "进位数", "和为", "确认", "计算器", "从最右边开始", "请输入金色这一列应写的数字。", "已写入", "向左进位", "请输入数字", "逐列计算"]
 let colMode=true
 const words=["向左边一位借位", "已借给右边一位", "结果", "部分积", "向左移动的位数", "部分积相加", "确定小数点位置", "去掉末尾的零之前，积有几位小数？", "小数位数", "先按整数乘法计算。", "步骤", "上一步", "借位", "从个位开始", "向左借 1，当作本位的 10。", "列", "在金色圆圈内填入进位数。", "在左边一列的圆圈内记下借位。", "进位"]
+const gapText=["等差法", "在上方输入 1，表示这一位加 10。", "在下方输入 1，表示左边一位加 1。", "两个数同时加上相同的数，差不变。", "上方", "下方"]
 let work,atStep
 const guidedNow=()=>m>=9&&m<=13
 function prepareWritten(right=true){
@@ -240,6 +241,7 @@ function prepareWritten(right=true){
    let x=a[i]||0,y=b[i]||0,loan=sub&&x-carry<y?1:0
    let total=sub?x-carry+10*loan-y:x+y+carry
    let expr=sub?x+(carry?' − 1':'')+(loan?' + 10':'')+' − '+y:x+' + '+y+(carry?' + '+carry:'')
+   if(m===10)expr=(loan?'('+x+' + 10)':String(x))+' − '+(carry?'('+y+' + 1)':String(y))
    let out=sub?loan:Math.floor(total/10)
    steps.push({row:0,i,expr,total,carry,out,title:guideText[0][i-p+3]})
    carry=out
@@ -273,6 +275,11 @@ function prepareWritten(right=true){
  }
  const plan=[]
  for(const s of steps){
+  if(m===10&&s.out){
+   plan.push({...s,ring:true,gap:'top',source:s,total:1,title:gapText[4]+' +10'})
+   plan.push({...s,ring:true,gap:'bottom',source:s,i:s.i+1,total:1,title:gapText[5]+' +1'})
+   plan.push(s);continue
+  }
   plan.push(s)
   if(s.out)plan.push({...s,ring:true,source:s,i:s.i+1,total:s.out,expr:String(s.out),title:sub?words[12]:words[18]})
  }
@@ -313,6 +320,15 @@ function paintWritten(){
  }
  const group=(!r||r.dot)?(mul&&b.length>1?b.length:0):r.row
  const offset=mul&&group<b.length?group:0
+ function gapLine(side){
+  let h='<div class="colrow circles gapLine '+side+'"><span></span>'
+  for(let i=width-1;i>=0;i--){
+   let k=steps.findIndex(s=>s.gap===side&&s.i===i)
+   h+='<span>'+(k<0?'':button(k,done.has(k)?(side==='top'?'+10':'+1'):'?',true))+'</span>'
+   if(i===p)h+='<b style="visibility:hidden">'+sep+'</b>'
+  }
+  return h+'</div>'
+ }
  let top='<div class="colrow circles"><span></span>'
  for(let i=width-1;i>=0;i--){
   const k=steps.findIndex(s=>s.ring&&s.row===group&&s.i-offset===i)
@@ -320,6 +336,7 @@ function paintWritten(){
   if(i===p&&(!mul||!r))top+='<b style="visibility:hidden">'+sep+'</b>'
  }
  let h=top+'</div>'+row(a,'',-1)+row(b,d.sign,-2)
+ if(m===10)h=gapLine('top')+row(a,'',-1)+row(b,d.sign,-2)+gapLine('bottom')
  data.forEach((v,j)=>{if(!j||j===b.length)h+='<hr>';h+=row(v,j>0&&j<b.length?'+':'',j)})
  let msg=''
  if(r?.ring){msg=r.source.title+' · '+r.source.expr}else if(r&&!r.dot){
@@ -330,6 +347,7 @@ function paintWritten(){
   }
   if(mul&&r.row<b.length)msg+=' · '+w[4]+' : '+r.row
  }
+ if(m===10)msg=gapText[0]+' · '+gapText[3]
  $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written" style="--cw:'+Math.min(11,84/(width+1.6))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
  let back='<button class="mini ghost" onclick="stepBack()">'+w[11]+'</button>'
  if(!r){
@@ -341,6 +359,11 @@ function paintWritten(){
  if(r?.ring)note=''
  if(prev?.ring)note=prev.title+' : '+prev.total
  let formula=r.ring?r.source.expr+' = ?':(r.dot?w[8]+' · ':'')+r.expr+' = ?'
+ if(m===10){
+  help=r.gap?gapText[r.gap==='top'?1:2]:t[7]
+  formula=r.gap?gapText[4]+' +10　↙　'+gapText[5]+' +1':r.expr+' = ?'
+  note=r.gap?t[0][r.i-p+3]:prev&&!prev.ring?prev.expr+' = '+prev.total:''
+ }
  let switcher=!mul&&!history.length?'<button class="mini ghost" onclick="prepareWritten('+!right+')">'+(right?w[13]:t[6])+'</button>':''
  $('ctrl').innerHTML='<div class="row"><button class="mini ghost" onclick="colMode=false;ask()">'+t[5]+'</button>'+switcher+(history.length?back:'')+'</div><div class="solution" aria-live="polite"><b>'+w[10]+' '+(done.size+1)+' / '+steps.length+' · '+r.title+'</b><br>'+help+'<div style="font-size:1.28em;margin-top:5px">' +formula+'</div></div><div class="keys colpad">'+seq(10,i=>'<button onclick="writtenKey('+i+')">'+i+'</button>')+'</div><div id="stepNote" role="status">'+note+'</div>'
 }
@@ -350,7 +373,8 @@ function writtenKey(v){
  if(v!==r.total%10){fx(3);$('stepNote').textContent=(r.ring?r.title+' : '+r.total:r.expr+' = '+r.total)+' · '+guideText[10]+' '+r.total%10;return}
  fx(2);work.done.add(atStep);work.history.push(atStep)
  let next=work.steps.findIndex((s,i)=>i>atStep&&!s.dot&&!work.done.has(i))
- if(r.ring&&!work.done.has(atStep-1))next=atStep-1
+ if(r.ring&&!r.gap&&!work.done.has(atStep-1))next=atStep-1
+ if(r.gap==='bottom'&&!work.done.has(atStep-1))next=atStep-1
  if(next<0)next=work.steps.findIndex((s,i)=>!work.done.has(i))
  atStep=next<0?work.steps.length:next;paintWritten()
 }
