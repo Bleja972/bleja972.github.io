@@ -1,0 +1,419 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La panadería extraordinaria II – El banquete del castillo · 6.º</title><meta name="description" content="Prepara el banquete del castillo. Compara fracciones, completa igualdades, suma y resta porciones y reparte los brioches en 15 misiones y 75 retos de 6.º."><meta property="og:image" content="https://bleja972.github.io/assets/boulangerie-fractions-2-6e/es.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/es/games/boulangerie-fractions-2-6e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/boulangerie-fractions-2-6e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/boulangerie-fractions-2-6e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/boulangerie-fractions-2-6e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/boulangerie-fractions-2-6e/"><style>
+@font-face{font-family:Script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+@font-face{font-family:Book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}
+*{box-sizing:border-box}body{margin:0;background:#190904;color:#fff4db;font:18px/1.4 Georgia,serif;--gold:#ffda8b;--line:#c9924c;--walnut:linear-gradient(120deg,#34190bbb,#160902e8),url(/assets/laboratoire-leonard-cm2/noyer.webp) center/cover}
+#bg,#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}#bg{background:center/cover;z-index:-2}#bg:after{content:'';position:absolute;inset:0;background:linear-gradient(#130500a6,transparent 30%,transparent 60%,#130500c9)}body.home #bg:after{background:linear-gradient(90deg,#1005009c,transparent 75%),linear-gradient(transparent 48%,#100500da)}
+header,.line,.row{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3.5vw;min-height:75px}header .brand{background:none;color:var(--gold);text-align:left;text-shadow:0 2px 6px black;padding:0;border:0;box-shadow:none;display:flex;align-items:center;gap:14px}
+.brand b{display:block;color:white;font:24px/1.1 Book,serif}.caps,small{font:700 12px/1.5 Arial,sans-serif;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+button,select{cursor:pointer;color:#361605;font:700 17px Georgia;border-radius:12px;padding:10px 15px;border:1px solid #ffc783;box-shadow:inset 0 0 0 2px #66270eaa,inset 0 2px 5px white,0 3px 6px #0f050395;background:linear-gradient(#fac99699,#ffedd2c9 42%,#c6581c77 100%),url(/assets/laboratoire-leonard-cm2/cuivre.webp) center/cover;touch-action:manipulation}
+button:hover{filter:brightness(1.11)}button:active{translate:0 1px}button:focus-visible,input:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.round{padding:0;width:43px;height:43px;display:grid;place-items:center;border-radius:50%}.gold{background:linear-gradient(#fff0b9,#f2b467 62%,#d87b32);font-size:19px;padding:13px 22px}.mini{font-size:15px;padding:8px 13px}.ghost{color:#ffe0a2;background:#250e05d9;border:1px solid #d6a461;box-shadow:inset 0 0 0 3px #3e1d09}
+.intro{min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:space-between;padding:1vh 4vw 4vh;text-align:center}.hero{width:53%;margin-block:auto;text-shadow:0 3px 12px #160600;padding:3vh 0 6vh}h1{font:400 clamp(50px,min(7.7vw,12vh),155px)/1.07 Script;color:#ffe1a3;margin:10px 0 28px}h1 span{display:block;color:#ffefcf;font-size:.81em}.hero .gold{border-radius:40px;padding-inline:32px}.hero .caps{letter-spacing:.24em}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:1.35vw;margin-top:24px}.room{position:relative;min-width:0;min-height:clamp(142px,21vh,320px);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;color:white;text-shadow:0 2px 5px black;box-shadow:inset 0 0 0 4px #210e05,inset 0 0 0 5px #efb76d98,0 6px 26px #0008;padding:22px 4px 14px;transition:transform .35s}.room:hover{transform:translateY(-5px)}.room b{font:clamp(20px,1.8vw,40px)/1.05 Book}.room small{font-size:11px;letter-spacing:.07em;margin-top:6px}.seal{position:absolute;top:-19px;border-radius:50%;font:700 18px Book;color:#4b210c;background:radial-gradient(ellipse at 30% 26%,#fff5b9,#e0a459 57%,#682504 85%);box-shadow:0 4px 9px #0009,inset 0 0 0 3px #92420d;border:2px solid #ffe4a0;text-shadow:0 1px white;width:44px;height:44px;display:grid;place-items:center}
+.sheet,dialog,.panel{background:var(--walnut);padding:clamp(19px,2vw,40px);border:1px solid #c69450;box-shadow:0 12px 40px #0009,inset 0 0 0 4px #230e03,inset 0 0 0 5px #ba8548a3;border-radius:20px}
+dialog{background-color:#2f1308;color:#fff3d4;width:min(760px,96%);max-height:92svh}dialog::backdrop{background:#0d0300bc;backdrop-filter:blur(6px)}.map{display:grid;gap:8px}.map .row{align-items:stretch}.map button{flex:1;font-size:15px;padding:9px 5px}.map button b{display:block;font:700 13px Arial;color:#693110}h2{font:400 clamp(38px,3.8vw,68px)/1.1 Script;margin:0;color:#ffdc95}h3{margin:8px 0;font:24px Book;color:var(--gold)}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,38%);align-items:center;gap:4vw;min-height:calc(100svh - 78px);padding:0 4vw 3vh;max-width:2100px;margin:auto}
+.stage{display:grid;justify-items:center;align-content:center;gap:12px;min-width:0;text-align:center}.sheet,#ctrl,#calc3{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vh,20px);min-width:0}.sheet p{margin:0;font-size:clamp(18px,1.32vw,29px)}.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:8px;background:#d3ad8842}.steps .now{background:#fff1cc}.steps .ok{background:#ffbf48}.steps .bad{background:#e57150}.row{justify-content:center;flex-wrap:wrap}
+.entry{display:flex;align-items:center;border:1px solid #bb864b;background:#130802;padding:5px 12px;border-radius:10px;gap:7px}.entry b{font:700 18px Arial;color:var(--gold)}input{font:700 26px Arial;background:none;color:white;width:100%;min-width:0;border:none;text-align:right}.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.keys button{padding:5px 1px;min-height:40px;font:700 21px Arial}.keys .eq{grid-column:1/-1;background:linear-gradient(#fff1bb,#e29741)}#trace3{font:16px Arial;color:#ffe1aa;text-align:right;overflow-wrap:anywhere}#trace3:empty{display:none}.actions{display:flex;gap:9px}.actions .gold{flex:1}.solution{padding:13px;background:#150800aa;border:1px solid #b3854e;border-radius:12px}.solution b{font:700 19px Book}.note{font:15px/1.45 Arial;color:#ffe2ae;margin:6px auto}.tag{border:1px solid #ce9c57;border-radius:12px;padding:8px 16px;box-shadow:0 4px 10px #0007;background:#200c03eb;font:600 clamp(15px,1.25vw,23px)/1.35 Georgia}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.13}.frac span:first-child{border-bottom:1.6px solid currentColor}
+#ratio{display:grid;gap:7px;font:15px Arial}#ratio[hidden]{display:none}table{width:100%;table-layout:fixed;border-collapse:collapse;color:#361804;background:#fff0d9}td,th{border:1px solid #754420;padding:4px}th{width:34%;background:#ffc785;font-size:14px}td input{color:#361804;text-align:center;font-size:18px;height:30px}
+#scene{width:100%;display:grid;justify-items:center;position:relative;isolation:isolate;align-items:center}.tray{background:linear-gradient(130deg,#582616,#210c04);box-shadow:0 0 0 2px #ffc47d,0 0 0 6px #743819,0 0 0 8px #f4ba65,0 15px 26px #0d0401bb,inset 0 0 22px #100400;border-radius:14px;display:grid;width:min(93%,60vh,840px);aspect-ratio:1;padding:1.3%;gap:2px;margin:12px auto}.piece{position:relative;min-width:0;min-height:0;border-radius:16%;background:#1205018c;box-shadow:inset 1px 2px 4px #0007,0 1px 1px #e5944777;padding:0;border:0}.piece:before{content:'';display:block;position:absolute;inset:1%;background:var(--item) center/contain no-repeat;filter:drop-shadow(0 3px 2px #0006)}.piece.on:before{background-image:var(--bright)}.tray.draw{touch-action:none;user-select:none}.piece:hover{z-index:2}.draw .piece:hover{outline:2px solid #fff2bf}.piece.reveal{animation:pop .5s both}.tray.miniature{width:min(90%,31vh,340px);margin:0 auto}.prize{margin:7vh auto;max-width:650px;text-align:center;width:92%}.prize strong{font:65px Book;color:#ffd98b}.prize .row{margin-top:24px}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px) scale(.8)}70%{transform:translateY(2px) scale(1.04)}100%{opacity:1;transform:none}}
+canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-shadow(0 9px 8px #17080470)}.code{text-align:center;padding:20px;min-width:60%;font:clamp(30px,4vw,85px) Book;color:#ffe0a2}.code span{vertical-align:middle}.code .frac{font-size:.77em}.shade{background:radial-gradient(ellipse,#200b0599,#200b0533 75%,transparent);border-radius:24px;backdrop-filter:blur(5px)}
+@media(max-height:820px){header{padding:7px 3vw;min-height:58px}.game{min-height:calc(100svh - 58px)}.sheet,#ctrl,#calc3{gap:7px}.sheet{padding:18px}.keys button{min-height:34px;padding:3px}.sheet h2{font-size:39px}.gold{padding:10px 14px}.sheet p{font-size:17px}.intro{min-height:calc(100svh - 58px)}}
+@media(max-width:980px){.rooms{grid-template-columns:repeat(3,1fr);gap:26px 13px}.room{min-height:120px}.hero{width:70%}.game{grid-template-columns:minmax(0,1fr) minmax(365px,45%);gap:2vw;padding-inline:2vw}.sheet{padding:18px}.brand b{font-size:20px}}
+@media(max-width:730px){.game{display:flex;flex-direction:column;gap:14px;padding:4px 10px 25px}.sheet,.stage{width:100%}.stage{gap:6px}.tray{width:min(90%,40svh)}.tray.draw{width:min(94%,52svh)}canvas.view{width:min(94%,44svh)}.brand svg{display:none}.brand b{font-size:16px}.caps,small{font-size:10px;letter-spacing:.07em}.round{width:35px;height:35px}header{padding:9px 10px;min-height:55px}header .row{gap:5px;flex-wrap:nowrap}.hero{width:100%;padding-block:5vh}.hero h1{font-size:13vw}.hero .caps{font-size:10px}.rooms{grid-template-columns:repeat(2,1fr)}.room:last-child{grid-column:1/-1}.room small{font-size:10px}.room b{font-size:20px}.tag{font-size:14px}.sheet,#ctrl,#calc3{gap:8px}.sheet p{font-size:17px}.map .row{gap:4px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:20px}.mini{font-size:14px;padding:8px}.gold{font-size:17px;padding:10px}.game{justify-content:center}.sheet h2{font-size:38px}.stage .row{gap:5px}.row .ghost{font-size:14px}.keys button{min-height:37px}.intro{min-height:calc(100svh - 55px)}}
+.keys button.gold{background:linear-gradient(#fff5c3,#f7bd61 58%,#de812b);font-weight:bold}.keys .eq{font-size:23px}
+#ratio td{text-align:center}.tray.draw .piece{cursor:crosshair}.piece:focus-visible{z-index:5}
+@media(min-width:731px) and (max-height:900px){.sheet,#ctrl,#calc3{gap:8px}.keys button{min-height:37px}.sheet{padding:21px}}
+@media(max-height:710px) and (min-width:731px){.keys button{min-height:30px;font-size:18px;padding:3px}.sheet,#ctrl,#calc3{gap:5px}.sheet{padding:16px}.sheet h2{font-size:34px}.sheet p{font-size:16px}.mini{padding:6px 10px}.entry input{font-size:22px}.gold{padding:8px 14px}}
+@media(max-width:420px){.hero .gold{padding-inline:19px}.sheet{padding:16px}.row{gap:6px}.room b{font-size:19px}}
+.product{margin:0;width:min(100%,98svh,1130px);padding:6px;border:1px solid #ffd586;border-radius:20px;box-shadow:0 12px 40px #0e0403aa,inset 0 0 0 3px #50240b,inset 0 0 0 5px #ca9355;background:var(--walnut);overflow:hidden}
+.product img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px 14px 0 0;border-bottom:1px solid #c4925f}
+.product img.photo8{object-position:88% 50%}
+.product figcaption{padding:clamp(10px,1.35vw,25px);text-align:left;font:clamp(16px,1.4vw,27px)/1.2 Georgia}
+.product b{color:#ffdc91;white-space:nowrap;font:bold 1.1em Arial}
+.measure{position:relative;margin:12px 0;height:clamp(14px,1.65vw,29px);border:1px solid #cf9959;border-radius:7px;overflow:hidden;background:#160904;box-shadow:inset 0 1px 5px #000b}
+.measure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#ffe1a88a calc(10% - 1px) 10%)}
+.measure i{width:0;display:block;height:100%;background:linear-gradient(#fff4ba,#f5be5d 42%,#c77e20);box-shadow:inset -2px 0 0 #fff7c0}
+#scene:has(.product)+.tag:empty{display:none}
+@media(max-width:730px){.product{width:min(100%,510px)}.product figcaption{font-size:15px}.measure{margin:7px 0}.product .line{gap:4px}}
+.pdf{color:#ffdc95;background:#220e03ca;border:1px solid #c9924c;border-radius:9px;padding:6px 9px;text-decoration:none;font:bold 14px Arial}.pdf:hover{color:white}.entry b{white-space:nowrap}html:lang(zh) h1{font-size:min(6vw,11vh);line-height:1.28}html:lang(zh) h2{font:600 clamp(28px,2.4vw,47px)/1.32 serif}html:lang(zh) .room b{line-height:1.25}html:lang(en) h1,html:lang(es) h1{font-size:min(7vw,12vh)}@media(max-width:730px){.brand .caps{font-size:9px}.brand b{font-size:14px}.pdf{font-size:12px;padding:5px}.brand{min-width:0}.hero h1,html:lang(en) h1,html:lang(es) h1{font-size:12vw}html:lang(zh) h1{font-size:10vw}}@media(max-width:370px){header .round{height:30px;width:30px}header{padding-inline:6px}.brand b{font-size:13px}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.rates{width:min(96%,660px);padding:4%;background:#230e05eb;border:1px solid #bb843d;border-radius:20px}.rates table{width:100%;font-size:clamp(16px,2vw,30px);margin:14px auto;border-collapse:collapse}.rates td,.rates th{text-align:center;border:1px solid #bf914b;padding:.42em;color:#321304;text-shadow:none;font-weight:bold}.samples{height:clamp(72px,16vh,160px);background:var(--p0) 26% center/contain no-repeat,var(--p1) 74% center/contain no-repeat}.rates .measure{height:16px;background:#100701;margin:8px 0 15px;border-radius:20px}.rates i{display:block;height:100%;background:linear-gradient(#c78734,#ffe59d,#b06718);border-radius:20px}
+.option{font-size:clamp(23px,2.1vw,38px);min-width:23%;padding:12px 18px}.option[aria-pressed=true]{background:#ffde9e;color:#321303;outline:3px solid #ffc76b;outline-offset:3px}#oven{width:100%;display:block;touch-action:manipulation}.mathBoard{display:grid;place-items:center;width:100%;min-height:19vh;background:linear-gradient(120deg,#260e03ee,#180802da);box-shadow:0 12px 45px #13070096,inset 0 0 0 5px #341904;border:2px solid #e6b874;border-radius:22px}.mathBoard>*{grid-area:1/1}.mathFace{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22em;padding:24px;color:#ffe1a3;font:clamp(30px,4vw,85px) Georgia}.mathBoard.scale .mathFace{align-self:start;padding:1.6% 1%}.mathFace .frac{font-size:1em}.sheet p .frac,.solution .frac{font-size:1.04em;color:#ffe1ac}.frac span{padding:1px 5px}#error:empty{display:none}#error{color:#ffdc91}.stage{gap:16px}.sheet .row{flex-wrap:wrap}.room b{line-height:1.3}.hero h1{font-size:min(8vw,13vh)}#status{font-size:16px;text-align:center}.mathFace.long{font-size:clamp(20px,3vw,54px)}@media(max-width:730px){.hero h1{font-size:12vw}.stage{gap:6px}.mathFace.long{font-size:4vw}.mathBoard.scale .mathFace{font-size:6.4vw}.game{justify-content:flex-start}.sheet h2{line-height:1.22}.sheet .option{padding:10px 12px}}#oven{width:min(100%,119vh);height:auto}.mathBoard.scale .mathFace{font-size:clamp(22px,3vw,60px)}.mathBoard.scale #oven{width:100%}#scene{display:flex;flex-direction:column;justify-content:center;gap:12px}.bakery{width:100%;border-radius:24px;padding:4px;background:var(--walnut);box-shadow:0 12px 32px #110300aa,inset 0 0 0 2px #c88d48,inset 0 0 0 6px #351402,inset 0 0 0 7px #996035}.equation{background:#1b0902ed;border:1px solid #d5a35b;padding:10px 24px;border-radius:14px;font:bold clamp(21px,2.4vw,47px) Georgia;color:#ffe4a0}.equation:empty{display:none}.equation .frac{font-size:.87em}.banquet{font:clamp(22px,2.5vw,46px) Book,Georgia;color:#ffe4a3;margin:0 0 3vh;text-shadow:0 3px 4px #000}.hero h1{margin-bottom:2vh}.hero{max-width:62%}.hero .caps{line-height:1.55}.hero h1 span{white-space:nowrap}#oven{margin:auto;max-width:100%}#status .frac{font-size:21px}.tag{line-height:1.45}#ctrl .option{min-width:24%}@media(max-width:730px){.hero{max-width:100%}.banquet{font-size:6vw}.hero h1{font-size:12vw}.equation{font-size:22px;padding:6px 12px}.stage #scene{gap:7px}.brand .caps{font-size:9px}.room b{font-size:17px}}@media(max-height:790px) and (min-width:731px){.hero h1{font-size:min(7vw,10vh)}.banquet{margin-bottom:1vh}.stage #oven{width:min(100%,95vh)}.stage{gap:5px}.equation{font-size:24px}} .pdf{color:#ffdc95;background:#220e03ca;border:1px solid #c9924c;border-radius:9px;padding:6px 9px;text-decoration:none;font:bold 14px Arial}.pdf:hover{color:white}.entry b{white-space:nowrap}html:lang(zh) h1{font-size:min(6vw,11vh);line-height:1.28}html:lang(zh) h2{font:600 clamp(28px,2.4vw,47px)/1.32 serif}html:lang(zh) .room b{line-height:1.25}html:lang(en) h1,html:lang(es) h1{font-size:min(7vw,12vh)}@media(max-width:730px){.brand .caps{font-size:9px}.brand b{font-size:14px}.pdf{font-size:12px;padding:5px}.brand{min-width:0}.hero h1,html:lang(en) h1,html:lang(es) h1{font-size:12vw}html:lang(zh) h1{font-size:10vw}}@media(max-width:370px){header .round{height:30px;width:30px}header{padding-inline:6px}.brand b{font-size:13px}}</style>
+<body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="Inicio"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="Ejercicios y soluciones" href="/assets/boulangerie-fractions-2-6e/es.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="Misiones" title="Misiones">☷</button><button id="audio" class="round" onclick="mute()" aria-label="Sonido"></button><button class="round" onclick="full()" aria-label="Pantalla completa" title="Pantalla completa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
+<main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const media=['/assets/boulangerie-fractions-2-6e/banquet.webp','/assets/boulangerie-fractions-6e/home.webp','/assets/chocolaterie-pourcentages-6e/3.webp','/assets/patisserie-fractions-6e/paris.webp','/assets/chocolaterie-pourcentages-6e/4.webp','/assets/boulangerie-fractions-2-6e/banquet.webp']
+const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),photos=media,sounds=['/assets/laboratoire-leonard-cm2/0.mp3', '/assets/laboratoire-leonard-cm2/1.mp3', '/assets/laboratoire-leonard-cm2/2.mp3', '/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s)),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),roman=['I','II','III','IV','V']
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,stamp=0,burst=0,items=[],selected=new Set(),motion=0,deck=[]
+try{done=JSON.parse(localStorage.banquetFractions6v2es||'{}')}catch{}
+function fx(i){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.26,.42,.3,.28][i];a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('audio').innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15')+'"/></svg>';$('audio').title=sound?'Silenciar':'Activar sonido'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function enter(i){if(!document.fullscreenElement)full();start(i)}
+function tag(s){return '<div class="tag">'+s+'</div>'}
+function reset(){stamp++;motion++;sounds[0].pause();dlg.close()}
+function setRoom(i){$('bg').style.backgroundImage='url('+photos[i+1]+')';$('brand').textContent=(i<0?'Matemáticas':'Sala '+roman[i])+' · 6.º';$('sub').textContent=i<0?'Fracciones · Capítulo II':rooms[i];document.body.classList.toggle('home',i<0)}
+function home(){reset();m=-1;setRoom(-1);root.innerHTML=`<div class="intro"><div class="hero"><div class="caps">✦　 Fracciones · Capítulo II　 ·　 6.º　 ✦</div><h1><span>La panadería</span>extraordinaria</h1><div class="banquet">El banquete del castillo</div><button class="gold" onclick="enter(0)">Preparar el banquete　→</button></div><div><div class="caps">5 salas · 15 misiones · 75 retos</div><div class="rooms">${rooms.map((r,i)=>`<button class="room" onclick="journal(${i})" id="r${i}"><span class="seal">${roman[i]}</span><b>${r}</b><small>Misiones ${3*i+1} a ${3*i+3}</small></button>`).join('')}</div></div></div>`;rooms.forEach((_,i)=>$('r'+i).style.backgroundImage='linear-gradient(transparent 15%,#160600ee 96%),url('+photos[i+1]+')');scrollTo(0,0)}
+function modal(title,content){dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" onclick="dlg.close()" aria-label="Cerrar">×</button></div>'+content;if(!dlg.open)dlg.showModal()}
+function journal(at){fx(2);modal('Cuaderno del panadero','<div class="map">'+rooms.map((r,i)=>at!=null&&at!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+seq(3,j=>{let k=i*3+j;return '<button onclick="enter('+k+')">'+(k+1)+'. '+titles[k]+(done[k]!=null?'<b>✦ '+done[k]+'/5</b>':'')+'</button>'})+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Inicio</button>'+(at!=null?'<button onclick="journal()">Ver todo</button>':'')+(m>=0?'<button class="gold" onclick="dlg.close()">Continuar</button>':'')+'</div>')}
+
+const fmt=x=>Number(x.toFixed(7)).toLocaleString('fr-FR',{maximumFractionDigits:7}),F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',num=(x,u='')=>fmt(x)+(u?' '+u:'')
+const rooms=['Los moldes gemelos','El reto de las hornadas','Las porciones del bufé','El laboratorio de mezclas','El banquete del castillo']
+const titles=['El mismo dorado','El número oculto','La receta equivocada','El denominador común','Duelo de moldes','Entre dos enteros','Sumar porciones','Servir porciones','Lo que falta para la unidad','Dos formas de cortar','El fondo del molde','La despensa del chef','Hornadas iguales','Los brioches del palacio','El gran banquete']
+const leaf=new Image(),bun=new Image(),sprite=new Image()
+leaf.src='/assets/boulangerie-fractions-6e/or.webp';bun.src='/assets/boulangerie-fractions-2-6e/bun.webp';sprite.src='/assets/boulangerie-fractions-6e/food.webp'
+let choice=null,marker=null
+function build(m,k){
+ let x,d,y,e,a,s,why,hint,opts,type='number',u='',desc='',total=0,op='',rows=[],face='',result='',kind='bars',z=0
+ const f=F
+ const pairs=[[1,2,2],[2,3,3],[3,4,2],[2,5,3],[5,6,2]]
+ const same='Para conservar la cantidad, multiplica o divide el numerador y el denominador por el mismo número distinto de cero.'
+ if(m===0){
+  let r;[x,d,r]=pairs[k];e=d*r;a=x*r;type='touch';rows=[[x,d],[0,e]]
+  s='La parte dorada ocupa '+f(x,d)+' del primer molde. Toca las casillas del segundo para dorar la misma superficie.'
+  hint='Cada parte del primer molde equivale a '+r+' partes pequeñas del segundo.'
+  why='Cada parte se divide en '+r+' partes pequeñas. Hay que dorar '+x+' × '+r+' = '+a+' partes pequeñas.'
+  result=f(x,d)+' = '+f(a,e);desc='Toca las casillas del molde inferior'
+ }else if(m===1){
+  [x,d,y,e]=[[2,5,4,10],[3,4,9,12],[6,9,2,3],[8,12,4,6],[3,7,6,14]][k]
+  let top=k%2===0;a=top?y:e;rows=[[x,d],[0,top?e:d]]
+  face=f(x,d)+' = '+f(top?'?':y,top?e:'?')
+  s='Completa la igualdad. ¿Qué '+(top?'numerador':'denominador')+' falta?'
+  hint=same;why='Hay que '+(y>x?'multiplicar ambos números por '+y/x:'dividir ambos números entre '+x/y)+'.'
+  result=f(x,d)+' = '+f(y,e);desc='La misma cantidad, dos cortes'
+ }else if(m===2){
+  ;[x,d,y,e]=[[2,3,3,4],[4,10,2,5],[3,5,6,8],[6,8,9,12],[4,7,3,6]][k]
+  rows=[[x,d],[y,e]];face=f(x,d)+'　?　'+f(y,e)
+  opts=['Sí','No'];a=+(x*e!==d*y)
+  s='El panadero dice que las dos fracciones son iguales. ¿Tiene razón?'
+  hint=same+' Sumar o restar el mismo número no suele funcionar.'
+  why=['Sumar 1 a ambos términos cambia la proporción.','Al dividir 4 y 10 entre 2 se obtienen dos quintos.','Sumar 3 a ambos términos cambia el cociente.','Ambas fracciones se simplifican a tres cuartos.','Restar 1 a ambos términos cambia la proporción.'][k]
+  result=f(x,d)+(a?' ≠ ':' = ')+f(y,e);desc='Dos moldes del mismo tamaño'
+ }else if(m===3||m===4){
+  ;[x,d,y,e]=(m===3?[[1,3,5,6],[3,4,7,8],[2,5,7,10],[2,3,5,12],[3,7,5,14]]:[[2,5,3,5],[3,4,5,8],[2,3,6,9],[7,10,4,5],[5,6,9,12]])[k]
+  rows=[[x,d],[y,e]];let D=Math.max(d,e),X=x*D/d,Y=y*D/e
+  hint='Expresa ambas fracciones con partes del mismo tamaño. Usa el denominador '+D+'.'
+  desc='Molde A arriba · Molde B abajo'
+  if(m===3){
+   a=X;s='Escribe la fracción A con el denominador de B. ¿Qué numerador falta?'
+   face='A　'+f(x,d)+' = '+f('?',e)+'　 B　'+f(y,e)
+   why='Para pasar de '+d+' a '+e+', multiplica por '+D/d+'. Haz lo mismo con el numerador. '+x+' × '+D/d+' = '+a+'.'
+   result=f(x,d)+' = '+f(a,e)
+  }else{
+   opts=['&lt;','=','&gt;'];a=X<Y?0:X===Y?1:2
+   s='Elige el signo que compara las fracciones en el orden indicado.'
+   face=f(x,d)+'　?　'+f(y,e)
+   why='Con el denominador '+D+', compara '+f(X,D)+' y '+f(Y,D)+'. Como se ve, '+X+' '+opts[a]+' '+Y+'.'
+   result=f(x,d)+' '+opts[a]+' '+f(y,e)
+  }
+ }else if(m===5){
+  kind='axis';type='mark';[x,d]=[[5,4],[8,3],[17,5],[9,2],[23,6]][k];a=Math.floor(x/d)
+  face='? &lt; '+f(x,d)+' &lt; ?'
+  s='¿Entre qué dos enteros consecutivos está esta fracción de baguette? Toca el intervalo correspondiente.'
+  hint='Busca los dos múltiplos consecutivos de '+d+' entre los que se encuentra '+x+'.'
+  why=a+' × '+d+' = '+a*d+' y '+(a+1)+' × '+d+' = '+(a+1)*d+'. El numerador '+x+' se encuentra entre esos valores.'
+  result=a+' &lt; '+f(x,d)+' &lt; '+(a+1);desc='Una baguette representa una unidad'
+ }else if(m<=11){
+  ;[x,d,y,e]=[
+  [[1,5,2,5],[3,8,4,8],[4,9,2,9],[5,12,5,12],[3,7,4,7]],
+  [[4,5,1,5],[7,8,3,8],[8,9,5,9],[11,12,5,12],[9,10,7,10]],
+  [[1,1,2,3],[1,1,3,8],[1,1,4,9],[1,1,7,10],[1,1,5,12]],
+  [[1,2,1,4],[1,3,1,6],[3,8,1,4],[2,5,3,10],[1,3,5,12]],
+  [[3,4,1,8],[5,6,1,3],[9,10,2,5],[2,3,1,9],[11,12,3,4]],
+  [[2,1,1,3],[2,1,3,4],[3,1,2,5],[3,1,5,6],[4,1,7,8]]
+  ][m-6][k]
+  let plus=m===6||m===9;op=plus?'+':'−'
+  let D=Math.max(d,e),X=x*D/d,Y=y*D/e;a=X+(plus?Y:-Y);z=D
+  rows=[[x,d],[y,e]]
+  let first=d===1?String(x):f(x,d)
+  face=first+' '+op+' '+f(y,e)+' = '+f('?',D)
+  s=['Junta dos porciones de tarta. Completa el numerador de la suma.','De la primera porción se sirve la segunda. ¿Qué numerador queda?','El molde estaba lleno. Se ha vendido la fracción indicada. Completa la fracción restante.','Se juntan dos porciones de masa. Calcula el numerador del total.','Resta la cantidad inferior de la superior. Completa la fracción restante.','Se retira harina de una reserva de '+x+' kg. Completa la masa restante en kilogramos.'][m-6]
+  hint=d===e?'Las partes son del mismo tamaño. Opera con los numeradores y conserva el denominador.':d===1?'Una unidad equivale a '+f(D,D)+'. Divide cada unidad en '+D+' partes iguales.':'Escribe cada fracción con denominador '+D+' antes de calcular.'
+  why=(d===e?'Se conserva el denominador '+D+'.':first+' = '+f(X,D)+' y '+f(y,e)+' = '+f(Y,D)+'.')+'<br>'+X+' '+op+' '+Y+' = '+a+'.'
+  result=first+' '+op+' '+f(y,e)+' = '+f(a,D)+(a===D?' = 1':'')
+  desc=plus?'Dos porciones para juntar':'Arriba, la reserva · Abajo, lo que se retira'
+ }else if(m===12){
+  ;[x,d,total]=[[1,4,3],[2,5,4],[3,8,5],[3,7,7],[5,6,4]][k]
+  a=x*total;rows=[[x,d]];op='×';z=d;face=total+' × '+f(x,d)+' = '+f('?',d)
+  s='Cada hornada necesita '+f(x,d)+' kg de harina. Para '+total+' hornadas, ¿qué numerador completa la masa total en kilogramos?'
+  hint='Multiplica el número de partes por el de hornadas. El tamaño de cada parte no cambia.'
+  why='Se necesitan '+total+' × '+x+' = '+a+' porciones de '+f(1,d)+' kg.'
+  result=total+' × '+f(x,d)+' = '+f(a,d)+(a%d===0?' = '+a/d:'');desc='Harina para una hornada'
+ }else{
+  kind='bun';[x,d,total]= (m===13?[[1,3,12],[3,4,20],[2,5,25],[5,6,24],[7,8,32]]:[[2,3,18],[3,5,30],[3,4,32],[5,8,40],[7,10,50]])[k]
+  let part=x*total/d;u='brioches';a=m===13?part:total-part
+  face=f(x,d)+' de '+total
+  s='El panadero prepara '+total+' brioches. Reserva '+f(x,d)+' '+(m===13?'para los invitados. ¿Cuántos hay que servir?':'para el banquete. ¿Cuántos quedan para la tienda?')
+  hint='Reparte los brioches en '+d+' grupos iguales y toma '+x+' grupos.'+(m===14?' Después resta del total los brioches reservados.':'')
+  why='En cada grupo hay '+total+' ÷ '+d+' = '+total/d+' brioches. Se reservan '+x+' × '+total/d+' = '+part+' brioches.'+(m===14?'<br>Quedan '+total+' − '+part+' = '+a+' brioches.':'')
+  result=a+' brioches '+(m===14?'para la tienda':'para los invitados');desc='Una fila por grupo'
+ }
+ return {m,k,x,d,y,e,a,s,hint,why,face,result,u,opts,kind,type,rows,op,z,total,desc}
+}
+function canvas(){return '<canvas id="oven" width="3840" height="2160" aria-label="'+titles[m]+'"></canvas>'}
+function scene(){return '<div class="bakery">'+canvas()+'</div><div class="equation" id="equation">'+q.face+'</div>'}
+function render(show=false){
+ const el=$('oven'),token=++motion
+ if(!el)return
+ const g=el.getContext('2d'),{x,d,y,e,kind,total}=q
+ const ease=t=>1-(1-Math.max(0,Math.min(1,t)))**3
+ const txt=(s,X,Y,size,c='#fff0c3')=>{g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='bold '+size+'px Georgia';g.fillText(s,X,Y)}
+ function box(X,Y,W,H,r,color,edge){
+  g.beginPath();g.roundRect(X,Y,W,H,r);g.fillStyle=color;g.fill()
+  if(edge){g.lineWidth=2;g.strokeStyle=edge;g.stroke()}
+ }
+ const brass=g.createLinearGradient(0,20,920,510)
+ ;['#6f2e12','#ffc283','#975034','#ffedc5','#622506','#f5b277','#853709'].forEach((v,i)=>brass.addColorStop(i/6,v))
+ function stroke(X,Y,u,v,w,c){
+  g.beginPath();g.moveTo(X,Y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()
+ }
+ function tray(Y,H,count,fraction,active=false,shine=0){
+  let X=54,W=852
+  box(X-21,Y-21,W+42,H+49,20,'#170800db')
+  box(X-21,Y-21,W+42,H+42,20,brass,'#ffdea2')
+  box(X-15,Y-15,W+30,H+30,15,'#441803','#501c09')
+  box(X-11,Y-11,W+22,H+22,11,brass,'#ffdaaa')
+  box(X-6,Y-6,W+12,H+12,6,'#341405')
+  g.save();g.translate(X,Y)
+  let metal=g.createLinearGradient(0,0,W,H)
+  ;['#674636','#a68870','#745343','#ad9078','#613b2b'].forEach((c,j)=>metal.addColorStop(j/4,c))
+  g.fillStyle=metal;g.fillRect(0,0,W,H)
+  g.save();g.beginPath();g.rect(0,0,W,H);g.clip()
+  if(leaf.naturalWidth){
+   g.globalCompositeOperation='luminosity';g.globalAlpha=.22;g.drawImage(leaf,0,-180,W,W)
+  }
+  g.restore()
+  g.save();g.beginPath()
+  if(active){for(let i of selected)g.rect(i*W/count,0,W/count,H)}
+  else g.rect(0,0,W*fraction,H)
+  g.clip();g.fillStyle='#ffbb2a';g.fillRect(0,0,W,H)
+  if(leaf.naturalWidth)g.drawImage(leaf,0,-210,W,W)
+  if(shine>0){
+   let L=shine*1100-130,highlight=g.createLinearGradient(L,0,L+140,18)
+   highlight.addColorStop(0,'#fff0');highlight.addColorStop(.5,'#fff9');highlight.addColorStop(1,'#fff0')
+   g.fillStyle=highlight;g.fillRect(0,0,W,H)
+  }
+  g.restore()
+  let bevel=g.createLinearGradient(0,0,0,H)
+  ;[[0,'#1005009c'],[.075,'#fff3'],[.45,'#fff0'],[.94,'#30100033'],[1,'#160600a8']].forEach(([t,c])=>bevel.addColorStop(t,c))
+  g.fillStyle=bevel;g.fillRect(0,0,W,H)
+  for(let i=1;i<count;i++){
+   let left=i*W/count
+   stroke(left+2,0,left+2,H,2,'#fff5');stroke(left,0,left,H,2.4,'#080400')
+  }
+  g.restore()
+ }
+ function bars(t){
+  let rows=q.rows,animate=show&&m>=6,common=show&&m>=3&&m<=4
+  if(m===12&&t<=670){
+   tray(180,170,d,x/d);txt('× '+total+' hornadas',480,448,42);return
+  }
+  if(animate&&t>670){
+   const pieces=Math.ceil(q.a/q.z),h=pieces>3?57:pieces>2?85:116,dy=h+48
+   const before=m===12?0:x/d
+   const amount=before+(q.a/q.z-before)*ease((t-670)/1240)
+   for(let j=0;j<pieces;j++)tray(270-(pieces*dy-48)/2+j*dy,h,q.z,Math.min(1,Math.max(0,amount-j)),false,(t-670)/1480)
+   return
+  }
+  rows.forEach(([a,b],i)=>{
+    let count=b,frac=a/b
+    if(show&&m===0&&i)frac=x/d
+    if(show&&m===1&&i){count=e;frac=x/d}
+    if(common&&t>540)count=Math.max(d,e)
+    let N=Math.max(1,Math.ceil(a/b)),Y=i?330:80
+    if(m===11){
+     for(let j=0;j<N;j++){
+      const W=876/x;g.save();g.translate(42+(i?x-1:j)*W+6,Y);g.scale((W-12)/894,.92);g.translate(-33,-56);tray(77,124,i?e:1,i?y/e:1);g.restore()
+     }
+    }else tray(Y,130,count,frac,m===0&&i===1&&(!show||selected.size===q.a),show?t/1630:0)
+  })
+  txt(show&&m<6?(m===4?['<','=','>'][q.a]:m===2&&q.a?'≠':'='):q.op||'◆',480,269,44)
+ }
+ function axis(t){
+  let pos=x/d,at=show?Math.floor(pos):marker
+  for(let i=0;i<5;i++){
+   let X=50+172*i
+   if(i===at)box(X,124,172,221,10,'#ffc45060','#ffdb7b')
+   if(sprite.naturalWidth)g.drawImage(sprite,66,1653,3700,367,X,185,172,25)
+  }
+  stroke(50,318,938,318,5,'#fff1c8');stroke(937,318,920,307,4,'#fff1c8');stroke(937,318,920,329,4,'#fff1c8')
+  for(let i=0;i<=5;i++){
+   let X=50+172*i;stroke(X,288,X,348,6,'#fff1c8');txt(i,X,398,45)
+   if(show&&i===at)for(let j=1;j<d;j++)stroke(X+172*j/d,305,X+172*j/d,331,3,'#fff')
+  }
+  if(show){
+   let X=50+172*pos*ease(t/1250)
+   stroke(X,128,X,318,6,'#ffc242');txt('M',X,91,47)
+   box(X-10,308,20,20,10,'#ffc242')
+  }
+ }
+ function batch(t){
+  const count=total/d,h=Math.min(125,451/d),w=Math.min(136,765/count),sz=Math.min(w,h)*.98
+  for(let i=0;i<d;i++){
+   let y=270+(i-d/2+.5)*h
+   const reserved=i<x,selectedRow=m===13?reserved:!reserved
+   let f=show?ease((t-110*i)/490):0
+   box(65,y-h*.48,830,h*.96,9,selectedRow&&f?'#d9923294':'#260e06',selectedRow&&f?'#ffcd68':'#875230')
+   for(let j=0;j<count;j++){
+    const X=480+(j-count/2+.5)*w
+    g.save();g.globalAlpha=selectedRow?1:1-.73*f
+    if(bun.naturalWidth)g.drawImage(bun,X-sz/2,y-sz/2-(selectedRow?Math.sin(f*Math.PI)*9:0),sz,sz)
+    g.restore()
+   }
+  }
+ }
+ function frame(now){
+  if(token!==motion||!el.isConnected)return
+  let t=show?now-begin:0
+  g.setTransform(4,0,0,4,0,0);g.clearRect(0,0,960,540)
+  if(kind==='axis')axis(t);else if(kind==='bun')batch(t);else bars(t)
+  if(show&&t<2230)requestAnimationFrame(frame)
+ }
+ let begin=performance.now();frame(begin)
+}
+function updatePick(){
+ if(locked)return
+ $('status').innerHTML=q.type==='touch'?F(selected.size,q.e):marker===null?'Elige un intervalo':marker+' &lt; '+F(q.x,q.d)+' &lt; '+(marker+1)
+ render()
+}
+function shift(dir){
+ if(locked)return
+ if(q.type==='touch'){
+  if(dir>0){for(let i=0;i<q.e;i++)if(!selected.has(i)){selected.add(i);break}}
+  else selected.delete([...selected].pop())
+ }else marker=marker===null?(dir===1?0:4):Math.max(0,Math.min(4,marker+dir))
+ updatePick()
+}
+function touch(e){
+ if(locked)return
+ const r=e.currentTarget.getBoundingClientRect(),X=960*(e.clientX-r.left)/r.width,Y=540*(e.clientY-r.top)/r.height
+ if(q.type==='mark')marker=Math.max(0,Math.min(4,Math.floor((X-50)/172)))
+ else if(Y>=303&&Y<=490&&X>=54&&X<906){
+  let j=Math.floor((X-54)*q.e/852);if(selected.has(j))selected.delete(j);else selected.add(j)
+ }
+ updatePick()
+}
+function explain(){
+ $('equation').innerHTML=q.result;$('caption').textContent=m>=13?(m===13?'En dorado · Brioches reservados':'En dorado · Brioches restantes'):m===5?'El punto M está entre los dos enteros':m>=6?'Cantidad obtenida':'Comparación de los dos moldes'
+ render(true)
+}
+function lesson(){
+ const texts=[
+ 'Multiplica o divide el numerador y el denominador por el mismo número distinto de cero. Por ejemplo, '+F(1,3)+' = '+F(2,6)+'.',
+ 'Para comparar, usa partes del mismo tamaño. Para encuadrar, busca el entero más próximo a cada lado de la fracción.',
+ 'Si los denominadores son iguales, suma o resta los numeradores y conserva el denominador.',
+ 'Busca un denominador común antes de calcular. Por ejemplo, '+F(1,2)+' + '+F(1,6)+' = '+F(3,6)+' + '+F(1,6)+' = '+F(4,6)+'.',
+ 'Para hallar una fracción de una cantidad, divide entre el denominador y multiplica por el numerador. Comprueba si se pide la parte tomada o la que queda.'
+ ]
+ modal('Notas del panadero','<p>'+texts[Math.floor(m/3)]+'</p>')
+}
+function keypad(){
+ return '<div id="calc3"><div class="line"><small>Calculadora</small></div><output id="trace3" aria-live="polite"></output><div class="entry"><input id="entry" inputmode="decimal" placeholder="?" autocomplete="off" maxlength="64" aria-label="Operación o respuesta" oninput="clean3()"><b id="unit">'+q.u+'</b></div><div class="keys">'+['7','8','9','÷','(','4','5','6','×',')','1','2','3','−','⌫','0',',','C','+','%','='].map(k=>'<button class="'+(k==='='?'eq':k==='%'?'gold':'')+'" aria-label="'+({'⌫':'Borrar el último signo','C':'Borrar todo','%':'Porcentaje','=':'Resultado'}[k]||k)+'" onclick="press3(this.textContent)">'+k+'</button>').join('')+'</div></div>'
+}
+function clean3(){
+ let e=$('entry')
+ e.value=e.value.replace(/[Xx*]/g,'×').replaceAll('/','÷').replaceAll('-', '−').replaceAll('.',',').replace(/[^0-9,()+×÷−%]/g,'')
+ $('unit').textContent=q.u==='%'&&e.value.endsWith('%')?'':q.u;delete e.dataset.result;$('trace3').textContent=''
+}
+function calculate3(){
+ const e=$('entry'),out=$('trace3')
+ if(e.dataset.result)return true
+ let s=e.value.replace(/([0-9)%])(?=\()/g,'$1×').replace(/([)%])(?=[0-9])/g,'$1×'),i=0
+ if(!s){out.textContent='Escribe un número o una operación.';return false}
+ function atom(){
+   if(s[i]==='−'||s[i]==='+'){const sign=s[i++];return (sign==='−'?-1:1)*atom()}
+   let v
+   if(s[i]==='('){i++;v=sum();if(s[i++]!==')')throw Error('Cierra el paréntesis.')}
+   else{let z=/^(?:[0-9]+(?:,[0-9]*)?|,[0-9]+)/.exec(s.slice(i));if(!z)throw Error('Revisa la operación.');i+=z[0].length;v=+z[0].replace(',','.')}
+   if(s[i]==='%'){i++;v/=100}
+   return v
+ }
+ function product(){let x=atom();while('×÷'.includes(s[i])&&i<s.length){let op=s[i++],y=atom();if(op==='÷'&&y===0)throw Error('No se puede dividir entre cero.');x=op==='×'?x*y:x/y}return x}
+ function sum(){let x=product();while(i<s.length&&'+−'.includes(s[i])){let op=s[i++],y=product();x=op==='+'?x+y:x-y}return x}
+ try{
+ let x=sum()
+ if(i!==s.length)throw Error('Revisa la operación.')
+ const suffix=q.u==='%'&&/^[0-9]+(?:,[0-9]*)?%$/.test(s)
+ if(suffix)x*=100
+ if(!Number.isFinite(x)||Math.abs(x)>1e12)throw Error('El resultado es demasiado grande.')
+ e.value=Number(x.toFixed(10)).toLocaleString('fr-FR',{useGrouping:false,maximumFractionDigits:10}).replace('-','−')
+ $('unit').textContent=q.u;e.dataset.result='1';out.textContent=s+' = '+e.value+(suffix?' %':'')
+ return true
+ }catch(err){out.textContent=err.message;return false}
+}
+function press3(k){
+ const e=$('entry');if(!e||locked)return
+ if(k==='=')return calculate3()
+ if(q.interactive&&k==='C')return clearTray()
+ if(k==='%'&&!/[0-9)]$/.test(e.value)){$('trace3').textContent='Escribe primero un número.';return}
+ if(k==='C'||(e.dataset.result&&/^[0-9,(]$/.test(k)))e.value=''
+ e.value=k==='⌫'?e.value.slice(0,-1):k==='C'?'':(e.value+k).slice(0,64)
+ clean3();e.scrollLeft=e.scrollWidth
+}
+document.addEventListener('keydown',e=>{
+ if(dlg.open||m<0||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('#ratio'))return
+ if(e.key==='Enter'&&e.target.tagName==='BUTTON'&&!e.target.closest('.keys'))return
+ if(e.key==='Enter'&&$('next')){e.preventDefault();next();return}
+ if(!$('entry'))return
+ let k=({Backspace:'⌫',Delete:'C',Escape:'C',Enter:'=',c:'C'})[e.key]||e.key
+ if(!/^[0-9.,()xX*+×÷/=C%⌫−-]$/.test(k))return
+ if(e.target===$('entry')&&!['=','C'].includes(k)&&!$('entry').dataset.result)return
+ e.preventDefault();press3(k)
+})
+function start(i){
+ reset();fx(2);m=i;answers=[];n=0;deck=[0,1,2,3,4];setRoom(Math.floor(i/3));ask()
+}
+function selectAnswer(i){
+ if(locked)return
+ choice=i
+ document.querySelectorAll('.option').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+}
+function ask(){
+ reset();locked=false;choice=marker=null;selected.clear();q=build(m,n)
+ let action=q.type==='mark'||q.type==='touch'
+ let controls=q.opts?'<div class="row">'+q.opts.map((v,j)=>'<button class="option" aria-pressed="false" onclick="selectAnswer('+j+')">'+v+'</button>').join('')+'</div>':action?'<div class="row"><button aria-label="Quitar o retroceder" onclick="shift(-1)">−</button><b id="status"></b><button aria-label="Añadir o avanzar" onclick="shift(1)">+</button></div>':keypad()
+ root.innerHTML=`<div class="game"><section class="stage"><div id="scene">${scene()}</div><div class="tag" id="caption">${q.desc||'El cuaderno del panadero'}</div></section><section class="sheet"><div class="line caps"><span>Misión ${m+1} / 15</span><span>Reto ${n+1} / 5</span></div><div class="steps">${seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')}</div><h2>${titles[m]}</h2><p>${q.s}</p><div id="ctrl"><div class="row"><button class="mini ghost" onclick="modal('Pista','<p>'+q.hint+'</p>')">Pista</button><button class="mini ghost" onclick="lesson()">Recordatorio</button></div>${controls}<div id="error" role="status"></div><button class="gold" onclick="check()">Comprobar</button></div></section></div>`
+ if(action){$('oven').onclick=touch;$('oven').style.cursor='pointer';updatePick()}else render()
+ scrollTo(0,0)
+}
+function check(){
+ if(locked)return
+ let val,answer
+ if(q.opts){val=choice;answer=q.opts[val]}
+ else if(q.type==='touch'){val=selected.size;answer=F(val,q.e)}
+ else if(q.type==='mark'){val=marker;answer=val+' &lt; '+F(q.x,q.d)+' &lt; '+(val+1)}
+ else{
+  if(!calculate3())return
+  val=Number($('entry').value.replace(',','.').replace('−','-'))
+  answer=num(val,q.u)
+ }
+ if(val===null){$('error').textContent=q.opts?'Elige una respuesta.':'Elige un intervalo.';return}
+ const ok=Math.abs(q.a-val)<1e-8
+ answers.push(ok);locked=true;fx(ok?1:3)
+ if(ok)burst=performance.now()+1200
+ $('ctrl').innerHTML=`<div class="solution" role="status"><b>${ok?'✦ ¡Muy bien! Es correcto.':'Observa la solución'}</b><div class="note">Tu respuesta · ${answer}</div><p>${q.why}</p></div><button class="ghost mini" onclick="explain()">↻ Volver a ver la solución</button><button class="gold" id="next" onclick="next()">${n===4?'Ver resultados':'Siguiente reto'}　→</button>`
+ explain()
+ if(innerWidth<=730)scrollTo({top:0,behavior:'smooth'})
+}
+function next(){
+ if(!locked)return
+ if(++n<5){ask();return}
+ reset();let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0)
+ try{localStorage.banquetFractions6v2es=JSON.stringify(done)}catch{}
+ burst=performance.now()+2400;fx(1)
+ let completed=Object.keys(done).length,best=Object.values(done).reduce((a,b)=>a+b,0)
+ root.innerHTML=`<section class="sheet prize"><div class="caps">Misión ${m+1} completada</div><h2>${titles[m]}</h2><strong>${score} / 5</strong><p>${completed===15?'¡El banquete está servido! Has completado las 15 misiones.':score===5?'¡Todo correcto!':score>2?'¡Muy bien!':'Inténtalo de nuevo con las pistas.'}</p><p>${completed} / 15 misiones · Suma de las mejores puntuaciones　${best} / 75</p><div class="row"><button onclick="journal()">Misiones</button><button onclick="start(m)">Volver a jugar</button><button class="gold" onclick="${m<14?'start(m+1)':'home()'}">${m===14?'Inicio':m%3===2?'Siguiente sala':'Siguiente misión'} →</button></div></section>`
+ scrollTo(0,0)
+}
+let dust=$('dust'),dc=dust.getContext('2d')
+function resize(){dust.width=innerWidth;dust.height=innerHeight}
+resize();window.addEventListener('resize',resize)
+function shine(t){
+ let w=dust.width,h=dust.height;dc.clearRect(0,0,w,h)
+ for(let i=0;i<76;i++){
+  const fire=t<burst, x=(i*721.7+Math.sin(t/1600+i)*45)%w,y=h-(i*329+t*(fire?.16:.016))%h
+  dc.fillStyle='rgba(255,215,132,'+(.46+.25*Math.sin(i+t/510))+')';dc.beginPath();dc.arc(x,y,fire?3:1.55,0,7);dc.fill()
+ }
+ requestAnimationFrame(shine)
+}
+leaf.onload=bun.onload=sprite.onload=()=>{if(m>=0&&$('oven'))render(locked)};mute(false);home();requestAnimationFrame(shine)
+</script></body></html>
