@@ -241,7 +241,7 @@ function prepareWritten(right=true){
    let x=a[i]||0,y=b[i]||0,loan=sub&&x-carry<y?1:0
    let total=sub?x-carry+10*loan-y:x+y+carry
    let expr=sub?x+(carry?' − 1':'')+(loan?' + 10':'')+' − '+y:x+' + '+y+(carry?' + '+carry:'')
-   if(m===10)expr=(loan?'('+x+' + 10)':String(x))+' − '+(carry?'('+y+' + 1)':String(y))
+   if(sub)expr=(loan?'('+x+' + 10)':String(x))+' − '+(carry?'('+y+' + 1)':String(y))
    let out=sub?loan:Math.floor(total/10)
    steps.push({row:0,i,expr,total,carry,out,title:guideText[0][i-p+3]})
    carry=out
@@ -275,7 +275,7 @@ function prepareWritten(right=true){
  }
  const plan=[]
  for(const s of steps){
-  if(m===10&&s.out){
+  if(sub&&s.out){
    plan.push({...s,ring:true,gap:'top',source:s,total:1,title:gapText[4]+' +10'})
    plan.push({...s,ring:true,gap:'bottom',source:s,i:s.i+1,total:1,title:gapText[5]+' +1'})
    plan.push(s);continue
@@ -336,7 +336,7 @@ function paintWritten(){
   if(i===p&&(!mul||!r))top+='<b style="visibility:hidden">'+sep+'</b>'
  }
  let h=top+'</div>'+row(a,'',-1)+row(b,d.sign,-2)
- if(m===10)h=gapLine('top')+row(a,'',-1)+row(b,d.sign,-2)+gapLine('bottom')
+ if(sub)h=gapLine('top')+row(a,'',-1)+row(b,d.sign,-2)+gapLine('bottom')
  data.forEach((v,j)=>{if(!j||j===b.length)h+='<hr>';h+=row(v,j>0&&j<b.length?'+':'',j)})
  let msg=''
  if(r?.ring){msg=r.source.title+' · '+r.source.expr}else if(r&&!r.dot){
@@ -347,7 +347,7 @@ function paintWritten(){
   }
   if(mul&&r.row<b.length)msg+=' · '+w[4]+' : '+r.row
  }
- if(m===10)msg=gapText[0]+' · '+gapText[3]
+ if(sub)msg=gapText[0]+' · '+gapText[3]
  $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written" style="--cw:'+Math.min(11,84/(width+1.6))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
  let back='<button class="mini ghost" onclick="stepBack()">'+w[11]+'</button>'
  if(!r){
@@ -359,7 +359,7 @@ function paintWritten(){
  if(r?.ring)note=''
  if(prev?.ring)note=prev.title+' : '+prev.total
  let formula=r.ring?r.source.expr+' = ?':(r.dot?w[8]+' · ':'')+r.expr+' = ?'
- if(m===10){
+ if(sub){
   help=r.gap?gapText[r.gap==='top'?1:2]:t[7]
   formula=r.gap?gapText[4]+' +10　↙　'+gapText[5]+' +1':r.expr+' = ?'
   note=r.gap?t[0][r.i-p+3]:prev&&!prev.ring?prev.expr+' = '+prev.total:''
