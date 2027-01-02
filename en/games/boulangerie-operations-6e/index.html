@@ -228,7 +228,7 @@ let colMode=true
 const words=["Borrowed from the column on the left", "Already lent to the right", "Result", "Partial product", "Places shifted left", "Adding the partial products", "Placing the decimal point", "How many decimal places does the product have before removing trailing zeros?", "Decimal places", "First multiply as whole numbers.", "Step", "Back", "Borrow", "Start with ones", "Borrow 1 from the left to add 10 here.", "Column", "Enter the carry in the gold circle.", "Record the borrow in the circle one column to the left.", "Carry"]
 let work,atStep
 const guidedNow=()=>m>=9&&m<=13
-function prepareWritten(right=false){
+function prepareWritten(right=true){
  const d=q.col,mul=d.sign==='×',sub=d.sign==='−',p=d.places
  const A=mul?d.A:Math.round(d.x*10**p), B=mul?d.B:Math.round(d.y*10**p)
  const digits=x=>Array.from(String(x),Number).reverse(),a=digits(A),b=digits(B)

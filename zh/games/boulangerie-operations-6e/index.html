@@ -228,7 +228,7 @@ let colMode=true
 const words=["向左边一位借位", "已借给右边一位", "结果", "部分积", "向左移动的位数", "部分积相加", "确定小数点位置", "去掉末尾的零之前，积有几位小数？", "小数位数", "先按整数乘法计算。", "步骤", "上一步", "借位", "从个位开始", "向左借 1，当作本位的 10。", "列", "在金色圆圈内填入进位数。", "在左边一列的圆圈内记下借位。", "进位"]
 let work,atStep
 const guidedNow=()=>m>=9&&m<=13
-function prepareWritten(right=false){
+function prepareWritten(right=true){
  const d=q.col,mul=d.sign==='×',sub=d.sign==='−',p=d.places
  const A=mul?d.A:Math.round(d.x*10**p), B=mul?d.B:Math.round(d.y*10**p)
  const digits=x=>Array.from(String(x),Number).reverse(),a=digits(A),b=digits(B)

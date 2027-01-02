@@ -228,7 +228,7 @@ let colMode=true
 const words=["Emprunt reçu de la colonne à gauche", "Déjà prêté à droite", "Résultat", "Produit partiel", "Décalage vers la gauche", "Addition des produits partiels", "Placement de la virgule", "Combien de chiffres après la virgule dans le produit, avant de supprimer les zéros inutiles ?", "Chiffres après la virgule", "On calcule d’abord sans les virgules.", "Étape", "Retour", "Emprunt", "D’abord les unités", "Prends 1 à gauche pour ajouter 10 ici.", "Colonne", "Écris la retenue dans le cercle doré.", "Note l’emprunt dans le cercle de la colonne à gauche.", "Retenue"]
 let work,atStep
 const guidedNow=()=>m>=9&&m<=13
-function prepareWritten(right=false){
+function prepareWritten(right=true){
  const d=q.col,mul=d.sign==='×',sub=d.sign==='−',p=d.places
  const A=mul?d.A:Math.round(d.x*10**p), B=mul?d.B:Math.round(d.y*10**p)
  const digits=x=>Array.from(String(x),Number).reverse(),a=digits(A),b=digits(B)
