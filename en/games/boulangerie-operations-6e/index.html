@@ -44,7 +44,7 @@ canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-sh
 .written .pick.selected,.written #carrySlot,.written .pick:hover{background:#ffde85;color:#301502;box-shadow:0 0 10px #ffae33;border-color:#fff4cb}
 .written .pick:focus-visible{outline:2px solid white;outline-offset:1px}
 #scene small{letter-spacing:normal;text-transform:none}
-.written .gapLine .pick.carry,.written .gapLine #carrySlot{font-size:.52em;width:2.08em;height:2.08em;letter-spacing:-.04em}.written .gapLine.bottom .pick.carry:not(.selected){background:#502013;border-color:#ffc399}.written .gapLine .pick.carry.selected{background:#ffde85;color:#301502}.written:has(.gapLine) .colrow{font-size:min(var(--cw),5.4vh)}@media(max-width:730px){.written:has(.gapLine) .colrow{font-size:min(var(--cw),4.6vh)}}.longProduct .circles strong{font:700 .53em Arial;color:#ffda99}.longProduct .colrow.circles{margin-top:.12em;margin-bottom:.05em}.longProduct .circles span{height:1.13em}.longProduct .circles .carry,.longProduct .circles #carrySlot{font-size:.645em}.longProduct .sumRings .carry:not(.selected){color:#fff3dc;border-color:#ffc4a0;background:#81381d}.longProduct .sumRings strong{font-size:.85em}.longProduct .colrow{font-size:min(var(--cw),4.6vh)}.longProduct hr{margin:.25em auto}@media(max-width:730px){.longProduct .colrow{font-size:min(var(--cw),max(27px,3.8vh))}} </style>
+.written .gapLine .pick.carry,.written .gapLine #carrySlot{font-size:.52em;width:2.08em;height:2.08em;letter-spacing:-.04em}.written .gapLine.bottom .pick.carry:not(.selected){background:#502013;border-color:#ffc399}.written .gapLine .pick.carry.selected{background:#ffde85;color:#301502}.written:has(.gapLine) .colrow{font-size:min(var(--cw),5.4vh)}@media(max-width:730px){.written:has(.gapLine) .colrow{font-size:min(var(--cw),4.6vh)}}.longProduct .circles strong{font:700 .53em Arial;color:#ffda99}.longProduct .colrow.circles{margin-top:.12em;margin-bottom:.05em}.longProduct .circles span{height:1.13em}.longProduct .circles .carry,.longProduct .circles #carrySlot{font-size:.645em}.longProduct .sumRings .carry:not(.selected){color:#fff3dc;border-color:#ffc4a0;background:#81381d}.longProduct .sumRings strong{font-size:.85em}.longProduct .colrow{font-size:min(var(--cw),4.6vh)}.longProduct hr{margin:.25em auto}@media(max-width:730px){.longProduct .colrow{font-size:min(var(--cw),max(27px,3.8vh))}} .written .colrow b.decimalSpace,.written .colrow b.decimalMark{flex:0 0 .30em;width:.30em;display:inline-flex;justify-content:center;align-items:center;font:900 1em/1.26 Georgia,serif;color:#ffca66;text-shadow:0 1px 3px #000}.written .decimalMark{transform:translateY(.07em)} </style>
 <body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="Home"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="Worksheets and answer key" href="/assets/boulangerie-operations-6e/en.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="Missions" title="Missions">☷</button><button id="audio" class="round" onclick="mute()" aria-label="Sound"></button><button class="round" onclick="full()" aria-label="Full screen" title="Full screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
 <main id="main"></main><dialog id="dlg"></dialog>
 <script>
@@ -145,13 +145,22 @@ function render(show=false){
  label(q.face,640,Y+186,75,'#fff2d6','center',1030)
  if(show)q.steps.forEach((s,i)=>{let f=Math.min(1,Math.max(0,(time-250-i*700)/310));c.globalAlpha=f;let y=Y+278+i*82+22*(1-f);label((q.opts&&m<2?'':'= ')+s,640,y,56,i===q.steps.length-1?'#ffcd6c':'#fff4dd')})
  }else{
- let digits=Math.max(D.top.length,D.bottom.length,D.result.length)+1,dx=Math.min(82,690/digits),right=640+(digits-1)*dx/2
+ const point=D.result.match(/[.,]/)[0],p=D.places
+ const partial=v=>{let s=String(v).padStart(p+1,'0');return s.slice(0,-p)+point+s.slice(-p)}
+ let digits=Math.max(D.top.replace(point,'').length,D.bottom.replace(point,'').length,D.result.replace(point,'').length)+1,dx=Math.min(88,690/digits),right=640+(digits-1)*dx/2
  function line(s,y,color,rev=false,start=0){
-  Array.from(s).reverse().forEach((ch,i)=>{let f=rev?Math.max(0,Math.min(1,(time-start-i*200)/150)):1;c.save();c.globalAlpha=f;label(ch,right-i*dx,y+(1-f)*15,62,ch===','?'#ff9b50':color,'center',dx-2,'monospace');c.restore()})}
+  let i=0
+  for(const ch of Array.from(s).reverse()){
+   let mark=ch===point,f=rev?Math.max(0,Math.min(1,(time-start-i*200)/150)):1
+   c.save();c.globalAlpha=f
+   label(ch,right-(i-(mark?.5:0))*dx,y+(1-f)*15+(mark?8:0),mark?56:58,mark?'#ffbf57':color,'center',mark?dx*.36:dx*.72,'monospace')
+   c.restore();if(!mark)i++
+  }
+ }
  for(let i=0;i<digits;i++)box(right-dx*i-dx/2+2,144,dx-4,478,6,'#ffe5ac0c','#ebbe792b')
  line(D.top,195,'#fff1d2');line(D.bottom,273,'#fff1d2');label(D.sign,right-(digits-1)*dx,273,58,'#ffcb71')
  box(640-digits*dx/2,314,digits*dx,4,2,'#eecc91')
- if(show&&rows.length){rows.forEach((v,i)=>{if(time>200+i*520)line(String(v),360+i*66,'#ffdeaa')});box(640-digits*dx/2,344+rows.length*66,digits*dx,3,1,'#eecc91')}
+ if(show&&rows.length){rows.forEach((v,i)=>{if(time>200+i*520)line(partial(v),360+i*66,'#ffdeaa')});box(640-digits*dx/2,344+rows.length*66,digits*dx,3,1,'#eecc91')}
  let y=rows.length?389+rows.length*66:386
  if(show)line(D.result,y,'#ffcd62',true,300+rows.length*520)
  else line('?',y,'#ffc665')
@@ -305,16 +314,22 @@ function paintWritten(){
   const label=(mul?(step.row===b.length?w[5]:w[3]+' '+(step.row+1))+' · ':'')+(ring?step.title:w[2])+' · '+(mul?w[15]+' '+(step.i+1):t[0][step.i-p+3])
   return '<button type="button" class="pick '+(ring?'carry':'digit')+(on?' selected':'')+'" '+(ring&&on?'id="carrySlot" ':'')+'data-step="'+k+'" aria-label="'+label+'" aria-pressed="'+on+'" onclick="chooseCell('+k+')">'+txt+'</button>'
  }
+ const decimals=str=>str.includes(sep)?str.split(sep)[1].length:0
+ const pa=decimals(d.top),pb=decimals(d.bottom)
+ function punctuation(i,place){
+  if(i===0||!(i===pa||i===pb||i===p))return ''
+  return i===place?'<b class="decimalMark">'+sep+'</b>':'<b class="decimalSpace"></b>'
+ }
  function row(values,op,j){
   let h='<div class="colrow"><span>'+op+'</span>'
   for(let i=width-1;i>=0;i--){
    let hot=r&&!r.ring&&!r.dot&&(j<0?(mul?(j===-2?r.row===i&&r.row<b.length:r.row<b.length&&i===r.i-r.row):r.i===i):(j===r.row||mul&&r.row===b.length)&&r.i===i)
    let shift=mul&&j>=0&&j<b.length&&i<j
    let k=j<0?-1:steps.findIndex(s=>!s.ring&&!s.dot&&s.row===j&&s.i===i)
-   let cell=k>=0?button(k,values[i]??(atStep===k?'?':'·')):values[i]??(shift?'0':'')
+   let cell=k>=0?button(k,values[i]??(atStep===k?'?':'·')):values[i]??(shift||mul&&j>=0&&i<=p?'0':'')
    h+='<span class="'+(hot?'hot':shift?'shifted':'')+'">'+cell+'</span>'
-   if(i===p&&(!mul||!r&&j===data.length-1))h+='<b>'+sep+'</b>'
-   else if(i===p&&mul&&!r)h+='<b style="visibility:hidden">'+sep+'</b>'
+   h+=punctuation(i,j===-1?pa:j===-2?pb:p)
+
   }
   return h+'</div>'
  }
@@ -324,19 +339,20 @@ function paintWritten(){
   for(let i=width-1;i>=0;i--){
    let k=steps.findIndex(s=>s.gap===side&&s.i===i)
    h+='<span>'+(k<0?'':button(k,done.has(k)?(side==='top'?'+10':'+1'):'?',true))+'</span>'
-   if(i===p)h+='<b style="visibility:hidden">'+sep+'</b>'
+   h+=punctuation(i,-1)
   }
   return h+'</div>'
  }
+ function weight(j){return fmt(b[j]*10**(j-pb))}
  function carryLine(j){
   if(mul&&!steps.some(s=>s.row===j&&s.ring))return ''
   const final=mul&&j===b.length
-  const label=mul?(final?w[5]:w[3]+' '+(j+1)+' · × '+b[j]):w[18]
-  let line='<div role="group" aria-label="'+label+'" data-carry-row="'+j+'" class="colrow circles '+(final?'sumRings':'')+'"><span>'+(mul?'<strong>'+(final?'+':'×'+b[j])+'</strong>':'')+'</span>'
+  const label=mul?(final?w[5]:w[3]+' '+(j+1)+' · × '+weight(j)):w[18]
+  let line='<div role="group" aria-label="'+label+'" data-carry-row="'+j+'" class="colrow circles '+(final?'sumRings':'')+'"><span>'+(mul?'<strong style="font-size:'+(final?'.85':weight(j).length>2?'.34':'.49')+'em;white-space:nowrap;letter-spacing:-.04em">'+(final?'+':'×'+weight(j))+'</strong>':'')+'</span>'
   for(let i=width-1;i>=0;i--){
    const k=steps.findIndex(s=>s.ring&&s.row===j&&s.i===i)
    line+='<span>'+(k<0?'':button(k,done.has(k)?steps[k].total:'?',true))+'</span>'
-   if(i===p&&(!mul||!r))line+='<b style="visibility:hidden">'+sep+'</b>'
+   line+=punctuation(i,-1)
   }
   return line+'</div>'
  }
@@ -354,11 +370,11 @@ function paintWritten(){
    let u=10**p,x=Math.round(d.x*u)%u,y=Math.round(d.y*u)%u
    msg=t[1]+' '+t[0][3-p].toLowerCase()+' · '+(sub&&x<y?x+' + '+u:x)+(sub?' − ':' + ')+y+' = '+(sub?(x-y+u)%u:x+y)+' · '+(sub?w[12]+' : ':t[2]+' ')+r.carry
   }
-  if(mul&&r.row<b.length)msg+=' · '+w[4]+' : '+r.row
+  if(mul&&r.row<b.length)msg+=' · '+d.top+' × '+weight(r.row)
  }
  if(mul&&r?.ring)msg=r.source.title+' · '+r.source.expr+' = '+r.source.total
  if(sub)msg=gapText[0]+' · '+gapText[3]
- $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written '+(mul?'longProduct':'')+'" style="--cw:'+Math.min(11,84/(width+1.6))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
+ $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written '+(mul?'longProduct':'')+'" style="--cw:'+Math.min(11,81/(width+1.6+(mul?1:0)))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
  let back='<button class="mini ghost" onclick="stepBack()">'+w[11]+'</button>'
  if(!r){
   $('ctrl').innerHTML='<div class="solution">'+w[2]+' · '+d.result+' '+q.u+'</div>'+back+'<button class="gold" onclick="finishWritten()">'+t[4]+'</button>';return
