@@ -1,0 +1,319 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La panadería extraordinaria III – Las cuentas del castillo · 6.º</title><meta name="description" content="Lleva las cuentas del castillo en 15 misiones y 75 retos de 6.º. Practica el vocabulario de las operaciones, los paréntesis y las sumas, restas y multiplicaciones de números decimales."><meta property="og:image" content="https://bleja972.github.io/assets/boulangerie-operations-6e/es.webp"><script defer data-visite-jeu src="/assets/visite-jeu.js"></script><link rel="canonical" href="https://bleja972.github.io/es/games/boulangerie-operations-6e/"><link rel="alternate" hreflang="fr" href="https://bleja972.github.io/jeux/boulangerie-operations-6e/"><link rel="alternate" hreflang="en" href="https://bleja972.github.io/en/games/boulangerie-operations-6e/"><link rel="alternate" hreflang="es" href="https://bleja972.github.io/es/games/boulangerie-operations-6e/"><link rel="alternate" hreflang="zh" href="https://bleja972.github.io/zh/games/boulangerie-operations-6e/"><style>
+@font-face{font-family:Script;src:url(/assets/laboratoire-leonard-cm2/g.woff)}
+@font-face{font-family:Book;src:url(/assets/laboratoire-leonard-cm2/c.woff)}
+*{box-sizing:border-box}body{margin:0;background:#190904;color:#fff4db;font:18px/1.4 Georgia,serif;--gold:#ffda8b;--line:#c9924c;--walnut:linear-gradient(120deg,#34190bbb,#160902e8),url(/assets/laboratoire-leonard-cm2/noyer.webp) center/cover}
+#bg,#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}#bg{background:center/cover;z-index:-2}#bg:after{content:'';position:absolute;inset:0;background:linear-gradient(#130500a6,transparent 30%,transparent 60%,#130500c9)}body.home #bg:after{background:linear-gradient(90deg,#1005009c,transparent 75%),linear-gradient(transparent 48%,#100500da)}
+header,.line,.row{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:14px 3.5vw;min-height:75px}header .brand{background:none;color:var(--gold);text-align:left;text-shadow:0 2px 6px black;padding:0;border:0;box-shadow:none;display:flex;align-items:center;gap:14px}
+.brand b{display:block;color:white;font:24px/1.1 Book,serif}.caps,small{font:700 12px/1.5 Arial,sans-serif;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+button,select{cursor:pointer;color:#361605;font:700 17px Georgia;border-radius:12px;padding:10px 15px;border:1px solid #ffc783;box-shadow:inset 0 0 0 2px #66270eaa,inset 0 2px 5px white,0 3px 6px #0f050395;background:linear-gradient(#fac99699,#ffedd2c9 42%,#c6581c77 100%),url(/assets/laboratoire-leonard-cm2/cuivre.webp) center/cover;touch-action:manipulation}
+button:hover{filter:brightness(1.11)}button:active{translate:0 1px}button:focus-visible,input:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.round{padding:0;width:43px;height:43px;display:grid;place-items:center;border-radius:50%}.gold{background:linear-gradient(#fff0b9,#f2b467 62%,#d87b32);font-size:19px;padding:13px 22px}.mini{font-size:15px;padding:8px 13px}.ghost{color:#ffe0a2;background:#250e05d9;border:1px solid #d6a461;box-shadow:inset 0 0 0 3px #3e1d09}
+.intro{min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:space-between;padding:1vh 4vw 4vh;text-align:center}.hero{width:53%;margin-block:auto;text-shadow:0 3px 12px #160600;padding:3vh 0 6vh}h1{font:400 clamp(50px,min(7.7vw,12vh),155px)/1.07 Script;color:#ffe1a3;margin:10px 0 28px}h1 span{display:block;color:#ffefcf;font-size:.81em}.hero .gold{border-radius:40px;padding-inline:32px}.hero .caps{letter-spacing:.24em}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:1.35vw;margin-top:24px}.room{position:relative;min-width:0;min-height:clamp(142px,21vh,320px);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;color:white;text-shadow:0 2px 5px black;box-shadow:inset 0 0 0 4px #210e05,inset 0 0 0 5px #efb76d98,0 6px 26px #0008;padding:22px 4px 14px;transition:transform .35s}.room:hover{transform:translateY(-5px)}.room b{font:clamp(20px,1.8vw,40px)/1.05 Book}.room small{font-size:11px;letter-spacing:.07em;margin-top:6px}.seal{position:absolute;top:-19px;border-radius:50%;font:700 18px Book;color:#4b210c;background:radial-gradient(ellipse at 30% 26%,#fff5b9,#e0a459 57%,#682504 85%);box-shadow:0 4px 9px #0009,inset 0 0 0 3px #92420d;border:2px solid #ffe4a0;text-shadow:0 1px white;width:44px;height:44px;display:grid;place-items:center}
+.sheet,dialog,.panel{background:var(--walnut);padding:clamp(19px,2vw,40px);border:1px solid #c69450;box-shadow:0 12px 40px #0009,inset 0 0 0 4px #230e03,inset 0 0 0 5px #ba8548a3;border-radius:20px}
+dialog{background-color:#2f1308;color:#fff3d4;width:min(760px,96%);max-height:92svh}dialog::backdrop{background:#0d0300bc;backdrop-filter:blur(6px)}.map{display:grid;gap:8px}.map .row{align-items:stretch}.map button{flex:1;font-size:15px;padding:9px 5px}.map button b{display:block;font:700 13px Arial;color:#693110}h2{font:400 clamp(38px,3.8vw,68px)/1.1 Script;margin:0;color:#ffdc95}h3{margin:8px 0;font:24px Book;color:var(--gold)}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,38%);align-items:center;gap:4vw;min-height:calc(100svh - 78px);padding:0 4vw 3vh;max-width:2100px;margin:auto}
+.stage{display:grid;justify-items:center;align-content:center;gap:12px;min-width:0;text-align:center}.sheet,#ctrl,#calc3{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vh,20px);min-width:0}.sheet p{margin:0;font-size:clamp(18px,1.32vw,29px)}.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:8px;background:#d3ad8842}.steps .now{background:#fff1cc}.steps .ok{background:#ffbf48}.steps .bad{background:#e57150}.row{justify-content:center;flex-wrap:wrap}
+.entry{display:flex;align-items:center;border:1px solid #bb864b;background:#130802;padding:5px 12px;border-radius:10px;gap:7px}.entry b{font:700 18px Arial;color:var(--gold)}input{font:700 26px Arial;background:none;color:white;width:100%;min-width:0;border:none;text-align:right}.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.keys button{padding:5px 1px;min-height:40px;font:700 21px Arial}.keys .eq{grid-column:1/-1;background:linear-gradient(#fff1bb,#e29741)}#trace3{font:16px Arial;color:#ffe1aa;text-align:right;overflow-wrap:anywhere}#trace3:empty{display:none}.actions{display:flex;gap:9px}.actions .gold{flex:1}.solution{padding:13px;background:#150800aa;border:1px solid #b3854e;border-radius:12px}.solution b{font:700 19px Book}.note{font:15px/1.45 Arial;color:#ffe2ae;margin:6px auto}.tag{border:1px solid #ce9c57;border-radius:12px;padding:8px 16px;box-shadow:0 4px 10px #0007;background:#200c03eb;font:600 clamp(15px,1.25vw,23px)/1.35 Georgia}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.13}.frac span:first-child{border-bottom:1.6px solid currentColor}
+#ratio{display:grid;gap:7px;font:15px Arial}#ratio[hidden]{display:none}table{width:100%;table-layout:fixed;border-collapse:collapse;color:#361804;background:#fff0d9}td,th{border:1px solid #754420;padding:4px}th{width:34%;background:#ffc785;font-size:14px}td input{color:#361804;text-align:center;font-size:18px;height:30px}
+#scene{width:100%;display:grid;justify-items:center;position:relative;isolation:isolate;align-items:center}.tray{background:linear-gradient(130deg,#582616,#210c04);box-shadow:0 0 0 2px #ffc47d,0 0 0 6px #743819,0 0 0 8px #f4ba65,0 15px 26px #0d0401bb,inset 0 0 22px #100400;border-radius:14px;display:grid;width:min(93%,60vh,840px);aspect-ratio:1;padding:1.3%;gap:2px;margin:12px auto}.piece{position:relative;min-width:0;min-height:0;border-radius:16%;background:#1205018c;box-shadow:inset 1px 2px 4px #0007,0 1px 1px #e5944777;padding:0;border:0}.piece:before{content:'';display:block;position:absolute;inset:1%;background:var(--item) center/contain no-repeat;filter:drop-shadow(0 3px 2px #0006)}.piece.on:before{background-image:var(--bright)}.tray.draw{touch-action:none;user-select:none}.piece:hover{z-index:2}.draw .piece:hover{outline:2px solid #fff2bf}.piece.reveal{animation:pop .5s both}.tray.miniature{width:min(90%,31vh,340px);margin:0 auto}.prize{margin:7vh auto;max-width:650px;text-align:center;width:92%}.prize strong{font:65px Book;color:#ffd98b}.prize .row{margin-top:24px}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px) scale(.8)}70%{transform:translateY(2px) scale(1.04)}100%{opacity:1;transform:none}}
+canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-shadow(0 9px 8px #17080470)}.code{text-align:center;padding:20px;min-width:60%;font:clamp(30px,4vw,85px) Book;color:#ffe0a2}.code span{vertical-align:middle}.code .frac{font-size:.77em}.shade{background:radial-gradient(ellipse,#200b0599,#200b0533 75%,transparent);border-radius:24px;backdrop-filter:blur(5px)}
+@media(max-height:820px){header{padding:7px 3vw;min-height:58px}.game{min-height:calc(100svh - 58px)}.sheet,#ctrl,#calc3{gap:7px}.sheet{padding:18px}.keys button{min-height:34px;padding:3px}.sheet h2{font-size:39px}.gold{padding:10px 14px}.sheet p{font-size:17px}.intro{min-height:calc(100svh - 58px)}}
+@media(max-width:980px){.rooms{grid-template-columns:repeat(3,1fr);gap:26px 13px}.room{min-height:120px}.hero{width:70%}.game{grid-template-columns:minmax(0,1fr) minmax(365px,45%);gap:2vw;padding-inline:2vw}.sheet{padding:18px}.brand b{font-size:20px}}
+@media(max-width:730px){.game{display:flex;flex-direction:column;gap:14px;padding:4px 10px 25px}.sheet,.stage{width:100%}.stage{gap:6px}.tray{width:min(90%,40svh)}.tray.draw{width:min(94%,52svh)}canvas.view{width:min(94%,44svh)}.brand svg{display:none}.brand b{font-size:16px}.caps,small{font-size:10px;letter-spacing:.07em}.round{width:35px;height:35px}header{padding:9px 10px;min-height:55px}header .row{gap:5px;flex-wrap:nowrap}.hero{width:100%;padding-block:5vh}.hero h1{font-size:13vw}.hero .caps{font-size:10px}.rooms{grid-template-columns:repeat(2,1fr)}.room:last-child{grid-column:1/-1}.room small{font-size:10px}.room b{font-size:20px}.tag{font-size:14px}.sheet,#ctrl,#calc3{gap:8px}.sheet p{font-size:17px}.map .row{gap:4px}.map button{font-size:13px;overflow-wrap:anywhere}.map h3{font-size:20px}.mini{font-size:14px;padding:8px}.gold{font-size:17px;padding:10px}.game{justify-content:center}.sheet h2{font-size:38px}.stage .row{gap:5px}.row .ghost{font-size:14px}.keys button{min-height:37px}.intro{min-height:calc(100svh - 55px)}}
+.keys button.gold{background:linear-gradient(#fff5c3,#f7bd61 58%,#de812b);font-weight:bold}.keys .eq{font-size:23px}
+#ratio td{text-align:center}.tray.draw .piece{cursor:crosshair}.piece:focus-visible{z-index:5}
+@media(min-width:731px) and (max-height:900px){.sheet,#ctrl,#calc3{gap:8px}.keys button{min-height:37px}.sheet{padding:21px}}
+@media(max-height:710px) and (min-width:731px){.keys button{min-height:30px;font-size:18px;padding:3px}.sheet,#ctrl,#calc3{gap:5px}.sheet{padding:16px}.sheet h2{font-size:34px}.sheet p{font-size:16px}.mini{padding:6px 10px}.entry input{font-size:22px}.gold{padding:8px 14px}}
+@media(max-width:420px){.hero .gold{padding-inline:19px}.sheet{padding:16px}.row{gap:6px}.room b{font-size:19px}}
+.product{margin:0;width:min(100%,98svh,1130px);padding:6px;border:1px solid #ffd586;border-radius:20px;box-shadow:0 12px 40px #0e0403aa,inset 0 0 0 3px #50240b,inset 0 0 0 5px #ca9355;background:var(--walnut);overflow:hidden}
+.product img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px 14px 0 0;border-bottom:1px solid #c4925f}
+.product img.photo8{object-position:88% 50%}
+.product figcaption{padding:clamp(10px,1.35vw,25px);text-align:left;font:clamp(16px,1.4vw,27px)/1.2 Georgia}
+.product b{color:#ffdc91;white-space:nowrap;font:bold 1.1em Arial}
+.measure{position:relative;margin:12px 0;height:clamp(14px,1.65vw,29px);border:1px solid #cf9959;border-radius:7px;overflow:hidden;background:#160904;box-shadow:inset 0 1px 5px #000b}
+.measure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#ffe1a88a calc(10% - 1px) 10%)}
+.measure i{width:0;display:block;height:100%;background:linear-gradient(#fff4ba,#f5be5d 42%,#c77e20);box-shadow:inset -2px 0 0 #fff7c0}
+#scene:has(.product)+.tag:empty{display:none}
+@media(max-width:730px){.product{width:min(100%,510px)}.product figcaption{font-size:15px}.measure{margin:7px 0}.product .line{gap:4px}}
+.pdf{color:#ffdc95;background:#220e03ca;border:1px solid #c9924c;border-radius:9px;padding:6px 9px;text-decoration:none;font:bold 14px Arial}.pdf:hover{color:white}.entry b{white-space:nowrap}html:lang(zh) h1{font-size:min(6vw,11vh);line-height:1.28}html:lang(zh) h2{font:600 clamp(28px,2.4vw,47px)/1.32 serif}html:lang(zh) .room b{line-height:1.25}html:lang(en) h1,html:lang(es) h1{font-size:min(7vw,12vh)}@media(max-width:730px){.brand .caps{font-size:9px}.brand b{font-size:14px}.pdf{font-size:12px;padding:5px}.brand{min-width:0}.hero h1,html:lang(en) h1,html:lang(es) h1{font-size:12vw}html:lang(zh) h1{font-size:10vw}}@media(max-width:370px){header .round{height:30px;width:30px}header{padding-inline:6px}.brand b{font-size:13px}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.rates{width:min(96%,660px);padding:4%;background:#230e05eb;border:1px solid #bb843d;border-radius:20px}.rates table{width:100%;font-size:clamp(16px,2vw,30px);margin:14px auto;border-collapse:collapse}.rates td,.rates th{text-align:center;border:1px solid #bf914b;padding:.42em;color:#321304;text-shadow:none;font-weight:bold}.samples{height:clamp(72px,16vh,160px);background:var(--p0) 26% center/contain no-repeat,var(--p1) 74% center/contain no-repeat}.rates .measure{height:16px;background:#100701;margin:8px 0 15px;border-radius:20px}.rates i{display:block;height:100%;background:linear-gradient(#c78734,#ffe59d,#b06718);border-radius:20px}
+.option{font-size:clamp(23px,2.1vw,38px);min-width:23%;padding:12px 18px}.option[aria-pressed=true]{background:#ffde9e;color:#321303;outline:3px solid #ffc76b;outline-offset:3px}#oven{width:100%;display:block;touch-action:manipulation}.mathBoard{display:grid;place-items:center;width:100%;min-height:19vh;background:linear-gradient(120deg,#260e03ee,#180802da);box-shadow:0 12px 45px #13070096,inset 0 0 0 5px #341904;border:2px solid #e6b874;border-radius:22px}.mathBoard>*{grid-area:1/1}.mathFace{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22em;padding:24px;color:#ffe1a3;font:clamp(30px,4vw,85px) Georgia}.mathBoard.scale .mathFace{align-self:start;padding:1.6% 1%}.mathFace .frac{font-size:1em}.sheet p .frac,.solution .frac{font-size:1.04em;color:#ffe1ac}.frac span{padding:1px 5px}#error:empty{display:none}#error{color:#ffdc91}.stage{gap:16px}.sheet .row{flex-wrap:wrap}.room b{line-height:1.3}.hero h1{font-size:min(8vw,13vh)}#status{font-size:16px;text-align:center}.mathFace.long{font-size:clamp(20px,3vw,54px)}@media(max-width:730px){.hero h1{font-size:12vw}.stage{gap:6px}.mathFace.long{font-size:4vw}.mathBoard.scale .mathFace{font-size:6.4vw}.game{justify-content:flex-start}.sheet h2{line-height:1.22}.sheet .option{padding:10px 12px}}#oven{width:min(100%,119vh);height:auto}.mathBoard.scale .mathFace{font-size:clamp(22px,3vw,60px)}.mathBoard.scale #oven{width:100%}#scene{display:flex;flex-direction:column;justify-content:center;gap:12px}.bakery{width:100%;border-radius:24px;padding:4px;background:var(--walnut);box-shadow:0 12px 32px #110300aa,inset 0 0 0 2px #c88d48,inset 0 0 0 6px #351402,inset 0 0 0 7px #996035}.equation{background:#1b0902ed;border:1px solid #d5a35b;padding:10px 24px;border-radius:14px;font:bold clamp(21px,2.4vw,47px) Georgia;color:#ffe4a0}.equation:empty{display:none}.equation .frac{font-size:.87em}.banquet{font:clamp(22px,2.5vw,46px) Book,Georgia;color:#ffe4a3;margin:0 0 3vh;text-shadow:0 3px 4px #000}.hero h1{margin-bottom:2vh}.hero{max-width:62%}.hero .caps{line-height:1.55}.hero h1 span{white-space:nowrap}#oven{margin:auto;max-width:100%}#status .frac{font-size:21px}.tag{line-height:1.45}#ctrl .option{min-width:24%}@media(max-width:730px){.hero{max-width:100%}.banquet{font-size:6vw}.hero h1{font-size:12vw}.equation{font-size:22px;padding:6px 12px}.stage #scene{gap:7px}.brand .caps{font-size:9px}.room b{font-size:17px}}@media(max-height:790px) and (min-width:731px){.hero h1{font-size:min(7vw,10vh)}.banquet{margin-bottom:1vh}.stage #oven{width:min(100%,95vh)}.stage{gap:5px}.equation{font-size:24px}} #dust{width:100%;height:100%}#scene .bakery{max-width:100%}#scene #oven{display:block;width:100%;height:auto;border-radius:20px;max-width:none}.stage .equation{font-size:clamp(18px,2vw,40px);max-width:100%}.sheet .row{flex-wrap:wrap}.room b{line-height:1.1}#caption{display:none}@media(max-width:730px){.stage .equation{font-size:17px}.sheet h2{font-size:33px}} .pdf{color:#ffdc95;background:#220e03ca;border:1px solid #c9924c;border-radius:9px;padding:6px 9px;text-decoration:none;font:bold 14px Arial}.pdf:hover{color:white}.entry b{white-space:nowrap}html:lang(zh) h1{font-size:min(6vw,11vh);line-height:1.28}html:lang(zh) h2{font:600 clamp(28px,2.4vw,47px)/1.32 serif}html:lang(zh) .room b{line-height:1.25}html:lang(en) h1,html:lang(es) h1{font-size:min(7vw,12vh)}@media(max-width:730px){.brand .caps{font-size:9px}.brand b{font-size:14px}.pdf{font-size:12px;padding:5px}.brand{min-width:0}.hero h1,html:lang(en) h1,html:lang(es) h1{font-size:12vw}html:lang(zh) h1{font-size:10vw}}@media(max-width:370px){header .round{height:30px;width:30px}header{padding-inline:6px}.brand b{font-size:13px}}#scene small{font:600 clamp(14px,1.3vw,24px)/1.5 Georgia;color:#fff4d6;background:#221208ee;border:1px solid #c39158;padding:9px 15px;border-radius:12px}.cols{width:100%;border:3px double #f2c578;background:#1a0d05ed;border-radius:18px;padding:4% 2%;box-shadow:0 12px 30px #130600a1}.colrow{display:flex;align-items:center;justify-content:center;gap:.07em;font:bold min(4.5vw,7.5vh) monospace;line-height:1.55}.colrow span{width:1.15em;height:1.55em;border-radius:6px;border:1px solid #805632}.colrow b{color:#ffbf62}.colrow .hot{background:linear-gradient(#ffebae,#d3973b);color:#281000}.colrow:last-child{border-top:2px solid #ffd391;margin-top:.11em;padding-top:.12em;color:#ffdc91}.colpad button{min-height:48px}#stepNote{color:#ffe0a2;text-align:center;min-height:1.3em}@media(max-width:730px){.colrow{font-size:8vw}}@media(min-width:731px) and (max-width:1000px){.colrow{font-size:3.8vw}}</style>
+<body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="Inicio"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="Ejercicios y soluciones" href="/assets/boulangerie-operations-6e/es.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="Misiones" title="Misiones">☷</button><button id="audio" class="round" onclick="mute()" aria-label="Sonido"></button><button class="round" onclick="full()" aria-label="Pantalla completa" title="Pantalla completa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
+<main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const media=['/assets/boulangerie-fractions-2-6e/banquet.webp','/assets/boulangerie-fractions-6e/home.webp','/assets/chocolaterie-pourcentages-6e/3.webp','/assets/patisserie-fractions-6e/paris.webp','/assets/chocolaterie-pourcentages-6e/4.webp','/assets/boulangerie-fractions-2-6e/banquet.webp']
+const $=id=>document.getElementById(id),root=$('main'),dlg=$('dlg'),photos=media,sounds=['/assets/laboratoire-leonard-cm2/0.mp3', '/assets/laboratoire-leonard-cm2/1.mp3', '/assets/laboratoire-leonard-cm2/2.mp3', '/assets/laboratoire-leonard-cm2/3.mp3'].map(s=>new Audio(s)),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),roman=['I','II','III','IV','V']
+let sound=true,m=-1,n=0,q,answers=[],done={},locked=false,stamp=0,burst=0,items=[],selected=new Set(),motion=0,deck=[]
+try{done=JSON.parse(localStorage.fournilOperations6v1es||'{}')}catch{}
+function fx(i){if(!sound)return;let a=sounds[i];a.currentTime=0;a.volume=[.26,.42,.3,.28][i];a.play().catch(()=>{})}
+function mute(change=true){if(change)sound=!sound;sounds.forEach(a=>a.muted=!sound);$('audio').innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z '+(sound?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15')+'"/></svg>';$('audio').title=sound?'Silenciar':'Activar sonido'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function enter(i){if(!document.fullscreenElement)full();start(i)}
+function tag(s){return '<div class="tag">'+s+'</div>'}
+function reset(){stamp++;motion++;sounds[0].pause();dlg.close()}
+function setRoom(i){$('bg').style.backgroundImage='url('+photos[i+1]+')';$('brand').textContent=(i<0?'Matemáticas':'Sala '+roman[i])+' · 6.º';$('sub').textContent=i<0?'Cálculo · Capítulo III':rooms[i];document.body.classList.toggle('home',i<0)}
+function home(){reset();m=-1;setRoom(-1);root.innerHTML=`<div class="intro"><div class="hero"><div class="caps">✦　 Cálculo · Capítulo III　 ·　 6.º　 ✦</div><h1><span>La panadería</span>extraordinaria</h1><div class="banquet">Las cuentas del castillo</div><button class="gold" onclick="enter(0)">Abrir los registros　→</button></div><div><div class="caps">5 salas · 15 misiones · 75 retos</div><div class="rooms">${rooms.map((r,i)=>`<button class="room" onclick="journal(${i})" id="r${i}"><span class="seal">${roman[i]}</span><b>${r}</b><small>Misiones ${3*i+1} a ${3*i+3}</small></button>`).join('')}</div></div></div>`;rooms.forEach((_,i)=>$('r'+i).style.backgroundImage='linear-gradient(transparent 15%,#160600ee 96%),url('+photos[i+1]+')');scrollTo(0,0)}
+function modal(title,content){dlg.innerHTML='<div class="line"><h2>'+title+'</h2><button class="round" onclick="dlg.close()" aria-label="Cerrar">×</button></div>'+content;if(!dlg.open)dlg.showModal()}
+function journal(at){fx(2);modal('Cuaderno del panadero','<div class="map">'+rooms.map((r,i)=>at!=null&&at!==i?'':'<section><h3>'+roman[i]+' · '+r+'</h3><div class="row">'+seq(3,j=>{let k=i*3+j;return '<button onclick="enter('+k+')">'+(k+1)+'. '+titles[k]+(done[k]!=null?'<b>✦ '+done[k]+'/5</b>':'')+'</button>'})+'</div></section>').join('')+'</div><br><div class="row"><button onclick="home()">Inicio</button>'+(at!=null?'<button onclick="journal()">Ver todo</button>':'')+(m>=0?'<button class="gold" onclick="dlg.close()">Continuar</button>':'')+'</div>')}
+
+const fmt=x=>Number(x.toFixed(7)).toLocaleString('fr-FR',{maximumFractionDigits:7}),F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',num=(x,u='')=>fmt(x)+(u?' '+u:'')
+const rooms=['El obrador','La chocolatería','La sala de pedidos','Las pesadas','El banquete real']
+const titles=['El vocabulario del panadero','Los números de la receta','La primera hornada','Las reservas de cacao','Las ventas del día','El primer paso','Las cajas de dulces','Los pedidos colectivos','Paréntesis anidados','El peso de los sacos','La reserva de harina','Pesadas misteriosas','El precio de las bandejas','Grandes multiplicaciones','El festín del rey']
+let choice=null,marker=null
+const N=fmt,opnames=['suma','diferencia','producto'],ops=['+','−','×'],calc=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:a*b
+const memos=[
+'El resultado de una suma es la suma y el de una resta es la diferencia. Los números de una suma o una resta son sus términos. Al multiplicar factores obtenemos un producto.',
+'Si solo hay sumas y restas, calcula de izquierda a derecha. En cada paso, sustituye los dos primeros números y su signo por el resultado.',
+'Empieza por los paréntesis más internos. Sustituye la operación que contienen por su resultado y repite hasta que no queden paréntesis.',
+'Alinea las unidades y las comas decimales. Añade ceros a la derecha si hace falta. Calcula de derecha a izquierda sin olvidar las llevadas.',
+'Multiplica sin las comas. Desplaza cada nuevo producto parcial un lugar a la izquierda. El producto debe tener tantas cifras decimales como los dos factores juntos.'
+]
+function lesson(){modal('Los consejos del panadero','<p>'+memos[Math.floor(m/3)]+'</p>'+(m===14?'<p>'+memos[2]+'</p>':''))}
+function build(m,k){
+ let v={u:'',desc:['El recetario','El registro de la chocolatería','La hoja de pedido','La balanza del panadero','El registro del banquete'][Math.floor(m/3)],hint:memos[Math.floor(m/3)]}
+ function make(s,face,a,steps,u='',opts=null){
+ return {...v,s,face,a,steps,u,opts,why:steps.join('　→　')+(u?' '+u:'')+'.'}}
+ let a=[18,42,7,24,9][k],b=[13,16,8,12,6][k],j=[0,1,2,1,2][k],o=ops[j],z=calc(a,o,b),eq=N(a)+' '+o+' '+N(b)
+ if(m===0){
+ let f=eq+' = '+N(z)
+ return make('¿Cómo se llama el resultado de esta operación?',f,j,[f,'Resultado: '+opnames[j]],'',opnames)}
+ if(m===1){
+ let t=k===0||k===2||k===4,f=['6 × 14 = 84','32 + 17 = 49','9 × 12 = 108','65 − 29 = 36','13 × 15 = 195'][k],pair=f.split(' = ')[0].replace(/ [+−×] /,' y ')
+ return make('¿Cómo se llaman los números '+pair+' en esta operación?',f,t?1:0,[pair,t?'Son los factores':'Son los términos'],'',['términos','factores','productos'])}
+ if(m===2){
+ let f=['La suma de 14 y 27','El producto de 12 por 8','La diferencia entre 53 y 19','La suma de 8,6 y 5,75','El producto de 3,5 por 6'][k]
+ return make('Escribe la operación y calcula el resultado.',f,[41,96,34,14.35,21][k],[['14 + 27','12 × 8','53 − 19','8,6 + 5,75','3,5 × 6'][k],['41','96','34','14,35','21'][k]])}
+ if(m<=5){
+ let [x,y,w]=[[[48,12,9],[64,17,28],[85,36,14],[125,48,39],[208,67,84]],[[12.5,4.75,3],[35.8,9.25,4.5],[58.3,12.7,6.45],[100,39.95,7.8],[87.6,18.05,23.9]],[[75,19,12],[44,23,17],[95,52,18],[42.5,7.8,12],[105,45.5,23.7]]][m-3][k]
+ let p=(m===5?k===1:k===0)?'+':'−',r=k===2?'−':p==='+'?'−':'+',h=calc(x,p,y),last=calc(h,r,w),f=N(x)+' '+p+' '+N(y)+' '+r+' '+N(w),g=N(h)+' '+r+' '+N(w)
+ if(m===5){let opts=[g,N(x)+' '+p+' '+N(calc(y,r,w)),N(x)+' '+p+' '+N(y)];opts.push(...opts.splice(0,k%3));return make('¿Qué expresión se obtiene al realizar solo la primera operación de la izquierda?',f,opts.indexOf(g),[g,N(last)],'',opts)}
+ return make(m===3?'El registro indica las entradas (+) y salidas (−) de tabletas de chocolate. ¿Cuántas quedan?':'Los cobros aumentan el dinero de la caja y los reembolsos lo reducen. ¿Cuánto dinero queda?',f,last,[g,N(last)],m===3?'tabletas':'€')}
+ if(m<=8){
+ let x=[4,5,8,6,9][k],y=[12,15,18,24,27][k],w=[3,6,5,8,9][k],d=[2,3,7,4,8][k],p=k%2?'−':'+',g=calc(y,p,w)
+ if(m===6)return make('Cada caja contiene '+y+' galletas '+(p==='+'?'y '+w+' macarons.':'de las que retiramos '+w+' galletas rotas.')+' ¿Cuántos dulces quedan en '+x+' cajas en total?',x+' × ('+y+' '+p+' '+w+')',x*g,[x+' × '+g,N(x*g)],'dulces')
+ if(m===7){let h=x+d;return make('¿Cuántos dulces se han pedido? El primer paréntesis indica el número de cajas y el segundo los dulces por caja.', '('+x+' + '+d+') × ('+y+' '+p+' '+w+')',h*g,[h+' × ('+y+' '+p+' '+w+')',h+' × '+g,N(h*g)],'dulces')}
+ let h=w+d,L=k%2?70:x,O=k%2?'−':'×',val=calc(L,O,y-h)
+ return make('Calcula cuántas galletas se servirán respetando los paréntesis.',L+' '+O+' ('+y+' − ('+w+' + '+d+'))',val,[L+' '+O+' ('+y+' − '+h+')',L+' '+O+' '+(y-h),N(val)],'galletas')}
+ if(m<=13){
+ let [x,y]=[[[13.4,8.35],[26.78,15.6],[48.95,7.08],[109.7,36.825],[78.645,23.89]],[[23.75,8.4],[32.6,17.85],[100,48.76],[50.04,18.975],[204.3,96.875]],[[8.75,6.5],[24.8,9.65],[13.875,7.45],[65.05,38.275],[98.735,26.98]],[[3.25,4],[7.8,12],[12.45,16],[18.75,24],[24.85,35]],[[4.5,2.3],[13.6,3.75],[28.45,6.2],[105.7,4.08],[732.6,3.49]]][m-9][k]
+ let sign=m>=12?'×':m===10||m===11&&k%2?'−':'+',ans=calc(x,sign,y),dp=t=>(String(t).split('.')[1]||'').length,places=sign==='×'?dp(x)+dp(y):Math.max(dp(x),dp(y)),fixed=t=>t.toFixed(places).replace('.',',')
+ let A=Math.round(x*10**dp(x)),B=Math.round(y*10**dp(y))
+ v.col={x,y,sign,A,B,places,top:sign==='×'?N(x):fixed(x),bottom:sign==='×'?N(y):fixed(y),result:fixed(ans)}
+ let say=m===12?'Una bandeja cuesta '+N(x)+' €. Calcula el precio de '+y+' bandejas.':m===13?'Coloca la multiplicación en tu cuaderno y escribe el producto.':sign==='+'?'Se junta la harina de dos sacos. Coloca la suma y calcula la masa total.':'Se retira la segunda cantidad de la primera. Coloca la resta y calcula la masa restante.'
+ let res=make(say,N(x)+' '+sign+' '+N(y),ans,[N(ans)],m===12?'€':m===13?'':'kg')
+ res.why=(sign==='×'?A+' × '+B+' = '+N(A*B)+'. Coloca la coma para dejar '+places+' cifra'+(places>1?'s':'')+(places>1?' decimales. ':' decimal. '):'Las comas están alineadas. Calcula de derecha a izquierda. ')+res.face+' = '+num(ans,res.u)+'.';return res}
+ let [s,f,steps,a1,u]=[
+ ['En cada una de las 8 mesas se ponen 12 brioches y 5 panes. ¿Cuántas piezas hacen falta en total?','8 × (12 + 5)',['8 × 17','136'],136,'dulces'],
+ ['Hay 80 € en caja. El panadero paga 23,75 € por la fruta y 18,50 € por la mantequilla. ¿Cuánto queda?','80 − (23,75 + 18,50)',['80 − 42,25','37,75'],37.75,'€'],
+ ['Cada uno de los 15 invitados recibe dos panecillos que cuestan 1,25 € y 0,85 € respectivamente. ¿Cuánto cuestan en total?','15 × (1,25 + 0,85)',['15 × 2,10','31,50'],31.5,'€'],
+ ['De cada bandeja de 24 brioches se reservan 7 para el rey y 4 para la reina. ¿Cuántos quedan en 9 bandejas?','9 × (24 − (7 + 4))',['9 × (24 − 11)','9 × 13','117'],117,'brioches'],
+ ['El rey paga con 200 € por 12 cestas. Cada una contiene un pastel de 8,75 € y un pan de 3,50 €. ¿Cuánto hay que devolverle?','200 − (12 × (8,75 + 3,50))',['200 − (12 × 12,25)','200 − 147','53'],53,'€']][k]
+ v.hint=memos[2];return make(s,f,a1,steps,u)
+}
+function scene(){return '<div class="bakery"><canvas id="oven" width="3840" height="2160" role="img"></canvas></div><div class="equation" id="equation"></div>'}
+function explain(){render(true)}
+function render(show=false){
+ const el=$('oven'),c=el.getContext('2d'),token=++motion,D=q.col,photo=new Image(),t0=performance.now()
+ photo.src=photos[1+Math.floor(m/3)]
+ el.setAttribute('aria-label',q.face+(show?' → '+q.steps.join(' → '):''))
+ $('equation').textContent=show?q.face+' = '+(q.opts?q.opts[q.a]:num(q.a,q.u)):q.col?q.face+' = ?':'¡Te toca!'
+ if(show&&q.opts)$('equation').textContent=q.opts[q.a]
+ c.setTransform(3,0,0,3,0,0)
+ function box(x,y,w,h,r,fill,edge){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(edge){c.lineWidth=2;c.strokeStyle=edge;c.stroke()}}
+ function label(text,x,y,size,color='#ffedc8',align='center',max=1090,font='Georgia'){c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.font='bold '+size+'px '+font;c.fillText(text,x,y,max)}
+ let rows=[]
+ if(D&&D.sign==='×')rows=[...String(D.B)].reverse().map((d,i)=>D.A*Number(d)*10**i)
+ let final=show?(D?rows.length*520+D.result.length*200+600:q.steps.length*700+500):600
+ function draw(now){
+ if(token!==motion||!el.isConnected)return
+ let time=matchMedia('(prefers-reduced-motion: reduce)').matches?final:now-t0
+ c.fillStyle='#190b06';c.fillRect(0,0,1280,720)
+ if(photo.naturalWidth)c.drawImage(photo,0,0,1280,720)
+ let grad=c.createLinearGradient(0,0,0,720);grad.addColorStop(0,'#1d080112');grad.addColorStop(1,'#130600b0');c.fillStyle=grad;c.fillRect(0,0,1280,720)
+ let w=D?840:1120,X=(1280-w)/2,Y=D?42:show?142:330
+ c.save();c.translate(0,18*Math.exp(-time/105))
+ box(X,Y,w,670-Y,28,'#1b0c06ee','#f1b969');box(X+10,Y+10,w-20,650-Y,22,'#25160e88','#895128')
+ label('✦    '+q.desc.toUpperCase()+'    ✦',640,Y+62,30,'#f3bf73')
+ if(!D){
+ label(q.face,640,Y+186,75,'#fff2d6','center',1030)
+ if(show)q.steps.forEach((s,i)=>{let f=Math.min(1,Math.max(0,(time-250-i*700)/310));c.globalAlpha=f;let y=Y+278+i*82+22*(1-f);label((q.opts&&m<2?'':'= ')+s,640,y,56,i===q.steps.length-1?'#ffcd6c':'#fff4dd')})
+ }else{
+ let digits=Math.max(D.top.length,D.bottom.length,D.result.length)+1,dx=Math.min(82,690/digits),right=640+(digits-1)*dx/2
+ function line(s,y,color,rev=false,start=0){
+  Array.from(s).reverse().forEach((ch,i)=>{let f=rev?Math.max(0,Math.min(1,(time-start-i*200)/150)):1;c.save();c.globalAlpha=f;label(ch,right-i*dx,y+(1-f)*15,62,ch===','?'#ff9b50':color,'center',dx-2,'monospace');c.restore()})}
+ for(let i=0;i<digits;i++)box(right-dx*i-dx/2+2,144,dx-4,478,6,'#ffe5ac0c','#ebbe792b')
+ line(D.top,195,'#fff1d2');line(D.bottom,273,'#fff1d2');label(D.sign,right-(digits-1)*dx,273,58,'#ffcb71')
+ box(640-digits*dx/2,314,digits*dx,4,2,'#eecc91')
+ if(show&&rows.length){rows.forEach((v,i)=>{if(time>200+i*520)line(String(v),360+i*66,'#ffdeaa')});box(640-digits*dx/2,344+rows.length*66,digits*dx,3,1,'#eecc91')}
+ let y=rows.length?389+rows.length*66:386
+ if(show)line(D.result,y,'#ffcd62',true,300+rows.length*520)
+ else line('?',y,'#ffc665')
+ if(!rows.length||!show)label(rows.length?'Multiplica sin comas y coloca la coma al final.':'Alinea las comas y empieza por la derecha.',640,546,30,'#ffdd9e','center',745)
+ }
+ c.restore()
+ if(time<final||!photo.complete)requestAnimationFrame(draw)
+ }
+ requestAnimationFrame(draw)
+}
+function keypad(){
+ return '<div id="calc3"><div class="line"><small>Calculadora</small></div><output id="trace3" aria-live="polite"></output><div class="entry"><input id="entry" inputmode="decimal" placeholder="?" autocomplete="off" maxlength="64" aria-label="Operación o respuesta" oninput="clean3()"><b id="unit">'+q.u+'</b></div><div class="keys">'+['7','8','9','÷','(','4','5','6','×',')','1','2','3','−','⌫','0',',','C','+','%','='].map(k=>'<button class="'+(k==='='?'eq':k==='%'?'gold':'')+'" aria-label="'+({'⌫':'Borrar el último signo','C':'Borrar todo','%':'Porcentaje','=':'Resultado'}[k]||k)+'" onclick="press3(this.textContent)">'+k+'</button>').join('')+'</div></div>'
+}
+function clean3(){
+ let e=$('entry')
+ e.value=e.value.replace(/[Xx*]/g,'×').replaceAll('/','÷').replaceAll('-', '−').replaceAll('.',',').replace(/[^0-9,()+×÷−%]/g,'')
+ $('unit').textContent=q.u==='%'&&e.value.endsWith('%')?'':q.u;delete e.dataset.result;$('trace3').textContent=''
+}
+function calculate3(){
+ const e=$('entry'),out=$('trace3')
+ if(e.dataset.result)return true
+ let s=e.value.replace(/([0-9)%])(?=\()/g,'$1×').replace(/([)%])(?=[0-9])/g,'$1×'),i=0
+ if(!s){out.textContent='Escribe un número o una operación.';return false}
+ function atom(){
+   if(s[i]==='−'||s[i]==='+'){const sign=s[i++];return (sign==='−'?-1:1)*atom()}
+   let v
+   if(s[i]==='('){i++;v=sum();if(s[i++]!==')')throw Error('Cierra el paréntesis.')}
+   else{let z=/^(?:[0-9]+(?:,[0-9]*)?|,[0-9]+)/.exec(s.slice(i));if(!z)throw Error('Revisa la operación.');i+=z[0].length;v=+z[0].replace(',','.')}
+   if(s[i]==='%'){i++;v/=100}
+   return v
+ }
+ function product(){let x=atom();while('×÷'.includes(s[i])&&i<s.length){let op=s[i++],y=atom();if(op==='÷'&&y===0)throw Error('No se puede dividir entre cero.');x=op==='×'?x*y:x/y}return x}
+ function sum(){let x=product();while(i<s.length&&'+−'.includes(s[i])){let op=s[i++],y=product();x=op==='+'?x+y:x-y}return x}
+ try{
+ let x=sum()
+ if(i!==s.length)throw Error('Revisa la operación.')
+ const suffix=q.u==='%'&&/^[0-9]+(?:,[0-9]*)?%$/.test(s)
+ if(suffix)x*=100
+ if(!Number.isFinite(x)||Math.abs(x)>1e12)throw Error('El resultado es demasiado grande.')
+ e.value=Number(x.toFixed(10)).toLocaleString('fr-FR',{useGrouping:false,maximumFractionDigits:10}).replace('-','−')
+ $('unit').textContent=q.u;e.dataset.result='1';out.textContent=s+' = '+e.value+(suffix?' %':'')
+ return true
+ }catch(err){out.textContent=err.message;return false}
+}
+function press3(k){
+ const e=$('entry');if(!e||locked)return
+ if(k==='=')return calculate3()
+ if(q.interactive&&k==='C')return clearTray()
+ if(k==='%'&&!/[0-9)]$/.test(e.value)){$('trace3').textContent='Escribe primero un número.';return}
+ if(k==='C'||(e.dataset.result&&/^[0-9,(]$/.test(k)))e.value=''
+ e.value=k==='⌫'?e.value.slice(0,-1):k==='C'?'':(e.value+k).slice(0,64)
+ clean3();e.scrollLeft=e.scrollWidth
+}
+document.addEventListener('keydown',e=>{
+ if(dlg.open||m<0||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('#ratio'))return
+ if(e.key==='Enter'&&e.target.tagName==='BUTTON'&&!e.target.closest('.keys'))return
+ if(e.key==='Enter'&&$('next')){e.preventDefault();next();return}
+ if(!$('entry'))return
+ let k=({Backspace:'⌫',Delete:'C',Escape:'C',Enter:'=',c:'C'})[e.key]||e.key
+ if(!/^[0-9.,()xX*+×÷/=C%⌫−-]$/.test(k))return
+ if(e.target===$('entry')&&!['=','C'].includes(k)&&!$('entry').dataset.result)return
+ e.preventDefault();press3(k)
+})
+function start(i){colMode=true;
+ reset();fx(2);m=i;answers=[];n=0;deck=[0,1,2,3,4];setRoom(Math.floor(i/3));ask()
+}
+function selectAnswer(i){
+ if(locked)return
+ choice=i
+ document.querySelectorAll('.option').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+}
+const guideText=[["Milésimas", "Centésimas", "Décimas", "Unidades", "Decenas", "Centenas"], "Parte decimal en", "Llevada recibida:", "Suma:", "Comprobar", "Calculadora", "Empezar por la derecha", "Introduce la cifra de la columna dorada.", "Cifra escrita:", "Llevada a la izquierda:", "Escribe la cifra", "Columna a columna"]
+let colMode=true, colOrder=[],colAt=0,colStack=[],colFilled=[],colMiss=false
+function prepareCols(){
+ const d=q.col,p=d.places
+ let X=Math.round(d.x*10**p),Y=Math.round(d.y*10**p),len=String(X+Y).length,carry=0
+ colStack=[]
+ for(let i=0;i<len;i++){
+  const a=X%10,b=Y%10,total=a+b+carry
+  colStack.push({a,b,carry,total,digit:total%10,name:guideText[0][i-p+3]})
+  X=Math.floor(X/10);Y=Math.floor(Y/10);carry=Math.floor(total/10)
+ }
+ colOrder=colStack.map((_,i)=>(i+p)%len)
+ colAt=0;colFilled=[];colMiss=false;showCols()
+}
+function showCols(){
+ let t=guideText,C=colStack,idx=colOrder[colAt],r=C[idx],d=q.col,p=d.places
+ function row(k,sign){
+  let s='<div class="colrow"><span>'+sign+'</span>'
+  for(let i=C.length-1;i>=0;i--){
+   let pos=C.length-1-i, str=k==='res'?null:d[k].replace(/[,.]/,'').padStart(C.length,' ')
+   let value=str?str[pos]:colFilled[i]??'·'
+   s+='<span class="'+(i===idx?'hot':'')+'">'+value+'</span>'
+   if(i===p)s+='<b>'+d.result.match(/[,.]/)[0]+'</b>'
+  }
+  return s+'</div>'
+ }
+ let h='<div class="cols">'+row('top','')+row('bottom','+')+row('res','')+'</div>'
+ let part=idx===p&&colAt===0?'<small>'+t[1]+' '+t[0][3-p].toLowerCase()+' · '+d.top.slice(-p)+' + '+d.bottom.slice(-p)+' = '+String(Math.round(d.x*10**p)%10**p+Math.round(d.y*10**p)%10**p).padStart(p,'0')+' · '+t[2]+' '+r.carry+'</small>':''
+ $('scene').innerHTML=h+part
+ if(!r){
+  $('ctrl').innerHTML='<div class="solution">'+t[3]+' '+d.result+' kg</div><button class="gold" onclick="finishCols()">'+t[4]+'</button>';return
+ }
+ let line=r.a+' + '+r.b+(r.carry?' + 1':'')+' = ?'
+ $('ctrl').innerHTML='<div class="row"><button class="mini ghost" onclick="colMode=false;ask()">'+t[5]+'</button>'+(colAt===0?'<button class="mini ghost" onclick="colOrder=colStack.map((_,i)=>i);showCols()">'+t[6]+'</button>':'')+'</div><div class="solution" aria-live="polite"><b>'+ (colAt+1)+' / '+C.length+' · '+r.name+'</b><br>'+line+'　·　'+t[2]+' '+r.carry+'<br>'+t[7]+'</div><div class="keys colpad">'+seq(10,i=>'<button onclick="colKey('+i+')">'+i+'</button>')+'</div><div id="stepNote" role="status">'+(colAt?t[8]+' '+C[colOrder[colAt-1]].digit+' · '+t[9]+' '+Math.floor(C[colOrder[colAt-1]].total/10):'')+'</div>'
+}
+function colKey(v){
+ if(m!==9||!colMode||locked||!$('stepNote'))return
+ let i=colOrder[colAt],r=colStack[i]
+ if(v!==r.digit){colMiss=true;fx(3);$('stepNote').textContent=r.a+' + '+r.b+(r.carry?' + 1':'')+' = '+r.total+' · '+guideText[10]+' '+r.digit;return}
+ fx(2);colFilled[i]=v;colAt++;showCols()
+}
+function finishCols(){
+ if(locked||colAt!==colStack.length)return
+ $('scene').innerHTML=scene();$('ctrl').innerHTML=keypad();$('entry').value=q.col.result;check()
+}
+document.addEventListener('keydown',e=>{
+ if(m!==9||locked||!colMode||dlg.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ if(/^\d$/.test(e.key)){e.preventDefault();colKey(+e.key)}
+})
+
+function ask(){
+ reset();locked=false;choice=marker=null;selected.clear();q=build(m,n)
+ let action=q.type==='mark'||q.type==='touch'
+ let controls=q.opts?'<div class="row">'+q.opts.map((v,j)=>'<button class="option" aria-pressed="false" onclick="selectAnswer('+j+')">'+v+'</button>').join('')+'</div>':action?'<div class="row"><button aria-label="Quitar o retroceder" onclick="shift(-1)">−</button><b id="status"></b><button aria-label="Añadir o avanzar" onclick="shift(1)">+</button></div>':keypad()
+ root.innerHTML=`<div class="game"><section class="stage"><div id="scene">${scene()}</div><div class="tag" id="caption">${q.desc||'El cuaderno del panadero'}</div></section><section class="sheet"><div class="line caps"><span>Misión ${m+1} / 15</span><span>Reto ${n+1} / 5</span></div><div class="steps">${seq(5,i=>'<i class="'+(i===n?'now':i<n?answers[i]?'ok':'bad':'')+'"></i>')}</div><h2>${titles[m]}</h2><p>${q.s}</p><div id="ctrl"><div class="row"><button class="mini ghost" onclick="modal('Una pista','<p>'+q.hint+'</p>')">Pista</button><button class="mini ghost" onclick="lesson()">Recordatorio</button></div>${controls}<div id="error" role="status"></div><button class="gold" onclick="check()">Comprobar</button></div></section></div>`
+ if(m===9&&colMode){prepareCols();scrollTo(0,0);return}
+ if(m===9)$('ctrl').insertAdjacentHTML('afterbegin','<button class="mini ghost" onclick="colMode=true;ask()">'+guideText[11]+'</button>')
+ if(action){$('oven').onclick=touch;$('oven').style.cursor='pointer';updatePick()}else render()
+ scrollTo(0,0)
+}
+function check(){
+ if(locked)return
+ let val,answer
+ if(q.opts){val=choice;answer=q.opts[val]}
+ else if(q.type==='touch'){val=selected.size;answer=F(val,q.e)}
+ else if(q.type==='mark'){val=marker;answer=val+' &lt; '+F(q.x,q.d)+' &lt; '+(val+1)}
+ else{
+  if(!calculate3())return
+  val=Number($('entry').value.replace(',','.').replace('−','-'))
+  answer=num(val,q.u)
+ }
+ if(val===null){$('error').textContent=q.opts?'Elige una respuesta.':'Elige un intervalo.';return}
+ const ok=Math.abs(q.a-val)<1e-8
+ answers.push(ok);locked=true;fx(ok?1:3)
+ if(ok)burst=performance.now()+1200
+ $('ctrl').innerHTML=`<div class="solution" role="status"><b>${ok?'✦ ¡Muy bien! Es correcto.':'Observa la solución'}</b><div class="note">Tu respuesta · ${answer}</div><p>${q.why}</p></div><button class="ghost mini" onclick="explain()">↻ Volver a ver la solución</button><button class="gold" id="next" onclick="next()">${n===4?'Ver resultados':'Siguiente reto'}　→</button>`
+ explain()
+ if(innerWidth<=730)scrollTo({top:0,behavior:'smooth'})
+}
+function next(){
+ if(!locked)return
+ if(++n<5){ask();return}
+ reset();let score=answers.filter(Boolean).length;done[m]=Math.max(score,done[m]||0)
+ try{localStorage.fournilOperations6v1es=JSON.stringify(done)}catch{}
+ burst=performance.now()+2400;fx(1)
+ let completed=Object.keys(done).length,best=Object.values(done).reduce((a,b)=>a+b,0)
+ root.innerHTML=`<section class="sheet prize"><div class="caps">Misión ${m+1} completada</div><h2>${titles[m]}</h2><strong>${score} / 5</strong><p>${completed===15?'¡El banquete está listo! ¡Has completado las 15 misiones!':score===5?'¡Todo correcto!':score>2?'¡Muy bien!':'Inténtalo de nuevo con las pistas.'}</p><p>${completed} / 15 misiones · Suma de las mejores puntuaciones　${best} / 75</p><div class="row"><button onclick="journal()">Misiones</button><button onclick="start(m)">Volver a jugar</button><button class="gold" onclick="${m<14?'start(m+1)':'home()'}">${m===14?'Inicio':m%3===2?'Siguiente sala':'Siguiente misión'} →</button></div></section>`
+ scrollTo(0,0)
+}
+let dust=$('dust'),dc=dust.getContext('2d')
+function resize(){dust.width=3840;dust.height=2160}
+resize();window.addEventListener('resize',resize)
+function shine(t){
+ let w=dust.width,h=dust.height;dc.clearRect(0,0,w,h)
+ for(let i=0;i<76;i++){
+  const fire=t<burst, x=(i*721.7+Math.sin(t/1600+i)*45)%w,y=h-(i*329+t*(fire?.35:.036))%h
+  dc.fillStyle='rgba(255,215,132,'+(.46+.25*Math.sin(i+t/510))+')';dc.beginPath();dc.arc(x,y,fire?7:3.5,0,7);dc.fill()
+ }
+ requestAnimationFrame(shine)
+}
+mute(false);home();requestAnimationFrame(shine)</script></body></html>
