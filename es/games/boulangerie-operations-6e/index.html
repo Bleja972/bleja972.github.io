@@ -44,7 +44,7 @@ canvas.view{display:block;width:min(100%,76vh,1000px);height:auto;filter:drop-sh
 .written .pick.selected,.written #carrySlot,.written .pick:hover{background:#ffde85;color:#301502;box-shadow:0 0 10px #ffae33;border-color:#fff4cb}
 .written .pick:focus-visible{outline:2px solid white;outline-offset:1px}
 #scene small{letter-spacing:normal;text-transform:none}
-.written .gapLine .pick.carry,.written .gapLine #carrySlot{font-size:.52em;width:2.08em;height:2.08em;letter-spacing:-.04em}.written .gapLine.bottom .pick.carry:not(.selected){background:#502013;border-color:#ffc399}.written .gapLine .pick.carry.selected{background:#ffde85;color:#301502}.written:has(.gapLine) .colrow{font-size:min(var(--cw),5.4vh)}@media(max-width:730px){.written:has(.gapLine) .colrow{font-size:min(var(--cw),4.6vh)}}</style>
+.written .gapLine .pick.carry,.written .gapLine #carrySlot{font-size:.52em;width:2.08em;height:2.08em;letter-spacing:-.04em}.written .gapLine.bottom .pick.carry:not(.selected){background:#502013;border-color:#ffc399}.written .gapLine .pick.carry.selected{background:#ffde85;color:#301502}.written:has(.gapLine) .colrow{font-size:min(var(--cw),5.4vh)}@media(max-width:730px){.written:has(.gapLine) .colrow{font-size:min(var(--cw),4.6vh)}}.longProduct .circles strong{font:700 .53em Arial;color:#ffda99}.longProduct .colrow.circles{margin-top:.12em;margin-bottom:.05em}.longProduct .circles span{height:1.13em}.longProduct .circles .carry,.longProduct .circles #carrySlot{font-size:.645em}.longProduct .sumRings .carry:not(.selected){color:#fff3dc;border-color:#ffc4a0;background:#81381d}.longProduct .sumRings strong{font-size:.85em}.longProduct .colrow{font-size:min(var(--cw),4.6vh)}.longProduct hr{margin:.25em auto}@media(max-width:730px){.longProduct .colrow{font-size:min(var(--cw),max(27px,3.8vh))}} </style>
 <body><div id="bg"></div><canvas id="dust"></canvas><header><button class="brand" onclick="home()" aria-label="Inicio"><svg width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" fill="none"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19"/><g transform="rotate(32 24 24)"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/><path d="M24 8V40"/></g></svg><span><span class="caps" id="brand"></span><b id="sub"></b></span></button><div class="row"><a class="pdf" title="Ejercicios y soluciones" href="/assets/boulangerie-operations-6e/es.pdf" target="_blank" rel="noopener">PDF</a><button id="map" class="round" onclick="journal()" aria-label="Misiones" title="Misiones">☷</button><button id="audio" class="round" onclick="mute()" aria-label="Sonido"></button><button class="round" onclick="full()" aria-label="Pantalla completa" title="Pantalla completa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
 <main id="main"></main><dialog id="dlg"></dialog>
 <script>
@@ -302,7 +302,7 @@ function paintWritten(){
  for(let k of done){let s=steps[k];if(!s.dot&&!s.ring)data[s.row][s.i]=s.total%10}
  function button(k,txt,ring=false){
   const step=steps[k],on=k===atStep
-  const label=(ring?step.title:w[2])+' · '+(mul?w[15]+' '+(step.i+1):t[0][step.i-p+3])
+  const label=(mul?(step.row===b.length?w[5]:w[3]+' '+(step.row+1))+' · ':'')+(ring?step.title:w[2])+' · '+(mul?w[15]+' '+(step.i+1):t[0][step.i-p+3])
   return '<button type="button" class="pick '+(ring?'carry':'digit')+(on?' selected':'')+'" '+(ring&&on?'id="carrySlot" ':'')+'data-step="'+k+'" aria-label="'+label+'" aria-pressed="'+on+'" onclick="chooseCell('+k+')">'+txt+'</button>'
  }
  function row(values,op,j){
@@ -318,8 +318,7 @@ function paintWritten(){
   }
   return h+'</div>'
  }
- const group=(!r||r.dot)?(mul&&b.length>1?b.length:0):r.row
- const offset=mul&&group<b.length?group:0
+
  function gapLine(side){
   let h='<div class="colrow circles gapLine '+side+'"><span></span>'
   for(let i=width-1;i>=0;i--){
@@ -329,15 +328,25 @@ function paintWritten(){
   }
   return h+'</div>'
  }
- let top='<div class="colrow circles"><span></span>'
- for(let i=width-1;i>=0;i--){
-  const k=steps.findIndex(s=>s.ring&&s.row===group&&s.i-offset===i)
-  top+='<span>'+(k<0?'':button(k,done.has(k)?steps[k].total:'?',true))+'</span>'
-  if(i===p&&(!mul||!r))top+='<b style="visibility:hidden">'+sep+'</b>'
+ function carryLine(j){
+  if(mul&&!steps.some(s=>s.row===j&&s.ring))return ''
+  const final=mul&&j===b.length
+  const label=mul?(final?w[5]:w[3]+' '+(j+1)+' · × '+b[j]):w[18]
+  let line='<div role="group" aria-label="'+label+'" data-carry-row="'+j+'" class="colrow circles '+(final?'sumRings':'')+'"><span>'+(mul?'<strong>'+(final?'+':'×'+b[j])+'</strong>':'')+'</span>'
+  for(let i=width-1;i>=0;i--){
+   const k=steps.findIndex(s=>s.ring&&s.row===j&&s.i===i)
+   line+='<span>'+(k<0?'':button(k,done.has(k)?steps[k].total:'?',true))+'</span>'
+   if(i===p&&(!mul||!r))line+='<b style="visibility:hidden">'+sep+'</b>'
+  }
+  return line+'</div>'
  }
- let h=top+'</div>'+row(a,'',-1)+row(b,d.sign,-2)
- if(sub)h=gapLine('top')+row(a,'',-1)+row(b,d.sign,-2)+gapLine('bottom')
- data.forEach((v,j)=>{if(!j||j===b.length)h+='<hr>';h+=row(v,j>0&&j<b.length?'+':'',j)})
+ let h=(mul?'':sub?gapLine('top'):carryLine(0))+row(a,'',-1)+row(b,d.sign,-2)
+ if(sub)h+=gapLine('bottom')
+ data.forEach((v,j)=>{
+  if(!j||j===b.length)h+='<hr>'
+  if(mul)h+=carryLine(j)
+  h+=row(v,j>0&&j<b.length?'+':'',j)
+ })
  let msg=''
  if(r?.ring){msg=r.source.title+' · '+r.source.expr}else if(r&&!r.dot){
   msg=sub?w[1]+' : '+r.carry+' · '+w[0]+' : '+r.out:t[2]+' '+r.carry
@@ -347,8 +356,9 @@ function paintWritten(){
   }
   if(mul&&r.row<b.length)msg+=' · '+w[4]+' : '+r.row
  }
+ if(mul&&r?.ring)msg=r.source.title+' · '+r.source.expr+' = '+r.source.total
  if(sub)msg=gapText[0]+' · '+gapText[3]
- $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written" style="--cw:'+Math.min(11,84/(width+1.6))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
+ $('scene').innerHTML='<div class="equation">'+q.face+'</div><div class="cols written '+(mul?'longProduct':'')+'" style="--cw:'+Math.min(11,84/(width+1.6))+'cqw">'+h+'</div>'+(msg?'<small>'+msg+'</small>':'')
  let back='<button class="mini ghost" onclick="stepBack()">'+w[11]+'</button>'
  if(!r){
   $('ctrl').innerHTML='<div class="solution">'+w[2]+' · '+d.result+' '+q.u+'</div>'+back+'<button class="gold" onclick="finishWritten()">'+t[4]+'</button>';return
